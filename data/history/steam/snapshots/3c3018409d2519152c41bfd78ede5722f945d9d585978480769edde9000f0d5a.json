@@ -1,0 +1,24 @@
+{
+  "sha256": "3c3018409d2519152c41bfd78ede5722f945d9d585978480769edde9000f0d5a",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-velvets-veil-ea02e8bff1225991",
+    "appId": "3350440",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "Velvet's Veil",
+      "developers": [
+        "TheAesthetik"
+      ],
+      "supportedLanguagesRaw": "English<strong>*</strong>, French, Italian, German, Spanish - Spain, Simplified Chinese, Portuguese - Portugal<br><strong>*</strong>languages with full audio support",
+      "isFree": false,
+      "releaseDate": "Mar 17, 2025",
+      "comingSoon": false,
+      "isEarlyAccess": false
+    }
+  }
+}

@@ -1,0 +1,398 @@
+---
+import games from "../data/games.json";
+import developers from "../data/developers.json";
+import projectLinks from "../data/project-links.json";
+
+import BaseLayout from "../layouts/BaseLayout.astro";
+import LinksList from "../components/LinksList.astro";
+
+import catalogEvents from "../data/catalog-events.json";
+
+type CatalogEvent = {
+  id: string;
+  type: "game_added" | "game_updated" | "developer_added" | "developer_updated";
+  entityId: string;
+  occurredAt: string;
+  title: string;
+  summary: string;
+  sourceUrl: string | null;
+};
+
+const events: CatalogEvent[] = catalogEvents;
+
+const gameCount = games.length;
+const developerCount = developers.length;
+
+const hasPublicLinks = projectLinks.some((link) => link.public);
+
+const recentEvents = events
+  .flatMap((event) => {
+    const isGame = event.type.startsWith("game_");
+
+    const entity = isGame
+      ? games.find((game) => game.id === event.entityId)
+      : developers.find((dev) => dev.id === event.entityId);
+
+    if (!entity) return [];
+
+    return [
+      {
+        ...event,
+        href: isGame ? `/games/${entity.slug}/` : `/developers/${entity.slug}/`,
+      },
+    ];
+  })
+  .sort(
+    (a, b) =>
+      new Date(b.occurredAt).getTime() - new Date(a.occurredAt).getTime(),
+  )
+  .slice(0, 5);
+---
+
+<BaseLayout
+  title="Головна — Каталог українських ігор"
+  description="Довідковий каталог українських NSFW-ігор, розробників та пов'язаних ресурсів."
+>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">НЕЗАЛЕЖНИЙ ДОВІДНИК · 18+</p>
+
+      <h1>Каталог українських NSFW-ігор</h1>
+
+      <p class="hero-description">
+        Інформація про українські ігри, їхніх розробників, локалізацію та
+        доступні ресурси в одному місці.
+      </p>
+
+      <div class="hero-actions">
+        <a class="primary-button" href="/games/">
+          Переглянути ігри
+        </a>
+
+        <a class="secondary-button" href="/developers/">
+          Розробники
+        </a>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Статистика каталогу">
+      <div class="stat-card">
+        <span class="stat-number">{gameCount}</span>
+        <span class="stat-label">Ігор у каталозі</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-number">{developerCount}</span>
+        <span class="stat-label">Розробників</span>
+      </div>
+    </section>
+
+    <div class="info-grid">
+      <section class="info-card">
+        <h2>Про каталог</h2>
+
+        <p>
+          Проєкт збирає інформацію про українські ігри та їхніх розробників із
+          різних джерел.
+        </p>
+
+        <p>
+          У каталозі можна знайти посилання на ігрові майданчики, сторінки
+          розробників, відомості про локалізацію та інші характеристики.
+        </p>
+
+        <p>
+          Частина інформації може бути неповною або потребувати додаткової
+          перевірки.
+        </p>
+      </section>
+
+      <section class="info-card project-resources">
+        <h2>Посилання проєкту</h2>
+
+        <div class="internal-links">
+          <a href="/games/">Каталог ігор</a>
+          <a href="/developers/">Каталог розробників</a>
+        </div>
+
+        {hasPublicLinks && (
+          <LinksList
+            links={projectLinks}
+            title="Спільнота та зовнішні ресурси"
+          />
+        )}
+      </section>
+    </div>
+
+    {recentEvents.length > 0 && (
+      <section class="updates">
+        <h2>Останні зміни каталогу</h2>
+
+        <div class="updates-list">
+          {recentEvents.map((event) => (
+            <article class="update-item">
+              <div class="update-header">
+                <a href={event.href}>{event.title}</a>
+
+                <time datetime={event.occurredAt}>
+                  {new Date(event.occurredAt).toLocaleDateString("uk-UA", {
+                    day: "2-digit",
+                    month: "2-digit",
+                    year: "numeric",
+                    timeZone: "UTC",
+                  })}
+                </time>
+              </div>
+
+              <p>{event.summary}</p>
+
+              {event.sourceUrl && (
+                <a
+                  class="source-link"
+                  href={event.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Джерело
+                </a>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+  </main>
+</BaseLayout>
+
+<style>
+  main {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 20px 24px 40px;
+  }
+
+  .hero {
+    background: #1c2029;
+    border: 1px solid #303541;
+    border-radius: 14px;
+    padding: 28px 32px;
+  }
+
+  .eyebrow {
+    margin: 0 0 10px;
+    color: #9daff5;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  h1 {
+    margin: 0 0 10px;
+    font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+    line-height: 1.2;
+  }
+
+  .hero-description {
+    max-width: 650px;
+    color: #aab4c5;
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .hero-actions a {
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .primary-button {
+    background: #5266a8;
+    color: white;
+  }
+
+  .primary-button:hover {
+    background: #657bc0;
+  }
+
+  .secondary-button {
+    background: #303747;
+    color: #f1f3f8;
+  }
+
+  .secondary-button:hover {
+    background: #3b4558;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 14px 0;
+  }
+
+  .stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: #1c2029;
+    border: 1px solid #303541;
+    border-radius: 10px;
+    padding: 14px 18px;
+  }
+
+  .stat-number {
+    font-size: 1.6rem;
+    font-weight: 700;
+  }
+
+  .stat-label {
+    color: #9ba4b5;
+    font-size: 0.85rem;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+  }
+
+  .info-card {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid #303541;
+    border-radius: 10px;
+    background: #1c2029;
+  }
+
+  .info-card h2 {
+    margin: 0 0 12px;
+    font-size: 1.1rem;
+  }
+
+  .info-card p {
+    color: #aab4c5;
+    line-height: 1.6;
+    font-size: 0.9rem;
+    margin: 0 0 10px;
+  }
+
+  .internal-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .internal-links a {
+    display: block;
+    padding: 9px 13px;
+    background: #292e39;
+    border-radius: 7px;
+    text-decoration: none;
+    color: #f1f3f8;
+  }
+
+  .internal-links a:hover {
+    background: #303747;
+  }
+
+  .project-resources :global(.links-list) {
+    margin-top: 16px;
+  }
+
+  .project-resources :global(.links-list h2) {
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 700px) {
+    main {
+      padding: 20px 14px 40px;
+    }
+
+    .hero {
+      padding: 24px;
+    }
+
+    .info-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+      padding: 18px;
+    }
+  }
+
+  .updates {
+    margin-top: 14px;
+    padding: 18px;
+    border: 1px solid #303541;
+    border-radius: 10px;
+    background: #1c2029;
+  }
+
+  .updates h2 {
+    margin: 0 0 12px;
+    font-size: 1.1rem;
+  }
+
+  .updates-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .update-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #303541;
+  }
+
+  .update-item:first-child {
+    padding-top: 0;
+  }
+
+  .update-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .update-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .update-header a {
+    color: #c4d0ff;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .update-header a:hover {
+    text-decoration: underline;
+  }
+
+  .update-header time {
+    color: #9ba4b5;
+    font-size: 0.8rem;
+  }
+
+  .update-item p {
+    color: #aab4c5;
+    line-height: 1.6;
+    font-size: 0.9rem;
+  }
+
+  .source-link {
+    color: #9daff5;
+    font-size: 0.85rem;
+  }
+</style>

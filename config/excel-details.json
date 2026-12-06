@@ -1,0 +1,19 @@
+{
+  "sheet": 2,
+  "headerRow": 1,
+  "genreSeparator": "\n",
+  "columns": {
+    "title": "Назва",
+    "originalTitle": "Оригінальна назва",
+    "steamAppId": "SteamID",
+    "engine": null,
+    "genres": null,
+    "releaseStatus": "Статус",
+    "year": null,
+    "ukLocalization": "Переклад українською?",
+    "ruLocalization": null,
+    "steamUrl": "Посилання",
+    "itchUrl": null,
+    "officialUrl": null
+  }
+}

@@ -1,0 +1,504 @@
+{
+  "provider": "steam",
+  "query": {
+    "cc": "us",
+    "l": "english"
+  },
+  "entries": {
+    "game-001": {
+      "appId": "4546480",
+      "checkedAt": "2026-12-06T09:44:50.643Z",
+      "data": {
+        "name": "Along the Lonely Shadows",
+        "developers": [
+          "S and L Interplanetary Trading Company"
+        ],
+        "supportedLanguagesRaw": "English, Ukrainian",
+        "isFree": false,
+        "releaseDate": "2027",
+        "comingSoon": true,
+        "isEarlyAccess": false
+      }
+    },
+    "game-c7ce2fb0-65bc-417a-b420-453376c7b615": {
+      "appId": "5200360",
+      "checkedAt": "2026-12-06T09:44:52.178Z",
+      "data": {
+        "name": "The Better Deal: Complete Story",
+        "developers": [
+          "zegamez"
+        ],
+        "supportedLanguagesRaw": "English, French, Italian, German, Spanish - Spain, Japanese, Korean, Portuguese - Brazil, Russian, Simplified Chinese, Ukrainian, Polish, Traditional Chinese, Turkish",
+        "isFree": false,
+        "releaseDate": "Oct 16, 2026",
+        "comingSoon": false,
+        "isEarlyAccess": false
+      }
+    },
+    "game-lewd-massage-027320f782322637": {
+      "appId": "4373950",
+      "checkedAt": "2026-12-06T09:44:53.702Z",
+      "data": {
+        "name": "Lewd Massage 💦🔞",
+        "developers": [
+          "TheAesthetik"
+        ],
+        "supportedLanguagesRaw": "English<strong>*</strong>, French, Italian, German, Spanish - Spain, Simplified Chinese, Japanese, Portuguese - Brazil, Russian<br><strong>*</strong>languages with full audio support",
+        "isFree": false,
+        "releaseDate": "Oct 8, 2026",
+        "comingSoon": false,
+        "isEarlyAccess": false
+      }
+    },
+    "game-parasite-echo-ddebf6ade16924b3": {
+      "appId": "3645530",
+      "checkedAt": "2026-12-06T09:44:55.234Z",
+      "data": {
+        "name": "Parasite Echo",
+        "developers": [
+          "TheAesthetik"
+        ],
+        "supportedLanguagesRaw": "English<strong>*</strong><br><strong>*</strong>languages with full audio support",
+        "isFree": false,
+        "releaseDate": "To be announced",
+        "comingSoon": true,
+        "isEarlyAccess": false
+      }
+    },
+    "game-the-ark-sci-fi-adult-game-9a04ec974026090e": {
+      "appId": "2940250",
+      "checkedAt": "2026-12-06T09:44:56.791Z",
+      "data": {
+        "name": "The Ark Adult Game",
+        "developers": [
+          "TheAesthetik"
+        ],
+        "supportedLanguagesRaw": "English<strong>*</strong><br><strong>*</strong>languages with full audio support",
+        "isFree": false,
+        "releaseDate": "Jun 28, 2024",
+        "comingSoon": false,
+        "isEarlyAccess": true
+      }
+    },
+    "game-velvets-veil-ea02e8bff1225991": {
+      "appId": "3350440",
+      "checkedAt": "2026-12-06T09:44:58.290Z",
+      "data": {
+        "name": "Velvet's Veil",
+        "developers": [
+          "TheAesthetik"
+        ],
+        "supportedLanguagesRaw": "English<strong>*</strong>, French, Italian, German, Spanish - Spain, Simplified Chinese, Portuguese - Portugal<br><strong>*</strong>languages with full audio support",
+        "isFree": false,
+        "releaseDate": "Mar 17, 2025",
+        "comingSoon": false,
+        "isEarlyAccess": false
+      }
+    },
+    "game-hentai-nazi-girl-c18157d3e2746c65": {
+      "appId": "2084520",
+      "checkedAt": "2026-12-06T09:44:59.839Z",
+      "data": {
+        "name": "HENTAI: NAZI GIRL",
+        "developers": [
+          "DarkLight Studio"
+        ],
+        "supportedLanguagesRaw": "English<strong>*</strong><br><strong>*</strong>languages with full audio support",
+        "isFree": false,
+        "releaseDate": "Sep 27, 2022",
+        "comingSoon": false,
+        "isEarlyAccess": false
+      }
+    },
+    "game-hentai-secrets-82a396856e8a0e0d": {
+      "appId": "2301040",
+      "checkedAt": "2026-12-06T09:45:01.346Z",
+      "data": {
+        "name": "Hentai Secrets",
+        "developers": [
+          "DarkLight Studio"
+        ],
+        "supportedLanguagesRaw": "English<strong>*</strong><br><strong>*</strong>languages with full audio support",
+        "isFree": false,
+        "releaseDate": "Mar 20, 2023",
+        "comingSoon": false,
+        "isEarlyAccess": false
+      }
+    },
+    "game-hentai-angel-smite-the-nazis-3e4511c258dc3ed6": {
+      "appId": "2380590",
+      "checkedAt": "2026-12-06T09:45:02.859Z",
+      "data": {
+        "name": "Hentai Angel: Smite the Nazis",
+        "developers": [
+          "DarkLight Studio"
+        ],
+        "supportedLanguagesRaw": "English<strong>*</strong>, Russian, Ukrainian<br><strong>*</strong>languages with full audio support",
+        "isFree": false,
+        "releaseDate": "May 25, 2023",
+        "comingSoon": false,
+        "isEarlyAccess": false
+      }
+    },
+    "game-st-maria-village-6019b853e56f3191": {
+      "appId": "2900860",
+      "checkedAt": "2026-12-06T09:45:04.390Z",
+      "data": {
+        "name": "St. Maria Village",
+        "developers": [
+          "Ecclesia Feriae"
+        ],
+        "supportedLanguagesRaw": "English, Ukrainian",
+        "isFree": false,
+        "releaseDate": "Coming soon",
+        "comingSoon": true,
+        "isEarlyAccess": false
+      }
+    },
+    "game-the-knight-of-the-crimson-tower-064bd31ef2b74d07": {
+      "appId": "1187190",
+      "checkedAt": "2026-12-06T09:45:05.888Z",
+      "data": {
+        "name": "The Knight of the Crimson Tower",
+        "developers": [
+          "Ikuku"
+        ],
+        "supportedLanguagesRaw": "English, Ukrainian",
+        "isFree": false,
+        "releaseDate": "Nov 20, 2019",
+        "comingSoon": false,
+        "isEarlyAccess": false
+      }
+    },
+    "game-raid-496c17c2efdb8f93": {
+      "appId": "1239470",
+      "checkedAt": "2026-12-06T09:45:07.434Z",
+      "data": {
+        "name": "Raid",
+        "developers": [
+          "Ikuku"
+        ],
+        "supportedLanguagesRaw": "English, Ukrainian",
+        "isFree": false,
+        "releaseDate": "Jun 24, 2020",
+        "comingSoon": false,
+        "isEarlyAccess": false
+      }
+    },
+    "game-lifesigns-576d7de7f319ad8d": {
+      "appId": "1383620",
+      "checkedAt": "2026-12-06T09:45:08.938Z",
+      "data": {
+        "name": "Lifesigns",
+        "developers": [
+          "Ikuku"
+        ],
+        "supportedLanguagesRaw": "English",
+        "isFree": false,
+        "releaseDate": "Feb 10, 2021",
+        "comingSoon": false,
+        "isEarlyAccess": false
+      }
+    },
+    "game-for-ever-melancholia-a4c792d498b1badd": {
+      "appId": "2812800",
+      "checkedAt": "2026-12-06T09:45:10.480Z",
+      "data": {
+        "name": "For Ever Melancholia",
+        "developers": [
+          "Ikuku"
+        ],
+        "supportedLanguagesRaw": "English",
+        "isFree": false,
+        "releaseDate": "Feb 27, 2024",
+        "comingSoon": false,
+        "isEarlyAccess": false
+      }
+    },
+    "game-phantoms-68a6602cc8feab89": {
+      "appId": "3393580",
+      "checkedAt": "2026-12-06T09:45:11.981Z",
+      "data": {
+        "name": "Phantoms",
+        "developers": [
+          "Ikuku"
+        ],
+        "supportedLanguagesRaw": "English",
+        "isFree": false,
+        "releaseDate": "Apr 8, 2025",
+        "comingSoon": false,
+        "isEarlyAccess": false
+      }
+    },
+    "game-sand-story-1f4eb384413c81dc": {
+      "appId": "1749420",
+      "checkedAt": "2026-12-06T09:45:13.489Z",
+      "data": {
+        "name": "Sand Story",
+        "developers": [
+          "Meowgical Games"
+        ],
+        "supportedLanguagesRaw": "English, Russian, Ukrainian",
+        "isFree": false,
+        "releaseDate": "Oct 27, 2021",
+        "comingSoon": false,
+        "isEarlyAccess": false
+      }
+    },
+    "game-office-love-affair-c8a163e28d8ae2ca": {
+      "appId": "1597430",
+      "checkedAt": "2026-12-06T09:45:14.995Z",
+      "data": {
+        "name": "Office Love Affair",
+        "developers": [
+          "Milk Poison"
+        ],
+        "supportedLanguagesRaw": "Russian, English",
+        "isFree": false,
+        "releaseDate": "Jun 17, 2021",
+        "comingSoon": false,
+        "isEarlyAccess": false
+      }
+    },
+    "game-milf-city-8b0d57aff86f0893": {
+      "appId": "1706820",
+      "checkedAt": "2026-12-06T09:45:16.497Z",
+      "data": {
+        "name": "Milf City",
+        "developers": [
+          "Milk Poison"
+        ],
+        "supportedLanguagesRaw": "English, Russian, Ukrainian, Simplified Chinese",
+        "isFree": false,
+        "releaseDate": "Oct 4, 2021",
+        "comingSoon": false,
+        "isEarlyAccess": false
+      }
+    },
+    "game-milf-hunter-50663ac809db3081": {
+      "appId": "1854970",
+      "checkedAt": "2026-12-06T09:45:18.008Z",
+      "data": {
+        "name": "MILF HUNTER",
+        "developers": [
+          "Milk Poison"
+        ],
+        "supportedLanguagesRaw": "English, Russian, Ukrainian, Simplified Chinese, Japanese<strong>*</strong>, French, German, Korean<br><strong>*</strong>languages with full audio support",
+        "isFree": false,
+        "releaseDate": "Apr 1, 2022",
+        "comingSoon": false,
+        "isEarlyAccess": false
+      }
+    },
+    "game-animal-wish-d6f71fece5e514bf": {
+      "appId": "2056970",
+      "checkedAt": "2026-12-06T09:45:19.526Z",
+      "data": {
+        "name": "Animal Wish",
+        "developers": [
+          "Milk Poison"
+        ],
+        "supportedLanguagesRaw": "English, French, Simplified Chinese, Korean, Russian, Ukrainian, Japanese",
+        "isFree": false,
+        "releaseDate": "Sep 9, 2022",
+        "comingSoon": false,
+        "isEarlyAccess": false
+      }
+    },
+    "game-yokais-wish-aa58e89fd4b20a52": {
+      "appId": "2151700",
+      "checkedAt": "2026-12-06T09:45:21.025Z",
+      "data": {
+        "name": "Yokai's Wish",
+        "developers": [
+          "Milk Poison"
+        ],
+        "supportedLanguagesRaw": "English, French, German, Simplified Chinese, Russian, Ukrainian, Japanese, Korean",
+        "isFree": false,
+        "releaseDate": "Dec 8, 2022",
+        "comingSoon": false,
+        "isEarlyAccess": false
+      }
+    },
+    "game-sister-wish-cf8a45a619236197": {
+      "appId": "2251510",
+      "checkedAt": "2026-12-06T09:45:22.566Z",
+      "data": {
+        "name": "Sister Wish",
+        "developers": [
+          "Milk Poison"
+        ],
+        "supportedLanguagesRaw": "English, French, German, Simplified Chinese, Korean, Russian, Ukrainian, Japanese",
+        "isFree": false,
+        "releaseDate": "Mar 2, 2023",
+        "comingSoon": false,
+        "isEarlyAccess": false
+      }
+    },
+    "game-isekai-hero-86790cccaa1fcc71": {
+      "appId": "2587950",
+      "checkedAt": "2026-12-06T09:45:24.100Z",
+      "data": {
+        "name": "Isekai Hero",
+        "developers": [
+          "Milk Poison"
+        ],
+        "supportedLanguagesRaw": "English, Spanish - Spain, Korean, Russian, Ukrainian, Japanese<strong>*</strong>, Simplified Chinese, Traditional Chinese<br><strong>*</strong>languages with full audio support",
+        "isFree": false,
+        "releaseDate": "Apr 26, 2024",
+        "comingSoon": false,
+        "isEarlyAccess": false
+      }
+    },
+    "game-hentai-shinobi-d1fdf8c9a37d3166": {
+      "appId": "4186830",
+      "checkedAt": "2026-12-06T09:45:25.615Z",
+      "data": {
+        "name": "Hentai Shinobi",
+        "developers": [
+          "Milk Poison"
+        ],
+        "supportedLanguagesRaw": "English<strong>*</strong>, French, Italian, German, Spanish - Spain, Arabic, Bulgarian, Czech, Danish, Dutch, Finnish, Greek, Hungarian, Indonesian, Japanese, Korean, Norwegian, Polish, Portuguese - Brazil, Portuguese - Portugal, Romanian, Russian, Simplified Chinese, Spanish - Latin America, Swedish, Thai, Traditional Chinese, Turkish, Ukrainian, Vietnamese, Afrikaans, Albanian, Amharic, Armenian, Assamese, Azerbaijani, Bangla, Basque, Belarusian, Bosnian, Catalan, Cherokee, Croatian, Dari, Estonian, Filipino, Galician, Georgian, Gujarati, Hausa, Hebrew, Hindi, Icelandic, Igbo, Irish, K'iche', Kannada, Kazakh, Khmer, Kinyarwanda, Konkani, Kyrgyz, Latvian, Lithuanian, Luxembourgish, Macedonian, Malay, Malayalam, Maltese, Maori, Marathi, Mongolian, Nepali, Odia, Persian, Punjabi (Gurmukhi), Punjabi (Shahmukhi), Quechua, Scots, Serbian, Sindhi, Sinhala, Slovak, Slovenian, Sorani, Sotho, Swahili, Tajik, Tamil, Tatar, Telugu, Tigrinya, Tswana, Turkmen, Urdu, Uyghur, Uzbek, Valencian, Welsh, Wolof, Xhosa, Yoruba, Zulu<br><strong>*</strong>languages with full audio support",
+        "isFree": false,
+        "releaseDate": "Jan 23, 2026",
+        "comingSoon": false,
+        "isEarlyAccess": false
+      }
+    },
+    "game-hentai-cowgirl-a7906a61e6d0484c": {
+      "appId": "4188100",
+      "checkedAt": "2026-12-06T09:45:27.119Z",
+      "data": {
+        "name": "Hentai Cowgirl",
+        "developers": [
+          "Milk Poison"
+        ],
+        "supportedLanguagesRaw": "English<strong>*</strong>, French, Italian, German, Spanish - Spain, Arabic, Bulgarian, Czech, Danish, Dutch, Finnish, Greek, Hungarian, Indonesian, Japanese, Korean, Norwegian, Polish, Portuguese - Brazil, Portuguese - Portugal, Romanian, Russian, Simplified Chinese, Spanish - Latin America, Swedish, Thai, Traditional Chinese, Turkish, Ukrainian, Vietnamese, Afrikaans, Albanian, Amharic, Armenian, Assamese, Azerbaijani, Bangla, Basque, Belarusian, Bosnian, Catalan, Cherokee, Croatian, Dari, Estonian, Filipino, Galician, Georgian, Gujarati, Hausa, Hebrew, Hindi, Icelandic, Igbo, Irish, K'iche', Kannada, Kazakh, Khmer, Kinyarwanda, Konkani, Kyrgyz, Latvian, Lithuanian, Luxembourgish, Macedonian, Malay, Malayalam, Maltese, Maori, Marathi, Mongolian, Nepali, Odia, Persian, Punjabi (Gurmukhi), Punjabi (Shahmukhi), Quechua, Scots, Serbian, Sindhi, Sinhala, Slovak, Slovenian, Sorani, Sotho, Swahili, Tajik, Tamil, Tatar, Telugu, Tigrinya, Tswana, Turkmen, Urdu, Uyghur, Uzbek, Valencian, Welsh, Wolof, Xhosa, Yoruba, Zulu<br><strong>*</strong>languages with full audio support",
+        "isFree": false,
+        "releaseDate": "Jan 30, 2026",
+        "comingSoon": false,
+        "isEarlyAccess": false
+      }
+    },
+    "game-hentai-barmaid-b028b0b5b4089f62": {
+      "appId": "4188460",
+      "checkedAt": "2026-12-06T09:45:28.625Z",
+      "data": {
+        "name": "Hentai Barmaid",
+        "developers": [
+          "Milk Poison"
+        ],
+        "supportedLanguagesRaw": "English<strong>*</strong>, French<strong>*</strong>, Italian<strong>*</strong>, German<strong>*</strong>, Spanish - Spain<strong>*</strong>, Arabic<strong>*</strong>, Bulgarian<strong>*</strong>, Czech<strong>*</strong>, Danish<strong>*</strong>, Dutch<strong>*</strong>, Finnish<strong>*</strong>, Greek<strong>*</strong>, Hungarian<strong>*</strong>, Indonesian<strong>*</strong>, Japanese<strong>*</strong>, Korean<strong>*</strong>, Norwegian<strong>*</strong>, Polish<strong>*</strong>, Portuguese - Brazil<strong>*</strong>, Portuguese - Portugal<strong>*</strong>, Romanian<strong>*</strong>, Russian<strong>*</strong>, Simplified Chinese<strong>*</strong>, Spanish - Latin America<strong>*</strong>, Swedish<strong>*</strong>, Thai<strong>*</strong>, Traditional Chinese<strong>*</strong>, Turkish<strong>*</strong>, Ukrainian<strong>*</strong>, Vietnamese<strong>*</strong>, Afrikaans, Albanian, Amharic, Armenian, Assamese, Azerbaijani, Bangla, Basque, Belarusian, Bosnian, Catalan, Cherokee, Croatian, Dari, Estonian, Filipino, Galician, Georgian, Gujarati, Hausa, Hebrew, Hindi, Icelandic, Igbo, Irish, K'iche', Kannada, Kazakh, Khmer, Kinyarwanda, Konkani, Kyrgyz, Latvian, Lithuanian, Luxembourgish, Macedonian, Malay, Malayalam, Maltese, Maori, Marathi, Mongolian, Nepali, Odia, Persian, Punjabi (Gurmukhi), Punjabi (Shahmukhi), Quechua, Scots, Serbian, Sindhi, Sinhala, Slovak, Slovenian, Sorani, Sotho, Swahili, Tajik, Tamil, Tatar, Telugu, Tigrinya, Tswana, Turkmen, Urdu, Uyghur, Uzbek, Valencian, Welsh, Wolof, Xhosa, Yoruba, Zulu<br><strong>*</strong>languages with full audio support",
+        "isFree": false,
+        "releaseDate": "Jan 16, 2026",
+        "comingSoon": false,
+        "isEarlyAccess": false
+      }
+    },
+    "game-hentai-pop-star-966435f5d1dc4ec3": {
+      "appId": "4219490",
+      "checkedAt": "2026-12-06T09:45:30.164Z",
+      "data": {
+        "name": "Hentai Pop Star",
+        "developers": [
+          "Milk Poison"
+        ],
+        "supportedLanguagesRaw": "English<strong>*</strong>, French, Italian, German, Spanish - Spain, Arabic, Bulgarian, Czech, Danish, Dutch, Finnish, Greek, Hungarian, Indonesian, Japanese, Korean, Norwegian, Polish, Portuguese - Brazil, Portuguese - Portugal, Romanian, Russian, Simplified Chinese, Spanish - Latin America, Swedish, Thai, Traditional Chinese, Turkish, Ukrainian, Vietnamese, Afrikaans, Albanian, Amharic, Armenian, Assamese, Azerbaijani, Bangla, Basque, Belarusian, Bosnian, Catalan, Cherokee, Croatian, Dari, Estonian, Filipino, Galician, Georgian, Gujarati, Hausa, Hebrew, Hindi, Icelandic, Igbo, Irish, K'iche', Kannada, Kazakh, Khmer, Kinyarwanda, Konkani, Kyrgyz, Latvian, Lithuanian, Luxembourgish, Macedonian, Malay, Malayalam, Maltese, Maori, Marathi, Mongolian, Nepali, Odia, Persian, Punjabi (Gurmukhi), Punjabi (Shahmukhi), Quechua, Scots, Serbian, Sindhi, Sinhala, Slovak, Slovenian, Sorani, Sotho, Swahili, Tajik, Tamil, Tatar, Telugu, Tigrinya, Tswana, Turkmen, Urdu, Uyghur, Uzbek, Valencian, Welsh, Wolof, Xhosa, Yoruba, Zulu<br><strong>*</strong>languages with full audio support",
+        "isFree": false,
+        "releaseDate": "Feb 7, 2026",
+        "comingSoon": false,
+        "isEarlyAccess": false
+      }
+    },
+    "game-hentai-spacegirl-ab8f443e0722b3d1": {
+      "appId": "4220470",
+      "checkedAt": "2026-12-06T09:45:31.633Z",
+      "data": {
+        "name": "Hentai Spacegirl",
+        "developers": [
+          "Milk Poison"
+        ],
+        "supportedLanguagesRaw": "English<strong>*</strong>, French, Italian, German, Spanish - Spain, Arabic, Bulgarian, Czech, Danish, Dutch, Finnish, Greek, Hungarian, Indonesian, Japanese, Korean, Norwegian, Polish, Portuguese - Brazil, Portuguese - Portugal, Romanian, Russian, Simplified Chinese, Spanish - Latin America, Swedish, Thai, Traditional Chinese, Turkish, Ukrainian, Vietnamese, Afrikaans, Albanian, Amharic, Armenian, Assamese, Azerbaijani, Bangla, Basque, Belarusian, Bosnian, Catalan, Cherokee, Croatian, Dari, Estonian, Filipino, Galician, Georgian, Gujarati, Hausa, Hebrew, Hindi, Icelandic, Igbo, Irish, K'iche', Kannada, Kazakh, Khmer, Kinyarwanda, Konkani, Kyrgyz, Latvian, Lithuanian, Luxembourgish, Macedonian, Malay, Malayalam, Maltese, Maori, Marathi, Mongolian, Nepali, Odia, Persian, Punjabi (Gurmukhi), Punjabi (Shahmukhi), Quechua, Scots, Serbian, Sindhi, Sinhala, Slovak, Slovenian, Sorani, Sotho, Swahili, Tajik, Tamil, Tatar, Telugu, Tigrinya, Tswana, Turkmen, Urdu, Uyghur, Uzbek, Valencian, Welsh, Wolof, Xhosa, Yoruba, Zulu<br><strong>*</strong>languages with full audio support",
+        "isFree": false,
+        "releaseDate": "Feb 14, 2026",
+        "comingSoon": false,
+        "isEarlyAccess": false
+      }
+    },
+    "game-hentai-archer-be658618ab9256b9": {
+      "appId": "4220540",
+      "checkedAt": "2026-12-06T09:45:33.112Z",
+      "data": {
+        "name": "Hentai Archer",
+        "developers": [
+          "Milk Poison"
+        ],
+        "supportedLanguagesRaw": "English<strong>*</strong>, French, Italian, German, Spanish - Spain, Arabic, Bulgarian, Czech, Danish, Dutch, Finnish, Greek, Hungarian, Indonesian, Japanese, Korean, Norwegian, Polish, Portuguese - Brazil, Portuguese - Portugal, Romanian, Russian, Simplified Chinese, Spanish - Latin America, Swedish, Thai, Traditional Chinese, Turkish, Ukrainian, Vietnamese, Afrikaans, Albanian, Amharic, Armenian, Assamese, Azerbaijani, Bangla, Basque, Belarusian, Bosnian, Catalan, Cherokee, Croatian, Dari, Estonian, Filipino, Galician, Georgian, Gujarati, Hausa, Hebrew, Hindi, Icelandic, Igbo, Irish, K'iche', Kannada, Kazakh, Khmer, Kinyarwanda, Konkani, Kyrgyz, Latvian, Lithuanian, Luxembourgish, Macedonian, Malay, Malayalam, Maltese, Maori, Marathi, Mongolian, Nepali, Odia, Persian, Punjabi (Gurmukhi), Punjabi (Shahmukhi), Quechua, Scots, Serbian, Sindhi, Sinhala, Slovak, Slovenian, Sorani, Sotho, Swahili, Tajik, Tamil, Tatar, Telugu, Tigrinya, Tswana, Turkmen, Urdu, Uyghur, Uzbek, Valencian, Welsh, Wolof, Xhosa, Yoruba, Zulu<br><strong>*</strong>languages with full audio support",
+        "isFree": false,
+        "releaseDate": "Feb 21, 2026",
+        "comingSoon": false,
+        "isEarlyAccess": false
+      }
+    },
+    "game-virtual-girlfriend-25dbb009421347d3": {
+      "appId": "3710450",
+      "checkedAt": "2026-12-06T09:45:34.652Z",
+      "data": {
+        "name": "Virtual Girlfriend",
+        "developers": [
+          "SoerGameStudio"
+        ],
+        "supportedLanguagesRaw": "English<strong>*</strong>, French, German, Spanish - Spain, Simplified Chinese, Ukrainian, Japanese<br><strong>*</strong>languages with full audio support",
+        "isFree": false,
+        "releaseDate": "Jul 30, 2025",
+        "comingSoon": false,
+        "isEarlyAccess": false
+      }
+    },
+    "game-lustful-beauties-forbidden-pleasures-03a50720370b30e3": {
+      "appId": "4596020",
+      "checkedAt": "2026-12-06T09:45:36.222Z",
+      "data": {
+        "name": "Lustful Beauties: Forbidden Pleasures",
+        "developers": [
+          "SpacePine Development"
+        ],
+        "supportedLanguagesRaw": "English, Russian, Ukrainian, Spanish - Spain, Japanese, Polish, Korean, Simplified Chinese",
+        "isFree": false,
+        "releaseDate": "Nov 12, 2026",
+        "comingSoon": false,
+        "isEarlyAccess": false
+      }
+    },
+    "game-desktop-companion-alt-girl-1753fe7a3fb36f59": {
+      "appId": "4977520",
+      "checkedAt": "2026-12-06T09:45:37.758Z",
+      "data": {
+        "name": "Desktop Companion: Alt Girl",
+        "developers": [
+          "SpacePine Development"
+        ],
+        "supportedLanguagesRaw": "English, German, Polish, Russian, Ukrainian",
+        "isFree": false,
+        "releaseDate": "Aug 27, 2026",
+        "comingSoon": false,
+        "isEarlyAccess": false
+      }
+    },
+    "game-the-last-barbarian-rebirth-f591746094c76992": {
+      "appId": "1602920",
+      "checkedAt": "2026-12-06T09:45:39.294Z",
+      "data": {
+        "name": "The Last Barbarian",
+        "developers": [
+          "Viktor Black"
+        ],
+        "supportedLanguagesRaw": "English",
+        "isFree": false,
+        "releaseDate": "Coming soon",
+        "comingSoon": true,
+        "isEarlyAccess": true
+      }
+    }
+  }
+}

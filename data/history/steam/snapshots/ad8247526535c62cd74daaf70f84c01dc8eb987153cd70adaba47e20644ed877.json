@@ -1,0 +1,24 @@
+{
+  "sha256": "ad8247526535c62cd74daaf70f84c01dc8eb987153cd70adaba47e20644ed877",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-hentai-secrets-82a396856e8a0e0d",
+    "appId": "2301040",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "Hentai Secrets",
+      "developers": [
+        "DarkLight Studio"
+      ],
+      "supportedLanguagesRaw": "English<strong>*</strong><br><strong>*</strong>languages with full audio support",
+      "isFree": false,
+      "releaseDate": "Mar 20, 2023",
+      "comingSoon": false,
+      "isEarlyAccess": false
+    }
+  }
+}

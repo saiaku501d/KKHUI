@@ -1,0 +1,44 @@
+---
+interface Props { id: string; description: string }
+const { id, description } = Astro.props;
+---
+
+<div class="description" data-warning-description>
+  <p id={id}>{description}</p>
+  <button type="button" aria-controls={id} aria-expanded="false" hidden>Розгорнути опис</button>
+</div>
+
+<script>
+  for (const block of document.querySelectorAll<HTMLElement>('[data-warning-description]')) {
+    const text = block.querySelector('p')!;
+    const toggle = block.querySelector('button')!;
+    let expanded = false;
+    let lastWidth = -1;
+
+    function render() {
+      block.setAttribute('data-collapsed', '');
+      const wraps = text.scrollHeight > text.clientHeight;
+      if (!wraps) expanded = false;
+      block.toggleAttribute('data-collapsed', wraps && !expanded);
+      toggle.hidden = !wraps;
+      toggle.setAttribute('aria-expanded', String(expanded));
+      toggle.textContent = expanded ? 'Згорнути опис' : 'Розгорнути опис';
+    }
+
+    toggle.addEventListener('click', () => {
+      expanded = !expanded;
+      render();
+    });
+    new ResizeObserver(([entry]) => {
+      if (entry.contentRect.width === lastWidth) return;
+      lastWidth = entry.contentRect.width;
+      render();
+    }).observe(block);
+  }
+</script>
+
+<style>
+  p{margin:4px 0;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
+  [data-collapsed] p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden}
+  button{border:0;background:none;color:#c4d3eb;padding:0;cursor:pointer;font:inherit;font-size:.85rem;text-decoration:underline}
+</style>

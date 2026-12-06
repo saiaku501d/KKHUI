@@ -1,0 +1,40 @@
+---
+import { dateKindLabels } from '../lib/game-dates';
+import type { GameDates as DatesType } from '../lib/game-dates';
+
+interface Props { dates?: DatesType | null; }
+const { dates } = Astro.props;
+const items = [
+  { title: 'Перші відомості', data: dates?.firstKnown },
+  { title: 'Остання підтверджена активність', data: dates?.lastActivity },
+  { title: 'Релізний рубіж', data: dates?.releaseMilestone },
+].filter(item => Boolean(item.data));
+---
+
+{items.length > 0 && (
+  <section class="game-dates">
+    <h2>Хронологія гри</h2>
+    <dl>
+      {items.map(item => (
+        <div class="date-row">
+          <dt>{item.title}</dt>
+          <dd>
+            <time>{item.data!.date}</time>
+            <span class="kind">{dateKindLabels[item.data!.kind] ?? item.data!.kind}</span>
+            {item.data!.sourceUrl && <a href={item.data!.sourceUrl} target="_blank" rel="noopener noreferrer">Джерело</a>}
+          </dd>
+        </div>
+      ))}
+    </dl>
+    <p class="explanation">Остання зафіксована активність не означає автоматично, що розробка триває зараз.</p>
+  </section>
+)}
+
+<style>
+  .game-dates{border:1px solid #303744;background:#1b2029;border-radius:12px;padding:20px;min-width:0}
+  h2{margin:0 0 16px;font-size:1.13rem;color:#f1f3f8}
+  dl{display:grid;gap:0;margin:0}.date-row{display:grid;grid-template-columns:minmax(140px,.9fr) minmax(0,1.6fr);gap:14px;padding:12px 0;border-bottom:1px solid #ffffff16}.date-row:first-child{padding-top:0}.date-row:last-child{border:0;padding-bottom:0}
+  dt{color:#a8b4c7;font-size:.86rem}dd{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin:0;min-width:0;font-size:.88rem;color:#f2f5fb}time{font-weight:750}.kind{color:#abb7c8}a{color:#acc1fc;font-size:.78rem}
+  .explanation{color:#99a5b8;font-size:.78rem;line-height:1.5;margin:15px 0 0}
+  @media(max-width:550px){.date-row{grid-template-columns:1fr;gap:4px}}
+</style>

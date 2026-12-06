@@ -1,0 +1,557 @@
+import { createServer } from "node:http";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
+import { randomBytes } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { isAllowedDeveloperAvatar } from "./avatar-url.mjs";
+import {
+  renderGameEditor, saveGameFromForm, renderNewGame, createGameFromForm,
+} from "./game-editor.mjs";
+import {
+  renderDeveloperEditor, renderNewDeveloper, saveDeveloperFromForm, createDeveloperFromForm,
+} from "./developer-editor.mjs";
+import { renderParticipationEditor, saveParticipationFromForm } from "./participation-editor.mjs";
+import { decideCatalogEdit, editableFields, proposalInput } from "./catalog-edits.mjs";
+import { DATE_TYPES } from "./game-dates.mjs";
+import { availabilityLabels, releaseLabels } from "../src/lib/labels.ts";
+import {
+  confirmLocalizations, renderLocalizationReview, renderWarningClaims, renderWarningStandards, saveWarningClaim, saveWarningStandard,
+} from "./warning-claims-editor.mjs";
+
+const run = promisify(execFile);
+const root = fileURLToPath(new URL("../", import.meta.url));
+const queueScript = join(root, "scripts", "review-queue.mjs");
+const gameEditorUiScript = join(root, "scripts", "game-editor-ui.js");
+const developerEditorUiScript = join(root, "scripts", "developer-editor-ui.js");
+const formDraftScript = join(root, "scripts", "form-drafts.js");
+const linkEditorScript = join(root, "scripts", "link-editor-ui.js");
+const browserScripts = {
+  "/admin/link-editor.js": linkEditorScript,
+  "/admin/source-descriptions.js": join(root, "scripts", "source-descriptions-ui.js"),
+  "/admin/language-detect.js": join(root, "scripts", "language-detect.js"),
+};
+const warningClaimsUiScript = join(root, "scripts", "warning-claims-ui.js");
+const queueFile = join(root, "data", "review", "unified-queue.json");
+const avatarTypes = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", gif: "image/gif" };
+const HOST = "127.0.0.1";
+const PORT = 4311;
+const BASE = `http://${HOST}:${PORT}`;
+const csrfToken = randomBytes(32).toString("hex");
+
+const states = {
+  needs_review: "Потребує перевірки",
+  changed: "Перевірити повторно",
+  accepted: "Прийнято",
+  rejected: "Відхилено",
+  observed: "Спостереження",
+};
+const origins = {
+  catalog_editor: "Форма редактора",
+  catalog_steam: "Steam · Правка",
+  catalog_itch: "itch.io · Правка",
+  steam_localization: "Steam · Локалізація",
+  steam_history: "Steam · Історія",
+  community: "Спільнота",
+};
+
+const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+})[c]);
+
+function sourceHref(value) {
+  try {
+    const u = new URL(value);
+    return u.protocol === "https:" || u.protocol === "http:" ? u.href : null;
+  } catch { return null; }
+}
+
+function pretty(value) {
+  if (value === undefined) return "—";
+  if (typeof value === "string") return value;
+  return JSON.stringify(value, null, 2);
+}
+function historyValue(field,value) {
+  if (field === "isEarlyAccess" && typeof value === "boolean") {
+    return value ? "Є позначка раннього доступу" : "Позначки раннього доступу немає";
+  }
+  return pretty(value);
+}
+function itemStatus(item) {
+  return item.status === "accepted" ? (item.edit ? "Застосовано" : "Переглянуто") : states[item.status];
+}
+
+function proposalOptions(options, selected) {
+  return Object.entries(options).map(([value,label]) =>
+    `<option value="${escapeHtml(value)}"${value === selected ? " selected" : ""}>${escapeHtml(label)}</option>`).join("");
+}
+
+function proposalEditor(edit,change,index) {
+  const value = proposalInput(change);
+  const id = `change-${index}`;
+  const name = `change.${index}`;
+  const label = `<label for="${id}">Запропоноване значення</label>`;
+  const options = change.field.startsWith("localization.") ? availabilityLabels
+    : change.field === "releaseStatus" ? releaseLabels : null;
+  if (options) return `${label}<select id="${id}" name="${name}">${proposalOptions(options,value)}</select>`;
+  if (change.field.startsWith("dates.")) {
+    const slot = change.field.split(".")[1];
+    const {date,kind,sourceUrl} = change.after ?? {};
+    return `<label for="${id}">Дата</label><input id="${id}" name="${name}.date" value="${escapeHtml(date)}" placeholder="YYYY-MM-DD" maxlength="10">
+      <label>Подія<select name="${name}.kind">${proposalOptions({"":"—",...DATE_TYPES[slot]},kind)}</select></label>
+      <label>Джерело<input type="url" name="${name}.sourceUrl" value="${escapeHtml(sourceUrl)}"></label>`;
+  }
+  if (edit.kind === "steamDescription") {
+    return `${label}<textarea id="${id}" name="${name}.text" rows="5">${escapeHtml(change.after?.shortDescription)}</textarea>
+      <label>Мова<select name="${name}.language">${proposalOptions({uk:"Українська",en:"Англійська"},change.after?.language)}</select></label>`;
+  }
+  return `${label}<textarea id="${id}" name="${name}" rows="${value.includes("\n") ? 6 : 2}">${escapeHtml(value)}</textarea>`;
+}
+
+function short(value, n = 100) {
+  const s = String(value ?? "");
+  return s.length > n ? s.slice(0, n) + "…" : s;
+}
+
+async function cli(...args) {
+  try {
+    return await run(process.execPath, [queueScript, ...args], {
+      cwd: root, windowsHide: true, timeout: 30000, maxBuffer: 2 * 1024 * 1024,
+    });
+  } catch (error) {
+    throw new Error(String(error.stderr || error.message).trim());
+  }
+}
+
+async function queueItems() {
+  await cli("build");
+  const queue = JSON.parse(await readFile(queueFile, "utf8"));
+  if (!Array.isArray(queue.items)) throw new Error("У unified-queue.json немає масиву items");
+  return queue.items;
+}
+
+// Серіалізуємо операції: одночасні запити не конфліктують з файлами рішень.
+let taskChain = Promise.resolve();
+function serialize(task) {
+  const result = taskChain.then(task);
+  taskChain = result.catch(() => {});
+  return result;
+}
+
+function respond(res, code, body, type = "text/html; charset=utf-8") {
+  res.writeHead(code, {
+    "Content-Type": type,
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "no-referrer",
+    // Зображення: локальні аватари панелі та дозволені зовнішні аватари розробників.
+    "Content-Security-Policy": "default-src 'none'; img-src 'self' https://i.postimg.cc; style-src 'unsafe-inline'; script-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+  });
+  res.end(body);
+}
+
+function redirect(res, id, notice) {
+  const query = new URLSearchParams({ status: "all", id, notice });
+  res.writeHead(303, { Location: `/?${query}`, "Cache-Control": "no-store" });
+  res.end();
+}
+
+function redirectEditor(res, outcome, path, anchor = "") {
+  if (outcome.proposalId) return redirect(res,outcome.proposalId,"submitted");
+  const query = new URLSearchParams({id:outcome.id,notice:outcome.notice});
+  res.writeHead(303,{Location:`${path}?${query}${anchor}`,"Cache-Control":"no-store"});
+  res.end();
+}
+
+const styles = `
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark;background:#0e1119;color:#eff2f8}
+*{box-sizing:border-box}body{margin:0}a{color:#aabcf8;text-decoration:none}a:hover{text-decoration:underline}
+header{padding:23px max(20px,calc((100vw - 1360px)/2));border-bottom:1px solid #2e3542;background:#151a24}
+header h1{font-size:1.55rem;margin:0 0 5px}header p{margin:0;color:#aab4c5;font-size:.9rem}
+main{max-width:1400px;margin:auto;padding:20px;display:grid;grid-template-columns:minmax(330px, 0.94fr) minmax(400px,1.15fr);gap:18px;align-items:start}
+.panel{border:1px solid #303948;border-radius:12px;background:#1b202b;min-width:0;overflow:hidden}
+.panel-title{padding:17px 18px;border-bottom:1px solid #303948;font-size:1.12rem;font-weight:650;margin:0}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:15px}
+.filters input{grid-column:1/-1}input,select,textarea{width:100%;border:1px solid #485162;background:#101722;border-radius:7px;color:#eff2f8;padding:10px;font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid #8098de}textarea{min-height:78px;resize:vertical}
+button,.button{border:0;border-radius:7px;padding:10px 14px;font:inherit;cursor:pointer;background:#566fb9;color:white}
+button:hover{filter:brightness(1.12)}.secondary{background:#384253}.danger{background:#793f4c}.muted{color:#a8b3c5}
+.filters button{grid-column:1/-1}.list{max-height:64vh;overflow:auto}.item{display:block;padding:14px 18px;border-top:1px solid #303948;color:#ecf0f6}
+.item:hover{text-decoration:none;background:#262e3d}.item.selected{background:#2b3550;box-shadow:inset 3px 0 #90a9fa}
+.item-title{font-size:.93rem;font-weight:600;margin:5px 0}.mini{font-size:.76rem;color:#acb8c9}
+.tag{display:inline-block;padding:3px 7px;border-radius:5px;font-size:.72rem;background:#353d4c;color:#dfe6f4}
+.tag.needs_review{background:#3d3a2e;color:#f3d78b}.tag.changed{background:#4e3541;color:#ffbfce}
+.tag.accepted{background:#273e38;color:#adddca}.tag.rejected{background:#393941;color:#c2c2cc}
+.details{padding:20px}.details h2{font-size:1.38rem;margin:3px 0 12px}.details h3{font-size:1rem;margin:24px 0 10px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 12px;color:#a8b3c5;font-size:.82rem;margin:12px 0}
+.summary{line-height:1.6;color:#d5dcea;overflow-wrap:anywhere}.actions{border-top:1px solid #354050;margin-top:22px;padding-top:19px}
+.actions .buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}.compare div{padding:12px;background:#131925;border:1px solid #333e4e;border-radius:8px;min-width:0}
+.compare strong{display:block;color:#adbad0;font-size:.78rem;margin-bottom:8px}.compare pre,.raw pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:inherit;font-size:.9rem}
+.changes{width:100%;border-collapse:collapse;font-size:.88rem}.changes th,.changes td{padding:10px;border-bottom:1px solid #354050;text-align:left;vertical-align:top}
+.changes td{overflow-wrap:anywhere;max-width:250px}.raw{margin-top:23px}.raw summary{cursor:pointer;color:#aabcf8}.raw pre{font-size:.78rem;max-height:320px;overflow:auto;padding:12px;margin-top:10px;background:#0f141d;border-radius:7px}
+.proposal-values{display:grid;gap:15px;margin:15px 0}.proposal-values fieldset{min-width:0;border:1px solid #38465a;border-radius:8px;padding:10px}
+.proposal-values textarea{min-height:46px}.proposal-values .compare div{min-width:0}
+.proposal-values .compare label{display:block;margin-bottom:7px}.proposal-values pre{max-height:260px;overflow:auto}
+.notice{margin:14px 0;padding:11px;border:1px solid #566e9c;border-radius:8px;background:#28364c}.empty{padding:20px;color:#aab4c5}
+.status-counts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 15px}.status-counts span{color:#b7c3d6;font-size:.85rem}
+@media(max-width:880px){main{grid-template-columns:1fr}.list{max-height:350px}.compare{grid-template-columns:1fr}}
+`;
+
+function urlFor(itemId, search) {
+  const q = new URLSearchParams(search);
+  q.set("id", itemId);
+  q.delete("notice");
+  return `/?${q.toString()}`;
+}
+
+function detailHtml(item) {
+  if (!item) return `<div class="empty">Вибери запис із черги.</div>`;
+  const d = item.details ?? {};
+  const rawLink = sourceHref(item.sourceUrl);
+  const link = rawLink ? `<a href="${escapeHtml(rawLink)}" target="_blank" rel="noopener noreferrer">Відкрити джерело</a>` : "";
+  const editLink = item.gameId ? `<p><a href="/game-editor?id=${encodeURIComponent(item.gameId)}">Редагувати картку гри</a></p>` : "";
+  const developerLink = item.developerId ? `<p><a href="/developer-editor?id=${encodeURIComponent(item.developerId)}">Редагувати розробника</a></p>` : "";
+  if (item.edit) return proposalDetail(item,link,item.edit.create && item.status !== "accepted" ? "" : editLink+developerLink);
+  let compare = "";
+  if (item.origin === "steam_localization") {
+    compare = `<h3>Порівняння локалізації</h3><div class="compare">
+      <div><strong>Каталог</strong><pre>${escapeHtml(pretty(d.currentValue))}</pre></div>
+      <div><strong>Steam</strong><pre>${escapeHtml(pretty(d.observedValue))}</pre></div>
+    </div><p class="mini">Наявність мови у Steam не встановлює дату появи локалізації.</p>`;
+  } else if (item.origin === "steam_history") {
+    const fields = Array.isArray(d.fields) ? d.fields : [];
+    compare = `<h3>Виявлені зміни</h3>${fields.length ? `<table class="changes"><thead><tr><th>Поле</th><th>Було</th><th>Стало</th></tr></thead><tbody>${fields.map(f => `<tr>
+      <td>${escapeHtml(f.label ?? f.field)}</td><td>${escapeHtml(short(historyValue(f.field,f.before), 280))}</td>
+      <td>${escapeHtml(short(historyValue(f.field,f.after), 280))}</td></tr>`).join("")}</tbody></table>` : `<p class="muted">Змінені поля не деталізовані.</p>`}`;
+    if (Array.isArray(d.otherChangedFields) && d.otherChangedFields.length) {
+      compare += `<p class="mini">Інші поля: ${escapeHtml(d.otherChangedFields.join(", "))}</p>`;
+    }
+  } else if (item.origin === "community") {
+    compare = `<h3>Повідомлення</h3><p class="summary">${escapeHtml(d.message ?? item.summary)}</p>`;
+    if (Array.isArray(d.sourceUrls)) {
+      compare += d.sourceUrls.map(u => {
+        const href = sourceHref(u);
+        return href ? `<p><a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(short(u, 120))}</a></p>` : "";
+      }).join("");
+    }
+  }
+  return `<div class="details">
+    <span class="tag ${escapeHtml(item.status)}">${escapeHtml(itemStatus(item))}</span>
+    <h2>${escapeHtml(item.title)}</h2>
+    <div class="meta"><span>${escapeHtml(origins[item.origin] ?? item.origin)}</span>
+      <span>Гра: ${escapeHtml(item.gameId ?? "—")}</span>
+      <span>Розробник: ${escapeHtml(item.developerId ?? "—")}</span>
+      <span>${escapeHtml(item.observedAt ?? "")}</span></div>
+    <p class="summary">${escapeHtml(item.summary)}</p>${link ? `<p>${link}</p>` : ""}
+    ${editLink}${developerLink}
+    ${compare}
+    ${item.status === "observed" ? "" : `<form class="actions" method="post" action="/decision">
+      <h3>Редакторське рішення</h3>
+      <p class="mini">Для зміни полів каталогу подай правку через форму гри або розробника.</p>
+      <input type="hidden" name="token" value="${csrfToken}">
+      <input type="hidden" name="id" value="${escapeHtml(item.id)}">
+      <input type="hidden" name="fingerprint" value="${escapeHtml(item.fingerprint)}">
+      <label for="note">Примітка (необов'язково)</label>
+      <textarea id="note" name="note" maxlength="500" placeholder="Причина рішення або що потрібно перевірити"></textarea>
+      <div class="buttons">
+        <button type="submit" name="action" value="accept">Позначити переглянутим</button>
+        <button type="submit" class="danger" name="action" value="reject">Відхилити</button>
+        <button type="submit" class="secondary" name="action" value="reset">Скинути рішення</button>
+      </div>
+    </form>`}
+    <details class="raw"><summary>Технічні дані запису</summary><pre>${escapeHtml(JSON.stringify(d, null, 2))}</pre></details>
+  </div>`;
+}
+
+function proposalDetail(item, link, editLink) {
+  const {edit} = item;
+  const applied = item.status === "accepted";
+  const values = (item.appliedChanges ?? edit.changes).map((change,index) => {
+    const value = proposalInput(change);
+    const field = editableFields[edit.kind][change.field];
+    return `<fieldset><legend>${escapeHtml(field)}</legend><div class="compare"><div><strong>У каталозі до правки</strong><pre>${escapeHtml(pretty(change.before))}</pre></div>
+      <div>${applied || item.applying ? `<strong>${applied ? "Записано" : "Значення для завершення"}</strong><pre>${escapeHtml(value || "—")}</pre>` :
+        proposalEditor(edit,change,index)}</div>
+    </div></fieldset>`;
+  }).join("");
+  const details = `<h2>${escapeHtml(item.title)}</h2><p class="meta">${escapeHtml(origins[item.origin])} · ${escapeHtml(item.observedAt)}</p>
+    ${link ? `<p>${link}</p>` : ""}${editLink}
+    ${item.previousDecision ? '<p class="mini">Попередня черга зберегла рішення окремо. Тут можна перевірити правку та застосувати її.</p>' : ""}
+    ${item.note ? `<p>${escapeHtml(item.note)}</p>` : ""}`;
+  return `<div class="details"><span class="tag ${escapeHtml(item.status)}">${escapeHtml(itemStatus(item))}</span>${details}
+    ${applied ? `<div class="proposal-values">${values}</div>` :
+    `<form class="actions" method="post" action="/decision"><div class="proposal-values">${values}</div>
+      <input type="hidden" name="token" value="${csrfToken}">
+      <input type="hidden" name="id" value="${escapeHtml(item.id)}">
+      <input type="hidden" name="fingerprint" value="${escapeHtml(item.fingerprint)}">
+      <label for="note">Примітка (необов’язково)</label><textarea id="note" name="note" maxlength="500"></textarea>
+      <div class="buttons"><button type="submit" name="action" value="accept">${item.applying ? "Завершити застосування" : "Прийняти й застосувати"}</button>
+      ${item.applying ? "" : '<button class="danger" type="submit" name="action" value="reject">Відхилити</button><button class="secondary" type="submit" name="action" value="reset">Скинути рішення</button>'}</div>
+    </form>`}</div>`;
+}
+
+function page(items, url) {
+  const source = url.searchParams.get("source") ?? "all";
+  const status = url.searchParams.get("status") ?? "pending";
+  const mode = source === "steam_history" && status === "pending" ? "observed" : status;
+  const search = (url.searchParams.get("q") ?? "").slice(0, 150);
+  const id = url.searchParams.get("id");
+  const notice = url.searchParams.get("notice");
+  const filtered = items.filter(item => {
+    if (mode === "pending" && !["needs_review", "changed"].includes(item.status)) return false;
+    if (mode !== "pending" && mode !== "all" && item.status !== mode) return false;
+    if (source !== "all" && item.origin !== source) return false;
+    const haystack = `${item.title} ${item.summary} ${item.id} ${item.gameId ?? ""}`.toLowerCase();
+    return haystack.includes(search.toLowerCase());
+  });
+  const selected = items.find(item => item.id === id) ?? filtered[0] ?? null;
+  const label = {
+    submitted: "Правку подано на перевірку.", applied: "Правку застосовано до каталогу.",
+    accepted: "Позначено переглянутим.", rejected: "Рішення збережено: відхилено.",
+    reset: "Рішення скинуто.", stale: "Дані змінилися після відкриття. Перевір запис і повтори дію.",
+  }[notice];
+  const options = (values, selectedValue) => values.map(([value, label]) =>
+    `<option value="${escapeHtml(value)}" ${value === selectedValue ? "selected" : ""}>${escapeHtml(label)}</option>`).join("");
+  const list = filtered.slice(0, 200).map(item => `<a class="item ${selected?.id === item.id ? "selected" : ""}" href="${escapeHtml(urlFor(item.id, url.searchParams))}">
+    <span class="tag ${escapeHtml(item.status)}">${escapeHtml(itemStatus(item))}</span>
+    <div class="item-title">${escapeHtml(item.title)}</div>
+    <div class="mini">${escapeHtml(origins[item.origin] ?? item.origin)} · ${escapeHtml(item.summary)}</div>
+  </a>`).join("");
+  const edit = selected?.edit;
+  const draft = notice === "submitted" && edit?.origin === "editor" && ["game","developer"].includes(edit.kind)
+    ? `data-submitted-draft="/${edit.kind}-editor/${edit.create ? "create" : "save"}:${escapeHtml(edit.create ? "new" : edit.recordId)}"` : "";
+  return `<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Редакторська панель · Локальний каталог</title><style>${styles}</style></head><body>
+    <header><h1>Редакторська черга</h1><p>Локальна панель · тільки цей комп'ютер · жодної автоматичної публікації · <a href="/game-editor">Ігри</a> · <a href="/game-editor/new">+ Нова гра</a> · <a href="/developer-editor">Розробники</a> · <a href="/developer-editor/new">+ Новий розробник</a> · <a href="/participation">Учасники та команди</a> · <a href="/warning-claims">Твердження</a> · <a href="/localization-review">Перевірка мов</a> · <a href="/?source=steam_history">Історія Steam</a></p></header>
+    <main><section class="panel"><h2 class="panel-title">Записи (${filtered.length}${filtered.length > 200 ? ", показано 200" : ""})</h2>
+      <form class="filters" method="get" action="/">
+        <input name="q" type="search" placeholder="Пошук за грою, ID, описом" value="${escapeHtml(search)}">
+        <select name="status" aria-label="Статус">${options([["pending","Потребують уваги"],["all","Усі"],...Object.entries(states)],mode)}</select>
+        <select name="source" aria-label="Джерело">${options([["all","Усі джерела"],...Object.entries(origins)],source)}</select>
+        <button type="submit">Застосувати фільтри</button>
+      </form>
+      <div class="list">${list || `<p class="empty">Записів за фільтром немає.</p>`}</div>
+    </section><section class="panel"><h2 class="panel-title">${selected?.status === "observed" ? "Історія Steam" : "Перегляд і рішення"}</h2>
+      ${label ? `<div class="notice" ${draft}>${escapeHtml(label)}</div>` : ""}
+      ${detailHtml(selected)}
+    </section></main>${draft ? '<script src="/admin/form-drafts.js" defer></script>' : ""}</body></html>`;
+}
+
+async function bodyText(req, maxBytes = 8192) {
+  let total = 0;
+  const parts = [];
+  for await (const chunk of req) {
+    total += chunk.length;
+    if (total > maxBytes) throw new Error("Завелике повідомлення");
+    parts.push(chunk);
+  }
+  return Buffer.concat(parts).toString("utf8");
+}
+
+// Приймаємо звичайні форми локальної панелі з CSRF-токеном.
+// Не вимагаємо обов'язкового Origin, бо він може бути відсутній.
+function isAllowedFormRequest(req) {
+  const contentType = String(req.headers["content-type"] ?? "")
+    .split(";")[0].trim().toLowerCase();
+  const origin = req.headers.origin;
+  const fetchSite = req.headers["sec-fetch-site"];
+  if (contentType !== "application/x-www-form-urlencoded") return false;
+  if (fetchSite && fetchSite !== "same-origin") return false;
+  if (!origin || origin === BASE) return true;
+  return origin === "null" && fetchSite === "same-origin";
+}
+
+const server = createServer(async (req, res) => {
+  if (req.headers.host !== `${HOST}:${PORT}`) {
+    respond(res, 403, "Доступ заборонено", "text/plain; charset=utf-8");
+    return;
+  }
+  try {
+    const url = new URL(req.url ?? "/", BASE);
+    if (req.method === "GET" && url.pathname === "/") {
+      const items = await serialize(queueItems);
+      respond(res, 200, page(items, url));
+    } else if (req.method === "GET" && url.pathname === "/warning-claims") {
+      respond(res, 200, await serialize(() => renderWarningClaims(url, csrfToken, styles)));
+    } else if (req.method === "GET" && url.pathname === "/warning-standards") {
+      respond(res, 200, await serialize(() => renderWarningStandards(url, csrfToken, styles)));
+    } else if (req.method === "GET" && url.pathname === "/localization-review") {
+      respond(res, 200, await serialize(() => renderLocalizationReview(url, csrfToken, styles)));
+    } else if (req.method === "GET" && url.pathname === "/warning-claims/ui.js") {
+      respond(res, 200, await readFile(warningClaimsUiScript, "utf8"), "application/javascript; charset=utf-8");
+    } else if (req.method === "POST" && ["/warning-claims/save", "/warning-standards/save", "/localization-review/confirm"].includes(url.pathname)) {
+      if (!isAllowedFormRequest(req)) {
+        respond(res, 403, "Неприпустимий запит", "text/plain; charset=utf-8");
+        return;
+      }
+      const form = new URLSearchParams(await bodyText(req, 64 * 1024));
+      if (form.getAll("token").length !== 1 || form.get("token") !== csrfToken) {
+        respond(res, 403, "Невірний захисний токен", "text/plain; charset=utf-8");
+        return;
+      }
+      const save = {
+        "/warning-claims/save": saveWarningClaim,
+        "/warning-standards/save": saveWarningStandard,
+        "/localization-review/confirm": confirmLocalizations,
+      }[url.pathname];
+      const location = await serialize(() => save(form));
+      res.writeHead(303, {Location: location, "Cache-Control": "no-store"});
+      res.end();
+    } else if (req.method === "GET" && url.pathname === "/participation") {
+      const html = await serialize(() => renderParticipationEditor(
+        csrfToken, url.searchParams.get("notice") ?? ""
+      ));
+      respond(res, 200, html);
+    } else if (req.method === "POST" && url.pathname === "/participation/save") {
+      if (!isAllowedFormRequest(req)) {
+        respond(res, 403, "Неприпустимий запит", "text/plain; charset=utf-8");
+        return;
+      }
+      const form = new URLSearchParams(await bodyText(req, 64 * 1024));
+      if (form.getAll("token").length !== 1 || form.get("token") !== csrfToken) {
+        respond(res, 403, "Невірний захисний токен", "text/plain; charset=utf-8");
+        return;
+      }
+      const outcome = await serialize(() => saveParticipationFromForm(form));
+      res.writeHead(303, {
+        Location: `/participation?${new URLSearchParams({notice: outcome.notice})}`,
+        "Cache-Control": "no-store",
+      });
+      res.end();
+    } else if (req.method === "GET" && Object.hasOwn(browserScripts, url.pathname)) {
+      respond(res, 200, await readFile(browserScripts[url.pathname], "utf8"), "application/javascript; charset=utf-8");
+    } else if (req.method === "GET" && url.pathname === "/admin/form-drafts.js") {
+      const javascript = await readFile(formDraftScript, "utf8");
+      respond(res, 200, javascript, "application/javascript; charset=utf-8");
+    } else if (req.method === "GET" && url.pathname.startsWith("/avatars/") && isAllowedDeveloperAvatar(url.pathname)) {
+      // Локальні аватари з public/avatars, щоб превʼю в редакторі збігалося з сайтом.
+      const type = avatarTypes[url.pathname.split(".").pop().toLowerCase()];
+      try {
+        const image = await readFile(join(root, "public", url.pathname));
+        res.writeHead(200, { "Content-Type": type, "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" });
+        res.end(image);
+      } catch (error) {
+        if (error.code !== "ENOENT") throw error;
+        respond(res, 404, "Аватар не знайдено.", "text/plain; charset=utf-8");
+      }
+    } else if (req.method === "GET" && url.pathname === "/developer-editor/ui.js") {
+      const javascript = await readFile(developerEditorUiScript, "utf8");
+      respond(res, 200, javascript, "application/javascript; charset=utf-8");
+    } else if (req.method === "GET" && url.pathname === "/developer-editor/new") {
+      const html = await serialize(() => renderNewDeveloper(csrfToken));
+      respond(res, 200, html);
+    } else if (req.method === "POST" && url.pathname === "/developer-editor/create") {
+      if (!isAllowedFormRequest(req)) {
+        respond(res, 403, "Неприпустимий запит", "text/plain; charset=utf-8");
+        return;
+      }
+      const form = new URLSearchParams(await bodyText(req, 128 * 1024));
+      if (form.getAll("token").length !== 1 || form.get("token") !== csrfToken) {
+        respond(res, 403, "Невірний захисний токен", "text/plain; charset=utf-8");
+        return;
+      }
+      const outcome = await serialize(() => createDeveloperFromForm(form));
+      redirectEditor(res,outcome,"/developer-editor");
+    } else if (req.method === "GET" && url.pathname === "/developer-editor") {
+      const html = await serialize(() => renderDeveloperEditor(
+        url.searchParams.get("id") ?? "", csrfToken, url.searchParams.get("notice") ?? ""
+      ));
+      respond(res, 200, html);
+    } else if (req.method === "POST" && url.pathname === "/developer-editor/save") {
+      if (!isAllowedFormRequest(req)) {
+        respond(res, 403, "Неприпустимий запит", "text/plain; charset=utf-8");
+        return;
+      }
+      const form = new URLSearchParams(await bodyText(req, 128 * 1024));
+      if (form.getAll("token").length !== 1 || form.get("token") !== csrfToken) {
+        respond(res, 403, "Невірний захисний токен", "text/plain; charset=utf-8");
+        return;
+      }
+      const outcome = await serialize(() => saveDeveloperFromForm(form));
+      redirectEditor(res,outcome,"/developer-editor");
+    } else if (req.method === "GET" && url.pathname === "/game-editor/ui.js") {
+      const javascript = await readFile(gameEditorUiScript, "utf8");
+      respond(res, 200, javascript, "application/javascript; charset=utf-8");
+    } else if (req.method === "GET" && url.pathname === "/game-editor/new") {
+      const html = await serialize(() => renderNewGame(csrfToken));
+      respond(res, 200, html);
+    } else if (req.method === "POST" && url.pathname === "/game-editor/create") {
+      if (!isAllowedFormRequest(req)) {
+        respond(res, 403, "Неприпустимий запит", "text/plain; charset=utf-8");
+        return;
+      }
+      const form = new URLSearchParams(await bodyText(req, 128 * 1024));
+      if (form.getAll("token").length !== 1 || form.get("token") !== csrfToken) {
+        respond(res, 403, "Невірний захисний токен", "text/plain; charset=utf-8");
+        return;
+      }
+      const outcome = await serialize(() => createGameFromForm(form));
+      redirectEditor(res,outcome,"/game-editor");
+    } else if (req.method === "GET" && url.pathname === "/game-editor") {
+      const html = await serialize(() => renderGameEditor(
+        url.searchParams.get("id") ?? "", csrfToken, url.searchParams.get("notice") ?? ""
+      ));
+      respond(res, 200, html);
+    } else if (req.method === "POST" && url.pathname === "/game-editor/save") {
+      if (!isAllowedFormRequest(req)) {
+        respond(res, 403, "Неприпустимий запит", "text/plain; charset=utf-8");
+        return;
+      }
+      const form = new URLSearchParams(await bodyText(req, 128 * 1024));
+      if (form.getAll("token").length !== 1 || form.get("token") !== csrfToken) {
+        respond(res, 403, "Невірний захисний токен", "text/plain; charset=utf-8");
+        return;
+      }
+      const outcome = await serialize(() => saveGameFromForm(form));
+      redirectEditor(res,outcome,"/game-editor");
+    } else if (req.method === "POST" && url.pathname === "/decision") {
+      if (!isAllowedFormRequest(req)) {
+        respond(res, 403, "Неприпустимий запит", "text/plain; charset=utf-8");
+        return;
+      }
+      const form = new URLSearchParams(await bodyText(req, 256 * 1024));
+      if (form.get("token") !== csrfToken) {
+        respond(res, 403, "Невірний захисний токен", "text/plain; charset=utf-8");
+        return;
+      }
+      const id = form.get("id") ?? "";
+      const action = form.get("action") ?? "";
+      const fingerprint = form.get("fingerprint") ?? "";
+      const note = (form.get("note") ?? "").trim();
+      if (!id || !["accept", "reject", "reset"].includes(action) || note.length > 500) {
+        respond(res, 400, "Некоректні поля", "text/plain; charset=utf-8");
+        return;
+      }
+      const result = await serialize(async () => {
+        const items = await queueItems();
+        const item = items.find(entry => entry.id === id);
+        if (!item || item.fingerprint !== fingerprint) return "stale";
+        if (item.status === "observed") throw Object.assign(new Error("Історію Steam можна переглядати як довідку."),{status:409});
+        if (item.edit) return decideCatalogEdit(item.edit,action,note,form);
+        await cli(action, id, ...(action !== "reset" && note ? [note] : []));
+        return action === "accept" ? "accepted" : action === "reject" ? "rejected" : "reset";
+      });
+      redirect(res, id, result);
+    } else {
+      respond(res, 404, "Сторінки немає", "text/plain; charset=utf-8");
+    }
+  } catch (error) {
+    console.error(error);
+    respond(res, error.status ?? 500, `<h1>Помилка редакторської панелі</h1>
+      <pre>${escapeHtml(error.message)}</pre>
+      <p>Якщо ти редагував картку, повернися назад у браузері, щоб не втратити заповнені поля.</p>
+      <p><a href="/game-editor">До списку ігор</a> · <a href="/">До черги</a></p>`);
+  }
+});
+
+server.on("error", (error) => {
+  console.error(`Не вдалося запустити панель: ${error.message}`);
+  process.exitCode = 1;
+});
+server.listen(PORT, HOST, () => {
+  console.log(`Редакторська панель: ${BASE}`);
+  console.log("Зупинка: Ctrl+C. Панель доступна лише з цього комп'ютера.");
+});

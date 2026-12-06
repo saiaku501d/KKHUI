@@ -1,0 +1,338 @@
+---
+import games from '../data/games.json';
+import developers from '../data/developers.json';
+import GameCard from './GameCard.astro';
+import { releaseLabels } from '../lib/labels';
+import { getAvailableTagDefinitions, getGameTagIds, getGameDisplayTags } from '../lib/catalog-tags';
+import { catalogWarnings } from '../lib/catalog-warnings';
+import { getUkrainianLocalization } from '../lib/warning-scores';
+import { compareCatalogCards, defaultCatalogSort } from '../lib/catalog-sort';
+import { platformKey, platformName, sortLinks } from '../lib/platforms';
+
+type CatalogGame = {
+  id: string; slug: string; title: string; originalTitle: string;
+  genres: string[]; releaseStatus: string; developerIds: string[];
+  engine?: string | null; year: number | null;
+  localization?: { uk?: string };
+  links?: { platform?: string; roles?: string[]; public?: boolean }[];
+  dates?: {releaseMilestone?: {date:string;kind:string}|null}|null;
+  updatedAt?: string; createdAt?: string;
+};
+// JSON-імпорт TS іноді визначає порожні масиви як never[].
+// Структуру JSON окремо перевіряє npm run validate:data.
+const catalogGames = games as unknown as CatalogGame[];
+const developerMap = new Map(developers.map(d => [d.id, d.name]));
+
+// Магазин/майданчик визначаємо за ПУБЛІЧНИМ distribution-посиланням,
+// не за наявністю Steam AppID і не за посиланнями підтримки/спільноти.
+function getStores(game: CatalogGame): string[] {
+  const codes = (game.links ?? [])
+    .filter(link => link.public !== false && (link.roles ?? []).includes('distribution'))
+    .map(link => platformKey(link.platform))
+    .filter(Boolean);
+  return [...new Set(codes)];
+}
+// Майданчики у фільтрі йдуть у тому самому сталому порядку, що й посилання на сторінках.
+const allStores = sortLinks([...new Set(catalogGames.flatMap(getStores))]
+  .map(code => ({platform: code, roles: ['distribution'], label: platformName(code), url: code})))
+  .map(link => link.platform);
+// «Не вдалося встановити» для читача те саме, що «Не перевірено».
+const ukLabels: Record<string, string> = {
+  available: 'Є',
+  unavailable: 'Немає',
+  not_collected: 'Не перевірено',
+};
+const ukOrder = Object.keys(ukLabels);
+const ukFilterValue = (status: string) => Object.hasOwn(ukLabels, status) ? status : 'not_collected';
+const ukByGame = new Map(catalogGames.map(game => [game.id, ukFilterValue(
+  getUkrainianLocalization(game.localization?.uk, catalogWarnings.byGame.get(game.id)).status,
+)]));
+const allUkStatuses = [...new Set(ukByGame.values())]
+  .sort((a,b) => ukOrder.indexOf(a) - ukOrder.indexOf(b));
+
+const allGenres = [...new Set(catalogGames.flatMap(g => g.genres))].sort((a,b) => a.localeCompare(b,'uk'));
+const allStatuses = [...new Set(catalogGames.map(g => g.releaseStatus))]
+  .sort((a,b) => (releaseLabels[a] ?? a).localeCompare(releaseLabels[b] ?? b, 'uk'));
+const allEngines = [...new Set(catalogGames.map(g => typeof g.engine === 'string' ? g.engine.trim() : '').filter(Boolean))]
+  .sort((a,b) => a.localeCompare(b,'uk'));
+const usedDeveloperIds = new Set(catalogGames.flatMap(g => g.developerIds as string[]));
+const allDevelopers = developers.filter(d => usedDeveloperIds.has(d.id))
+  .sort((a,b) => a.name.localeCompare(b.name,'uk'));
+const allTags = getAvailableTagDefinitions(catalogGames.map(g => g.id)).sort((a,b) => a.label.localeCompare(b.label,'uk'));
+const displayCards = catalogGames.map(game => {
+  const developerNames = game.developerIds.map(id => developerMap.get(id) ?? '');
+  const tagIds = getGameTagIds(game.id);
+  const engine = typeof game.engine === 'string' ? game.engine.trim() : '';
+  const rating = catalogWarnings.byGame.get(game.id);
+  return {
+    game,
+    search: [game.title,game.originalTitle,...developerNames,...game.genres,...getGameDisplayTags(game.id).map(x => x.label),engine].join(' ').toLocaleLowerCase('uk-UA'),
+    name: (game.title || game.originalTitle).toLocaleLowerCase('uk-UA'),
+    updated: game.updatedAt ?? game.createdAt ?? '',
+    year: Number(game.dates?.releaseMilestone?.kind === 'full_release'
+      ? game.dates.releaseMilestone.date.slice(0,4)
+      : (game.releaseStatus === 'released' ? game.year ?? 0 : 0)),
+    negative: rating?.negativePoints ?? 0,
+    balance: rating?.balance ?? 0,
+    genres: JSON.stringify(game.genres),
+    tags: JSON.stringify(tagIds),
+    status: JSON.stringify([game.releaseStatus]),
+    developers: JSON.stringify(game.developerIds),
+    engines: JSON.stringify(engine ? [engine] : []),
+    stores: JSON.stringify(getStores(game)),
+    uk: JSON.stringify([ukByGame.get(game.id) ?? 'not_collected']),
+  };
+}).sort((a,b) => compareCatalogCards(a, b, defaultCatalogSort));
+---
+<main class="catalog-page" id="game-catalog" data-sort-view={defaultCatalogSort}>
+  <header class="catalog-header">
+    <h1>Ігри <span class="title-count" id="catalog-title-count">({catalogGames.length})</span></h1>
+  </header>
+
+  <div class="catalog-layout">
+    <div class="catalog-main">
+      <div class="toolbar">
+        <div class="search-wrap">
+          <label for="catalog-search">Знайти гру</label>
+          <input id="catalog-search" type="search" autocomplete="off" placeholder="Українська або оригінальна назва…" />
+        </div>
+        <div class="sort-wrap">
+          <label for="catalog-sort">Сортування</label>
+          <select id="catalog-sort">
+            <option value="warning">Спочатку без застережень</option>
+            <option value="balance">За балансом балів</option>
+            <option value="updated">За оновленням запису</option>
+            <option value="title">За назвою</option>
+            <option value="year">За підтвердженим роком виходу</option>
+          </select>
+        </div>
+        <button id="catalog-mobile-filters" class="mobile-filters" type="button" aria-expanded="false" aria-controls="catalog-facets">Фільтри</button>
+      </div>
+      <div class="selected-bar" id="catalog-selected-bar" hidden>
+        <div id="catalog-selected-chips" class="selected-chips"></div>
+        <button id="catalog-clear" class="clear-button" type="button">Скинути</button>
+      </div>
+      <p class="result-count" id="catalog-result-count" aria-live="polite">Знайдено: {catalogGames.length}</p>
+      <div class="game-grid" id="catalog-results">
+        {displayCards.map(card => (
+          <div class="game-item" data-catalog-game
+            data-search={card.search}
+            data-name={card.name}
+            data-updated={card.updated}
+            data-year={card.year}
+            data-negative={card.negative}
+            data-balance={card.balance}
+            data-genre={card.genres}
+            data-tag={card.tags}
+            data-status={card.status}
+            data-developer={card.developers}
+            data-engine={card.engines}
+            data-store={card.stores}
+            data-uk={card.uk}
+          >
+            <GameCard game={card.game as any} showBalance />
+          </div>
+        ))}
+      </div>
+      <p id="catalog-empty" class="empty" hidden>За вибраними умовами ігор не знайдено.</p>
+    </div>
+
+    <aside id="catalog-facets" class="facets" aria-label="Фільтри каталогу">
+      <div class="facets-heading"><h2>Фільтри</h2><span>Кілька значень у кожній групі</span></div>
+      <details open>
+        <summary>Жанри <span>{allGenres.length}</span></summary>
+        <fieldset data-filter-group="genre">
+          <legend class="sr-only">Жанри</legend>
+          {allGenres.map(genre => <label class="option"><input type="checkbox" name="genre" value={genre}/><span>{genre}</span></label>)}
+        </fieldset>
+      </details>
+      {allTags.length > 0 && <details open>
+        <summary>Теги <span>{allTags.length}</span></summary>
+        <fieldset data-filter-group="tag"><legend class="sr-only">Теги</legend>
+          {allTags.map(tag => <label class="option"><input type="checkbox" name="tag" value={tag.id}/><span>{tag.label}</span></label>)}
+        </fieldset>
+      </details>}
+      <details open>
+        <summary>Статус <span>{allStatuses.length}</span></summary>
+        <fieldset data-filter-group="status"><legend class="sr-only">Статус</legend>
+          {allStatuses.map(status => <label class="option"><input type="checkbox" name="status" value={status}/><span>{releaseLabels[status] ?? status}</span></label>)}
+        </fieldset>
+      </details>
+      {allEngines.length > 0 && <details open>
+        <summary>Рушій <span>{allEngines.length}</span></summary>
+        <fieldset data-filter-group="engine"><legend class="sr-only">Рушій</legend>
+          {allEngines.map(engine => <label class="option"><input type="checkbox" name="engine" value={engine}/><span>{engine}</span></label>)}
+        </fieldset>
+      </details>}
+      {allStores.length > 0 && <details>
+        <summary>Майданчики <span>{allStores.length}</span></summary>
+        <fieldset data-filter-group="store"><legend class="sr-only">Майданчики розповсюдження</legend>
+          {allStores.map(store => <label class="option"><input type="checkbox" name="store" value={store}/><span>{platformName(store)}</span></label>)}
+        </fieldset>
+      </details>}
+      <details open>
+        <summary>Українська локалізація <span>{allUkStatuses.length}</span></summary>
+        <fieldset data-filter-group="uk"><legend class="sr-only">Наявність української локалізації</legend>
+          {allUkStatuses.map(status => <label class="option"><input type="checkbox" name="uk" value={status}/><span>{ukLabels[status] ?? status}</span></label>)}
+        </fieldset>
+      </details>
+      <details>
+        <summary>Розробники <span>{allDevelopers.length}</span></summary>
+        <fieldset data-filter-group="developer"><legend class="sr-only">Розробники</legend>
+          {allDevelopers.map(dev => <label class="option"><input type="checkbox" name="developer" value={dev.id}/><span>{dev.name}</span></label>)}
+        </fieldset>
+      </details>
+    </aside>
+  </div>
+</main>
+
+<script>
+  import { compareCatalogCards, defaultCatalogSort, getCatalogSort } from '../lib/catalog-sort';
+
+  const root = document.getElementById('game-catalog');
+  if (root) {
+    const catalogState = root.dataset;
+    const filterNames = ['genre','tag','status','engine','store','uk','developer'] as const;
+    type FilterName = typeof filterNames[number];
+    const facets = root.querySelector<HTMLElement>('#catalog-facets');
+    const inputs = [...root.querySelectorAll<HTMLInputElement>('input[type="checkbox"][name]')];
+    const search = root.querySelector<HTMLInputElement>('#catalog-search')!;
+    const sort = root.querySelector<HTMLSelectElement>('#catalog-sort')!;
+    const container = root.querySelector<HTMLElement>('#catalog-results')!;
+    const cards = [...root.querySelectorAll<HTMLElement>('[data-catalog-game]')];
+    const cardSortValues = new Map(cards.map(card => [card, {
+      name: card.dataset.name ?? '',
+      updated: card.dataset.updated ?? '',
+      year: Number(card.dataset.year),
+      negative: Number(card.dataset.negative),
+      balance: Number(card.dataset.balance),
+    }]));
+    const counter = root.querySelector<HTMLElement>('#catalog-result-count')!;
+    const titleCounter = root.querySelector<HTMLElement>('#catalog-title-count')!;
+    const empty = root.querySelector<HTMLElement>('#catalog-empty')!;
+    const selectedBar = root.querySelector<HTMLElement>('#catalog-selected-bar')!;
+    const selectedChips = root.querySelector<HTMLElement>('#catalog-selected-chips')!;
+    const mobileButton = root.querySelector<HTMLButtonElement>('#catalog-mobile-filters')!;
+    const labels = new Map(inputs.map(input => [input.name + '\0' + input.value, input.nextElementSibling?.textContent?.trim() ?? input.value]));
+    const normalize = (s: string) => s.toLocaleLowerCase('uk-UA').trim();
+    const parseList = (s?: string) => { try { const value = JSON.parse(s ?? '[]'); return Array.isArray(value) ? value.map(String) : []; } catch { return []; } };
+    const data = new Map(cards.map(card => [card, Object.fromEntries(filterNames.map(n => [n, parseList(card.dataset[n])])) as Record<FilterName,string[]>]));
+
+    function selected(): Record<FilterName, string[]> {
+      return Object.fromEntries(filterNames.map(n => [n,inputs.filter(x => x.name === n && x.checked).map(x => x.value)])) as Record<FilterName,string[]>;
+    }
+    function readUrl() {
+      const params = new URLSearchParams(location.search);
+      for (const input of inputs) input.checked = params.getAll(input.name).includes(input.value);
+      // Згорнута група відкривається, якщо в ній уже вибрано фільтр.
+      for (const group of facets?.querySelectorAll<HTMLDetailsElement>('details') ?? []) {
+        if (group.querySelector('input:checked')) group.open = true;
+      }
+      search.value = params.get('q') ?? '';
+      sort.value = getCatalogSort(params.get('sort'));
+      draw(false);
+    }
+    function writeUrl(sel: Record<FilterName,string[]>) {
+      const url = new URL(location.href);
+      for (const name of [...filterNames,'q','sort']) url.searchParams.delete(name);
+      for (const name of filterNames) for (const value of sel[name]) url.searchParams.append(name, value);
+      if (search.value.trim()) url.searchParams.set('q', search.value.trim());
+      if (sort.value !== defaultCatalogSort) url.searchParams.set('sort', sort.value);
+      history.replaceState(null,'',url);
+    }
+    function draw(updateUrl=true) {
+      const sel = selected();
+      const query = normalize(search.value);
+      const mode = getCatalogSort(sort.value);
+      catalogState.sortView = mode;
+      const ordered = [...cards].sort((a,b) => compareCatalogCards(cardSortValues.get(a)!, cardSortValues.get(b)!, mode));
+      container.replaceChildren(...ordered);
+      let count = 0;
+      for (const card of ordered) {
+        const facetsForCard = data.get(card)!;
+        const matchesFilters = filterNames.every(name => !sel[name].length || sel[name].some(val => facetsForCard[name].includes(val)));
+        const matchesSearch = !query || normalize(card.dataset.search ?? '').includes(query);
+        card.hidden = !(matchesFilters && matchesSearch);
+        if (!card.hidden) count++;
+      }
+      counter.textContent = `Знайдено: ${count} із ${cards.length}`;
+      titleCounter.textContent = `(${count})`;
+      empty.hidden = count !== 0;
+      selectedChips.replaceChildren();
+      const chips = filterNames.flatMap(name => sel[name].map(value => ({name,value})));
+      selectedBar.hidden = chips.length === 0 && !search.value.trim();
+      for (const {name,value} of chips) {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'active-chip';
+        chip.textContent = `${labels.get(name + '\0' + value) ?? value} ×`;
+        chip.setAttribute('aria-label',`Прибрати фільтр ${labels.get(name + '\0' + value) ?? value}`);
+        chip.addEventListener('click', () => {
+          const input = inputs.find(x => x.name === name && x.value === value);
+          if (input) input.checked = false;
+          draw();
+        });
+        selectedChips.append(chip);
+      }
+      if (updateUrl) writeUrl(sel);
+    }
+    for (const input of inputs) input.addEventListener('change', () => draw());
+    search.addEventListener('input', () => draw());
+    sort.addEventListener('change', () => draw());
+    root.querySelector('#catalog-clear')?.addEventListener('click', () => {
+      for (const input of inputs) input.checked = false;
+      search.value = '';
+      draw();
+    });
+    mobileButton.addEventListener('click', () => {
+      const open = mobileButton.getAttribute('aria-expanded') !== 'true';
+      mobileButton.setAttribute('aria-expanded',String(open));
+      facets?.classList.toggle('mobile-open',open);
+    });
+    window.addEventListener('popstate', readUrl);
+    readUrl();
+  }
+</script>
+<style>
+  #game-catalog:not([data-sort-view='balance']) :global(.balance-badge[data-balance='0']){display:none}
+  #game-catalog[data-sort-view='balance'] :global(.engine-badge){max-width:calc(100% - 54px)}
+  :global(body){background:#111318;color:#f1f3f8}
+  .catalog-page{box-sizing:border-box;max-width:1420px;margin:0 auto;padding:16px 24px 40px;min-width:0}
+  .catalog-header{margin:0 0 12px}
+  .catalog-header h1{font-size:clamp(1.5rem,2.4vw,2rem);margin:0}
+  .title-count{color:#a8b6cb;font-size:.7em;font-weight:550;white-space:nowrap}
+  .catalog-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px;align-items:start}
+  .catalog-main{min-width:0}
+  .toolbar{display:flex;align-items:end;gap:12px;background:#1b2029;border:1px solid #303c4c;border-radius:10px;padding:12px}
+  .search-wrap{min-width:0;flex:1}.sort-wrap{width:220px;min-width:145px}
+  label{color:#c2ccdb;font-size:.77rem}
+  .search-wrap label,.sort-wrap label{display:block;margin-bottom:5px}
+  input[type=search],select{width:100%;height:38px;box-sizing:border-box;background:#141a23;color:#eff3fa;border:1px solid #46536a;border-radius:7px;padding:0 11px;font:inherit;font-size:.83rem}
+  .mobile-filters{display:none}
+  .result-count{font-size:.8rem;color:#a6b3c7;margin:12px 0 10px}
+  /* Картки займають усю доступну ширину ОСНОВНОЇ колонки.
+     auto-fill не розтягує одну-дві картки на всю ширину після фільтрації.
+     Ширина картки адаптивна; пропорції обкладинки залишаються 2:3. */
+  .game-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:16px 14px;min-width:0}
+  .game-item{min-width:0;width:100%;max-width:100%}.game-item[hidden],.empty[hidden],.selected-bar[hidden]{display:none!important}
+  .empty{color:#a8b6c9;padding:25px;border:1px solid #344153;border-radius:10px}
+  /* Фільтри лишаються на екрані під закріпленою шапкою; довгий список прокручується всередині. */
+  .facets{position:sticky;top:calc(var(--header-height) + 12px);max-height:calc(100vh - var(--header-height) - 24px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;min-width:0;padding:14px;background:#1b2029;border:1px solid #303c4c;border-radius:10px}
+  .facets-heading{margin-bottom:10px}.facets-heading h2{font-size:1.05rem;margin:0 0 3px}.facets-heading span{font-size:.69rem;color:#9aaac0}
+  details{border-top:1px solid #354051;padding:10px 0}
+  summary{cursor:pointer;display:flex;justify-content:space-between;gap:10px;font-size:.87rem;font-weight:650}
+  summary span{font-weight:400;color:#9daabe}
+  fieldset{border:0;padding:9px 0 0;margin:0;display:flex;flex-wrap:wrap;gap:7px}
+  .option{position:relative;cursor:pointer}.option input{position:absolute;opacity:0;inset:0;cursor:pointer}
+  .option span{display:block;border:1px solid #445067;border-radius:7px;padding:6px 9px;background:#242c38;color:#cdd9eb;font-size:.76rem;line-height:1.2;max-width:240px;overflow-wrap:anywhere}
+  .option input:checked + span{background:#2b5b77;border-color:#70a5c0;color:white}
+  .option input:focus-visible + span{outline:2px solid #b4d3ff;outline-offset:3px}
+  .selected-bar{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:14px 0}
+  .selected-chips{display:flex;flex-wrap:wrap;gap:7px}
+  :global(.active-chip),.clear-button{border:1px solid #526785;background:#253c57;color:#d9eaff;border-radius:6px;padding:6px 9px;cursor:pointer;font:inherit;font-size:.75rem}
+  .clear-button{background:transparent;white-space:nowrap}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  @media(max-width:1050px){.catalog-layout{grid-template-columns:minmax(0,1fr) 235px;gap:15px}.catalog-page{padding:14px 16px 32px}}
+  @media(max-width:760px){.catalog-layout{grid-template-columns:minmax(0,1fr)}.facets{display:none;position:static;max-height:none;overflow:visible}.facets.mobile-open{display:block}.mobile-filters{display:block;height:41px;border:1px solid #526785;background:#283c56;color:#e9f0fd;border-radius:7px;padding:0 12px;cursor:pointer}.sort-wrap{width:175px}}
+  @media(max-width:475px){.toolbar{flex-wrap:wrap}.search-wrap{flex-basis:100%}.sort-wrap{flex:1}.game-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}.game-item{width:100%}}
+</style>

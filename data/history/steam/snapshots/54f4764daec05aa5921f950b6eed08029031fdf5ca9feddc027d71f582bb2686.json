@@ -1,0 +1,24 @@
+{
+  "sha256": "54f4764daec05aa5921f950b6eed08029031fdf5ca9feddc027d71f582bb2686",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-parasite-echo-ddebf6ade16924b3",
+    "appId": "3645530",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "Parasite Echo",
+      "developers": [
+        "TheAesthetik"
+      ],
+      "supportedLanguagesRaw": "English<strong>*</strong><br><strong>*</strong>languages with full audio support",
+      "isFree": false,
+      "releaseDate": "To be announced",
+      "comingSoon": true,
+      "isEarlyAccess": false
+    }
+  }
+}

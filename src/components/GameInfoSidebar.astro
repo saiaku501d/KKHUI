@@ -1,0 +1,92 @@
+---
+import type { GameDates, DateSlot } from '../lib/game-dates';
+import { dateKindLabels } from '../lib/game-dates';
+import { availabilityLabels } from '../lib/labels';
+
+interface Props {
+  dates?: GameDates | null;
+  releaseStatus?: string;
+  year?: number | null;
+  ukStatus: string;
+}
+
+const { dates, releaseStatus, year, ukStatus } = Astro.props;
+const ukLabel = availabilityLabels[ukStatus] ?? 'Невідомо';
+const ukTone = ukStatus === 'available' ? 'available' : 'neutral';
+
+interface TimelineRow {
+  title: string;
+  data: DateSlot;
+}
+
+const rows: TimelineRow[] = [];
+if (dates?.firstKnown) rows.push({ title: 'Перші відомості', data: dates.firstKnown });
+if (dates?.lastActivity) rows.push({ title: 'Остання активність', data: dates.lastActivity });
+if (dates?.releaseMilestone) rows.push({ title: 'Релізний рубіж', data: dates.releaseMilestone });
+
+const showLegacyYear = !dates?.releaseMilestone && releaseStatus === 'released' && typeof year === 'number';
+---
+
+<section class="info-panel" aria-label="Відомості про гру">
+  <h2>Відомості</h2>
+
+  <div class="info-group">
+    <span class="info-label">Українська локалізація</span>
+    <div class="info-value">
+      <span class="localization-badge" data-tone={ukTone}>{ukLabel}</span>
+    </div>
+  </div>
+
+  <div class="dates-group">
+    <h3>Ключові дати</h3>
+    {rows.length > 0 ? (
+      <dl class="dates-list">
+        {rows.map(({ title, data }) => (
+          <div class="date-row">
+            <dt>{title}</dt>
+            <dd>
+              <time datetime={data.date}>{data.date}</time>
+              <span class="event-kind">{dateKindLabels[data.kind] ?? data.kind}</span>
+              {data.sourceUrl && (
+                <a href={data.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={`Джерело: ${title}`}>Джерело</a>
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    ) : showLegacyYear ? (
+      <dl class="dates-list">
+        <div class="date-row">
+          <dt>Рік виходу</dt>
+          <dd><time datetime={String(year)}>{year}</time><span class="event-kind">старе поле каталогу</span></dd>
+        </div>
+      </dl>
+    ) : (
+      <p class="muted">Підтверджених дат поки немає.</p>
+    )}
+  </div>
+  <p class="date-note">Дата останньої активності не є датою припинення розробки.</p>
+</section>
+
+<style>
+  .info-panel{min-width:0;padding:15px;background:#1b2029;border:1px solid #303744;border-radius:12px}
+  h2{font-size:1.05rem;margin:0 0 12px;color:#f1f3f8}
+  .info-group{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;min-width:0;padding-bottom:12px;border-bottom:1px solid #ffffff18}
+  .info-group small{flex-basis:100%;color:#aeb9ca;font-size:.74rem}
+  .info-value{display:flex;align-items:center;gap:7px}
+  .info-label{font-size:.78rem;color:#acb8cb}
+  .localization-badge{display:inline-flex;align-items:center;min-width:0;border-radius:6px;padding:5px 8px;background:#343d4d;color:#e6eaf2;font-size:.75rem;font-weight:700;overflow-wrap:anywhere}
+  .localization-badge[data-tone='available']{background:#205a42;color:#d8ffe8}
+  .dates-group{padding-top:12px}
+  h3{font-size:.86rem;margin:0 0 10px;color:#e5ebf7}
+  .dates-list{display:grid;gap:0;margin:0}
+  .date-row{padding:10px 0;border-top:1px solid #ffffff12;min-width:0}
+  .date-row:first-child{padding-top:0;border-top:0}
+  dt{font-size:.76rem;color:#a8b4c7;margin-bottom:5px}
+  dd{margin:0;display:flex;align-items:baseline;gap:5px 8px;flex-wrap:wrap;min-width:0}
+  time{font-size:.91rem;font-weight:750;color:#f0f4ff;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .event-kind{font-size:.75rem;color:#adbace;overflow-wrap:anywhere}
+  a{font-size:.73rem;color:#b6cafa}
+  .date-note,.muted{font-size:.74rem;line-height:1.55;color:#98a7ba}
+  .date-note{margin:13px 0 0}
+</style>

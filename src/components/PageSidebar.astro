@@ -1,0 +1,55 @@
+---
+import LinksList from './LinksList.astro';
+interface CatalogLink {
+  id: string;
+  platform: string;
+  roles: string[];
+  label: string;
+  url: string;
+  public: boolean;
+}
+interface Props {
+  links: CatalogLink[];
+  linksTitle?: string;
+  facts?: Array<{ label: string; value: string }>;
+  note?: string;
+}
+const { links, linksTitle = 'Ресурси', facts = [], note } = Astro.props;
+const visibleLinks = links.filter(item => item.public !== false);
+---
+<aside class="page-sidebar" aria-label="Додаткова інформація та ресурси">
+  {Astro.slots.has('before') && <slot name="before" />}
+  {facts.length > 0 && (
+    <section class="side-panel">
+      <h2>Відомості</h2>
+      <dl class="side-facts">
+        {facts.map(fact => <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
+      </dl>
+      {note && <p class="side-note">{note}</p>}
+    </section>
+  )}
+  <section class="side-panel resources-panel">
+    {visibleLinks.length > 0 ? (
+      <LinksList links={visibleLinks} title={linksTitle} />
+    ) : (
+      <><h2>{linksTitle}</h2><p class="muted">Публічних посилань ще не додано.</p></>
+    )}
+  </section>
+  {Astro.slots.has('extra') && (
+    <section class="side-panel">
+      <slot name="extra" />
+    </section>
+  )}
+</aside>
+<style>
+  .page-sidebar{display:flex;flex-direction:column;gap:14px;min-width:0;}
+  .side-panel{background:#1b2029;border:1px solid #303744;border-radius:12px;padding:15px;min-width:0;}
+  .side-panel h2,.side-panel :global(h2){font-size:1.05rem;margin:0 0 12px;}
+  .side-facts{margin:0;display:grid;gap:12px;}
+  .side-facts>div{display:flex;flex-direction:column;gap:4px;padding-bottom:11px;border-bottom:1px solid #ffffff16;min-width:0;}
+  .side-facts>div:last-child{border:0;padding:0;}
+  dt{font-size:.73rem;color:#9cacbf;}dd{margin:0;color:#e7ebf4;overflow-wrap:anywhere;font-size:.87rem;}
+  .side-note,.muted{font-size:.77rem;line-height:1.6;color:#99a8bb;}
+  .side-note{margin:14px 0 0;}
+  .resources-panel :global(a){overflow-wrap:anywhere;}
+</style>

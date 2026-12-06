@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WarningDescription from '../components/WarningDescription.astro';
+import { warningStandards } from '../lib/catalog-warnings';
+import { criticalPoints, severityLabels } from '../lib/warning-scores';
+import { standardRule } from '../../scripts/warning-claims-core.mjs';
+
+const groups = [
+  { key: 'positive', label: 'Позитивні', sign: '+', standards: warningStandards.filter(item => item.assessment === 'positive') },
+  { key: 'negative', label: 'Застереження', sign: '−', standards: warningStandards.filter(item => item.assessment !== 'positive') },
+];
+---
+
+<BaseLayout title="Як працюють застереження · Каталог українських ігор">
+  <main class="warnings-page">
+    <h1>Як працюють застереження</h1>
+    <p>Застереження допомагають перевірити інформацію про гру або розробника. На їхніх сторінках можна побачити твердження, пояснення й посилання на джерела.</p>
+
+    <h2>Що означає бал</h2>
+    <ul>
+      <li>Жовта позначка «{severityLabels.warning}» означає, що для гри чи розробника є хоча б одне застереження. Це інформація до відома: рішення залишається за вами.</li>
+      <li>Червона позначка «{severityLabels.critical}» з’являється від {criticalPoints} негативних балів. Звичайні застереження дають по одному балу, тож цей рівень відповідає серйозним випадкам, як-от ворожа до України позиція.</li>
+      <li>Позитивні бали не скасовують застережень: рівень позначки залежить лише від негативних балів. Баланс (позитивні мінус негативні) використовується для сортування.</li>
+      <li>Твердження з позначкою «Без доказів» показуються як застереження, але дають 0 балів, доки редакція не знайде підтвердження.</li>
+      <li>Російська локалізація враховується для ігор, що вийшли після 24.02.2022.</li>
+      <li>Мови, зазначені в Steam, підтверджуються автоматично за синхронізованими даними Steam. Редакторське твердження потрібне лише для мов з інших джерел: сайту, Patreon, самої гри. Позначка про наявну мову може з’явитися в каталозі ще до цього підтвердження.</li>
+      <li>Підтверджені факти про мови й регіон враховуються автоматично. Решту тверджень, зокрема про соцмережі й відгуки кураторів, вносить і перевіряє редакція.</li>
+      <li>Твердження про розробника враховуються в кожній його грі, а застереження щодо гри — у її розробника. Твердження про окрему людину враховуються також у студіях і командах, де вона працює. На сторінці вони показуються окремо від власних тверджень із посиланням на джерело.</li>
+      <li>Кожне стандартне твердження впливає на бал один раз, навіть якщо його підтверджують кілька джерел або воно стосується і гри, і її розробника.</li>
+      <li>У каталозі за замовчуванням спершу йдуть ігри без негативних балів, потім — з ними. У межах кожної групи ігри впорядковано від більшого балансу до меншого, далі за роком виходу. Режим «За балансом балів» показує всі ігри від більшого балансу до меншого.</li>
+    </ul>
+
+    <h2>Стандартні твердження</h2>
+    <p>Редакція може також додавати окремі твердження зі своїми балами та джерелами.</p>
+    {groups.map(group => (
+      <section data-polarity={group.key}>
+        <h3>{group.label}</h3>
+        <dl>
+          {group.standards.map(standard => (
+            <div class="standard">
+              <dt>{standard.label} <span>{standard.points ? `${group.sign}${standard.points}` : '0'}</span></dt>
+              <dd class="meta">{standardRule(standard.id)?.verifiedFact ? 'Може підтверджуватися автоматично' : 'Редакторська перевірка'}</dd>
+              <dd><WarningDescription id={`standard-description-${standard.id}`} description={standard.description} /></dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    ))}
+  </main>
+</BaseLayout>
+
+<style>
+  .warnings-page{width:min(100% - 32px, 760px);margin:36px auto 54px}
+  h1{margin:0 0 14px;line-height:1.2}
+  h2{margin:30px 0 10px;font-size:1.28rem}
+  p,li,dd{line-height:1.6}
+  ul{padding-left:23px}
+  li+li{margin-top:8px}
+  dl{display:grid;gap:10px}
+  [data-polarity='positive']{--tone:#a1e5be;--surface:#1d302c;--line:#416a59}
+  [data-polarity='negative']{--tone:#ffc2aa;--surface:#352729;--line:#744d4b}
+  .standard{padding:12px 16px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+  h3,dt span{color:var(--tone)}
+  dt{display:flex;justify-content:space-between;gap:12px;font-weight:700}
+  dd{margin:4px 0 0}
+  .meta{color:#c4d3eb;font-size:.85rem}
+</style>

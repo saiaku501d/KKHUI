@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "steam-localization:game-001:uk",
+      "gameId": "game-001",
+      "field": "localization.uk",
+      "before": "not_collected",
+      "after": "available",
+      "appliedAt": "2026-11-20T14:15:30.957Z",
+      "sourceUrl": "https://store.steampowered.com/app/4546480/",
+      "sourceCheckedAt": "2026-11-20T13:46:26.666Z",
+      "decisionAt": "2026-11-20T14:15:11.459Z",
+      "note": null,
+      "backup": "data/backups/games-2026-11-20T14-15-30-957Z.json"
+    }
+  ]
+}

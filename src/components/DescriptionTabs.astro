@@ -1,0 +1,119 @@
+---
+import PlatformLabel from './PlatformLabel.astro';
+
+/**
+ * Description of a game or developer as tabs, one per source. A tab appears only when its source has text.
+ * Developers have only the catalog text for now; other sources can be added as further tabs.
+ */
+type SourceTab = {id: string; platform: string; label: string; url: string; language: string; text: string; observedOn: string};
+interface Props {
+  subject: 'game' | 'developer';
+  catalog?: string | null;
+  steam?: {appId: number; language: 'uk' | 'en'; text: string};
+  /** Texts from the entity's own resources, already filtered for the site (public links, no Russian). */
+  sources?: SourceTab[];
+}
+
+const {subject, catalog, steam, sources = []} = Astro.props;
+const names = {
+  game: {label: 'Описи гри', empty: 'Опису гри поки немає.'},
+  developer: {label: 'Описи розробника', empty: 'Опису розробника поки немає.'},
+}[subject];
+const languageFlags: Record<string, {country: string; name: string}> = {
+  uk: {country: 'ua', name: 'Українською'},
+  en: {country: 'gb', name: 'Англійською'},
+};
+const tabs = [
+  {id: 'catalog', label: 'Опис каталогу', text: catalog?.trim(), steam: undefined, source: undefined},
+  {id: 'steam', text: steam?.text.trim(), steam, source: undefined},
+  ...sources.map(source => ({id: `source-${source.id}`, text: source.text.trim(), steam: undefined, source})),
+].filter(tab => tab.text);
+---
+{tabs.length > 0 ? (
+  <section class="descriptions" data-description-tabs aria-label={names.label}>
+    <div class="tab-list" role="tablist" aria-label="Джерело опису">
+      {tabs.map((tab, index) => (
+        <button type="button" role="tab" id={`${subject}-description-tab-${tab.id}`}
+          aria-controls={`${subject}-description-panel-${tab.id}`} aria-selected={index === 0 ? 'true' : 'false'}
+          tabindex={index === 0 ? 0 : -1}>
+          {tab.steam ? (
+            <>
+              <PlatformLabel platform="steam" />
+              <img class="tab-language-flag" width="16" height="12"
+                src={`/description-flags/${languageFlags[tab.steam.language].country}.svg`}
+                alt={languageFlags[tab.steam.language].name}
+                title={languageFlags[tab.steam.language].name} />
+            </>
+          ) : tab.source ? (
+            <>
+              <PlatformLabel platform={tab.source.platform} label={tab.source.label} />
+              {languageFlags[tab.source.language] ? (
+                <img class="tab-language-flag" width="16" height="12"
+                  src={`/description-flags/${languageFlags[tab.source.language].country}.svg`}
+                  alt={languageFlags[tab.source.language].name}
+                  title={languageFlags[tab.source.language].name} />
+              ) : <span class="tab-language">інша мова</span>}
+            </>
+          ) : tab.label}
+        </button>
+      ))}
+    </div>
+    {tabs.map((tab, index) => (
+      <section class="tab-panel" role="tabpanel" id={`${subject}-description-panel-${tab.id}`}
+        aria-labelledby={`${subject}-description-tab-${tab.id}`} tabindex="0" hidden={index !== 0}>
+        <p class="tab-text" lang={tab.steam?.language ?? (tab.source?.language === 'other' ? undefined : tab.source?.language)}>{tab.text}</p>
+        {tab.source && (
+          <p class="description-source">
+            <a href={tab.source.url} target="_blank" rel="noopener noreferrer">Джерело</a> · текст узято <time datetime={tab.source.observedOn}>{tab.source.observedOn}</time>
+          </p>
+        )}
+        {tab.steam && (
+          <p class="description-source">
+            <PlatformLabel platform="steam" label="Повний опис у Steam"
+              href={`https://store.steampowered.com/app/${tab.steam.appId}/?l=${tab.steam.language === 'uk' ? 'ukrainian' : 'english'}#game_area_description`} />
+          </p>
+        )}
+      </section>
+    ))}
+  </section>
+) : <p class="description-empty">{names.empty}</p>}
+<script>
+  for (const root of document.querySelectorAll('[data-description-tabs]')) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+
+    function activate(index: number) {
+      tabs.forEach((tab, i) => {
+        tab.setAttribute('aria-selected', String(i === index));
+        tab.tabIndex = i === index ? 0 : -1;
+        panels[i].hidden = i !== index;
+      });
+    }
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => activate(i));
+      tab.addEventListener('keydown', event => {
+        const index = ['Home', 'End', 'ArrowLeft', 'ArrowRight'].indexOf(event.key);
+        if (index === -1) return;
+        event.preventDefault();
+        const next = [0, tabs.length - 1, (i - 1 + tabs.length) % tabs.length, (i + 1) % tabs.length][index];
+        activate(next);
+        tabs[next].focus();
+      });
+    });
+  }
+</script>
+<style>
+  .descriptions{margin:16px 0 0;min-width:0}
+  .tab-list{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid #354052}
+  .tab-list button{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;color:#a7b4c9;background:transparent;border:0;border-bottom:2px solid transparent;font:inherit;font-size:.85rem;cursor:pointer}
+  .tab-list button[aria-selected="true"]{color:#eef3ff;border-bottom-color:#94b4ff}
+  .tab-list button:focus-visible{outline:2px solid #a1b5f4;outline-offset:-2px}
+  .tab-language-flag{flex:none;border-radius:2px;box-shadow:0 0 0 1px #ffffff24}
+  .tab-language{font-size:.72rem;color:#93a2b8}
+  .tab-panel{padding:12px 0;min-width:0}
+  .tab-panel[hidden]{display:none}
+  .tab-text{color:#d2dbe8;font-size:.89rem;line-height:1.68;margin:0;white-space:pre-line;overflow-wrap:anywhere}
+  .description-source{color:#a7b4c9;font-size:.8rem;margin:8px 0 0}
+  .description-empty{margin:16px 0 0;color:#a7b4c9;font-size:.85rem}
+</style>

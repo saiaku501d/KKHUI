@@ -1,0 +1,24 @@
+{
+  "sha256": "96f72ed08872538325491bcb5c6e1bef3a4eeb0ef1c6669cf5a866caffac6399",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-milf-city-8b0d57aff86f0893",
+    "appId": "1706820",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "Milf City",
+      "developers": [
+        "Milk Poison"
+      ],
+      "supportedLanguagesRaw": "English, Russian, Ukrainian, Simplified Chinese",
+      "isFree": false,
+      "releaseDate": "Oct 4, 2021",
+      "comingSoon": false,
+      "isEarlyAccess": false
+    }
+  }
+}

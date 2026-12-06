@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "decisions": {
+    "steam-localization:game-001:ru": {
+      "verdict": "accepted",
+      "fingerprint": "1c13808d78f28cce5361f4674233acfef7037421fb76d7c3d3d3932727088930",
+      "decidedAt": "2026-11-20T13:47:49.022Z",
+      "note": null
+    },
+    "steam-localization:game-001:uk": {
+      "verdict": "accepted",
+      "fingerprint": "a13c07c61012fab21a930c4774d09f7184e81fa94f08d42e2f2b85e387d14e84",
+      "decidedAt": "2026-11-20T14:15:11.459Z",
+      "note": null
+    },
+    "steam-localization:game-c7ce2fb0-65bc-417a-b420-453376c7b615:uk": {
+      "verdict": "accepted",
+      "fingerprint": "9d68c886d44ca9d99b39531268c5da5d9f60d25bff6ffaea96fc172c2d93d067",
+      "decidedAt": "2026-11-25T14:57:55.353Z",
+      "note": null
+    },
+    "steam-localization:game-c7ce2fb0-65bc-417a-b420-453376c7b615:ru": {
+      "verdict": "accepted",
+      "fingerprint": "83c770099ca2a76f09d15443b11cbe38f4d8b2f590d8662804771ba06637c595",
+      "decidedAt": "2026-11-21T13:23:03.299Z",
+      "note": null
+    },
+    "steam-localization:game-hentai-archer-be658618ab9256b9:ru": {
+      "verdict": "accepted",
+      "fingerprint": "08d2d65e2d2caec88fb0e740eecb387a0eae58fae4f266bc3d71905a182e4b83",
+      "decidedAt": "2026-11-27T10:56:14.627Z",
+      "note": null
+    }
+  }
+}

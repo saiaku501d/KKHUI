@@ -1,0 +1,123 @@
+---
+import GameCover from './GameCover.astro';
+import developers from '../data/developers.json';
+import { releaseLabels } from '../lib/labels';
+import { getGameTitles } from '../lib/game-titles';
+import { getEngineBadge } from '../lib/game-engines';
+import { getCardDate } from '../lib/game-dates';
+import type { GameDates } from '../lib/game-dates';
+import { hasUpdateAfterRelease } from '../lib/game-display';
+import { catalogWarnings } from '../lib/catalog-warnings';
+import { getUkrainianLocalization, severityLabels } from '../lib/warning-scores';
+
+interface Game {
+  id?: string;
+  updatedAt?: string;
+  createdAt?: string;
+  slug: string;
+  title: string;
+  originalTitle: string;
+  developerIds: string[];
+  genres: string[];
+  releaseStatus: string;
+  year: number | null;
+  cover?: string | null;
+  engine?: string | null;
+  dates?: GameDates | null;
+  localization: { uk: string };
+}
+interface Props { game: Game; developerNames?: string[]; showBalance?: boolean; }
+const { game, developerNames = [], showBalance = false } = Astro.props;
+const titles = getGameTitles(game);
+const engine = getEngineBadge(game.engine);
+const date = getCardDate(game);
+const updatedAfterRelease = hasUpdateAfterRelease(game);
+const rating = game.id ? catalogWarnings.byGame.get(game.id) : undefined;
+const localization = getUkrainianLocalization(game.localization.uk, rating);
+const severity = rating?.severity ?? null;
+const balance = rating?.balance ?? 0;
+const balanceLabel = balance > 0 ? `+${balance}` : balance < 0 ? `−${Math.abs(balance)}` : '0';
+const warningLabel = severity ? severityLabels[severity] : '';
+const devs = game.developerIds.map((id, index) => {
+  const dev = developers.find(item => item.id === id);
+  return { id, slug: dev?.slug, name: dev?.name || developerNames[index] || 'Невідомий розробник' };
+});
+const developerTitle = devs.map(dev => dev.name).join(', ') || 'Розробник невідомий';
+const statusTone: Record<string, string> = {
+  released: 'released', early_access: 'early', in_development: 'development',
+  announced: 'announced', cancelled: 'cancelled', unknown: 'unknown', not_collected: 'unknown',
+};
+---
+
+<article
+  class="game-card"
+  data-game-card
+  data-search={`${game.title} ${game.originalTitle} ${developerTitle} ${game.genres.join(' ')} ${game.engine || ''}`}
+  data-status={game.releaseStatus}
+  data-uk={localization.status}
+  data-developers={JSON.stringify(game.developerIds)}
+  data-genres={JSON.stringify(game.genres)}
+>
+  <a class="cover-link" href={`/games/${game.slug}/`} aria-label={`Відкрити гру «${titles.primary}»${severity ? `. ${warningLabel}` : ""}${showBalance && balance ? `. Баланс ${balanceLabel}` : ""}`}>
+    <GameCover title={titles.primary} cover={game.cover} />
+    <div class="cover-top-left" aria-hidden="true">
+      <span class="status-badge" data-tone={statusTone[game.releaseStatus] ?? 'unknown'}>{releaseLabels[game.releaseStatus] ?? 'Невідомо'}</span>
+      {date && (
+        <span class="date-badge" title={date.label}>
+          <span class="date-label">{date.label}</span>
+          {updatedAfterRelease && <span class="update-indicator" title="Є підтверджене оновлення гри після релізу"></span>}
+        </span>
+      )}
+    </div>
+    {severity && (
+      <span class="warning-badge" data-severity={severity} aria-hidden="true" title={warningLabel}>!</span>
+    )}
+    {engine && <span class="engine-badge" data-tone={engine.tone} title={`Рушій: ${engine.label}`}>{engine.label}</span>}
+    {showBalance && <span class="balance-badge" data-balance={balance} data-tone={Math.sign(balance)} title={`Баланс ${balanceLabel}`}>{balanceLabel}</span>}
+  </a>
+  <div class="card-content">
+    <h2 class="game-name" title={titles.primary}><a href={`/games/${game.slug}/`}>{titles.primary}</a></h2>
+    <p class="developers" title={developerTitle} aria-label={`Розробники: ${developerTitle}`}>
+      {devs.length ? devs.map((dev, i) => (
+        <>
+          {i > 0 && <span>, </span>}
+          {dev.slug ? <a href={`/developers/${dev.slug}/`}>{dev.name}</a> : <span>{dev.name}</span>}
+        </>
+      )) : 'Розробник невідомий'}
+    </p>
+    {import.meta.env.DEV && game.id && (
+      <a class="edit-mini" href={`http://127.0.0.1:4311/game-editor?id=${encodeURIComponent(game.id)}`} target="_blank" rel="noopener noreferrer" title="Редагувати гру в локальній панелі" aria-label={`Редагувати гру «${titles.primary}»`}>✎</a>
+    )}
+  </div>
+</article>
+
+<style>
+  /* Як у каталогах на кшталт hikka.io: обкладинка — окремий блок, текст лежить просто на тлі сторінки. */
+  .game-card{box-sizing:border-box;width:100%;max-width:100%;height:auto;display:flex;flex-direction:column;min-width:0}
+  .game-card[hidden]{display:none!important}
+  .cover-link{position:relative;display:block;flex:none;width:100%;height:auto;aspect-ratio:2/3;overflow:hidden;background:#282d39;isolation:isolate;border:1px solid #303541;border-radius:10px;box-sizing:border-box;transition:border-color .2s,transform .2s}
+  .cover-link:hover{border-color:#7788b0;transform:translateY(-2px)}
+  .cover-link::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(to bottom,#10162088,transparent 22%,transparent 62%,#10162099)}
+  .cover-top-left{position:absolute;z-index:1;left:8px;top:8px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;max-width:calc(100% - 52px)}
+  .status-badge,.date-badge,.engine-badge{display:inline-flex;align-items:center;max-width:100%;gap:5px;min-height:23px;padding:4px 7px;border-radius:5px;font-size:.66rem;line-height:1.25;font-weight:750;box-shadow:0 1px 5px #0007;white-space:nowrap;overflow:hidden}
+  .status-badge{color:#f6f7f9;background:#515a68}
+  .status-badge[data-tone='released']{background:#1c694b}.status-badge[data-tone='early']{background:#785519}.status-badge[data-tone='development']{background:#275d91}.status-badge[data-tone='announced']{background:#634b92}.status-badge[data-tone='cancelled']{background:#873c4e}
+  .date-badge{color:#eff4fd;background:#141b28dd}
+  .date-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .update-indicator{flex:0 0 7px;width:7px;height:7px;border-radius:50%;background:#5be2ab;box-shadow:0 0 0 2px #245942}
+  .warning-badge{position:absolute;top:8px;right:8px;z-index:2;width:29px;height:29px;display:grid;place-items:center;border-radius:7px;background:#93611b;color:#fff;font-size:1rem;font-weight:800;box-shadow:0 1px 6px #0008}
+  .warning-badge[data-severity='critical']{background:#ae374a}
+  .engine-badge{position:absolute;z-index:1;bottom:8px;left:8px;max-width:calc(100% - 16px);color:#e9e4f3;background:#3b4657}
+  .balance-badge{position:absolute;z-index:1;right:8px;bottom:8px;padding:4px 6px;border-radius:5px;background:#253143;color:#eef4fd;font-size:.72rem;font-weight:750;font-variant-numeric:tabular-nums;box-shadow:0 1px 5px #0007}
+  .balance-badge[data-tone='1']{background:#204b3d;color:#cff8df}
+  .balance-badge[data-tone='-1']{background:#59363b;color:#ffd9da}
+  .cover-link:has(.balance-badge:not([data-balance='0'])) .engine-badge{max-width:calc(100% - 54px)}
+  .engine-badge[data-tone='renpy']{background:#5d3978;color:#f2ddff}.engine-badge[data-tone='unity']{background:#364958;color:#dcecf6}.engine-badge[data-tone='unreal']{background:#673e52;color:#ffe0ed}.engine-badge[data-tone='godot']{background:#254f78;color:#d7edff}.engine-badge[data-tone='rpgmaker']{background:#645020;color:#fff0bc}.engine-badge[data-tone='gamemaker']{background:#28624e;color:#d5ffef}.engine-badge[data-tone='construct']{background:#52652e;color:#edffd7}.engine-badge[data-tone='twine']{background:#6e3e5c;color:#ffe1ef}.engine-badge[data-tone='web']{background:#385b67;color:#d8f9ff}
+  .card-content{position:relative;box-sizing:border-box;min-width:0;padding:8px 2px 0;display:flex;flex-direction:column;gap:3px;justify-content:flex-start;}
+  .game-name{margin:0;font-size:.86rem;font-weight:750;line-height:1.35;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .game-name a{color:#f1f3f8;text-decoration:none;}.game-name a:hover{color:#a7baff}
+  .developers{box-sizing:border-box;min-width:0;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0;color:#aab5c6;font-size:.75rem;line-height:1.3;padding-right:28px;}
+  .developers a{color:#aebcda;text-decoration:none}.developers a:hover{color:#dbe6ff;text-decoration:underline}
+  .edit-mini{position:absolute;right:0;bottom:0;display:grid;place-items:center;width:24px;height:24px;color:#d9e6ff;border:1px solid #425778;border-radius:5px;background:#283954;font-size:.9rem;text-decoration:none}.edit-mini:hover{background:#3b547e}
+  @media (prefers-reduced-motion:reduce){.cover-link{transition:none}.cover-link:hover{transform:none}}
+</style>

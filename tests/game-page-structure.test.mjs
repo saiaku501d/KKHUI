@@ -1,0 +1,72 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { join, dirname } from 'node:path';
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const read = path => readFileSync(join(root,path),'utf8');
+const page = read('src/pages/games/[slug].astro');
+const sidebar = read('src/components/PageSidebar.astro');
+const info = read('src/components/GameInfoSidebar.astro');
+const tags = read('src/components/GameTagChips.astro');
+
+test('technical row keeps the record date and edit action without breadcrumbs', () => {
+  const toolbar = read('src/components/PageToolbar.astro');
+  assert.match(page, /<PageToolbar kind="game" id=\{game\.id\}/);
+  assert.match(toolbar, /<CatalogUpdated\b/);
+  assert.match(toolbar, /<LocalEditLink kind=\{kind\}/);
+  assert.doesNotMatch(page, /breadcrumbs|poster-actions|record-date|hero-developers/);
+  assert.doesNotMatch(info, /ukPoints|б\./);
+});
+test('all developer cards in main column, no cards in sidebar', () => {
+  const main = page.split('<article class="main-column">')[1].split('</article>')[0];
+  assert.match(main, /<DeveloperCard developer=/);
+  assert.match(main, /<GameContributorCards/);
+  const aside = page.split('<PageSidebar')[1].split('</PageSidebar>')[0];
+  assert.doesNotMatch(aside, /DeveloperCard|gameDevelopers\.map/);
+});
+test('localization and chronology shown on sidebar without RU/region sections', () => {
+  assert.match(page, /<GameInfoSidebar/);
+  assert.match(sidebar, /<slot name="before"\s*\/>/);
+  assert.match(info, /ukStatus/);
+  assert.match(info, /lastActivity/);
+  assert.doesNotMatch(page, /localization\.ru|Регіональна доступність|Російська локалізація/);
+});
+test('head year limited to full release or legacy released year', () => {
+  assert.match(page, /fullMilestone\?\.kind === 'full_release'/);
+  assert.match(page, /game\.releaseStatus === 'released'/);
+  assert.match(page, /release-year/);
+});
+test('tags row, ratings slot, summary and detail warnings retained', () => {
+  assert.match(page, /<GameTagChips gameId=\{game\.id\} genres=\{game\.genres\}/);
+  assert.match(tags, /tags\.filter\(tag => !normalizedGenres\.has/);
+  assert.match(tags, /genres\.map\(genre => \(\s*<a[^>]*href=\{genreFilterHref\(genre\)\}/);
+  assert.match(tags, /visibleTags\.map\(tag => \(\s*<a[^>]*href=\{tagFilterHref\(tag\.id\)\}/);
+  assert.match(page, /rating-placeholder/);
+  assert.doesNotMatch(page, /mode="summary"/);
+  assert.match(page, /mode="details"/);
+  assert.match(page, /EvidenceList/);
+});
+test('the tag row has a collapsed overflow control under the game title', () => {
+  assert.match(page, /<\/h1>[\s\S]*?<GameTagChips[\s\S]*?<DescriptionTabs subject="game"/);
+  assert.match(tags, /\.chip-row\[data-enhanced\]\{flex-wrap:nowrap\}/);
+  assert.match(tags, /<button[^>]*data-chip-toggle hidden\s+aria-expanded="false"\s+aria-controls=/);
+  assert.match(tags, /data-chip-overflow hidden/);
+});
+test('гра без описів має текстову заглушку, а прапори мають підписи мов', () => {
+  const descriptions = read('src/components/DescriptionTabs.astro');
+  assert.match(descriptions, /tabs\.length > 0 \? \([\s\S]*\) : <p class="description-empty">\{names\.empty\}<\/p>/);
+  assert.match(descriptions, /game: \{label: 'Описи гри', empty: 'Опису гри поки немає\.'\}/);
+  assert.match(descriptions, /developer: \{label: 'Описи розробника', empty: 'Опису розробника поки немає\.'\}/);
+  assert.match(descriptions, /uk: \{country: 'ua', name: 'Українською'\}/);
+  assert.match(descriptions, /en: \{country: 'gb', name: 'Англійською'\}/);
+  assert.match(descriptions, /<img class="tab-language-flag"[^>]*alt=\{languageFlags\[tab\.steam\.language\]\.name\}/);
+  for (const country of ['ua', 'gb']) {
+    assert.match(read(`public/description-flags/${country}.svg`), /^<svg\b/);
+  }
+});
+test('layout includes explicit min-widths and responsive breakpoints', () => {
+  assert.match(page, /grid-template-columns:minmax\(0,1fr\) 320px/);
+  assert.match(page, /@media\(max-width:930px\)/);
+  assert.match(page, /box-sizing:border-box/);
+});

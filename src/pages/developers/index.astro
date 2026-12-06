@@ -1,0 +1,152 @@
+---
+import developers from '../../data/developers.json';
+import games from '../../data/games.json';
+import participationJson from '../../data/participation.json';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DeveloperCard from '../../components/DeveloperCard.astro';
+import { sortCatalogDate } from '../../lib/catalog-updated';
+
+interface Credit { personId: string; gameId: string }
+const participation = participationJson as { credits: Credit[] };
+
+const cards = developers.map(developer => {
+  const linked = new Set(
+    games.filter(game => (game.developerIds as string[]).includes(developer.id))
+      .map(game => game.id)
+  );
+  // Підтверджені персональні внески, але не всі проєкти студії за фактом членства.
+  if (developer.type === 'person') {
+    for (const credit of participation.credits) {
+      if (credit.personId === developer.id && games.some(game => game.id === credit.gameId)) {
+        linked.add(credit.gameId);
+      }
+    }
+  }
+  const aliases = (developer.aliases ?? []).map(alias => alias.name);
+  return {
+    developer,
+    gameCount: linked.size,
+    searchText: [developer.name, ...aliases].join(' ').toLocaleLowerCase('uk-UA'),
+    type: developer.type ?? 'unknown',
+    updated: sortCatalogDate(developer),
+  };
+}).sort((a, b) => a.developer.name.localeCompare(b.developer.name, 'uk'));
+const typeCounts = {
+  all: cards.length,
+  person: cards.filter(item => item.type === 'person').length,
+  studio: cards.filter(item => item.type === 'studio').length,
+  team: cards.filter(item => item.type === 'team').length,
+  unknown: cards.filter(item => item.type === 'unknown').length,
+};
+---
+<BaseLayout title="Розробники — Каталог українських ігор">
+  <main class="developer-directory">
+    <header class="directory-header">
+      <h1>Розробники <span class="title-count">({cards.length})</span></h1>
+    </header>
+
+    <section class="filters" aria-label="Пошук і фільтри розробників">
+      <div class="filter-search">
+        <label for="developer-search">Пошук за назвою або псевдонімом</label>
+        <input id="developer-search" type="search" autocomplete="off" placeholder="Назва, псевдонім або студія…" />
+      </div>
+      <div class="filter-field">
+        <label for="developer-type">Тип</label>
+        <select id="developer-type">
+          <option value="all">Усі ({typeCounts.all})</option>
+          <option value="studio">Студії ({typeCounts.studio})</option>
+          <option value="team">Команди ({typeCounts.team})</option>
+          <option value="person">Окремі розробники ({typeCounts.person})</option>
+          <option value="unknown">Не визначено ({typeCounts.unknown})</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="developer-sort">Сортування</label>
+        <select id="developer-sort">
+          <option value="name">За назвою</option>
+          <option value="games">За кількістю ігор</option>
+          <option value="updated">За оновленням запису</option>
+        </select>
+      </div>
+    </section>
+    <p class="result-count" id="developer-result-count" aria-live="polite">Показано: {cards.length} із {cards.length}</p>
+    <div class="cards-grid" id="developer-results">
+      {cards.map(({ developer, gameCount, searchText, type, updated }) => (
+        <div
+          class="developer-result"
+          data-developer-card
+          data-search={searchText}
+          data-type={type}
+          data-updated={updated}
+          data-count={gameCount}
+          data-name={developer.name.toLocaleLowerCase('uk-UA')}
+        >
+          <DeveloperCard developer={developer} gameCount={gameCount} />
+        </div>
+      ))}
+    </div>
+    <p class="empty-result" id="developer-empty" hidden>За заданими умовами нічого не знайдено.</p>
+  </main>
+</BaseLayout>
+
+<script>
+  const searchInput = document.querySelector<HTMLInputElement>('#developer-search');
+  const typeInput = document.querySelector<HTMLSelectElement>('#developer-type');
+  const sortInput = document.querySelector<HTMLSelectElement>('#developer-sort');
+  const results = document.querySelector<HTMLElement>('#developer-results');
+  const resultCount = document.querySelector<HTMLElement>('#developer-result-count');
+  const empty = document.querySelector<HTMLElement>('#developer-empty');
+  if (searchInput && typeInput && sortInput && results && resultCount && empty) {
+    const items = Array.from(results.querySelectorAll<HTMLElement>('[data-developer-card]'));
+    const normalized = (value: string) => value.trim().toLocaleLowerCase('uk-UA');
+    const update = () => {
+      const query = normalized(searchInput.value);
+      const type = typeInput.value;
+      const order = sortInput.value;
+      const sorted = [...items].sort((a, b) => {
+        if (order === 'games') {
+          const countDiff = Number(b.dataset.count ?? 0) - Number(a.dataset.count ?? 0);
+          if (countDiff) return countDiff;
+        } else if (order === 'updated') {
+          const left = a.dataset.updated ?? '';
+          const right = b.dataset.updated ?? '';
+          // Порожні дати завжди внизу списку.
+          if (left !== right) return left ? (right ? right.localeCompare(left) : -1) : 1;
+        }
+        return (a.dataset.name ?? '').localeCompare(b.dataset.name ?? '', 'uk');
+      });
+      results.replaceChildren(...sorted);
+      let shown = 0;
+      for (const item of sorted) {
+        const ok = (type === 'all' || item.dataset.type === type) &&
+          (!query || normalized(item.dataset.search ?? '').includes(query));
+        item.hidden = !ok;
+        if (ok) shown++;
+      }
+      resultCount.textContent = `Показано: ${shown} із ${items.length}`;
+      empty.hidden = shown !== 0;
+    };
+    searchInput.addEventListener('input', update);
+    typeInput.addEventListener('change', update);
+    sortInput.addEventListener('change', update);
+  }
+</script>
+
+<style>
+  :global(body){margin:0;background:#111318;color:#f1f3f8;font-family:system-ui,sans-serif;}
+  .developer-directory{max-width:1420px;margin:0 auto;padding:16px 24px 40px;min-width:0;}
+  .directory-header{margin-bottom:12px;}
+  h1{font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.1;margin:0;}
+  .title-count{color:#a8b6cb;font-size:.7em;font-weight:550;white-space:nowrap;}
+  .filters{display:grid;grid-template-columns:minmax(240px,1fr) minmax(170px,210px) minmax(190px,230px);gap:12px;padding:12px;background:#1b2029;border:1px solid #313c4b;border-radius:12px;align-items:end;}
+  .filter-search,.filter-field{display:flex;flex-direction:column;gap:5px;min-width:0;}
+  label{font-size:.76rem;font-weight:600;color:#b6c4d8;}
+  input,select{height:38px;width:100%;box-sizing:border-box;border:1px solid #425169;border-radius:7px;padding:0 11px;background:#151b24;color:#f2f5fa;font:inherit;font-size:.85rem;}
+  input:focus-visible,select:focus-visible{outline:2px solid #8aaaff;outline-offset:2px;}
+  .result-count{font-size:.78rem;color:#9baac0;margin:12px 0 10px;}
+  .cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:10px;}
+  .developer-result{min-width:0;}.developer-result[hidden],.empty-result[hidden]{display:none!important;}
+  .empty-result{background:#1b2029;border:1px solid #343d4b;border-radius:10px;padding:24px;color:#a4b2c5;}
+  @media(max-width:760px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filter-search{grid-column:1/-1}.developer-directory{padding:14px 14px 32px}}
+  @media(max-width:450px){.filters{grid-template-columns:1fr}.filter-search{grid-column:auto}}
+</style>

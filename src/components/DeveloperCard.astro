@@ -1,0 +1,56 @@
+---
+import DeveloperAvatar from './DeveloperAvatar.astro';
+
+interface Developer {
+  id: string;
+  slug: string;
+  name: string;
+  country: string;
+  type?: string;
+  avatar?: string | null;
+  updatedAt?: string;
+  createdAt?: string;
+}
+interface Props {
+  developer: Developer;
+  gameCount?: number;
+  context?: string;
+}
+const { developer, gameCount, context } = Astro.props;
+const typeLabels: Record<string, string> = {
+  person: 'Окремий розробник', studio: 'Студія',
+  team: 'Команда', unknown: 'Тип не встановлено',
+};
+---
+
+<div class="developer-card">
+  <a class="developer-main" href={`/developers/${developer.slug}/`} aria-label={`Відкрити профіль ${developer.name}`}>
+    <DeveloperAvatar developer={developer} size={56} />
+    <span class="developer-info">
+      <strong class="developer-name" title={developer.name}>{developer.name}</strong>
+      <span class="developer-details">{typeLabels[developer.type ?? 'unknown'] ?? 'Розробник'}</span>
+      {context && <span class="developer-context" title={context}>Роль: {context}</span>}
+      {typeof gameCount === 'number' && <span class="game-count">Ігор: {gameCount}</span>}
+    </span>
+  </a>
+  {import.meta.env.DEV && (
+    <a class="edit-mini" href={`http://127.0.0.1:4311/developer-editor?id=${encodeURIComponent(developer.id)}`}
+      target="_blank" rel="noopener noreferrer"
+      title={`Редагувати ${developer.name} в локальній панелі`}
+      aria-label={`Редагувати ${developer.name}`}>✎</a>
+  )}
+</div>
+
+<style>
+  .developer-card{position:relative;display:flex;align-items:center;min-width:0;min-height:76px;background:#1c222d;border:1px solid #354052;border-radius:11px;transition:border-color .2s,background .2s}
+  .developer-card:hover{border-color:#7890bd;background:#232c3a}
+  .developer-main{display:flex;align-items:center;gap:12px;min-width:0;flex:1;padding:9px 11px;color:#eef3fa;text-decoration:none}
+  .developer-main:hover{text-decoration:none}
+  .developer-info{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1;padding-right:20px}
+  .developer-name{font-size:.9rem;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .developer-details,.developer-context,.game-count{display:block;color:#a8b6cb;font-size:.75rem;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .developer-context{color:#cfdbf0}
+  .edit-mini{position:absolute;right:10px;top:10px;border:1px solid #495e83;border-radius:5px;color:#d7e4fb;text-decoration:none;font-size:.85rem;display:grid;place-items:center;width:25px;height:25px;background:#30415b}
+  .edit-mini:hover{background:#45628b}
+  @media(prefers-reduced-motion:reduce){.developer-card{transition:none}}
+</style>

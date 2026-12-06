@@ -1,0 +1,23 @@
+{
+  "sha256": "4f33179c20c24aaad0be5c460f34eeff03204c1199c84cfb00cf1fa6dbcf70a2",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-milf-hunter-50663ac809db3081",
+    "appId": "1854970",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "MILF HUNTER",
+      "developers": [
+        "Milk Poison"
+      ],
+      "supportedLanguagesRaw": "English, Russian, Ukrainian, Simplified Chinese, Japanese<strong>*</strong>, French, German, Korean<br><strong>*</strong>languages with full audio support",
+      "isFree": false,
+      "releaseDate": "Apr 1, 2022",
+      "comingSoon": false
+    }
+  }
+}

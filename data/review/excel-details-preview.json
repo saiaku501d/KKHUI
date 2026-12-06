@@ -1,0 +1,2152 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "createdAt": "2026-11-22T11:07:07.802Z",
+    "filename": "catalog.xlsx",
+    "sourceSha256": "794f46aeb68f7fe190d7966d5d9c7617053e341452d73469b9235167a1bc4100",
+    "sheet": "Ігри",
+    "config": {
+      "sheet": 2,
+      "headerRow": 1,
+      "genreSeparator": "\n",
+      "columns": {
+        "title": "Назва",
+        "originalTitle": "Оригінальна назва",
+        "steamAppId": "SteamID",
+        "engine": null,
+        "genres": null,
+        "releaseStatus": "Статус",
+        "year": null,
+        "ukLocalization": "Переклад українською?",
+        "ruLocalization": null,
+        "steamUrl": "Посилання",
+        "itchUrl": null,
+        "officialUrl": null
+      }
+    },
+    "mapping": {
+      "title": "Назва",
+      "originalTitle": "Оригінальна назва",
+      "steamAppId": "SteamID",
+      "releaseStatus": "Статус",
+      "ukLocalization": "Переклад українською?",
+      "steamUrl": "Посилання"
+    },
+    "catalogGamesSha256": "584fee8b095d30bf6331f9a0a1aa10d4c2666d78031e214c0fb8e080add8764d",
+    "note": "Незалежний перегляд характеристик. Не перезаписує базові рішення імпорту."
+  },
+  "summary": {
+    "ready": 0,
+    "review": 3,
+    "skip": 47
+  },
+  "rows": [
+    {
+      "rowNumber": 2,
+      "title": "The BloodRiver Saga: Retransmitter",
+      "steamAppId": "",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг назви гри.",
+        "candidates": [
+          {
+            "id": "game-bd99ae9d-a3ed-4b9e-8914-e5950d84d4cd",
+            "slug": "the-bloodriver-saga-retransmitter",
+            "title": "The BloodRiver Saga: Retransmitter",
+            "originalTitle": "The BloodRiver Saga: Retransmitter",
+            "appId": null,
+            "evidence": [
+              "оригінальна назва"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-bd99ae9d-a3ed-4b9e-8914-e5950d84d4cd",
+      "originalGameSha256": "4bc49fa0f5e7bd3abd4dcbea89f683b48cdce1592f6913c4ad2d28bfb7b4e650",
+      "raw": {
+        "title": "",
+        "originalTitle": "The BloodRiver Saga: Retransmitter",
+        "steamAppId": "",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "У розробці",
+        "year": "",
+        "ukLocalization": "Є",
+        "ruLocalization": "",
+        "steamUrl": "https://ndferretstudio.itch.io/the-bloodriver-saga-retransmitter",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [
+        "steamUrl: потрібна сторінка гри Steam /app/<AppID>."
+      ],
+      "conflicts": [],
+      "status": "review"
+    },
+    {
+      "rowNumber": 3,
+      "title": "Amber's Breeding Quest",
+      "steamAppId": "",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг назви гри.",
+        "candidates": [
+          {
+            "id": "game-ambers-breeding-quest-89fb125954721ad7",
+            "slug": "ambers-breeding-quest",
+            "title": "Amber's Breeding Quest",
+            "originalTitle": "Amber's Breeding Quest",
+            "appId": null,
+            "evidence": [
+              "оригінальна назва"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-ambers-breeding-quest-89fb125954721ad7",
+      "originalGameSha256": "c15815e340265de147d0d6c716634d3a2b0677063d3c8c0715eff6e041a6c462",
+      "raw": {
+        "title": "",
+        "originalTitle": "Amber's Breeding Quest",
+        "steamAppId": "",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "Скасована",
+        "year": "",
+        "ukLocalization": "Немає",
+        "ruLocalization": "",
+        "steamUrl": "https://honhonmaid.itch.io/",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [
+        "steamUrl: потрібна сторінка гри Steam /app/<AppID>."
+      ],
+      "conflicts": [],
+      "status": "review"
+    },
+    {
+      "rowNumber": 4,
+      "title": "Be The Girl",
+      "steamAppId": "",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг назви гри.",
+        "candidates": [
+          {
+            "id": "Be The Girl-003",
+            "slug": "be-the-girl",
+            "title": "Be The Girl",
+            "originalTitle": "Be The Girl",
+            "appId": null,
+            "evidence": [
+              "оригінальна назва"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "Be The Girl-003",
+      "originalGameSha256": "75bc4350bd24a8df5eabbeca6a853077f32fb6e6a8680705358c61f68a16ca79",
+      "raw": {
+        "title": "",
+        "originalTitle": "Be The Girl",
+        "steamAppId": "",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "Вийшла",
+        "year": "",
+        "ukLocalization": "Є",
+        "ruLocalization": "",
+        "steamUrl": "https://voytsik.itch.io/be-the-girl",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [
+        "steamUrl: потрібна сторінка гри Steam /app/<AppID>."
+      ],
+      "conflicts": [],
+      "status": "review"
+    },
+    {
+      "rowNumber": 5,
+      "title": "Beauty and the Thug",
+      "steamAppId": "",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг назви гри.",
+        "candidates": [
+          {
+            "id": "game-beauty-and-the-thug-7153058a1a9d9eff",
+            "slug": "beauty-and-the-thug",
+            "title": "Beauty and the Thug",
+            "originalTitle": "Beauty and the Thug",
+            "appId": null,
+            "evidence": [
+              "оригінальна назва"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-beauty-and-the-thug-7153058a1a9d9eff",
+      "originalGameSha256": "33b411879bb15a0241059341592021b4fac4f241df7a15c2cfa5cf7462ddf4f7",
+      "raw": {
+        "title": "",
+        "originalTitle": "Beauty and the Thug",
+        "steamAppId": "",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "",
+        "year": "",
+        "ukLocalization": "Немає",
+        "ruLocalization": "",
+        "steamUrl": "",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 6,
+      "title": "Call of Beyond",
+      "steamAppId": "",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг назви гри.",
+        "candidates": [
+          {
+            "id": "game-call-of-beyond-14de4fe8ff0f6956",
+            "slug": "call-of-beyond",
+            "title": "Call of Beyond",
+            "originalTitle": "Call of Beyond",
+            "appId": null,
+            "evidence": [
+              "оригінальна назва"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-call-of-beyond-14de4fe8ff0f6956",
+      "originalGameSha256": "5f5b8122da4ab80af7da99d538227c66176f2caefb65128d9ff0239c9fe86922",
+      "raw": {
+        "title": "",
+        "originalTitle": "Call of Beyond",
+        "steamAppId": "",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "Скасована",
+        "year": "",
+        "ukLocalization": "Немає",
+        "ruLocalization": "",
+        "steamUrl": "",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 7,
+      "title": "Gates Motel",
+      "steamAppId": "",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг назви гри.",
+        "candidates": [
+          {
+            "id": "game-gates-motel-c6a1d5d9281da2aa",
+            "slug": "gates-motel",
+            "title": "Gates Motel",
+            "originalTitle": "Gates Motel",
+            "appId": null,
+            "evidence": [
+              "оригінальна назва"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-gates-motel-c6a1d5d9281da2aa",
+      "originalGameSha256": "710f711fcf35617a534dd7082d065fa047e25e7eb672f0c82a9ad83306ec42ca",
+      "raw": {
+        "title": "",
+        "originalTitle": "Gates Motel",
+        "steamAppId": "",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "Скасована",
+        "year": "",
+        "ukLocalization": "Немає",
+        "ruLocalization": "",
+        "steamUrl": "",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 8,
+      "title": "Glimpses of the Past",
+      "steamAppId": "",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг назви гри.",
+        "candidates": [
+          {
+            "id": "game-glimpses-of-the-past-619fc079d297087f",
+            "slug": "glimpses-of-the-past",
+            "title": "Glimpses of the Past",
+            "originalTitle": "Glimpses of the Past",
+            "appId": null,
+            "evidence": [
+              "оригінальна назва"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-glimpses-of-the-past-619fc079d297087f",
+      "originalGameSha256": "228f33a2f8572c9d6150198fcd02ec00d0f7102c51c0aef7585988da5662be7c",
+      "raw": {
+        "title": "",
+        "originalTitle": "Glimpses of the Past",
+        "steamAppId": "",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "Скасована",
+        "year": "",
+        "ukLocalization": "Немає",
+        "ruLocalization": "",
+        "steamUrl": "",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 9,
+      "title": "Good Girl Gone Bad",
+      "steamAppId": "",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг назви гри.",
+        "candidates": [
+          {
+            "id": "game-good-girl-gone-bad-e51e3e9b27aa90eb",
+            "slug": "good-girl-gone-bad",
+            "title": "Good Girl Gone Bad",
+            "originalTitle": "Good Girl Gone Bad",
+            "appId": null,
+            "evidence": [
+              "оригінальна назва"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-good-girl-gone-bad-e51e3e9b27aa90eb",
+      "originalGameSha256": "b822638576e464c1afb17bd68ce56ccc887bc2aea8955341ce514a3de87580ec",
+      "raw": {
+        "title": "",
+        "originalTitle": "Good Girl Gone Bad",
+        "steamAppId": "",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "Скасована",
+        "year": "",
+        "ukLocalization": "Немає",
+        "ruLocalization": "",
+        "steamUrl": "",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 10,
+      "title": "High Pressure",
+      "steamAppId": "",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг назви гри.",
+        "candidates": [
+          {
+            "id": "game-high-pressure-2c6751feaf1331af",
+            "slug": "high-pressure",
+            "title": "High Pressure",
+            "originalTitle": "High Pressure",
+            "appId": null,
+            "evidence": [
+              "оригінальна назва"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-high-pressure-2c6751feaf1331af",
+      "originalGameSha256": "ce384b575116f9a7c10a9e24f20eb8d3b854e2543888f0f5d2e672b328563cf4",
+      "raw": {
+        "title": "",
+        "originalTitle": "High Pressure",
+        "steamAppId": "",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "Скасована",
+        "year": "",
+        "ukLocalization": "Немає",
+        "ruLocalization": "",
+        "steamUrl": "",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 11,
+      "title": "Routes into the Tomorrow",
+      "steamAppId": "",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг назви гри.",
+        "candidates": [
+          {
+            "id": "game-routes-into-the-tomorrow-600fb863329cefe9",
+            "slug": "routes-into-the-tomorrow",
+            "title": "Routes into the Tomorrow",
+            "originalTitle": "Routes into the Tomorrow",
+            "appId": null,
+            "evidence": [
+              "оригінальна назва"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-routes-into-the-tomorrow-600fb863329cefe9",
+      "originalGameSha256": "7d6fcf8adcfc3430b21fe7439d393a643afaafe4211a4057a547638d9e0afdd6",
+      "raw": {
+        "title": "",
+        "originalTitle": "Routes into the Tomorrow",
+        "steamAppId": "",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "Скасована",
+        "year": "",
+        "ukLocalization": "Є",
+        "ruLocalization": "",
+        "steamUrl": "",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 12,
+      "title": "Tavern Of Lust",
+      "steamAppId": "",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг назви гри.",
+        "candidates": [
+          {
+            "id": "game-tavern-of-lust-eae2a7cd9469d06e",
+            "slug": "tavern-of-lust",
+            "title": "Tavern Of Lust",
+            "originalTitle": "Tavern Of Lust",
+            "appId": null,
+            "evidence": [
+              "оригінальна назва"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-tavern-of-lust-eae2a7cd9469d06e",
+      "originalGameSha256": "507119540f4d1db63e398bc84d9f5d4837f14a946964deb9bf1a92063daf782d",
+      "raw": {
+        "title": "",
+        "originalTitle": "Tavern Of Lust",
+        "steamAppId": "",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "Анонсована",
+        "year": "",
+        "ukLocalization": "Немає",
+        "ruLocalization": "",
+        "steamUrl": "",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 13,
+      "title": "The Dungeons of N'ul",
+      "steamAppId": "",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг назви гри.",
+        "candidates": [
+          {
+            "id": "game-the-dungeons-of-nul-92bcca42cc0902e6",
+            "slug": "the-dungeons-of-nul",
+            "title": "The Dungeons of N'ul",
+            "originalTitle": "The Dungeons of N'ul",
+            "appId": null,
+            "evidence": [
+              "оригінальна назва"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-the-dungeons-of-nul-92bcca42cc0902e6",
+      "originalGameSha256": "47d5583eef7ed2ad7d79fdf39696fa4d99b9687398dc4c0e687d0f7fa7e27ed1",
+      "raw": {
+        "title": "",
+        "originalTitle": "The Dungeons of N'ul",
+        "steamAppId": "",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "Скасована",
+        "year": "",
+        "ukLocalization": "Немає",
+        "ruLocalization": "",
+        "steamUrl": "",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 14,
+      "title": "The Last Barbarian",
+      "steamAppId": "",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг назви гри.",
+        "candidates": [
+          {
+            "id": "game-the-last-barbarian-81abea4377cc46b4",
+            "slug": "the-last-barbarian",
+            "title": "The Last Barbarian",
+            "originalTitle": "The Last Barbarian",
+            "appId": null,
+            "evidence": [
+              "оригінальна назва"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-the-last-barbarian-81abea4377cc46b4",
+      "originalGameSha256": "abed191f2f0e0eec7c18df2705c339fd4f8dc7b6c8f2fa262c8c12d0303517fc",
+      "raw": {
+        "title": "",
+        "originalTitle": "The Last Barbarian",
+        "steamAppId": "",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "",
+        "year": "",
+        "ukLocalization": "Немає",
+        "ruLocalization": "",
+        "steamUrl": "",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 15,
+      "title": "The Silver Lining",
+      "steamAppId": "",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг назви гри.",
+        "candidates": [
+          {
+            "id": "game-the-silver-lining-8dbc0ae9842322b0",
+            "slug": "the-silver-lining",
+            "title": "The Silver Lining",
+            "originalTitle": "The Silver Lining",
+            "appId": null,
+            "evidence": [
+              "оригінальна назва"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-the-silver-lining-8dbc0ae9842322b0",
+      "originalGameSha256": "61fd2ff789e050ac5e901aaf81004d2974bc05d8d54f4c03d53557647cf5626f",
+      "raw": {
+        "title": "",
+        "originalTitle": "The Silver Lining",
+        "steamAppId": "",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "Скасована",
+        "year": "",
+        "ukLocalization": "Немає",
+        "ruLocalization": "",
+        "steamUrl": "",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 16,
+      "title": "Our Red String",
+      "steamAppId": "",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг назви гри.",
+        "candidates": [
+          {
+            "id": "game-our-red-string-f3ca82a2dc3cdf89",
+            "slug": "our-red-string",
+            "title": "Our Red String",
+            "originalTitle": "Our Red String",
+            "appId": null,
+            "evidence": [
+              "оригінальна назва"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-our-red-string-f3ca82a2dc3cdf89",
+      "originalGameSha256": "71338c2f8ee6ca5d114d8ebede30664e3a58003d838673bfaa55dbab084b482b",
+      "raw": {
+        "title": "",
+        "originalTitle": "Our Red String",
+        "steamAppId": "",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "",
+        "year": "",
+        "ukLocalization": "Немає",
+        "ruLocalization": "",
+        "steamUrl": "",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 17,
+      "title": "Wands and Witches",
+      "steamAppId": "",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг назви гри.",
+        "candidates": [
+          {
+            "id": "game-wands-and-witches-2dedd44ac029d065",
+            "slug": "wands-and-witches",
+            "title": "Wands and Witches",
+            "originalTitle": "Wands and Witches",
+            "appId": null,
+            "evidence": [
+              "оригінальна назва"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-wands-and-witches-2dedd44ac029d065",
+      "originalGameSha256": "314a00ecc7296ed173f365e61a7c2243c4b3f39cea3688ac4ca85be30d24b8af",
+      "raw": {
+        "title": "",
+        "originalTitle": "Wands and Witches",
+        "steamAppId": "",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "Вийшла",
+        "year": "",
+        "ukLocalization": "Є",
+        "ruLocalization": "",
+        "steamUrl": "",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 18,
+      "title": "Yuna: Reborn",
+      "steamAppId": "",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг назви гри.",
+        "candidates": [
+          {
+            "id": "game-yuna-reborn-5ac72d2dbf3e096f",
+            "slug": "yuna-reborn",
+            "title": "Yuna: Reborn",
+            "originalTitle": "Yuna: Reborn",
+            "appId": null,
+            "evidence": [
+              "оригінальна назва"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-yuna-reborn-5ac72d2dbf3e096f",
+      "originalGameSha256": "d7c0e4e1e01bb4f77f95a92a3fb67f6306ecc3866004d65f1c16aea6fd898dab",
+      "raw": {
+        "title": "",
+        "originalTitle": "Yuna: Reborn",
+        "steamAppId": "",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "",
+        "year": "",
+        "ukLocalization": "Немає",
+        "ruLocalization": "",
+        "steamUrl": "",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 19,
+      "title": "Shut Up and Dance",
+      "steamAppId": "",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг назви гри.",
+        "candidates": [
+          {
+            "id": "game-shut-up-and-dance-ed486ae5f9829f55",
+            "slug": "shut-up-and-dance",
+            "title": "Shut Up and Dance",
+            "originalTitle": "Shut Up and Dance",
+            "appId": null,
+            "evidence": [
+              "оригінальна назва"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-shut-up-and-dance-ed486ae5f9829f55",
+      "originalGameSha256": "f56b4c41181b5ebba37d19010350ea8a8a3246f4c52532fa971dabd1952d3909",
+      "raw": {
+        "title": "",
+        "originalTitle": "Shut Up and Dance",
+        "steamAppId": "",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "",
+        "year": "",
+        "ukLocalization": "Немає",
+        "ruLocalization": "",
+        "steamUrl": "https://store.steampowered.com/app/2218930/Shut_Up_and_Dance_Special_Edition/",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 20,
+      "title": "Краща угода",
+      "steamAppId": "",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг назви гри.",
+        "candidates": [
+          {
+            "id": "game-c7ce2fb0-65bc-417a-b420-453376c7b615",
+            "slug": "the-better-deal",
+            "title": "Краща угода",
+            "originalTitle": "The Better Deal",
+            "appId": "5200360",
+            "evidence": [
+              "українська назва",
+              "оригінальна назва"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-c7ce2fb0-65bc-417a-b420-453376c7b615",
+      "originalGameSha256": "19a1ffdf4287166a7811b6586f63686af3245fcf3fdc9c143422b13323b312ec",
+      "raw": {
+        "title": "Краща угода",
+        "originalTitle": "The Better Deal",
+        "steamAppId": "",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "Вийшла",
+        "year": "",
+        "ukLocalization": "Є",
+        "ruLocalization": "",
+        "steamUrl": "https://store.steampowered.com/app/5200360/The_Better_Deal_Complete_Story/",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 21,
+      "title": "Lewd Massage",
+      "steamAppId": "4373950",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг Steam AppID.",
+        "candidates": [
+          {
+            "id": "game-lewd-massage-027320f782322637",
+            "slug": "lewd-massage",
+            "title": "Lewd Massage",
+            "originalTitle": "Lewd Massage",
+            "appId": "4373950",
+            "evidence": [
+              "Steam AppID"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-lewd-massage-027320f782322637",
+      "originalGameSha256": "51675b474a8bcf82688d752fb16d658346c5b9887358dc5b9278d22d28408e56",
+      "raw": {
+        "title": "",
+        "originalTitle": "Lewd Massage",
+        "steamAppId": "4373950",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "",
+        "year": "",
+        "ukLocalization": "Немає",
+        "ruLocalization": "",
+        "steamUrl": "https://store.steampowered.com/app/4373950/",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 22,
+      "title": "Parasite Echo",
+      "steamAppId": "3645530",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг Steam AppID.",
+        "candidates": [
+          {
+            "id": "game-parasite-echo-ddebf6ade16924b3",
+            "slug": "parasite-echo",
+            "title": "Parasite Echo",
+            "originalTitle": "Parasite Echo",
+            "appId": "3645530",
+            "evidence": [
+              "Steam AppID"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-parasite-echo-ddebf6ade16924b3",
+      "originalGameSha256": "ef76e47083c606a8b4957b344cebc9ce024d1f2f4c3d096a7ea63465d501e37f",
+      "raw": {
+        "title": "",
+        "originalTitle": "Parasite Echo",
+        "steamAppId": "3645530",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "",
+        "year": "",
+        "ukLocalization": "Немає",
+        "ruLocalization": "",
+        "steamUrl": "https://store.steampowered.com/app/3645530/",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 23,
+      "title": "The Ark: Sci-Fi Adult Game",
+      "steamAppId": "2940250",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг Steam AppID.",
+        "candidates": [
+          {
+            "id": "game-the-ark-sci-fi-adult-game-9a04ec974026090e",
+            "slug": "the-ark-sci-fi-adult-game",
+            "title": "The Ark: Sci-Fi Adult Game",
+            "originalTitle": "The Ark: Sci-Fi Adult Game",
+            "appId": "2940250",
+            "evidence": [
+              "Steam AppID"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-the-ark-sci-fi-adult-game-9a04ec974026090e",
+      "originalGameSha256": "28347806ff73b499dbc7099c1333f8c53ea0a36d2bcb712a7bbeb03e1e74cd57",
+      "raw": {
+        "title": "",
+        "originalTitle": "The Ark: Sci-Fi Adult Game",
+        "steamAppId": "2940250",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "",
+        "year": "",
+        "ukLocalization": "Немає",
+        "ruLocalization": "",
+        "steamUrl": "https://store.steampowered.com/app/2940250/The_Ark_Adult_Game/",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 24,
+      "title": "Velvet's Veil",
+      "steamAppId": "3350440",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг Steam AppID.",
+        "candidates": [
+          {
+            "id": "game-velvets-veil-ea02e8bff1225991",
+            "slug": "velvets-veil",
+            "title": "Velvet's Veil",
+            "originalTitle": "Velvet's Veil",
+            "appId": "3350440",
+            "evidence": [
+              "Steam AppID"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-velvets-veil-ea02e8bff1225991",
+      "originalGameSha256": "abea1e3cc64c3573244c07548dbac359c986cf8e717209c71b73df7720fbbb54",
+      "raw": {
+        "title": "",
+        "originalTitle": "Velvet's Veil",
+        "steamAppId": "3350440",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "",
+        "year": "",
+        "ukLocalization": "Немає",
+        "ruLocalization": "",
+        "steamUrl": "https://store.steampowered.com/app/3350440/Velvets_Veil/",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 25,
+      "title": "HENTAI: NAZI GIRL",
+      "steamAppId": "2084520",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг Steam AppID.",
+        "candidates": [
+          {
+            "id": "game-hentai-nazi-girl-c18157d3e2746c65",
+            "slug": "hentai-nazi-girl",
+            "title": "HENTAI: NAZI GIRL",
+            "originalTitle": "HENTAI: NAZI GIRL",
+            "appId": "2084520",
+            "evidence": [
+              "Steam AppID"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-hentai-nazi-girl-c18157d3e2746c65",
+      "originalGameSha256": "674fb9c2099891295554337be4be17e718736386b745f795787dd68bb560934d",
+      "raw": {
+        "title": "",
+        "originalTitle": "HENTAI: NAZI GIRL",
+        "steamAppId": "2084520",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "",
+        "year": "",
+        "ukLocalization": "Немає",
+        "ruLocalization": "",
+        "steamUrl": "https://store.steampowered.com/app/2084520/",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 26,
+      "title": "Hentai Secrets",
+      "steamAppId": "2301040",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг Steam AppID.",
+        "candidates": [
+          {
+            "id": "game-hentai-secrets-82a396856e8a0e0d",
+            "slug": "hentai-secrets",
+            "title": "Hentai Secrets",
+            "originalTitle": "Hentai Secrets",
+            "appId": "2301040",
+            "evidence": [
+              "Steam AppID"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-hentai-secrets-82a396856e8a0e0d",
+      "originalGameSha256": "4fd5a0dc2938ccd30d3b8a9e14ba14e8667dccf4b629af787a251588b7782606",
+      "raw": {
+        "title": "",
+        "originalTitle": "Hentai Secrets",
+        "steamAppId": "2301040",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "",
+        "year": "",
+        "ukLocalization": "Немає",
+        "ruLocalization": "",
+        "steamUrl": "https://store.steampowered.com/app/2301040/",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 27,
+      "title": "Hentai Angel: Smite the Nazis",
+      "steamAppId": "2380590",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг Steam AppID.",
+        "candidates": [
+          {
+            "id": "game-hentai-angel-smite-the-nazis-3e4511c258dc3ed6",
+            "slug": "hentai-angel-smite-the-nazis",
+            "title": "Hentai Angel: Smite the Nazis",
+            "originalTitle": "Hentai Angel: Smite the Nazis",
+            "appId": "2380590",
+            "evidence": [
+              "Steam AppID"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-hentai-angel-smite-the-nazis-3e4511c258dc3ed6",
+      "originalGameSha256": "68de0bb8e031a1f7345031d66616ae6ef9c6c92077d0f5bcdd043a48967a9314",
+      "raw": {
+        "title": "",
+        "originalTitle": "Hentai Angel: Smite the Nazis",
+        "steamAppId": "2380590",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "",
+        "year": "",
+        "ukLocalization": "Є",
+        "ruLocalization": "",
+        "steamUrl": "https://store.steampowered.com/app/2380590/",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 28,
+      "title": "St. Maria Village",
+      "steamAppId": "2900860",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг Steam AppID.",
+        "candidates": [
+          {
+            "id": "game-st-maria-village-6019b853e56f3191",
+            "slug": "st-maria-village",
+            "title": "St. Maria Village",
+            "originalTitle": "St. Maria Village",
+            "appId": "2900860",
+            "evidence": [
+              "Steam AppID"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-st-maria-village-6019b853e56f3191",
+      "originalGameSha256": "1882f2d292c0d7c9bd6e55620d6c0433b517b03eeca481ea2f6cbb53f3b6c23e",
+      "raw": {
+        "title": "",
+        "originalTitle": "St. Maria Village",
+        "steamAppId": "2900860",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "",
+        "year": "",
+        "ukLocalization": "Є",
+        "ruLocalization": "",
+        "steamUrl": "https://store.steampowered.com/app/2900860/",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 29,
+      "title": "The Knight of the Crimson Tower",
+      "steamAppId": "1187190",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг Steam AppID.",
+        "candidates": [
+          {
+            "id": "game-the-knight-of-the-crimson-tower-064bd31ef2b74d07",
+            "slug": "the-knight-of-the-crimson-tower",
+            "title": "The Knight of the Crimson Tower",
+            "originalTitle": "The Knight of the Crimson Tower",
+            "appId": "1187190",
+            "evidence": [
+              "Steam AppID"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-the-knight-of-the-crimson-tower-064bd31ef2b74d07",
+      "originalGameSha256": "7e7b125a69306106570aa1b6b4e290a7c982bc84c7a0beb85a17e57c81bc421a",
+      "raw": {
+        "title": "",
+        "originalTitle": "The Knight of the Crimson Tower",
+        "steamAppId": "1187190",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "",
+        "year": "",
+        "ukLocalization": "Є",
+        "ruLocalization": "",
+        "steamUrl": "https://store.steampowered.com/app/1187190/",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 30,
+      "title": "Raid",
+      "steamAppId": "1239470",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг Steam AppID.",
+        "candidates": [
+          {
+            "id": "game-raid-496c17c2efdb8f93",
+            "slug": "raid",
+            "title": "Raid",
+            "originalTitle": "Raid",
+            "appId": "1239470",
+            "evidence": [
+              "Steam AppID"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-raid-496c17c2efdb8f93",
+      "originalGameSha256": "1c108800c0bb0d35a2970a84847f98f975f1b47dcfb4982ebb5d9560c70602cb",
+      "raw": {
+        "title": "",
+        "originalTitle": "Raid",
+        "steamAppId": "1239470",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "",
+        "year": "",
+        "ukLocalization": "Є",
+        "ruLocalization": "",
+        "steamUrl": "https://store.steampowered.com/app/1239470/",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 31,
+      "title": "Lifesigns",
+      "steamAppId": "1383620",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг Steam AppID.",
+        "candidates": [
+          {
+            "id": "game-lifesigns-576d7de7f319ad8d",
+            "slug": "lifesigns",
+            "title": "Lifesigns",
+            "originalTitle": "Lifesigns",
+            "appId": "1383620",
+            "evidence": [
+              "Steam AppID"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-lifesigns-576d7de7f319ad8d",
+      "originalGameSha256": "8cca72be074496c7f8a7e8a6991529009ac481ba6bf327cb18e7c91e5a61b648",
+      "raw": {
+        "title": "",
+        "originalTitle": "Lifesigns",
+        "steamAppId": "1383620",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "",
+        "year": "",
+        "ukLocalization": "Немає",
+        "ruLocalization": "",
+        "steamUrl": "https://store.steampowered.com/app/1383620/",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 32,
+      "title": "For Ever Melancholia",
+      "steamAppId": "2812800",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг Steam AppID.",
+        "candidates": [
+          {
+            "id": "game-for-ever-melancholia-a4c792d498b1badd",
+            "slug": "for-ever-melancholia",
+            "title": "For Ever Melancholia",
+            "originalTitle": "For Ever Melancholia",
+            "appId": "2812800",
+            "evidence": [
+              "Steam AppID"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-for-ever-melancholia-a4c792d498b1badd",
+      "originalGameSha256": "948c2d2f372e2cef54db9a1689f6fe18aa6d96fa943400dd226e049dbccf09d1",
+      "raw": {
+        "title": "",
+        "originalTitle": "For Ever Melancholia",
+        "steamAppId": "2812800",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "",
+        "year": "",
+        "ukLocalization": "Немає",
+        "ruLocalization": "",
+        "steamUrl": "https://store.steampowered.com/app/2812800/",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 33,
+      "title": "Phantoms",
+      "steamAppId": "3393580",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг Steam AppID.",
+        "candidates": [
+          {
+            "id": "game-phantoms-68a6602cc8feab89",
+            "slug": "phantoms",
+            "title": "Phantoms",
+            "originalTitle": "Phantoms",
+            "appId": "3393580",
+            "evidence": [
+              "Steam AppID"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-phantoms-68a6602cc8feab89",
+      "originalGameSha256": "ea863983fd6fc33c9e765b3847e0a69857a95855141ff4ff971d3e9a489455f3",
+      "raw": {
+        "title": "",
+        "originalTitle": "Phantoms",
+        "steamAppId": "3393580",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "",
+        "year": "",
+        "ukLocalization": "Немає",
+        "ruLocalization": "",
+        "steamUrl": "https://store.steampowered.com/app/3393580/",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 34,
+      "title": "Sand Story",
+      "steamAppId": "1749420",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг Steam AppID.",
+        "candidates": [
+          {
+            "id": "game-sand-story-1f4eb384413c81dc",
+            "slug": "sand-story",
+            "title": "Sand Story",
+            "originalTitle": "Sand Story",
+            "appId": "1749420",
+            "evidence": [
+              "Steam AppID"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-sand-story-1f4eb384413c81dc",
+      "originalGameSha256": "bcb69f050cfe1ba9b66d8ced2900367467fa628ab03863f41609b39e9898703b",
+      "raw": {
+        "title": "",
+        "originalTitle": "Sand Story",
+        "steamAppId": "1749420",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "",
+        "year": "",
+        "ukLocalization": "Є",
+        "ruLocalization": "",
+        "steamUrl": "https://store.steampowered.com/app/1749420/",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 35,
+      "title": "Office Love Affair",
+      "steamAppId": "1597430",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг Steam AppID.",
+        "candidates": [
+          {
+            "id": "game-office-love-affair-c8a163e28d8ae2ca",
+            "slug": "office-love-affair",
+            "title": "Office Love Affair",
+            "originalTitle": "Office Love Affair",
+            "appId": "1597430",
+            "evidence": [
+              "Steam AppID"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-office-love-affair-c8a163e28d8ae2ca",
+      "originalGameSha256": "52563ca127b1b74c2067402a0c5c2d39cea25fe5b150d0bdf90a2e96a2c00f16",
+      "raw": {
+        "title": "",
+        "originalTitle": "Office Love Affair",
+        "steamAppId": "1597430",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "Вийшла",
+        "year": "",
+        "ukLocalization": "Немає",
+        "ruLocalization": "",
+        "steamUrl": "https://store.steampowered.com/app/1597430/",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 36,
+      "title": "Milf City",
+      "steamAppId": "1706820",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг Steam AppID.",
+        "candidates": [
+          {
+            "id": "game-milf-city-8b0d57aff86f0893",
+            "slug": "milf-city",
+            "title": "Milf City",
+            "originalTitle": "Milf City",
+            "appId": "1706820",
+            "evidence": [
+              "Steam AppID"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-milf-city-8b0d57aff86f0893",
+      "originalGameSha256": "314dde6c5f3b2437798636116db6ffb5829cd9d403f4a44ea9367d1789ebb022",
+      "raw": {
+        "title": "",
+        "originalTitle": "Milf City",
+        "steamAppId": "1706820",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "Вийшла",
+        "year": "",
+        "ukLocalization": "Є",
+        "ruLocalization": "",
+        "steamUrl": "https://store.steampowered.com/app/1706820/",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 37,
+      "title": "MILF HUNTER",
+      "steamAppId": "1854970",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг Steam AppID.",
+        "candidates": [
+          {
+            "id": "game-milf-hunter-50663ac809db3081",
+            "slug": "milf-hunter",
+            "title": "MILF HUNTER",
+            "originalTitle": "MILF HUNTER",
+            "appId": "1854970",
+            "evidence": [
+              "Steam AppID"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-milf-hunter-50663ac809db3081",
+      "originalGameSha256": "b570200a4981103610dd221b5b1ea966f93eb9abceb2b1aed29b7e7d847f5655",
+      "raw": {
+        "title": "",
+        "originalTitle": "MILF HUNTER",
+        "steamAppId": "1854970",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "Вийшла",
+        "year": "",
+        "ukLocalization": "Є",
+        "ruLocalization": "",
+        "steamUrl": "https://store.steampowered.com/app/1854970/",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 38,
+      "title": "Animal Wish",
+      "steamAppId": "2056970",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг Steam AppID.",
+        "candidates": [
+          {
+            "id": "game-animal-wish-d6f71fece5e514bf",
+            "slug": "animal-wish",
+            "title": "Animal Wish",
+            "originalTitle": "Animal Wish",
+            "appId": "2056970",
+            "evidence": [
+              "Steam AppID"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-animal-wish-d6f71fece5e514bf",
+      "originalGameSha256": "f53da4510f8108506bea2788e22adfcab2e14f8e0467b9fb60702b6f07820b24",
+      "raw": {
+        "title": "",
+        "originalTitle": "Animal Wish",
+        "steamAppId": "2056970",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "Вийшла",
+        "year": "",
+        "ukLocalization": "Є",
+        "ruLocalization": "",
+        "steamUrl": "https://store.steampowered.com/app/2056970/",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 39,
+      "title": "Yokai's Wish",
+      "steamAppId": "2151700",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг Steam AppID.",
+        "candidates": [
+          {
+            "id": "game-yokais-wish-aa58e89fd4b20a52",
+            "slug": "yokais-wish",
+            "title": "Yokai's Wish",
+            "originalTitle": "Yokai's Wish",
+            "appId": "2151700",
+            "evidence": [
+              "Steam AppID"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-yokais-wish-aa58e89fd4b20a52",
+      "originalGameSha256": "b319c617df1766a45377d00b83e9abd85bd29c3fabc64972ff305f7cb73f52f5",
+      "raw": {
+        "title": "",
+        "originalTitle": "Yokai's Wish",
+        "steamAppId": "2151700",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "Вийшла",
+        "year": "",
+        "ukLocalization": "Є",
+        "ruLocalization": "",
+        "steamUrl": "https://store.steampowered.com/app/2151700/",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 40,
+      "title": "Sister Wish",
+      "steamAppId": "2251510",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг Steam AppID.",
+        "candidates": [
+          {
+            "id": "game-sister-wish-cf8a45a619236197",
+            "slug": "sister-wish",
+            "title": "Sister Wish",
+            "originalTitle": "Sister Wish",
+            "appId": "2251510",
+            "evidence": [
+              "Steam AppID"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-sister-wish-cf8a45a619236197",
+      "originalGameSha256": "425c49ba46aa063371e95b52bd24c709bd45a618a9016cf25f01851d3036a4d1",
+      "raw": {
+        "title": "",
+        "originalTitle": "Sister Wish",
+        "steamAppId": "2251510",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "Вийшла",
+        "year": "",
+        "ukLocalization": "Є",
+        "ruLocalization": "",
+        "steamUrl": "https://store.steampowered.com/app/2251510/",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 41,
+      "title": "Isekai Hero",
+      "steamAppId": "2587950",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг Steam AppID.",
+        "candidates": [
+          {
+            "id": "game-isekai-hero-86790cccaa1fcc71",
+            "slug": "isekai-hero",
+            "title": "Isekai Hero",
+            "originalTitle": "Isekai Hero",
+            "appId": "2587950",
+            "evidence": [
+              "Steam AppID"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-isekai-hero-86790cccaa1fcc71",
+      "originalGameSha256": "3325b87a69b4ce6c02aaf49656ae30455eeb2afd18afa06dc51089cc3be2452a",
+      "raw": {
+        "title": "",
+        "originalTitle": "Isekai Hero",
+        "steamAppId": "2587950",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "Вийшла",
+        "year": "",
+        "ukLocalization": "Є",
+        "ruLocalization": "",
+        "steamUrl": "https://store.steampowered.com/app/2587950/",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 42,
+      "title": "Hentai Shinobi",
+      "steamAppId": "4186830",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг Steam AppID.",
+        "candidates": [
+          {
+            "id": "game-hentai-shinobi-d1fdf8c9a37d3166",
+            "slug": "hentai-shinobi",
+            "title": "Hentai Shinobi",
+            "originalTitle": "Hentai Shinobi",
+            "appId": "4186830",
+            "evidence": [
+              "Steam AppID"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-hentai-shinobi-d1fdf8c9a37d3166",
+      "originalGameSha256": "e79e65d739feff57e3fe9d402a7c0779490374ba307941b64723e9a86809668c",
+      "raw": {
+        "title": "",
+        "originalTitle": "Hentai Shinobi",
+        "steamAppId": "4186830",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "Вийшла",
+        "year": "",
+        "ukLocalization": "Є",
+        "ruLocalization": "",
+        "steamUrl": "https://store.steampowered.com/app/4186830/",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 43,
+      "title": "Hentai Cowgirl",
+      "steamAppId": "4188100",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг Steam AppID.",
+        "candidates": [
+          {
+            "id": "game-hentai-cowgirl-a7906a61e6d0484c",
+            "slug": "hentai-cowgirl",
+            "title": "Hentai Cowgirl",
+            "originalTitle": "Hentai Cowgirl",
+            "appId": "4188100",
+            "evidence": [
+              "Steam AppID"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-hentai-cowgirl-a7906a61e6d0484c",
+      "originalGameSha256": "a5f022914465db84255fbdb123eced06bbaa929450dba347929fee5bee1008ca",
+      "raw": {
+        "title": "",
+        "originalTitle": "Hentai Cowgirl",
+        "steamAppId": "4188100",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "Вийшла",
+        "year": "",
+        "ukLocalization": "Є",
+        "ruLocalization": "",
+        "steamUrl": "https://store.steampowered.com/app/4188100/",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 44,
+      "title": "Hentai Barmaid",
+      "steamAppId": "4188460",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг Steam AppID.",
+        "candidates": [
+          {
+            "id": "game-hentai-barmaid-b028b0b5b4089f62",
+            "slug": "hentai-barmaid",
+            "title": "Hentai Barmaid",
+            "originalTitle": "Hentai Barmaid",
+            "appId": "4188460",
+            "evidence": [
+              "Steam AppID"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-hentai-barmaid-b028b0b5b4089f62",
+      "originalGameSha256": "29453076e43e457daac2a5c1e67d4516c6494d8c4f3e48b9582bce3990a11ffa",
+      "raw": {
+        "title": "",
+        "originalTitle": "Hentai Barmaid",
+        "steamAppId": "4188460",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "Вийшла",
+        "year": "",
+        "ukLocalization": "Є",
+        "ruLocalization": "",
+        "steamUrl": "https://store.steampowered.com/app/4188460/",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 45,
+      "title": "Hentai Pop Star",
+      "steamAppId": "4219490",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг Steam AppID.",
+        "candidates": [
+          {
+            "id": "game-hentai-pop-star-966435f5d1dc4ec3",
+            "slug": "hentai-pop-star",
+            "title": "Hentai Pop Star",
+            "originalTitle": "Hentai Pop Star",
+            "appId": "4219490",
+            "evidence": [
+              "Steam AppID"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-hentai-pop-star-966435f5d1dc4ec3",
+      "originalGameSha256": "76f6045ef7cfdee1e38477cda00e785ff4a897506c506ef87e6f6381cf32629c",
+      "raw": {
+        "title": "",
+        "originalTitle": "Hentai Pop Star",
+        "steamAppId": "4219490",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "Вийшла",
+        "year": "",
+        "ukLocalization": "Є",
+        "ruLocalization": "",
+        "steamUrl": "https://store.steampowered.com/app/4219490/",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 46,
+      "title": "Hentai Spacegirl",
+      "steamAppId": "4220470",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг Steam AppID.",
+        "candidates": [
+          {
+            "id": "game-hentai-spacegirl-ab8f443e0722b3d1",
+            "slug": "hentai-spacegirl",
+            "title": "Hentai Spacegirl",
+            "originalTitle": "Hentai Spacegirl",
+            "appId": "4220470",
+            "evidence": [
+              "Steam AppID"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-hentai-spacegirl-ab8f443e0722b3d1",
+      "originalGameSha256": "365180b5f13d084c348fb49cac8bc16b1a0a74e8c3754b18b4ad6bea72444089",
+      "raw": {
+        "title": "",
+        "originalTitle": "Hentai Spacegirl",
+        "steamAppId": "4220470",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "Вийшла",
+        "year": "",
+        "ukLocalization": "Є",
+        "ruLocalization": "",
+        "steamUrl": "https://store.steampowered.com/app/4220470/",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 47,
+      "title": "Hentai Archer",
+      "steamAppId": "4220540",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг Steam AppID.",
+        "candidates": [
+          {
+            "id": "game-hentai-archer-be658618ab9256b9",
+            "slug": "hentai-archer",
+            "title": "Hentai Archer",
+            "originalTitle": "Hentai Archer",
+            "appId": "4220540",
+            "evidence": [
+              "Steam AppID"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-hentai-archer-be658618ab9256b9",
+      "originalGameSha256": "e3c8770ff7e39d0fb15ea01f1e4fb5012281034730e68f5707011792a07fb8c1",
+      "raw": {
+        "title": "",
+        "originalTitle": "Hentai Archer",
+        "steamAppId": "4220540",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "Вийшла",
+        "year": "",
+        "ukLocalization": "Є",
+        "ruLocalization": "",
+        "steamUrl": "https://store.steampowered.com/app/4220540/",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 48,
+      "title": "Вздовж самотніх тіней",
+      "steamAppId": "4546480",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг Steam AppID.",
+        "candidates": [
+          {
+            "id": "game-001",
+            "slug": "test-game-1",
+            "title": "Вздовж самотніх тіней",
+            "originalTitle": "Along the Lonely Shadows",
+            "appId": 4546480,
+            "evidence": [
+              "Steam AppID"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-001",
+      "originalGameSha256": "4991b1d318cf413a39c78e3245042d2272498cca926f192db47d2d7b73349ebd",
+      "raw": {
+        "title": "Вздовж самотніх тіней",
+        "originalTitle": "Along the Lonely Shadows",
+        "steamAppId": "4546480",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "Вийшла",
+        "year": "",
+        "ukLocalization": "Є",
+        "ruLocalization": "",
+        "steamUrl": "https://store.steampowered.com/app/4546480/",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 49,
+      "title": "Virtual Girlfriend",
+      "steamAppId": "3710450",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг Steam AppID.",
+        "candidates": [
+          {
+            "id": "game-virtual-girlfriend-25dbb009421347d3",
+            "slug": "virtual-girlfriend",
+            "title": "Virtual Girlfriend",
+            "originalTitle": "Virtual Girlfriend",
+            "appId": "3710450",
+            "evidence": [
+              "Steam AppID"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-virtual-girlfriend-25dbb009421347d3",
+      "originalGameSha256": "7328ec5b16f9989d21bc16675ff4a46f27b606d933ae3b89a41449bbca2afec1",
+      "raw": {
+        "title": "",
+        "originalTitle": "Virtual Girlfriend",
+        "steamAppId": "3710450",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "Вийшла",
+        "year": "",
+        "ukLocalization": "Є",
+        "ruLocalization": "",
+        "steamUrl": "https://store.steampowered.com/app/3710450/",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 50,
+      "title": "Lustful Beauties: Forbidden Pleasures",
+      "steamAppId": "4596020",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг Steam AppID.",
+        "candidates": [
+          {
+            "id": "game-lustful-beauties-forbidden-pleasures-03a50720370b30e3",
+            "slug": "lustful-beauties-forbidden-pleasures",
+            "title": "Lustful Beauties: Forbidden Pleasures",
+            "originalTitle": "Lustful Beauties: Forbidden Pleasures",
+            "appId": "4596020",
+            "evidence": [
+              "Steam AppID"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-lustful-beauties-forbidden-pleasures-03a50720370b30e3",
+      "originalGameSha256": "a764f6e8ef94ea83182a35e7b808f1caeefff636c1397add071f818f77b8f90e",
+      "raw": {
+        "title": "",
+        "originalTitle": "Lustful Beauties: Forbidden Pleasures",
+        "steamAppId": "4596020",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "Вийшла",
+        "year": "",
+        "ukLocalization": "Є",
+        "ruLocalization": "",
+        "steamUrl": "https://store.steampowered.com/app/4596020/",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    },
+    {
+      "rowNumber": 51,
+      "title": "Desktop Companion: Alt Girl",
+      "steamAppId": "4977520",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг Steam AppID.",
+        "candidates": [
+          {
+            "id": "game-desktop-companion-alt-girl-1753fe7a3fb36f59",
+            "slug": "desktop-companion-alt-girl",
+            "title": "Desktop Companion: Alt Girl",
+            "originalTitle": "Desktop Companion: Alt Girl",
+            "appId": "4977520",
+            "evidence": [
+              "Steam AppID"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "gameId": "game-desktop-companion-alt-girl-1753fe7a3fb36f59",
+      "originalGameSha256": "5cc34666b3e3ef4c4de925163b8fa9fc9d187c5f83a3685e21bd2626c6080d97",
+      "raw": {
+        "title": "",
+        "originalTitle": "Desktop Companion: Alt Girl",
+        "steamAppId": "4977520",
+        "engine": "",
+        "genres": "",
+        "releaseStatus": "Вийшла",
+        "year": "",
+        "ukLocalization": "Є",
+        "ruLocalization": "",
+        "steamUrl": "https://store.steampowered.com/app/4977520/",
+        "itchUrl": "",
+        "officialUrl": ""
+      },
+      "changes": [],
+      "issues": [],
+      "conflicts": [],
+      "status": "skip"
+    }
+  ]
+}

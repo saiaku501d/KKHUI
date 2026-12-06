@@ -1,0 +1,179 @@
+{
+  "definitions": [
+    {
+      "id": "tag-40310db2-94aa-405b-92b9-670a7e4c151c",
+      "label": "Аніме",
+      "group": "visual"
+    },
+    {
+      "id": "anime",
+      "label": "Аніме-стилістика",
+      "group": "visual"
+    },
+    {
+      "id": "atmospheric",
+      "label": "Атмосферність",
+      "group": "theme"
+    },
+    {
+      "id": "action",
+      "label": "Бойовик",
+      "group": "format"
+    },
+    {
+      "id": "rest",
+      "label": "Відпочинок",
+      "group": "other"
+    },
+    {
+      "id": "visual-novel",
+      "label": "Візуальна новела",
+      "group": "format"
+    },
+    {
+      "id": "choices-matter",
+      "label": "Вплив вибору",
+      "group": "mechanics"
+    },
+    {
+      "id": "puzzle",
+      "label": "Головоломка",
+      "group": "mechanics"
+    },
+    {
+      "id": "2d",
+      "label": "Двовимірність",
+      "group": "visual"
+    },
+    {
+      "id": "exploration",
+      "label": "Дослідження",
+      "group": "mechanics"
+    },
+    {
+      "id": "emot",
+      "label": "Емоційність",
+      "group": "other"
+    },
+    {
+      "id": "indie",
+      "label": "Інді",
+      "group": "other"
+    },
+    {
+      "id": "interactive-fiction",
+      "label": "Інтерактивна література",
+      "group": "format"
+    },
+    {
+      "id": "casual",
+      "label": "Казуальна гра",
+      "group": "format"
+    },
+    {
+      "id": "lgbtq",
+      "label": "ЛГБТК+",
+      "group": "theme"
+    },
+    {
+      "id": "linear",
+      "label": "Лінійність",
+      "group": "mechanics"
+    },
+    {
+      "id": "kawaii",
+      "label": "Миловидно",
+      "group": "visual"
+    },
+    {
+      "id": "nudity",
+      "label": "Оголеність",
+      "group": "mechanics"
+    },
+    {
+      "id": "singleplayer",
+      "label": "Одноосібна гра",
+      "group": "format"
+    },
+    {
+      "id": "pixel-art",
+      "label": "Піксельна графіка",
+      "group": "visual"
+    },
+    {
+      "id": "adventure",
+      "label": "Пригоди",
+      "group": "format"
+    },
+    {
+      "id": "real",
+      "label": "Реалізм",
+      "group": "theme"
+    },
+    {
+      "id": "romance",
+      "label": "Романтика",
+      "group": "theme"
+    },
+    {
+      "id": "12095",
+      "label": "Сексуальний вміст",
+      "group": "other"
+    },
+    {
+      "id": "dating-sim",
+      "label": "Симулятор побачень",
+      "group": "format"
+    },
+    {
+      "id": "story-rich",
+      "label": "Сюжетна",
+      "group": "theme"
+    },
+    {
+      "id": "match3",
+      "label": "Три в ряд",
+      "group": "mechanics"
+    },
+    {
+      "id": "hentai",
+      "label": "Хентай",
+      "group": "other"
+    }
+  ],
+  "assignments": [
+    {
+      "gameId": "game-001",
+      "tags": [
+        {
+          "id": "visual-novel",
+          "sources": [
+            "steam"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "game-c7ce2fb0-65bc-417a-b420-453376c7b615",
+      "tags": [
+        {
+          "id": "visual-novel",
+          "sources": [
+            "steam"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "game-st-maria-village-6019b853e56f3191",
+      "tags": [
+        {
+          "id": "visual-novel",
+          "sources": [
+            "steam"
+          ]
+        }
+      ]
+    }
+  ]
+}

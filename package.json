@@ -1,0 +1,44 @@
+{
+  "name": "ukrainian-games",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test \"tests/*.test.mjs\" tests/check-layout.mjs",
+    "astro": "astro",
+    "validate:data": "node scripts/validate-data.mjs",
+    "prebuild": "npm run validate:data",
+    "sync:steam": "node scripts/check-steam.mjs",
+    "sync:steam:catalog": "node scripts/sync-steam-catalog.mjs",
+    "sync:steam-descriptions": "node scripts/sync-steam-descriptions.mjs",
+    "sync:steam-tags": "node scripts/preview-steam-tags.mjs",
+    "normalize:steam": "node scripts/normalize-steam.mjs",
+    "reconcile:steam": "node scripts/reconcile-steam.mjs",
+    "review:steam": "node scripts/review-steam.mjs",
+    "apply:steam": "node scripts/apply-steam.mjs",
+    "prepare:evidence": "node scripts/prepare-evidence.mjs",
+    "archive:steam": "node scripts/archive-steam.mjs",
+    "verify:steam-history": "node scripts/archive-steam.mjs verify",
+    "diff:steam-history": "node scripts/diff-steam-history.mjs",
+    "review:queue": "node scripts/review-queue.mjs",
+    "admin:local": "node scripts/editor-panel.mjs",
+    "admin:tags": "node scripts/tag-dictionary-editor.mjs",
+    "migrate:steam-tags": "node scripts/migrate-steam-tag-mappings.mjs",
+    "ids:new": "node scripts/generate-identifiers.mjs"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "astro": "^7.4.13",
+    "typescript": "^6.0.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "parse5": "8.1.1",
+    "read-excel-file": "^9.3.20"
+  }
+}

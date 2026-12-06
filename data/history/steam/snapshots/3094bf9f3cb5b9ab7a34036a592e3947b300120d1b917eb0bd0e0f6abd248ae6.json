@@ -1,0 +1,24 @@
+{
+  "sha256": "3094bf9f3cb5b9ab7a34036a592e3947b300120d1b917eb0bd0e0f6abd248ae6",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-the-ark-sci-fi-adult-game-9a04ec974026090e",
+    "appId": "2940250",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "The Ark Adult Game",
+      "developers": [
+        "TheAesthetik"
+      ],
+      "supportedLanguagesRaw": "English<strong>*</strong><br><strong>*</strong>languages with full audio support",
+      "isFree": false,
+      "releaseDate": "Jun 28, 2024",
+      "comingSoon": false,
+      "isEarlyAccess": true
+    }
+  }
+}

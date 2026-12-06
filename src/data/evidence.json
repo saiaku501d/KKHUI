@@ -1,0 +1,16 @@
+[
+    {
+        "id": "ev-steam-example",
+        "gameId": "game-001",
+        "field": "localization.ru",
+        "observedValue": "listed",
+        "source": {
+            "provider": "steam",
+            "url": "https://store.steampowered.com/app/123456/",
+            "checkedAt": "2026-11-20T11:00:00.000Z"
+        },
+        "decisionAt": "2026-11-20T11:30:00.000Z",
+        "appliedAt": "2026-11-20T12:00:00.000Z",
+        "publicNote": "На момент перевірки Steam зазначав російську мову у списку підтримуваних. Це не встановлює дату появи локалізації."
+    }
+]

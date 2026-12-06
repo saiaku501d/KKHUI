@@ -1,0 +1,23 @@
+{
+  "sha256": "007c864779ad643d285adc00646882556b5414f403bae448cfa17df6a092758d",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-hentai-angel-smite-the-nazis-3e4511c258dc3ed6",
+    "appId": "2380590",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "Hentai Angel: Smite the Nazis",
+      "developers": [
+        "DarkLight Studio"
+      ],
+      "supportedLanguagesRaw": "English<strong>*</strong>, Russian, Ukrainian<br><strong>*</strong>languages with full audio support",
+      "isFree": false,
+      "releaseDate": "May 25, 2023",
+      "comingSoon": false
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "sha256": "a6fa8572c9ab77bd76a6705801e314d00a2d45cd1b88d76592549ec0895860ee",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-lewd-massage-027320f782322637",
+    "appId": "4373950",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "Lewd Massage 💦🔞",
+      "developers": [
+        "TheAesthetik"
+      ],
+      "supportedLanguagesRaw": "English<strong>*</strong>, French, Italian, German, Spanish - Spain, Simplified Chinese, Japanese, Portuguese - Brazil, Russian<br><strong>*</strong>languages with full audio support",
+      "isFree": false,
+      "releaseDate": "Oct 8, 2026",
+      "comingSoon": false,
+      "isEarlyAccess": false
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "sha256": "1bf9bdfa143259909a059840e793f75fcaa4e271a7b37e05b1be9338ca6b8bb5",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-c7ce2fb0-65bc-417a-b420-453376c7b615",
+    "appId": "5200360",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "The Better Deal: Complete Story",
+      "developers": [
+        "zegamez"
+      ],
+      "supportedLanguagesRaw": "English, French, Italian, German, Spanish - Spain, Japanese, Korean, Portuguese - Brazil, Russian, Simplified Chinese, Ukrainian, Polish, Traditional Chinese, Turkish",
+      "isFree": false,
+      "releaseDate": "Oct 16, 2026",
+      "comingSoon": false
+    }
+  }
+}

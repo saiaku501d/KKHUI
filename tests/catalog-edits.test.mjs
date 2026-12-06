@@ -1,0 +1,265 @@
+import assert from 'node:assert/strict';
+import {execFile, spawn} from 'node:child_process';
+import {once} from 'node:events';
+import {cp, mkdtemp, readFile, rm, symlink, writeFile} from 'node:fs/promises';
+import {createServer} from 'node:net';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import test from 'node:test';
+import {fileURLToPath, pathToFileURL} from 'node:url';
+import {promisify} from 'node:util';
+import {parse} from 'parse5';
+import {parseSteamReleaseDate, steamReleaseEdit} from '../scripts/catalog-import-edits.mjs';
+
+const run = promisify(execFile);
+
+test('правка дати Steam зберігає точність і враховує тип релізу та джерело', () => {
+  assert.equal(parseSteamReleaseDate('Feb 29, 2024'),'2024-02-29');
+  assert.equal(parseSteamReleaseDate('24 February, 2022'),'2022-02-24');
+  assert.equal(parseSteamReleaseDate('December 2024'),'2024-12');
+  for (const date of ['Feb 29, 2025','Feb 30, 2024','Marzipan 2024','Coming soon','Q3 2024']) {
+    assert.equal(parseSteamReleaseDate(date),undefined,date);
+  }
+  const game = {id:'example',steam:{appId:23},releaseStatus:'released',year:null};
+  const snapshot = {appId:'23',checkedAt:'2026-11-27T09:00:00Z',
+    data:{comingSoon:false,isEarlyAccess:false,releaseDate:'Feb 25, 2022'}};
+  const edit = (fields,gameFields = {}) => steamReleaseEdit({...game,...gameFields},{...snapshot,data:{...snapshot.data,...fields}});
+  assert.ok(edit({}));
+  assert.ok(edit({},{year:2023}));
+  assert.ok(edit({},{releaseStatus:'early_access'}).changes.some(change=>change.field === 'releaseStatus'));
+  assert.equal(edit({comingSoon:true}),undefined);
+  assert.equal(edit({isEarlyAccess:true}),undefined);
+  assert.equal(edit({releaseDate:'Feb 25, 2027'}),undefined);
+  assert.equal(edit({isEarlyAccess:null},{releaseStatus:'early_access'}),undefined);
+  assert.equal(edit({},{dates:{releaseMilestone:{
+    kind:'full_release',date:'2021-10-28',sourceUrl:'https://example.org/first-launch',
+  }}}),undefined);
+  assert.equal(steamReleaseEdit(game,{...snapshot,appId:'42'}),undefined);
+});
+
+const attr = (node,name) => node.attrs?.find(item=>item.name === name)?.value;
+function* nodes(node) {
+  yield node;
+  for (const child of node.childNodes ?? []) yield* nodes(child);
+}
+function formData(html,action) {
+  const form = [...nodes(parse(html))].find(node=>node.nodeName === 'form' && attr(node,'action') === action);
+  assert.ok(form,`Не знайдено форму ${action}`);
+  const data = new URLSearchParams();
+  for (const control of nodes(form)) {
+    const name = attr(control,'name');
+    if (!name || attr(control,'disabled') !== undefined) continue;
+    if (control.nodeName === 'input') {
+      if (['checkbox','radio'].includes(attr(control,'type')) && attr(control,'checked') === undefined) continue;
+      data.append(name,attr(control,'value') ?? '');
+    }
+    if (control.nodeName === 'textarea') data.append(name,control.childNodes.map(node=>node.value).join(''));
+    if (control.nodeName === 'select') {
+      const options = [...nodes(control)].filter(node=>node.nodeName === 'option');
+      const selected = options.filter(node=>attr(node,'selected') !== undefined);
+      for (const option of selected.length ? selected : options.slice(0,1)) data.append(name,attr(option,'value') ?? '');
+    }
+  }
+  return data;
+}
+
+test('локальна панель застосовує редаговану правку, а не тільки фіксує рішення', async t => {
+  const root = await mkdtemp(join(tmpdir(),'kkhui-catalog-edits-'));
+  t.after(()=>rm(root,{recursive:true,force:true}));
+  const original = relative => new URL('../'+relative,import.meta.url);
+  await Promise.all(['scripts','src/data','src/lib','data/external','data/derived'].map(relative =>
+    cp(original(relative),join(root,relative),{recursive:true})));
+  await symlink(fileURLToPath(original('node_modules')),join(root,'node_modules'),'junction');
+  const read = async path => JSON.parse(await readFile(join(root,path),'utf8'));
+  const write = (path,value) => writeFile(join(root,path),JSON.stringify(value,null,2)+'\n');
+  const gameFile = 'src/data/games.json';
+  const developerFile = 'src/data/developers.json';
+  const games = await read(gameFile);
+  const game = games.find(entry=>entry.releaseStatus === 'released' && entry.steam?.appId && entry.developerIds.length);
+  assert.ok(game);
+  const gameIndex = games.indexOf(game);
+  delete game.dates;
+  game.year = null;
+  game.localization.ru = 'not_collected';
+  const appId = Number(game.steam.appId);
+  const sourceUrl = `https://store.steampowered.com/app/${appId}/`;
+  const checkedAt = '2026-11-27T09:00:00Z';
+  await write(gameFile,games);
+  const releaseData = {comingSoon:false,releaseDate:'Feb 25, 2022'};
+  const snapshot = (time,earlyAccess,added,missing,name) => ({
+    provider:'steam',query:{cc:'us',l:'english'},entries:{
+      [game.id]:{appId,checkedAt:time,data:{...releaseData,isEarlyAccess:earlyAccess}},
+      'new-field':{appId:101,checkedAt:time,data:added},
+      'missing-value':{appId:102,checkedAt:time,data:{isEarlyAccess:missing}},
+      'other-change':{appId:103,checkedAt:time,data:{name,...added}},
+    },
+  });
+  await write('data/external/steam.json',snapshot('2026-11-26T09:00:00Z',true,{},true,'Old title'));
+  await run(process.execPath,['scripts/archive-steam.mjs'],{cwd:root});
+  await write('data/external/steam.json',snapshot(checkedAt,false,{isEarlyAccess:false},null,'New title'));
+  await run(process.execPath,['scripts/archive-steam.mjs'],{cwd:root});
+  await run(process.execPath,['scripts/diff-steam-history.mjs'],{cwd:root});
+  const {candidates} = await read('data/review/steam-history-changes.json');
+  assert.deepEqual(candidates.map(item=>item.gameId).sort(),[game.id,'other-change'].sort());
+  const history = candidates.find(item=>item.gameId === game.id);
+  const historyId = 'history:'+history.id;
+  assert.deepEqual(history.fields,[{
+    field:'isEarlyAccess',label:'Ранній доступ у Steam',category:'release_metadata',before:true,after:false,
+  }]);
+  const simultaneous = candidates.find(item=>item.gameId === 'other-change');
+  assert.deepEqual(simultaneous.fields.map(field=>field.field),['name']);
+  assert.deepEqual(simultaneous.otherChangedFields,[]);
+  const decisionsFile = 'data/review/queue-decisions.json';
+  const oldDecision = {version:1,decisions:{[historyId]:{fingerprint:'old',verdict:'accepted'}}};
+  await write(decisionsFile,oldDecision);
+  await write('data/derived/steam-facts.json',{entries:{[game.id]:{
+    appId:String(appId),sourceUrl,checkedAt,states:{uk:'unknown',ru:'listed'},
+  }}});
+  await run(process.execPath,['scripts/reconcile-steam.mjs'],{cwd:root});
+  const listener = createServer().listen(0,'127.0.0.1');
+  await once(listener,'listening');
+  const {port} = listener.address();
+  await new Promise(resolve=>listener.close(resolve));
+  const editor = 'scripts/editor-panel.mjs';
+  const script = await readFile(original(editor),'utf8');
+  await writeFile(join(root,editor),script.replace('const PORT = 4311;',`const PORT = ${port};`));
+  const server = spawn(process.execPath,[editor],{cwd:root,stdio:['ignore','pipe','ignore']});
+  t.after(async () => { if (server.exitCode === null && server.signalCode === null) { server.kill(); await once(server,'exit'); } });
+  await Promise.race([
+    once(server.stdout,'data',{signal:AbortSignal.timeout(4000)}),
+    once(server,'exit').then(([code])=>assert.fail(`Редактор завершився: ${code}`)),
+  ]);
+  const base = `http://127.0.0.1:${port}`;
+  const get = async path => {
+    const response = await fetch(base+path);
+    const html = await response.text();
+    assert.equal(response.status,200,html);
+    return html;
+  };
+  const post = async (path,body,status=303) => {
+    const response = await fetch(base+path,{method:'POST',body,redirect:'manual'});
+    assert.equal(response.status,status,await response.text());
+    return response.headers.get('location');
+  };
+  const review = async (location,action,changes={},status=303) => {
+    const form = formData(await get(location),'/decision');
+    form.set('action',action);
+    for (const [field,value] of Object.entries(changes)) form.set(field,value);
+    return post('/decision',form,status);
+  };
+
+  assert.doesNotMatch(await get('/'),/Ранній доступ у Steam/);
+  const historyPage = await get(`/?source=steam_history&id=${encodeURIComponent(historyId)}`);
+  assert.match(historyPage,/>Спостереження</);
+  assert.match(historyPage,/Є позначка раннього доступу/);
+  assert.match(historyPage,/Позначки раннього доступу немає/);
+  assert.doesNotMatch(historyPage,/action="\/decision"/);
+  const historyItem = (await read('data/review/unified-queue.json')).items.find(item=>item.id === historyId);
+  const historyForm = formData(await get('/?id='+encodeURIComponent('steam-release:'+game.id)),'/decision');
+  historyForm.set('id',historyId);
+  historyForm.set('fingerprint',historyItem.fingerprint);
+  historyForm.set('action','accept');
+  await post('/decision',historyForm,409);
+  assert.deepEqual(await read(decisionsFile),oldDecision);
+
+  const form = formData(await get(`/game-editor?id=${game.id}`),'/game-editor/save');
+  form.set('title','Назва в пропозиції');
+  const manual = await post('/game-editor/save',form);
+  assert.deepEqual(await read(gameFile),games);
+  assert.match(await get(manual),/Правку подано на перевірку/);
+  assert.match(await get(await review(manual,'accept',{'change.0':'Назва від редактора'})),/Правку застосовано/);
+  assert.equal((await read(gameFile))[gameIndex].title,'Назва від редактора');
+
+  // Опис каталогу редагується в основній формі гри, а в чергу йде окремою правкою.
+  const editorPage = await get(`/game-editor?id=${game.id}`);
+  assert.doesNotMatch(editorPage,/action="\/game-editor\/description"/);
+  assert.match(editorPage,/data-developer-picker/);
+  assert.deepEqual([...editorPage.match(/<select id="uk" name="uk">([\s\S]*?)<\/select>/)[1].matchAll(/value="([^"]+)"/g)].map(m=>m[1]),
+    ['available','unavailable','not_collected']);
+  const descriptionForm = formData(editorPage,'/game-editor/save');
+  descriptionForm.set('description','Опис із основної форми');
+  const descriptionProposal = await post('/game-editor/save',descriptionForm);
+  assert.match(await get(await review(descriptionProposal,'accept')),/Правку застосовано/);
+  assert.equal((await read('src/data/game-descriptions.json'))[game.id],'Опис із основної форми');
+  assert.equal((await read(gameFile))[gameIndex].title,'Назва від редактора');
+
+  const release = `/?id=${encodeURIComponent('steam-release:'+game.id)}`;
+  const language = `/?id=${encodeURIComponent('steam-localization:'+game.id+':ru')}`;
+  assert.match(await get(release),/value="2022-02-25"/);
+  await review(release,'accept',{'change.1.date':'2022-02-31'},422);
+  assert.equal((await read(gameFile))[gameIndex].year,null);
+  await review(release,'accept',{'change.1.date':'2022-02-26'});
+  await review(language,'accept');
+  const applied = (await read(gameFile))[gameIndex];
+  assert.equal(applied.title,'Назва від редактора');
+  assert.equal(applied.year,2022);
+  assert.equal(applied.localization.ru,'available');
+  assert.deepEqual(applied.dates.releaseMilestone,{date:'2022-02-26',kind:'full_release',sourceUrl});
+  assert.match(await get(release),/>Застосовано</);
+
+  const developerId = game.developerIds[0];
+  const developers = await read(developerFile);
+  const developerForm = formData(await get(`/developer-editor?id=${developerId}`),'/developer-editor/save');
+  developerForm.set('name','Ім’я в пропозиції');
+  const developer = await post('/developer-editor/save',developerForm);
+  assert.deepEqual(await read(developerFile),developers);
+  const afterConcurrent = structuredClone(developers);
+  afterConcurrent.find(item=>item.id === developerId).name = 'Новіше ім’я';
+  await write(developerFile,afterConcurrent);
+  await review(developer,'accept',{},409);
+  assert.deepEqual(await read(developerFile),afterConcurrent);
+  await review(developer,'reject');
+  assert.match(await get(developer),/>Відхилено</);
+
+  const descriptionsPath = 'data/external/steam-descriptions.json';
+  const descriptions = await read(descriptionsPath);
+  const {makeCatalogEdit,queueSteamDescriptions} = await import(pathToFileURL(join(root,'scripts/catalog-edits.mjs')).href);
+  const id = 'steam-description:'+game.id;
+  const newDescription = makeCatalogEdit({id,kind:'steamDescription',origin:'steam',recordId:game.id,appId,sourceUrl,
+    before:{entry:descriptions.entries[game.id]},after:{entry:{appId,language:'uk',shortDescription:'Текст зі Steam'}}});
+  assert.equal(await queueSteamDescriptions(new Map([[id,newDescription]])),1);
+  assert.deepEqual(await read(descriptionsPath),descriptions);
+  await review('/?id='+encodeURIComponent(id),'accept',{'change.0.text':'Перевірений український текст'});
+  assert.deepEqual((await read(descriptionsPath)).entries[game.id],{appId,language:'uk',shortDescription:'Перевірений український текст'});
+
+  // Правки, подані до перенесення застережень у твердження, ще можуть лежати в черзі.
+  const editsFile = 'data/review/catalog-edits.json';
+  const legacyGame = {...structuredClone(applied),id:'game-legacy-queue',slug:'legacy-queue',title:'Стара правка',
+    cover:null,steam:{appId:null,listingStatus:'not_collected'},regionalAvailability:[],
+    links:[
+      {id:'link-patreon',platform:'patreon',roles:['support'],label:'Patreon',url:'https://www.patreon.com/example',public:true},
+      {id:'link-site',platform:'website',roles:['official'],label:'Офіційний сайт',url:'https://example.org/',public:true},
+    ],
+    sourceDescriptions:[{linkId:'link-site',language:'en',text:'About the studio',observedOn:'2026-12-06'}],
+    warnings:{reviewStatus:'not_collected',manualOverride:null,manualReason:null,findings:[]}};
+  delete legacyGame.updatedAt;
+  const currentDeveloper = (await read(developerFile)).find(item=>item.id === developerId);
+  const legacyEdits = [
+    makeCatalogEdit({id:'catalog:legacy-game',kind:'game',recordId:legacyGame.id,after:legacyGame,create:true}),
+    makeCatalogEdit({id:'catalog:legacy-profile',kind:'developer',recordId:developerId,before:currentDeveloper,
+      after:{...currentDeveloper,profile:{about:'',history:'',warnings:[
+        {level:'warning',summary:'Старе',description:'Опис',sourceUrl:'https://example.org/old'},
+      ]}}}),
+    makeCatalogEdit({id:'catalog:legacy-history',kind:'developer',recordId:developerId,before:currentDeveloper,
+      after:{...currentDeveloper,profile:{about:'',history:'Текст, який треба перенести'}}}),
+    makeCatalogEdit({id:'catalog:legacy-about',kind:'developer',recordId:developerId,before:currentDeveloper,
+      after:{...currentDeveloper,profile:{about:'Опис студії',history:''}}}),
+  ];
+  const store = await read(editsFile);
+  for (const edit of legacyEdits) store.entries[edit.id] = {edit};
+  await write(editsFile,store);
+  await review('/?id='+encodeURIComponent('catalog:legacy-game'),'accept');
+  const created = (await read(gameFile)).find(item=>item.id === legacyGame.id);
+  assert.ok(created);
+  assert.equal(Object.hasOwn(created,'warnings'),false);
+  // Посилання зберігаються в сталому порядку незалежно від порядку внесення.
+  assert.deepEqual(created.links.map(link=>link.id),['link-site','link-patreon']);
+  // Опис із джерела проходить чергу й перевірку даних разом із посиланням, до якого прив'язаний.
+  assert.deepEqual(created.sourceDescriptions,[{linkId:'link-site',language:'en',text:'About the studio',observedOn:'2026-12-06'}]);
+  await review('/?id='+encodeURIComponent('catalog:legacy-profile'),'accept',{},422);
+  assert.equal(Object.hasOwn((await read(developerFile)).find(item=>item.id === developerId),'profile'),
+    Object.hasOwn(currentDeveloper,'profile'));
+  await review('/?id='+encodeURIComponent('catalog:legacy-history'),'accept',{},422);
+  await review('/?id='+encodeURIComponent('catalog:legacy-about'),'accept');
+  assert.deepEqual((await read(developerFile)).find(item=>item.id === developerId).profile,{about:'Опис студії'});
+});

@@ -1,0 +1,24 @@
+{
+  "sha256": "f463cfef2a2969548cf56a0630f91c27e18f576d9ff6f1208b3236367afc8882",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-lustful-beauties-forbidden-pleasures-03a50720370b30e3",
+    "appId": "4596020",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "Lustful Beauties: Forbidden Pleasures",
+      "developers": [
+        "SpacePine Development"
+      ],
+      "supportedLanguagesRaw": "English, Russian, Ukrainian, Spanish - Spain, Japanese, Polish, Korean, Simplified Chinese",
+      "isFree": false,
+      "releaseDate": "Nov 12, 2026",
+      "comingSoon": false,
+      "isEarlyAccess": false
+    }
+  }
+}

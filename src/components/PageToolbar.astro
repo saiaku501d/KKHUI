@@ -1,0 +1,22 @@
+---
+import CatalogUpdated from './CatalogUpdated.astro';
+import LocalEditLink from './LocalEditLink.astro';
+
+/** Technical row of an entity page: when the record changed and, locally, a link to its editor. */
+interface Props {
+  kind: 'game' | 'developer';
+  id: string;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+const { kind, id, updatedAt, createdAt } = Astro.props;
+---
+<div class="page-toolbar" role="group" aria-label="Відомості про запис">
+  <CatalogUpdated updatedAt={updatedAt} createdAt={createdAt} showUnknown />
+  <LocalEditLink kind={kind} id={id} />
+</div>
+
+<style>
+  .page-toolbar{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:8px 14px;min-width:0;min-height:30px;margin:0 0 14px}
+  @media(max-width:670px){.page-toolbar{justify-content:flex-start}}
+</style>

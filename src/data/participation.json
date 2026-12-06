@@ -1,0 +1,36 @@
+{
+  "memberships": [
+    {
+      "id": "mbr-2e9ba9aa-f362-449b-93cb-cdcd40685f99",
+      "personId": "dev-6e13f46e-0219-4e10-b646-7e6c30ddb2d5",
+      "organizationId": "studio-001",
+      "role": "Арт",
+      "sourceUrl": null
+    },
+    {
+      "id": "mbr-a9e62374-0011-4ba2-a5dd-123d81ed0d01",
+      "personId": "dev-ludvig-5e0bccae0e3104a8",
+      "organizationId": "studio-001",
+      "role": "Програмна частина?",
+      "sourceUrl": "https://t.me/sphenodaileNSFW/497"
+    }
+  ],
+  "credits": [
+    {
+      "id": "credit-80328eba-2202-4207-b5f7-c6f9b9dbd7c4",
+      "gameId": "game-001",
+      "personId": "dev-6e13f46e-0219-4e10-b646-7e6c30ddb2d5",
+      "organizationId": "studio-001",
+      "role": "Арт",
+      "sourceUrl": null
+    },
+    {
+      "id": "credit-78a0353c-ab4c-40ed-a910-2e73f953a3a3",
+      "gameId": "game-001",
+      "personId": "dev-ludvig-5e0bccae0e3104a8",
+      "organizationId": "studio-001",
+      "role": "Програмна частина?",
+      "sourceUrl": "https://t.me/sphenodaileNSFW/497"
+    }
+  ]
+}

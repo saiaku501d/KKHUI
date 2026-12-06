@@ -1,0 +1,24 @@
+{
+  "sha256": "8987176ceb9b94e7f632298fc8102829bd0cb0e840ae4a5ca34051e160367b67",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-phantoms-68a6602cc8feab89",
+    "appId": "3393580",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "Phantoms",
+      "developers": [
+        "Ikuku"
+      ],
+      "supportedLanguagesRaw": "English",
+      "isFree": false,
+      "releaseDate": "Apr 8, 2025",
+      "comingSoon": false,
+      "isEarlyAccess": false
+    }
+  }
+}

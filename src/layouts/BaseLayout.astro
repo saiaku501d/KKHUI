@@ -1,0 +1,220 @@
+---
+import projectLinks from "../data/project-links.json";
+
+interface Props {
+    title: string;
+    description?: string;
+}
+
+const {
+    title,
+    description = "Каталог українських ігор та їхніх розробників.",
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+const current = (prefix: string) => (currentPath.startsWith(prefix) ? "page" : undefined);
+
+// Поки окремої сторінки контактів немає, зворотний зв'язок веде до Telegram проєкту.
+const contact = projectLinks.find(
+    (link) => link.public && link.platform.toLowerCase() === "telegram",
+);
+---
+
+<!doctype html>
+<html lang="uk">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content={description} />
+        <title>{title}</title>
+    </head>
+
+    <body>
+        <header class="site-header">
+            <div class="header-inner">
+                <a class="brand" href="/" aria-current={currentPath === "/" ? "page" : undefined}>
+                    Каталог українських ігор
+                </a>
+
+                <nav class="sections" aria-label="Розділи каталогу">
+                    <a href="/games/" aria-current={current("/games")}>Ігри</a>
+                    <a href="/developers/" aria-current={current("/developers")}>Розробники</a>
+                </nav>
+
+                <nav class="service" aria-label="Службові сторінки">
+                    <a href="/warnings/" aria-current={current("/warnings")}>Застереження</a>
+                </nav>
+            </div>
+        </header>
+
+        <div class="site-content">
+            <slot />
+        </div>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <div class="footer-about">
+                    <strong>Каталог українських ігор</strong>
+                    <span>Незалежний довідник · 18+</span>
+                    <span>Каталог не продає й не поширює ігри: посилання ведуть на ресурси розробників.</span>
+                </div>
+                <nav class="footer-links" aria-label="Зворотний зв'язок і правила">
+                    {contact && (
+                        <a href={contact.url} target="_blank" rel="noopener noreferrer">
+                            Зворотний зв'язок · {contact.label}
+                        </a>
+                    )}
+                    <a href="/warnings/">Як працюють застереження</a>
+                </nav>
+            </div>
+        </footer>
+    </body>
+</html>
+
+<style>
+    :global(:root) {
+        --header-height: 50px;
+    }
+
+    :global(html) {
+        color-scheme: dark;
+        /* Якорі не ховаються під закріпленою шапкою. */
+        scroll-padding-top: calc(var(--header-height) + 12px);
+    }
+
+    :global(body) {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        font-family: system-ui, sans-serif;
+        background: #111318;
+        color: #f1f3f8;
+    }
+
+    :global(a) {
+        color: #a7baff;
+    }
+
+    :global(:focus-visible) {
+        outline: 2px solid #9daff5;
+        outline-offset: 3px;
+    }
+
+    .site-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: #1c2029f2;
+        backdrop-filter: blur(6px);
+        border-bottom: 1px solid #303541;
+    }
+
+    .header-inner {
+        box-sizing: border-box;
+        max-width: 1420px;
+        min-height: var(--header-height);
+        margin: 0 auto;
+        padding: 0 24px;
+        display: flex;
+        align-items: center;
+        gap: 28px;
+    }
+
+    .brand {
+        color: #f1f3f8;
+        font-size: 1.02rem;
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .service {
+        margin-left: auto;
+    }
+
+    nav a {
+        color: #9ba4b5;
+        text-decoration: none;
+        font-size: 0.9rem;
+    }
+
+    nav a:hover,
+    nav a[aria-current="page"] {
+        color: #f1f3f8;
+    }
+
+    nav a[aria-current="page"] {
+        font-weight: 600;
+    }
+
+    .site-footer {
+        margin-top: 32px;
+        background: #171a21;
+        border-top: 1px solid #2b303b;
+    }
+
+    .footer-inner {
+        box-sizing: border-box;
+        max-width: 1420px;
+        margin: 0 auto;
+        padding: 18px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px 32px;
+        flex-wrap: wrap;
+    }
+
+    .footer-about {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 0.8rem;
+        color: #9ba4b5;
+    }
+
+    .footer-about strong {
+        color: #dfe5f0;
+        font-size: 0.88rem;
+    }
+
+    .footer-links {
+        gap: 8px 20px;
+    }
+
+    .footer-links a {
+        font-size: 0.82rem;
+    }
+
+    @media (max-width: 650px) {
+        :global(:root) {
+            --header-height: 66px;
+        }
+
+        .header-inner {
+            flex-wrap: wrap;
+            gap: 4px 18px;
+            padding: 8px 16px;
+        }
+
+        .brand {
+            flex-basis: 100%;
+        }
+
+        .footer-inner {
+            padding: 16px;
+        }
+    }
+</style>

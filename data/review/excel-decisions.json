@@ -1,0 +1,378 @@
+{
+  "schemaVersion": 1,
+  "previewSha256": "7de4f0039c74c3266af739e09cd659a60b45801e53a27520ce633f0108b5c706",
+  "rows": {
+    "2": {
+      "action": "skip",
+      "developers": []
+    },
+    "3": {
+      "action": "create",
+      "developers": [
+        {
+          "mode": "new",
+          "type": "studio",
+          "country": "Не встановлено"
+        }
+      ]
+    },
+    "4": {
+      "action": "skip",
+      "developers": []
+    },
+    "5": {
+      "action": "create",
+      "developers": [
+        {
+          "mode": "existing",
+          "id": "studio-8dc75abe-9005-4b3d-b30f-8a42611aaad3"
+        },
+        {
+          "mode": "ignore"
+        }
+      ]
+    },
+    "6": {
+      "action": "create",
+      "developers": []
+    },
+    "7": {
+      "action": "create",
+      "developers": []
+    },
+    "8": {
+      "action": "create",
+      "developers": []
+    },
+    "9": {
+      "action": "create",
+      "developers": []
+    },
+    "10": {
+      "action": "create",
+      "developers": []
+    },
+    "11": {
+      "action": "create",
+      "developers": []
+    },
+    "12": {
+      "action": "create",
+      "developers": []
+    },
+    "13": {
+      "action": "create",
+      "developers": []
+    },
+    "14": {
+      "action": "create",
+      "developers": []
+    },
+    "15": {
+      "action": "create",
+      "developers": []
+    },
+    "16": {
+      "action": "create",
+      "developers": []
+    },
+    "17": {
+      "action": "create",
+      "developers": []
+    },
+    "18": {
+      "action": "create",
+      "developers": []
+    },
+    "19": {
+      "action": "create",
+      "developers": [
+        {
+          "mode": "new",
+          "type": "studio",
+          "country": "Не встановлено"
+        }
+      ]
+    },
+    "20": {
+      "action": "skip",
+      "developers": []
+    },
+    "21": {
+      "action": "create",
+      "developers": []
+    },
+    "22": {
+      "action": "create",
+      "developers": []
+    },
+    "23": {
+      "action": "create",
+      "developers": []
+    },
+    "24": {
+      "action": "create",
+      "developers": []
+    },
+    "25": {
+      "action": "create",
+      "developers": [
+        {
+          "mode": "new",
+          "type": "studio",
+          "country": "Не встановлено"
+        }
+      ]
+    },
+    "26": {
+      "action": "create",
+      "developers": [
+        {
+          "mode": "new",
+          "type": "studio",
+          "country": "Не встановлено"
+        }
+      ]
+    },
+    "27": {
+      "action": "create",
+      "developers": [
+        {
+          "mode": "ignore"
+        }
+      ]
+    },
+    "28": {
+      "action": "create",
+      "developers": [
+        {
+          "mode": "ignore"
+        }
+      ]
+    },
+    "29": {
+      "action": "create",
+      "developers": [
+        {
+          "mode": "new",
+          "type": "unknown",
+          "country": "Не встановлено"
+        }
+      ]
+    },
+    "30": {
+      "action": "create",
+      "developers": [
+        {
+          "mode": "new",
+          "type": "unknown",
+          "country": "Не встановлено"
+        }
+      ]
+    },
+    "31": {
+      "action": "create",
+      "developers": [
+        {
+          "mode": "new",
+          "type": "unknown",
+          "country": "Не встановлено"
+        }
+      ]
+    },
+    "32": {
+      "action": "create",
+      "developers": [
+        {
+          "mode": "new",
+          "type": "unknown",
+          "country": "Не встановлено"
+        }
+      ]
+    },
+    "33": {
+      "action": "create",
+      "developers": [
+        {
+          "mode": "new",
+          "type": "unknown",
+          "country": "Не встановлено"
+        }
+      ]
+    },
+    "34": {
+      "action": "create",
+      "developers": [
+        {
+          "mode": "new",
+          "type": "studio",
+          "country": "Не встановлено"
+        }
+      ]
+    },
+    "35": {
+      "action": "create",
+      "developers": [
+        {
+          "mode": "new",
+          "type": "studio",
+          "country": "Не встановлено"
+        }
+      ]
+    },
+    "36": {
+      "action": "create",
+      "developers": [
+        {
+          "mode": "new",
+          "type": "studio",
+          "country": "Не встановлено"
+        }
+      ]
+    },
+    "37": {
+      "action": "create",
+      "developers": [
+        {
+          "mode": "new",
+          "type": "studio",
+          "country": "Не встановлено"
+        }
+      ]
+    },
+    "38": {
+      "action": "create",
+      "developers": [
+        {
+          "mode": "new",
+          "type": "studio",
+          "country": "Не встановлено"
+        }
+      ]
+    },
+    "39": {
+      "action": "create",
+      "developers": [
+        {
+          "mode": "new",
+          "type": "studio",
+          "country": "Не встановлено"
+        }
+      ]
+    },
+    "40": {
+      "action": "create",
+      "developers": [
+        {
+          "mode": "new",
+          "type": "studio",
+          "country": "Не встановлено"
+        }
+      ]
+    },
+    "41": {
+      "action": "create",
+      "developers": [
+        {
+          "mode": "new",
+          "type": "studio",
+          "country": "Не встановлено"
+        }
+      ]
+    },
+    "42": {
+      "action": "create",
+      "developers": [
+        {
+          "mode": "new",
+          "type": "studio",
+          "country": "Не встановлено"
+        }
+      ]
+    },
+    "43": {
+      "action": "create",
+      "developers": [
+        {
+          "mode": "new",
+          "type": "studio",
+          "country": "Не встановлено"
+        }
+      ]
+    },
+    "44": {
+      "action": "create",
+      "developers": [
+        {
+          "mode": "new",
+          "type": "studio",
+          "country": "Не встановлено"
+        }
+      ]
+    },
+    "45": {
+      "action": "create",
+      "developers": [
+        {
+          "mode": "new",
+          "type": "studio",
+          "country": "Не встановлено"
+        }
+      ]
+    },
+    "46": {
+      "action": "create",
+      "developers": [
+        {
+          "mode": "new",
+          "type": "studio",
+          "country": "Не встановлено"
+        }
+      ]
+    },
+    "47": {
+      "action": "create",
+      "developers": [
+        {
+          "mode": "new",
+          "type": "studio",
+          "country": "Не встановлено"
+        }
+      ]
+    },
+    "48": {
+      "action": "skip",
+      "developers": []
+    },
+    "49": {
+      "action": "create",
+      "developers": [
+        {
+          "mode": "new",
+          "type": "studio",
+          "country": "Не встановлено"
+        }
+      ]
+    },
+    "50": {
+      "action": "create",
+      "developers": [
+        {
+          "mode": "new",
+          "type": "studio",
+          "country": "Не встановлено"
+        }
+      ]
+    },
+    "51": {
+      "action": "create",
+      "developers": [
+        {
+          "mode": "new",
+          "type": "studio",
+          "country": "Не встановлено"
+        }
+      ]
+    }
+  }
+}

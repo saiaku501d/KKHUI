@@ -1,0 +1,24 @@
+{
+  "sha256": "a1c0110ec21c6a52e2799a51b069883a2c4546b6dff43b5a155c75e846218c70",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-animal-wish-d6f71fece5e514bf",
+    "appId": "2056970",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "Animal Wish",
+      "developers": [
+        "Milk Poison"
+      ],
+      "supportedLanguagesRaw": "English, French, Simplified Chinese, Korean, Russian, Ukrainian, Japanese",
+      "isFree": false,
+      "releaseDate": "Sep 9, 2022",
+      "comingSoon": false,
+      "isEarlyAccess": false
+    }
+  }
+}

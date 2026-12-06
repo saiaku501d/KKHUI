@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "previewSha256": "306c6947cf0a89e8f7e2a4252c5bb998a2e000b79d36d131861ca554c7abc506",
+  "approvedRows": [],
+  "skippedRows": [
+    2,
+    3,
+    4
+  ]
+}

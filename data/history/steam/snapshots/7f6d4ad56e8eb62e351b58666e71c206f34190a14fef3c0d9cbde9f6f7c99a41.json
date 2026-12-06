@@ -1,0 +1,24 @@
+{
+  "sha256": "7f6d4ad56e8eb62e351b58666e71c206f34190a14fef3c0d9cbde9f6f7c99a41",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-lifesigns-576d7de7f319ad8d",
+    "appId": "1383620",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "Lifesigns",
+      "developers": [
+        "Ikuku"
+      ],
+      "supportedLanguagesRaw": "English",
+      "isFree": false,
+      "releaseDate": "Feb 10, 2021",
+      "comingSoon": false,
+      "isEarlyAccess": false
+    }
+  }
+}

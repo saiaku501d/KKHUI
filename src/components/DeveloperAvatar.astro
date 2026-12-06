@@ -1,0 +1,58 @@
+---
+interface Developer {
+    name: string;
+    avatar?: string | null;
+}
+
+interface Props {
+    developer: Developer;
+    size?: number;
+}
+
+const { developer, size = 96 } = Astro.props;
+const initial = developer.name.trim().charAt(0).toLocaleUpperCase("uk-UA") || "?";
+const pixels = Number.isFinite(size) ? Math.max(32, Math.min(256, size)) : 96;
+---
+
+<span class="developer-avatar" style={`--avatar-size: ${pixels}px`}>
+    {developer.avatar ? (
+        <img
+            src={developer.avatar}
+            alt={`Аватар: ${developer.name}`}
+            loading="lazy"
+            decoding="async"
+            width={pixels}
+            height={pixels}
+        />
+    ) : (
+        <span class="fallback" aria-hidden="true">{initial}</span>
+    )}
+</span>
+
+<style>
+    .developer-avatar {
+        display: inline-flex;
+        flex: none;
+        width: var(--avatar-size);
+        height: var(--avatar-size);
+        border: 1px solid #3a4253;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #293445;
+        align-items: center;
+        justify-content: center;
+        vertical-align: middle;
+    }
+    img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .fallback {
+        color: #cdd8eb;
+        font-weight: 700;
+        font-size: calc(var(--avatar-size) * 0.42);
+        line-height: 1;
+    }
+</style>

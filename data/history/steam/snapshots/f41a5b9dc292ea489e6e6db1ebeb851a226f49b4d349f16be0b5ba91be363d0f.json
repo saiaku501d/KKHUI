@@ -1,0 +1,24 @@
+{
+  "sha256": "f41a5b9dc292ea489e6e6db1ebeb851a226f49b4d349f16be0b5ba91be363d0f",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-st-maria-village-6019b853e56f3191",
+    "appId": "2900860",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "St. Maria Village",
+      "developers": [
+        "Ecclesia Feriae"
+      ],
+      "supportedLanguagesRaw": "English, Ukrainian",
+      "isFree": false,
+      "releaseDate": "Coming soon",
+      "comingSoon": true,
+      "isEarlyAccess": false
+    }
+  }
+}

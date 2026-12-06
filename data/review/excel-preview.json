@@ -1,0 +1,1282 @@
+{
+  "meta": {
+    "generatedAt": "2026-11-21T17:10:06.955Z",
+    "filename": "catalog.xlsx",
+    "sourceSha256": "97783acb815384ce81ac0f261833f583e70a2048689ff26c6f1aa90b2fe2f964",
+    "sheet": "Ігри",
+    "headerRow": 1,
+    "columns": {
+      "title": "Назва",
+      "originalTitle": "Оригінальна назва",
+      "developerNames": "Розробник",
+      "steamAppId": "SteamID"
+    },
+    "missingColumns": [
+      "year"
+    ],
+    "developerSeparator": "\n",
+    "readOnly": true,
+    "note": "Попередній перегляд, не інструкція автоматичного імпорту. Усі збіги підтверджує редактор."
+  },
+  "summary": {
+    "total": 50,
+    "games": {
+      "matched": 4,
+      "review": 0,
+      "new": 46,
+      "missing": 0
+    },
+    "developers": {
+      "matched": 6,
+      "review": 0,
+      "new": 28,
+      "missing": 0
+    },
+    "rowsWithWarnings": 17
+  },
+  "rows": [
+    {
+      "rowNumber": 2,
+      "title": "",
+      "originalTitle": "The BloodRiver Saga: Retransmitter",
+      "developerNames": [
+        "ND Ferret Studio"
+      ],
+      "steamAppId": "",
+      "year": "",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг назви гри.",
+        "candidates": [
+          {
+            "id": "game-bd99ae9d-a3ed-4b9e-8914-e5950d84d4cd",
+            "slug": "the-bloodriver-saga-retransmitter",
+            "title": "The BloodRiver Saga: Retransmitter",
+            "originalTitle": "The BloodRiver Saga: Retransmitter",
+            "appId": null,
+            "evidence": [
+              "оригінальна назва"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "developerMatches": [
+        {
+          "name": "ND Ferret Studio",
+          "status": "matched",
+          "reason": "Збіг: основна назва.",
+          "candidates": [
+            {
+              "id": "dev-nd-ferret-studio-b41081e2c696d9da",
+              "slug": "nd-ferret-studio",
+              "name": "ND Ferret Studio",
+              "type": "studio",
+              "evidence": [
+                "основна назва"
+              ]
+            }
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "rowNumber": 3,
+      "title": "",
+      "originalTitle": "Amber's Breeding Quest",
+      "developerNames": [
+        "HonHonMaid"
+      ],
+      "steamAppId": "",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [
+        {
+          "name": "HonHonMaid",
+          "status": "new",
+          "reason": "Немає збігу; можливий новий розробник.",
+          "candidates": []
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "rowNumber": 4,
+      "title": "",
+      "originalTitle": "Be The Girl",
+      "developerNames": [
+        "Voytsik"
+      ],
+      "steamAppId": "",
+      "year": "",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг назви гри.",
+        "candidates": [
+          {
+            "id": "Be The Girl-003",
+            "slug": "be-the-girl",
+            "title": "Be The Girl",
+            "originalTitle": "Be The Girl",
+            "appId": null,
+            "evidence": [
+              "оригінальна назва"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "developerMatches": [
+        {
+          "name": "Voytsik",
+          "status": "matched",
+          "reason": "Збіг: основна назва.",
+          "candidates": [
+            {
+              "id": "Voytsik-003",
+              "slug": "voytsik",
+              "name": "Voytsik",
+              "type": "person",
+              "evidence": [
+                "основна назва"
+              ]
+            }
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "rowNumber": 5,
+      "title": "",
+      "originalTitle": "Beauty and the Thug",
+      "developerNames": [
+        "Ze-gam-eZ",
+        "zegamez"
+      ],
+      "steamAppId": "",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [
+        {
+          "name": "Ze-gam-eZ",
+          "status": "matched",
+          "reason": "Збіг: підтверджений псевдонім.",
+          "candidates": [
+            {
+              "id": "studio-8dc75abe-9005-4b3d-b30f-8a42611aaad3",
+              "slug": "zegamez",
+              "name": "zegamez",
+              "type": "unknown",
+              "evidence": [
+                "підтверджений псевдонім"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "zegamez",
+          "status": "matched",
+          "reason": "Збіг: основна назва.",
+          "candidates": [
+            {
+              "id": "studio-8dc75abe-9005-4b3d-b30f-8a42611aaad3",
+              "slug": "zegamez",
+              "name": "zegamez",
+              "type": "unknown",
+              "evidence": [
+                "основна назва"
+              ]
+            }
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "rowNumber": 6,
+      "title": "",
+      "originalTitle": "Call of Beyond",
+      "developerNames": [],
+      "steamAppId": "",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [],
+      "warnings": [
+        "Немає імені розробника — зв'язки не створюватимуться."
+      ]
+    },
+    {
+      "rowNumber": 7,
+      "title": "",
+      "originalTitle": "Gates Motel",
+      "developerNames": [],
+      "steamAppId": "",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [],
+      "warnings": [
+        "Немає імені розробника — зв'язки не створюватимуться."
+      ]
+    },
+    {
+      "rowNumber": 8,
+      "title": "",
+      "originalTitle": "Glimpses of the Past",
+      "developerNames": [],
+      "steamAppId": "",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [],
+      "warnings": [
+        "Немає імені розробника — зв'язки не створюватимуться."
+      ]
+    },
+    {
+      "rowNumber": 9,
+      "title": "",
+      "originalTitle": "Good Girl Gone Bad",
+      "developerNames": [],
+      "steamAppId": "",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [],
+      "warnings": [
+        "Немає імені розробника — зв'язки не створюватимуться."
+      ]
+    },
+    {
+      "rowNumber": 10,
+      "title": "",
+      "originalTitle": "High Pressure",
+      "developerNames": [],
+      "steamAppId": "",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [],
+      "warnings": [
+        "Немає імені розробника — зв'язки не створюватимуться."
+      ]
+    },
+    {
+      "rowNumber": 11,
+      "title": "",
+      "originalTitle": "Routes into the Tomorrow",
+      "developerNames": [],
+      "steamAppId": "",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [],
+      "warnings": [
+        "Немає імені розробника — зв'язки не створюватимуться."
+      ]
+    },
+    {
+      "rowNumber": 12,
+      "title": "",
+      "originalTitle": "Tavern Of Lust",
+      "developerNames": [],
+      "steamAppId": "",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [],
+      "warnings": [
+        "Немає імені розробника — зв'язки не створюватимуться."
+      ]
+    },
+    {
+      "rowNumber": 13,
+      "title": "",
+      "originalTitle": "The Dungeons of N'ul",
+      "developerNames": [],
+      "steamAppId": "",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [],
+      "warnings": [
+        "Немає імені розробника — зв'язки не створюватимуться."
+      ]
+    },
+    {
+      "rowNumber": 14,
+      "title": "",
+      "originalTitle": "The Last Barbarian",
+      "developerNames": [],
+      "steamAppId": "",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [],
+      "warnings": [
+        "Немає імені розробника — зв'язки не створюватимуться."
+      ]
+    },
+    {
+      "rowNumber": 15,
+      "title": "",
+      "originalTitle": "The Silver Lining",
+      "developerNames": [],
+      "steamAppId": "",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [],
+      "warnings": [
+        "Немає імені розробника — зв'язки не створюватимуться."
+      ]
+    },
+    {
+      "rowNumber": 16,
+      "title": "",
+      "originalTitle": "Our Red String",
+      "developerNames": [],
+      "steamAppId": "",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [],
+      "warnings": [
+        "Немає імені розробника — зв'язки не створюватимуться."
+      ]
+    },
+    {
+      "rowNumber": 17,
+      "title": "",
+      "originalTitle": "Wands and Witches",
+      "developerNames": [],
+      "steamAppId": "",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [],
+      "warnings": [
+        "Немає імені розробника — зв'язки не створюватимуться."
+      ]
+    },
+    {
+      "rowNumber": 18,
+      "title": "",
+      "originalTitle": "Yuna: Reborn",
+      "developerNames": [],
+      "steamAppId": "",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [],
+      "warnings": [
+        "Немає імені розробника — зв'язки не створюватимуться."
+      ]
+    },
+    {
+      "rowNumber": 19,
+      "title": "",
+      "originalTitle": "Shut Up and Dance",
+      "developerNames": [
+        "Boring Games"
+      ],
+      "steamAppId": "",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [
+        {
+          "name": "Boring Games",
+          "status": "new",
+          "reason": "Немає збігу; можливий новий розробник.",
+          "candidates": []
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "rowNumber": 20,
+      "title": "Краща угода",
+      "originalTitle": "The Better Deal",
+      "developerNames": [
+        "zegamez"
+      ],
+      "steamAppId": "",
+      "year": "",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг назви гри.",
+        "candidates": [
+          {
+            "id": "game-c7ce2fb0-65bc-417a-b420-453376c7b615",
+            "slug": "the-better-deal",
+            "title": "Краща угода",
+            "originalTitle": "The Better Deal",
+            "appId": "5200360",
+            "evidence": [
+              "українська назва",
+              "оригінальна назва"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "developerMatches": [
+        {
+          "name": "zegamez",
+          "status": "matched",
+          "reason": "Збіг: основна назва.",
+          "candidates": [
+            {
+              "id": "studio-8dc75abe-9005-4b3d-b30f-8a42611aaad3",
+              "slug": "zegamez",
+              "name": "zegamez",
+              "type": "unknown",
+              "evidence": [
+                "основна назва"
+              ]
+            }
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "rowNumber": 21,
+      "title": "",
+      "originalTitle": "Lewd Massage",
+      "developerNames": [],
+      "steamAppId": "4373950",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [],
+      "warnings": [
+        "Немає імені розробника — зв'язки не створюватимуться."
+      ]
+    },
+    {
+      "rowNumber": 22,
+      "title": "",
+      "originalTitle": "Parasite Echo",
+      "developerNames": [],
+      "steamAppId": "3645530",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [],
+      "warnings": [
+        "Немає імені розробника — зв'язки не створюватимуться."
+      ]
+    },
+    {
+      "rowNumber": 23,
+      "title": "",
+      "originalTitle": "The Ark: Sci-Fi Adult Game",
+      "developerNames": [],
+      "steamAppId": "2940250",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [],
+      "warnings": [
+        "Немає імені розробника — зв'язки не створюватимуться."
+      ]
+    },
+    {
+      "rowNumber": 24,
+      "title": "",
+      "originalTitle": "Velvet's Veil",
+      "developerNames": [],
+      "steamAppId": "3350440",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [],
+      "warnings": [
+        "Немає імені розробника — зв'язки не створюватимуться."
+      ]
+    },
+    {
+      "rowNumber": 25,
+      "title": "",
+      "originalTitle": "HENTAI: NAZI GIRL",
+      "developerNames": [
+        "DarkLight Studio"
+      ],
+      "steamAppId": "2084520",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [
+        {
+          "name": "DarkLight Studio",
+          "status": "new",
+          "reason": "Немає збігу; можливий новий розробник.",
+          "candidates": []
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "rowNumber": 26,
+      "title": "",
+      "originalTitle": "Hentai Secrets",
+      "developerNames": [
+        "DarkLight Studio"
+      ],
+      "steamAppId": "2301040",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [
+        {
+          "name": "DarkLight Studio",
+          "status": "new",
+          "reason": "Немає збігу; можливий новий розробник.",
+          "candidates": []
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "rowNumber": 27,
+      "title": "",
+      "originalTitle": "Hentai Angel: Smite the Nazis",
+      "developerNames": [
+        "DarkLight Studio"
+      ],
+      "steamAppId": "2380590",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [
+        {
+          "name": "DarkLight Studio",
+          "status": "new",
+          "reason": "Немає збігу; можливий новий розробник.",
+          "candidates": []
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "rowNumber": 28,
+      "title": "",
+      "originalTitle": "St. Maria Village",
+      "developerNames": [
+        "Ecclesia Feriae"
+      ],
+      "steamAppId": "2900860",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [
+        {
+          "name": "Ecclesia Feriae",
+          "status": "new",
+          "reason": "Немає збігу; можливий новий розробник.",
+          "candidates": []
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "rowNumber": 29,
+      "title": "",
+      "originalTitle": "The Knight of the Crimson Tower",
+      "developerNames": [
+        "Ikuku"
+      ],
+      "steamAppId": "1187190",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [
+        {
+          "name": "Ikuku",
+          "status": "new",
+          "reason": "Немає збігу; можливий новий розробник.",
+          "candidates": []
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "rowNumber": 30,
+      "title": "",
+      "originalTitle": "Raid",
+      "developerNames": [
+        "Ikuku"
+      ],
+      "steamAppId": "1239470",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [
+        {
+          "name": "Ikuku",
+          "status": "new",
+          "reason": "Немає збігу; можливий новий розробник.",
+          "candidates": []
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "rowNumber": 31,
+      "title": "",
+      "originalTitle": "Lifesigns",
+      "developerNames": [
+        "Ikuku"
+      ],
+      "steamAppId": "1383620",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [
+        {
+          "name": "Ikuku",
+          "status": "new",
+          "reason": "Немає збігу; можливий новий розробник.",
+          "candidates": []
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "rowNumber": 32,
+      "title": "",
+      "originalTitle": "For Ever Melancholia",
+      "developerNames": [
+        "Ikuku"
+      ],
+      "steamAppId": "2812800",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [
+        {
+          "name": "Ikuku",
+          "status": "new",
+          "reason": "Немає збігу; можливий новий розробник.",
+          "candidates": []
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "rowNumber": 33,
+      "title": "",
+      "originalTitle": "Phantoms",
+      "developerNames": [
+        "Ikuku"
+      ],
+      "steamAppId": "3393580",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [
+        {
+          "name": "Ikuku",
+          "status": "new",
+          "reason": "Немає збігу; можливий новий розробник.",
+          "candidates": []
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "rowNumber": 34,
+      "title": "",
+      "originalTitle": "Sand Story",
+      "developerNames": [
+        "Meowgical Games"
+      ],
+      "steamAppId": "1749420",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [
+        {
+          "name": "Meowgical Games",
+          "status": "new",
+          "reason": "Немає збігу; можливий новий розробник.",
+          "candidates": []
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "rowNumber": 35,
+      "title": "",
+      "originalTitle": "Office Love Affair",
+      "developerNames": [
+        "Milk Poison"
+      ],
+      "steamAppId": "1597430",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [
+        {
+          "name": "Milk Poison",
+          "status": "new",
+          "reason": "Немає збігу; можливий новий розробник.",
+          "candidates": []
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "rowNumber": 36,
+      "title": "",
+      "originalTitle": "Milf City",
+      "developerNames": [
+        "Milk Poison"
+      ],
+      "steamAppId": "1706820",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [
+        {
+          "name": "Milk Poison",
+          "status": "new",
+          "reason": "Немає збігу; можливий новий розробник.",
+          "candidates": []
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "rowNumber": 37,
+      "title": "",
+      "originalTitle": "MILF HUNTER",
+      "developerNames": [
+        "Milk Poison"
+      ],
+      "steamAppId": "1854970",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [
+        {
+          "name": "Milk Poison",
+          "status": "new",
+          "reason": "Немає збігу; можливий новий розробник.",
+          "candidates": []
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "rowNumber": 38,
+      "title": "",
+      "originalTitle": "Animal Wish",
+      "developerNames": [
+        "Milk Poison"
+      ],
+      "steamAppId": "2056970",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [
+        {
+          "name": "Milk Poison",
+          "status": "new",
+          "reason": "Немає збігу; можливий новий розробник.",
+          "candidates": []
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "rowNumber": 39,
+      "title": "",
+      "originalTitle": "Yokai's Wish",
+      "developerNames": [
+        "Milk Poison"
+      ],
+      "steamAppId": "2151700",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [
+        {
+          "name": "Milk Poison",
+          "status": "new",
+          "reason": "Немає збігу; можливий новий розробник.",
+          "candidates": []
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "rowNumber": 40,
+      "title": "",
+      "originalTitle": "Sister Wish",
+      "developerNames": [
+        "Milk Poison"
+      ],
+      "steamAppId": "2251510",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [
+        {
+          "name": "Milk Poison",
+          "status": "new",
+          "reason": "Немає збігу; можливий новий розробник.",
+          "candidates": []
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "rowNumber": 41,
+      "title": "",
+      "originalTitle": "Isekai Hero",
+      "developerNames": [
+        "Milk Poison"
+      ],
+      "steamAppId": "2587950",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [
+        {
+          "name": "Milk Poison",
+          "status": "new",
+          "reason": "Немає збігу; можливий новий розробник.",
+          "candidates": []
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "rowNumber": 42,
+      "title": "",
+      "originalTitle": "Hentai Shinobi",
+      "developerNames": [
+        "Milk Poison"
+      ],
+      "steamAppId": "4186830",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [
+        {
+          "name": "Milk Poison",
+          "status": "new",
+          "reason": "Немає збігу; можливий новий розробник.",
+          "candidates": []
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "rowNumber": 43,
+      "title": "",
+      "originalTitle": "Hentai Cowgirl",
+      "developerNames": [
+        "Milk Poison"
+      ],
+      "steamAppId": "4188100",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [
+        {
+          "name": "Milk Poison",
+          "status": "new",
+          "reason": "Немає збігу; можливий новий розробник.",
+          "candidates": []
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "rowNumber": 44,
+      "title": "",
+      "originalTitle": "Hentai Barmaid",
+      "developerNames": [
+        "Milk Poison"
+      ],
+      "steamAppId": "4188460",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [
+        {
+          "name": "Milk Poison",
+          "status": "new",
+          "reason": "Немає збігу; можливий новий розробник.",
+          "candidates": []
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "rowNumber": 45,
+      "title": "",
+      "originalTitle": "Hentai Pop Star",
+      "developerNames": [
+        "Milk Poison"
+      ],
+      "steamAppId": "4219490",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [
+        {
+          "name": "Milk Poison",
+          "status": "new",
+          "reason": "Немає збігу; можливий новий розробник.",
+          "candidates": []
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "rowNumber": 46,
+      "title": "",
+      "originalTitle": "Hentai Spacegirl",
+      "developerNames": [
+        "Milk Poison"
+      ],
+      "steamAppId": "4220470",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [
+        {
+          "name": "Milk Poison",
+          "status": "new",
+          "reason": "Немає збігу; можливий новий розробник.",
+          "candidates": []
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "rowNumber": 47,
+      "title": "",
+      "originalTitle": "Hentai Archer",
+      "developerNames": [
+        "Milk Poison"
+      ],
+      "steamAppId": "4220540",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [
+        {
+          "name": "Milk Poison",
+          "status": "new",
+          "reason": "Немає збігу; можливий новий розробник.",
+          "candidates": []
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "rowNumber": 48,
+      "title": "Вздовж самотніх тіней",
+      "originalTitle": "Along the Lonely Shadows",
+      "developerNames": [
+        "S and L Interplanetary Trading Company"
+      ],
+      "steamAppId": "4546480",
+      "year": "",
+      "gameMatch": {
+        "status": "matched",
+        "reason": "Точний збіг Steam AppID.",
+        "candidates": [
+          {
+            "id": "game-001",
+            "slug": "test-game-1",
+            "title": "Вздовж самотніх тіней",
+            "originalTitle": "Along the Lonely Shadows",
+            "appId": 4546480,
+            "evidence": [
+              "Steam AppID"
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "developerMatches": [
+        {
+          "name": "S and L Interplanetary Trading Company",
+          "status": "matched",
+          "reason": "Збіг: основна назва.",
+          "candidates": [
+            {
+              "id": "studio-001",
+              "slug": "studio-1",
+              "name": "S and L Interplanetary Trading Company",
+              "type": "team",
+              "evidence": [
+                "основна назва"
+              ]
+            }
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "rowNumber": 49,
+      "title": "",
+      "originalTitle": "Virtual Girlfriend",
+      "developerNames": [
+        "SoerGameStudio"
+      ],
+      "steamAppId": "3710450",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [
+        {
+          "name": "SoerGameStudio",
+          "status": "new",
+          "reason": "Немає збігу; можливий новий розробник.",
+          "candidates": []
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "rowNumber": 50,
+      "title": "",
+      "originalTitle": "Lustful Beauties: Forbidden Pleasures",
+      "developerNames": [
+        "SpacePine Development"
+      ],
+      "steamAppId": "4596020",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [
+        {
+          "name": "SpacePine Development",
+          "status": "new",
+          "reason": "Немає збігу; можливий новий розробник.",
+          "candidates": []
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "rowNumber": 51,
+      "title": "",
+      "originalTitle": "Desktop Companion: Alt Girl",
+      "developerNames": [
+        "SpacePine Development"
+      ],
+      "steamAppId": "4977520",
+      "year": "",
+      "gameMatch": {
+        "status": "new",
+        "reason": "Не знайдено підтверджених збігів у каталозі.",
+        "candidates": [],
+        "notes": []
+      },
+      "developerMatches": [
+        {
+          "name": "SpacePine Development",
+          "status": "new",
+          "reason": "Немає збігу; можливий новий розробник.",
+          "candidates": []
+        }
+      ],
+      "warnings": []
+    }
+  ]
+}

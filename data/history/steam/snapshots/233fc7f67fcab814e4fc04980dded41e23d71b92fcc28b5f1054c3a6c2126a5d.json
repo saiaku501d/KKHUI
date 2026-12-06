@@ -1,0 +1,23 @@
+{
+  "sha256": "233fc7f67fcab814e4fc04980dded41e23d71b92fcc28b5f1054c3a6c2126a5d",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-desktop-companion-alt-girl-1753fe7a3fb36f59",
+    "appId": "4977520",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "Desktop Companion: Alt Girl",
+      "developers": [
+        "SpacePine Development"
+      ],
+      "supportedLanguagesRaw": "English, German, Polish, Russian, Ukrainian",
+      "isFree": false,
+      "releaseDate": "Aug 27, 2026",
+      "comingSoon": false
+    }
+  }
+}

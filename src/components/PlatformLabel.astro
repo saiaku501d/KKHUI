@@ -1,0 +1,24 @@
+---
+import { platformIcon, platformName } from '../lib/platforms';
+
+interface Props {
+  platform: string;
+  label?: string;
+  href?: string;
+}
+
+const {platform, label, href} = Astro.props;
+const name = label || platformName(platform);
+const icon = platformIcon(platform);
+const Element = href ? 'a' : 'span';
+---
+<Element class="platform-label" href={href} target={href ? '_blank' : undefined}
+  rel={href ? 'noopener noreferrer' : undefined}>
+  <span class="platform-icon" style={`--platform-icon: url('/platform-icons/${icon}.svg')`} aria-hidden="true"></span>
+  <span>{name}</span>
+</Element>
+
+<style>
+  .platform-label{display:inline-flex;align-items:baseline;gap:.35em;min-width:0}
+  .platform-icon{flex:none;width:1em;height:1em;align-self:center;background-color:currentColor;mask:var(--platform-icon) center/contain no-repeat}
+</style>

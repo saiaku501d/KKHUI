@@ -1,0 +1,43 @@
+---
+import PlatformLabel from "./PlatformLabel.astro";
+import { sortLinks } from "../lib/platforms";
+
+interface LinkItem {
+  id: string;
+  platform: string;
+  roles: string[];
+  label: string;
+  url: string;
+  public: boolean;
+}
+
+interface Props {
+  links: LinkItem[];
+  title?: string;
+}
+
+const { links, title = "Посилання" } = Astro.props;
+
+// Ролі посилань залишаються в даних, а в інтерфейсі показуємо один список у сталому порядку.
+const visibleLinks = sortLinks(links.filter((link) => link.public))
+  .filter((link, index, all) => all.findIndex((item) => item.url === link.url) === index);
+---
+
+{visibleLinks.length > 0 && (
+  <section class="links-list">
+    <h2>{title}</h2>
+    <ul>
+      {visibleLinks.map((link) => (
+        <li>
+          <PlatformLabel platform={link.platform} label={link.label} href={link.url} />
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<style>
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+  li { min-width: 0; font-size: .9rem; }
+</style>

@@ -1,0 +1,53 @@
+---
+import participationJson from "../data/participation.json";
+import developers from "../data/developers.json";
+
+interface Credit {
+  id: string;
+  gameId: string;
+  personId: string;
+  organizationId: string | null;
+  role: string;
+  sourceUrl: string | null;
+}
+interface Props { gameId: string; }
+const { gameId } = Astro.props;
+const participation: { credits: Credit[] } = participationJson;
+const byId = new Map(developers.map(dev => [dev.id, dev]));
+const credits = participation.credits
+  .filter(item => item.gameId === gameId)
+  .map(item => ({
+    ...item,
+    person: byId.get(item.personId),
+    organization: item.organizationId ? byId.get(item.organizationId) : null,
+  }));
+---
+{credits.length > 0 && (
+  <section class="contributors">
+    <h2>Учасники розробки</h2>
+    <p class="explanation">Тут зазначені лише конкретні учасники, чий внесок додано окремо. Перелік не є повним складом студії.</p>
+    <ul>
+      {credits.map(item => (
+        <li>
+          {item.person ? (
+            <a href={`/developers/${item.person.slug}/`}>{item.person.name}</a>
+          ) : <span>{item.personId}</span>}
+          <span> — {item.role}</span>
+          {item.organization && (
+            <span> · у складі <a href={`/developers/${item.organization.slug}/`}>{item.organization.name}</a></span>
+          )}
+          {item.sourceUrl && (
+            <a class="source" href={item.sourceUrl} target="_blank" rel="noopener noreferrer">Джерело</a>
+          )}
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+<style>
+  .contributors { margin-bottom: 28px; }
+  .explanation { color: #aab4c5; font-size: .87rem; line-height: 1.55; }
+  ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 9px; }
+  li { padding: 13px 15px; background: #1c2029; border: 1px solid #303541; border-radius: 7px; line-height: 1.6; }
+  .source { margin-left: 12px; font-size: .78rem; }
+</style>

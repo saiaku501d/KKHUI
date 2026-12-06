@@ -1,0 +1,24 @@
+{
+  "sha256": "73fa818b9665b8f208d6d4d09c88d3ca21af3002f0e1073049d8e6056e5b457a",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-sand-story-1f4eb384413c81dc",
+    "appId": "1749420",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "Sand Story",
+      "developers": [
+        "Meowgical Games"
+      ],
+      "supportedLanguagesRaw": "English, Russian, Ukrainian",
+      "isFree": false,
+      "releaseDate": "Oct 27, 2021",
+      "comingSoon": false,
+      "isEarlyAccess": false
+    }
+  }
+}

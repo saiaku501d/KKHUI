@@ -1,0 +1,23 @@
+{
+  "sha256": "47f392e4731be4ec21dc8f24651ba440efbc3dad2524cc8abd6490c9ac448afe",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-isekai-hero-86790cccaa1fcc71",
+    "appId": "2587950",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "Isekai Hero",
+      "developers": [
+        "Milk Poison"
+      ],
+      "supportedLanguagesRaw": "English, Spanish - Spain, Korean, Russian, Ukrainian, Japanese<strong>*</strong>, Simplified Chinese, Traditional Chinese<br><strong>*</strong>languages with full audio support",
+      "isFree": false,
+      "releaseDate": "Apr 26, 2024",
+      "comingSoon": false
+    }
+  }
+}

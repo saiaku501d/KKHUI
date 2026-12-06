@@ -1,0 +1,2475 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-23T07:39:08.956Z",
+  "rows": [
+    {
+      "gameId": "game-001",
+      "appId": 4546480,
+      "title": "Along the Lonely Shadows",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 599,
+          "name": null
+        },
+        {
+          "steamTagId": 3799,
+          "name": null
+        },
+        {
+          "steamTagId": 5613,
+          "name": null
+        },
+        {
+          "steamTagId": 1667,
+          "name": null
+        },
+        {
+          "steamTagId": 4486,
+          "name": null
+        },
+        {
+          "steamTagId": 21,
+          "name": null
+        },
+        {
+          "steamTagId": 1664,
+          "name": null
+        },
+        {
+          "steamTagId": 10808,
+          "name": null
+        },
+        {
+          "steamTagId": 1738,
+          "name": null
+        },
+        {
+          "steamTagId": 6426,
+          "name": null
+        },
+        {
+          "steamTagId": 6971,
+          "name": null
+        },
+        {
+          "steamTagId": 4947,
+          "name": null
+        },
+        {
+          "steamTagId": 8369,
+          "name": null
+        },
+        {
+          "steamTagId": 492,
+          "name": null
+        },
+        {
+          "steamTagId": 12095,
+          "name": null
+        },
+        {
+          "steamTagId": 16094,
+          "name": null
+        },
+        {
+          "steamTagId": 9551,
+          "name": null
+        },
+        {
+          "steamTagId": 3834,
+          "name": null
+        },
+        {
+          "steamTagId": 4252,
+          "name": null
+        },
+        {
+          "steamTagId": 3871,
+          "name": null
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "gameId": "game-c7ce2fb0-65bc-417a-b420-453376c7b615",
+      "appId": 5200360,
+      "title": "The Better Deal",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 21,
+          "name": null
+        },
+        {
+          "steamTagId": 12095,
+          "name": null
+        },
+        {
+          "steamTagId": 7208,
+          "name": null
+        },
+        {
+          "steamTagId": 3799,
+          "name": null
+        },
+        {
+          "steamTagId": 4175,
+          "name": null
+        },
+        {
+          "steamTagId": 6426,
+          "name": null
+        },
+        {
+          "steamTagId": 492,
+          "name": null
+        },
+        {
+          "steamTagId": 44868,
+          "name": null
+        },
+        {
+          "steamTagId": 4947,
+          "name": null
+        },
+        {
+          "steamTagId": 6971,
+          "name": null
+        },
+        {
+          "steamTagId": 9204,
+          "name": null
+        },
+        {
+          "steamTagId": 6650,
+          "name": null
+        },
+        {
+          "steamTagId": 4726,
+          "name": null
+        },
+        {
+          "steamTagId": 5608,
+          "name": null
+        },
+        {
+          "steamTagId": 1742,
+          "name": null
+        },
+        {
+          "steamTagId": 4182,
+          "name": null
+        },
+        {
+          "steamTagId": 11014,
+          "name": null
+        },
+        {
+          "steamTagId": 4486,
+          "name": null
+        },
+        {
+          "steamTagId": 9130,
+          "name": null
+        },
+        {
+          "steamTagId": 7926,
+          "name": null
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "gameId": "game-lewd-massage-027320f782322637",
+      "appId": 4373950,
+      "title": "Lewd Massage",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 12095,
+          "name": null
+        },
+        {
+          "steamTagId": 6650,
+          "name": null
+        },
+        {
+          "steamTagId": 9130,
+          "name": null
+        },
+        {
+          "steamTagId": 4085,
+          "name": null
+        },
+        {
+          "steamTagId": 4947,
+          "name": null
+        },
+        {
+          "steamTagId": 91114,
+          "name": null
+        },
+        {
+          "steamTagId": 599,
+          "name": null
+        },
+        {
+          "steamTagId": 12472,
+          "name": null
+        },
+        {
+          "steamTagId": 3968,
+          "name": null
+        },
+        {
+          "steamTagId": 10235,
+          "name": null
+        },
+        {
+          "steamTagId": 9551,
+          "name": null
+        },
+        {
+          "steamTagId": 7208,
+          "name": null
+        },
+        {
+          "steamTagId": 4191,
+          "name": null
+        },
+        {
+          "steamTagId": 1654,
+          "name": null
+        },
+        {
+          "steamTagId": 4305,
+          "name": null
+        },
+        {
+          "steamTagId": 4182,
+          "name": null
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "gameId": "game-parasite-echo-ddebf6ade16924b3",
+      "appId": 3645530,
+      "title": "Parasite Echo",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 12095,
+          "name": null
+        },
+        {
+          "steamTagId": 6650,
+          "name": null
+        },
+        {
+          "steamTagId": 7208,
+          "name": null
+        },
+        {
+          "steamTagId": 3978,
+          "name": null
+        },
+        {
+          "steamTagId": 1659,
+          "name": null
+        },
+        {
+          "steamTagId": 3834,
+          "name": null
+        },
+        {
+          "steamTagId": 1664,
+          "name": null
+        },
+        {
+          "steamTagId": 4106,
+          "name": null
+        },
+        {
+          "steamTagId": 19,
+          "name": null
+        },
+        {
+          "steamTagId": 4191,
+          "name": null
+        },
+        {
+          "steamTagId": 1697,
+          "name": null
+        },
+        {
+          "steamTagId": 1667,
+          "name": null
+        },
+        {
+          "steamTagId": 1721,
+          "name": null
+        },
+        {
+          "steamTagId": 3942,
+          "name": null
+        },
+        {
+          "steamTagId": 1755,
+          "name": null
+        },
+        {
+          "steamTagId": 5716,
+          "name": null
+        },
+        {
+          "steamTagId": 1673,
+          "name": null
+        },
+        {
+          "steamTagId": 4182,
+          "name": null
+        },
+        {
+          "steamTagId": 4145,
+          "name": null
+        },
+        {
+          "steamTagId": 4342,
+          "name": null
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "gameId": "game-the-ark-sci-fi-adult-game-9a04ec974026090e",
+      "appId": 2940250,
+      "title": "The Ark: Sci-Fi Adult Game",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 6650,
+          "name": null
+        },
+        {
+          "steamTagId": 12095,
+          "name": null
+        },
+        {
+          "steamTagId": 19,
+          "name": null
+        },
+        {
+          "steamTagId": 21,
+          "name": null
+        },
+        {
+          "steamTagId": 4747,
+          "name": null
+        },
+        {
+          "steamTagId": 3834,
+          "name": null
+        },
+        {
+          "steamTagId": 19995,
+          "name": null
+        },
+        {
+          "steamTagId": 4106,
+          "name": null
+        },
+        {
+          "steamTagId": 5395,
+          "name": null
+        },
+        {
+          "steamTagId": 4175,
+          "name": null
+        },
+        {
+          "steamTagId": 1697,
+          "name": null
+        },
+        {
+          "steamTagId": 3942,
+          "name": null
+        },
+        {
+          "steamTagId": 1755,
+          "name": null
+        },
+        {
+          "steamTagId": 1673,
+          "name": null
+        },
+        {
+          "steamTagId": 4295,
+          "name": null
+        },
+        {
+          "steamTagId": 1687,
+          "name": null
+        },
+        {
+          "steamTagId": 1742,
+          "name": null
+        },
+        {
+          "steamTagId": 3993,
+          "name": null
+        },
+        {
+          "steamTagId": 6426,
+          "name": null
+        },
+        {
+          "steamTagId": 1695,
+          "name": null
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "gameId": "game-velvets-veil-ea02e8bff1225991",
+      "appId": 3350440,
+      "title": "Velvet's Veil",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 19,
+          "name": null
+        },
+        {
+          "steamTagId": 6650,
+          "name": null
+        },
+        {
+          "steamTagId": 9551,
+          "name": null
+        },
+        {
+          "steamTagId": 12095,
+          "name": null
+        },
+        {
+          "steamTagId": 3993,
+          "name": null
+        },
+        {
+          "steamTagId": 5186,
+          "name": null
+        },
+        {
+          "steamTagId": 5923,
+          "name": null
+        },
+        {
+          "steamTagId": 6971,
+          "name": null
+        },
+        {
+          "steamTagId": 6426,
+          "name": null
+        },
+        {
+          "steamTagId": 3834,
+          "name": null
+        },
+        {
+          "steamTagId": 4191,
+          "name": null
+        },
+        {
+          "steamTagId": 4175,
+          "name": null
+        },
+        {
+          "steamTagId": 5608,
+          "name": null
+        },
+        {
+          "steamTagId": 5716,
+          "name": null
+        },
+        {
+          "steamTagId": 4342,
+          "name": null
+        },
+        {
+          "steamTagId": 3839,
+          "name": null
+        },
+        {
+          "steamTagId": 4182,
+          "name": null
+        },
+        {
+          "steamTagId": 1742,
+          "name": null
+        },
+        {
+          "steamTagId": 7250,
+          "name": null
+        },
+        {
+          "steamTagId": 21,
+          "name": null
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "gameId": "game-hentai-nazi-girl-c18157d3e2746c65",
+      "appId": 2084520,
+      "title": "HENTAI: NAZI GIRL",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 21,
+          "name": null
+        },
+        {
+          "steamTagId": 19,
+          "name": null
+        },
+        {
+          "steamTagId": 597,
+          "name": null
+        },
+        {
+          "steamTagId": 1773,
+          "name": null
+        },
+        {
+          "steamTagId": 176981,
+          "name": null
+        },
+        {
+          "steamTagId": 1716,
+          "name": null
+        },
+        {
+          "steamTagId": 5900,
+          "name": null
+        },
+        {
+          "steamTagId": 1774,
+          "name": null
+        },
+        {
+          "steamTagId": 5547,
+          "name": null
+        },
+        {
+          "steamTagId": 3798,
+          "name": null
+        },
+        {
+          "steamTagId": 620519,
+          "name": null
+        },
+        {
+          "steamTagId": 3814,
+          "name": null
+        },
+        {
+          "steamTagId": 4191,
+          "name": null
+        },
+        {
+          "steamTagId": 4085,
+          "name": null
+        },
+        {
+          "steamTagId": 4726,
+          "name": null
+        },
+        {
+          "steamTagId": 4166,
+          "name": null
+        },
+        {
+          "steamTagId": 1678,
+          "name": null
+        },
+        {
+          "steamTagId": 4150,
+          "name": null
+        },
+        {
+          "steamTagId": 1662,
+          "name": null
+        },
+        {
+          "steamTagId": 3987,
+          "name": null
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "gameId": "game-hentai-secrets-82a396856e8a0e0d",
+      "appId": 2301040,
+      "title": "Hentai Secrets",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 19,
+          "name": null
+        },
+        {
+          "steamTagId": 21,
+          "name": null
+        },
+        {
+          "steamTagId": 1664,
+          "name": null
+        },
+        {
+          "steamTagId": 176981,
+          "name": null
+        },
+        {
+          "steamTagId": 4158,
+          "name": null
+        },
+        {
+          "steamTagId": 4106,
+          "name": null
+        },
+        {
+          "steamTagId": 5900,
+          "name": null
+        },
+        {
+          "steamTagId": 620519,
+          "name": null
+        },
+        {
+          "steamTagId": 3834,
+          "name": null
+        },
+        {
+          "steamTagId": 1738,
+          "name": null
+        },
+        {
+          "steamTagId": 4085,
+          "name": null
+        },
+        {
+          "steamTagId": 1697,
+          "name": null
+        },
+        {
+          "steamTagId": 4726,
+          "name": null
+        },
+        {
+          "steamTagId": 4195,
+          "name": null
+        },
+        {
+          "steamTagId": 4166,
+          "name": null
+        },
+        {
+          "steamTagId": 5613,
+          "name": null
+        },
+        {
+          "steamTagId": 5608,
+          "name": null
+        },
+        {
+          "steamTagId": 6129,
+          "name": null
+        },
+        {
+          "steamTagId": 8369,
+          "name": null
+        },
+        {
+          "steamTagId": 1708,
+          "name": null
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "gameId": "game-hentai-angel-smite-the-nazis-3e4511c258dc3ed6",
+      "appId": 2380590,
+      "title": "Hentai Angel: Smite the Nazis",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 19,
+          "name": null
+        },
+        {
+          "steamTagId": 597,
+          "name": null
+        },
+        {
+          "steamTagId": 21,
+          "name": null
+        },
+        {
+          "steamTagId": 1773,
+          "name": null
+        },
+        {
+          "steamTagId": 176981,
+          "name": null
+        },
+        {
+          "steamTagId": 4158,
+          "name": null
+        },
+        {
+          "steamTagId": 4106,
+          "name": null
+        },
+        {
+          "steamTagId": 4684,
+          "name": null
+        },
+        {
+          "steamTagId": 620519,
+          "name": null
+        },
+        {
+          "steamTagId": 4255,
+          "name": null
+        },
+        {
+          "steamTagId": 3814,
+          "name": null
+        },
+        {
+          "steamTagId": 4085,
+          "name": null
+        },
+        {
+          "steamTagId": 1697,
+          "name": null
+        },
+        {
+          "steamTagId": 4166,
+          "name": null
+        },
+        {
+          "steamTagId": 4136,
+          "name": null
+        },
+        {
+          "steamTagId": 1678,
+          "name": null
+        },
+        {
+          "steamTagId": 4168,
+          "name": null
+        },
+        {
+          "steamTagId": 5923,
+          "name": null
+        },
+        {
+          "steamTagId": 1719,
+          "name": null
+        },
+        {
+          "steamTagId": 10397,
+          "name": null
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "gameId": "game-st-maria-village-6019b853e56f3191",
+      "appId": 2900860,
+      "title": "St. Maria Village",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 21,
+          "name": null
+        },
+        {
+          "steamTagId": 597,
+          "name": null
+        },
+        {
+          "steamTagId": 3799,
+          "name": null
+        },
+        {
+          "steamTagId": 31275,
+          "name": null
+        },
+        {
+          "steamTagId": 3871,
+          "name": null
+        },
+        {
+          "steamTagId": 17894,
+          "name": null
+        },
+        {
+          "steamTagId": 4085,
+          "name": null
+        },
+        {
+          "steamTagId": 4166,
+          "name": null
+        },
+        {
+          "steamTagId": 6426,
+          "name": null
+        },
+        {
+          "steamTagId": 12095,
+          "name": null
+        },
+        {
+          "steamTagId": 4947,
+          "name": null
+        },
+        {
+          "steamTagId": 492,
+          "name": null
+        },
+        {
+          "steamTagId": 6650,
+          "name": null
+        },
+        {
+          "steamTagId": 6971,
+          "name": null
+        },
+        {
+          "steamTagId": 30358,
+          "name": null
+        },
+        {
+          "steamTagId": 5608,
+          "name": null
+        },
+        {
+          "steamTagId": 4182,
+          "name": null
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "gameId": "game-the-knight-of-the-crimson-tower-064bd31ef2b74d07",
+      "appId": 1187190,
+      "title": "The Knight of the Crimson Tower",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 492,
+          "name": null
+        },
+        {
+          "steamTagId": 597,
+          "name": null
+        },
+        {
+          "steamTagId": 6650,
+          "name": null
+        },
+        {
+          "steamTagId": 4667,
+          "name": null
+        },
+        {
+          "steamTagId": 12095,
+          "name": null
+        },
+        {
+          "steamTagId": 3799,
+          "name": null
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "gameId": "game-raid-496c17c2efdb8f93",
+      "appId": 1239470,
+      "title": "Raid",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 492,
+          "name": null
+        },
+        {
+          "steamTagId": 597,
+          "name": null
+        },
+        {
+          "steamTagId": 4667,
+          "name": null
+        },
+        {
+          "steamTagId": 6650,
+          "name": null
+        },
+        {
+          "steamTagId": 12095,
+          "name": null
+        },
+        {
+          "steamTagId": 5613,
+          "name": null
+        },
+        {
+          "steamTagId": 1742,
+          "name": null
+        },
+        {
+          "steamTagId": 4166,
+          "name": null
+        },
+        {
+          "steamTagId": 3799,
+          "name": null
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "gameId": "game-lifesigns-576d7de7f319ad8d",
+      "appId": 1383620,
+      "title": "Lifesigns",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 597,
+          "name": null
+        },
+        {
+          "steamTagId": 3799,
+          "name": null
+        },
+        {
+          "steamTagId": 4175,
+          "name": null
+        },
+        {
+          "steamTagId": 6815,
+          "name": null
+        },
+        {
+          "steamTagId": 1742,
+          "name": null
+        },
+        {
+          "steamTagId": 6869,
+          "name": null
+        },
+        {
+          "steamTagId": 12095,
+          "name": null
+        },
+        {
+          "steamTagId": 6426,
+          "name": null
+        },
+        {
+          "steamTagId": 6650,
+          "name": null
+        },
+        {
+          "steamTagId": 492,
+          "name": null
+        },
+        {
+          "steamTagId": 4182,
+          "name": null
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "gameId": "game-for-ever-melancholia-a4c792d498b1badd",
+      "appId": 2812800,
+      "title": "For Ever Melancholia",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 597,
+          "name": null
+        },
+        {
+          "steamTagId": 3799,
+          "name": null
+        },
+        {
+          "steamTagId": 1742,
+          "name": null
+        },
+        {
+          "steamTagId": 5608,
+          "name": null
+        },
+        {
+          "steamTagId": 5186,
+          "name": null
+        },
+        {
+          "steamTagId": 4947,
+          "name": null
+        },
+        {
+          "steamTagId": 5673,
+          "name": null
+        },
+        {
+          "steamTagId": 4175,
+          "name": null
+        },
+        {
+          "steamTagId": 6815,
+          "name": null
+        },
+        {
+          "steamTagId": 12095,
+          "name": null
+        },
+        {
+          "steamTagId": 6650,
+          "name": null
+        },
+        {
+          "steamTagId": 492,
+          "name": null
+        },
+        {
+          "steamTagId": 4166,
+          "name": null
+        },
+        {
+          "steamTagId": 18594,
+          "name": null
+        },
+        {
+          "steamTagId": 3871,
+          "name": null
+        },
+        {
+          "steamTagId": 7250,
+          "name": null
+        },
+        {
+          "steamTagId": 4182,
+          "name": null
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "gameId": "game-phantoms-68a6602cc8feab89",
+      "appId": 3393580,
+      "title": "Phantoms",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 597,
+          "name": null
+        },
+        {
+          "steamTagId": 3799,
+          "name": null
+        },
+        {
+          "steamTagId": 1742,
+          "name": null
+        },
+        {
+          "steamTagId": 6815,
+          "name": null
+        },
+        {
+          "steamTagId": 3871,
+          "name": null
+        },
+        {
+          "steamTagId": 11014,
+          "name": null
+        },
+        {
+          "steamTagId": 5608,
+          "name": null
+        },
+        {
+          "steamTagId": 4175,
+          "name": null
+        },
+        {
+          "steamTagId": 492,
+          "name": null
+        },
+        {
+          "steamTagId": 4115,
+          "name": null
+        },
+        {
+          "steamTagId": 12095,
+          "name": null
+        },
+        {
+          "steamTagId": 6650,
+          "name": null
+        },
+        {
+          "steamTagId": 4295,
+          "name": null
+        },
+        {
+          "steamTagId": 7250,
+          "name": null
+        },
+        {
+          "steamTagId": 4182,
+          "name": null
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "gameId": "game-sand-story-1f4eb384413c81dc",
+      "appId": 1749420,
+      "title": "Sand Story",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 3799,
+          "name": null
+        },
+        {
+          "steamTagId": 7250,
+          "name": null
+        },
+        {
+          "steamTagId": 597,
+          "name": null
+        },
+        {
+          "steamTagId": 21,
+          "name": null
+        },
+        {
+          "steamTagId": 4085,
+          "name": null
+        },
+        {
+          "steamTagId": 4726,
+          "name": null
+        },
+        {
+          "steamTagId": 4947,
+          "name": null
+        },
+        {
+          "steamTagId": 3871,
+          "name": null
+        },
+        {
+          "steamTagId": 1719,
+          "name": null
+        },
+        {
+          "steamTagId": 6650,
+          "name": null
+        },
+        {
+          "steamTagId": 4182,
+          "name": null
+        },
+        {
+          "steamTagId": 12095,
+          "name": null
+        },
+        {
+          "steamTagId": 492,
+          "name": null
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "gameId": "game-office-love-affair-c8a163e28d8ae2ca",
+      "appId": 1597430,
+      "title": "Office Love Affair",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 4085,
+          "name": null
+        },
+        {
+          "steamTagId": 12095,
+          "name": null
+        },
+        {
+          "steamTagId": 1664,
+          "name": null
+        },
+        {
+          "steamTagId": 597,
+          "name": null
+        },
+        {
+          "steamTagId": 6650,
+          "name": null
+        },
+        {
+          "steamTagId": 3871,
+          "name": null
+        },
+        {
+          "steamTagId": 6129,
+          "name": null
+        },
+        {
+          "steamTagId": 21,
+          "name": null
+        },
+        {
+          "steamTagId": 3839,
+          "name": null
+        },
+        {
+          "steamTagId": 122,
+          "name": null
+        },
+        {
+          "steamTagId": 4947,
+          "name": null
+        },
+        {
+          "steamTagId": 44868,
+          "name": null
+        },
+        {
+          "steamTagId": 7250,
+          "name": null
+        },
+        {
+          "steamTagId": 18594,
+          "name": null
+        },
+        {
+          "steamTagId": 1719,
+          "name": null
+        },
+        {
+          "steamTagId": 4182,
+          "name": null
+        },
+        {
+          "steamTagId": 492,
+          "name": null
+        },
+        {
+          "steamTagId": 16250,
+          "name": null
+        },
+        {
+          "steamTagId": 9130,
+          "name": null
+        },
+        {
+          "steamTagId": 3799,
+          "name": null
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "gameId": "game-milf-city-8b0d57aff86f0893",
+      "appId": 1706820,
+      "title": "Milf City",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 12095,
+          "name": null
+        },
+        {
+          "steamTagId": 9130,
+          "name": null
+        },
+        {
+          "steamTagId": 597,
+          "name": null
+        },
+        {
+          "steamTagId": 6650,
+          "name": null
+        },
+        {
+          "steamTagId": 4085,
+          "name": null
+        },
+        {
+          "steamTagId": 3871,
+          "name": null
+        },
+        {
+          "steamTagId": 1664,
+          "name": null
+        },
+        {
+          "steamTagId": 4182,
+          "name": null
+        },
+        {
+          "steamTagId": 16250,
+          "name": null
+        },
+        {
+          "steamTagId": 21,
+          "name": null
+        },
+        {
+          "steamTagId": 44868,
+          "name": null
+        },
+        {
+          "steamTagId": 492,
+          "name": null
+        },
+        {
+          "steamTagId": 4947,
+          "name": null
+        },
+        {
+          "steamTagId": 7250,
+          "name": null
+        },
+        {
+          "steamTagId": 17389,
+          "name": null
+        },
+        {
+          "steamTagId": 33572,
+          "name": null
+        },
+        {
+          "steamTagId": 3799,
+          "name": null
+        },
+        {
+          "steamTagId": 13070,
+          "name": null
+        },
+        {
+          "steamTagId": 353880,
+          "name": null
+        },
+        {
+          "steamTagId": 7332,
+          "name": null
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "gameId": "game-milf-hunter-50663ac809db3081",
+      "appId": 1854970,
+      "title": "MILF HUNTER",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 12095,
+          "name": null
+        },
+        {
+          "steamTagId": 597,
+          "name": null
+        },
+        {
+          "steamTagId": 1664,
+          "name": null
+        },
+        {
+          "steamTagId": 44868,
+          "name": null
+        },
+        {
+          "steamTagId": 122,
+          "name": null
+        },
+        {
+          "steamTagId": 4085,
+          "name": null
+        },
+        {
+          "steamTagId": 3799,
+          "name": null
+        },
+        {
+          "steamTagId": 17389,
+          "name": null
+        },
+        {
+          "steamTagId": 9551,
+          "name": null
+        },
+        {
+          "steamTagId": 4726,
+          "name": null
+        },
+        {
+          "steamTagId": 3871,
+          "name": null
+        },
+        {
+          "steamTagId": 1665,
+          "name": null
+        },
+        {
+          "steamTagId": 1755,
+          "name": null
+        },
+        {
+          "steamTagId": 6702,
+          "name": null
+        },
+        {
+          "steamTagId": 5794,
+          "name": null
+        },
+        {
+          "steamTagId": 3854,
+          "name": null
+        },
+        {
+          "steamTagId": 4947,
+          "name": null
+        },
+        {
+          "steamTagId": 4182,
+          "name": null
+        },
+        {
+          "steamTagId": 1684,
+          "name": null
+        },
+        {
+          "steamTagId": 6650,
+          "name": null
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "gameId": "game-animal-wish-d6f71fece5e514bf",
+      "appId": 2056970,
+      "title": "Animal Wish",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 597,
+          "name": null
+        },
+        {
+          "steamTagId": 12095,
+          "name": null
+        },
+        {
+          "steamTagId": 1664,
+          "name": null
+        },
+        {
+          "steamTagId": 1665,
+          "name": null
+        },
+        {
+          "steamTagId": 9551,
+          "name": null
+        },
+        {
+          "steamTagId": 3871,
+          "name": null
+        },
+        {
+          "steamTagId": 4085,
+          "name": null
+        },
+        {
+          "steamTagId": 30358,
+          "name": null
+        },
+        {
+          "steamTagId": 1654,
+          "name": null
+        },
+        {
+          "steamTagId": 9130,
+          "name": null
+        },
+        {
+          "steamTagId": 22602,
+          "name": null
+        },
+        {
+          "steamTagId": 492,
+          "name": null
+        },
+        {
+          "steamTagId": 7250,
+          "name": null
+        },
+        {
+          "steamTagId": 4182,
+          "name": null
+        },
+        {
+          "steamTagId": 44868,
+          "name": null
+        },
+        {
+          "steamTagId": 4947,
+          "name": null
+        },
+        {
+          "steamTagId": 4726,
+          "name": null
+        },
+        {
+          "steamTagId": 17389,
+          "name": null
+        },
+        {
+          "steamTagId": 5794,
+          "name": null
+        },
+        {
+          "steamTagId": 6129,
+          "name": null
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "gameId": "game-yokais-wish-aa58e89fd4b20a52",
+      "appId": 2151700,
+      "title": "Yokai's Wish",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 4085,
+          "name": null
+        },
+        {
+          "steamTagId": 1664,
+          "name": null
+        },
+        {
+          "steamTagId": 12095,
+          "name": null
+        },
+        {
+          "steamTagId": 597,
+          "name": null
+        },
+        {
+          "steamTagId": 17389,
+          "name": null
+        },
+        {
+          "steamTagId": 21,
+          "name": null
+        },
+        {
+          "steamTagId": 3871,
+          "name": null
+        },
+        {
+          "steamTagId": 44868,
+          "name": null
+        },
+        {
+          "steamTagId": 1654,
+          "name": null
+        },
+        {
+          "steamTagId": 4947,
+          "name": null
+        },
+        {
+          "steamTagId": 9541,
+          "name": null
+        },
+        {
+          "steamTagId": 492,
+          "name": null
+        },
+        {
+          "steamTagId": 4182,
+          "name": null
+        },
+        {
+          "steamTagId": 4057,
+          "name": null
+        },
+        {
+          "steamTagId": 122,
+          "name": null
+        },
+        {
+          "steamTagId": 3799,
+          "name": null
+        },
+        {
+          "steamTagId": 9551,
+          "name": null
+        },
+        {
+          "steamTagId": 1665,
+          "name": null
+        },
+        {
+          "steamTagId": 4726,
+          "name": null
+        },
+        {
+          "steamTagId": 6650,
+          "name": null
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "gameId": "game-sister-wish-cf8a45a619236197",
+      "appId": 2251510,
+      "title": "Sister Wish",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 597,
+          "name": null
+        },
+        {
+          "steamTagId": 1664,
+          "name": null
+        },
+        {
+          "steamTagId": 3799,
+          "name": null
+        },
+        {
+          "steamTagId": 12095,
+          "name": null
+        },
+        {
+          "steamTagId": 3871,
+          "name": null
+        },
+        {
+          "steamTagId": 17389,
+          "name": null
+        },
+        {
+          "steamTagId": 6650,
+          "name": null
+        },
+        {
+          "steamTagId": 4085,
+          "name": null
+        },
+        {
+          "steamTagId": 44868,
+          "name": null
+        },
+        {
+          "steamTagId": 4947,
+          "name": null
+        },
+        {
+          "steamTagId": 9130,
+          "name": null
+        },
+        {
+          "steamTagId": 21,
+          "name": null
+        },
+        {
+          "steamTagId": 4182,
+          "name": null
+        },
+        {
+          "steamTagId": 19,
+          "name": null
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "gameId": "game-isekai-hero-86790cccaa1fcc71",
+      "appId": 2587950,
+      "title": "Isekai Hero",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 12095,
+          "name": null
+        },
+        {
+          "steamTagId": 9130,
+          "name": null
+        },
+        {
+          "steamTagId": 1665,
+          "name": null
+        },
+        {
+          "steamTagId": 1664,
+          "name": null
+        },
+        {
+          "steamTagId": 4182,
+          "name": null
+        },
+        {
+          "steamTagId": 3799,
+          "name": null
+        },
+        {
+          "steamTagId": 4947,
+          "name": null
+        },
+        {
+          "steamTagId": 1770,
+          "name": null
+        },
+        {
+          "steamTagId": 17389,
+          "name": null
+        },
+        {
+          "steamTagId": 9551,
+          "name": null
+        },
+        {
+          "steamTagId": 4747,
+          "name": null
+        },
+        {
+          "steamTagId": 3871,
+          "name": null
+        },
+        {
+          "steamTagId": 44868,
+          "name": null
+        },
+        {
+          "steamTagId": 18594,
+          "name": null
+        },
+        {
+          "steamTagId": 597,
+          "name": null
+        },
+        {
+          "steamTagId": 599,
+          "name": null
+        },
+        {
+          "steamTagId": 4085,
+          "name": null
+        },
+        {
+          "steamTagId": 1684,
+          "name": null
+        },
+        {
+          "steamTagId": 4057,
+          "name": null
+        },
+        {
+          "steamTagId": 6650,
+          "name": null
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "gameId": "game-hentai-shinobi-d1fdf8c9a37d3166",
+      "appId": 4186830,
+      "title": "Hentai Shinobi",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 597,
+          "name": null
+        },
+        {
+          "steamTagId": 1665,
+          "name": null
+        },
+        {
+          "steamTagId": 1664,
+          "name": null
+        },
+        {
+          "steamTagId": 1666,
+          "name": null
+        },
+        {
+          "steamTagId": 3871,
+          "name": null
+        },
+        {
+          "steamTagId": 4136,
+          "name": null
+        },
+        {
+          "steamTagId": 6650,
+          "name": null
+        },
+        {
+          "steamTagId": 12095,
+          "name": null
+        },
+        {
+          "steamTagId": 44868,
+          "name": null
+        },
+        {
+          "steamTagId": 4085,
+          "name": null
+        },
+        {
+          "steamTagId": 4604,
+          "name": null
+        },
+        {
+          "steamTagId": 9541,
+          "name": null
+        },
+        {
+          "steamTagId": 1684,
+          "name": null
+        },
+        {
+          "steamTagId": 492,
+          "name": null
+        },
+        {
+          "steamTagId": 4057,
+          "name": null
+        },
+        {
+          "steamTagId": 1688,
+          "name": null
+        },
+        {
+          "steamTagId": 4182,
+          "name": null
+        },
+        {
+          "steamTagId": 9130,
+          "name": null
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "gameId": "game-hentai-cowgirl-a7906a61e6d0484c",
+      "appId": 4188100,
+      "title": "Hentai Cowgirl",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 597,
+          "name": null
+        },
+        {
+          "steamTagId": 560542,
+          "name": null
+        },
+        {
+          "steamTagId": 1664,
+          "name": null
+        },
+        {
+          "steamTagId": 6650,
+          "name": null
+        },
+        {
+          "steamTagId": 1770,
+          "name": null
+        },
+        {
+          "steamTagId": 4085,
+          "name": null
+        },
+        {
+          "steamTagId": 4182,
+          "name": null
+        },
+        {
+          "steamTagId": 492,
+          "name": null
+        },
+        {
+          "steamTagId": 12095,
+          "name": null
+        },
+        {
+          "steamTagId": 9130,
+          "name": null
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "gameId": "game-hentai-barmaid-b028b0b5b4089f62",
+      "appId": 4188460,
+      "title": "Hentai Barmaid",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 597,
+          "name": null
+        },
+        {
+          "steamTagId": 560542,
+          "name": null
+        },
+        {
+          "steamTagId": 6650,
+          "name": null
+        },
+        {
+          "steamTagId": 1664,
+          "name": null
+        },
+        {
+          "steamTagId": 12095,
+          "name": null
+        },
+        {
+          "steamTagId": 1654,
+          "name": null
+        },
+        {
+          "steamTagId": 4085,
+          "name": null
+        },
+        {
+          "steamTagId": 4182,
+          "name": null
+        },
+        {
+          "steamTagId": 492,
+          "name": null
+        },
+        {
+          "steamTagId": 9130,
+          "name": null
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "gameId": "game-hentai-pop-star-966435f5d1dc4ec3",
+      "appId": 4219490,
+      "title": "Hentai Pop Star",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 597,
+          "name": null
+        },
+        {
+          "steamTagId": 615955,
+          "name": null
+        },
+        {
+          "steamTagId": 1664,
+          "name": null
+        },
+        {
+          "steamTagId": 1770,
+          "name": null
+        },
+        {
+          "steamTagId": 4136,
+          "name": null
+        },
+        {
+          "steamTagId": 6650,
+          "name": null
+        },
+        {
+          "steamTagId": 12095,
+          "name": null
+        },
+        {
+          "steamTagId": 1654,
+          "name": null
+        },
+        {
+          "steamTagId": 44868,
+          "name": null
+        },
+        {
+          "steamTagId": 4085,
+          "name": null
+        },
+        {
+          "steamTagId": 6129,
+          "name": null
+        },
+        {
+          "steamTagId": 7926,
+          "name": null
+        },
+        {
+          "steamTagId": 492,
+          "name": null
+        },
+        {
+          "steamTagId": 4182,
+          "name": null
+        },
+        {
+          "steamTagId": 9130,
+          "name": null
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "gameId": "game-hentai-spacegirl-ab8f443e0722b3d1",
+      "appId": 4220470,
+      "title": "Hentai Spacegirl",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 597,
+          "name": null
+        },
+        {
+          "steamTagId": 599,
+          "name": null
+        },
+        {
+          "steamTagId": 560542,
+          "name": null
+        },
+        {
+          "steamTagId": 1664,
+          "name": null
+        },
+        {
+          "steamTagId": 1755,
+          "name": null
+        },
+        {
+          "steamTagId": 6650,
+          "name": null
+        },
+        {
+          "steamTagId": 12095,
+          "name": null
+        },
+        {
+          "steamTagId": 7208,
+          "name": null
+        },
+        {
+          "steamTagId": 4085,
+          "name": null
+        },
+        {
+          "steamTagId": 4182,
+          "name": null
+        },
+        {
+          "steamTagId": 9130,
+          "name": null
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "gameId": "game-hentai-archer-be658618ab9256b9",
+      "appId": 4220540,
+      "title": "Hentai Archer",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 615955,
+          "name": null
+        },
+        {
+          "steamTagId": 597,
+          "name": null
+        },
+        {
+          "steamTagId": 560542,
+          "name": null
+        },
+        {
+          "steamTagId": 1664,
+          "name": null
+        },
+        {
+          "steamTagId": 6650,
+          "name": null
+        },
+        {
+          "steamTagId": 7208,
+          "name": null
+        },
+        {
+          "steamTagId": 12095,
+          "name": null
+        },
+        {
+          "steamTagId": 4136,
+          "name": null
+        },
+        {
+          "steamTagId": 1654,
+          "name": null
+        },
+        {
+          "steamTagId": 4085,
+          "name": null
+        },
+        {
+          "steamTagId": 4182,
+          "name": null
+        },
+        {
+          "steamTagId": 492,
+          "name": null
+        },
+        {
+          "steamTagId": 9130,
+          "name": null
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "gameId": "game-virtual-girlfriend-25dbb009421347d3",
+      "appId": 3710450,
+      "title": "Virtual Girlfriend",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 597,
+          "name": null
+        },
+        {
+          "steamTagId": 599,
+          "name": null
+        },
+        {
+          "steamTagId": 12095,
+          "name": null
+        },
+        {
+          "steamTagId": 6650,
+          "name": null
+        },
+        {
+          "steamTagId": 9551,
+          "name": null
+        },
+        {
+          "steamTagId": 10235,
+          "name": null
+        },
+        {
+          "steamTagId": 4085,
+          "name": null
+        },
+        {
+          "steamTagId": 4726,
+          "name": null
+        },
+        {
+          "steamTagId": 1654,
+          "name": null
+        },
+        {
+          "steamTagId": 4947,
+          "name": null
+        },
+        {
+          "steamTagId": 492,
+          "name": null
+        },
+        {
+          "steamTagId": 4182,
+          "name": null
+        },
+        {
+          "steamTagId": 701,
+          "name": null
+        },
+        {
+          "steamTagId": 1721,
+          "name": null
+        },
+        {
+          "steamTagId": 9130,
+          "name": null
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "gameId": "game-lustful-beauties-forbidden-pleasures-03a50720370b30e3",
+      "appId": 4596020,
+      "title": "Lustful Beauties: Forbidden Pleasures",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 12095,
+          "name": null
+        },
+        {
+          "steamTagId": 6650,
+          "name": null
+        },
+        {
+          "steamTagId": 9551,
+          "name": null
+        },
+        {
+          "steamTagId": 9130,
+          "name": null
+        },
+        {
+          "steamTagId": 597,
+          "name": null
+        },
+        {
+          "steamTagId": 1665,
+          "name": null
+        },
+        {
+          "steamTagId": 4947,
+          "name": null
+        },
+        {
+          "steamTagId": 3799,
+          "name": null
+        },
+        {
+          "steamTagId": 4726,
+          "name": null
+        },
+        {
+          "steamTagId": 3871,
+          "name": null
+        },
+        {
+          "steamTagId": 4195,
+          "name": null
+        },
+        {
+          "steamTagId": 1664,
+          "name": null
+        },
+        {
+          "steamTagId": 4166,
+          "name": null
+        },
+        {
+          "steamTagId": 4562,
+          "name": null
+        },
+        {
+          "steamTagId": 4182,
+          "name": null
+        },
+        {
+          "steamTagId": 4486,
+          "name": null
+        },
+        {
+          "steamTagId": 6971,
+          "name": null
+        },
+        {
+          "steamTagId": 492,
+          "name": null
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "gameId": "game-desktop-companion-alt-girl-1753fe7a3fb36f59",
+      "appId": 4977520,
+      "title": "Desktop Companion: Alt Girl",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 12095,
+          "name": null
+        },
+        {
+          "steamTagId": 6650,
+          "name": null
+        },
+        {
+          "steamTagId": 16250,
+          "name": null
+        },
+        {
+          "steamTagId": 1320952,
+          "name": null
+        },
+        {
+          "steamTagId": 597,
+          "name": null
+        },
+        {
+          "steamTagId": 615955,
+          "name": null
+        },
+        {
+          "steamTagId": 7208,
+          "name": null
+        },
+        {
+          "steamTagId": 560542,
+          "name": null
+        },
+        {
+          "steamTagId": 9130,
+          "name": null
+        },
+        {
+          "steamTagId": 4195,
+          "name": null
+        },
+        {
+          "steamTagId": 3871,
+          "name": null
+        },
+        {
+          "steamTagId": 4085,
+          "name": null
+        },
+        {
+          "steamTagId": 4305,
+          "name": null
+        },
+        {
+          "steamTagId": 87,
+          "name": null
+        },
+        {
+          "steamTagId": 4182,
+          "name": null
+        }
+      ],
+      "reason": ""
+    },
+    {
+      "gameId": "game-the-last-barbarian-rebirth-f591746094c76992",
+      "appId": 1602920,
+      "title": "The Last Barbarian Rebirth",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 21,
+          "name": null
+        },
+        {
+          "steamTagId": 19,
+          "name": null
+        },
+        {
+          "steamTagId": 1716,
+          "name": null
+        },
+        {
+          "steamTagId": 5900,
+          "name": null
+        },
+        {
+          "steamTagId": 6506,
+          "name": null
+        },
+        {
+          "steamTagId": 3834,
+          "name": null
+        },
+        {
+          "steamTagId": 1720,
+          "name": null
+        },
+        {
+          "steamTagId": 29482,
+          "name": null
+        },
+        {
+          "steamTagId": 3839,
+          "name": null
+        },
+        {
+          "steamTagId": 1697,
+          "name": null
+        },
+        {
+          "steamTagId": 4191,
+          "name": null
+        },
+        {
+          "steamTagId": 9541,
+          "name": null
+        },
+        {
+          "steamTagId": 5372,
+          "name": null
+        },
+        {
+          "steamTagId": 10808,
+          "name": null
+        },
+        {
+          "steamTagId": 12095,
+          "name": null
+        },
+        {
+          "steamTagId": 4172,
+          "name": null
+        },
+        {
+          "steamTagId": 4604,
+          "name": null
+        },
+        {
+          "steamTagId": 1684,
+          "name": null
+        },
+        {
+          "steamTagId": 1695,
+          "name": null
+        },
+        {
+          "steamTagId": 1742,
+          "name": null
+        }
+      ],
+      "reason": ""
+    }
+  ]
+}

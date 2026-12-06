@@ -1,0 +1,391 @@
+import {createHash, randomUUID} from "node:crypto";
+import {execFile} from "node:child_process";
+import {appendFile, copyFile, mkdir, readFile, rename, rm, writeFile} from "node:fs/promises";
+import {dirname, join} from "node:path";
+import {fileURLToPath} from "node:url";
+import {isDeepStrictEqual as equal, promisify} from "node:util";
+import {DATE_TYPES, readGameDatesFromForm, resolveReleaseYear} from "./game-dates.mjs";
+import {validSourceUrl} from "./steam-cover-lib.mjs";
+import {itchLinks, validItchCoverUrl} from "./itch-cover-lib.mjs";
+import {sortLinks} from "../src/lib/platforms.ts";
+
+const run = promisify(execFile);
+const root = fileURLToPath(new URL("../",import.meta.url));
+const at = path => join(root,path);
+const editFile = "data/review/catalog-edits.json";
+const files = {
+  game: ["src/data/games.json","GAMES_JSON_PATH","data/review/manual-edits.jsonl"],
+  developer: ["src/data/developers.json","DEVELOPERS_JSON_PATH","data/review/developer-edits.jsonl"],
+  description: ["src/data/game-descriptions.json"],
+  steamDescription: ["data/external/steam-descriptions.json"],
+};
+const textFields = new Set(["text","name","country","type","avatar","title","originalTitle","releaseStatus","engine","cover","localization.uk","localization.ru"]);
+const nullableTextFields = new Set(["engine","cover","avatar"]);
+
+export const editableFields = {
+  game: {
+    title:"Українська назва",originalTitle:"Оригінальна назва",developerIds:"Основні розробники",
+    releaseStatus:"Статус релізу",engine:"Рушій",year:"Рік виходу",
+    "dates.firstKnown":"Перші відомості", "dates.lastActivity":"Остання активність", "dates.releaseMilestone":"Релізний рубіж",
+    genres:"Жанри",cover:"Обкладинка","localization.uk":"Українська локалізація",
+    "localization.ru":"Російська локалізація",links:"Посилання",regionalAvailability:"Регіональна доступність",
+    sourceDescriptions:"Описи з джерел",steam:"Steam",
+  },
+  developer: {name:"Назва",country:"Країна",type:"Тип",aliases:"Псевдоніми",links:"Посилання",avatar:"Аватар",profile:"Профіль",
+    sourceDescriptions:"Описи з джерел"},
+  description: {text:"Опис каталогу"},
+  steamDescription: {entry:"Короткий опис Steam"},
+};
+
+const hash = text => createHash("sha256").update(text).digest("hex");
+const json = value => JSON.stringify(value,null,2)+"\n";
+const plain = value => JSON.parse(JSON.stringify(value));
+const read = key => readFile(at(key),"utf8");
+const label = record => record?.title || record?.originalTitle || record?.name || record.id;
+function problem(message,status=422) { return Object.assign(new Error(message),{status}); }
+function valueOf(record,field) {
+  const [key,child] = field.split(".");
+  return child ? record?.[key]?.[child] : record?.[key];
+}
+
+function setValue(record,field,value) {
+  const [key,child] = field.split(".");
+  if (child) {
+    record[key] ??= {};
+    if (value === undefined) delete record[key][child];
+    else record[key][child] = value;
+    if (!Object.keys(record[key]).length) delete record[key];
+  } else if (value === undefined) delete record[key];
+  else record[key] = value;
+}
+
+export function makeCatalogEdit({id,origin="editor",kind,recordId,before,after,title,sourceUrl,observedAt,appId,create=false}) {
+  const fields = Object.keys(editableFields[kind]);
+  const changes = fields.flatMap(field => {
+    const old = valueOf(before,field);
+    const next = valueOf(after,field);
+    return equal(old,next) ? [] : [{field,before:old,after:next}];
+  });
+  if (!changes.length && !create) return null;
+  return plain({id:id ?? `catalog:${randomUUID()}`,origin,kind,recordId,title,sourceUrl,observedAt,
+    appId,changes,create:create ? after : undefined});
+}
+
+export function catalogEditFingerprint(edit) {
+  return hash(JSON.stringify([edit.kind,edit.recordId,edit.appId,edit.sourceUrl,edit.create,edit.changes]));
+}
+
+export function alreadyModerated(edit, previous) {
+  return previous?.decision?.verdict === "accepted" && edit.appId === previous.edit.appId &&
+    edit.sourceUrl === previous.edit.sourceUrl && edit.changes.every(change =>
+      previous.edit.changes.some(old => old.field === change.field && equal(old.after,change.after)) &&
+      previous.decision.changes.some(applied => applied.field === change.field && equal(applied.after,change.before)));
+}
+
+export async function loadCatalogEdits() {
+  let raw;
+  try { raw = await read(editFile); }
+  catch (error) {
+    if (error.code !== "ENOENT") throw error;
+    return {raw:null,store:{version:1,entries:{}}};
+  }
+  const store = JSON.parse(raw);
+  if (store.version !== 1 || !store.entries || Array.isArray(store.entries)) throw problem("Некоректний файл редакторських правок.",500);
+  return {raw,store};
+}
+
+async function saveStore(store,expectedRaw) {
+  const path = at(editFile);
+  const tmp = path+"."+randomUUID()+".tmp";
+  await mkdir(dirname(path),{recursive:true});
+  try {
+    await writeFile(tmp,json(store),{flag:"wx"});
+    if ((await loadCatalogEdits()).raw !== expectedRaw) throw problem("Черга щойно змінилася. Онови сторінку.",409);
+    await rename(tmp,path);
+  } finally { await rm(tmp,{force:true}); }
+  return json(store);
+}
+
+function changesFor(edit, form) {
+  if (!form) return edit.changes;
+  return edit.changes.map((change,index) => {
+    const prefix = `change.${index}`;
+    if (change.field.startsWith("dates.") && form.has(prefix+".date")) {
+      const slot = change.field.split(".")[1];
+      const dateForm = new URLSearchParams();
+      for (const key of Object.keys(DATE_TYPES)) {
+        for (const part of ["date","kind","sourceUrl"]) {
+          const values = key === slot ? form.getAll(prefix+"."+part) : [""];
+          for (const value of values) dateForm.append(`dates.${key}.${part}`,value);
+        }
+      }
+      return {...change,after:readGameDatesFromForm(dateForm)?.[slot]};
+    }
+    if (edit.kind === "steamDescription" && form.has(prefix+".text")) {
+      const text = form.get(prefix+".text").trim();
+      return {...change,after:text ? {appId:Number(edit.appId),language:form.get(prefix+".language"),shortDescription:text} : undefined};
+    }
+    const values = form.getAll(prefix);
+    if (values.length !== 1) throw problem("Відсутнє запропоноване значення.");
+    const raw = values[0].replace(/\r\n?/g,"\n").trim();
+    if (raw === proposalInput(change).trim()) return change;
+    try {
+      const after = textFields.has(change.field) ?
+        (!raw && nullableTextFields.has(change.field) ? null : raw) : (raw ? JSON.parse(raw) : undefined);
+      return { ...change,after };
+    } catch { throw problem(`«${editableFields[edit.kind][change.field]}» має містити коректне JSON-значення.`); }
+  });
+}
+
+export function proposalInput(change) {
+  if (change.after === undefined) return "";
+  return textFields.has(change.field) ? String(change.after ?? "") : JSON.stringify(change.after,null,2);
+}
+
+// Old queued edits may still carry retired fields: warnings now live in warning-claims.json,
+// and the developer profile keeps only the catalog description.
+function stripLegacyFields(kind, record) {
+  if (kind === "game" && record) delete record.warnings;
+  const profile = kind === "developer" ? record?.profile : undefined;
+  if (!profile) return;
+  if (profile.warnings?.length)
+    throw problem("Застереження профілю тепер вносяться як твердження. Перенеси їх у розділ «Твердження» й подай правку профілю заново.");
+  if (typeof profile.history === "string" && profile.history.trim())
+    throw problem("Поле «Історія та примітки» прибрано. Перенеси потрібний текст в «Опис каталогу» й подай правку профілю заново.");
+  delete profile.warnings;
+  delete profile.history;
+  if (!profile.about?.trim()) delete record.profile;
+}
+
+function withoutLegacyProfileFields(kind, field, value) {
+  if (kind !== "developer" || field !== "profile" || !value
+      || !["warnings","history"].some(key => Object.hasOwn(value,key))) return value;
+  const record = {profile: structuredClone(value)};
+  stripLegacyFields(kind, record);
+  return record.profile;
+}
+
+async function editPlan(edit,changes) {
+  const [file,variable,audit] = files[edit.kind];
+  const raw = await read(file);
+  const catalogue = JSON.parse(raw);
+  const gameFile = files.game[0];
+  const dependency = edit.kind === "game" ? files.developer[0] : gameFile;
+  const dependencyRaw = await read(dependency);
+  const games = edit.kind === "game" ? catalogue : JSON.parse(dependencyRaw);
+  const index = Array.isArray(catalogue) ? catalogue.findIndex(entry=>entry.id===edit.recordId) : -1;
+  const game = games.find(game=>game.id===edit.recordId);
+  const current = edit.kind === "description" ? {text:catalogue[edit.recordId] ?? ""}
+    : edit.kind === "steamDescription" ? {entry:catalogue.entries[edit.recordId]} : catalogue[index];
+  if ((edit.kind === "description" || edit.kind === "steamDescription") && !game) throw problem("Гру не знайдено.",404);
+  if (!edit.create && !current) throw problem("Запис більше не існує.",409);
+  if (edit.appId && String(game?.steam?.appId) !== String(edit.appId))
+    throw problem("Steam AppID змінився після створення правки.",409);
+  if (changes.some(({field})=>!Object.hasOwn(editableFields[edit.kind],field)))
+    throw problem("Правка містить недоступне поле.");
+
+  if (edit.kind === "description" && !Object.hasOwn(catalogue,edit.recordId)) {
+    current.text = typeof game.description === "string" ? game.description.trim() : "";
+  }
+  const next = structuredClone(edit.create ?? current);
+  stripLegacyFields(edit.kind, next);
+  for (const change of changes) {
+    const {field} = change;
+    const [before,after] = [change.before,change.after].map(value => withoutLegacyProfileFields(edit.kind,field,value));
+    const actual = valueOf(current,field);
+    if (!edit.create && !equal(actual,before) && !equal(actual,after))
+      throw problem(`«${editableFields[edit.kind][field]}» змінилося після створення правки. Звір актуальні дані.`,409);
+    setValue(next,field,after);
+  }
+  stripLegacyFields(edit.kind, next);
+  // Посилання зберігаються в сталому порядку: магазини, збірки посилань, сайт, підтримка, спільноти, соцмережі, інше.
+  if ((edit.kind === "game" || edit.kind === "developer") && Array.isArray(next.links)) next.links = sortLinks(next.links);
+
+  if (edit.kind === "game") {
+    if (next.cover && (edit.create || changes.some(({field})=>field === "cover")) &&
+        (typeof next.cover !== "string" || (!next.cover.startsWith("/covers/") &&
+         !validSourceUrl(next.cover,next.steam?.appId) && !(validItchCoverUrl(next.cover) && itchLinks(next).length))))
+      throw problem("Обкладинка має належати грі в Steam чи itch.io або бути локальною.");
+    if (edit.origin === "itch" && !itchLinks(next).includes(edit.sourceUrl))
+      throw problem("Посилання на гру в itch.io змінилося.",409);
+    if (edit.create || changes.some(({field})=>field === "year" || field === "dates.releaseMilestone")) {
+      const year = resolveReleaseYear(next.year,next.dates);
+      if (year !== undefined) next.year = year;
+    }
+    if (next.steam?.appId != null && catalogue.some(game =>
+      game.id !== edit.recordId && String(game.steam?.appId) === String(next.steam.appId)))
+      throw problem("Гра з цим Steam AppID уже є в каталозі.",409);
+  }
+  if (edit.kind === "developer" && edit.create && typeof next.name === "string" && catalogue.some(dev =>
+    dev.id !== edit.recordId && dev.name.toLocaleLowerCase("uk") === next.name.trim().toLocaleLowerCase("uk")))
+    throw problem("Розробник із такою назвою вже є в каталозі.",409);
+  const equivalent = edit.create && current ? {...next,updatedAt:current.updatedAt} : next;
+  if (equal(current,equivalent)) return null;
+  if (edit.create && current) throw problem("Запис із цим ID уже збережено.",409);
+
+  if (edit.kind === "description") {
+    if (typeof next.text !== "string" || next.text.length > 8000) throw problem("Опис має бути текстом до 8000 символів.");
+    if (!next.text && !game.description?.trim()) delete catalogue[edit.recordId];
+    else catalogue[edit.recordId] = next.text;
+  } else if (edit.kind === "steamDescription") {
+    const entry = next.entry;
+    if (entry === undefined) delete catalogue.entries[edit.recordId];
+    else {
+      if (entry?.appId !== Number(edit.appId) || !["uk","en"].includes(entry.language) ||
+          typeof entry.shortDescription !== "string" || !entry.shortDescription.trim() ||
+          Object.keys(entry).some(key=>!["appId","language","shortDescription"].includes(key)))
+        throw problem("Короткий опис Steam має містити AppID гри, мову uk або en та текст.");
+      catalogue.entries[edit.recordId] = entry;
+    }
+  } else {
+    const now = new Date().toISOString().slice(0,10);
+    next.updatedAt = now;
+    if (edit.create) catalogue.push(next);
+    else catalogue[index] = next;
+  }
+  return {file,variable,audit,raw,dependency,dependencyRaw,catalogue};
+}
+
+async function withValidatedPlan(plan, action) {
+  if (!plan) return action();
+  const tmp = at(plan.file)+"."+randomUUID()+".tmp";
+  try {
+    await writeFile(tmp,json(plan.catalogue),{flag:"wx"});
+    if (plan.variable) {
+      try {
+        await run(process.execPath,[at("scripts/validate-data.mjs"),"--editor-save"],{
+          cwd:root,windowsHide:true,timeout:30000,
+          env:{...process.env,[plan.variable]:tmp},
+        });
+      } catch (error) {
+        throw problem(`Перевірка даних не пройдена.\n${String(error.stderr || error.message).trim()}`);
+      }
+    }
+    const check = async () => {
+      if (await read(plan.file) !== plan.raw || await read(plan.dependency) !== plan.dependencyRaw)
+        throw problem("Каталог змінився під час перевірки. Онови сторінку.",409);
+    };
+    await check();
+    return await action(tmp,check);
+  } finally { await rm(tmp,{force:true}); }
+}
+
+export async function submitCatalogEdit(kind,before,after,{id,title} = {}) {
+  const recordId = id ?? after.id;
+  const edit = makeCatalogEdit({
+    kind, recordId, before, after, title:title ?? label(after),
+    observedAt:new Date().toISOString(),create:kind !== "description" && !before,
+  });
+  if (!edit) return {id:recordId,notice:"unchanged"};
+  let proposalId = edit.id;
+  await withValidatedPlan(await editPlan(edit,edit.changes),async () => {
+    const {raw,store} = await loadCatalogEdits();
+    const duplicate = Object.values(store.entries).find(entry =>
+      !entry.decision && catalogEditFingerprint(entry.edit) === catalogEditFingerprint(edit));
+    if (duplicate) {
+      proposalId = duplicate.edit.id;
+      return;
+    }
+    store.entries[edit.id] = {edit};
+    await saveStore(store,raw);
+  });
+  return {id:recordId,proposalId};
+}
+
+export async function queueSteamDescriptions(observations) {
+  const {raw,store} = await loadCatalogEdits();
+  let pending = 0;
+  let changed = false;
+  for (const [id,edit] of observations) {
+    const previous = store.entries[id];
+    if (["applying","accepted"].includes(previous?.decision?.verdict) && !edit) continue;
+    if (!edit) {
+      if (previous) {
+        delete store.entries[id];
+        changed = true;
+      }
+      continue;
+    }
+    if (previous && (catalogEditFingerprint(previous.edit) === catalogEditFingerprint(edit) ||
+      previous.decision?.verdict === "applying" || alreadyModerated(edit,previous))) continue;
+    store.entries[id] = {edit,decision:previous?.decision};
+    pending++;
+    changed = true;
+  }
+  if (changed) await saveStore(store,raw);
+  return pending;
+}
+
+export async function decideCatalogEdit(edit,action,note,form) {
+  if (!["accept","reject","reset"].includes(action)) throw problem("Невідоме рішення.");
+  const {raw,store} = await loadCatalogEdits();
+  const fingerprint = catalogEditFingerprint(edit);
+  const previous = store.entries[edit.id]?.decision;
+  if (previous?.fingerprint === fingerprint && previous.verdict === "accepted")
+    throw problem("Правку вже застосовано.",409);
+  if (action === "reset") {
+    if (previous?.verdict === "applying") throw problem("Незавершений запис потрібно застосувати повторно.",409);
+    if (edit.origin === "editor" || edit.kind === "steamDescription") store.entries[edit.id] = {edit};
+    else delete store.entries[edit.id];
+    await saveStore(store,raw);
+    return "reset";
+  }
+  const decidedAt = new Date().toISOString();
+  const save = (currentRaw,decision) => {
+    store.entries[edit.id] = {edit,decision};
+    return saveStore(store,currentRaw);
+  };
+  if (action === "reject") {
+    if (previous?.verdict === "applying") throw problem("Спочатку заверши застосування цієї правки.",409);
+    await save(raw,{fingerprint,verdict:"rejected",decidedAt,note});
+    return "rejected";
+  }
+
+  const changes = previous?.fingerprint === fingerprint && previous.verdict === "applying" ?
+    previous.changes : changesFor(edit,form);
+  const plan = await editPlan(edit,changes);
+  const decision = {fingerprint,verdict:"applying",decidedAt,note,changes};
+  if (previous?.verdict === "applying") {
+    decision.backup = previous.backup;
+    decision.audit = previous.audit;
+  }
+  await withValidatedPlan(plan,async (tmp,check) => {
+    if (plan) {
+      decision.backup = join("data","backups","manual",`${edit.kind}-${randomUUID()}.json`);
+      await mkdir(dirname(at(decision.backup)),{recursive:true});
+      await copyFile(at(plan.file),at(decision.backup));
+      if (plan.audit) {
+        const kind = edit.kind;
+        decision.audit = {
+          action:edit.create ? (kind === "game" ? "game_created" : "developer_added") : `${kind}_updated`,
+          [`${kind}Id`]:edit.recordId,editedAt:decidedAt,changedFields:changes.map(change=>change.field),
+          beforeHash:hash(plan.raw),afterHash:hash(json(plan.catalogue)),backup:decision.backup.split("\\").join("/"),
+          proposalId:edit.id,
+        };
+      }
+    }
+    const applying = await save(raw,decision);
+    if (plan) {
+      try { await check(); }
+      catch (error) {
+        if (previous) await save(applying,previous);
+        else await save(applying,undefined);
+        throw error;
+      }
+      await rename(tmp,at(plan.file));
+    }
+    if (decision.audit) {
+      const audit = files[edit.kind][2];
+      const history = await read(audit).catch(error => {
+        if (error.code === "ENOENT") return "";
+        throw error;
+      });
+      if (!history.includes(`"proposalId":${JSON.stringify(edit.id)}`)) {
+        await mkdir(dirname(at(audit)),{recursive:true});
+        await appendFile(at(audit),JSON.stringify(decision.audit)+"\n");
+      }
+    }
+    await save(applying,{...decision,verdict:"accepted"});
+  });
+  return "applied";
+}

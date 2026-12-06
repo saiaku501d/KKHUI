@@ -1,0 +1,12 @@
+[
+    {
+        "id": "project-telegram",
+        "platform": "telegram",
+        "roles": [
+            "community"
+        ],
+        "label": "Telegram",
+        "url": "https://t.me/name26626",
+        "public": true
+    }
+]

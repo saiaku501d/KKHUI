@@ -1,0 +1,16 @@
+---
+/** Available only on the Astro dev server; the admin panel must also run locally. */
+interface Props { kind: "game" | "developer"; id: string; }
+const { kind, id } = Astro.props;
+const editPath = kind === "game" ? "/game-editor" : "/developer-editor";
+const href = `http://127.0.0.1:4311${editPath}?id=${encodeURIComponent(id)}`;
+---
+{import.meta.env.DEV && (
+  <a class="edit-link" href={href} target="_blank" rel="noopener noreferrer" title="Відкрити локальний редактор">
+    ✎ Редагувати {kind === "game" ? "гру" : "розробника"}
+  </a>
+)}
+<style>
+  .edit-link { display:inline-flex; align-items:center; width:fit-content; padding:6px 10px; background:#263753; color:#dce7ff; border:1px solid #465c85; border-radius:6px; font-size:.8rem; text-decoration:none; }
+  .edit-link:hover { background:#354d76; }
+</style>

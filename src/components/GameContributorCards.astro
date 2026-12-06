@@ -1,0 +1,57 @@
+---
+import participationJson from '../data/participation.json';
+import developers from '../data/developers.json';
+import DeveloperCard from './DeveloperCard.astro';
+interface Credit {
+  id: string;
+  gameId: string;
+  personId: string;
+  organizationId: string | null;
+  role: string;
+  sourceUrl: string | null;
+}
+interface Props { gameId: string }
+const { gameId } = Astro.props;
+const participation = participationJson as { credits: Credit[] };
+const developersById = new Map(developers.map(dev => [dev.id, dev]));
+const credits = participation.credits
+  .filter(credit => credit.gameId === gameId)
+  .map(credit => ({
+    ...credit,
+    person: developersById.get(credit.personId),
+    organization: credit.organizationId ? developersById.get(credit.organizationId) : null,
+  }));
+---
+{credits.length > 0 && (
+  <section class="contributors-panel" id="game-contributors">
+    <h2>Учасники розробки</h2>
+    <p class="explanation">Тут наведено лише підтверджені персональні внески, а не весь склад студії.</p>
+    <div class="contributors-grid">
+      {credits.map(credit => (
+        <div class="credit-entry">
+          {credit.person ? (
+            <DeveloperCard developer={credit.person} context={credit.role} />
+          ) : (
+            <div class="unknown-person">Учасник {credit.personId} · {credit.role}</div>
+          )}
+          {(credit.organization || credit.sourceUrl) && (
+            <p class="credit-meta">
+              {credit.organization && <>У складі: <a href={`/developers/${credit.organization.slug}/`}>{credit.organization.name}</a></>}
+              {credit.organization && credit.sourceUrl && <span> · </span>}
+              {credit.sourceUrl && <a href={credit.sourceUrl} target="_blank" rel="noopener noreferrer">Джерело</a>}
+            </p>
+          )}
+        </div>
+      ))}
+    </div>
+  </section>
+)}
+<style>
+  .contributors-panel{background:#1b2029;border:1px solid #303744;border-radius:12px;padding:20px;min-width:0;}
+  h2{font-size:1.12rem;margin:0 0 10px;}
+  .explanation{color:#a9b6ca;line-height:1.5;font-size:.8rem;margin:0 0 16px;}
+  .contributors-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:13px;}
+  .credit-entry{min-width:0;}
+  .credit-meta{font-size:.74rem;line-height:1.5;color:#a5b5c8;margin:7px 2px 0;overflow-wrap:anywhere;}
+  .unknown-person{padding:13px;border:1px solid #354052;border-radius:10px;color:#a6b6c7;}
+</style>

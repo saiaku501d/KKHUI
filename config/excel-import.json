@@ -1,0 +1,12 @@
+{
+  "sheet": 2,
+  "headerRow": 1,
+  "developerSeparator": "\n",
+  "columns": {
+    "title": "Назва",
+    "originalTitle": "Оригінальна назва",
+    "developerNames": "Розробник",
+    "steamAppId": "SteamID",
+    "year": null
+  }
+}

@@ -1,0 +1,710 @@
+import { isAllowedDeveloperAvatar } from "./avatar-url.mjs";
+import { isValidPartialDate } from "./game-dates.mjs";
+import {
+    duplicatesSyncedLanguage, standardsIssues, syncedLanguageSourceMessage,
+    warningClaimItemSchema, warningClaimSchemaFor, warningStandardSchema,
+} from "./warning-claims-core.mjs";
+
+import { readFileSync } from "node:fs";
+import { z } from "zod";
+
+import {
+    releaseLabels,
+    availabilityLabels,
+    linkRoleLabels,
+    regionalStatusLabels,
+    accessModelLabels,
+} from "../src/lib/labels.ts";
+
+import {
+    validateParticipation
+} from "./participation-validation.mjs";
+
+import { validItchCoverUrl } from "./itch-cover-lib.mjs";
+import { validSourceUrl, steamAppIdsOfLinks } from "./steam-cover-lib.mjs";
+import { isKnownPlatform } from "../src/lib/platforms.ts";
+import { sourceDescriptionIssues, sourceDescriptionLimit } from "./source-descriptions.mjs";
+import { descriptionLanguages } from "./language-detect.js";
+
+// Використовуємо вже створені словники
+const releaseStatus = z.enum(Object.keys(releaseLabels));
+const availability = z.enum(Object.keys(availabilityLabels));
+const linkRole = z.enum(Object.keys(linkRoleLabels));
+
+const regionalStatus = z.enum(
+    Object.keys(regionalStatusLabels)
+);
+
+const accessModel = z.enum(
+    Object.keys(accessModelLabels)
+);
+
+const text = z.string().trim().min(1);
+
+const slug = z.string().regex(
+    /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
+    "Slug повинен містити лише латинські літери, цифри та дефіси"
+);
+
+// Структура одного посилання. Платформа — ключ зі спільного довідника src/lib/platforms.ts.
+const linkSchema = z.strictObject({
+    id: text,
+    platform: text.refine(isKnownPlatform, "Невідома платформа: обери її зі списку редактора або додай до довідника платформ"),
+    roles: z.array(linkRole),
+    label: text,
+    url: z.httpUrl(),
+    public: z.boolean(),
+});
+
+// Опис, узятий з ресурсу самої гри чи розробника; джерело — одне з посилань запису.
+const sourceDescriptionSchema = z.strictObject({
+    linkId: text,
+    language: z.enum(Object.keys(descriptionLanguages)),
+    text: z.string().trim().min(1).max(sourceDescriptionLimit),
+    observedOn: z.iso.date(),
+});
+
+// Структура розробника
+const developerAliasSchema = z.strictObject({
+    name: text,
+    platform: text,
+    sourceUrl: z.httpUrl().optional(),
+});
+
+// DEVELOPER_PROFILE_V1
+
+// Застереження зберігаються як твердження в src/data/warning-claims.json.
+const developerProfileSchema = z.strictObject({
+  about: z.string().trim().max(5000),
+});
+
+const developerSchema = z.strictObject({
+    id: text,
+    createdAt: z.iso.date().optional(),
+    updatedAt: z.iso.date().optional(),
+    slug,
+    name: text,
+    profile: developerProfileSchema.optional(),
+    // DEVELOPER_AVATAR_INTEGRATION_V1
+    avatar: z.string().trim().refine(isAllowedDeveloperAvatar, { message: "Некоректний URL аватара розробника" }).nullable().optional(),
+
+    type: z.enum([
+        "person",
+        "studio",
+        "team",
+        "unknown",
+    ]),
+
+    country: text,
+
+    aliases: z.array(developerAliasSchema),
+
+    links: z.array(linkSchema),
+
+    sourceDescriptions: z.array(sourceDescriptionSchema).min(1).optional(),
+});
+
+const coverSchema = z.string().trim().refine((value) => {
+    // Локальні обкладинки
+    if (value.startsWith("/covers/")) {
+        return true;
+    }
+
+    // Обкладинки itch.io
+    if (validItchCoverUrl(value)) {
+        return true;
+    }
+
+    // Обкладинки Steam CDN
+    const steamMatch = value.match(
+        /^https:\/\/shared\.akamai\.steamstatic\.com\/store_item_assets\/steam\/apps\/([1-9]\d*)\//
+    );
+
+    if (steamMatch) {
+        return validSourceUrl(value, steamMatch[1]);
+    }
+
+    // Інші зовнішні адреси не дозволяємо
+    return false;
+}, {
+    message:
+        "Обкладинка повинна бути локальною (/covers/) " +
+        "або мати перевірений URL Steam чи itch.io."
+}).nullable();
+
+// Структура гри
+
+const gameDateUrlSchema = z.httpUrl().refine(
+  (value) => value.startsWith("https://"),
+  { message: "Джерело дати повинне використовувати HTTPS" }
+);
+const gameDateSlotSchema = (types) => z.strictObject({
+  date: z.string().refine(isValidPartialDate, "Некоректна дата (YYYY, YYYY-MM або YYYY-MM-DD)"),
+  kind: z.enum(types),
+  sourceUrl: gameDateUrlSchema.optional(),
+});
+const gameDatesSchema = z.strictObject({
+  firstKnown: gameDateSlotSchema(["first_public_mention", "announcement", "development_started", "first_playable"]).optional(),
+  lastActivity: gameDateSlotSchema(["game_update", "devlog", "developer_statement"]).optional(),
+  releaseMilestone: gameDateSlotSchema(["full_release", "version_1_0"]).optional(),
+});
+
+const gameSchema = z.strictObject({
+  dates: gameDatesSchema.optional(),
+    id: text,
+    slug,
+    title: z.string().trim(),
+    originalTitle: z.string().trim(),
+    developerIds: z.array(text),
+
+
+    engine: z.string()
+        .trim()
+        .min(1)
+        .max(80)
+        .nullable()
+        .optional(),
+
+    releaseStatus,
+    year: z.number().int().nullable(),
+    genres: z.array(text),
+
+    cover: coverSchema.optional(),
+
+    localization: z.strictObject({
+        uk: availability,
+        ru: availability,
+    }),
+
+    regionalAvailability: z.array(
+        z.strictObject({
+            linkId: text,
+            accessModel,
+            regions: z.strictObject({
+                ru: z.strictObject({
+                    access: availability,
+                    purchase: regionalStatus,
+                }),
+            }),
+        }),
+    ),
+
+
+    steam: z.strictObject({
+        appId: z.union([
+            z.number().int().positive(),
+            z.string().regex(/^\d+$/),
+            z.null(),
+        ]),
+        listingStatus: z.enum([
+            "present",
+            "absent",
+            "unknown",
+            "not_collected",
+        ]),
+    }),
+
+    links: z.array(linkSchema),
+
+    sourceDescriptions: z.array(sourceDescriptionSchema).min(1).optional(),
+
+    createdAt: z.iso.date().optional(),
+
+    updatedAt: z.iso.date().optional(),
+}).refine(
+    game => Boolean(game.title || game.originalTitle),
+    {
+        message: "Потрібна хоча б одна назва гри",
+        path: ["title"],
+    }
+);
+
+
+const catalogEventSchema = z.strictObject({
+    id: text,
+
+    type: z.enum([
+        "game_added",
+        "game_updated",
+        "developer_added",
+        "developer_updated",
+    ]),
+
+    entityId: text,
+
+    occurredAt: z.iso.datetime({
+        offset: true,
+    }),
+
+    title: text,
+    summary: text,
+
+    sourceUrl: z.httpUrl().nullable(),
+});
+
+const evidenceSourceSchema = z.strictObject({
+    provider: z.enum([
+        "steam",
+        "itch",
+        "developer",
+        "other",
+    ]),
+
+    url: z.httpUrl(),
+
+    checkedAt: z.iso.datetime({
+        offset: true,
+    }),
+
+    // Посилання на архівну копію, якщо вона існує.
+    archiveUrl: z.httpUrl().optional(),
+});
+
+const evidenceBaseSchema = z.strictObject({
+    id: text,
+    gameId: text,
+
+    source: evidenceSourceSchema,
+
+    decisionAt: z.iso.datetime({
+        offset: true,
+    }).nullable(),
+
+    appliedAt: z.iso.datetime({
+        offset: true,
+    }).nullable(),
+
+    publicNote: text,
+});
+
+const verificationMethod = z.enum([
+    "official_statement",
+    "platform_listing",
+    "manual_check",
+    "other",
+]);
+
+const evidenceSchema = z.discriminatedUnion("field", [
+    // Старі записи про локалізацію.
+    evidenceBaseSchema.extend({
+        field: z.enum([
+            "localization.uk",
+            "localization.ru",
+        ]),
+
+        observedValue: z.enum([
+            "listed",
+            "not_listed",
+            "unknown",
+        ]),
+    }),
+
+    // Можливість отримати гру з РФ.
+    evidenceBaseSchema.extend({
+        field: z.literal(
+            "regionalAvailability.ru.access"
+        ),
+
+        linkId: text,
+        verificationMethod,
+
+        observedValue: z.enum([
+            "available",
+            "unavailable",
+            "unknown",
+        ]),
+
+        decisionAt: z.iso.datetime({
+            offset: true,
+        }),
+    }),
+
+    // Можливість придбати гру з РФ.
+    evidenceBaseSchema.extend({
+        field: z.literal(
+            "regionalAvailability.ru.purchase"
+        ),
+
+        linkId: text,
+        verificationMethod,
+
+        observedValue: z.enum([
+            "available",
+            "unavailable",
+            "unknown",
+            "not_applicable",
+        ]),
+
+        decisionAt: z.iso.datetime({
+            offset: true,
+        }),
+    }),
+]);
+
+
+let errorCount = 0;
+let legacyUrlCount = 0;
+const editorSave = process.argv.includes("--editor-save");
+
+function report(message) {
+    console.error(`ПОМИЛКА: ${message}`);
+    errorCount++;
+}
+
+function legacyUrl(data, issue) {
+    if (issue.code !== "invalid_format" || issue.format !== "url") return null;
+    const [recordIndex, section, itemKey, field] = issue.path;
+    const record = data?.[recordIndex];
+    if (typeof record?.id !== "string" || issue.path.length !== 4) return null;
+    const parent = record[section]?.[itemKey];
+    const value = parent?.[field];
+    if (typeof value !== "string" || !value.startsWith("https://gamesite/")) return null;
+
+    let owner;
+    if (section === "dates" && field === "sourceUrl") owner = [itemKey];
+    if (section === "links" && field === "url" && typeof parent.id === "string")
+        owner = [parent.id, parent.platform, parent.public];
+    if (section === "aliases" && field === "sourceUrl" && typeof parent.name === "string")
+        owner = [parent.name, parent.platform];
+    if (!owner) return null;
+    return { key: JSON.stringify([record.id, section, ...owner, field, value]), path: issue.path, value };
+}
+
+function setUrl(data, path, value) {
+    const [recordIndex, section, itemKey, field] = path;
+    data[recordIndex][section][itemKey][field] = value;
+}
+
+function parseEditorData(data, schema, baselineFile, issues) {
+    const baseline = JSON.parse(readFileSync(baselineFile, "utf8"));
+    const earlier = schema.safeParse(baseline);
+    if (earlier.success) return null;
+    const remaining = new Map();
+    for (const issue of earlier.error.issues) {
+        const url = legacyUrl(baseline, issue);
+        if (url) remaining.set(url.key, (remaining.get(url.key) ?? 0) + 1);
+    }
+    const sameUrls = [];
+    for (const issue of issues) {
+        const url = legacyUrl(data, issue);
+        const left = url ? remaining.get(url.key) ?? 0 : 0;
+        if (!left) continue;
+        remaining.set(url.key, left - 1);
+        sameUrls.push(url);
+    }
+    if (!sameUrls.length) return null;
+
+    // Use a temporary stand-in only to run the full schema and catalog integrity checks.
+    const copy = structuredClone(data);
+    for (const url of sameUrls) setUrl(copy, url.path, "https://validation-only.invalid/");
+    const result = schema.safeParse(copy);
+    if (result.success) {
+        for (const url of sameUrls) setUrl(result.data, url.path, url.value);
+    }
+    legacyUrlCount += sameUrls.length;
+    return result;
+}
+
+// Завантаження та перевірка JSON
+function loadData(file, itemSchema, baselineFile) {
+    let data;
+
+    try {
+        data = JSON.parse(readFileSync(file, "utf8"));
+    } catch (error) {
+        report(`${file}: ${error.message}`);
+        return null;
+    }
+
+    const schema = z.array(itemSchema);
+    let result = schema.safeParse(data);
+    if (!result.success && editorSave && baselineFile) {
+        try {
+            result = parseEditorData(data, schema, baselineFile, result.error.issues) ?? result;
+        } catch (error) {
+            report(`${baselineFile}: ${error.message}`);
+            return null;
+        }
+    }
+
+    if (!result.success) {
+        for (const issue of result.error.issues) {
+            report(
+                `${file} → ${issue.path.join(".") || "root"}: ` +
+                issue.message
+            );
+        }
+        return null;
+    }
+
+    return result.data;
+}
+
+// Перевірка унікальності поля
+function checkUnique(items, field, file) {
+    const seen = new Set();
+
+    for (const item of items) {
+        if (seen.has(item[field])) {
+            report(
+                `${file}: повторюється ${field} "${item[field]}"`
+            );
+        }
+
+        seen.add(item[field]);
+    }
+}
+
+const gamesFile = "src/data/games.json";
+const developersFile = "src/data/developers.json";
+const games = loadData(process.env.GAMES_JSON_PATH ?? gamesFile, gameSchema, gamesFile);
+
+const developers = loadData(
+    process.env.DEVELOPERS_JSON_PATH ?? developersFile,
+    developerSchema, developersFile
+);
+const warningStandards = loadData("src/data/warning-standards.json", warningStandardSchema);
+if (warningStandards) {
+    for (const issue of standardsIssues(warningStandards)) report(issue);
+}
+const warningClaims = loadData(
+    "src/data/warning-claims.json",
+    warningStandards ? warningClaimSchemaFor(warningStandards) : warningClaimItemSchema
+);
+if (warningClaims) {
+    checkUnique(warningClaims, "id", "warning claims");
+    for (const claim of warningClaims) {
+        const subjects = claim.kind === "game" ? games : developers;
+        if (subjects && !subjects.some(subject => subject.id === claim.subjectId))
+            report(`Твердження "${claim.id}" посилається на відсутній запис "${claim.subjectId}"`);
+        if (claim.kind === "game" && duplicatesSyncedLanguage(claim, games?.find(game => game.id === claim.subjectId)))
+            report(`Твердження "${claim.id}": ${syncedLanguageSourceMessage}`);
+    }
+}
+
+const projectLinks = loadData(
+    "src/data/project-links.json",
+    linkSchema
+);
+
+const catalogEvents = loadData(
+    "src/data/catalog-events.json",
+    catalogEventSchema
+);
+
+
+const evidence = loadData(
+    "src/data/evidence.json",
+    evidenceSchema
+);
+
+if (
+    games &&
+    developers &&
+    projectLinks &&
+    catalogEvents &&
+    evidence
+) {
+    // Унікальність ID та slug
+    for (const [file, items] of [
+        ["games.json", games],
+        ["developers.json", developers],
+    ]) {
+        checkUnique(items, "id", file);
+        checkUnique(items, "slug", file);
+    }
+
+    checkUnique(catalogEvents, "id", "catalog events");
+
+    const gameIds = new Set(games.map(game => game.id));
+
+    const developerIds = new Set(
+        developers.map(developer => developer.id)
+    );
+
+    // Перевіряємо унікальність свідчень.
+    checkUnique(evidence, "id", "evidence");
+
+    for (const event of catalogEvents) {
+        const isGameEvent = event.type.startsWith("game_");
+
+        const exists = isGameEvent
+            ? gameIds.has(event.entityId)
+            : developerIds.has(event.entityId);
+
+        if (!exists) {
+            report(
+                `Подія "${event.id}" посилається на ` +
+                `неіснуючий запис "${event.entityId}"`
+            );
+        }
+    }
+
+    for (const [kind, records] of [["game", games], ["developer", developers]]) {
+        for (const record of records) {
+            for (const issue of sourceDescriptionIssues(record, kind)) {
+                report(`${kind === "game" ? "Гра" : "Розробник"} "${record.title || record.originalTitle || record.name}": ${issue}`);
+            }
+        }
+    }
+
+    // Без AppID гра випадає із синхронізації Steam: обкладинки, мови, дати й регіон для неї не оновлюються.
+    const ownedAppIds = new Set(games.filter(game => game.steam?.appId != null).map(game => String(game.steam.appId)));
+    for (const game of games) {
+        if (game.steam?.appId != null) continue;
+        const unowned = steamAppIdsOfLinks(game.links).filter(id => !ownedAppIds.has(id));
+        if (unowned.length) {
+            report(`Гра "${game.title || game.originalTitle}": є посилання на сторінку Steam (AppID ${unowned.join(", ")}), ` +
+                `але Steam AppID не заповнено. Збережи гру в редакторі — AppID візьметься з посилання.`);
+        }
+    }
+
+    for (const game of games) {
+        const usedIds = new Set();
+
+        for (const id of game.developerIds) {
+            if (!developerIds.has(id)) {
+                report(
+                    `Гра "${game.title}": ` +
+                    `неіснуючий розробник "${id}"`
+                );
+            }
+
+            if (usedIds.has(id)) {
+                report(
+                    `Гра "${game.title}": ` +
+                    `розробник "${id}" повторюється`
+                );
+            }
+
+            usedIds.add(id);
+        }
+
+        // Джерела, на які посилаються застереження
+        const gameLinkIds = new Set(
+            game.links.map(link => link.id)
+        );
+
+        const usedRegionalLinks = new Set();
+
+        for (const entry of game.regionalAvailability) {
+            if (!gameLinkIds.has(entry.linkId)) {
+                report(
+                    `Гра "${game.title}": ` +
+                    `невідоме посилання регіональної доступності ` +
+                    `"${entry.linkId}"`
+                );
+            }
+
+            if (usedRegionalLinks.has(entry.linkId)) {
+                report(
+                    `Гра "${game.title}": ` +
+                    `повторюється регіональний запис для ` +
+                    `"${entry.linkId}"`
+                );
+            }
+
+            usedRegionalLinks.add(entry.linkId);
+        }
+
+    }
+
+    const evidenceGameIds = new Set(
+        games.map((game) => game.id)
+    );
+
+
+    for (const item of evidence) {
+        const ownerGame = games.find(
+            game => game.id === item.gameId
+        );
+
+        if (!ownerGame) {
+            report(
+                `Свідчення "${item.id}" посилається на ` +
+                `неіснуючу гру "${item.gameId}"`
+            );
+
+            continue;
+        }
+
+        // Регіональні свідчення повинні мати
+        // посилання на ресурс саме своєї гри.
+        if ("linkId" in item) {
+            const linkExists = ownerGame.links.some(
+                link => link.id === item.linkId
+            );
+
+            if (!linkExists) {
+                report(
+                    `Свідчення "${item.id}": ` +
+                    `ресурс "${item.linkId}" не знайдено ` +
+                    `у грі "${ownerGame.title}"`
+                );
+            }
+        }
+    }
+
+
+    // Унікальність ідентифікаторів посилань
+    const allLinks = [
+        ...games.flatMap(game => game.links),
+        ...developers.flatMap(dev => dev.links),
+        ...projectLinks,
+    ];
+
+    checkUnique(allLinks, "id", "links");
+}
+
+const allDataLoaded =
+    games !== null &&
+    developers !== null &&
+    projectLinks !== null &&
+    catalogEvents !== null &&
+    evidence !== null;
+
+
+if (games && developers) {
+    const participationPath =
+        process.env.PARTICIPATION_JSON_PATH ??
+        "src/data/participation.json";
+
+    try {
+        const participation = JSON.parse(
+            readFileSync(participationPath, "utf8")
+        );
+
+        for (
+            const message of validateParticipation(
+                participation,
+                developers,
+                games
+            )
+        ) {
+            report(message);
+        }
+    } catch (error) {
+        report(`${participationPath}: ${error.message}`);
+    }
+}
+
+if (legacyUrlCount > 0) {
+    console.warn(`Редактор: незмінені старі URL gamesite (${legacyUrlCount}) залишено для окремого виправлення.`);
+}
+
+if (errorCount > 0 || !allDataLoaded) {
+    console.error(
+        `\nПеревірка не пройдена. Помилок: ${errorCount}`
+    );
+
+    process.exitCode = 1;
+} else {
+    console.log(
+        `Дані перевірено: ${games.length} ігор, ` +
+        `${developers.length} розробників, ` +
+        `${catalogEvents.length} подій, ` +
+        `${evidence.length} свідчень. ` +
+        (legacyUrlCount > 0 ? "Інших помилок немає." : "Помилок немає.")
+    );
+}
+

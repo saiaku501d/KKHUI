@@ -1,0 +1,32 @@
+# Project instructions
+
+- Framework: Astro.
+- Inspect the existing architecture before editing.
+- Implement requested features end-to-end.
+- Preserve existing working functionality.
+- Reuse existing components and conventions.
+- Avoid unnecessary dependencies and refactoring.
+- Add tests for important new behavior.
+- Run build and relevant checks after changes.
+- Fix errors introduced by your changes.
+- Never commit secrets or environment files.
+- Work in feature branches, not directly in main.
+- Do not merge or deploy to production without approval.
+- Explain completed work in Ukrainian.
+- Report any checks that could not be performed.
+# Checks
+
+- Tests: `npm test`. Data validation: `npm run validate:data`. Types: `npx astro check`.
+- `npm run build` runs `validate:data` first and fails if the data is invalid.
+
+# Local panels
+
+- The user runs the local panels on their own computer (see README, "Локальні панелі"). Do not start them on the user's behalf.
+- When a change or a task concerns a panel, name the panel, the command that starts it and give a direct link to the relevant page, e.g. http://127.0.0.1:4311/game-editor.
+- Ports: editorial queue `npm run admin:local` → http://127.0.0.1:4311/, Excel import review `node scripts/review-excel-import.mjs` → http://127.0.0.1:4312/, Steam tag dictionary `npm run admin:tags` → http://127.0.0.1:4313/.
+
+# Link policy
+
+- Public links point only to the developer's own resources: stores, official site, Patreon and similar, social networks, the developer's own profile or posts on forums. Never add links to user-made threads with downloads, file hosts, leaks or cracks.
+- The GitHub repository is public: everything committed is public, including links with `public: false`, and stays in git history. Do not commit links that must not be published.
+- Rights-holder complaints are handled case by case. Planned safeguard: a «Правовласникам» contact block on the site.

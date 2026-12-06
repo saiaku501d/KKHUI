@@ -1,0 +1,247 @@
+---
+import developers from '../../data/developers.json';
+import games from '../../data/games.json';
+import participationJson from '../../data/participation.json';
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DeveloperAvatar from '../../components/DeveloperAvatar.astro';
+import DeveloperCard from '../../components/DeveloperCard.astro';
+import GameCard from '../../components/GameCard.astro';
+import PageSidebar from '../../components/PageSidebar.astro';
+import PageToolbar from '../../components/PageToolbar.astro';
+import DescriptionTabs from '../../components/DescriptionTabs.astro';
+import WarningStatements from '../../components/WarningStatements.astro';
+import { catalogWarnings } from '../../lib/catalog-warnings';
+import { publicSourceDescriptions } from '../../../scripts/source-descriptions.mjs';
+
+export function getStaticPaths() {
+  return developers.map(developer => ({
+    params: { slug: developer.slug },
+    props: { developer },
+  }));
+}
+
+interface Props { developer: (typeof developers)[number]; }
+interface Membership {
+  id: string;
+  personId: string;
+  organizationId: string;
+  role: string;
+  sourceUrl: string | null;
+}
+interface Credit {
+  id: string;
+  gameId: string;
+  personId: string;
+  organizationId: string | null;
+  role: string;
+  sourceUrl: string | null;
+}
+interface DeveloperProfile {
+  about?: string;
+}
+
+const { developer } = Astro.props;
+const rating = catalogWarnings.byDeveloper.get(developer.id);
+// Залишаємо поля профілю необов'язковими для всіх старих записів.
+const extended = developer as typeof developer & { profile?: DeveloperProfile };
+const profile = extended.profile;
+const recordTimestamp = developer as typeof developer & { updatedAt?: string; createdAt?: string };
+const isPerson = developer.type === 'person';
+const typeLabels: Record<string, string> = {
+  person: 'Окремий розробник', studio: 'Студія',
+  team: 'Команда', unknown: 'Тип не встановлено',
+};
+const typeLabel = typeLabels[developer.type ?? 'unknown'] ?? 'Розробник';
+const aliases = (developer.aliases ?? [])
+  .map(alias => alias.name.trim())
+  .filter((name, index, all) => name && name !== developer.name && all.indexOf(name) === index);
+
+// JSON з порожніми масивами може породжувати never[] у TypeScript.
+const participation = participationJson as { memberships: Membership[]; credits: Credit[] };
+const developersById = new Map(developers.map(item => [item.id, item]));
+const directGames = games.filter(game => (game.developerIds as string[]).includes(developer.id));
+const personCredits = isPerson
+  ? participation.credits.filter(credit => credit.personId === developer.id)
+  : [];
+const creditsByGame = new Map<string, Credit[]>();
+for (const credit of personCredits) {
+  const group = creditsByGame.get(credit.gameId) ?? [];
+  group.push(credit);
+  creditsByGame.set(credit.gameId, group);
+}
+const relatedGameIds = new Set([
+  ...directGames.map(game => game.id),
+  ...personCredits.map(credit => credit.gameId),
+]);
+const relatedGames = games
+  .filter(game => relatedGameIds.has(game.id))
+  .sort((a, b) =>
+    (a.title || a.originalTitle).localeCompare(b.title || b.originalTitle, 'uk')
+  );
+
+const memberships = participation.memberships.filter(item =>
+  isPerson ? item.personId === developer.id : item.organizationId === developer.id
+);
+const relatedDevelopers = memberships
+  .map(membership => ({
+    membership,
+    other: developersById.get(isPerson ? membership.organizationId : membership.personId),
+  }))
+  .filter((entry): entry is typeof entry & { other: (typeof developers)[number] } => Boolean(entry.other));
+const affiliationCount = new Set(relatedDevelopers.map(entry => entry.other.id)).size;
+const creditGameCount = creditsByGame.size;
+const organizationCreditGameCount = isPerson ? 0 : new Set(
+  participation.credits.filter(item => item.organizationId === developer.id).map(item => item.gameId)
+).size;
+const visibleLinks = developer.links.filter(link => link.public !== false);
+// Компактна статистика: перший показник завжди, решта — лише коли додають нову інформацію.
+const creditStat = isPerson ? creditGameCount : organizationCreditGameCount;
+const stats = [
+  { label: 'Ігор', value: relatedGames.length, show: true },
+  { label: 'Основних проєктів', value: directGames.length, show: directGames.length !== relatedGames.length },
+  { label: isPerson ? 'З особистим внеском' : 'З внесками учасників', value: creditStat, show: creditStat > 0 },
+  { label: isPerson ? 'Команд і студій' : 'Учасників', value: affiliationCount, show: affiliationCount > 0 },
+].filter(item => item.show);
+const country = developer.country?.trim() || 'Не встановлено';
+---
+
+<BaseLayout title={`${developer.name} — Каталог українських ігор`}>
+  <main class="developer-page">
+    <PageToolbar kind="developer" id={developer.id} updatedAt={recordTimestamp.updatedAt} createdAt={recordTimestamp.createdAt} />
+
+    <div class="layout">
+      <div class="main-column">
+        <header class="profile-head">
+          <DeveloperAvatar developer={developer} size={104} />
+          <div class="profile-heading">
+            <p class="profile-type">{typeLabel}</p>
+            <h1>{developer.name}</h1>
+            {aliases.length > 0 && (
+              <p class="aliases" title={aliases.join(' · ')}>
+                <span>Також відомий як: </span>{aliases.join(' · ')}
+              </p>
+            )}
+            <ul class="stats" aria-label="Показники розробника">
+              {stats.map(item => <li><span>{item.label}:</span> <strong>{item.value}</strong></li>)}
+            </ul>
+            <DescriptionTabs subject="developer" catalog={profile?.about} sources={publicSourceDescriptions(developer)} />
+          </div>
+        </header>
+
+        <section class="content-panel" id="developer-games">
+          <div class="section-head">
+            <div>
+              <h2>Ігри та внески</h2>
+              <p>Ігри, де розробник зазначений безпосередньо, або є підтверджений персональний внесок.</p>
+            </div>
+            <span class="section-count">{relatedGames.length}</span>
+          </div>
+          {relatedGames.length > 0 ? (
+            <div class="game-grid" data-collapsible-grid>
+              {relatedGames.map(game => (
+                <div class="game-entry">
+                  <GameCard game={game} />
+                  {creditsByGame.has(game.id) && (
+                    <p class="credit-label" title={creditsByGame.get(game.id)!.map(item => item.role).join(', ')}>
+                      Внесок: {Array.from(new Set(creditsByGame.get(game.id)!.map(item => item.role))).join(', ')}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+            <button class="show-all" type="button" aria-expanded="false" hidden>Показати всі ({relatedGames.length})</button>
+          ) : (
+            <p class="empty">Поки немає ігор із підтвердженим зв'язком з цим розробником.</p>
+          )}
+        </section>
+
+        {relatedDevelopers.length > 0 && (
+          <section class="content-panel" id="affiliations">
+            <div class="section-head">
+              <div>
+                <h2>{isPerson ? 'Команди та студії' : 'Учасники'}</h2>
+                <p>{isPerson ? 'Підтверджені організації, до яких належить розробник.' : 'Люди з підтвердженим зв’язком із командою або студією.'}</p>
+              </div>
+              <span class="section-count">{relatedDevelopers.length}</span>
+            </div>
+            <div class="people-grid">
+              {relatedDevelopers.map(({ membership, other }) => (
+                <div class="affiliation-entry">
+                  <DeveloperCard developer={other} context={membership.role} />
+                  {membership.sourceUrl && (
+                    <a class="source-link" href={membership.sourceUrl} target="_blank" rel="noopener noreferrer">Джерело зв'язку</a>
+                  )}
+                </div>
+              ))}
+            </div>
+            <p class="qualification">Членство в команді не підтверджує участі людини в кожній грі цієї команди.</p>
+          </section>
+        )}
+
+        <WarningStatements mode="details" rating={rating} />
+      </div>
+
+      <PageSidebar
+        facts={[{ label: 'Тип', value: typeLabel }, { label: 'Країна', value: country }]}
+        note="Країна характеризує підтверджене базування або діяльність, не обов’язково громадянство."
+        links={visibleLinks}
+        linksTitle="Ресурси розробника"
+      />
+    </div>
+  </main>
+</BaseLayout>
+
+<script>
+  // Без JavaScript видно всі ігри; зі скриптом — лише перший ряд сітки та кнопка розгортання.
+  for (const grid of document.querySelectorAll<HTMLElement>('[data-collapsible-grid]')) {
+    const button = grid.nextElementSibling;
+    if (!(button instanceof HTMLButtonElement)) continue;
+    const items = [...grid.children] as HTMLElement[];
+    const total = button.textContent ?? '';
+    let expanded = false;
+    const update = () => {
+      const columns = getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length || 1;
+      items.forEach((item, index) => { item.hidden = !expanded && index >= columns; });
+      button.hidden = items.length <= columns;
+      button.textContent = expanded ? 'Згорнути' : total;
+      button.setAttribute('aria-expanded', String(expanded));
+    };
+    button.addEventListener('click', () => { expanded = !expanded; update(); });
+    new ResizeObserver(update).observe(grid);
+  }
+</script>
+
+<style>
+  :global(body){margin:0;background:#111318;color:#f1f3f8;font-family:system-ui,sans-serif}
+  :global(a){color:#aabfff}
+  .developer-page{box-sizing:border-box;max-width:1420px;min-width:0;margin:auto;padding:14px 24px 40px}
+  .profile-head{display:flex;align-items:flex-start;gap:18px;min-width:0}
+  .profile-heading{flex:1;min-width:0}.profile-type{text-transform:uppercase;letter-spacing:.07em;font-size:.7rem;font-weight:750;color:#9caed0;margin:0 0 5px}
+  h1{font-size:clamp(1.6rem,2.8vw,2.3rem);line-height:1.15;overflow-wrap:anywhere;margin:0 0 6px;letter-spacing:-.02em}
+  .aliases{margin:2px 0 0;font-size:.8rem;line-height:1.5;color:#aab5ca;overflow-wrap:anywhere}
+  .aliases span{color:#8997ae}
+  .stats{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:10px 0 0;padding:0}
+  .stats li{padding:4px 9px;border:1px solid #303948;border-radius:6px;background:#1b222d;font-size:.78rem;color:#a3afc1}
+  .stats strong{color:#edf3ff;font-variant-numeric:tabular-nums}
+  /* Основна й бічна колонки починаються з одного рівня і не перетинаються. */
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+  .main-column{display:flex;flex-direction:column;gap:16px;min-width:0}
+  .content-panel{background:#1b2029;border:1px solid #303744;border-radius:12px;min-width:0;padding:16px}
+  .section-head{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-bottom:12px}
+  .section-head h2{font-size:1.1rem;margin:0 0 4px}
+  .section-head p{font-size:.8rem;color:#a6b0c3;line-height:1.5;margin:0}
+  .section-count{flex:none;border:1px solid #364356;background:#273041;border-radius:7px;padding:3px 8px;color:#c5d5f0;font-size:.8rem}
+  .game-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:16px 14px}
+  .game-entry{min-width:0}.game-entry[hidden]{display:none}
+  .credit-label{font-size:.74rem;line-height:1.4;color:#b5c9e7;margin:5px 0 0;overflow-wrap:anywhere}
+  .show-all{display:block;margin:14px auto 0;padding:7px 14px;border:1px solid #465c85;border-radius:7px;background:#263753;color:#dce7ff;font:inherit;font-size:.82rem;cursor:pointer}
+  .show-all:hover{background:#354d76}.show-all[hidden]{display:none}
+  .people-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px}
+  .affiliation-entry{min-width:0}.source-link{display:inline-block;font-size:.75rem;margin:6px 2px 0;text-decoration:none}
+  .qualification{font-size:.78rem;line-height:1.55;color:#9eaabe;margin:12px 0 0}
+  .empty{color:#a8b3c4;font-size:.88rem;margin:0;line-height:1.6}
+  @media(max-width:1120px){.layout{grid-template-columns:minmax(0,1fr) 292px}}
+  @media(max-width:930px){.layout{grid-template-columns:1fr}}
+  @media(max-width:600px){.developer-page{padding:12px 14px 32px}.profile-head{gap:14px;align-items:start}.profile-head :global(.developer-avatar){--avatar-size:76px!important}.content-panel{padding:14px}.game-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:12px 10px}}
+</style>

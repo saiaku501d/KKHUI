@@ -1,0 +1,23 @@
+{
+  "sha256": "288ed6b87465fc015526d41c983f0cd75666d8edc32fcd83234cf787500153ee",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-sister-wish-cf8a45a619236197",
+    "appId": "2251510",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "Sister Wish",
+      "developers": [
+        "Milk Poison"
+      ],
+      "supportedLanguagesRaw": "English, French, German, Simplified Chinese, Korean, Russian, Ukrainian, Japanese",
+      "isFree": false,
+      "releaseDate": "Mar 2, 2023",
+      "comingSoon": false
+    }
+  }
+}

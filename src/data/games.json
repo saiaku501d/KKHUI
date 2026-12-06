@@ -1,0 +1,2875 @@
+[
+  {
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4546480/17f522d0c434130ddab193b3d70fac4f8daee8f5/library_capsule_2x.jpg?t=1779820561",
+    "id": "game-001",
+    "slug": "test-game-1",
+    "title": "Вздовж самотніх тіней",
+    "originalTitle": "Along the Lonely Shadows",
+    "developerIds": [
+      "studio-001"
+    ],
+    "releaseStatus": "announced",
+    "year": null,
+    "genres": [],
+    "localization": {
+      "uk": "available",
+      "ru": "unavailable"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "game-001-itch",
+        "accessModel": "unknown",
+        "regions": {
+          "ru": {
+            "access": "unavailable",
+            "purchase": "unavailable"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": 4546480,
+      "listingStatus": "not_collected"
+    },
+    "links": [
+      {
+        "id": "game-001-itch",
+        "platform": "steam",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/4546480/",
+        "public": true
+      }
+    ],
+    "updatedAt": "2026-12-05",
+    "engine": "Ren'Py"
+  },
+  {
+    "cover": null,
+    "id": "game-002",
+    "slug": "test-game-2",
+    "title": "",
+    "originalTitle": "Virtual Girlfriend Lia",
+    "developerIds": [
+      "dev-soergamestudio-f8d2a9184c4de64d"
+    ],
+    "releaseStatus": "released",
+    "year": 2025,
+    "genres": [],
+    "localization": {
+      "uk": "available",
+      "ru": "unavailable"
+    },
+    "regionalAvailability": [],
+    "steam": {
+      "appId": "3333940",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-75bcf690-27ce-46a6-9568-8d5e0ecd8b1b",
+        "platform": "steam",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/3333940/Virtual_Girlfriend_Lia",
+        "public": true
+      }
+    ],
+    "engine": null,
+    "dates": {
+      "releaseMilestone": {
+        "date": "2025-01-30",
+        "kind": "full_release",
+        "sourceUrl": "https://store.steampowered.com/app/3333940/Virtual_Girlfriend_Lia"
+      }
+    },
+    "updatedAt": "2026-11-26"
+  },
+  {
+    "id": "Be The Girl-003",
+    "slug": "be-the-girl",
+    "title": "",
+    "originalTitle": "Be The Girl",
+    "developerIds": [
+      "Voytsik-003"
+    ],
+    "releaseStatus": "released",
+    "year": 2022,
+    "genres": [],
+    "cover": "/covers/poster-be-the-girl.webp",
+    "localization": {
+      "uk": "available",
+      "ru": "unavailable"
+    },
+    "regionalAvailability": [],
+    "steam": {
+      "appId": null,
+      "listingStatus": "not_collected"
+    },
+    "links": [
+      {
+        "id": "link-19006b36-daf3-4edd-af26-43b745b0bf06",
+        "platform": "itch",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Itch",
+        "url": "https://voytsik.itch.io/be-the-girl",
+        "public": true
+      }
+    ],
+    "updatedAt": "2026-11-21"
+  },
+  {
+    "id": "game-bd99ae9d-a3ed-4b9e-8914-e5950d84d4cd",
+    "slug": "the-bloodriver-saga-retransmitter",
+    "title": "",
+    "originalTitle": "The BloodRiver Saga: Retransmitter",
+    "developerIds": [
+      "dev-sweetdosya-51334e216199ef2d",
+      "dev-nd-ferret-studio-b41081e2c696d9da"
+    ],
+    "releaseStatus": "in_development",
+    "year": null,
+    "genres": [],
+    "cover": "https://img.itch.zone/aW1nLzk4MDIxMDAucG5n/original/TTNUfX.png",
+    "localization": {
+      "uk": "available",
+      "ru": "unavailable"
+    },
+    "regionalAvailability": [],
+    "steam": {
+      "appId": null,
+      "listingStatus": "not_collected"
+    },
+    "links": [
+      {
+        "id": "link-ef215851-c434-4f71-80b7-7d4ea5176f94",
+        "platform": "itch",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Itch",
+        "url": "https://ndferretstudio.itch.io/the-bloodriver-saga-retransmitter",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "updatedAt": "2026-11-22",
+    "engine": "Ren'Py"
+  },
+  {
+    "id": "game-c7ce2fb0-65bc-417a-b420-453376c7b615",
+    "slug": "the-better-deal",
+    "title": "Краща угода",
+    "originalTitle": "The Better Deal",
+    "developerIds": [
+      "studio-8dc75abe-9005-4b3d-b30f-8a42611aaad3"
+    ],
+    "releaseStatus": "released",
+    "year": 2026,
+    "genres": [],
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5200360/57dea7df810b6bac531f928c0c0071193596679f/library_capsule_2x.jpg?t=1794861168",
+    "localization": {
+      "uk": "available",
+      "ru": "available"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-0db73ad6-c313-4cdf-9c3c-37b445c36853",
+        "accessModel": "unknown",
+        "regions": {
+          "ru": {
+            "access": "unavailable",
+            "purchase": "unavailable"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "5200360",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-0db73ad6-c313-4cdf-9c3c-37b445c36853",
+        "platform": "steam",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/5200360/The_Better_Deal_Complete_Story/",
+        "public": true
+      },
+      {
+        "id": "link-80e26d00-795b-4abe-88af-ed5b1405e6ae",
+        "platform": "gog",
+        "roles": [
+          "distribution"
+        ],
+        "label": "GOG",
+        "url": "https://www.gog.com/dreamlist/game/the-better-deal-2024",
+        "public": true
+      },
+      {
+        "id": "link-4f038c00-f85d-49ce-9177-c8c19a0ff937",
+        "platform": "linktree",
+        "roles": [
+          "hub"
+        ],
+        "label": "LinkTree",
+        "url": "https://linktr.ee/zegamez",
+        "public": true
+      },
+      {
+        "id": "link-0b9c9a19-a106-4e05-af37-320b043c5e23",
+        "platform": "website",
+        "roles": [
+          "official"
+        ],
+        "label": "Офіційний сайт",
+        "url": "https://zegamez.com/?page_id=2674",
+        "public": true
+      },
+      {
+        "id": "link-879b55c0-3fda-412a-bae9-0e727afa7559",
+        "platform": "patreon",
+        "roles": [
+          "distribution",
+          "support"
+        ],
+        "label": "Patreon",
+        "url": "http://patreon.com/cw/zegamez",
+        "public": true
+      },
+      {
+        "id": "link-ad66738e-dd9e-4433-8036-9a2e815a38a7",
+        "platform": "subscribestar",
+        "roles": [
+          "distribution"
+        ],
+        "label": "SubscribeStar",
+        "url": "https://subscribestar.adult/zegamez",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "updatedAt": "2026-12-05",
+    "engine": "Ren'Py",
+    "dates": {
+      "lastActivity": {
+        "date": "2026-11-06",
+        "kind": "game_update",
+        "sourceUrl": "https://store.steampowered.com/news/app/5200360/view/669507309399965905"
+      },
+      "releaseMilestone": {
+        "date": "2026-09-21",
+        "kind": "full_release",
+        "sourceUrl": "https://www.patreon.com/zegamez/posts/better-deal-is-170013743"
+      }
+    }
+  },
+  {
+    "id": "game-ambers-breeding-quest-89fb125954721ad7",
+    "slug": "ambers-breeding-quest",
+    "title": "",
+    "originalTitle": "Amber's Breeding Quest",
+    "developerIds": [
+      "dev-honhonmaid-8519cfa311ef06e1"
+    ],
+    "releaseStatus": "cancelled",
+    "year": null,
+    "genres": [],
+    "cover": "https://img.itch.zone/aW1nLzc2MTQzMzgucG5n/original/dDOH2i.png",
+    "localization": {
+      "uk": "unavailable",
+      "ru": "unavailable"
+    },
+    "regionalAvailability": [],
+    "steam": {
+      "appId": null,
+      "listingStatus": "not_collected"
+    },
+    "links": [
+      {
+        "id": "link-eb0291a0-2a49-4983-96ad-83f6d626cc30",
+        "platform": "itch",
+        "roles": [
+          "distribution",
+          "support"
+        ],
+        "label": "Itch",
+        "url": "https://honhonmaid.itch.io/amber-quest",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "engine": "Unity",
+    "updatedAt": "2026-11-22"
+  },
+  {
+    "id": "game-beauty-and-the-thug-7153058a1a9d9eff",
+    "slug": "beauty-and-the-thug",
+    "title": "",
+    "originalTitle": "Beauty and the Thug",
+    "developerIds": [
+      "studio-8dc75abe-9005-4b3d-b30f-8a42611aaad3"
+    ],
+    "releaseStatus": "in_development",
+    "year": null,
+    "genres": [],
+    "cover": "https://img.itch.zone/aW1nLzIzMjcxNTE2LmpwZw==/original/VSnweD.jpg",
+    "localization": {
+      "uk": "unavailable",
+      "ru": "unavailable"
+    },
+    "regionalAvailability": [],
+    "steam": {
+      "appId": null,
+      "listingStatus": "not_collected"
+    },
+    "links": [
+      {
+        "id": "link-06337b87-662f-4d5c-ad0c-8734610be274",
+        "platform": "itch",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Itch",
+        "url": "https://zegamez.itch.io/beauty-and-the-thug",
+        "public": true
+      },
+      {
+        "id": "link-f627bc8b-558f-4b83-9add-9a6dd81c6334",
+        "platform": "erobits",
+        "roles": [
+          "distribution"
+        ],
+        "label": "EroBits",
+        "url": "https://erobits.com/games/visual-novels/beauty-and-the-thug.html",
+        "public": true
+      },
+      {
+        "id": "link-8a80f562-446e-4bec-84ec-298e4b1f226e",
+        "platform": "website",
+        "roles": [
+          "distribution",
+          "official"
+        ],
+        "label": "Офіційний сайт",
+        "url": "https://zegamez.com/?page_id=1014",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "engine": "Ren'Py",
+    "updatedAt": "2026-11-22"
+  },
+  {
+    "id": "game-call-of-beyond-14de4fe8ff0f6956",
+    "slug": "call-of-beyond",
+    "title": "",
+    "originalTitle": "Call of Beyond",
+    "developerIds": [
+      "dev-call-of-beyond-team-8b68683f5eaf2845"
+    ],
+    "releaseStatus": "cancelled",
+    "year": null,
+    "genres": [],
+    "cover": "https://img.itch.zone/aW1nLzE4NjI1NTUzLmpwZw==/original/B9mJyO.jpg",
+    "localization": {
+      "uk": "not_collected",
+      "ru": "not_collected"
+    },
+    "regionalAvailability": [],
+    "steam": {
+      "appId": null,
+      "listingStatus": "not_collected"
+    },
+    "links": [
+      {
+        "id": "link-167065bc-4b64-4d78-bdc2-39f6e548603d",
+        "platform": "itch",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Itch",
+        "url": "https://call-of-beyond-team.itch.io/call-of-beyond-07",
+        "public": true
+      },
+      {
+        "id": "link-a7e7ed24-0125-4437-8613-c786fb7f310c",
+        "platform": "patreon",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Patreon",
+        "url": "https://www.patreon.com/cw/callofbeyond",
+        "public": true
+      },
+      {
+        "id": "link-fde70fe0-9cb8-4d70-8e10-255d72a3d531",
+        "platform": "discord",
+        "roles": [
+          "community"
+        ],
+        "label": "Discord",
+        "url": "https://discord.com/invite/sxnhHaTmAc",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "engine": null,
+    "updatedAt": "2026-11-22"
+  },
+  {
+    "id": "game-gates-motel-c6a1d5d9281da2aa",
+    "slug": "gates-motel",
+    "title": "",
+    "originalTitle": "Gates Motel",
+    "developerIds": [
+      "dev-p-s-y-c-h-o-e8ca7b07481c29a4"
+    ],
+    "releaseStatus": "cancelled",
+    "year": null,
+    "genres": [],
+    "cover": "/covers/Gates Motel.jpg",
+    "localization": {
+      "uk": "unavailable",
+      "ru": "unavailable"
+    },
+    "regionalAvailability": [],
+    "steam": {
+      "appId": null,
+      "listingStatus": "not_collected"
+    },
+    "links": [
+      {
+        "id": "link-49fdfd72-d922-4f5a-96e0-723569e0cb58",
+        "platform": "discord",
+        "roles": [
+          "community"
+        ],
+        "label": "Discord",
+        "url": "https://discord.com/invite/46WWGPa",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "engine": "Ren'Py",
+    "updatedAt": "2026-11-22",
+    "dates": {
+      "lastActivity": {
+        "date": "2023-01-18",
+        "kind": "game_update"
+      }
+    }
+  },
+  {
+    "id": "game-glimpses-of-the-past-619fc079d297087f",
+    "slug": "glimpses-of-the-past",
+    "title": "",
+    "originalTitle": "Glimpses of the Past",
+    "developerIds": [
+      "dev-mrstarraccoon-e2f1141ebd41af24"
+    ],
+    "releaseStatus": "cancelled",
+    "year": null,
+    "genres": [],
+    "cover": null,
+    "localization": {
+      "uk": "not_collected",
+      "ru": "not_collected"
+    },
+    "regionalAvailability": [],
+    "steam": {
+      "appId": null,
+      "listingStatus": "not_collected"
+    },
+    "links": [
+      {
+        "id": "link-409362ee-3c4a-4175-b8a6-361aaac5dca5",
+        "platform": "discord",
+        "roles": [
+          "community"
+        ],
+        "label": "Discord",
+        "url": "https://discord.com/invite/DEYye9u",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "engine": null,
+    "updatedAt": "2026-11-22"
+  },
+  {
+    "id": "game-good-girl-gone-bad-e51e3e9b27aa90eb",
+    "slug": "good-girl-gone-bad",
+    "title": "",
+    "originalTitle": "Good Girl Gone Bad",
+    "developerIds": [
+      "dev-eva-kiss-098ef9b8b70b8d88"
+    ],
+    "releaseStatus": "released",
+    "year": 2020,
+    "genres": [],
+    "cover": "https://img.itch.zone/aW1nLzUzMDkxMTYucG5n/original/fBqg%2FD.png",
+    "localization": {
+      "uk": "unavailable",
+      "ru": "unavailable"
+    },
+    "regionalAvailability": [],
+    "steam": {
+      "appId": null,
+      "listingStatus": "not_collected"
+    },
+    "links": [
+      {
+        "id": "link-34531d04-ef2d-4a76-83f6-596c0662b7cc",
+        "platform": "itch",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Itch",
+        "url": "https://eva-kiss.itch.io/good-girl-gone-bad",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "engine": null,
+    "updatedAt": "2026-11-22"
+  },
+  {
+    "id": "game-high-pressure-2c6751feaf1331af",
+    "slug": "high-pressure",
+    "title": "",
+    "originalTitle": "High Pressure",
+    "developerIds": [
+      "dev-steamup-18067cefc69c5f54"
+    ],
+    "releaseStatus": "cancelled",
+    "year": null,
+    "genres": [],
+    "cover": "https://img.itch.zone/aW1nLzgyMTY0OTQuanBn/original/YzT%2FQ6.jpg",
+    "localization": {
+      "uk": "unavailable",
+      "ru": "unavailable"
+    },
+    "regionalAvailability": [],
+    "steam": {
+      "appId": null,
+      "listingStatus": "not_collected"
+    },
+    "links": [
+      {
+        "id": "link-e1eb1956-52c7-4374-9858-3ddefcd2717d",
+        "platform": "itch",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Itch",
+        "url": "https://peter-snayde.itch.io/high-pressure",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "engine": "RPGM",
+    "updatedAt": "2026-11-22"
+  },
+  {
+    "id": "game-routes-into-the-tomorrow-600fb863329cefe9",
+    "slug": "routes-into-the-tomorrow",
+    "title": "",
+    "originalTitle": "Routes into the Tomorrow",
+    "developerIds": [
+      "Voytsik-003"
+    ],
+    "releaseStatus": "cancelled",
+    "year": null,
+    "genres": [],
+    "cover": "https://img.itch.zone/aW1hZ2UvMTg4NDgwOS8xMzU3NzQwNi5qcGc=/original/s3SIUE.jpg",
+    "localization": {
+      "uk": "available",
+      "ru": "unavailable"
+    },
+    "regionalAvailability": [],
+    "steam": {
+      "appId": null,
+      "listingStatus": "not_collected"
+    },
+    "links": [
+      {
+        "id": "link-31000d2c-318f-49eb-ae11-d3e190d0d830",
+        "platform": "itch",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Itch",
+        "url": "https://voytsik.itch.io/routes-into-the-tomorrow",
+        "public": true
+      },
+      {
+        "id": "link-c175bbed-5c56-4959-a3cb-6d0ff66043fc",
+        "platform": "discord",
+        "roles": [
+          "community"
+        ],
+        "label": "Discord",
+        "url": "https://discord.gg/m8bmnEZUWh",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "updatedAt": "2026-11-22",
+    "engine": "HTML",
+    "dates": {
+      "firstKnown": {
+        "date": "2023-04-28",
+        "kind": "first_playable",
+        "sourceUrl": "https://voytsik.itch.io/routes-into-the-tomorrow/devlog/523235/routes-into-the-tomorrow-001"
+      },
+      "lastActivity": {
+        "date": "2023-11-06",
+        "kind": "game_update",
+        "sourceUrl": "https://voytsik.itch.io/routes-into-the-tomorrow/devlog/632047/routes-into-the-tomorrow-011"
+      }
+    }
+  },
+  {
+    "id": "game-tavern-of-lust-eae2a7cd9469d06e",
+    "slug": "tavern-of-lust",
+    "title": "",
+    "originalTitle": "Tavern Of Lust",
+    "developerIds": [
+      "dev-road-foster-6410a0a841065208"
+    ],
+    "releaseStatus": "announced",
+    "year": null,
+    "genres": [],
+    "cover": "/covers/Tavern Of Lust.webp",
+    "localization": {
+      "uk": "not_collected",
+      "ru": "not_collected"
+    },
+    "regionalAvailability": [],
+    "steam": {
+      "appId": null,
+      "listingStatus": "not_collected"
+    },
+    "links": [
+      {
+        "id": "link-6985eb5c-e328-412d-8f6b-164bd3dab673",
+        "platform": "telegram",
+        "roles": [],
+        "label": "Telegram",
+        "url": "https://t.me/RoadFoster_3dArt/5",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "engine": null,
+    "updatedAt": "2026-11-22",
+    "dates": {
+      "firstKnown": {
+        "date": "2026-03-18",
+        "kind": "first_public_mention",
+        "sourceUrl": "https://t.me/RoadFoster_3dArt/124"
+      }
+    }
+  },
+  {
+    "id": "game-the-dungeons-of-nul-92bcca42cc0902e6",
+    "slug": "the-dungeons-of-nul",
+    "title": "",
+    "originalTitle": "The Dungeons of N'ul",
+    "developerIds": [
+      "dev-viktor-black-223e45452a39d35f"
+    ],
+    "releaseStatus": "cancelled",
+    "year": null,
+    "genres": [],
+    "cover": "/covers/The Dungeons of N’ul.jpg",
+    "localization": {
+      "uk": "unavailable",
+      "ru": "unavailable"
+    },
+    "regionalAvailability": [],
+    "steam": {
+      "appId": null,
+      "listingStatus": "not_collected"
+    },
+    "links": [],
+    "createdAt": "2026-11-21",
+    "updatedAt": "2026-11-22",
+    "engine": "Unreal Engine",
+    "dates": {
+      "lastActivity": {
+        "date": "2024-05-18",
+        "kind": "game_update",
+        "sourceUrl": "https://www.patreon.com/VBPRODEV/posts/dungeons-of-nul-104481412"
+      }
+    }
+  },
+  {
+    "id": "game-the-last-barbarian-81abea4377cc46b4",
+    "slug": "the-last-barbarian",
+    "title": "",
+    "originalTitle": "The Last Barbarian",
+    "developerIds": [
+      "dev-viktor-black-223e45452a39d35f"
+    ],
+    "releaseStatus": "cancelled",
+    "year": null,
+    "genres": [],
+    "cover": null,
+    "localization": {
+      "uk": "unavailable",
+      "ru": "available"
+    },
+    "regionalAvailability": [],
+    "steam": {
+      "appId": null,
+      "listingStatus": "not_collected"
+    },
+    "links": [],
+    "createdAt": "2026-11-21",
+    "engine": "Unity",
+    "dates": {
+      "firstKnown": {
+        "date": "2018-07-06",
+        "kind": "first_playable",
+        "sourceUrl": "https://f95zone.to/threads/the-last-barbarian-v0-9-39-viktor-black.14637/"
+      },
+      "lastActivity": {
+        "date": "2025-02-28",
+        "kind": "game_update",
+        "sourceUrl": "https://f95zone.to/threads/the-last-barbarian-v0-9-39-viktor-black.14637/"
+      }
+    },
+    "updatedAt": "2026-12-06"
+  },
+  {
+    "id": "game-the-silver-lining-8dbc0ae9842322b0",
+    "slug": "the-silver-lining",
+    "title": "",
+    "originalTitle": "The Silver Lining",
+    "developerIds": [
+      "dev-blue-dahlia-games-7c7e89be5be31882"
+    ],
+    "releaseStatus": "cancelled",
+    "year": null,
+    "genres": [],
+    "cover": "/covers/The Silver Lining.png",
+    "localization": {
+      "uk": "unavailable",
+      "ru": "unavailable"
+    },
+    "regionalAvailability": [],
+    "steam": {
+      "appId": null,
+      "listingStatus": "not_collected"
+    },
+    "links": [],
+    "createdAt": "2026-11-21",
+    "updatedAt": "2026-11-22",
+    "engine": "Ren'Py",
+    "dates": {
+      "lastActivity": {
+        "date": "2025-04-04",
+        "kind": "game_update",
+        "sourceUrl": "https://www.patreon.com/BlueDahilaGames/posts/silver-lining-0-125952549"
+      }
+    }
+  },
+  {
+    "id": "game-our-red-string-f3ca82a2dc3cdf89",
+    "slug": "our-red-string",
+    "title": "",
+    "originalTitle": "Our Red String",
+    "developerIds": [
+      "dev-eva-kiss-098ef9b8b70b8d88"
+    ],
+    "releaseStatus": "in_development",
+    "year": null,
+    "genres": [],
+    "cover": null,
+    "localization": {
+      "uk": "unavailable",
+      "ru": "unavailable"
+    },
+    "regionalAvailability": [],
+    "steam": {
+      "appId": "3669040",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-afa3f605-b5bb-4a81-862a-e848be7eb74a",
+        "platform": "steam",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/3669040/Our_Red_String/",
+        "public": true
+      },
+      {
+        "id": "link-5f1fa13d-9e93-404c-bd3d-378c60e88889",
+        "platform": "itch",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Itch",
+        "url": "https://eva-kiss.itch.io/our-red-string",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "engine": "Ren'Py",
+    "dates": {
+      "lastActivity": {
+        "date": "2026-10-10",
+        "kind": "game_update",
+        "sourceUrl": "https://eva-kiss.itch.io/our-red-string/devlog/1700805/our-red-string-chapter-1523-is-out"
+      }
+    },
+    "updatedAt": "2026-11-22"
+  },
+  {
+    "id": "game-wands-and-witches-2dedd44ac029d065",
+    "slug": "wands-and-witches",
+    "title": "",
+    "originalTitle": "Wands and Witches",
+    "developerIds": [
+      "dev-great-chicken-studio-edca38b47a7de8c4"
+    ],
+    "releaseStatus": "released",
+    "year": 2024,
+    "genres": [],
+    "cover": "https://img.itch.zone/aW1hZ2UvMTg4MTU2Lzg4MDAyMy5wbmc=/315x250%23c/A31gGn.png",
+    "localization": {
+      "uk": "available",
+      "ru": "available"
+    },
+    "regionalAvailability": [],
+    "steam": {
+      "appId": null,
+      "listingStatus": "not_collected"
+    },
+    "links": [
+      {
+        "id": "link-ab3a43da-5775-49b5-a492-4bf4466f0b56",
+        "platform": "itch",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Itch",
+        "url": "https://greatchikenstudio.itch.io/wands-and-witches",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "updatedAt": "2026-11-22",
+    "engine": "Ren'Py",
+    "dates": {
+      "firstKnown": {
+        "date": "2017-10-28",
+        "kind": "first_playable",
+        "sourceUrl": "https://greatchikenstudio.itch.io/wands-and-witches/devlog/13572/013"
+      },
+      "releaseMilestone": {
+        "date": "2024-07-24",
+        "kind": "full_release",
+        "sourceUrl": "https://greatchikenstudio.itch.io/wands-and-witches/devlog/770364/wands-and-witches-10-public-is-out"
+      }
+    }
+  },
+  {
+    "id": "game-yuna-reborn-5ac72d2dbf3e096f",
+    "slug": "yuna-reborn",
+    "title": "",
+    "originalTitle": "Yuna: Reborn",
+    "developerIds": [
+      "dev-alex-horn-ed51045be26a6555"
+    ],
+    "releaseStatus": "in_development",
+    "year": null,
+    "genres": [],
+    "cover": "/covers/Yuna Reborn.png",
+    "localization": {
+      "uk": "available",
+      "ru": "unavailable"
+    },
+    "regionalAvailability": [],
+    "steam": {
+      "appId": null,
+      "listingStatus": "not_collected"
+    },
+    "links": [
+      {
+        "id": "link-8c165894-8707-4e30-8a89-6b41cc7c49f7",
+        "platform": "discord",
+        "roles": [
+          "community"
+        ],
+        "label": "Discord",
+        "url": "https://discord.com/invite/b9jAJAGdEu",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "engine": "Unreal Engine",
+    "dates": {
+      "lastActivity": {
+        "date": "2026-10-05",
+        "kind": "game_update",
+        "sourceUrl": "https://www.patreon.com/AlexHorner/posts/public-game-171515822"
+      }
+    },
+    "updatedAt": "2026-11-22"
+  },
+  {
+    "id": "game-shut-up-and-dance-ed486ae5f9829f55",
+    "slug": "shut-up-and-dance",
+    "title": "",
+    "originalTitle": "Shut Up and Dance",
+    "developerIds": [
+      "dev-boring-games-d08a86651c18efdb"
+    ],
+    "releaseStatus": "in_development",
+    "year": null,
+    "genres": [],
+    "cover": null,
+    "localization": {
+      "uk": "unavailable",
+      "ru": "available"
+    },
+    "regionalAvailability": [],
+    "steam": {
+      "appId": "2218930",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-9b2079f2a3758f422a748608",
+        "platform": "steam",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/2218930/Shut_Up_and_Dance_Special_Edition/",
+        "public": true
+      },
+      {
+        "id": "link-6e3441f1-f6f6-4124-9a77-44a8039e91db",
+        "platform": "itch",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Itch",
+        "url": "https://boring-games.itch.io/shut-up-and-dance",
+        "public": true
+      },
+      {
+        "id": "link-58f66528-6cf1-4af5-a5f8-e4c453518594",
+        "platform": "discord",
+        "roles": [
+          "community"
+        ],
+        "label": "Discord",
+        "url": "https://discord.com/invite/3P3CkmS",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "updatedAt": "2026-11-22",
+    "engine": "Ren'Py",
+    "dates": {
+      "lastActivity": {
+        "date": "2026-11-18",
+        "kind": "devlog",
+        "sourceUrl": "https://store.steampowered.com/news/app/2218930/view/696529526775088094"
+      }
+    }
+  },
+  {
+    "id": "game-lewd-massage-027320f782322637",
+    "slug": "lewd-massage",
+    "title": "",
+    "originalTitle": "Lewd Massage",
+    "developerIds": [
+      "dev-theaesthetik-9abffe252ed57906"
+    ],
+    "releaseStatus": "released",
+    "genres": [],
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4373950/6a3b04482edbd06374f685b9f316905f5e187ba3/library_capsule_2x.jpg?t=1791477425",
+    "localization": {
+      "uk": "unavailable",
+      "ru": "available"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-6ff5f8ea7edb291cc4faf9e4",
+        "accessModel": "purchase",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "available"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "4373950",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-6ff5f8ea7edb291cc4faf9e4",
+        "platform": "steam",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/4373950/",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "updatedAt": "2026-12-05",
+    "engine": "Unreal Engine",
+    "dates": {
+      "lastActivity": {
+        "date": "2026-08-11",
+        "kind": "game_update"
+      },
+      "releaseMilestone": {
+        "date": "2026-10-08",
+        "kind": "full_release",
+        "sourceUrl": "https://store.steampowered.com/app/4373950/"
+      }
+    },
+    "year": 2026
+  },
+  {
+    "id": "game-parasite-echo-ddebf6ade16924b3",
+    "slug": "parasite-echo",
+    "title": "",
+    "originalTitle": "Parasite Echo",
+    "developerIds": [
+      "dev-theaesthetik-9abffe252ed57906"
+    ],
+    "releaseStatus": "in_development",
+    "year": null,
+    "genres": [],
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3645530/ea2f47a027f908a9a04592125c384a44e16383e0/library_600x900_2x.jpg?t=1784992833",
+    "localization": {
+      "uk": "unavailable",
+      "ru": "unavailable"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-0bf5fd1187fd349e6b0addd4",
+        "accessModel": "unknown",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "not_collected"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "3645530",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-0bf5fd1187fd349e6b0addd4",
+        "platform": "steam",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/3645530/",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "updatedAt": "2026-12-05",
+    "engine": "Unreal Engine",
+    "dates": {
+      "lastActivity": {
+        "date": "2026-11-17",
+        "kind": "devlog",
+        "sourceUrl": "https://www.patreon.com/TheAesthetik/posts/tentacle-trap-175613698"
+      }
+    }
+  },
+  {
+    "id": "game-the-ark-sci-fi-adult-game-9a04ec974026090e",
+    "slug": "the-ark-sci-fi-adult-game",
+    "title": "",
+    "originalTitle": "The Ark: Sci-Fi Adult Game",
+    "developerIds": [
+      "dev-theaesthetik-9abffe252ed57906"
+    ],
+    "releaseStatus": "released",
+    "year": null,
+    "genres": [],
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2940250/library_600x900_2x.jpg?t=1719573249",
+    "localization": {
+      "uk": "unavailable",
+      "ru": "unavailable"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-7e4ab8907a99b2bff3a74a47",
+        "accessModel": "purchase",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "available"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "2940250",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-7e4ab8907a99b2bff3a74a47",
+        "platform": "steam",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/2940250/The_Ark_Adult_Game/",
+        "public": true
+      },
+      {
+        "id": "link-391530a1-17bb-4f36-933c-68ffbff18d68",
+        "platform": "itch",
+        "roles": [
+          "distribution",
+          "support"
+        ],
+        "label": "Itch",
+        "url": "https://theaesthetik.itch.io/the-ark",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "updatedAt": "2026-12-05",
+    "engine": "Unity",
+    "dates": {
+      "lastActivity": {
+        "date": "2024-06-28",
+        "kind": "game_update",
+        "sourceUrl": "https://theaesthetik.itch.io/the-ark/devlog/756448/steam-release"
+      }
+    }
+  },
+  {
+    "id": "game-velvets-veil-ea02e8bff1225991",
+    "slug": "velvets-veil",
+    "title": "",
+    "originalTitle": "Velvet's Veil",
+    "developerIds": [
+      "dev-theaesthetik-9abffe252ed57906"
+    ],
+    "releaseStatus": "cancelled",
+    "year": null,
+    "genres": [],
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3350440/e9c2714f25e842bdde01c309519a7b8a07f5c876/library_600x900_2x.jpg?t=1742242829",
+    "localization": {
+      "uk": "unavailable",
+      "ru": "unavailable"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-3358982a39c366a412b75144",
+        "accessModel": "purchase",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "available"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "3350440",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-3358982a39c366a412b75144",
+        "platform": "steam",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/3350440/Velvets_Veil/",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "updatedAt": "2026-12-05",
+    "engine": "Unreal Engine",
+    "dates": {
+      "lastActivity": {
+        "date": "2025-03-18",
+        "kind": "game_update"
+      }
+    }
+  },
+  {
+    "id": "game-hentai-nazi-girl-c18157d3e2746c65",
+    "slug": "hentai-nazi-girl",
+    "title": "",
+    "originalTitle": "HENTAI: NAZI GIRL",
+    "developerIds": [
+      "dev-darklight-studio-feb104d58f2cbe06"
+    ],
+    "releaseStatus": "released",
+    "genres": [],
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2084520/library_600x900_2x.jpg?t=1664312601",
+    "localization": {
+      "uk": "not_collected",
+      "ru": "not_collected"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-bf8935317a956445bc5dc2f4",
+        "accessModel": "purchase",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "available"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "2084520",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-bf8935317a956445bc5dc2f4",
+        "platform": "steam",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/2084520/",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "updatedAt": "2026-12-05",
+    "dates": {
+      "releaseMilestone": {
+        "date": "2022-09-27",
+        "kind": "full_release",
+        "sourceUrl": "https://store.steampowered.com/app/2084520/"
+      }
+    },
+    "year": 2022
+  },
+  {
+    "id": "game-hentai-secrets-82a396856e8a0e0d",
+    "slug": "hentai-secrets",
+    "title": "",
+    "originalTitle": "Hentai Secrets",
+    "developerIds": [
+      "dev-darklight-studio-feb104d58f2cbe06"
+    ],
+    "releaseStatus": "released",
+    "genres": [],
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2301040/library_600x900_2x.jpg?t=1679338794",
+    "localization": {
+      "uk": "not_collected",
+      "ru": "not_collected"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-7cff4d386fc82682fc879b47",
+        "accessModel": "purchase",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "available"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "2301040",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-7cff4d386fc82682fc879b47",
+        "platform": "steam",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/2301040/",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "updatedAt": "2026-12-05",
+    "dates": {
+      "releaseMilestone": {
+        "date": "2023-03-20",
+        "kind": "full_release",
+        "sourceUrl": "https://store.steampowered.com/app/2301040/"
+      }
+    },
+    "year": 2023
+  },
+  {
+    "id": "game-hentai-angel-smite-the-nazis-3e4511c258dc3ed6",
+    "slug": "hentai-angel-smite-the-nazis",
+    "title": "",
+    "originalTitle": "Hentai Angel: Smite the Nazis",
+    "developerIds": [
+      "dev-darklight-studio-feb104d58f2cbe06"
+    ],
+    "releaseStatus": "released",
+    "genres": [],
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2380590/library_600x900_2x.jpg?t=1685012839",
+    "localization": {
+      "uk": "available",
+      "ru": "available"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-76014f192817aaa57c206da3",
+        "accessModel": "purchase",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "available"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "2380590",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-76014f192817aaa57c206da3",
+        "platform": "steam",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/2380590/",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "updatedAt": "2026-12-05",
+    "engine": null,
+    "dates": {
+      "lastActivity": {
+        "date": "2023",
+        "kind": "game_update"
+      },
+      "releaseMilestone": {
+        "date": "2023-05-25",
+        "kind": "full_release",
+        "sourceUrl": "https://store.steampowered.com/app/2380590/"
+      }
+    },
+    "year": 2023
+  },
+  {
+    "id": "game-st-maria-village-6019b853e56f3191",
+    "slug": "st-maria-village",
+    "title": "",
+    "originalTitle": "St. Maria Village",
+    "developerIds": [
+      "dev-ecclesia-feriae-42a294f95881816f"
+    ],
+    "releaseStatus": "cancelled",
+    "year": null,
+    "genres": [],
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2900860/library_600x900_2x.jpg?t=1724268212",
+    "localization": {
+      "uk": "available",
+      "ru": "unavailable"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-f7cc1e4d7f4f5cc2ba9cf47b",
+        "accessModel": "unknown",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "not_collected"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "2900860",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-f7cc1e4d7f4f5cc2ba9cf47b",
+        "platform": "steam",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/2900860/",
+        "public": true
+      },
+      {
+        "id": "link-12cbc217-9db1-4a09-8015-34a5220f6944",
+        "platform": "itch",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Itch",
+        "url": "https://ecclesia-feriae.itch.io/st-maria-village",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "updatedAt": "2026-12-05",
+    "engine": "Ren'Py",
+    "dates": {
+      "lastActivity": {
+        "date": "2025-03-24",
+        "kind": "devlog",
+        "sourceUrl": "https://ecclesia-feriae.itch.io/st-maria-village/devlog/911547/a-question-and-some-appreciation"
+      }
+    }
+  },
+  {
+    "id": "game-the-knight-of-the-crimson-tower-064bd31ef2b74d07",
+    "slug": "the-knight-of-the-crimson-tower",
+    "title": "",
+    "originalTitle": "The Knight of the Crimson Tower",
+    "developerIds": [
+      "dev-ikuku-1fdfdd76d3d39c15"
+    ],
+    "releaseStatus": "released",
+    "genres": [],
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1187190/library_600x900_2x.jpg?t=1690282894",
+    "localization": {
+      "uk": "available",
+      "ru": "not_collected"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-1c51327c4971a06260c1aced",
+        "accessModel": "purchase",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "available"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "1187190",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-1c51327c4971a06260c1aced",
+        "platform": "steam",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/1187190/",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "updatedAt": "2026-12-05",
+    "dates": {
+      "releaseMilestone": {
+        "date": "2019-11-20",
+        "kind": "full_release",
+        "sourceUrl": "https://store.steampowered.com/app/1187190/"
+      }
+    },
+    "year": 2019
+  },
+  {
+    "id": "game-raid-496c17c2efdb8f93",
+    "slug": "raid",
+    "title": "",
+    "originalTitle": "Raid",
+    "developerIds": [
+      "dev-ikuku-1fdfdd76d3d39c15"
+    ],
+    "releaseStatus": "released",
+    "genres": [],
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1239470/library_600x900_2x.jpg?t=1684145291",
+    "localization": {
+      "uk": "available",
+      "ru": "not_collected"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-a88c4d26d9eef3bd049a801f",
+        "accessModel": "purchase",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "available"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "1239470",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-a88c4d26d9eef3bd049a801f",
+        "platform": "steam",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/1239470/",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "updatedAt": "2026-12-05",
+    "dates": {
+      "releaseMilestone": {
+        "date": "2020-06-24",
+        "kind": "full_release",
+        "sourceUrl": "https://store.steampowered.com/app/1239470/"
+      }
+    },
+    "year": 2020
+  },
+  {
+    "id": "game-lifesigns-576d7de7f319ad8d",
+    "slug": "lifesigns",
+    "title": "",
+    "originalTitle": "Lifesigns",
+    "developerIds": [
+      "dev-ikuku-1fdfdd76d3d39c15"
+    ],
+    "releaseStatus": "released",
+    "year": 2021,
+    "genres": [],
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1383620/library_600x900_2x.jpg?t=1693762536",
+    "localization": {
+      "uk": "unavailable",
+      "ru": "unavailable"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-67944c94ad231194766c18e1",
+        "accessModel": "purchase",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "available"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "1383620",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-67944c94ad231194766c18e1",
+        "platform": "steam",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/1383620/",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "updatedAt": "2026-12-05",
+    "engine": null,
+    "dates": {
+      "releaseMilestone": {
+        "date": "2021-02-10",
+        "kind": "full_release",
+        "sourceUrl": "https://store.steampowered.com/app/1383620/"
+      }
+    }
+  },
+  {
+    "id": "game-for-ever-melancholia-a4c792d498b1badd",
+    "slug": "for-ever-melancholia",
+    "title": "",
+    "originalTitle": "For Ever Melancholia",
+    "developerIds": [
+      "dev-ikuku-1fdfdd76d3d39c15"
+    ],
+    "releaseStatus": "released",
+    "year": 2024,
+    "genres": [],
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2812800/library_600x900_2x.jpg?t=1709055485",
+    "localization": {
+      "uk": "unavailable",
+      "ru": "unavailable"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-99141cababaf33b4050bfe14",
+        "accessModel": "purchase",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "available"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "2812800",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-99141cababaf33b4050bfe14",
+        "platform": "steam",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/2812800/",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "updatedAt": "2026-12-05",
+    "engine": null,
+    "dates": {
+      "releaseMilestone": {
+        "date": "2024-02-27",
+        "kind": "full_release",
+        "sourceUrl": "https://store.steampowered.com/app/2812800/For_Ever_Melancholia/"
+      }
+    }
+  },
+  {
+    "id": "game-phantoms-68a6602cc8feab89",
+    "slug": "phantoms",
+    "title": "",
+    "originalTitle": "Phantoms",
+    "developerIds": [
+      "dev-ikuku-1fdfdd76d3d39c15"
+    ],
+    "releaseStatus": "released",
+    "year": 2025,
+    "genres": [],
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3393580/56a358245b6a4a7669e19014602e5636e15720df/library_600x900_2x.jpg?t=1744113179",
+    "localization": {
+      "uk": "unavailable",
+      "ru": "unavailable"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-39b74118458255a1c55dbcae",
+        "accessModel": "purchase",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "available"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "3393580",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-39b74118458255a1c55dbcae",
+        "platform": "steam",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/3393580/",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "updatedAt": "2026-12-05",
+    "engine": null,
+    "dates": {
+      "releaseMilestone": {
+        "date": "2025-04-08",
+        "kind": "full_release"
+      }
+    }
+  },
+  {
+    "id": "game-sand-story-1f4eb384413c81dc",
+    "slug": "sand-story",
+    "title": "",
+    "originalTitle": "Sand Story",
+    "developerIds": [
+      "dev-meowgical-games-ff821124bfd610f5"
+    ],
+    "releaseStatus": "released",
+    "genres": [],
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1749420/library_600x900_2x.jpg?t=1705672149",
+    "localization": {
+      "uk": "available",
+      "ru": "available"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-4bde7dcdba7b9ef101287d24",
+        "accessModel": "purchase",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "available"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "1749420",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-4bde7dcdba7b9ef101287d24",
+        "platform": "steam",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/1749420/",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "updatedAt": "2026-12-05",
+    "dates": {
+      "releaseMilestone": {
+        "date": "2021-10-27",
+        "kind": "full_release",
+        "sourceUrl": "https://store.steampowered.com/app/1749420/"
+      }
+    },
+    "year": 2021
+  },
+  {
+    "id": "game-office-love-affair-c8a163e28d8ae2ca",
+    "slug": "office-love-affair",
+    "title": "",
+    "originalTitle": "Office Love Affair",
+    "developerIds": [
+      "dev-milk-poison-b25b7bc1175abf8f"
+    ],
+    "releaseStatus": "released",
+    "genres": [],
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1597430/library_600x900_2x.jpg?t=1755566678",
+    "localization": {
+      "uk": "not_collected",
+      "ru": "available"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-0c015263220757bfa632f172",
+        "accessModel": "purchase",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "available"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "1597430",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-0c015263220757bfa632f172",
+        "platform": "steam",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/1597430/",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "updatedAt": "2026-12-05",
+    "dates": {
+      "releaseMilestone": {
+        "date": "2021-06-17",
+        "kind": "full_release",
+        "sourceUrl": "https://store.steampowered.com/app/1597430/"
+      }
+    },
+    "year": 2021
+  },
+  {
+    "id": "game-milf-city-8b0d57aff86f0893",
+    "slug": "milf-city",
+    "title": "",
+    "originalTitle": "Milf City",
+    "developerIds": [
+      "dev-milk-poison-b25b7bc1175abf8f"
+    ],
+    "releaseStatus": "released",
+    "genres": [],
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1706820/library_600x900_2x.jpg?t=1727857236",
+    "localization": {
+      "uk": "available",
+      "ru": "available"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-2710108661765ce3466e64c8",
+        "accessModel": "purchase",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "available"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "1706820",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-2710108661765ce3466e64c8",
+        "platform": "steam",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/1706820/",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "updatedAt": "2026-12-05",
+    "dates": {
+      "releaseMilestone": {
+        "date": "2021-10-04",
+        "kind": "full_release",
+        "sourceUrl": "https://store.steampowered.com/app/1706820/"
+      }
+    },
+    "year": 2021
+  },
+  {
+    "id": "game-milf-hunter-50663ac809db3081",
+    "slug": "milf-hunter",
+    "title": "",
+    "originalTitle": "MILF HUNTER",
+    "developerIds": [
+      "dev-milk-poison-b25b7bc1175abf8f"
+    ],
+    "releaseStatus": "released",
+    "genres": [],
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1854970/library_600x900_2x.jpg?t=1727857272",
+    "localization": {
+      "uk": "available",
+      "ru": "available"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-ab9ecbcaa244c2916c99e9c1",
+        "accessModel": "purchase",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "available"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "1854970",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-ab9ecbcaa244c2916c99e9c1",
+        "platform": "steam",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/1854970/",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "updatedAt": "2026-12-05",
+    "dates": {
+      "releaseMilestone": {
+        "date": "2022-04-01",
+        "kind": "full_release",
+        "sourceUrl": "https://store.steampowered.com/app/1854970/"
+      }
+    },
+    "year": 2022
+  },
+  {
+    "id": "game-animal-wish-d6f71fece5e514bf",
+    "slug": "animal-wish",
+    "title": "",
+    "originalTitle": "Animal Wish",
+    "developerIds": [
+      "dev-milk-poison-b25b7bc1175abf8f"
+    ],
+    "releaseStatus": "released",
+    "genres": [],
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2056970/library_600x900_2x.jpg?t=1727857309",
+    "localization": {
+      "uk": "available",
+      "ru": "available"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-38416ebfd643874f9b2b7d57",
+        "accessModel": "purchase",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "available"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "2056970",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-38416ebfd643874f9b2b7d57",
+        "platform": "steam",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/2056970/",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "updatedAt": "2026-12-05",
+    "engine": null,
+    "dates": {
+      "releaseMilestone": {
+        "date": "2022-09-09",
+        "kind": "full_release",
+        "sourceUrl": "https://store.steampowered.com/app/2056970/"
+      }
+    },
+    "year": 2022
+  },
+  {
+    "id": "game-yokais-wish-aa58e89fd4b20a52",
+    "slug": "yokais-wish",
+    "title": "",
+    "originalTitle": "Yokai's Wish",
+    "developerIds": [
+      "dev-milk-poison-b25b7bc1175abf8f"
+    ],
+    "releaseStatus": "released",
+    "genres": [],
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2151700/library_600x900_2x.jpg?t=1727857384",
+    "localization": {
+      "uk": "available",
+      "ru": "available"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-05419e12627eac196455df07",
+        "accessModel": "purchase",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "available"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "2151700",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-05419e12627eac196455df07",
+        "platform": "steam",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/2151700/",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "updatedAt": "2026-12-05",
+    "dates": {
+      "releaseMilestone": {
+        "date": "2022-12-08",
+        "kind": "full_release",
+        "sourceUrl": "https://store.steampowered.com/app/2151700/"
+      }
+    },
+    "year": 2022
+  },
+  {
+    "id": "game-sister-wish-cf8a45a619236197",
+    "slug": "sister-wish",
+    "title": "",
+    "originalTitle": "Sister Wish",
+    "developerIds": [
+      "dev-milk-poison-b25b7bc1175abf8f"
+    ],
+    "releaseStatus": "released",
+    "genres": [],
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2251510/library_600x900_2x.jpg?t=1727857402",
+    "localization": {
+      "uk": "available",
+      "ru": "available"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-04374c8c63043146e39b47f2",
+        "accessModel": "purchase",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "available"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "2251510",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-04374c8c63043146e39b47f2",
+        "platform": "steam",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/2251510/",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "updatedAt": "2026-12-05",
+    "dates": {
+      "releaseMilestone": {
+        "date": "2023-03-02",
+        "kind": "full_release",
+        "sourceUrl": "https://store.steampowered.com/app/2251510/"
+      }
+    },
+    "year": 2023
+  },
+  {
+    "id": "game-isekai-hero-86790cccaa1fcc71",
+    "slug": "isekai-hero",
+    "title": "",
+    "originalTitle": "Isekai Hero",
+    "developerIds": [
+      "dev-milk-poison-b25b7bc1175abf8f"
+    ],
+    "releaseStatus": "released",
+    "genres": [],
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2587950/library_600x900_2x.jpg?t=1732868907",
+    "localization": {
+      "uk": "available",
+      "ru": "available"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-adbae84be9e05c95e57ca131",
+        "accessModel": "purchase",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "available"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "2587950",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-adbae84be9e05c95e57ca131",
+        "platform": "steam",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/2587950/",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "updatedAt": "2026-12-05",
+    "dates": {
+      "releaseMilestone": {
+        "date": "2024-04-26",
+        "kind": "full_release",
+        "sourceUrl": "https://store.steampowered.com/app/2587950/"
+      }
+    },
+    "year": 2024
+  },
+  {
+    "id": "game-hentai-shinobi-d1fdf8c9a37d3166",
+    "slug": "hentai-shinobi",
+    "title": "",
+    "originalTitle": "Hentai Shinobi",
+    "developerIds": [
+      "dev-milk-poison-b25b7bc1175abf8f"
+    ],
+    "releaseStatus": "released",
+    "genres": [],
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4186830/d4a9d5c27d08f58de5a4e96f58e90e9e15ff2e7a/library_capsule_2x.jpg?t=1769191602",
+    "localization": {
+      "uk": "available",
+      "ru": "available"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-95374ac76f45599fab3e7873",
+        "accessModel": "purchase",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "available"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "4186830",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-95374ac76f45599fab3e7873",
+        "platform": "steam",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/4186830/",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "updatedAt": "2026-12-05",
+    "dates": {
+      "releaseMilestone": {
+        "date": "2026-01-23",
+        "kind": "full_release",
+        "sourceUrl": "https://store.steampowered.com/app/4186830/"
+      }
+    },
+    "year": 2026
+  },
+  {
+    "id": "game-hentai-cowgirl-a7906a61e6d0484c",
+    "slug": "hentai-cowgirl",
+    "title": "",
+    "originalTitle": "Hentai Cowgirl",
+    "developerIds": [
+      "dev-milk-poison-b25b7bc1175abf8f"
+    ],
+    "releaseStatus": "released",
+    "genres": [],
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4188100/e78dbc15bacdb152abf70717405c7993b1fe0282/library_capsule_2x.jpg?t=1769798015",
+    "localization": {
+      "uk": "available",
+      "ru": "available"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-bd11529799a691dfe4652f62",
+        "accessModel": "purchase",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "available"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "4188100",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-bd11529799a691dfe4652f62",
+        "platform": "steam",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/4188100/",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "updatedAt": "2026-12-05",
+    "dates": {
+      "releaseMilestone": {
+        "date": "2026-01-30",
+        "kind": "full_release",
+        "sourceUrl": "https://store.steampowered.com/app/4188100/"
+      }
+    },
+    "year": 2026
+  },
+  {
+    "id": "game-hentai-barmaid-b028b0b5b4089f62",
+    "slug": "hentai-barmaid",
+    "title": "",
+    "originalTitle": "Hentai Barmaid",
+    "developerIds": [
+      "dev-milk-poison-b25b7bc1175abf8f"
+    ],
+    "releaseStatus": "released",
+    "genres": [],
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4188460/58082fb03dd2d7f0db33bcb75291c944c8a05b98/library_capsule_2x.jpg?t=1768673924",
+    "localization": {
+      "uk": "available",
+      "ru": "available"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-fc352b7888fb954a586d614b",
+        "accessModel": "purchase",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "available"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "4188460",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-fc352b7888fb954a586d614b",
+        "platform": "steam",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/4188460/",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "updatedAt": "2026-12-05",
+    "dates": {
+      "releaseMilestone": {
+        "date": "2026-01-16",
+        "kind": "full_release",
+        "sourceUrl": "https://store.steampowered.com/app/4188460/"
+      }
+    },
+    "year": 2026
+  },
+  {
+    "id": "game-hentai-pop-star-966435f5d1dc4ec3",
+    "slug": "hentai-pop-star",
+    "title": "",
+    "originalTitle": "Hentai Pop Star",
+    "developerIds": [
+      "dev-milk-poison-b25b7bc1175abf8f"
+    ],
+    "releaseStatus": "released",
+    "genres": [],
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4219490/5e65297625aa63279e587afd75ebbb352f9ee3e6/library_capsule_2x.jpg?t=1770473161",
+    "localization": {
+      "uk": "available",
+      "ru": "available"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-83cb3454c9f675e40e40d653",
+        "accessModel": "purchase",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "available"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "4219490",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-83cb3454c9f675e40e40d653",
+        "platform": "steam",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/4219490/",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "updatedAt": "2026-12-05",
+    "dates": {
+      "releaseMilestone": {
+        "date": "2026-02-07",
+        "kind": "full_release",
+        "sourceUrl": "https://store.steampowered.com/app/4219490/"
+      }
+    },
+    "year": 2026
+  },
+  {
+    "id": "game-hentai-spacegirl-ab8f443e0722b3d1",
+    "slug": "hentai-spacegirl",
+    "title": "",
+    "originalTitle": "Hentai Spacegirl",
+    "developerIds": [
+      "dev-milk-poison-b25b7bc1175abf8f"
+    ],
+    "releaseStatus": "released",
+    "genres": [],
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4220470/cb3e1bbd4f5a6a05b12094af29ecc51ac9d30241/library_capsule_2x.jpg?t=1771062167",
+    "localization": {
+      "uk": "available",
+      "ru": "available"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-bd9ddbdd79183002e6659ca7",
+        "accessModel": "purchase",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "available"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "4220470",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-bd9ddbdd79183002e6659ca7",
+        "platform": "steam",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/4220470/",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "updatedAt": "2026-12-05",
+    "dates": {
+      "releaseMilestone": {
+        "date": "2026-02-14",
+        "kind": "full_release",
+        "sourceUrl": "https://store.steampowered.com/app/4220470/"
+      }
+    },
+    "year": 2026
+  },
+  {
+    "id": "game-hentai-archer-be658618ab9256b9",
+    "slug": "hentai-archer",
+    "title": "",
+    "originalTitle": "Hentai Archer",
+    "developerIds": [
+      "dev-milk-poison-b25b7bc1175abf8f"
+    ],
+    "releaseStatus": "released",
+    "genres": [],
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4220540/f6ffb782a05bb69ce1f2dedf7b5d4c870fe34654/library_capsule_2x.jpg?t=1771691961",
+    "localization": {
+      "uk": "available",
+      "ru": "available"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-4c9c6062bef0fe4832f3823e",
+        "accessModel": "purchase",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "available"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "4220540",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-4c9c6062bef0fe4832f3823e",
+        "platform": "steam",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/4220540/",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "updatedAt": "2026-12-05",
+    "dates": {
+      "releaseMilestone": {
+        "date": "2026-02-21",
+        "kind": "full_release",
+        "sourceUrl": "https://store.steampowered.com/app/4220540/"
+      }
+    },
+    "year": 2026
+  },
+  {
+    "id": "game-virtual-girlfriend-25dbb009421347d3",
+    "slug": "virtual-girlfriend",
+    "title": "",
+    "originalTitle": "Virtual Girlfriend",
+    "developerIds": [
+      "dev-soergamestudio-f8d2a9184c4de64d"
+    ],
+    "releaseStatus": "released",
+    "year": 2025,
+    "genres": [],
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3710450/a051b2598a21daf93a25323fed17d0a018f97c4b/library_capsule_2x.jpg?t=1771268680",
+    "localization": {
+      "uk": "available",
+      "ru": "unavailable"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-aff809196d4dd4284269c7db",
+        "accessModel": "unknown",
+        "regions": {
+          "ru": {
+            "access": "unavailable",
+            "purchase": "unavailable"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "3710450",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-aff809196d4dd4284269c7db",
+        "platform": "steam",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/3710450/",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "updatedAt": "2026-12-05",
+    "engine": null,
+    "dates": {
+      "releaseMilestone": {
+        "date": "2025-07-30",
+        "kind": "full_release",
+        "sourceUrl": "https://store.steampowered.com/app/3710450/Virtual_Girlfriend"
+      }
+    }
+  },
+  {
+    "id": "game-lustful-beauties-forbidden-pleasures-03a50720370b30e3",
+    "slug": "lustful-beauties-forbidden-pleasures",
+    "title": "",
+    "originalTitle": "Lustful Beauties: Forbidden Pleasures",
+    "developerIds": [
+      "dev-spacepine-development-215048ab57960974"
+    ],
+    "releaseStatus": "released",
+    "year": 2026,
+    "genres": [],
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4596020/21fc67439fd638cfff11cad2971175513c9c8042/library_capsule_2x.jpg?t=1794496740",
+    "localization": {
+      "uk": "available",
+      "ru": "available"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-777113af56b1644c6830f852",
+        "accessModel": "purchase",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "available"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "4596020",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-777113af56b1644c6830f852",
+        "platform": "steam",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/4596020/",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "updatedAt": "2026-12-05",
+    "engine": null,
+    "dates": {
+      "releaseMilestone": {
+        "date": "2026-11-12",
+        "kind": "full_release"
+      }
+    }
+  },
+  {
+    "id": "game-desktop-companion-alt-girl-1753fe7a3fb36f59",
+    "slug": "desktop-companion-alt-girl",
+    "title": "",
+    "originalTitle": "Desktop Companion: Alt Girl",
+    "developerIds": [
+      "dev-spacepine-development-215048ab57960974"
+    ],
+    "releaseStatus": "released",
+    "year": 2026,
+    "genres": [],
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4977520/b656601e4fd106f9563141b2812066a03b9d2102/library_capsule_2x.jpg?t=1794496778",
+    "localization": {
+      "uk": "available",
+      "ru": "available"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-aaf3fecd3b538c40b92493d9",
+        "accessModel": "purchase",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "available"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "4977520",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-aaf3fecd3b538c40b92493d9",
+        "platform": "steam",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/4977520/",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-21",
+    "updatedAt": "2026-12-05",
+    "engine": null,
+    "dates": {
+      "releaseMilestone": {
+        "date": "2026",
+        "kind": "full_release"
+      }
+    }
+  },
+  {
+    "id": "game-the-last-barbarian-rebirth-f591746094c76992",
+    "slug": "the-last-barbarian-rebirth",
+    "title": "",
+    "originalTitle": "The Last Barbarian Rebirth",
+    "developerIds": [
+      "dev-viktor-black-223e45452a39d35f"
+    ],
+    "releaseStatus": "in_development",
+    "engine": "Unreal Engine",
+    "year": null,
+    "dates": {
+      "firstKnown": {
+        "date": "2024-10-29",
+        "kind": "announcement",
+        "sourceUrl": "https://f95zone.to/threads/the-last-barbarian-v0-9-39-viktor-black.14637/post-15224143"
+      },
+      "lastActivity": {
+        "date": "2026-11-22",
+        "kind": "game_update",
+        "sourceUrl": "https://www.patreon.com/thelastbarbarian/posts/tlb-r-0-7-2-1-175641852?utm_medium=clipboard_copy&utm_source=copyLink&utm_campaign=postshare_fan&utm_content=web_share"
+      }
+    },
+    "genres": [],
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1602920/library_600x900_2x.jpg?t=1633012409",
+    "localization": {
+      "uk": "unavailable",
+      "ru": "available"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-6d9a5cde-d49c-47ed-b472-15e774988fee",
+        "accessModel": "unknown",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "not_collected"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "1602920",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-6d9a5cde-d49c-47ed-b472-15e774988fee",
+        "platform": "steam",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/1602920/The_Last_Barbarian/",
+        "public": true
+      },
+      {
+        "id": "link-a70b2546-fd38-41be-96b4-988363c63a3d",
+        "platform": "patreon",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Patreon",
+        "url": "https://www.patreon.com/cw/thelastbarbarian",
+        "public": true
+      },
+      {
+        "id": "link-fe262762-712c-4c7a-8f34-e344cb318391",
+        "platform": "discord",
+        "roles": [
+          "community"
+        ],
+        "label": "Discord",
+        "url": "https://discord.com/invite/fdHGEyA",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-22",
+    "updatedAt": "2026-12-06"
+  },
+  {
+    "id": "game-manuscript-another-way-a4e00f485a50622d",
+    "slug": "manuscript-another-way",
+    "title": "",
+    "originalTitle": "Manuscript: Another Way",
+    "developerIds": [
+      "dev-great-chicken-studio-edca38b47a7de8c4"
+    ],
+    "releaseStatus": "not_collected",
+    "engine": null,
+    "year": 2017,
+    "dates": {
+      "releaseMilestone": {
+        "date": "2017-09-09",
+        "kind": "full_release",
+        "sourceUrl": "https://greatchikenstudio.itch.io/manuscript-another-way/devlog/9572/manuscriptanother-way-v10-final-build"
+      }
+    },
+    "genres": [],
+    "cover": "/covers/Manuscript Another Way.png",
+    "localization": {
+      "uk": "unavailable",
+      "ru": "available"
+    },
+    "regionalAvailability": [],
+    "steam": {
+      "appId": null,
+      "listingStatus": "not_collected"
+    },
+    "links": [
+      {
+        "id": "link-f937d716-32af-4274-8114-0f99114e2248",
+        "platform": "itch",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Itch",
+        "url": "https://greatchikenstudio.itch.io/manuscript-another-way",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-22"
+  },
+  {
+    "id": "game-night-adventure-13599ca892f78632",
+    "slug": "night-adventure",
+    "title": "",
+    "originalTitle": "Night Adventure",
+    "developerIds": [
+      "dev-frazunk-69bfca5458f95be4"
+    ],
+    "releaseStatus": "released",
+    "engine": "Godot",
+    "year": null,
+    "dates": {
+      "lastActivity": {
+        "date": "2024-03-31",
+        "kind": "game_update"
+      }
+    },
+    "genres": [],
+    "cover": "https://img.itch.zone/aW1nLzE1NTQ1NTY5LnBuZw==/original/6122%2Bd.png",
+    "localization": {
+      "uk": "available",
+      "ru": "unavailable"
+    },
+    "regionalAvailability": [],
+    "steam": {
+      "appId": null,
+      "listingStatus": "not_collected"
+    },
+    "links": [
+      {
+        "id": "link-0cdcdf97-5393-4af4-bb6d-25061fea9543",
+        "platform": "itch",
+        "roles": [
+          "distribution"
+        ],
+        "label": "Itch",
+        "url": "https://frazunk.itch.io/night-adventure-uncensored",
+        "public": true
+      },
+      {
+        "id": "link-e8a05742-b1e0-49c4-8a97-7b89dbba234f",
+        "platform": "dlsite",
+        "roles": [
+          "distribution"
+        ],
+        "label": "DLsite",
+        "url": "https://www.dlsite.com/maniax/work/=/product_id/RJ01065643.html",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-24"
+  },
+  {
+    "id": "game-new-life-with-aunt-5ebc4be95dd35fa3",
+    "slug": "new-life-with-aunt",
+    "title": "",
+    "originalTitle": "New Life with Aunt",
+    "developerIds": [
+      "dev-frazunk-69bfca5458f95be4"
+    ],
+    "releaseStatus": "released",
+    "engine": null,
+    "year": 2023,
+    "dates": {
+      "releaseMilestone": {
+        "date": "2023-01-05",
+        "kind": "full_release"
+      }
+    },
+    "genres": [],
+    "cover": "/covers/New Life with Aunt.jpg",
+    "localization": {
+      "uk": "unavailable",
+      "ru": "unavailable"
+    },
+    "regionalAvailability": [],
+    "steam": {
+      "appId": null,
+      "listingStatus": "not_collected"
+    },
+    "links": [
+      {
+        "id": "link-7aa591a3-0e82-4919-993e-47f9a120747f",
+        "platform": "dlsite",
+        "roles": [
+          "distribution"
+        ],
+        "label": "DLsite",
+        "url": "https://www.dlsite.com/maniax/work/=/product_id/RJ01011132.html",
+        "public": true
+      }
+    ],
+    "createdAt": "2026-11-24",
+    "updatedAt": "2026-11-25"
+  }
+]

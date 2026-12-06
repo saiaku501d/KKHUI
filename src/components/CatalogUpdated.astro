@@ -1,0 +1,25 @@
+---
+import { catalogDate, formatCatalogDate } from '../lib/catalog-updated';
+interface Props {
+  updatedAt?: string | null;
+  createdAt?: string | null;
+  compact?: boolean;
+  showUnknown?: boolean;
+}
+const { updatedAt, createdAt, compact = false, showUnknown = false } = Astro.props;
+const stamp = catalogDate({ updatedAt, createdAt });
+const label = stamp?.kind === 'updated' ? 'Запис оновлено' : 'Додано до каталогу';
+---
+{stamp ? (
+  <span class:list={['catalog-updated', { compact }]} title={`${label}: ${formatCatalogDate(stamp.date)}. Це дата зміни запису в каталозі, не оновлення гри.`}>
+    <span aria-hidden="true">↻</span>
+    {compact ? <time datetime={stamp.date}>{formatCatalogDate(stamp.date)}</time> : <>{label}: <time datetime={stamp.date}>{formatCatalogDate(stamp.date)}</time></>}
+  </span>
+) : showUnknown ? (
+  <span class:list={['catalog-updated', { compact }]}>Дата редагування запису не зафіксована</span>
+) : null}
+<style>
+  .catalog-updated { display:inline-flex; flex-wrap:wrap; align-items:center; gap:5px; color:#9faec4; font-size:.78rem; line-height:1.4; }
+  .catalog-updated.compact { font-size:.67rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+  time { color:inherit; }
+</style>

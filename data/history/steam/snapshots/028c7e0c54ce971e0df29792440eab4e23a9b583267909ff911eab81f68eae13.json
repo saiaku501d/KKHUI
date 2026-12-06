@@ -1,0 +1,23 @@
+{
+  "sha256": "028c7e0c54ce971e0df29792440eab4e23a9b583267909ff911eab81f68eae13",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-raid-496c17c2efdb8f93",
+    "appId": "1239470",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "Raid",
+      "developers": [
+        "Ikuku"
+      ],
+      "supportedLanguagesRaw": "English, Ukrainian",
+      "isFree": false,
+      "releaseDate": "Jun 24, 2020",
+      "comingSoon": false
+    }
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "mappings": [
+    {
+      "steamTagId": 19,
+      "tagId": "action",
+      "visible": true
+    },
+    {
+      "steamTagId": 21,
+      "tagId": "adventure",
+      "visible": true
+    },
+    {
+      "steamTagId": 492,
+      "tagId": "indie",
+      "visible": false
+    },
+    {
+      "steamTagId": 597,
+      "tagId": "casual",
+      "visible": true
+    },
+    {
+      "steamTagId": 1654,
+      "tagId": "rest",
+      "visible": false
+    },
+    {
+      "steamTagId": 1664,
+      "tagId": "puzzle",
+      "visible": true
+    },
+    {
+      "steamTagId": 1665,
+      "tagId": "match3",
+      "visible": false
+    },
+    {
+      "steamTagId": 1742,
+      "tagId": "story-rich",
+      "visible": true
+    },
+    {
+      "steamTagId": 3799,
+      "tagId": "visual-novel",
+      "visible": true
+    },
+    {
+      "steamTagId": 3834,
+      "tagId": "exploration",
+      "visible": false
+    },
+    {
+      "steamTagId": 3871,
+      "tagId": "2d",
+      "visible": true
+    },
+    {
+      "steamTagId": 4085,
+      "tagId": "tag-40310db2-94aa-405b-92b9-670a7e4c151c",
+      "visible": false
+    },
+    {
+      "steamTagId": 4166,
+      "tagId": "atmospheric",
+      "visible": true
+    },
+    {
+      "steamTagId": 4175,
+      "tagId": "real",
+      "visible": false
+    },
+    {
+      "steamTagId": 4182,
+      "tagId": "singleplayer",
+      "visible": false
+    },
+    {
+      "steamTagId": 4726,
+      "tagId": "kawaii",
+      "visible": false
+    },
+    {
+      "steamTagId": 4947,
+      "tagId": "romance",
+      "visible": true
+    },
+    {
+      "steamTagId": 5608,
+      "tagId": "emot",
+      "visible": false
+    },
+    {
+      "steamTagId": 6650,
+      "tagId": "nudity",
+      "visible": false
+    },
+    {
+      "steamTagId": 7250,
+      "tagId": "linear",
+      "visible": true
+    },
+    {
+      "steamTagId": 9130,
+      "tagId": "hentai",
+      "visible": false
+    },
+    {
+      "steamTagId": 9551,
+      "tagId": "dating-sim",
+      "visible": true
+    },
+    {
+      "steamTagId": 12095,
+      "tagId": "12095",
+      "visible": false
+    },
+    {
+      "steamTagId": 44868,
+      "tagId": "lgbtq",
+      "visible": true
+    }
+  ],
+  "reviewHistory": [
+    {
+      "steamTagId": 4182,
+      "name": "Однокористувацька гра",
+      "status": "rejected",
+      "note": "Майже всі ігри в каталозі однокористувацькі.",
+      "at": "2026-11-23T11:51:22.963Z"
+    },
+    {
+      "steamTagId": 4726,
+      "name": "Миловидно",
+      "status": "rejected",
+      "note": "Мало користі для навігації каталогом.",
+      "at": "2026-11-23T11:51:22.963Z"
+    },
+    {
+      "steamTagId": 1654,
+      "name": "Відпочинок",
+      "status": "rejected",
+      "note": "Мало користі для навігації каталогом.",
+      "at": "2026-11-23T11:51:22.963Z"
+    },
+    {
+      "steamTagId": 492,
+      "name": "Інді",
+      "status": "rejected",
+      "note": "Теґ мало допомагає розрізняти ігри в каталозі.",
+      "at": "2026-11-23T11:51:22.963Z"
+    },
+    {
+      "steamTagId": 12095,
+      "name": "Сексуальний вміст",
+      "status": "deferred",
+      "note": "Потребує окремого рішення щодо градації вмісту.",
+      "at": "2026-11-23T11:51:22.963Z"
+    },
+    {
+      "steamTagId": 6650,
+      "name": "Оголеність",
+      "status": "deferred",
+      "note": "Потребує окремого рішення щодо градації вмісту.",
+      "at": "2026-11-23T11:51:22.963Z"
+    },
+    {
+      "steamTagId": 4085,
+      "name": "Аніме",
+      "status": "deferred",
+      "note": "Потрібно визначити роль у каталозі.",
+      "at": "2026-11-23T11:51:22.963Z"
+    },
+    {
+      "steamTagId": 9130,
+      "name": "Хентай",
+      "status": "deferred",
+      "note": "Потрібно визначити роль у каталозі.",
+      "at": "2026-11-23T11:51:22.963Z"
+    }
+  ]
+}

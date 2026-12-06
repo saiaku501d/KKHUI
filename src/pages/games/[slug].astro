@@ -1,0 +1,183 @@
+---
+import GameTagChips from '../../components/GameTagChips.astro';
+import DescriptionTabs from '../../components/DescriptionTabs.astro';
+import catalogDescriptions from '../../data/game-descriptions.json';
+import steamDescriptions from '../../../data/external/steam-descriptions.json';
+import games from '../../data/games.json';
+import developers from '../../data/developers.json';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GameCover from '../../components/GameCover.astro';
+import DeveloperCard from '../../components/DeveloperCard.astro';
+import GameContributorCards from '../../components/GameContributorCards.astro';
+import WarningStatements from '../../components/WarningStatements.astro';
+import EvidenceList from '../../components/EvidenceList.astro';
+import GameInfoSidebar from '../../components/GameInfoSidebar.astro';
+import PageSidebar from '../../components/PageSidebar.astro';
+import PageToolbar from '../../components/PageToolbar.astro';
+import { releaseLabels } from '../../lib/labels';
+import { getGameTitles } from '../../lib/game-titles';
+import { getEngineBadge } from '../../lib/game-engines';
+import type { GameDates } from '../../lib/game-dates';
+import { catalogWarnings } from '../../lib/catalog-warnings';
+import { getUkrainianLocalization, severityLabels } from '../../lib/warning-scores';
+import { publicSourceDescriptions } from '../../../scripts/source-descriptions.mjs';
+
+export function getStaticPaths() {
+  return games.map(game => ({ params: { slug: game.slug }, props: { game } }));
+}
+
+interface Props { game: (typeof games)[number]; }
+const { game } = Astro.props;
+
+// Не вводимо нових обов'язкових полів: старі записи залишаються сумісними.
+const extended = game as typeof game & {
+  dates?: GameDates | null;
+  description?: string | null;
+  engine?: string | null;
+  createdAt?: string;
+  updatedAt?: string;
+};
+const titles = getGameTitles(game);
+const engine = getEngineBadge(extended.engine);
+const rating = catalogWarnings.byGame.get(game.id);
+const ukrainian = getUkrainianLocalization(game.localization.uk, rating);
+const severity = rating?.severity ?? null;
+const releaseStatus = releaseLabels[game.releaseStatus] ?? 'Статус не встановлено';
+const descriptions: Record<string, string> = catalogDescriptions;
+const catalogDescription = Object.hasOwn(descriptions, game.id)
+  ? descriptions[game.id] : extended.description ?? undefined;
+const storeEntries: Record<string, {appId: number; language: string; shortDescription?: string}> = steamDescriptions.entries;
+const storeDescription = Object.hasOwn(storeEntries, game.id) ? storeEntries[game.id] : undefined;
+const steamDescription: {appId: number; language: 'uk' | 'en'; text: string} | undefined = storeDescription?.shortDescription?.trim()
+  && storeDescription.appId === Number(game.steam?.appId)
+  && (storeDescription.language === 'uk' || storeDescription.language === 'en')
+  ? {appId: storeDescription.appId, language: storeDescription.language, text: storeDescription.shortDescription}
+  : undefined;
+const developersById = new Map(developers.map(item => [item.id, item]));
+const gameDevelopers = (game.developerIds as string[]).map(id => ({
+  id,
+  developer: developersById.get(id),
+}));
+
+// Рік поруч із назвою — лише для повного релізу, а не для анонсу / версії 1.0.
+const fullMilestone = extended.dates?.releaseMilestone;
+const releaseYear = fullMilestone?.kind === 'full_release'
+  ? fullMilestone.date.slice(0, 4)
+  : (game.releaseStatus === 'released' && game.year != null ? String(game.year) : null);
+---
+
+<BaseLayout title={`${titles.primary} — Каталог українських ігор`}>
+  <main class="game-page">
+    <PageToolbar kind="game" id={game.id} updatedAt={extended.updatedAt} createdAt={extended.createdAt} />
+
+    <div class="page-columns">
+      <article class="main-column">
+        <header class="hero">
+          <div class="poster-column">
+            <div class="poster">
+              <GameCover title={titles.primary} cover={game.cover} priority />
+              <span class="poster-status">{releaseStatus}</span>
+              {engine && <span class="poster-engine" data-tone={engine.tone} title={`Рушій: ${engine.label}`}>{engine.label}</span>}
+              {severity && (
+                <a class="poster-warning" data-severity={severity} href="#statements-details" aria-label={`${severityLabels[severity]}: перейти до подробиць`} title={severityLabels[severity]}>!</a>
+              )}
+            </div>
+          </div>
+
+          <div class="intro-column">
+            <div class="title-row">
+              <div class="names">
+                <h1>
+                  {titles.primary}
+                  {releaseYear && <span class="release-year"> ({releaseYear})</span>}
+                </h1>
+                {titles.secondary && <p class="original-title">{titles.secondary}</p>}
+              </div>
+              <div class="rating-placeholder" aria-label="Оцінки ще не зібрано">
+                <span class="rating-symbol" aria-hidden="true">☆</span>
+                <span><strong>Оцінки</strong><small>Ще не зібрано</small></span>
+              </div>
+            </div>
+
+
+            <GameTagChips gameId={game.id} genres={game.genres} />
+
+            <DescriptionTabs subject="game" catalog={catalogDescription} steam={steamDescription} sources={publicSourceDescriptions(game)} />
+          </div>
+        </header>
+
+        <section class="content-section" id="game-developers">
+          <div class="section-heading">
+            <h2>Розробники</h2>
+            <span class="count">{gameDevelopers.length}</span>
+          </div>
+          {gameDevelopers.length > 0 ? (
+            <div class="developer-grid">
+              {gameDevelopers.map(item => item.developer ? (
+                <DeveloperCard developer={item.developer} />
+              ) : (
+                <div class="missing-developer">Розробник із ID {item.id} не знайдений.</div>
+              ))}
+            </div>
+          ) : (
+            <p class="muted">Основних розробників ще не зазначено.</p>
+          )}
+        </section>
+
+        <GameContributorCards gameId={game.id} />
+        <WarningStatements mode="details" rating={rating} />
+        <EvidenceList gameId={game.id} />
+      </article>
+
+      <PageSidebar links={game.links} linksTitle="Ресурси гри">
+        <GameInfoSidebar
+          slot="before"
+          dates={extended.dates}
+          releaseStatus={game.releaseStatus}
+          year={game.year}
+          ukStatus={ukrainian.status}
+        />
+      </PageSidebar>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  :global(body){margin:0;background:#111318;color:#f1f3f8;font-family:system-ui,sans-serif}
+  :global(a){color:#aec4ff}
+  .game-page{width:100%;max-width:1420px;box-sizing:border-box;min-width:0;margin:0 auto;padding:14px 24px 40px}
+  .page-columns{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start;min-width:0}
+  .main-column{display:flex;flex-direction:column;gap:16px;min-width:0}
+  .hero{display:grid;grid-template-columns:220px minmax(0,1fr);align-items:start;gap:22px;min-width:0}
+  .poster-column,.intro-column{min-width:0}
+  .poster{position:relative;aspect-ratio:2/3;border:1px solid #364052;border-radius:12px;background:#282d39;overflow:hidden;isolation:isolate}
+  .poster::after{content:'';position:absolute;inset:0;background:linear-gradient(#08101d85,transparent 24%,transparent 68%,#08101d8c);pointer-events:none}
+  .poster-status,.poster-engine{position:absolute;z-index:1;left:10px;max-width:calc(100% - 55px);color:#f1f5fd;border-radius:6px;padding:6px 9px;font-size:.72rem;font-weight:750;line-height:1.25;background:#263e5c;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+  .poster-status{top:10px}
+  .poster-engine{bottom:10px;background:#5d3978}
+  .poster-warning{position:absolute;z-index:2;top:10px;right:10px;display:grid;place-items:center;width:32px;height:32px;background:#93611b;border-radius:7px;text-decoration:none;font-weight:900;color:white}
+  .poster-warning[data-severity="critical"]{background:#a73e4c}
+  .title-row{display:flex;justify-content:space-between;align-items:start;gap:14px;min-width:0}
+  .names{min-width:0;flex:1}
+  h1{font-size:clamp(1.55rem,2.8vw,2.5rem);line-height:1.15;letter-spacing:-.025em;overflow-wrap:anywhere;margin:0}
+  .release-year{font-size:.72em;font-weight:500;color:#aebbd0;white-space:nowrap;letter-spacing:normal}
+  .original-title{margin:8px 0 0;color:#a7b4c8;font-size:.92rem;overflow-wrap:anywhere}
+  .rating-placeholder{display:flex;align-items:center;gap:8px;flex:0 0 122px;padding:8px;background:#1b202a;border:1px solid #354052;border-radius:9px;min-width:0}
+  .rating-placeholder strong,.rating-placeholder small{display:block;font-size:.71rem}
+  .rating-placeholder small{margin-top:3px;color:#a2aec2;font-size:.65rem}
+  .rating-symbol{font-size:1.4rem;line-height:1;color:#ccb26a}
+  .tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:15px;min-width:0}
+  .tag-row span{font-size:.72rem;line-height:1.3;border:1px solid #384559;border-radius:6px;padding:5px 9px;min-width:0;max-width:100%;overflow-wrap:anywhere}
+  .genre-chip{background:#2d394b;color:#e0e8f5}
+  .tag-chip{background:#242b3a;color:#b8cbef}
+  .muted{font-size:.86rem;line-height:1.55;color:#a0adbf}
+  .content-section{border:1px solid #303948;border-radius:12px;background:#1b2029;padding:16px;min-width:0}
+  .section-heading{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+  .section-heading h2{font-size:1.13rem;margin:0}
+  .count{font-size:.74rem;border-radius:99px;padding:3px 7px;background:#303948;color:#bfcbdd}
+  .developer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:11px;min-width:0}
+  .missing-developer{padding:15px;border:1px solid #384455;border-radius:9px;color:#b5bfd0;overflow-wrap:anywhere}
+  @media(max-width:1120px){.page-columns{grid-template-columns:minmax(0,1fr) 292px;gap:20px}.hero{grid-template-columns:185px minmax(0,1fr);gap:20px}.rating-placeholder{flex-basis:100px}}
+  @media(max-width:930px){.page-columns{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:220px minmax(0,1fr)}.rating-placeholder{flex-basis:122px}}
+  @media(max-width:670px){.game-page{padding:12px 14px 32px}.hero{grid-template-columns:1fr;gap:18px}.poster-column{width:min(100%,260px)}.title-row{flex-wrap:wrap}.rating-placeholder{flex-basis:auto}.developer-grid{grid-template-columns:minmax(0,1fr)}}
+</style>

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-22T12:19:39.528Z",
+  "entries": [
+    {
+      "gameId": "game-ambers-breeding-quest-89fb125954721ad7",
+      "title": "Amber's Breeding Quest",
+      "pageUrl": "https://honhonmaid.itch.io/amber-quest",
+      "recordFingerprint": "ab3da00c30b65f1281611d32f9e62e8d98cd8b42bb1dc86ef6da943f5e169ad8",
+      "sourceUrl": "https://img.itch.zone/aW1nLzc2MTQzMzgucG5n/original/dDOH2i.png",
+      "metadataKey": "browser:og:image",
+      "status": "ready"
+    },
+    {
+      "gameId": "game-bd99ae9d-a3ed-4b9e-8914-e5950d84d4cd",
+      "title": "The BloodRiver Saga: Retransmitter",
+      "pageUrl": "https://ndferretstudio.itch.io/the-bloodriver-saga-retransmitter",
+      "recordFingerprint": "ae10de94e84386bd63ff70ed25281b8e64827e64686839660587b29663879d43",
+      "sourceUrl": "https://img.itch.zone/aW1nLzk4MDIxMDAucG5n/original/TTNUfX.png",
+      "metadataKey": "browser:og:image",
+      "status": "ready"
+    },
+    {
+      "gameId": "game-beauty-and-the-thug-7153058a1a9d9eff",
+      "title": "Beauty and the Thug",
+      "pageUrl": "https://zegamez.itch.io/beauty-and-the-thug",
+      "recordFingerprint": "fd974da7f84fdf4b78e28a03ab4bbf35cad580f70945f6cee20537e332bf11bb",
+      "sourceUrl": "https://img.itch.zone/aW1nLzIzMjcxNTE2LmpwZw==/original/VSnweD.jpg",
+      "metadataKey": "browser:og:image",
+      "status": "ready"
+    },
+    {
+      "gameId": "game-call-of-beyond-14de4fe8ff0f6956",
+      "title": "Call of Beyond",
+      "pageUrl": "https://call-of-beyond-team.itch.io/call-of-beyond-07",
+      "recordFingerprint": "b30703c66dc7ad745b2de7b2994883c1e5aaefa113cb6f9916fdff895c3d67f0",
+      "sourceUrl": "https://img.itch.zone/aW1nLzE4NjI1NTUzLmpwZw==/original/B9mJyO.jpg",
+      "metadataKey": "browser:og:image",
+      "status": "ready"
+    },
+    {
+      "gameId": "game-good-girl-gone-bad-e51e3e9b27aa90eb",
+      "title": "Good Girl Gone Bad",
+      "pageUrl": "https://eva-kiss.itch.io/good-girl-gone-bad",
+      "recordFingerprint": "3c95c5bb81670c859d7fb39e980ca222b6c20672ab1be52e72e4584ff2f1e31a",
+      "sourceUrl": "https://img.itch.zone/aW1nLzUzMDkxMTYucG5n/original/fBqg%2FD.png",
+      "metadataKey": "browser:og:image",
+      "status": "ready"
+    },
+    {
+      "gameId": "game-high-pressure-2c6751feaf1331af",
+      "title": "High Pressure",
+      "pageUrl": "https://peter-snayde.itch.io/high-pressure",
+      "recordFingerprint": "4722326680e53fc99e89499028182f434dfd3b223641f375800b3a853186c6f5",
+      "sourceUrl": "https://img.itch.zone/aW1nLzgyMTY0OTQuanBn/original/YzT%2FQ6.jpg",
+      "metadataKey": "browser:og:image",
+      "status": "ready"
+    }
+  ]
+}

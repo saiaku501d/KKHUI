@@ -1,0 +1,277 @@
+---
+import evidenceData from "../data/evidence.json";
+import games from "../data/games.json";
+import { matchesSteamApp } from "../lib/warning-scores";
+
+interface Props {
+    gameId: string;
+}
+
+interface EvidenceItem {
+    id: string;
+    gameId: string;
+    field: string;
+    observedValue: string;
+    source: {
+        provider: string;
+        url: string;
+        checkedAt: string;
+        archiveUrl?: string;
+    };
+    publicNote: string;
+
+    linkId?: string;
+
+    verificationMethod?:
+        "official_statement" | "platform_listing" | "manual_check" | "other";
+}
+
+const { gameId } = Astro.props;
+const currentGame = games.find((game) => game.id === gameId);
+
+// Тип вказуємо явно, оскільки evidence.json
+// спочатку може містити порожній масив [].
+const allEvidence: EvidenceItem[] = evidenceData;
+
+const items = allEvidence
+    .filter((item) => item.gameId === gameId)
+    .filter((item) => !item.field.startsWith("localization.") || item.source.provider !== "steam"
+        || matchesSteamApp(item.source.url, currentGame?.steam?.appId))
+    .sort(
+        (a, b) =>
+            Date.parse(b.source.checkedAt) - Date.parse(a.source.checkedAt),
+    );
+
+const fieldLabels: Record<string, string> = {
+    "localization.uk": "Українська локалізація",
+    "localization.ru": "Російська локалізація",
+
+    "regionalAvailability.ru.access": "Доступ до гри з РФ",
+
+    "regionalAvailability.ru.purchase": "Придбання гри з РФ",
+};
+
+const observedLabels: Record<string, string> = {
+    listed: "Мова зазначена у джерелі",
+    not_listed: "Мова не зазначена у джерелі",
+    unknown: "Відомості не визначені",
+};
+
+const regionalObservedLabels: Record<string, Record<string, string>> = {
+    "regionalAvailability.ru.access": {
+        available: "Доступність підтверджена",
+        unavailable: "Недоступність підтверджена",
+        unknown: "Доступність не встановлена",
+    },
+
+    "regionalAvailability.ru.purchase": {
+        available: "Можливість придбання підтверджена",
+        unavailable: "Неможливість придбання підтверджена",
+        unknown: "Можливість придбання не встановлена",
+        not_applicable: "Придбання не застосовується",
+    },
+};
+
+const methodLabels: Record<string, string> = {
+    official_statement: "Офіційне повідомлення",
+    platform_listing: "Відомості майданчика",
+    manual_check: "Ручна перевірка",
+    other: "Інший метод",
+};
+
+function getObservedLabel(item: EvidenceItem) {
+    return (
+        regionalObservedLabels[item.field]?.[item.observedValue] ??
+        observedLabels[item.observedValue] ??
+        item.observedValue
+    );
+}
+
+const providerLabels: Record<string, string> = {
+    steam: "Steam",
+    itch: "itch.io",
+    developer: "Розробник",
+    other: "Інше джерело",
+};
+
+function formatDate(value: string) {
+    return new Date(value).toLocaleDateString("uk-UA", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        timeZone: "UTC",
+    });
+}
+---
+
+{items.length > 0 && (
+    <section class="evidence-section">
+        <h2>Джерела та підтвердження</h2>
+
+        <p class="section-description">
+            Нижче наведено перевірені редактором відомості із зовнішніх джерел.
+            Вони не обов'язково є підставами для застережень.
+        </p>
+
+        <ul class="evidence-list">
+            {items.map((item) => (
+                <li class="evidence-item">
+                    <h3>{fieldLabels[item.field] ?? item.field}</h3>
+
+                    <p class="observed-state">{getObservedLabel(item)}</p>
+
+                    {item.linkId && (
+                        <p class="evidence-scope">
+                            Майданчик:{" "}
+                            {currentGame?.links.find(
+                                (link) => link.id === item.linkId,
+                            )?.label ?? item.linkId}
+                        </p>
+                    )}
+
+                    {item.verificationMethod && (
+                        <p class="evidence-scope">
+                            Метод:{" "}
+                            {methodLabels[item.verificationMethod] ??
+                                item.verificationMethod}
+                        </p>
+                    )}
+
+                    <p class="evidence-description">{item.publicNote}</p>
+
+                    <div class="evidence-meta">
+                        <span>
+                            Джерело:{" "}
+                            {providerLabels[item.source.provider] ??
+                                item.source.provider}
+                        </span>
+
+                        <span>
+                            Перевірено:{" "}
+                            <time datetime={item.source.checkedAt}>
+                                {formatDate(item.source.checkedAt)}
+                            </time>
+                        </span>
+                    </div>
+
+                    <a
+                        class="source-link"
+                        href={item.source.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Переглянути джерело
+                    </a>
+
+                    {item.source.archiveUrl && (
+                        <a
+                            class="source-link archive-link"
+                            href={item.source.archiveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Архівна копія
+                        </a>
+                    )}
+                </li>
+            ))}
+        </ul>
+    </section>
+)}
+
+<style>
+    .evidence-section {
+        margin-top: 24px;
+        padding: 24px;
+        border: 1px solid #303541;
+        border-radius: 10px;
+        background: #1c2029;
+    }
+
+    h2 {
+        margin: 0 0 12px;
+        font-size: 1.3rem;
+    }
+
+    .section-description {
+        margin: 0 0 24px;
+        color: #aab4c5;
+        font-size: 0.9rem;
+        line-height: 1.6;
+    }
+
+    .evidence-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .evidence-item {
+        padding: 18px;
+        background: #272d38;
+        border: 1px solid #363e4c;
+        border-radius: 8px;
+    }
+
+    .evidence-item h3 {
+        margin: 0 0 10px;
+        font-size: 1.05rem;
+    }
+
+    .observed-state {
+        color: #c4d0ff;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    .evidence-description {
+        margin-top: 12px;
+        color: #d0d6e0;
+        line-height: 1.65;
+        font-size: 0.9rem;
+    }
+
+    .evidence-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        margin-top: 16px;
+        color: #9ba4b5;
+        font-size: 0.8rem;
+    }
+
+    .source-link {
+        display: inline-block;
+        margin-top: 14px;
+        color: #a6b9ff;
+        text-decoration: none;
+        font-size: 0.9rem;
+    }
+
+    .source-link:hover {
+        text-decoration: underline;
+    }
+
+    @media (max-width: 700px) {
+        .evidence-section {
+            padding: 16px;
+        }
+
+        .evidence-item {
+            padding: 14px;
+        }
+    }
+
+    .evidence-scope {
+        margin: 8px 0;
+        color: #aab4c5;
+        font-size: 0.85rem;
+    }
+
+    .archive-link {
+        margin-left: 14px;
+    }
+</style>

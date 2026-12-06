@@ -1,0 +1,24 @@
+{
+  "sha256": "8457c126f21d3582534be2455dda226b4f8ef936c629c07f201c7c6cdc49ea50",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-office-love-affair-c8a163e28d8ae2ca",
+    "appId": "1597430",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "Office Love Affair",
+      "developers": [
+        "Milk Poison"
+      ],
+      "supportedLanguagesRaw": "Russian, English",
+      "isFree": false,
+      "releaseDate": "Jun 17, 2021",
+      "comingSoon": false,
+      "isEarlyAccess": false
+    }
+  }
+}

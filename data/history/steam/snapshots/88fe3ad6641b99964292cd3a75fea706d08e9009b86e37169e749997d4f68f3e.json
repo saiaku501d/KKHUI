@@ -1,0 +1,24 @@
+{
+  "sha256": "88fe3ad6641b99964292cd3a75fea706d08e9009b86e37169e749997d4f68f3e",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-hentai-nazi-girl-c18157d3e2746c65",
+    "appId": "2084520",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "HENTAI: NAZI GIRL",
+      "developers": [
+        "DarkLight Studio"
+      ],
+      "supportedLanguagesRaw": "English<strong>*</strong><br><strong>*</strong>languages with full audio support",
+      "isFree": false,
+      "releaseDate": "Sep 27, 2022",
+      "comingSoon": false,
+      "isEarlyAccess": false
+    }
+  }
+}

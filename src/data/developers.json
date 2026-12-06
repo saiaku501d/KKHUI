@@ -1,0 +1,1249 @@
+[
+  {
+    "id": "studio-001",
+    "slug": "studio-1",
+    "name": "S and L Interplanetary Trading Company",
+    "country": "Україна",
+    "links": [
+      {
+        "id": "link-d0ea0742-c56a-4f97-896e-4d60cb0ccd7e",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/developer/SnL_itc",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      }
+    ],
+    "type": "studio",
+    "aliases": [],
+    "avatar": "https://i.postimg.cc/15h0M82K/S-and-L-Interplanetary-Trading-Company.png"
+  },
+  {
+    "id": "studio-002",
+    "slug": "studio-2",
+    "name": "Тестова студія 2",
+    "country": "Україна",
+    "links": [],
+    "type": "unknown",
+    "aliases": []
+  },
+  {
+    "id": "Voytsik-003",
+    "slug": "voytsik",
+    "name": "Voytsik",
+    "country": "Україна",
+    "links": [
+      {
+        "id": "link-f6505003-6a7d-414a-a945-2197d7ba086b",
+        "platform": "itch",
+        "label": "Itch",
+        "url": "https://voytsik.itch.io/",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-9764faa9-7c38-4fc7-8e7b-4529ef2f0102",
+        "platform": "telegram",
+        "label": "Telegram",
+        "url": "https://t.me/voytsik",
+        "roles": [
+          "community",
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-fed8e664-61b2-4526-8f48-2b4dda5435fc",
+        "platform": "f95zone",
+        "label": "F95Zone",
+        "url": "https://f95zone.to/members/voytsik.2795178/",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      }
+    ],
+    "type": "person",
+    "aliases": [],
+    "avatar": "https://i.postimg.cc/L6QxD9tr/Voytsik.png"
+  },
+  {
+    "id": "studio-8dc75abe-9005-4b3d-b30f-8a42611aaad3",
+    "slug": "zegamez",
+    "name": "zegamez",
+    "country": "Україна",
+    "links": [
+      {
+        "id": "link-092aa602-3c2f-4b0e-b451-f6fd68c64713",
+        "platform": "patreon",
+        "label": "Patreon",
+        "url": "https://www.patreon.com/cw/zegamez",
+        "roles": [
+          "distribution",
+          "support"
+        ],
+        "public": true
+      }
+    ],
+    "type": "studio",
+    "aliases": [
+      {
+        "name": "Ze-gam-eZ",
+        "platform": "patreon",
+        "sourceUrl": "https://www.patreon.com/cw/zegamez"
+      }
+    ],
+    "avatar": "https://i.postimg.cc/j2nVHtZj/zegamez.png",
+    "updatedAt": "2026-11-22"
+  },
+  {
+    "id": "dev-6e13f46e-0219-4e10-b646-7e6c30ddb2d5",
+    "slug": "sphenodaile",
+    "name": "Sphenodaile",
+    "country": "Україна",
+    "type": "person",
+    "aliases": [
+      {
+        "name": "Сфен",
+        "platform": "other",
+        "sourceUrl": "https://t.me/sphenodaileNSFW"
+      }
+    ],
+    "links": [
+      {
+        "id": "link-4c688639-c77d-40a2-b255-aea4dcd27b39",
+        "platform": "newgrounds",
+        "label": "Newgrounds",
+        "url": "https://sphenodaile.newgrounds.com/",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-908998f8-ccd7-45f7-8245-f19bf5de78a0",
+        "platform": "linktree",
+        "label": "LinkTree",
+        "url": "https://linktr.ee/sphenodaile",
+        "roles": [
+          "hub"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-e12d844f-d423-470b-b0cf-a26d9f885645",
+        "platform": "website",
+        "label": "Мерч",
+        "url": "https://www.redbubble.com/people/sphenodaile/shop?asc=u",
+        "roles": [],
+        "public": true
+      },
+      {
+        "id": "link-7e583e42-e136-4015-8a07-02e97df4e2c6",
+        "platform": "patreon",
+        "label": "Patreon",
+        "url": "https://www.patreon.com/sphenodaile",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-d9bcd0d1-0e46-4c08-8b9a-f24a0c872dd7",
+        "platform": "telegram",
+        "label": "Telegram",
+        "url": "https://t.me/sphenodaileNSFW",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-ecac9ddf-2942-4da3-84ff-145b91f6aedf",
+        "platform": "twitter",
+        "label": "Twitter",
+        "url": "https://x.com/sphenodaile_dew",
+        "roles": [],
+        "public": true
+      },
+      {
+        "id": "link-24de5fcb-7359-490b-9208-d94178c6ed1b",
+        "platform": "twitter",
+        "label": "Twitter (NSFW)",
+        "url": "https://x.com/sphenodaile",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-3b8caf4f-ae51-49ff-9833-8e1ff0895651",
+        "platform": "bluesky",
+        "label": "BlueSky",
+        "url": "http://sphenodaile.bsky.social/",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-5da3d30d-5707-4e69-b145-74e6b5ad3011",
+        "platform": "instagram",
+        "label": "Instagram",
+        "url": "https://www.instagram.com/sphenodaile_nsfw/",
+        "roles": [],
+        "public": true
+      },
+      {
+        "id": "link-94deb6d3-c334-43e5-b2bf-be22903a4f4b",
+        "platform": "youtube",
+        "label": "YouTube",
+        "url": "https://www.youtube.com/@Sphenodaile",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-e32d2258-e663-4284-ac80-d1ec3e2d22b2",
+        "platform": "pixiv",
+        "label": "Pixiv",
+        "url": "https://www.pixiv.net/en/users/94080299",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      }
+    ],
+    "avatar": "https://i.postimg.cc/Y2YNvmvs/Kramnicka-Sfen.jpg",
+    "updatedAt": "2026-11-25"
+  },
+  {
+    "id": "dev-ludvig-5e0bccae0e3104a8",
+    "slug": "ludvig",
+    "name": "Ludvig",
+    "country": "Україна",
+    "type": "person",
+    "aliases": [
+      {
+        "name": "Людвіг",
+        "platform": "other",
+        "sourceUrl": "https://t.me/sphenodaileNSFW/497"
+      }
+    ],
+    "links": [
+      {
+        "id": "link-0d5c458d-e6b1-4e20-9136-e97f65dd7679",
+        "platform": "itch",
+        "label": "Itch",
+        "url": "https://itch.io/profile/penguinludvig",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-4b7298af-2441-4848-add4-12b0599bc4de",
+        "platform": "linktree",
+        "label": "LinkTree",
+        "url": "https://linktr.ee/penguinludvig",
+        "roles": [
+          "hub"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-c7762d7b-d5cb-47d0-b23b-0f7e092009a1",
+        "platform": "twitter",
+        "label": "Twitter",
+        "url": "https://x.com/PenguinLudvig",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-8c3c090f-826d-48cb-aa92-3643ef6f485d",
+        "platform": "bluesky",
+        "label": "Bluesky",
+        "url": "https://bsky.app/profile/penguinludvig.bsky.social",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      }
+    ],
+    "avatar": "https://i.postimg.cc/5tpsWShV/Ludvig.png",
+    "updatedAt": "2026-11-25"
+  },
+  {
+    "id": "dev-sweetdosya-51334e216199ef2d",
+    "slug": "sweetdosya",
+    "name": "SweetDosya",
+    "country": "Не встановлено",
+    "type": "unknown",
+    "aliases": [],
+    "links": [
+      {
+        "id": "link-4d816693-adeb-40a7-9d3c-6f2f752c35ed",
+        "platform": "itch",
+        "label": "Itch",
+        "url": "https://itch.io/profile/sweetdosya",
+        "roles": [],
+        "public": true
+      }
+    ],
+    "avatar": "https://i.postimg.cc/RZT4gCQK/Sweet-Dosya.png",
+    "updatedAt": "2026-11-22"
+  },
+  {
+    "id": "dev-nd-ferret-studio-b41081e2c696d9da",
+    "slug": "nd-ferret-studio",
+    "name": "ND Ferret Studio",
+    "country": "Україна",
+    "type": "studio",
+    "aliases": [],
+    "links": [
+      {
+        "id": "link-a1c7d81e-2c83-4655-9a10-57f9f5897400",
+        "platform": "itch",
+        "label": "Itch",
+        "url": "https://itch.io/profile/ndferretstudio",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-486ab306-038c-4b50-a6a7-1a68a5bbc625",
+        "platform": "patreon",
+        "label": "Patreon",
+        "url": "https://www.patreon.com/cw/NDFerretStudio",
+        "roles": [
+          "distribution",
+          "support"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-987871e6-7c74-4902-973d-a1673ce1efc5",
+        "platform": "discord",
+        "label": "Discord",
+        "url": "https://discord.com/invite/mdj99HFPbn",
+        "roles": [
+          "community"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-ea361754-84fc-4ffd-b861-2a619b11a1c2",
+        "platform": "twitter",
+        "label": "Twitter",
+        "url": "https://x.com/NDFerretStudio",
+        "roles": [],
+        "public": true
+      }
+    ],
+    "avatar": "https://i.postimg.cc/cLBGXWt5/ND-Ferret-Studio.png",
+    "updatedAt": "2026-11-25"
+  },
+  {
+    "id": "dev-great-chicken-studio-edca38b47a7de8c4",
+    "slug": "great-chicken-studio",
+    "name": "Great Chicken Studio",
+    "country": "Не встановлено",
+    "type": "studio",
+    "aliases": [],
+    "links": [
+      {
+        "id": "link-856ce7c2-82fe-406a-bf7e-455253604b19",
+        "platform": "itch",
+        "label": "Itch",
+        "url": "https://itch.io/profile/greatchikenstudio",
+        "roles": [
+          "distribution",
+          "support"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-437a593f-f69c-404f-96e4-74d7217935db",
+        "platform": "patreon",
+        "label": "Patreon",
+        "url": "https://www.patreon.com/cw/GreatChicken",
+        "roles": [
+          "distribution",
+          "support"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-213c5209-e21e-4b76-b82d-9ee8a3ee406e",
+        "platform": "discord",
+        "label": "Discord",
+        "url": "https://discord.com/invite/QtYfkD8",
+        "roles": [
+          "community"
+        ],
+        "public": true
+      }
+    ],
+    "avatar": "https://i.postimg.cc/pTVVPJmW/Great-Chicken-Studio.png"
+  },
+  {
+    "id": "dev-honhonmaid-8519cfa311ef06e1",
+    "slug": "honhonmaid",
+    "name": "HonHonMaid",
+    "type": "studio",
+    "country": "Не встановлено",
+    "aliases": [],
+    "links": [
+      {
+        "id": "link-d5024bf2-c044-4d6e-9d2b-caa695a689d1",
+        "platform": "patreon",
+        "label": "Patreon",
+        "url": "https://www.patreon.com/ambersquest",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-86ce2cc8-737a-42a9-a8a8-bd45bb305b17",
+        "platform": "twitter",
+        "label": "Twitter",
+        "url": "https://x.com/honmaid",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      }
+    ],
+    "avatar": "https://i.postimg.cc/9FkX5Cx3/Hon-Hon-Maid.png",
+    "updatedAt": "2026-11-23"
+  },
+  {
+    "id": "dev-boring-games-d08a86651c18efdb",
+    "slug": "boring-games",
+    "name": "Boring Games",
+    "type": "studio",
+    "country": "Не встановлено",
+    "aliases": [],
+    "links": [
+      {
+        "id": "link-316d5560-5926-49b3-bcfa-ef5f30363488",
+        "platform": "patreon",
+        "label": "Patreon",
+        "url": "https://www.patreon.com/cw/boringgames",
+        "roles": [
+          "distribution",
+          "support"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-30dc2501-ec27-48f7-8827-bcca7c4b98cc",
+        "platform": "subscribestar",
+        "label": "SubscribeStar",
+        "url": "https://subscribestar.adult/boring-games",
+        "roles": [
+          "distribution",
+          "support"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-db892b1f-18bc-4f29-af26-5a059e2a38c1",
+        "platform": "twitter",
+        "label": "Twitter",
+        "url": "https://x.com/MrBoringGames",
+        "roles": [],
+        "public": true
+      }
+    ],
+    "avatar": "https://i.postimg.cc/cCS7mccZ/Boring-Games.png",
+    "updatedAt": "2026-11-22"
+  },
+  {
+    "id": "dev-darklight-studio-feb104d58f2cbe06",
+    "slug": "darklight-studio",
+    "name": "DarkLight Studio",
+    "type": "studio",
+    "country": "Не встановлено",
+    "aliases": [],
+    "links": [
+      {
+        "id": "link-dec72bbe-7fa9-4765-be9a-d64dac5b7bb7",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/curator/28933497-Dark-Light-Studio/",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-8626ddd2-9bde-4add-8357-e655a5a3e737",
+        "platform": "twitter",
+        "label": "Twitter",
+        "url": "https://x.com/darklightstudi2",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      }
+    ],
+    "avatar": "https://i.postimg.cc/SRcYPjhr/Dark-Light-Studio.png",
+    "updatedAt": "2026-11-23"
+  },
+  {
+    "id": "dev-ikuku-1fdfdd76d3d39c15",
+    "slug": "ikuku",
+    "name": "Ikuku",
+    "type": "unknown",
+    "country": "Не встановлено",
+    "aliases": [],
+    "links": [
+      {
+        "id": "link-625d426c-5216-4382-92a6-abd5a9ef4346",
+        "platform": "website",
+        "label": "Офіційний сайт",
+        "url": "https://ikuku.vision/",
+        "roles": [
+          "official"
+        ],
+        "public": true
+      }
+    ],
+    "avatar": "https://i.postimg.cc/RVTShwV6/ikuku.png",
+    "updatedAt": "2026-11-23"
+  },
+  {
+    "id": "dev-meowgical-games-ff821124bfd610f5",
+    "slug": "meowgical-games",
+    "name": "Meowgical Games",
+    "type": "studio",
+    "country": "Не встановлено",
+    "aliases": [],
+    "links": []
+  },
+  {
+    "id": "dev-milk-poison-b25b7bc1175abf8f",
+    "slug": "milk-poison",
+    "name": "Milk Poison",
+    "type": "studio",
+    "country": "Не встановлено",
+    "aliases": [],
+    "links": [
+      {
+        "id": "link-8baee1a9-a62b-47b7-984e-f8b340cd7bfa",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/publisher/milk-poison",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-360dfbb4-0109-4ce4-8525-e86aa7e0fc6c",
+        "platform": "telegram",
+        "label": "Telegram",
+        "url": "https://t.me/milkpoison",
+        "roles": [
+          "community"
+        ],
+        "public": true
+      }
+    ],
+    "avatar": "https://i.postimg.cc/cHVH7WVN/Milk-Poison.png",
+    "updatedAt": "2026-11-25"
+  },
+  {
+    "id": "dev-soergamestudio-f8d2a9184c4de64d",
+    "slug": "soergamestudio",
+    "name": "SoerGameStudio",
+    "type": "studio",
+    "country": "Не встановлено",
+    "aliases": [
+      {
+        "name": "Soer Game Sudio",
+        "platform": "steam",
+        "sourceUrl": "https://store.steampowered.com/app/3333940/Virtual_Girlfriend_Lia/"
+      }
+    ],
+    "links": [
+      {
+        "id": "link-46724839-0e94-4be9-be68-280afcf931a1",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/curator/45722912",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-d899dd3b-3b46-4ae5-a149-4f0c025afc55",
+        "platform": "website",
+        "label": "Офіційний сайт",
+        "url": "https://www.virtualgirlfriend.uk/",
+        "roles": [
+          "official"
+        ],
+        "public": true
+      }
+    ],
+    "avatar": "https://i.postimg.cc/CxCx7gtz/Soer-Game-Studio.png",
+    "updatedAt": "2026-11-26"
+  },
+  {
+    "id": "dev-spacepine-development-215048ab57960974",
+    "slug": "spacepine-development",
+    "name": "SpacePine Development",
+    "type": "studio",
+    "country": "Не встановлено",
+    "aliases": [],
+    "links": [
+      {
+        "id": "link-0afab318-8690-4d1c-bc1a-a881334c5f51",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/curator/45981182-SpacePine-Development/",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-95070790-e411-4976-9b7a-6515dd53ed24",
+        "platform": "discord",
+        "label": "Discord",
+        "url": "https://discord.com/invite/Be78KC4FQE",
+        "roles": [
+          "community"
+        ],
+        "public": true
+      }
+    ],
+    "avatar": "https://i.postimg.cc/CL41pvFP/Space-Pine-Development.png",
+    "updatedAt": "2026-11-25"
+  },
+  {
+    "id": "dev-call-of-beyond-team-8b68683f5eaf2845",
+    "slug": "call-of-beyond-team",
+    "name": "Call of Beyond Team",
+    "country": "Не встановлено",
+    "type": "studio",
+    "aliases": [],
+    "links": [
+      {
+        "id": "link-7fc4b6d7-016a-4fc4-be57-2a165748d247",
+        "platform": "itch",
+        "label": "Itch",
+        "url": "https://call-of-beyond-team.itch.io/",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      }
+    ],
+    "avatar": "https://i.postimg.cc/8C4sdtYH/Call-of-Beyond-Team.png",
+    "updatedAt": "2026-11-25"
+  },
+  {
+    "id": "dev-p-s-y-c-h-o-e8ca7b07481c29a4",
+    "slug": "p-s-y-c-h-o",
+    "name": "P_S_Y_C_H_O",
+    "country": "Не встановлено",
+    "type": "unknown",
+    "aliases": [],
+    "links": [
+      {
+        "id": "link-e781a849-0953-415b-85c0-4c4ac06d9d9c",
+        "platform": "patreon",
+        "label": "Patreon",
+        "url": "https://www.patreon.com/cw/P_S_Y_C_H_O",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-fcd7c370-108c-452f-800f-fc4d3a9708c1",
+        "platform": "subscribestar",
+        "label": "SubscribeStar",
+        "url": "https://subscribestar.adult/p_s_y_c_h_o",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      }
+    ]
+  },
+  {
+    "id": "dev-mrstarraccoon-e2f1141ebd41af24",
+    "slug": "mrstarraccoon",
+    "name": "MrStarRaccoon",
+    "country": "Не встановлено",
+    "type": "unknown",
+    "aliases": [],
+    "links": [
+      {
+        "id": "link-33c52568-3198-4a14-a9c7-7e8f4ea311c4",
+        "platform": "patreon",
+        "label": "Patreon",
+        "url": "https://www.patreon.com/cw/MrStarRaccoon",
+        "roles": [
+          "support"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-f4127c74-c71d-4763-b47c-31239e5c50f1",
+        "platform": "twitter",
+        "label": "Twitter",
+        "url": "https://x.com/raccon_star",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      }
+    ],
+    "avatar": "https://i.postimg.cc/XNBLLzf8/Mr-Star-Raccon.png",
+    "updatedAt": "2026-11-25"
+  },
+  {
+    "id": "dev-eva-kiss-098ef9b8b70b8d88",
+    "slug": "eva-kiss",
+    "name": "Eva Kiss",
+    "country": "Не встановлено",
+    "type": "unknown",
+    "aliases": [],
+    "links": [
+      {
+        "id": "link-16cb1eb9-2423-4888-a45a-cf827cfb6823",
+        "platform": "itch",
+        "label": "Itch",
+        "url": "https://eva-kiss.itch.io/",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-ffefba3a-dcd1-4d12-8732-88c607bfded0",
+        "platform": "patreon",
+        "label": "Patreon",
+        "url": "https://www.patreon.com/cw/Evakiss",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-62893de3-0dfa-4cfc-900d-40041c8eb056",
+        "platform": "discord",
+        "label": "Discord",
+        "url": "https://discord.com/invite/QtRYCsA",
+        "roles": [
+          "community"
+        ],
+        "public": true
+      }
+    ],
+    "avatar": "https://i.postimg.cc/nrY1qZHg/Eva-Kiss.png"
+  },
+  {
+    "id": "dev-steamup-18067cefc69c5f54",
+    "slug": "steamup",
+    "name": "SteamUP",
+    "country": "Не встановлено",
+    "type": "studio",
+    "aliases": [
+      {
+        "name": "Peter_Snayde",
+        "platform": "itch",
+        "sourceUrl": "https://itch.io/profile/peter-snayde"
+      },
+      {
+        "name": "Phablo Snayde",
+        "platform": "twitter",
+        "sourceUrl": "https://x.com/PSnayde"
+      }
+    ],
+    "links": [
+      {
+        "id": "link-62559191-85a1-4c83-b2c2-d5de3c5d536c",
+        "platform": "itch",
+        "label": "Itch",
+        "url": "https://itch.io/profile/peter-snayde",
+        "roles": [],
+        "public": true
+      },
+      {
+        "id": "link-9c1d07e6-426b-404c-83d2-acfcbc263840",
+        "platform": "patreon",
+        "label": "Patreon",
+        "url": "https://www.patreon.com/SteamUP",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-4e9ebc90-77e9-48e5-b9e9-6c29ff97c626",
+        "platform": "subscribestar",
+        "label": "SubscribeStar",
+        "url": "https://subscribestar.adult/steamup",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-bfcca3d4-4d2f-456c-ae70-4bffc93be3c2",
+        "platform": "kofi",
+        "label": "Ko-Fi",
+        "url": "https://ko-fi.com/petersnayde",
+        "roles": [
+          "distribution",
+          "support"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-7a71554d-3ce3-4688-8dd2-08bfc0c31119",
+        "platform": "discord",
+        "label": "Discord",
+        "url": "https://discord.com/invite/sey64Kx",
+        "roles": [],
+        "public": true
+      },
+      {
+        "id": "link-21ff9907-aef8-495b-b1e7-734481c5e432",
+        "platform": "twitter",
+        "label": "Twitter",
+        "url": "https://x.com/PSnayde",
+        "roles": [],
+        "public": true
+      }
+    ]
+  },
+  {
+    "id": "dev-road-foster-6410a0a841065208",
+    "slug": "road-foster",
+    "name": "Road Foster",
+    "country": "Україна",
+    "type": "person",
+    "aliases": [
+      {
+        "name": "Роад Фостер",
+        "platform": "tg",
+        "sourceUrl": "https://t.me/RoadFoster_3dArt/3"
+      }
+    ],
+    "links": [
+      {
+        "id": "link-813ac5b4-2ab9-4e85-a974-40faea996cd4",
+        "platform": "patreon",
+        "label": "Patreon",
+        "url": "https://www.patreon.com/RoadFoster_Artist3D",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-686491ae-a22f-4370-9b70-1ee3828aa1dd",
+        "platform": "kickstarter",
+        "label": "KickStarter",
+        "url": "https://www.kickstarter.com/profile/roadfoster",
+        "roles": [],
+        "public": true
+      },
+      {
+        "id": "link-a85ab8ed-e9ec-42e7-9e07-5a37a72a0705",
+        "platform": "telegram",
+        "label": "Telegram",
+        "url": "https://t.me/RoadFoster_3dArt",
+        "roles": [
+          "community"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-04d101b2-21bf-43a8-9235-33371a5eda05",
+        "platform": "instagram",
+        "label": "Instagram",
+        "url": "https://www.instagram.com/roadfoster_artist3d",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-ded496cb-76c0-4c56-bd86-30626d085505",
+        "platform": "vgen",
+        "label": "VGen",
+        "url": "https://vgen.co/RoadFoster",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      }
+    ],
+    "avatar": "https://i.postimg.cc/mgNSpsmB/Road-Foster.png",
+    "updatedAt": "2026-11-22"
+  },
+  {
+    "id": "dev-viktor-black-223e45452a39d35f",
+    "slug": "viktor-black",
+    "name": "Viktor Black",
+    "country": "Україна",
+    "type": "unknown",
+    "aliases": [
+      {
+        "name": "Viktor Black Production",
+        "platform": "f95zone",
+        "sourceUrl": "https://f95zone.to/threads/the-dungeons-of-nul-prototype-viktor-black-production.175327/"
+      }
+    ],
+    "links": [
+      {
+        "id": "link-2e13591c-2e33-49e2-8331-fbaa1afe3ab2",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/search/?developer=Viktor%20Black",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-e0c1d0bf-a34c-445f-9147-24bc7f63d77d",
+        "platform": "website",
+        "label": "Офіційний сайт",
+        "url": "https://viktor.black/",
+        "roles": [
+          "official"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-40b637e2-d595-48a5-8d09-c42f3b86e462",
+        "platform": "patreon",
+        "label": "Patreon",
+        "url": "https://www.patreon.com/cw/VBPRODEV",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-37292fab-0d1b-47b7-a3df-1d2f3d9b3362",
+        "platform": "subscribestar",
+        "label": "SubscribeStar",
+        "url": "https://subscribestar.adult/viktorblack",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-4fb79845-1951-4f04-a9a8-483ac49cb6f1",
+        "platform": "twitter",
+        "label": "Twitter",
+        "url": "https://x.com/ViktorBarbarian",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-b04c016c-4fe7-4cb5-bad6-091186e5bce9",
+        "platform": "youtube",
+        "label": "YouTube",
+        "url": "https://www.youtube.com/c/ViktorBlack",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      }
+    ],
+    "avatar": "https://i.postimg.cc/fWVVbPY0/Viktor-Black.png",
+    "updatedAt": "2026-11-22"
+  },
+  {
+    "id": "dev-blue-dahlia-games-7c7e89be5be31882",
+    "slug": "blue-dahlia-games",
+    "name": "Blue Dahlia Games",
+    "country": "Не встановлено",
+    "type": "studio",
+    "aliases": [
+      {
+        "name": "Namuswill",
+        "platform": "f95zone",
+        "sourceUrl": "https://f95zone.to/threads/the-silver-lining-v0-9-namuswill.165063/"
+      }
+    ],
+    "links": [
+      {
+        "id": "link-32113850-ce04-4242-950f-8905d4ee0c81",
+        "platform": "patreon",
+        "label": "Patreon",
+        "url": "https://www.patreon.com/cw/BlueDahilaGames",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-da94c4d3-d2cf-41f4-825d-0d0d23b64205",
+        "platform": "twitter",
+        "label": "Twitter",
+        "url": "https://x.com/BlueDah1ia",
+        "roles": [],
+        "public": true
+      }
+    ],
+    "avatar": "https://i.postimg.cc/Znw2S61H/Blue-Dahlia-Games.png"
+  },
+  {
+    "id": "dev-alex-horn-ed51045be26a6555",
+    "slug": "alex-horn",
+    "name": "Alex Horn",
+    "country": "Україна",
+    "type": "person",
+    "aliases": [
+      {
+        "name": "Horn",
+        "platform": "patreon",
+        "sourceUrl": "https://www.patreon.com/cw/AlexHorner"
+      }
+    ],
+    "links": [
+      {
+        "id": "link-0f3d6b60-0386-44ed-9392-00f88b23cc12",
+        "platform": "patreon",
+        "label": "Patreon",
+        "url": "https://www.patreon.com/cw/AlexHorner",
+        "roles": [],
+        "public": true
+      },
+      {
+        "id": "link-ae0dcfbc-fbe1-4555-a235-f2efc1a099bb",
+        "platform": "f95zone",
+        "label": "F95Zone",
+        "url": "https://f95zone.to/members/alex_horn.3450305/",
+        "roles": [],
+        "public": true
+      }
+    ],
+    "avatar": "https://i.postimg.cc/LhKr8mxj/Alex-Horn.png"
+  },
+  {
+    "id": "dev-theaesthetik-9abffe252ed57906",
+    "slug": "theaesthetik",
+    "name": "TheAesthetik",
+    "country": "Не встановлено",
+    "type": "unknown",
+    "aliases": [],
+    "links": [
+      {
+        "id": "link-4f4ad063-c89d-45d7-8be9-9ce9046c59d9",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/search/?hwtype=0&developer=TheAesthetik",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-08b45bdd-2c4d-4356-af28-9e352a95acb8",
+        "platform": "patreon",
+        "label": "Patreon",
+        "url": "https://www.patreon.com/cw/TheAesthetik",
+        "roles": [
+          "distribution",
+          "support"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-f8013aa2-95fb-4e94-83ed-aac533bae8e5",
+        "platform": "subscribestar",
+        "label": "SubscribeStar",
+        "url": "https://subscribestar.adult/theaesthetik",
+        "roles": [
+          "distribution",
+          "support"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-fbac5531-3b00-4e7c-a287-b8ab442fe0c4",
+        "platform": "f95zone",
+        "label": "F95Zone",
+        "url": "https://f95zone.to/members/the_aesthetik.5027917/",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      }
+    ],
+    "avatar": "https://i.postimg.cc/DzZk5rz8/The-Aesthetik.png",
+    "createdAt": "2026-11-22",
+    "updatedAt": "2026-11-22"
+  },
+  {
+    "id": "dev-ecclesia-feriae-42a294f95881816f",
+    "slug": "ecclesia-feriae",
+    "name": "Ecclesia Feriae",
+    "country": "Україна",
+    "type": "person",
+    "aliases": [
+      {
+        "name": "EcclesiaFeriae",
+        "platform": "other"
+      },
+      {
+        "name": "Ecclesia",
+        "platform": "other"
+      }
+    ],
+    "links": [
+      {
+        "id": "link-a361c1b5-9015-40e1-952f-e9599a6efd98",
+        "platform": "itch",
+        "label": "Itch",
+        "url": "https://ecclesia-feriae.itch.io/",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-bb29ffd7-09c3-4589-a73b-c323ae241b3c",
+        "platform": "linktree",
+        "label": "LinkTree",
+        "url": "https://linktr.ee/ecclesiaferiae",
+        "roles": [
+          "hub"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-ce163f97-4195-45ce-be48-767e03b5a218",
+        "platform": "carrd",
+        "label": "Fur Affinity",
+        "url": "https://ecclesia-feriae.carrd.co/",
+        "roles": [
+          "hub"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-68cbde1e-5f4d-47f6-994a-000c4181de96",
+        "platform": "patreon",
+        "label": "Patreon",
+        "url": "https://www.patreon.com/cw/EcclesiaFeriae",
+        "roles": [
+          "support"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-1ccd65d1-b473-41fb-a387-8c19e4a4c718",
+        "platform": "twitter",
+        "label": "Twitter",
+        "url": "https://x.com/EcclesiaFeriae",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-ed6b43cd-854f-46f2-be25-bdcaf9e870b9",
+        "platform": "bluesky",
+        "label": "BlueSky",
+        "url": "https://bsky.app/profile/ecclesiaferiae.bsky.social",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-6879792e-3f37-4c13-b690-972ec1ef75fe",
+        "platform": "furaffinity",
+        "label": "Furaffinity",
+        "url": "https://www.furaffinity.net/user/ecclesia",
+        "roles": [],
+        "public": true
+      }
+    ],
+    "avatar": "https://i.postimg.cc/t4XRFVQt/Ecclesia-Feriae.png",
+    "createdAt": "2026-11-22",
+    "updatedAt": "2026-11-22"
+  },
+  {
+    "id": "dev-frazunk-69bfca5458f95be4",
+    "slug": "frazunk",
+    "name": "Frazunk",
+    "country": "Україна",
+    "type": "person",
+    "aliases": [],
+    "links": [
+      {
+        "id": "link-5b064d01-275d-4c6b-99a9-2147f689f993",
+        "platform": "itch",
+        "label": "Itch",
+        "url": "https://itch.io/profile/frazunk",
+        "roles": [
+          "distribution",
+          "support"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-6f85bd81-63ec-4c76-a75d-376a0dd3c2ab",
+        "platform": "dlsite",
+        "label": "DLsite",
+        "url": "https://www.dlsite.com/maniax/circle/profile/=/maker_id/RG72148.html",
+        "roles": [
+          "distribution",
+          "support"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-ce197e70-5b40-4651-be5a-34814c46294a",
+        "platform": "twitter",
+        "label": "Twitter",
+        "url": "https://x.com/fr4zunk",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-3663f8ee-28eb-4a0d-a975-89322b58a155",
+        "platform": "pixiv",
+        "label": "Pixiv",
+        "url": "https://www.pixiv.net/en/users/39855865",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      }
+    ],
+    "avatar": "https://i.postimg.cc/j5BxzpMS/Frazunk.png",
+    "createdAt": "2026-11-24",
+    "updatedAt": "2026-11-24"
+  }
+]

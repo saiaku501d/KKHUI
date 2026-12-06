@@ -1,0 +1,24 @@
+{
+  "sha256": "fbea6ac5692ed494440edb7ab8d379022054e90f933fdd7fb7120d3e18de4894",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-for-ever-melancholia-a4c792d498b1badd",
+    "appId": "2812800",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "For Ever Melancholia",
+      "developers": [
+        "Ikuku"
+      ],
+      "supportedLanguagesRaw": "English",
+      "isFree": false,
+      "releaseDate": "Feb 27, 2024",
+      "comingSoon": false,
+      "isEarlyAccess": false
+    }
+  }
+}

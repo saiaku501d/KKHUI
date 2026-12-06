@@ -1,0 +1,90 @@
+---
+import { getGameDisplayTags, tagFilterHref, genreFilterHref } from '../lib/catalog-tags';
+interface Props {
+  gameId: string;
+  genres: string[];
+}
+const { gameId, genres } = Astro.props;
+const tags = getGameDisplayTags(gameId);
+const normalizedGenres = new Set(genres.map(x => x.trim().toLocaleLowerCase('uk-UA')));
+const visibleTags = tags.filter(tag => !normalizedGenres.has(tag.label.trim().toLocaleLowerCase('uk-UA')));
+---
+{(genres.length > 0 || visibleTags.length > 0) && (
+  <nav class="game-tags" aria-label="Жанри й теґи гри" data-game-tag-chips>
+    <div class="chip-row" data-chip-row>
+      {genres.map(genre => (
+        <a class="chip genre-chip" href={genreFilterHref(genre)} title={`Показати ігри жанру «${genre}»`}>{genre}</a>
+      ))}
+      {visibleTags.map(tag => (
+        <a class="chip tag-chip" href={tagFilterHref(tag.id)} title={`Показати ігри з теґом «${tag.label}»`}>{tag.label}</a>
+      ))}
+      <button class="chip chip-toggle" type="button" data-chip-toggle hidden
+        aria-expanded="false" aria-controls={`game-tags-overflow-${gameId}`}>Ще</button>
+    </div>
+    <div class="chip-overflow" id={`game-tags-overflow-${gameId}`} data-chip-overflow hidden></div>
+  </nav>
+)}
+<script>
+  for (const nav of document.querySelectorAll<HTMLElement>('[data-game-tag-chips]')) {
+    const row = nav.querySelector<HTMLElement>('[data-chip-row]')!;
+    const toggle = nav.querySelector<HTMLButtonElement>('[data-chip-toggle]')!;
+    const overflow = nav.querySelector<HTMLElement>('[data-chip-overflow]')!;
+    const chips = [...row.querySelectorAll('a')];
+    let expanded = false;
+
+    function updateToggle() {
+      overflow.hidden = !expanded;
+      toggle.setAttribute('aria-expanded', String(expanded));
+      toggle.textContent = expanded ? 'Згорнути' : 'Ще';
+    }
+
+    function fitChips() {
+      const focused = document.activeElement;
+      for (const chip of chips) row.insertBefore(chip, toggle);
+      const available = row.getBoundingClientRect().width;
+      const gap = parseFloat(getComputedStyle(row).columnGap);
+      const widths = chips.map(chip => chip.getBoundingClientRect().width);
+      const total = widths.reduce((sum, width) => sum + width, 0) + gap * (chips.length - 1);
+      toggle.hidden = total <= available;
+
+      if (toggle.hidden) {
+        expanded = false;
+      } else {
+        let used = toggle.getBoundingClientRect().width;
+        const firstHidden = widths.findIndex(width => {
+          used += width + gap;
+          return used > available;
+        });
+        for (const chip of chips.slice(firstHidden)) overflow.append(chip);
+      }
+      updateToggle();
+
+      if (focused instanceof HTMLElement && chips.some(chip => chip === focused)) {
+        const visible = row.contains(focused) || expanded;
+        (visible ? focused : toggle).focus({ preventScroll: true });
+      }
+    }
+
+    toggle.addEventListener('click', () => {
+      expanded = !expanded;
+      updateToggle();
+    });
+
+    row.dataset.enhanced = '';
+    fitChips();
+    new ResizeObserver(fitChips).observe(row);
+  }
+</script>
+<style>
+  .game-tags{margin-top:15px;min-width:0}
+  .chip-row,.chip-overflow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+  .chip-row[data-enhanced]{flex-wrap:nowrap}
+  .chip-overflow{margin-top:6px}
+  [hidden]{display:none}
+  .chip{box-sizing:border-box;flex:none;min-width:0;max-width:100%;font-size:.72rem;line-height:1.35;border:1px solid #384559;border-radius:6px;padding:5px 9px;overflow-wrap:anywhere;text-decoration:none!important;transition:background .14s,border-color .14s}
+  .chip-row[data-enhanced] a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chip:hover,.chip:focus-visible{background:#40516b;border-color:#8099bc;color:#fff;outline-offset:2px}
+  .genre-chip{background:#2d394b;color:#e0e8f5}
+  .tag-chip{background:#242b3a;color:#b8cbef}
+  .chip-toggle{background:#303b4b;color:#e0e8f5;font-family:inherit;cursor:pointer;white-space:nowrap;min-width:5rem}
+</style>
