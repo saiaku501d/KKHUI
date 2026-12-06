@@ -113,7 +113,7 @@ const country = developer.country?.trim() || 'Не встановлено';
 <BaseLayout title={`${developer.name} — Каталог українських ігор`}>
   <main class="developer-page">
     <PageToolbar kind="developer" id={developer.id} updatedAt={recordTimestamp.updatedAt} createdAt={recordTimestamp.createdAt} historyCount={history.length} />
-    <EditHistory rows={history} />
+    <EditHistory rows={history} kind="developer" id={developer.id} />
 
     <div class="layout">
       <div class="main-column">
@@ -137,9 +137,8 @@ const country = developer.country?.trim() || 'Не встановлено';
         <section class="content-panel" id="developer-games">
           <div class="section-head">
             <div>
-              <h2>Ігри та внески</h2>
+              <h2>Ігри та внески <span class="section-count">({relatedGames.length})</span></h2>
             </div>
-            <span class="section-count">{relatedGames.length}</span>
           </div>
           {relatedGames.length > 0 ? (
             <div class="game-grid" data-collapsible-grid>
@@ -164,9 +163,8 @@ const country = developer.country?.trim() || 'Не встановлено';
           <section class="content-panel" id="affiliations">
             <div class="section-head">
               <div>
-                <h2>{isPerson ? 'Команди та студії' : 'Учасники'}</h2>
+                <h2>{isPerson ? 'Команди та студії' : 'Учасники'} <span class="section-count">({relatedDevelopers.length})</span></h2>
               </div>
-              <span class="section-count">{relatedDevelopers.length}</span>
             </div>
             <div class="people-grid">
               {relatedDevelopers.map(({ membership, other }) => (
@@ -231,7 +229,7 @@ const country = developer.country?.trim() || 'Не встановлено';
   .content-panel{min-width:0}
   .section-head{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-bottom:12px}
   .section-head h2{font-size:1.2rem;margin:0 0 4px}
-  .section-count{flex:none;border:1px solid #364356;background:#273041;border-radius:7px;padding:3px 8px;color:#c5d5f0;font-size:.8rem}
+  .section-count{font-weight:400;color:#9fb0c6}
   .game-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:16px 14px}
   .game-entry{min-width:0}.game-entry[hidden]{display:none}
   .credit-label{font-size:.74rem;line-height:1.4;color:#b5c9e7;margin:5px 0 0;overflow-wrap:anywhere}
