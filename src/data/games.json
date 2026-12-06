@@ -47,7 +47,7 @@
     "engine": "Ren'Py"
   },
   {
-    "cover": null,
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3333940/079ac3dcafcf5be4c52d532d3ca6220a05d6b646/library_600x900_2x.jpg?t=1740172451",
     "id": "game-002",
     "slug": "test-game-2",
     "title": "",
@@ -62,7 +62,18 @@
       "uk": "available",
       "ru": "unavailable"
     },
-    "regionalAvailability": [],
+    "regionalAvailability": [
+      {
+        "linkId": "link-75bcf690-27ce-46a6-9568-8d5e0ecd8b1b",
+        "accessModel": "unknown",
+        "regions": {
+          "ru": {
+            "access": "unavailable",
+            "purchase": "unavailable"
+          }
+        }
+      }
+    ],
     "steam": {
       "appId": "3333940",
       "listingStatus": "unknown"
@@ -87,7 +98,7 @@
         "sourceUrl": "https://store.steampowered.com/app/3333940/Virtual_Girlfriend_Lia"
       }
     },
-    "updatedAt": "2026-11-26"
+    "updatedAt": "2026-12-06"
   },
   {
     "id": "Be The Girl-003",
@@ -159,8 +170,16 @@
       }
     ],
     "createdAt": "2026-11-21",
-    "updatedAt": "2026-11-22",
-    "engine": "Ren'Py"
+    "updatedAt": "2026-12-06",
+    "engine": "Ren'Py",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-486ab306-038c-4b50-a6a7-1a68a5bbc625",
+        "language": "en",
+        "text": "Everyone is used to the fact, that Izuku Midoriya is a typical “true hero” that would do a lot for peace and safety of others. But what if the story had turned out to be completely different from the very start? In the reality, where there wouldn’t be a hero №1, that gifted him his powers, but a cold, unscrupulous man, that counts on the fact that the main hero can’t simply deny him… What if we had seen a completely different Izuku – not so “ideal” and “pure”, but, at the same time, not a complete bastard that forgot what it means to be a human.",
+        "observedOn": "2026-12-06"
+      }
+    ]
   },
   {
     "id": "game-c7ce2fb0-65bc-417a-b420-453376c7b615",
@@ -480,10 +499,10 @@
     "releaseStatus": "cancelled",
     "year": null,
     "genres": [],
-    "cover": null,
+    "cover": "/covers/Glimpses of the Past.png",
     "localization": {
-      "uk": "not_collected",
-      "ru": "not_collected"
+      "uk": "unavailable",
+      "ru": "available"
     },
     "regionalAvailability": [],
     "steam": {
@@ -494,17 +513,41 @@
       {
         "id": "link-409362ee-3c4a-4175-b8a6-361aaac5dca5",
         "platform": "discord",
+        "label": "Discord",
+        "url": "https://discord.com/invite/DEYye9u",
         "roles": [
           "community"
         ],
-        "label": "Discord",
-        "url": "https://discord.com/invite/DEYye9u",
+        "public": true
+      },
+      {
+        "id": "link-db86aa6e-7203-4b3f-b6b5-db46b466362a",
+        "platform": "f95zone",
+        "label": "F95Zone",
+        "url": "https://f95zone.to/threads/glimpses-of-the-past-v0-4-0-mrstarraccoon.39395/",
+        "roles": [
+          "other"
+        ],
         "public": true
       }
     ],
     "createdAt": "2026-11-21",
-    "engine": null,
-    "updatedAt": "2026-11-22"
+    "engine": "Ren'Py",
+    "updatedAt": "2026-12-06",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-33c52568-3198-4a14-a9c7-7e8f4ea311c4",
+        "language": "en",
+        "text": "This story will take you to the world of a lonely guy, who is trying to find himself.\nHe had very difficult childhood, the failure followed him everywhere. Now he is selfconfident grownup. But his old fucked up memories are following him.\nYou will have to make a decisions for him to conduct his future and change his past.",
+        "observedOn": "2026-12-06"
+      }
+    ],
+    "dates": {
+      "lastActivity": {
+        "date": "2021-08-25",
+        "kind": "game_update"
+      }
+    }
   },
   {
     "id": "game-good-girl-gone-bad-e51e3e9b27aa90eb",
@@ -796,12 +839,23 @@
     "releaseStatus": "in_development",
     "year": null,
     "genres": [],
-    "cover": null,
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3669040/d2259bd7560f390080d0b66fc881fbeeb817c7ea/library_600x900_2x.jpg?t=1785122012",
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"
     },
-    "regionalAvailability": [],
+    "regionalAvailability": [
+      {
+        "linkId": "link-afa3f605-b5bb-4a81-862a-e848be7eb74a",
+        "accessModel": "unknown",
+        "regions": {
+          "ru": {
+            "access": "unavailable",
+            "purchase": "unavailable"
+          }
+        }
+      }
+    ],
     "steam": {
       "appId": "3669040",
       "listingStatus": "unknown"
@@ -837,7 +891,7 @@
         "sourceUrl": "https://eva-kiss.itch.io/our-red-string/devlog/1700805/our-red-string-chapter-1523-is-out"
       }
     },
-    "updatedAt": "2026-11-22"
+    "updatedAt": "2026-12-06"
   },
   {
     "id": "game-wands-and-witches-2dedd44ac029d065",
@@ -930,7 +984,15 @@
         "sourceUrl": "https://www.patreon.com/AlexHorner/posts/public-game-171515822"
       }
     },
-    "updatedAt": "2026-11-22"
+    "updatedAt": "2026-12-06",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-0f3d6b60-0386-44ed-9392-00f88b23cc12",
+        "language": "en",
+        "text": "YUNA is a third-person RPG action shooter set in a world that has collapsed under the weight of a deadly virus - a catastrophe that threw humanity centuries back in its development. Those who survived must adapt and rebuild on the ruins of a forgotten civilization, using strange new technologies that blur the lines between biology and machinery.",
+        "observedOn": "2026-12-06"
+      }
+    ]
   },
   {
     "id": "game-shut-up-and-dance-ed486ae5f9829f55",
@@ -943,12 +1005,23 @@
     "releaseStatus": "in_development",
     "year": null,
     "genres": [],
-    "cover": null,
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2218930/library_600x900.jpg?t=1792156398",
     "localization": {
       "uk": "unavailable",
       "ru": "available"
     },
-    "regionalAvailability": [],
+    "regionalAvailability": [
+      {
+        "linkId": "link-9b2079f2a3758f422a748608",
+        "accessModel": "purchase",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "available"
+          }
+        }
+      }
+    ],
     "steam": {
       "appId": "2218930",
       "listingStatus": "unknown"
@@ -986,7 +1059,7 @@
       }
     ],
     "createdAt": "2026-11-21",
-    "updatedAt": "2026-11-22",
+    "updatedAt": "2026-12-06",
     "engine": "Ren'Py",
     "dates": {
       "lastActivity": {

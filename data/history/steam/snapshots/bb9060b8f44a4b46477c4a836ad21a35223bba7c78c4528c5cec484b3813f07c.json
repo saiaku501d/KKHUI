@@ -1,0 +1,24 @@
+{
+  "sha256": "bb9060b8f44a4b46477c4a836ad21a35223bba7c78c4528c5cec484b3813f07c",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-002",
+    "appId": "3333940",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "Virtual Girlfriend Lia",
+      "developers": [
+        "Soer Game Sudio"
+      ],
+      "supportedLanguagesRaw": "English<strong>*</strong>, French, Italian, German, Spanish - Spain, Simplified Chinese, Ukrainian, Japanese<br><strong>*</strong>languages with full audio support",
+      "isFree": false,
+      "releaseDate": "Jan 30, 2025",
+      "comingSoon": false,
+      "isEarlyAccess": false
+    }
+  }
+}

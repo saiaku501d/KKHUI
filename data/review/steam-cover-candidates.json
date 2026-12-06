@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T21:38:32.828Z",
+  "generatedAt": "2026-12-06T13:22:24.389Z",
   "entries": [
     {
       "gameId": "game-001",
@@ -13,6 +13,16 @@
       "status": "unchanged"
     },
     {
+      "gameId": "game-002",
+      "title": "Virtual Girlfriend Lia",
+      "appId": 3333940,
+      "currentCover": null,
+      "recordFingerprint": "c9d2820e7d96036149e8a2eea567bfda474c6fac837515de4ed184e36c063f8b",
+      "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3333940/079ac3dcafcf5be4c52d532d3ca6220a05d6b646/library_600x900_2x.jpg?t=1740172451",
+      "assetKey": "library_capsule_2x",
+      "status": "ready"
+    },
+    {
       "gameId": "game-c7ce2fb0-65bc-417a-b420-453376c7b615",
       "title": "Краща угода",
       "appId": 5200360,
@@ -21,6 +31,26 @@
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5200360/57dea7df810b6bac531f928c0c0071193596679f/library_capsule_2x.jpg?t=1794861168",
       "assetKey": "library_capsule_2x",
       "status": "unchanged"
+    },
+    {
+      "gameId": "game-our-red-string-f3ca82a2dc3cdf89",
+      "title": "Our Red String",
+      "appId": 3669040,
+      "currentCover": null,
+      "recordFingerprint": "aec7f6dd6c831bc5c991a243fa400af28cdb4382c4f1f29df25108401c1afb7e",
+      "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3669040/d2259bd7560f390080d0b66fc881fbeeb817c7ea/library_600x900_2x.jpg?t=1785122012",
+      "assetKey": "library_capsule_2x",
+      "status": "ready"
+    },
+    {
+      "gameId": "game-shut-up-and-dance-ed486ae5f9829f55",
+      "title": "Shut Up and Dance",
+      "appId": 2218930,
+      "currentCover": null,
+      "recordFingerprint": "68894202a3b1cbb23153e61b308ebbb83fd0761da80fafb08360c479222dfdf5",
+      "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2218930/library_600x900.jpg?t=1792156398",
+      "assetKey": "library_capsule",
+      "status": "ready"
     },
     {
       "gameId": "game-lewd-massage-027320f782322637",
