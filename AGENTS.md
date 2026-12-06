@@ -30,3 +30,8 @@
 - Public links point only to the developer's own resources: stores, official site, Patreon and similar, social networks, the developer's own profile or posts on forums. Never add links to user-made threads with downloads, file hosts, leaks or cracks.
 - The GitHub repository is public: everything committed is public, including links with `public: false`, and stays in git history. Do not commit links that must not be published.
 - Rights-holder complaints are handled case by case. Planned safeguard: a «Правовласникам» contact block on the site.
+
+# Decisions and plans
+
+- Read `docs/decisions.md` (accepted decisions and why) and `docs/roadmap.md` (plans and open questions) before changing behaviour.
+- When a decision changes or a plan is done, update these files in the same change.
