@@ -8,6 +8,8 @@ const addButton = document.getElementById("add-source-description");
 
 if (list && template && addButton) {
   const steamApp = list.dataset.steamApp ?? "";
+  let developerLinks = {};
+  try { developerLinks = JSON.parse(list.dataset.developerLinks ?? "{}"); } catch { developerLinks = {}; }
   let next = Math.max(0, ...[...list.querySelectorAll('[name$=".linkId"]')]
     .map(input => Number(/\[(\d+)\]/.exec(input.name)?.[1] ?? -1) + 1));
 
@@ -20,7 +22,7 @@ if (list && template && addButton) {
   };
 
   function currentLinks() {
-    return [...document.querySelectorAll("[data-link-editor]")].map(row => {
+    const own = [...document.querySelectorAll("[data-link-editor]")].map(row => {
       const select = row.querySelector("[data-link-platform]");
       return {
         id: row.querySelector("[data-link-id]")?.value.trim(),
@@ -28,6 +30,12 @@ if (list && template && addButton) {
         url: row.querySelector("[data-link-url]")?.value.trim() ?? "",
       };
     }).filter(link => link.id && !isSyncedSteam(link.url));
+    // A game can also cite the links of the developers ticked in «Основні розробники гри».
+    const fromDevelopers = [...document.querySelectorAll('input[name="developerIds"]:checked')].flatMap(input => {
+      const developer = developerLinks[input.value];
+      return developer ? developer.links.map(link => ({id: link.id, label: `${link.label} · розробник ${developer.name}`})) : [];
+    });
+    return [...own, ...fromDevelopers];
   }
 
   function refreshSummary(row) {
@@ -75,6 +83,9 @@ if (list && template && addButton) {
   // Link rows change on the same page: keep the source lists in step with them.
   document.addEventListener("input", event => {
     if (event.target.closest("[data-link-editor]")) refreshSources();
+  });
+  document.addEventListener("change", event => {
+    if (event.target.matches('input[name="developerIds"]')) refreshSources();
   });
   document.addEventListener("click", event => {
     if (event.target.closest("#add-link, #dev-add-link, [data-remove-row], [data-dev-remove]")) queueMicrotask(refreshSources);

@@ -47,8 +47,29 @@ test('на сайт потрапляють лише описи з публічн
     {linkId: 'hidden', language: 'en', text: 'Hidden', observedOn: '2026-12-06'},
     {linkId: 'itch', language: 'en', text: 'Shown', observedOn: '2026-12-06'},
   ]};
-  assert.deepEqual(publicSourceDescriptions(record).map(item => [item.id, item.text]), [['itch', 'Shown']]);
+  assert.deepEqual(publicSourceDescriptions(record, 'game').map(item => [item.id, item.text]), [['itch', 'Shown']]);
   assert.deepEqual(sourceDescriptionIssues({...record, sourceDescriptions: [
     ...record.sourceDescriptions, {linkId: 'itch', language: 'uk', text: 'Повтор', observedOn: '2026-12-06'},
   ]}, 'game'), ['для посилання «itch» вже є опис']);
+});
+
+test('опис гри може посилатися на посилання її розробника, наприклад Patreon', () => {
+  const developer = {id: 'dev', name: 'Студія', links: [link('dev-patreon', 'patreon', 'https://www.patreon.com/studio'),
+    link('dev-hidden', 'website', 'https://studio.example', false)]};
+  const other = {id: 'other', name: 'Інша', links: [link('other-patreon', 'patreon', 'https://www.patreon.com/other')]};
+  const record = {...game, developerIds: ['dev']};
+  const row = linkId => form({'sourceDescriptions[0].linkId': linkId, 'sourceDescriptions[0].language': '',
+    'sourceDescriptions[0].text': 'About our game', 'sourceDescriptions[0].observedOn': '2026-12-07'});
+  assert.deepEqual(readSourceDescriptions(row('dev-patreon'), record, 'game', [developer, other]),
+    [{linkId: 'dev-patreon', language: 'en', text: 'About our game', observedOn: '2026-12-07'}]);
+  // Only the game's own developers count, and only for games.
+  assert.throws(() => readSourceDescriptions(row('other-patreon'), record, 'game', [developer, other]), /ні в грі, ні в її розробників/);
+  assert.throws(() => readSourceDescriptions(row('dev-patreon'), {links: []}, 'developer', [developer]), /відсутнє посилання/);
+  const stored = {...record, sourceDescriptions: [
+    {linkId: 'dev-patreon', language: 'en', text: 'From Patreon', observedOn: '2026-12-07'},
+    {linkId: 'dev-hidden', language: 'en', text: 'Hidden', observedOn: '2026-12-07'},
+  ]};
+  assert.deepEqual(publicSourceDescriptions(stored, 'game', [developer]).map(item => [item.label, item.owner, item.url]),
+    [['patreon', 'Студія', 'https://www.patreon.com/studio']]);
+  assert.deepEqual(sourceDescriptionIssues({...stored, developerIds: []}, 'game', [developer]).length, 2);
 });

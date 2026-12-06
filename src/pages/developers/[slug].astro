@@ -125,7 +125,7 @@ const country = developer.country?.trim() || 'Не встановлено';
             <ul class="stats" aria-label="Показники розробника">
               {stats.map(item => <li><span>{item.label}:</span> <strong>{item.value}</strong></li>)}
             </ul>
-            <DescriptionTabs subject="developer" catalog={profile?.about} sources={publicSourceDescriptions(developer)} />
+            <DescriptionTabs subject="developer" catalog={profile?.about} sources={publicSourceDescriptions(developer, 'developer')} />
           </div>
         </header>
 

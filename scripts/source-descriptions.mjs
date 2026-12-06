@@ -32,10 +32,27 @@ export function isSyncedSteamLink(link, record) {
 
 const linkName = link => link.label || platformName(link.platform);
 
-function linkOptions(links, selected, record) {
-  const choices = sortLinks(links).filter(link => !isSyncedSteamLink(link, record));
-  return `<option value="">— Посилання-джерело —</option>${choices.map(link =>
-    `<option value="${esc(link.id)}"${link.id === selected ? " selected" : ""}>${esc(linkName(link))}</option>`).join("")}`;
+/**
+ * Links a description can cite: the record's own links and, for a game, the links of its developers
+ * (a game's Patreon is often kept on the developer). A game's own Steam page is left out: it is synced.
+ */
+export function sourceChoices(record, kind, developers = []) {
+  const own = sortLinks(record?.links ?? []).filter(link => !(kind === "game" && isSyncedSteamLink(link, record)))
+    .map(link => ({link, owner: null}));
+  if (kind !== "game") return own;
+  const byId = new Map(developers.map(developer => [developer.id, developer]));
+  const fromDevelopers = (record?.developerIds ?? []).flatMap(id => {
+    const developer = byId.get(id);
+    return developer ? sortLinks(developer.links ?? []).map(link => ({link, owner: developer})) : [];
+  });
+  return [...own, ...fromDevelopers];
+}
+
+const choiceName = ({link, owner}) => owner ? `${linkName(link)} · розробник ${owner.name}` : linkName(link);
+
+function linkOptions(choices, selected) {
+  return `<option value="">— Посилання-джерело —</option>${choices.map(choice =>
+    `<option value="${esc(choice.link.id)}"${choice.link.id === selected ? " selected" : ""}>${esc(choiceName(choice))}</option>`).join("")}`;
 }
 
 function languageOptions(current) {
@@ -43,16 +60,16 @@ function languageOptions(current) {
     `<option value="${esc(code)}"${code === current ? " selected" : ""}>${esc(label)}</option>`).join("")}`;
 }
 
-export function descriptionRowHtml(entry, index, links, record, {open = false} = {}) {
+export function descriptionRowHtml(entry, index, choices, {open = false, kind = "game"} = {}) {
   const p = `sourceDescriptions[${index}]`;
-  const link = links.find(item => item.id === entry.linkId);
-  const summary = [link ? linkName(link) : "Новий опис", descriptionLanguages[entry.language]].filter(Boolean).join(" · ");
+  const choice = choices.find(item => item.link.id === entry.linkId);
+  const summary = [choice ? choiceName(choice) : "Новий опис", descriptionLanguages[entry.language]].filter(Boolean).join(" · ");
   return `<details class="link-row" data-description-row${open ? " open" : ""}>
     <summary><span data-description-summary>${esc(summary)}</span></summary>
     <div class="link-body">
       <div class="grid">
-        <div class="field"><label>Джерело<select name="${p}.linkId" required data-description-link>${linkOptions(links, entry.linkId, record)}</select></label>
-          <small class="hint">Список береться з посилань вище.</small></div>
+        <div class="field"><label>Джерело<select name="${p}.linkId" required data-description-link>${linkOptions(choices, entry.linkId)}</select></label>
+          <small class="hint">${kind === "game" ? "Посилання гри або її розробників" : "Посилання вище"}. Назва посилання стає назвою вкладки.</small></div>
         <div class="field"><label>Мова<select name="${p}.language" required data-description-language>${languageOptions(entry.language)}</select></label>
           <small class="hint">Визначається за текстом; можна змінити. Російськомовні описи на сайті не показуються.</small></div>
       </div>
@@ -63,29 +80,35 @@ export function descriptionRowHtml(entry, index, links, record, {open = false} =
   </details>`;
 }
 
-export function descriptionsSectionHtml(record, links, kind) {
+export function descriptionsSectionHtml(record, kind, developers = []) {
   const entries = record?.sourceDescriptions ?? [];
+  const choices = sourceChoices(record, kind, developers);
   const today = new Date().toISOString().slice(0, 10);
   const note = kind === "game"
-    ? "Опис зі сторінки Steam цієї гри підтягує синхронізація, тому її тут немає."
+    ? "Джерелом може бути посилання гри або посилання її розробника, наприклад Patreon. Опис зі сторінки Steam цієї гри підтягує синхронізація, тому її тут немає."
     : "Наприклад, текст «Про нас» зі Steam, itch.io чи Patreon.";
+  // The browser keeps the source list in step with the link rows and, for games, with the chosen developers.
+  const developerLinks = kind === "game" ? ` data-developer-links="${esc(JSON.stringify(Object.fromEntries(developers.map(developer =>
+    [developer.id, {name: developer.name, links: sortLinks(developer.links ?? []).map(link => ({id: link.id, label: linkName(link)}))}]))))}"` : "";
   return `<section class="card"><h3>Описи з джерел</h3>
-    <p class="note">Обери посилання, з якого взято текст, і встав його. ${note} Нове посилання спершу додай у списку посилань.</p>
-    <div id="source-descriptions-list"${kind === "game" && record?.steam?.appId != null ? ` data-steam-app="${esc(record.steam.appId)}"` : ""}>${entries.map((entry, i) => descriptionRowHtml(entry, i, links, record)).join("")}</div>
+    <p class="note">Обери посилання, з якого взято текст, і встав його. ${note} Нове посилання спершу додай у список посилань.</p>
+    <div id="source-descriptions-list"${kind === "game" && record?.steam?.appId != null ? ` data-steam-app="${esc(record.steam.appId)}"` : ""}${developerLinks}>${entries.map((entry, i) => descriptionRowHtml(entry, i, choices, {kind})).join("")}</div>
     <button class="add-row" type="button" id="add-source-description">+ Додати опис</button>
-    <template id="source-description-template">${descriptionRowHtml({linkId: "", language: "", text: "", observedOn: today}, "__INDEX__", links, record, {open: true})}</template>
+    <template id="source-description-template">${descriptionRowHtml({linkId: "", language: "", text: "", observedOn: today}, "__INDEX__", choices, {open: true, kind})}</template>
   </section>`;
 }
 
 /** Problems of the stored descriptions of one record: unknown or synced links, repeats. */
-export function sourceDescriptionIssues(record, kind) {
+export function sourceDescriptionIssues(record, kind, developers = []) {
   const issues = [];
   const seen = new Set();
+  const choices = new Map(sourceChoices(record, kind, developers).map(choice => [choice.link.id, choice]));
   for (const entry of record.sourceDescriptions ?? []) {
-    const link = record.links?.find(item => item.id === entry.linkId);
-    if (!link) issues.push(`опис посилається на відсутнє посилання «${entry.linkId}»`);
-    else if (kind === "game" && isSyncedSteamLink(link, record))
+    const own = record.links?.find(item => item.id === entry.linkId);
+    if (kind === "game" && own && isSyncedSteamLink(own, record))
       issues.push("опис зі сторінки Steam цієї гри підтягує синхронізація, вручну його не вносять");
+    else if (!choices.has(entry.linkId))
+      issues.push(`опис посилається на відсутнє посилання «${entry.linkId}»${kind === "game" ? " (ні в грі, ні в її розробників)" : ""}`);
     if (seen.has(entry.linkId)) issues.push(`для посилання «${entry.linkId}» вже є опис`);
     seen.add(entry.linkId);
   }
@@ -93,7 +116,7 @@ export function sourceDescriptionIssues(record, kind) {
 }
 
 /** Reads description rows; the language is detected when the editor left it empty. */
-export function readSourceDescriptions(form, record, kind) {
+export function readSourceDescriptions(form, record, kind, developers = []) {
   const indexes = new Set();
   for (const key of form.keys()) {
     const match = /^sourceDescriptions\[(\d+)\]\.linkId$/.exec(key);
@@ -113,19 +136,19 @@ export function readSourceDescriptions(form, record, kind) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(observedOn)) throw problem("Вкажи дату, коли текст узято.");
     entries.push({linkId, language, text, observedOn});
   }
-  // Same order as the links, so the stored data does not depend on the order of entry.
-  const order = sortLinks(record.links ?? []).map(link => link.id);
+  // Same order as the sources, so the stored data does not depend on the order of entry.
+  const order = sourceChoices(record, kind, developers).map(choice => choice.link.id);
   entries.sort((a, b) => order.indexOf(a.linkId) - order.indexOf(b.linkId));
-  const issues = sourceDescriptionIssues({...record, sourceDescriptions: entries}, kind);
+  const issues = sourceDescriptionIssues({...record, sourceDescriptions: entries}, kind, developers);
   if (issues.length) throw problem(`Описи з джерел: ${issues.join("; ")}.`);
   return entries;
 }
 
-/** Tabs for the public page: only public links, Russian texts left out, in link order. */
-export function publicSourceDescriptions(record) {
-  const links = sortLinks((record.links ?? []).filter(link => link.public));
-  return links.flatMap(link => (record.sourceDescriptions ?? [])
-    .filter(entry => entry.linkId === link.id && entry.language !== "ru")
-    .map(entry => ({id: link.id, platform: link.platform, label: linkName(link), url: link.url,
-      language: entry.language, text: entry.text, observedOn: entry.observedOn})));
+/** Tabs for the public page: only public links, Russian texts left out, in source order. */
+export function publicSourceDescriptions(record, kind = "game", developers = []) {
+  return sourceChoices(record, kind, developers).filter(choice => choice.link.public).flatMap(({link, owner}) =>
+    (record.sourceDescriptions ?? [])
+      .filter(entry => entry.linkId === link.id && entry.language !== "ru")
+      .map(entry => ({id: link.id, platform: link.platform, label: linkName(link), url: link.url,
+        owner: owner?.name, language: entry.language, text: entry.text, observedOn: entry.observedOn})));
 }
