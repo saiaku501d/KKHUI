@@ -13,10 +13,14 @@ const review = by => ({by, at: "2025-03-01T12:00:00.000Z", note: ""});
 const schema = warningClaimSchemaFor(standards);
 const valid = claim => schema.safeParse(claim).success;
 
-test("автоматичне підтвердження обмежено перевіреними фактами про мови й регіон", () => {
+test("автоматичне підтвердження обмежено перевіреними фактами про мови, регіон і відгуки куратора", () => {
   assert.equal(valid({...base,status:"confirmed",review:review("verified_fact")}),true);
   assert.equal(valid({...base,reason:"ru_region_available",status:"confirmed",review:review("verified_fact")}),true);
-  for (const reason of ["ru_social_language","ru_social_platform","curator_neutral","curator_negative"]) {
+  for (const [reason,assessment] of [["curator_positive","positive"],["curator_neutral","neutral"],["curator_negative","warning"]])
+    assert.equal(valid({...base,reason,assessment,status:"confirmed",review:review("verified_fact")}),true);
+  // The type of a curator statement is fixed by the review it comes from.
+  assert.equal(valid({...base,reason:"curator_neutral",assessment:"warning"}),false);
+  for (const reason of ["ru_social_language","ru_social_platform"]) {
     assert.equal(valid({...base,reason}),true);
     assert.equal(valid({...base,reason,status:"confirmed",review:review("verified_fact")}),false);
     assert.equal(valid({...base,reason,status:"confirmed",review:review("editor")}),true);
@@ -65,4 +69,12 @@ test("ручне твердження про мову не може посила
   assert.equal(duplicatesSyncedLanguage({...claim,origin:"automatic"},game),false);
   assert.equal(duplicatesSyncedLanguage({...claim,reason:"curator_negative"},game),false);
   assert.equal(duplicatesSyncedLanguage(claim,{id:"game-001",steam:{appId:null}}),false);
+});
+
+test("нейтральне твердження не дає балів", () => {
+  const standard = {id:"info", label:"Назва", description:"Опис", assessment:"neutral", points:0};
+  assert.equal(warningStandardSchema.safeParse(standard).success,true);
+  assert.equal(warningStandardSchema.safeParse({...standard,points:1}).success,false);
+  assert.equal(valid({...base,reason:"other",assessment:"neutral",points:2}),false);
+  assert.equal(valid({...base,reason:"other",assessment:"neutral",points:0}),true);
 });

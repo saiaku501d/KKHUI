@@ -16,6 +16,7 @@
     "sync:steam": "node scripts/check-steam.mjs",
     "sync:steam:catalog": "node scripts/sync-steam-catalog.mjs",
     "sync:steam-descriptions": "node scripts/sync-steam-descriptions.mjs",
+    "sync:steam-curator": "node scripts/sync-steam-curator.mjs",
     "sync:steam-tags": "node scripts/preview-steam-tags.mjs",
     "normalize:steam": "node scripts/normalize-steam.mjs",
     "reconcile:steam": "node scripts/reconcile-steam.mjs",

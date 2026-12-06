@@ -3,12 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import WarningDescription from '../components/WarningDescription.astro';
 import { warningStandards } from '../lib/catalog-warnings';
 import { criticalPoints, severityLabels } from '../lib/warning-scores';
-import { standardRule } from '../../scripts/warning-claims-core.mjs';
+import { claimPolarities, polarityOf, standardRule } from '../../scripts/warning-claims-core.mjs';
 
-const groups = [
-  { key: 'positive', label: 'Позитивні', sign: '+', standards: warningStandards.filter(item => item.assessment === 'positive') },
-  { key: 'negative', label: 'Застереження', sign: '−', standards: warningStandards.filter(item => item.assessment !== 'positive') },
-];
+const signs: Record<string, string> = { positive: '+', neutral: '', negative: '−' };
+const groups = Object.entries(claimPolarities).map(([key, label]) => ({
+  key, label, sign: signs[key], standards: warningStandards.filter(item => polarityOf(item.assessment) === key),
+})).filter(group => group.standards.length > 0);
 ---
 
 <BaseLayout title="Як працюють застереження · Каталог українських ігор">
@@ -24,7 +24,9 @@ const groups = [
       <li>Твердження з позначкою «Без доказів» показуються як застереження, але дають 0 балів, доки редакція не знайде підтвердження.</li>
       <li>Російська локалізація враховується для ігор, що вийшли після 24.02.2022.</li>
       <li>Мови, зазначені в Steam, підтверджуються автоматично за синхронізованими даними Steam. Редакторське твердження потрібне лише для мов з інших джерел: сайту, Patreon, самої гри. Позначка про наявну мову може з’явитися в каталозі ще до цього підтвердження.</li>
-      <li>Підтверджені факти про мови й регіон враховуються автоматично. Решту тверджень, зокрема про соцмережі й відгуки кураторів, вносить і перевіряє редакція.</li>
+      <li>Підтверджені факти про мови й регіон враховуються автоматично. Решту тверджень, зокрема про соцмережі, вносить і перевіряє редакція.</li>
+      <li>Відгуки куратора «Кривавий GameDev» завантажуються зі Steam автоматично. Його критерії здебільшого повторюють наші, тому бал дає лише негативна оцінка; рекомендація та інформаційний відгук показуються без балів.</li>
+      <li>Нейтральні твердження — лише інформація: вони не дають балів і не ставлять позначку застереження.</li>
       <li>Твердження про розробника враховуються в кожній його грі, а застереження щодо гри — у її розробника. Твердження про окрему людину враховуються також у студіях і командах, де вона працює. На сторінці вони показуються окремо від власних тверджень із посиланням на джерело.</li>
       <li>Кожне стандартне твердження впливає на бал один раз, навіть якщо його підтверджують кілька джерел або воно стосується і гри, і її розробника.</li>
       <li>У каталозі за замовчуванням спершу йдуть ігри без негативних балів, потім — з ними. У межах кожної групи ігри впорядковано від більшого балансу до меншого, далі за роком виходу. Режим «За балансом балів» показує всі ігри від більшого балансу до меншого.</li>
@@ -58,6 +60,7 @@ const groups = [
   li+li{margin-top:8px}
   dl{display:grid;gap:10px}
   [data-polarity='positive']{--tone:#a1e5be;--surface:#1d302c;--line:#416a59}
+  [data-polarity='neutral']{--tone:#bccbe2;--surface:#212835;--line:#3d4a5f}
   [data-polarity='negative']{--tone:#ffc2aa;--surface:#352729;--line:#744d4b}
   .standard{padding:12px 16px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
   h3,dt span{color:var(--tone)}

@@ -4,7 +4,7 @@ import {basename} from "node:path";
 import {fileURLToPath} from "node:url";
 import {z} from "zod";
 import {
-  claimAssessments, defaultClaimPoints, duplicatesSyncedLanguage, standardRule, standardsIssues,
+  claimAssessments, claimPolarities, defaultClaimPoints, duplicatesSyncedLanguage, polarityOf, standardRule, standardsIssues,
   syncedLanguageSourceMessage, warningClaimSchemaFor, warningStandardSchema,
 } from "./warning-claims-core.mjs";
 import {localizationConflicts, localizationLanguages, localizationReviewRows} from "./localization-review.mjs";
@@ -13,9 +13,8 @@ const claimsFile = fileURLToPath(new URL("../src/data/warning-claims.json", impo
 const standardsFile = fileURLToPath(new URL("../src/data/warning-standards.json", import.meta.url));
 const backups = new URL("../data/backups/manual/", import.meta.url);
 const states = {pending: "На перевірці", confirmed: "Підтверджено", rejected: "Відхилено"};
-const polarities = {positive: "Позитивні", negative: "Застереження"};
-const polarityOf = assessment => assessment === "positive" ? "positive" : "negative";
-const signedPoints = (assessment, points) => points === 0 ? "0" : `${polarityOf(assessment) === "positive" ? "+" : "−"}${points}`;
+const polarities = claimPolarities;
+const signedPoints = (assessment, points) => points === 0 || polarityOf(assessment) === "neutral" ? "0" : `${polarityOf(assessment) === "positive" ? "+" : "−"}${points}`;
 const unprovenLabel = "Без доказів";
 const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
