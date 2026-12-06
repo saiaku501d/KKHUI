@@ -1,7 +1,7 @@
 ---
-import WarningDescription from './WarningDescription.astro';
 import { severityLabels } from '../lib/warning-scores';
 import type { WarningRating, WarningRow } from '../lib/warning-scores';
+import { claimPolarities, polarityOf } from '../../scripts/warning-claims-core.mjs';
 
 interface Props {
   rating?: WarningRating;
@@ -10,18 +10,22 @@ interface Props {
 const { rating, mode } = Astro.props;
 const severity = rating?.severity ?? null;
 const title = severity ? severityLabels[severity] : 'Твердження';
-const split = (rows: WarningRow[]) => [
-  {key: 'positive', label: 'Позитивні', sign: '+', rows: rows.filter(row => row.assessment === 'positive')},
-  {key: 'negative', label: 'Застереження', sign: '−', rows: rows.filter(row => row.assessment !== 'positive')},
-];
+type Polarity = keyof typeof claimPolarities;
+const signs: Record<Polarity, string> = { positive: '+', neutral: '', negative: '−' };
+const polarityKeys = Object.keys(claimPolarities) as Polarity[];
+const polarity = (row: WarningRow) => polarityOf(row.assessment) as Polarity;
+const split = (rows: WarningRow[]) => polarityKeys.map(key => ({
+  key, label: claimPolarities[key], sign: signs[key], rows: rows.filter(row => polarity(row) === key),
+}));
 const groups = split(rating?.rows ?? []);
 const related = rating?.related ?? [];
 const relatedLabels = {developer: 'розробник', game: 'гра', member: 'учасник'};
 type RelatedEntity = typeof related[number];
 const relatedHref = (item: RelatedEntity) =>
   `/${item.kind === 'game' ? 'games' : 'developers'}/${item.slug}/#statements-details`;
-const points = (row: WarningRow, sign: string) => !row.counted ? 'повтор' : row.points ? `${sign}${row.points}` : '0';
-// Related statements are grouped by statement, each listing the entities it comes from.
+const points = (row: WarningRow) => !row.counted ? 'повтор' : row.points ? `${signs[polarity(row)]}${row.points}` : '0';
+// Related statements are merged by statement (the same one counts once), then grouped by the entities they
+// come from, so one developer's statements sit under a single heading.
 const relatedStatements: {key: string; row: WarningRow; entities: RelatedEntity[]}[] = [];
 related.forEach(item => item.rows.forEach((row, index) => {
   const key = row.reason === 'other' ? `other:${item.kind}:${item.id}:${index}` : row.reason;
@@ -31,9 +35,16 @@ related.forEach(item => item.rows.forEach((row, index) => {
   else if (!row.unproven) statement.row.unproven = false;
   if (!statement.entities.includes(item)) statement.entities.push(item);
 }));
-const relatedGroups = split(relatedStatements.map(item => item.row)).map(group => ({
-  ...group, statements: relatedStatements.filter(item => group.rows.includes(item.row)),
-}));
+const entityGroups: {key: string; entities: RelatedEntity[]; rows: WarningRow[]}[] = [];
+for (const statement of relatedStatements) {
+  const key = statement.entities.map(item => `${item.kind}:${item.id}`).join('|');
+  let group = entityGroups.find(entry => entry.key === key);
+  if (!group) entityGroups.push(group = {key, entities: statement.entities, rows: []});
+  group.rows.push(statement.row);
+}
+for (const group of entityGroups) {
+  group.rows.sort((a, b) => polarityKeys.indexOf(polarity(a)) - polarityKeys.indexOf(polarity(b)) || b.points - a.points);
+}
 const summaryEntities = related.slice(0, 3);
 const hasRepeats = [...(rating?.rows ?? []), ...relatedStatements.map(item => item.row)].some(row => !row.counted);
 const balance = rating && (rating.balance < 0 ? `−${-rating.balance}` : rating.balance > 0 ? `+${rating.balance}` : '0');
@@ -52,29 +63,35 @@ const balance = rating && (rating.balance < 0 ? `−${-rating.balance}` : rating
         <div class="group" data-polarity={group.key}>
           <h3>{group.label}</h3>
           <ul>
-            {(mode === 'summary' ? group.rows.slice(0, 2) : group.rows).map((row, index) => (
+            {(mode === 'summary' ? group.rows.slice(0, 2) : group.rows).map(row => (
               <li>
-                <div class="row-heading">
-                  <strong>{row.summary}{row.unproven && <span class="unproven">Без доказів</span>}</strong>
-                  <span class="points">{points(row, group.sign)}</span>
-                </div>
-                {mode === 'details' && row.sources.map((source, sourceIndex) => (
-                  <div class="source">
-                    {source.observations.map((observation, observationIndex) => (
-                      <div class="observation">
-                        {observation.summary && <strong>{observation.summary}</strong>}
-                        <WarningDescription
-                          id={`statement-description-${group.key}-${index}-${sourceIndex}-${observationIndex}`}
-                          description={observation.description}
-                        />
-                        <span class="meta"><time datetime={observation.observedOn}>{observation.observedOn}</time>
-                          · {observation.origin === 'automatic' ? 'Зібрано автоматично' : 'Внесено редактором'}
-                          {observation.unproven && ' · Без доказів'}</span>
+                {mode === 'summary' ? (
+                  <div class="row-heading">
+                    <strong>{row.summary}{row.unproven && <span class="unproven">Без доказів</span>}</strong>
+                    <span class="points">{points(row)}</span>
+                  </div>
+                ) : (
+                  <details class="statement">
+                    <summary class="row-heading">
+                      <strong>{row.summary}{row.unproven && <span class="unproven">Без доказів</span>}</strong>
+                      <span class="points">{points(row)}</span>
+                    </summary>
+                    {row.sources.map(source => (
+                      <div class="source">
+                        {source.observations.map(observation => (
+                          <div class="observation">
+                            {observation.summary && <strong>{observation.summary}</strong>}
+                            <p class="description">{observation.description}</p>
+                            <span class="meta"><time datetime={observation.observedOn}>{observation.observedOn}</time>
+                              · {observation.origin === 'automatic' ? 'Зібрано автоматично' : 'Внесено редактором'}
+                              {observation.unproven && ' · Без доказів'}</span>
+                          </div>
+                        ))}
+                        <a href={source.url} target="_blank" rel="noopener noreferrer">Джерело</a>
                       </div>
                     ))}
-                    <a href={source.url} target="_blank" rel="noopener noreferrer">Джерело</a>
-                  </div>
-                ))}
+                  </details>
+                )}
               </li>
             ))}
           </ul>
@@ -88,19 +105,16 @@ const balance = rating && (rating.balance < 0 ? `−${-rating.balance}` : rating
     ) : (
       <div class="related">
         <h3 class="related-title">Пов’язані твердження</h3>
-        {relatedGroups.filter(group => group.statements.length > 0).map(group => (
-          <div class="group" data-polarity={group.key}>
-            <h3>{group.label}</h3>
+        {entityGroups.map(group => (
+          <div class="entity-group">
+            <p class="entities">{group.entities.map((item, index) => (
+              <>{index > 0 && ', '}{relatedLabels[item.kind]} <a href={relatedHref(item)}>{item.title}</a></>
+            ))}</p>
             <ul>
-              {group.statements.map(({row, entities}) => (
-                <li>
-                  <div class="row-heading">
-                    <strong>{row.summary}{row.unproven && <span class="unproven">Без доказів</span>}</strong>
-                    <span class="points">{points(row, group.sign)}</span>
-                  </div>
-                  <p class="entities">{entities.map((item, index) => (
-                    <>{index > 0 && ', '}{relatedLabels[item.kind]} <a href={relatedHref(item)}>{item.title}</a></>
-                  ))}</p>
+              {group.rows.map(row => (
+                <li class="row-heading" data-polarity={polarity(row)}>
+                  <strong>{row.summary}{row.unproven && <span class="unproven">Без доказів</span>}</strong>
+                  <span class="points">{points(row)}</span>
                 </li>
               ))}
             </ul>
@@ -116,6 +130,7 @@ const balance = rating && (rating.balance < 0 ? `−${-rating.balance}` : rating
 <style>
   .statements{min-width:0;overflow-wrap:anywhere}
   [data-polarity='positive']{--tone:#a1e5be;--surface:#1d302c;--line:#416a59}
+  [data-polarity='neutral']{--tone:#bccbe2;--surface:#212835;--line:#3d4a5f}
   [data-polarity='negative']{--tone:#ffc2aa;--surface:#352729;--line:#744d4b}
   .totals{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
   .totals div{display:flex;align-items:baseline;gap:7px;padding:4px 8px;border-radius:6px;background:var(--surface,#283346);color:var(--tone,#eef4fd)}
@@ -123,21 +138,32 @@ const balance = rating && (rating.balance < 0 ? `−${-rating.balance}` : rating
   .totals dd,.points{font-variant-numeric:tabular-nums;font-weight:700;margin:0}
   .groups{display:grid;gap:10px;margin:10px 0}
   .groups:empty{display:none}
-  .group{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+  .group{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
   h2{font-size:1.2rem;margin:0 0 8px}
-  h3{color:var(--tone);font-size:.88rem;margin:0 0 5px}
+  h3{color:var(--tone);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;margin:4px 0 2px}
   .related-summary{margin:7px 0;font-size:.9rem}
-  .related{display:grid;gap:8px;margin:10px 0}
-  .related-title{color:#eef4fd}
-  .entities{margin:3px 0 0;font-size:.88rem}
-  .unproven{display:inline-block;margin-left:7px;padding:0 6px;border:1px dashed currentColor;border-radius:5px;font-size:.75rem;font-weight:400;vertical-align:middle}
   ul{display:grid;list-style:none;margin:0;padding:0}
-  li+li{margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
-  .row-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-  .points{color:var(--tone)}
-  .source{margin-top:6px}
-  .source+.source{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+  li+li{border-top:1px solid var(--line)}
+  .row-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:6px 0}
+  .row-heading strong{font-size:.92rem}
+  .points{color:var(--tone);white-space:nowrap}
+  .unproven{display:inline-block;margin-left:7px;padding:0 6px;border:1px dashed currentColor;border-radius:5px;font-size:.75rem;font-weight:400;vertical-align:middle}
+  /* Each statement is one line until opened: its explanation, date and source are inside. */
+  .statement summary{cursor:pointer;list-style:none}
+  .statement summary::-webkit-details-marker{display:none}
+  .statement summary strong::before{content:'▸';display:inline-block;width:1em;color:var(--tone)}
+  .statement[open] summary strong::before{content:'▾'}
+  .statement summary:hover strong{text-decoration:underline;text-decoration-color:var(--line)}
+  .source{padding:0 0 8px 1em}
+  .source+.source{padding-top:8px;border-top:1px dashed var(--line)}
   .observation+.observation{margin-top:6px}
-  .observation strong{font-size:.9rem}
-  .meta,a{color:#c4d3eb;font-size:.85rem}
+  .observation strong{font-size:.88rem}
+  .description{margin:2px 0 4px;line-height:1.55;white-space:pre-line;font-size:.9rem}
+  .meta,a{color:#c4d3eb;font-size:.82rem}
+  .related{display:grid;gap:10px;margin:14px 0 10px}
+  .related-title{color:#eef4fd;text-transform:none;letter-spacing:normal;font-size:.95rem;margin:0}
+  .entity-group{padding:4px 12px;border:1px solid #303948;border-radius:8px}
+  .entities{margin:4px 0 2px;font-size:.82rem;color:#aab6c8}
+  .entity-group li{--line:#303948;padding-left:9px;border-left:3px solid var(--tone)}
+  .entity-group li+li{border-top:1px solid #262d39}
 </style>

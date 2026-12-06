@@ -1,4 +1,4 @@
-import { defaultClaimPoints } from '../../scripts/warning-claims-core.mjs';
+import { defaultClaimPoints, polarityOf } from '../../scripts/warning-claims-core.mjs';
 
 export type WarningStandard = {
   id: string;
@@ -55,6 +55,20 @@ type SteamFact = {
   /** Russian-region availability from Steam sync; see scripts/steam-regions-core.mjs. */
   regions?: { ru: Record<RegionField, string>; checkedAt: string };
 };
+
+/** A review of the curator «Кривавий GameDev» for a catalog game; see scripts/steam-curator-core.mjs. */
+export type CuratorReview = {
+  appId: string;
+  rating: 'recommended' | 'informational' | 'not_recommended';
+  reviewedOn: string | null;
+  text: string;
+  sourceUrl: string;
+};
+const curatorStatements = {
+  recommended: { reason: 'curator_positive', assessment: 'positive' },
+  informational: { reason: 'curator_neutral', assessment: 'neutral' },
+  not_recommended: { reason: 'curator_negative', assessment: 'warning' },
+} as const;
 
 type ClaimObservation = Pick<ClaimContent, 'summary' | 'description' | 'observedOn' | 'origin' | 'unproven'>;
 type ClaimSource = { url: string; observations: ClaimObservation[] };
@@ -157,8 +171,20 @@ function languageFact(game: Game, language: Language, snapshot: SteamFact | unde
   }
 }
 
-function automaticClaims(game: Game, snapshot: SteamFact | undefined, evidence: Evidence[]): ClaimContent[] {
+function automaticClaims(
+  game: Game, snapshot: SteamFact | undefined, evidence: Evidence[], review?: CuratorReview, curatorCheckedAt?: string | null,
+): ClaimContent[] {
   const claims: ClaimContent[] = [];
+  // The curator's review counts only while it is about the game's current Steam app.
+  if (review && game.steam?.appId != null && review.appId === String(game.steam.appId)) {
+    claims.push({
+      ...curatorStatements[review.rating],
+      description: review.text || 'Куратор залишив оцінку без тексту.',
+      sourceUrl: review.sourceUrl,
+      observedOn: review.reviewedOn ?? curatorCheckedAt?.slice(0, 10) ?? '',
+      origin: 'automatic',
+    });
+  }
   for (const language of ['uk', 'ru'] as const) {
     const fact = languageFact(game, language, snapshot, evidence);
     if (!fact) continue;
@@ -210,8 +236,6 @@ function claimSourceKey(reason: string, url: string) {
   return url;
 }
 
-const polarityOf = (assessment: string) => assessment === 'positive' ? 'positive' : 'negative';
-
 function addClaimSource(row: WarningRow, claim: ClaimContent) {
   const key = claimSourceKey(row.reason, claim.sourceUrl);
   let source = row.sources.find(item => claimSourceKey(row.reason, item.url) === key);
@@ -236,6 +260,7 @@ export function scoreWarnings(
   steam: Record<string, SteamFact> = {},
   evidence: Evidence[] = [],
   memberships: Membership[] = [],
+  curator: { checkedAt?: string | null; entries: Record<string, CuratorReview> } = { entries: {} },
 ) {
   const standardById = new Map(standards.map(standard => [standard.id, standard]));
   const confirmed = new Map<string, Claim[]>();
@@ -296,8 +321,9 @@ export function scoreWarnings(
     for (const row of all) {
       row.counted = counted.has(row);
       if (!row.counted) continue;
-      if (polarityOf(row.assessment) === 'positive') positivePoints += row.points;
-      else negativePoints += row.points;
+      const polarity = polarityOf(row.assessment);
+      if (polarity === 'positive') positivePoints += row.points;
+      else if (polarity === 'negative') negativePoints += row.points;
     }
     const severity = negativePoints >= criticalPoints ? 'critical'
       : all.some(row => polarityOf(row.assessment) === 'negative') ? 'warning' : null;
@@ -315,7 +341,8 @@ export function scoreWarnings(
   const confirmedGameReasons = new Map<string, Set<string>>();
   for (const game of games) {
     const manual = confirmed.get(`game:${game.id}`) ?? [];
-    const facts = automaticClaims(game, steam[game.id], evidenceByGame.get(game.id) ?? []);
+    const review = Object.hasOwn(curator.entries, game.id) ? curator.entries[game.id] : undefined;
+    const facts = automaticClaims(game, steam[game.id], evidenceByGame.get(game.id) ?? [], review, curator.checkedAt);
     const statements = [...manual, ...facts];
     confirmedGameReasons.set(game.id, new Set(statements.map(row => row.reason)));
     const afterCutoff = isReleaseAfterCutoff(game);

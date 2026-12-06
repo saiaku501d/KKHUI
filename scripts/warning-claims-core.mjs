@@ -5,8 +5,10 @@ export const standardRules = {
   uk_localization: {assessment: "positive", kind: "game", verifiedFact: true},
   ru_region_available: {assessment: "warning", kind: "game", verifiedFact: true},
   ru_region_unavailable: {assessment: "positive", kind: "game", verifiedFact: true},
-  curator_neutral: {kind: "game"},
-  curator_negative: {kind: "game"},
+  // Reviews of the curator «Кривавий GameDev», collected by npm run sync:steam-curator.
+  curator_positive: {assessment: "positive", kind: "game", verifiedFact: true},
+  curator_neutral: {assessment: "neutral", kind: "game", verifiedFact: true},
+  curator_negative: {assessment: "warning", kind: "game", verifiedFact: true},
   pro_ukrainian_stance: {kind: "developer"},
 };
 
@@ -32,10 +34,20 @@ export function duplicatesSyncedLanguage(claim, game) {
 
 export const claimAssessments = {
   positive: "Позитивне твердження",
+  neutral: "Нейтральне твердження",
   warning: "Застереження",
   critical: "Серйозне застереження",
 };
-export const defaultClaimPoints = {positive: 1, warning: 1, critical: 5};
+export const defaultClaimPoints = {positive: 1, neutral: 0, warning: 1, critical: 5};
+
+/**
+ * Where a statement goes: positive ones add positive points, negative ones (warnings) add negative points and
+ * give the «Є застереження» mark. Neutral ones are information only: no points and no mark.
+ */
+export const claimPolarities = {positive: "Позитивні", neutral: "Нейтральні", negative: "Застереження"};
+export function polarityOf(assessment) {
+  return assessment === "positive" ? "positive" : assessment === "neutral" ? "neutral" : "negative";
+}
 const assessment = z.enum(Object.keys(claimAssessments));
 const reason = z.string().regex(/^[a-z][a-z0-9_-]{0,79}$/);
 const points = z.int().nonnegative();
@@ -52,6 +64,8 @@ export const warningStandardSchema = z.strictObject({
     ctx.addIssue({code:"custom", path:["id"], message:"Цей ідентифікатор зарезервовано для власних тверджень."});
   if (rule?.assessment && standard.assessment !== rule.assessment)
     ctx.addIssue({code:"custom", path:["assessment"], message:"Тип автоматичного твердження фіксований."});
+  if (standard.assessment === "neutral" && standard.points !== 0)
+    ctx.addIssue({code:"custom", path:["points"], message:"Нейтральне твердження не дає балів."});
 });
 
 export const warningClaimItemSchema = z.strictObject({
@@ -83,13 +97,15 @@ export const warningClaimItemSchema = z.strictObject({
     ctx.addIssue({code:"custom", path:["summary"], message:"Для власного твердження потрібен короткий підпис."});
   if (rule?.kind && claim.kind !== rule.kind)
     ctx.addIssue({code:"custom", path:["kind"], message:"Ця причина недоступна для цього типу запису."});
+  if (claim.assessment === "neutral" && claim.points)
+    ctx.addIssue({code:"custom", path:["points"], message:"Нейтральне твердження не дає балів."});
   if (claim.reason !== "other" && claim.points !== undefined)
     ctx.addIssue({code:"custom", path:["points"], message:"Бали стандартного твердження задаються в загальних налаштуваннях."});
   if ((claim.status === "pending") === Boolean(claim.review))
     ctx.addIssue({code:"custom", path:["review"], message:"Стан твердження не відповідає рішенню."});
   if (claim.review?.by === "verified_fact" &&
       (!rule?.verifiedFact || claim.origin !== "automatic" || claim.status !== "confirmed" || claim.unproven))
-    ctx.addIssue({code:"custom", path:["review"], message:"Автоматичне підтвердження дозволене лише для перевірених фактів про мови й регіон."});
+    ctx.addIssue({code:"custom", path:["review"], message:"Автоматичне підтвердження дозволене лише для перевірених фактів про мови, регіон і відгуки куратора."});
 });
 
 export function warningClaimSchemaFor(standards) {

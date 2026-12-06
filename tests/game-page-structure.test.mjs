@@ -91,3 +91,10 @@ test('edit history: toolbar button opens a compact side panel; each applied edit
   // Unapplied edits come from the local queue on the dev server only.
   assert.match(queue, /if \(!import\.meta\.env\?\.DEV\) return \[\];/);
 });
+
+test('statements: each own statement is one collapsible line; related ones are grouped by entity', () => {
+  const statements = read('src/components/WarningStatements.astro');
+  assert.match(statements, /<details class="statement">\s*<summary class="row-heading">/);
+  assert.match(statements, /entityGroups\.map\(group =>/);
+  assert.match(statements, /claimPolarities/);
+});

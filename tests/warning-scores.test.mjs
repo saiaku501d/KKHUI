@@ -287,3 +287,34 @@ test('твердження учасника враховуються в студ
   // Members' statements do not reach the studio's games: a game sees only the studio's own statements.
   assert.deepEqual(byGame.get('studio-game').related.map(item=>[item.id,item.rows.length]),[['studio',1]]);
 });
+
+test('відгук куратора: рекомендація й інформаційний відгук без балів, негативний — мінус бал', () => {
+  const curatorStandards = [
+    {id:'curator_positive',assessment:'positive',points:0,label:'Позитивна оцінка',description:'-'},
+    {id:'curator_neutral',assessment:'neutral',points:0,label:'Нейтральна оцінка',description:'-'},
+    {id:'curator_negative',assessment:'warning',points:1,label:'Негативна оцінка',description:'-'},
+  ];
+  const review = (appId, rating) => ({appId, rating, reviewedOn:'2026-11-21', text:'✅ Не продається на рф\n❇️ Українська локалізація',
+    sourceUrl:`https://store.steampowered.com/app/${appId}/?curator_clanid=45100494`});
+  const games = [
+    {...game('good'),steam:{appId:1}}, {...game('info'),steam:{appId:2}},
+    {...game('bad'),steam:{appId:'3'}}, {...game('moved'),steam:{appId:5}},
+  ];
+  const curator = {checkedAt:'2026-12-06T10:00:00Z', entries:{
+    good:review('1','recommended'), info:review('2','informational'), bad:review('3','not_recommended'),
+    moved:review('4','not_recommended'),
+  }};
+  const {byGame} = scoreWarnings(games, [], [], curatorStandards, {}, [], [], curator);
+  const good = byGame.get('good');
+  assert.deepEqual([good.positivePoints, good.negativePoints, good.severity], [0, 0, null]);
+  assert.deepEqual(good.rows.map(row => [row.reason, row.assessment, row.points]), [['curator_positive','positive',0]]);
+  assert.equal(good.rows[0].sources[0].observations[0].description, '✅ Не продається на рф\n❇️ Українська локалізація');
+  assert.equal(good.rows[0].sources[0].observations[0].origin, 'automatic');
+  // A neutral statement is information only: no points and no «Є застереження» mark.
+  const info = byGame.get('info');
+  assert.deepEqual([info.rows[0].assessment, info.negativePoints, info.severity], ['neutral', 0, null]);
+  const bad = byGame.get('bad');
+  assert.deepEqual([bad.negativePoints, bad.balance, bad.severity], [1, -1, 'warning']);
+  // A review of another Steam app (the game's AppID changed) is not about this game.
+  assert.deepEqual(byGame.get('moved').rows, []);
+});
