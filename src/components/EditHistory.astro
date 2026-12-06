@@ -1,0 +1,71 @@
+---
+import { formatHistoryTime, statusLabels } from '../lib/edit-history';
+import type { HistoryRow } from '../lib/edit-history';
+
+/**
+ * Side panel with a compact list of edits of one game or developer; opened by the «Історія правок» button
+ * or by the #edit-history address. An applied edit opens its own page; an unapplied one (dev server only)
+ * opens the local review queue.
+ */
+interface Props { rows: HistoryRow[]; }
+const { rows } = Astro.props;
+---
+{rows.length > 0 && (
+  <dialog class="history-drawer" id="edit-history" aria-labelledby="edit-history-title">
+    <header>
+      <h2 id="edit-history-title">Історія правок <span>{rows.length}</span></h2>
+      <button type="button" class="close" data-history-close aria-label="Закрити історію правок">×</button>
+    </header>
+    <ol>
+      {rows.map(row => (
+        <li>
+          <a href={row.href} data-status={row.status}
+            {...(row.external ? { target: '_blank', rel: 'noopener noreferrer', title: 'Відкрити в редакторській черзі' } : {})}>
+            <span class="meta">
+              <time datetime={row.at}>{formatHistoryTime(row.at)}</time>
+              <span class="origin">{row.origin}{row.detail && <> · {row.detail}</>}</span>
+            </span>
+            <span class="fields">{row.title}</span>
+            <span class="status">{statusLabels[row.status]}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </dialog>
+)}
+
+<script>
+  for (const dialog of document.querySelectorAll<HTMLDialogElement>('#edit-history')) {
+    const open = () => { if (!dialog.open) dialog.showModal(); };
+    for (const button of document.querySelectorAll('[data-history-open]')) button.addEventListener('click', open);
+    dialog.querySelector('[data-history-close]')?.addEventListener('click', () => dialog.close());
+    // A click on the dimmed backdrop (outside the panel) closes it.
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+    // The page of an edit links back here with #edit-history: the panel opens again.
+    dialog.addEventListener('close', () => {
+      if (location.hash === '#edit-history') history.replaceState(null, '', location.pathname + location.search);
+    });
+    if (location.hash === '#edit-history') open();
+  }
+</script>
+
+<style>
+  .history-drawer{position:fixed;inset:0 0 0 auto;margin:0;width:min(400px,100vw);height:100dvh;max-height:100dvh;box-sizing:border-box;padding:0 0 18px;border:0;border-left:1px solid #303744;background:#14181f;color:#eef2f8;overflow-y:auto}
+  .history-drawer::backdrop{background:#05070bb3}
+  header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:#14181f;border-bottom:1px solid #2a313d}
+  h2{margin:0;font-size:1.05rem}
+  h2 span{font-size:.78rem;font-weight:500;color:#9fb0c6;margin-left:6px}
+  .close{border:0;background:transparent;color:#cfd9ea;font-size:1.6rem;line-height:1;cursor:pointer;padding:0 4px}
+  ol{list-style:none;margin:0;padding:6px 8px}
+  li+li{border-top:1px solid #222935}
+  a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;padding:9px 10px;border-radius:7px;color:inherit;text-decoration:none}
+  a:hover,a:focus-visible{background:#1c232e}
+  .meta{display:flex;flex-wrap:wrap;gap:0 8px;font-size:.72rem;color:#9fb0c6;min-width:0}
+  time{font-variant-numeric:tabular-nums}
+  .fields{grid-column:1;font-size:.84rem;font-weight:600;overflow-wrap:anywhere}
+  .status{grid-column:2;grid-row:1 / span 2;align-self:center;font-size:.68rem;font-weight:700;padding:3px 7px;border-radius:5px;white-space:nowrap;background:#1d3a2c;color:#bdf0d2}
+  [data-status='pending'] .status{background:#3d3218;color:#f5dc9d}
+  [data-status='applying'] .status{background:#1e3050;color:#c3d7ff}
+  [data-status='rejected'] .status{background:#2d2f36;color:#b9c0cc}
+  [data-status='rejected'] .fields{color:#aab3c2}
+</style>

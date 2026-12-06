@@ -29,7 +29,8 @@
     "admin:local": "node scripts/editor-panel.mjs",
     "admin:tags": "node scripts/tag-dictionary-editor.mjs",
     "migrate:steam-tags": "node scripts/migrate-steam-tag-mappings.mjs",
-    "ids:new": "node scripts/generate-identifiers.mjs"
+    "ids:new": "node scripts/generate-identifiers.mjs",
+    "history:import": "node scripts/import-edit-history.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",

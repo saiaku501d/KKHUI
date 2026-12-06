@@ -9,6 +9,9 @@ import DeveloperCard from '../../components/DeveloperCard.astro';
 import GameCard from '../../components/GameCard.astro';
 import PageSidebar from '../../components/PageSidebar.astro';
 import PageToolbar from '../../components/PageToolbar.astro';
+import EditHistory from '../../components/EditHistory.astro';
+import { historyRows } from '../../lib/edit-history';
+import { localReviewQueue } from '../../lib/local-review-queue.mjs';
 import DescriptionTabs from '../../components/DescriptionTabs.astro';
 import WarningStatements from '../../components/WarningStatements.astro';
 import { catalogWarnings } from '../../lib/catalog-warnings';
@@ -60,6 +63,7 @@ const aliases = (developer.aliases ?? [])
 // JSON з порожніми масивами може породжувати never[] у TypeScript.
 const participation = participationJson as { memberships: Membership[]; credits: Credit[] };
 const developersById = new Map(developers.map(item => [item.id, item]));
+const history = historyRows('developer', developer.id, localReviewQueue());
 const directGames = games.filter(game => (game.developerIds as string[]).includes(developer.id));
 const personCredits = isPerson
   ? participation.credits.filter(credit => credit.personId === developer.id)
@@ -108,7 +112,8 @@ const country = developer.country?.trim() || 'Не встановлено';
 
 <BaseLayout title={`${developer.name} — Каталог українських ігор`}>
   <main class="developer-page">
-    <PageToolbar kind="developer" id={developer.id} updatedAt={recordTimestamp.updatedAt} createdAt={recordTimestamp.createdAt} />
+    <PageToolbar kind="developer" id={developer.id} updatedAt={recordTimestamp.updatedAt} createdAt={recordTimestamp.createdAt} historyCount={history.length} />
+    <EditHistory rows={history} />
 
     <div class="layout">
       <div class="main-column">
@@ -226,10 +231,10 @@ const country = developer.country?.trim() || 'Не встановлено';
   .stats strong{color:#edf3ff;font-variant-numeric:tabular-nums}
   /* Основна й бічна колонки починаються з одного рівня і не перетинаються. */
   .layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
-  .main-column{display:flex;flex-direction:column;gap:16px;min-width:0}
-  .content-panel{background:#1b2029;border:1px solid #303744;border-radius:12px;min-width:0;padding:16px}
+  .main-column{display:flex;flex-direction:column;gap:30px;min-width:0}
+  .content-panel{min-width:0}
   .section-head{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-bottom:12px}
-  .section-head h2{font-size:1.1rem;margin:0 0 4px}
+  .section-head h2{font-size:1.2rem;margin:0 0 4px}
   .section-head p{font-size:.8rem;color:#a6b0c3;line-height:1.5;margin:0}
   .section-count{flex:none;border:1px solid #364356;background:#273041;border-radius:7px;padding:3px 8px;color:#c5d5f0;font-size:.8rem}
   .game-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:16px 14px}
@@ -243,5 +248,5 @@ const country = developer.country?.trim() || 'Не встановлено';
   .empty{color:#a8b3c4;font-size:.88rem;margin:0;line-height:1.6}
   @media(max-width:1120px){.layout{grid-template-columns:minmax(0,1fr) 292px}}
   @media(max-width:930px){.layout{grid-template-columns:1fr}}
-  @media(max-width:600px){.developer-page{padding:12px 14px 32px}.profile-head{gap:14px;align-items:start}.profile-head :global(.developer-avatar){--avatar-size:76px!important}.content-panel{padding:14px}.game-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:12px 10px}}
+  @media(max-width:600px){.developer-page{padding:12px 14px 32px}.profile-head{gap:14px;align-items:start}.profile-head :global(.developer-avatar){--avatar-size:76px!important}.game-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:12px 10px}}
 </style>

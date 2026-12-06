@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import games from '../../data/games.json';
+import developers from '../../data/developers.json';
+import { allHistory, fieldLabel, formatHistoryTime, formatHistoryValue, originDetail, originLabel, statusLabels } from '../../lib/edit-history';
+import type { HistoryEntry } from '../../lib/edit-history';
+
+/** Page of one applied edit: what changed, when, where it came from. */
+export function getStaticPaths() {
+  return allHistory().map(entry => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props as { entry: HistoryEntry };
+const game = entry.subject.kind === 'game' ? games.find(item => item.id === entry.subject.id) : undefined;
+const developer = entry.subject.kind === 'developer' ? developers.find(item => item.id === entry.subject.id) : undefined;
+const subjectName = game ? (game.title || game.originalTitle) : developer ? developer.name : entry.subject.id;
+const subjectPath = game ? `/games/${game.slug}/` : developer ? `/developers/${developer.slug}/` : null;
+const context = { developers: new Map(developers.map(item => [item.id, item.name])), links: (game ?? developer)?.links ?? [] };
+const detail = originDetail(entry.sourceUrl);
+const heading = entry.action === 'created' ? 'Додано до каталогу' : 'Правка запису';
+---
+<BaseLayout title={`${heading}: ${subjectName}`}>
+  <main class="edit-page">
+    {subjectPath && <a class="back" href={`${subjectPath}#edit-history`}>← Історія правок: {subjectName}</a>}
+    <h1>{heading}</h1>
+    <p class="subject">
+      {entry.subject.kind === 'game' ? 'Гра: ' : 'Розробник: '}
+      {subjectPath ? <a href={subjectPath}>{subjectName}</a> : <span>{subjectName} (запис більше не існує)</span>}
+    </p>
+
+    <dl class="facts">
+      <div><dt>Статус</dt><dd><span class="status">{statusLabels.applied}</span></dd></div>
+      <div><dt>Час</dt><dd><time datetime={entry.appliedAt}>{formatHistoryTime(entry.appliedAt)}</time></dd></div>
+      <div><dt>Походження</dt><dd>{originLabel(entry.origin)}{detail && <> · {detail}</>}</dd></div>
+      {entry.sourceUrl && <div><dt>Джерело</dt><dd><a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">{entry.sourceUrl}</a></dd></div>}
+    </dl>
+
+    <h2>Змінені поля <span>{entry.changes.length}</span></h2>
+    {entry.fieldsOnly && <p class="note">Для цієї давньої правки збереглися лише назви змінених полів.</p>}
+    <ul class="changes">
+      {entry.changes.map(change => (
+        <li>
+          <h3>{fieldLabel(change.field)}</h3>
+          {!entry.fieldsOnly && (
+            <div class="values" data-action={entry.action}>
+              {entry.action === 'updated' && <div class="before"><span>Було</span><p>{formatHistoryValue(change.field, change.before, context)}</p></div>}
+              <div class="after"><span>{entry.action === 'created' ? 'Значення' : 'Стало'}</span><p>{formatHistoryValue(change.field, change.after, context)}</p></div>
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
+  </main>
+</BaseLayout>
+
+<style>
+  :global(body){margin:0;background:#111318;color:#f1f3f8;font-family:system-ui,sans-serif}
+  :global(a){color:#aec4ff}
+  .edit-page{max-width:900px;margin:0 auto;padding:20px 24px 48px;box-sizing:border-box}
+  .back{display:inline-block;font-size:.85rem;margin-bottom:14px}
+  h1{margin:0 0 6px;font-size:clamp(1.4rem,2.6vw,1.9rem)}
+  .subject{margin:0 0 22px;color:#aab6c8}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px 20px;margin:0 0 30px;padding:14px;border:1px solid #2c3442;border-radius:10px}
+  .facts div{min-width:0}
+  dt{font-size:.74rem;color:#9cacbf;margin-bottom:4px}
+  dd{margin:0;font-size:.9rem;overflow-wrap:anywhere}
+  .status{display:inline-block;font-size:.75rem;font-weight:700;padding:3px 8px;border-radius:5px;background:#1d3a2c;color:#bdf0d2}
+  h2{font-size:1.2rem;margin:0 0 12px}
+  h2 span{font-size:.8rem;font-weight:500;color:#9fb0c6;margin-left:6px}
+  .note{color:#9fb0c6;font-size:.85rem}
+  .changes{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+  h3{font-size:.92rem;margin:0 0 8px;color:#dbe4f3}
+  .values{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .values[data-action='created']{grid-template-columns:1fr}
+  .values div{min-width:0;padding:8px 10px;border-radius:8px}
+  .values span{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;opacity:.75;margin-bottom:3px}
+  .values p{margin:0;font-size:.86rem;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
+  .before{background:#2a1f24;color:#f2d3d6}
+  .after{background:#1b2b24;color:#d3f2e1}
+  @media(max-width:640px){.edit-page{padding:14px 14px 36px}.values{grid-template-columns:1fr}}
+</style>

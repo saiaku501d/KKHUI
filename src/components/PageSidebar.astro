@@ -21,30 +21,38 @@ const visibleLinks = links.filter(item => item.public !== false);
   {Astro.slots.has('before') && <slot name="before" />}
   {facts.length > 0 && (
     <section class="side-panel">
-      <h2>Відомості</h2>
-      <dl class="side-facts">
-        {facts.map(fact => <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
-      </dl>
-      {note && <p class="side-note">{note}</p>}
+      <h2 class="side-title">Відомості</h2>
+      <div class="side-box">
+        <dl class="side-facts">
+          {facts.map(fact => <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
+        </dl>
+        {note && <p class="side-note">{note}</p>}
+      </div>
     </section>
   )}
   <section class="side-panel resources-panel">
-    {visibleLinks.length > 0 ? (
-      <LinksList links={visibleLinks} title={linksTitle} />
-    ) : (
-      <><h2>{linksTitle}</h2><p class="muted">Публічних посилань ще не додано.</p></>
-    )}
+    <h2 class="side-title">{linksTitle}</h2>
+    <div class="side-box">
+      {visibleLinks.length > 0 ? (
+        <LinksList links={visibleLinks} title={linksTitle} showTitle={false} />
+      ) : (
+        <p class="muted">Публічних посилань ще не додано.</p>
+      )}
+    </div>
   </section>
   {Astro.slots.has('extra') && (
     <section class="side-panel">
-      <slot name="extra" />
+      <div class="side-box"><slot name="extra" /></div>
     </section>
   )}
 </aside>
 <style>
-  .page-sidebar{display:flex;flex-direction:column;gap:14px;min-width:0;}
-  .side-panel{background:#1b2029;border:1px solid #303744;border-radius:12px;padding:15px;min-width:0;}
-  .side-panel h2,.side-panel :global(h2){font-size:1.05rem;margin:0 0 12px;}
+  /* Headings float above the content; the content sits in a thin-bordered box. Shared with slotted panels. */
+  .page-sidebar{display:flex;flex-direction:column;gap:22px;min-width:0;}
+  .side-panel{min-width:0;}
+  .page-sidebar :global(.side-title){font-size:1.05rem;margin:0 0 10px;}
+  .page-sidebar :global(.side-box){border:1px solid #2c3442;border-radius:10px;padding:14px;min-width:0;}
+  .muted{margin:0;}
   .side-facts{margin:0;display:grid;gap:12px;}
   .side-facts>div{display:flex;flex-direction:column;gap:4px;padding-bottom:11px;border-bottom:1px solid #ffffff16;min-width:0;}
   .side-facts>div:last-child{border:0;padding:0;}

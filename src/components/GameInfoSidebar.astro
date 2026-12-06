@@ -28,7 +28,8 @@ const showLegacyYear = !dates?.releaseMilestone && releaseStatus === 'released' 
 ---
 
 <section class="info-panel" aria-label="Відомості про гру">
-  <h2>Відомості</h2>
+  <h2 class="side-title">Відомості</h2>
+  <div class="side-box">
 
   <div class="info-group">
     <span class="info-label">Українська локалізація</span>
@@ -66,11 +67,11 @@ const showLegacyYear = !dates?.releaseMilestone && releaseStatus === 'released' 
     )}
   </div>
   <p class="date-note">Дата останньої активності не є датою припинення розробки.</p>
+  </div>
 </section>
 
 <style>
-  .info-panel{min-width:0;padding:15px;background:#1b2029;border:1px solid #303744;border-radius:12px}
-  h2{font-size:1.05rem;margin:0 0 12px;color:#f1f3f8}
+  .info-panel{min-width:0}
   .info-group{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;min-width:0;padding-bottom:12px;border-bottom:1px solid #ffffff18}
   .info-group small{flex-basis:100%;color:#aeb9ca;font-size:.74rem}
   .info-value{display:flex;align-items:center;gap:7px}

@@ -114,9 +114,7 @@ const balance = rating && (rating.balance < 0 ? `−${-rating.balance}` : rating
 )}
 
 <style>
-  .statements{background:#1b2330;border:1px solid #38465a;border-radius:12px;padding:14px 16px;min-width:0;overflow-wrap:anywhere}
-  .statements[data-severity='warning']{border-color:#8a642d}
-  .statements[data-severity='critical']{border-color:#9e4853}
+  .statements{min-width:0;overflow-wrap:anywhere}
   [data-polarity='positive']{--tone:#a1e5be;--surface:#1d302c;--line:#416a59}
   [data-polarity='negative']{--tone:#ffc2aa;--surface:#352729;--line:#744d4b}
   .totals{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
@@ -126,7 +124,7 @@ const balance = rating && (rating.balance < 0 ? `−${-rating.balance}` : rating
   .groups{display:grid;gap:10px;margin:10px 0}
   .groups:empty{display:none}
   .group{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
-  h2{font-size:1.15rem;margin:0 0 8px}
+  h2{font-size:1.2rem;margin:0 0 8px}
   h3{color:var(--tone);font-size:.88rem;margin:0 0 5px}
   .related-summary{margin:7px 0;font-size:.9rem}
   .related{display:grid;gap:8px;margin:10px 0}

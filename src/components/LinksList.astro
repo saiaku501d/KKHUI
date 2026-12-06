@@ -14,9 +14,11 @@ interface LinkItem {
 interface Props {
   links: LinkItem[];
   title?: string;
+  /** false: the parent shows the title itself (sidebar boxes). */
+  showTitle?: boolean;
 }
 
-const { links, title = "Посилання" } = Astro.props;
+const { links, title = "Посилання", showTitle = true } = Astro.props;
 
 // Ролі посилань залишаються в даних, а в інтерфейсі показуємо один список у сталому порядку.
 const visibleLinks = sortLinks(links.filter((link) => link.public))
@@ -25,7 +27,7 @@ const visibleLinks = sortLinks(links.filter((link) => link.public))
 
 {visibleLinks.length > 0 && (
   <section class="links-list">
-    <h2>{title}</h2>
+    {showTitle && <h2>{title}</h2>}
     <ul>
       {visibleLinks.map((link) => (
         <li>

@@ -70,3 +70,24 @@ test('layout includes explicit min-widths and responsive breakpoints', () => {
   assert.match(page, /@media\(max-width:930px\)/);
   assert.match(page, /box-sizing:border-box/);
 });
+test('edit history: toolbar button opens a compact side panel; each applied edit has its own page', () => {
+  const toolbar = read('src/components/PageToolbar.astro');
+  const drawer = read('src/components/EditHistory.astro');
+  const developerPage = read('src/pages/developers/[slug].astro');
+  const editPage = read('src/pages/edits/[id].astro');
+  const queue = read('src/lib/local-review-queue.mjs');
+  assert.match(toolbar, /historyCount > 0 &&[\s\S]*data-history-open[\s\S]*aria-controls="edit-history"/);
+  assert.match(drawer, /<dialog class="history-drawer" id="edit-history"/);
+  assert.match(drawer, /showModal\(\)/);
+  assert.match(drawer, /location\.hash === '#edit-history'/);
+  assert.doesNotMatch(drawer, /formatHistoryValue|<details/);
+  for (const [source, kind] of [[page, 'game'], [developerPage, 'developer']]) {
+    assert.match(source, new RegExp(`historyRows\\('${kind}', \\w+\\.id, localReviewQueue\\(\\)\\)`));
+    assert.match(source, /historyCount=\{history\.length\}/);
+    assert.match(source, /<EditHistory rows=\{history\} \/>/);
+  }
+  assert.match(editPage, /allHistory\(\)\.map\(entry => \(\{ params: \{ id: entry\.id \}/);
+  assert.match(editPage, /#edit-history/);
+  // Unapplied edits come from the local queue on the dev server only.
+  assert.match(queue, /if \(!import\.meta\.env\?\.DEV\) return \[\];/);
+});

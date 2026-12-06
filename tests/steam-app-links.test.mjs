@@ -36,7 +36,7 @@ test('перевірка даних не пропускає гру з посил
   await Promise.all([
     write('developers.json', []), write('project-links.json', []), write('catalog-events.json', []), write('evidence.json', []),
     write('warning-claims.json', []), write('warning-standards.json', warningStandards),
-    write('participation.json', {memberships: [], credits: []}),
+    write('participation.json', {memberships: [], credits: []}), write('edit-history.json', []),
   ]);
   const run = games => write('games.json', games).then(() => spawnSync(process.execPath,
     [fileURLToPath(new URL('../scripts/validate-data.mjs', import.meta.url))], {cwd: root, encoding: 'utf8'}));

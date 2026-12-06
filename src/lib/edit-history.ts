@@ -1,0 +1,149 @@
+// Edit history of a game or developer for its public page: entries newest first and readable field values.
+import history from '../data/edit-history.json' with { type: 'json' };
+import { historyFieldLabels, historyFieldName, historySubject } from '../../scripts/edit-fields.mjs';
+import { availabilityLabels, regionalStatusLabels, releaseLabels } from './labels.ts';
+import { dateKindLabels } from './game-dates.ts';
+import { platformName } from './platforms.ts';
+
+type Change = { field: string; before?: unknown; after?: unknown };
+export type HistoryEntry = {
+  id: string;
+  proposalId: string | null;
+  subject: { kind: 'game' | 'developer'; id: string };
+  appliedAt: string;
+  origin: string;
+  action: 'created' | 'updated';
+  sourceUrl?: string;
+  fieldsOnly?: true;
+  changes: Change[];
+};
+
+type Link = { id: string; label?: string; platform?: string; url?: string; public?: boolean };
+/** Names the values refer to: developers by ID and the record's links by ID. */
+export type HistoryContext = { developers: Map<string, string>; links: Link[] };
+
+const originLabels: Record<string, string> = {
+  editor: 'Редактор', steam: 'Синхронізація Steam', itch: 'Синхронізація itch.io', excel: 'Імпорт з Excel',
+};
+const languageNames: Record<string, string> = { uk: 'українська', en: 'англійська', ru: 'російська', other: 'інша мова' };
+
+/** Every applied edit, for the pages of single edits. */
+export const allHistory = () => history as HistoryEntry[];
+
+export function historyFor(kind: 'game' | 'developer', id: string): HistoryEntry[] {
+  return (history as HistoryEntry[]).filter(entry => entry.subject.kind === kind && entry.subject.id === id)
+    .sort((a, b) => b.appliedAt.localeCompare(a.appliedAt));
+}
+
+export const originLabel = (origin: string) => originLabels[origin] ?? origin;
+export const fieldLabel = (field: string) => (historyFieldLabels as Record<string, string>)[field] ?? field;
+
+const linkName = (link: Link | undefined, id: string) => link ? (link.label || platformName(link.platform)) : id;
+const isObject = (value: unknown): value is Record<string, any> => typeof value === 'object' && value !== null && !Array.isArray(value);
+
+/** A readable, possibly multi-line text for a field value; «—» for nothing. */
+export function formatHistoryValue(field: string, value: unknown, context: HistoryContext): string {
+  if (value === undefined || value === null || value === '' || (Array.isArray(value) && !value.length)) return '—';
+  if (field.startsWith('localization.')) return availabilityLabels[String(value)] ?? String(value);
+  if (field === 'releaseStatus') return releaseLabels[String(value)] ?? String(value);
+  if (field === 'developerIds' && Array.isArray(value)) return value.map(id => context.developers.get(id) ?? id).join(', ');
+  if ((field === 'genres') && Array.isArray(value)) return value.join(', ');
+  if (field === 'aliases' && Array.isArray(value)) return value.map(alias => alias?.name ?? '').filter(Boolean).join(', ');
+  if (field === 'links' && Array.isArray(value)) {
+    return value.map((link: Link) => `${linkName(link, link.id)}: ${link.url ?? ''}${link.public === false ? ' (приховане)' : ''}`).join('\n');
+  }
+  if (field.startsWith('dates.') && isObject(value)) {
+    return [value.date, dateKindLabels[value.kind] ?? value.kind, value.sourceUrl].filter(Boolean).join(' · ');
+  }
+  if (field === 'regionalAvailability' && Array.isArray(value)) {
+    return value.map(entry => {
+      const link = context.links.find(item => item.id === entry?.linkId);
+      const ru = entry?.regions?.ru ?? {};
+      return `${linkName(link, entry?.linkId)}, Росія: доступ — ${regionalStatusLabels[ru.access] ?? ru.access}, придбання — ${regionalStatusLabels[ru.purchase] ?? ru.purchase}`;
+    }).join('\n');
+  }
+  if (field === 'sourceDescriptions' && Array.isArray(value)) {
+    return value.map(entry => `${linkName(context.links.find(item => item.id === entry?.linkId), entry?.linkId)} (${languageNames[entry?.language] ?? entry?.language}): ${entry?.text ?? ''}`).join('\n\n');
+  }
+  if (field === 'steam' && isObject(value)) return value.appId ? `AppID ${value.appId}` : '—';
+  if (field === 'profile' && isObject(value)) return value.about || '—';
+  if (field === 'steamDescription' && isObject(value)) return value.shortDescription ?? '—';
+  if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') return String(value);
+  return JSON.stringify(value, null, 2);
+}
+
+/** Short field list for a row of the side panel: the first few labels and how many more. */
+export function fieldsSummary(fields: string[], shown = 3): string {
+  const labels = [...new Set(fields.map(fieldLabel))];
+  const rest = labels.length - shown;
+  return labels.slice(0, shown).join(', ') + (rest > 0 ? ` +${rest}` : '');
+}
+
+/** Date and time of an edit in Kyiv time, e.g. «06.12.2026, 14:05». */
+export function formatHistoryTime(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return iso;
+  return new Intl.DateTimeFormat('uk-UA', {
+    day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Kyiv',
+  }).format(date);
+}
+
+/** A short hint where the edit came from: the Steam app or the site of the source. */
+export function originDetail(sourceUrl?: string): string | undefined {
+  if (!sourceUrl) return undefined;
+  try {
+    const url = new URL(sourceUrl);
+    const app = url.hostname === 'store.steampowered.com' ? url.pathname.match(/^\/app\/(\d+)/)?.[1] : undefined;
+    return app ? `AppID ${app}` : url.hostname.replace(/^www\./, '');
+  } catch { return undefined; }
+}
+
+export type HistoryStatus = 'applied' | 'pending' | 'applying' | 'rejected';
+export const statusLabels: Record<HistoryStatus, string> = {
+  applied: 'Застосовано', pending: 'На перевірці', applying: 'Застосовується', rejected: 'Відхилено',
+};
+
+/** One row of the side panel. Unapplied edits come only from the local queue and open the review panel. */
+export type HistoryRow = {
+  key: string; at: string; status: HistoryStatus; origin: string; detail?: string;
+  title: string; href: string; external: boolean;
+};
+
+export const editPagePath = (entry: Pick<HistoryEntry, 'id'>) => `/edits/${entry.id}/`;
+
+function appliedRow(entry: HistoryEntry): HistoryRow {
+  return {
+    key: entry.id, at: entry.appliedAt, status: 'applied', origin: originLabel(entry.origin), detail: originDetail(entry.sourceUrl),
+    title: entry.action === 'created' ? 'Додано до каталогу' : fieldsSummary(entry.changes.map(change => change.field)),
+    href: editPagePath(entry), external: false,
+  };
+}
+
+type QueueItem = {
+  id: string; status: string; applying?: boolean; observedAt?: string;
+  edit?: { kind: string; recordId: string; origin?: string; create?: unknown; sourceUrl?: string; observedAt?: string; changes: { field: string }[] };
+};
+
+const queueOrigin = (origin?: string) => originLabel(origin ?? 'editor');
+
+/** Rows for edits from the local review queue that are not applied: waiting, being applied or rejected. */
+export function queueRows(items: QueueItem[], kind: 'game' | 'developer', id: string, panel = 'http://127.0.0.1:4311'): HistoryRow[] {
+  return items.flatMap(item => {
+    const edit = item.edit;
+    if (!edit || item.status === 'accepted') return [];
+    const subject = historySubject(edit.kind, edit.recordId);
+    if (subject.kind !== kind || subject.id !== id) return [];
+    const status: HistoryStatus = item.applying ? 'applying' : item.status === 'rejected' ? 'rejected' : 'pending';
+    return [{
+      key: item.id, at: edit.observedAt ?? item.observedAt ?? '', status, origin: queueOrigin(edit.origin), detail: originDetail(edit.sourceUrl),
+      title: edit.create ? 'Додавання до каталогу' : fieldsSummary(edit.changes.map(change => historyFieldName(edit.kind, change.field))),
+      href: `${panel}/?id=${encodeURIComponent(item.id)}`, external: true,
+    }];
+  });
+}
+
+/** Rows of the side panel, newest first; `queue` holds the local review queue on the dev server. */
+export function historyRows(kind: 'game' | 'developer', id: string, queue: QueueItem[] = []): HistoryRow[] {
+  return [...queueRows(queue, kind, id), ...historyFor(kind, id).map(appliedRow)]
+    .sort((a, b) => b.at.localeCompare(a.at));
+}

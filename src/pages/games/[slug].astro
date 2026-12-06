@@ -14,6 +14,9 @@ import EvidenceList from '../../components/EvidenceList.astro';
 import GameInfoSidebar from '../../components/GameInfoSidebar.astro';
 import PageSidebar from '../../components/PageSidebar.astro';
 import PageToolbar from '../../components/PageToolbar.astro';
+import EditHistory from '../../components/EditHistory.astro';
+import { historyRows } from '../../lib/edit-history';
+import { localReviewQueue } from '../../lib/local-review-queue.mjs';
 import { releaseLabels } from '../../lib/labels';
 import { getGameTitles } from '../../lib/game-titles';
 import { getEngineBadge } from '../../lib/game-engines';
@@ -54,6 +57,7 @@ const steamDescription: {appId: number; language: 'uk' | 'en'; text: string} | u
   ? {appId: storeDescription.appId, language: storeDescription.language, text: storeDescription.shortDescription}
   : undefined;
 const developersById = new Map(developers.map(item => [item.id, item]));
+const history = historyRows('game', game.id, localReviewQueue());
 const gameDevelopers = (game.developerIds as string[]).map(id => ({
   id,
   developer: developersById.get(id),
@@ -68,7 +72,8 @@ const releaseYear = fullMilestone?.kind === 'full_release'
 
 <BaseLayout title={`${titles.primary} — Каталог українських ігор`}>
   <main class="game-page">
-    <PageToolbar kind="game" id={game.id} updatedAt={extended.updatedAt} createdAt={extended.createdAt} />
+    <PageToolbar kind="game" id={game.id} updatedAt={extended.updatedAt} createdAt={extended.createdAt} historyCount={history.length} />
+    <EditHistory rows={history} />
 
     <div class="page-columns">
       <article class="main-column">
@@ -147,7 +152,7 @@ const releaseYear = fullMilestone?.kind === 'full_release'
   :global(a){color:#aec4ff}
   .game-page{width:100%;max-width:1420px;box-sizing:border-box;min-width:0;margin:0 auto;padding:14px 24px 40px}
   .page-columns{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start;min-width:0}
-  .main-column{display:flex;flex-direction:column;gap:16px;min-width:0}
+  .main-column{display:flex;flex-direction:column;gap:30px;min-width:0}
   .hero{display:grid;grid-template-columns:220px minmax(0,1fr);align-items:start;gap:22px;min-width:0}
   .poster-column,.intro-column{min-width:0}
   .poster{position:relative;aspect-ratio:2/3;border:1px solid #364052;border-radius:12px;background:#282d39;overflow:hidden;isolation:isolate}
@@ -171,9 +176,9 @@ const releaseYear = fullMilestone?.kind === 'full_release'
   .genre-chip{background:#2d394b;color:#e0e8f5}
   .tag-chip{background:#242b3a;color:#b8cbef}
   .muted{font-size:.86rem;line-height:1.55;color:#a0adbf}
-  .content-section{border:1px solid #303948;border-radius:12px;background:#1b2029;padding:16px;min-width:0}
+  .content-section{min-width:0}
   .section-heading{display:flex;align-items:center;gap:10px;margin:0 0 12px}
-  .section-heading h2{font-size:1.13rem;margin:0}
+  .section-heading h2{font-size:1.2rem;margin:0}
   .count{font-size:.74rem;border-radius:99px;padding:3px 7px;background:#303948;color:#bfcbdd}
   .developer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:11px;min-width:0}
   .missing-developer{padding:15px;border:1px solid #384455;border-radius:9px;color:#b5bfd0;overflow-wrap:anywhere}
