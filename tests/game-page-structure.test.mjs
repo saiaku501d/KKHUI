@@ -96,5 +96,9 @@ test('statements: each own statement is one collapsible line; related ones are g
   const statements = read('src/components/WarningStatements.astro');
   assert.match(statements, /<details class="statement">\s*<summary class="row-heading">/);
   assert.match(statements, /entityGroups\.map\(group =>/);
+  // Points come first in a row; the totals above name the kinds instead of group headings.
+  assert.match(statements, /<summary class="row-heading"><span class="points"[^>]*>\{points\(row\)\}<\/span><strong>/);
+  assert.match(statements, /<dt>Нейтральні<\/dt>/);
+  assert.doesNotMatch(statements, /Джерела — на сторінках|<h3>\{group\.label\}/);
   assert.match(statements, /claimPolarities/);
 });
