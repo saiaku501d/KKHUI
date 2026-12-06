@@ -19,3 +19,16 @@ export const historyFieldLabels = {
   ...editableFields.game, ...editableFields.developer,
   catalogDescription: "Опис каталогу", steamDescription: "Короткий опис Steam",
 };
+
+/** Description edits belong to their game; their single field gets a name of its own in the history. */
+const historyFieldNames = {description: {text: "catalogDescription"}, steamDescription: {entry: "steamDescription"}};
+
+/** The record an edit changes: description edits change their game. */
+export function historySubject(kind, recordId) {
+  return {kind: kind === "developer" ? "developer" : "game", id: recordId};
+}
+
+/** History name of a field changed by an edit of the given kind. */
+export function historyFieldName(kind, field) {
+  return historyFieldNames[kind]?.[field] ?? field;
+}

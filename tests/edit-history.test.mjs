@@ -4,7 +4,8 @@ import {mkdtemp, rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {appendHistory, entriesFromAudit, entriesFromQueue, historyEntry, mergeHistory, readHistory} from '../scripts/edit-history.mjs';
-import {formatHistoryValue} from '../src/lib/edit-history.ts';
+import {fieldsSummary, formatHistoryValue, originDetail, queueRows} from '../src/lib/edit-history.ts';
+import {localReviewQueue} from '../src/lib/local-review-queue.mjs';
 
 const edit = (over = {}) => ({id: 'catalog:1', origin: 'editor', kind: 'game', recordId: 'g', ...over});
 
@@ -51,4 +52,34 @@ test('значення полів показуються зрозуміло', ()
     'Steam, Росія: доступ — Доступно, придбання — Недоступно');
   assert.equal(formatHistoryValue('title', undefined, context), '—');
   assert.equal(formatHistoryValue('steam', {appId: '123'}, context), 'AppID 123');
+});
+
+test('рядок історії: короткий перелік полів і походження', () => {
+  assert.equal(fieldsSummary(['title', 'links', 'genres', 'cover', 'engine']), 'Українська назва, Посилання, Жанри +2');
+  assert.equal(fieldsSummary(['catalogDescription']), 'Опис каталогу');
+  assert.equal(originDetail('https://store.steampowered.com/app/4546480/Game/'), 'AppID 4546480');
+  assert.equal(originDetail('https://www.patreon.com/x'), 'patreon.com');
+  assert.equal(originDetail(undefined), undefined);
+});
+
+test('неприйняті правки з локальної черги ведуть у редакторську чергу; прийняті туди не потрапляють', () => {
+  const items = [
+    {id: 'catalog:1', status: 'needs_review', edit: {kind: 'game', recordId: 'g', origin: 'editor', observedAt: '2026-12-06T10:00:00Z', changes: [{field: 'title'}]}},
+    {id: 'desc:1', status: 'changed', edit: {kind: 'description', recordId: 'g', observedAt: '2026-12-05T10:00:00Z', changes: [{field: 'text'}]}},
+    {id: 'steam-cover:g', status: 'rejected', edit: {kind: 'game', recordId: 'g', origin: 'steam', changes: [{field: 'cover'}]}},
+    {id: 'catalog:2', status: 'needs_review', applying: true, edit: {kind: 'game', recordId: 'g', changes: [{field: 'links'}]}},
+    {id: 'catalog:3', status: 'accepted', edit: {kind: 'game', recordId: 'g', changes: [{field: 'title'}]}},
+    {id: 'catalog:4', status: 'needs_review', edit: {kind: 'developer', recordId: 'g', changes: [{field: 'name'}]}},
+    {id: 'steam_localization:x', status: 'needs_review', gameId: 'g'},
+  ];
+  const rows = queueRows(items, 'game', 'g');
+  assert.deepEqual(rows.map(row => [row.key, row.status, row.title]), [
+    ['catalog:1', 'pending', 'Українська назва'], ['desc:1', 'pending', 'Опис каталогу'],
+    ['steam-cover:g', 'rejected', 'Обкладинка'], ['catalog:2', 'applying', 'Посилання'],
+  ]);
+  assert.equal(rows[0].href, 'http://127.0.0.1:4311/?id=catalog%3A1');
+  assert.ok(rows.every(row => row.external));
+  assert.equal(rows[2].origin, 'Синхронізація Steam');
+  // Outside the Astro dev server the local queue is never read.
+  assert.deepEqual(localReviewQueue(), []);
 });

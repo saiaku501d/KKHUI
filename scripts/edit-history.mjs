@@ -3,15 +3,11 @@
 import {randomUUID} from "node:crypto";
 import {readFile, rename, rm, writeFile} from "node:fs/promises";
 import {fileURLToPath} from "node:url";
+import {historyFieldName, historySubject} from "./edit-fields.mjs";
+
+export {historySubject};
 
 export const historyPath = fileURLToPath(new URL("../src/data/edit-history.json", import.meta.url));
-
-/** Description edits belong to their game; their single field gets a name of its own in the history. */
-const historyFields = {description: {text: "catalogDescription"}, steamDescription: {entry: "steamDescription"}};
-
-export function historySubject(kind, recordId) {
-  return {kind: kind === "developer" ? "developer" : "game", id: recordId};
-}
 
 /** One history entry for an applied edit; `changes` are the values actually written. */
 export function historyEntry(edit, {changes, appliedAt}) {
@@ -24,7 +20,7 @@ export function historyEntry(edit, {changes, appliedAt}) {
     action: edit.create ? "created" : "updated",
     ...(edit.sourceUrl ? {sourceUrl: edit.sourceUrl} : {}),
     changes: changes.map(({field, before, after}) => ({
-      field: historyFields[edit.kind]?.[field] ?? field,
+      field: historyFieldName(edit.kind, field),
       ...(before === undefined ? {} : {before}),
       ...(after === undefined ? {} : {after}),
     })),

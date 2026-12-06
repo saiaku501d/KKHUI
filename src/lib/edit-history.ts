@@ -1,6 +1,6 @@
 // Edit history of a game or developer for its public page: entries newest first and readable field values.
 import history from '../data/edit-history.json' with { type: 'json' };
-import { historyFieldLabels } from '../../scripts/edit-fields.mjs';
+import { historyFieldLabels, historyFieldName, historySubject } from '../../scripts/edit-fields.mjs';
 import { availabilityLabels, regionalStatusLabels, releaseLabels } from './labels.ts';
 import { dateKindLabels } from './game-dates.ts';
 import { platformName } from './platforms.ts';
@@ -26,6 +26,9 @@ const originLabels: Record<string, string> = {
   editor: 'Редактор', steam: 'Синхронізація Steam', itch: 'Синхронізація itch.io', excel: 'Імпорт з Excel',
 };
 const languageNames: Record<string, string> = { uk: 'українська', en: 'англійська', ru: 'російська', other: 'інша мова' };
+
+/** Every applied edit, for the pages of single edits. */
+export const allHistory = () => history as HistoryEntry[];
 
 export function historyFor(kind: 'game' | 'developer', id: string): HistoryEntry[] {
   return (history as HistoryEntry[]).filter(entry => entry.subject.kind === kind && entry.subject.id === id)
@@ -69,7 +72,78 @@ export function formatHistoryValue(field: string, value: unknown, context: Histo
   return JSON.stringify(value, null, 2);
 }
 
-/** Field list for the collapsed entry, e.g. «Посилання, Опис каталогу». */
-export function changedFieldsSummary(entry: HistoryEntry) {
-  return entry.changes.map(change => fieldLabel(change.field)).join(', ');
+/** Short field list for a row of the side panel: the first few labels and how many more. */
+export function fieldsSummary(fields: string[], shown = 3): string {
+  const labels = [...new Set(fields.map(fieldLabel))];
+  const rest = labels.length - shown;
+  return labels.slice(0, shown).join(', ') + (rest > 0 ? ` +${rest}` : '');
+}
+
+/** Date and time of an edit in Kyiv time, e.g. «06.12.2026, 14:05». */
+export function formatHistoryTime(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return iso;
+  return new Intl.DateTimeFormat('uk-UA', {
+    day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Kyiv',
+  }).format(date);
+}
+
+/** A short hint where the edit came from: the Steam app or the site of the source. */
+export function originDetail(sourceUrl?: string): string | undefined {
+  if (!sourceUrl) return undefined;
+  try {
+    const url = new URL(sourceUrl);
+    const app = url.hostname === 'store.steampowered.com' ? url.pathname.match(/^\/app\/(\d+)/)?.[1] : undefined;
+    return app ? `AppID ${app}` : url.hostname.replace(/^www\./, '');
+  } catch { return undefined; }
+}
+
+export type HistoryStatus = 'applied' | 'pending' | 'applying' | 'rejected';
+export const statusLabels: Record<HistoryStatus, string> = {
+  applied: 'Застосовано', pending: 'На перевірці', applying: 'Застосовується', rejected: 'Відхилено',
+};
+
+/** One row of the side panel. Unapplied edits come only from the local queue and open the review panel. */
+export type HistoryRow = {
+  key: string; at: string; status: HistoryStatus; origin: string; detail?: string;
+  title: string; href: string; external: boolean;
+};
+
+export const editPagePath = (entry: Pick<HistoryEntry, 'id'>) => `/edits/${entry.id}/`;
+
+function appliedRow(entry: HistoryEntry): HistoryRow {
+  return {
+    key: entry.id, at: entry.appliedAt, status: 'applied', origin: originLabel(entry.origin), detail: originDetail(entry.sourceUrl),
+    title: entry.action === 'created' ? 'Додано до каталогу' : fieldsSummary(entry.changes.map(change => change.field)),
+    href: editPagePath(entry), external: false,
+  };
+}
+
+type QueueItem = {
+  id: string; status: string; applying?: boolean; observedAt?: string;
+  edit?: { kind: string; recordId: string; origin?: string; create?: unknown; sourceUrl?: string; observedAt?: string; changes: { field: string }[] };
+};
+
+const queueOrigin = (origin?: string) => originLabel(origin ?? 'editor');
+
+/** Rows for edits from the local review queue that are not applied: waiting, being applied or rejected. */
+export function queueRows(items: QueueItem[], kind: 'game' | 'developer', id: string, panel = 'http://127.0.0.1:4311'): HistoryRow[] {
+  return items.flatMap(item => {
+    const edit = item.edit;
+    if (!edit || item.status === 'accepted') return [];
+    const subject = historySubject(edit.kind, edit.recordId);
+    if (subject.kind !== kind || subject.id !== id) return [];
+    const status: HistoryStatus = item.applying ? 'applying' : item.status === 'rejected' ? 'rejected' : 'pending';
+    return [{
+      key: item.id, at: edit.observedAt ?? item.observedAt ?? '', status, origin: queueOrigin(edit.origin), detail: originDetail(edit.sourceUrl),
+      title: edit.create ? 'Додавання до каталогу' : fieldsSummary(edit.changes.map(change => historyFieldName(edit.kind, change.field))),
+      href: `${panel}/?id=${encodeURIComponent(item.id)}`, external: true,
+    }];
+  });
+}
+
+/** Rows of the side panel, newest first; `queue` holds the local review queue on the dev server. */
+export function historyRows(kind: 'game' | 'developer', id: string, queue: QueueItem[] = []): HistoryRow[] {
+  return [...queueRows(queue, kind, id), ...historyFor(kind, id).map(appliedRow)]
+    .sort((a, b) => b.at.localeCompare(a.at));
 }
