@@ -1296,8 +1296,8 @@
     "genres": [],
     "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2301040/library_600x900_2x.jpg?t=1679338794",
     "localization": {
-      "uk": "not_collected",
-      "ru": "not_collected"
+      "uk": "unavailable",
+      "ru": "unavailable"
     },
     "regionalAvailability": [
       {
@@ -1328,7 +1328,7 @@
       }
     ],
     "createdAt": "2026-11-21",
-    "updatedAt": "2026-12-05",
+    "updatedAt": "2026-12-06",
     "dates": {
       "releaseMilestone": {
         "date": "2023-03-20",
@@ -1336,7 +1336,8 @@
         "sourceUrl": "https://store.steampowered.com/app/2301040/"
       }
     },
-    "year": 2023
+    "year": 2023,
+    "engine": null
   },
   {
     "id": "game-hentai-angel-smite-the-nazis-3e4511c258dc3ed6",

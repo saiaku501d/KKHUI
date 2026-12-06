@@ -234,13 +234,13 @@
     "sourceUrl": "https://store.steampowered.com/news/app/4596020?emclan=103582791475783803&emgid=692026470007046889",
     "observedOn": "2026-11-25",
     "origin": "manual",
+    "unproven": true,
     "status": "confirmed",
     "review": {
       "by": "editor",
       "at": "2026-11-25T16:03:10.739Z",
       "note": ""
-    },
-    "unproven": true
+    }
   },
   {
     "id": "591ac66f-62ce-44db-a680-466e1c37cb7f",
@@ -397,6 +397,108 @@
       "by": "editor",
       "at": "2026-12-05T17:18:30.084Z",
       "note": "Перенесено зі старого формату застережень профілю."
+    }
+  },
+  {
+    "id": "785a2668-d8c3-4d65-b250-39ab6043eecd",
+    "kind": "game",
+    "subjectId": "game-for-ever-melancholia-a4c792d498b1badd",
+    "reason": "standard-900746ae-1741-4551-aefb-e6076111e46b",
+    "assessment": "warning",
+    "description": "VISUAL FLOSS. Він також поширює гру в своїх соцмережах (VK). Зазначає, що вона українська.",
+    "sourceUrl": "https://store.steampowered.com/app/2812800/For_Ever_Melancholia/",
+    "observedOn": "2026-12-06",
+    "origin": "manual",
+    "status": "confirmed",
+    "review": {
+      "by": "editor",
+      "at": "2026-12-06T19:31:21.983Z",
+      "note": ""
+    }
+  },
+  {
+    "id": "0efd5d47-62a9-4c0b-a40e-c8d4be4cea88",
+    "kind": "game",
+    "subjectId": "game-phantoms-68a6602cc8feab89",
+    "reason": "standard-900746ae-1741-4551-aefb-e6076111e46b",
+    "assessment": "warning",
+    "description": "VISUAL FLOSS. Він також поширює гру в своїх соцмережах (VK). Зазначає, що вона українська.",
+    "sourceUrl": "https://store.steampowered.com/app/3393580/Phantoms/",
+    "observedOn": "2026-12-06",
+    "origin": "manual",
+    "status": "confirmed",
+    "review": {
+      "by": "editor",
+      "at": "2026-12-06T19:32:03.648Z",
+      "note": ""
+    }
+  },
+  {
+    "id": "9b01d662-ccfe-471b-9487-424588cb176b",
+    "kind": "developer",
+    "subjectId": "dev-ikuku-1fdfdd76d3d39c15",
+    "reason": "pro_ukrainian_stance",
+    "assessment": "positive",
+    "description": "Антиімперська та антивоєнна позиція авторки(?) у російській соцмережі. Проукраїнська позиція - на основі лише непрямих тверджень.",
+    "sourceUrl": "https://vk.ru/b.ikuku",
+    "observedOn": "2026-12-06",
+    "origin": "manual",
+    "status": "confirmed",
+    "review": {
+      "by": "editor",
+      "at": "2026-12-06T19:42:17.403Z",
+      "note": ""
+    }
+  },
+  {
+    "id": "6c638e9d-6f1e-41d4-9774-496c48073e1a",
+    "kind": "developer",
+    "subjectId": "dev-ikuku-1fdfdd76d3d39c15",
+    "reason": "standard-6339669f-0bca-4b3d-aea4-c30dc10bdff8",
+    "assessment": "positive",
+    "description": "Частина дописів (VK) українською; російський видавець ігор вказує, що авторка з України",
+    "sourceUrl": "https://vk.ru/b.ikuku",
+    "observedOn": "2026-12-06",
+    "origin": "manual",
+    "status": "confirmed",
+    "review": {
+      "by": "editor",
+      "at": "2026-12-06T20:38:36.635Z",
+      "note": ""
+    }
+  },
+  {
+    "id": "724ffeb3-3a92-48a7-9ca6-e5cfe6c0c49e",
+    "kind": "developer",
+    "subjectId": "dev-ikuku-1fdfdd76d3d39c15",
+    "reason": "ru_social_platform",
+    "assessment": "warning",
+    "description": "Ведення сторінки розробника (англійською з відповідями російською) та особистої сторінки (рос, інколи українською)",
+    "sourceUrl": "https://vk.ru/beautyikuku",
+    "observedOn": "2026-12-06",
+    "origin": "manual",
+    "status": "confirmed",
+    "review": {
+      "by": "editor",
+      "at": "2026-12-06T20:50:22.401Z",
+      "note": ""
+    }
+  },
+  {
+    "id": "901376f3-48d5-4827-9deb-e68f548252f6",
+    "kind": "developer",
+    "subjectId": "dev-ikuku-1fdfdd76d3d39c15",
+    "reason": "ru_social_language",
+    "assessment": "warning",
+    "description": "Мова спілкування з росіянами та частини особистих блогів",
+    "sourceUrl": "https://vk.ru/b.ikuku",
+    "observedOn": "2026-12-06",
+    "origin": "manual",
+    "status": "confirmed",
+    "review": {
+      "by": "editor",
+      "at": "2026-12-06T20:51:46.698Z",
+      "note": ""
     }
   }
 ]

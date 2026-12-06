@@ -504,9 +504,20 @@
     "id": "dev-ikuku-1fdfdd76d3d39c15",
     "slug": "ikuku",
     "name": "Ikuku",
-    "type": "unknown",
+    "type": "person",
     "country": "Не встановлено",
-    "aliases": [],
+    "aliases": [
+      {
+        "name": "Krasavitsa Ikoekoe",
+        "platform": "vk",
+        "sourceUrl": "https://vk.ru/b.ikuku"
+      },
+      {
+        "name": "Красавіца Ікуку",
+        "platform": "vk",
+        "sourceUrl": "https://vk.ru/beautyikuku"
+      }
+    ],
     "links": [
       {
         "id": "link-625d426c-5216-4382-92a6-abd5a9ef4346",
@@ -517,10 +528,30 @@
           "official"
         ],
         "public": true
+      },
+      {
+        "id": "link-38ec3a85-cb00-4506-9e24-c883523a66de",
+        "platform": "other",
+        "label": "VK",
+        "url": "https://vk.ru/b.ikuku",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-bce2191e-2b96-4dac-b7d7-d2cfe42d03b5",
+        "platform": "other",
+        "label": "VK Група",
+        "url": "https://vk.ru/beautyikuku",
+        "roles": [
+          "other"
+        ],
+        "public": true
       }
     ],
     "avatar": "https://i.postimg.cc/RVTShwV6/ikuku.png",
-    "updatedAt": "2026-11-23"
+    "updatedAt": "2026-12-06"
   },
   {
     "id": "dev-meowgical-games-ff821124bfd610f5",
