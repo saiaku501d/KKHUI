@@ -50,7 +50,12 @@ const balance = rating && (rating.balance < 0 ? `−${-rating.balance}` : rating
 
 {rating && (rating.rows.length > 0 || related.length > 0) && (
   <section class="statements" data-severity={severity} id={mode === 'details' ? 'statements-details' : undefined} aria-label={title}>
-    {mode === 'details' ? <h2>Твердження та джерела</h2> : <strong>{title}</strong>}
+    {mode === 'details' ? (
+      <div class="statements-head">
+        <h2>Твердження та джерела</h2>
+        <a class="help" href="/warnings/" title="Як рахуємо бали" aria-label="Як рахуємо бали">?</a>
+      </div>
+    ) : <strong>{title}</strong>}
     <dl class="totals" aria-label="Підсумок балів">
       {rating.positivePoints > 0 && <div data-polarity="positive"><dt>Позитивні</dt><dd>+{rating.positivePoints}</dd></div>}
       {neutralCount > 0 && <div data-polarity="neutral" title="Нейтральні твердження балів не дають"><dt>Нейтральні</dt><dd>{neutralCount}</dd></div>}
@@ -113,7 +118,7 @@ const balance = rating && (rating.balance < 0 ? `−${-rating.balance}` : rating
         ))}
       </div>
     ))}
-    {mode === 'summary' ? <a href="#statements-details">Подробиці та джерела ↓</a> : <a href="/warnings/">Як рахуємо бали</a>}
+    {mode === 'summary' && <a class="more" href="#statements-details">Подробиці та джерела ↓</a>}
   </section>
 )}
 
@@ -122,7 +127,12 @@ const balance = rating && (rating.balance < 0 ? `−${-rating.balance}` : rating
   [data-polarity='positive']{--tone:#a1e5be;--surface:#1d302c;--line:#416a59}
   [data-polarity='neutral']{--tone:#bccbe2;--surface:#262e3c;--line:#3d4a5f}
   [data-polarity='negative']{--tone:#ffc2aa;--surface:#3a2a2b;--line:#744d4b}
-  h2{font-size:1.2rem;margin:0 0 8px}
+  .statements-head{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+  h2{font-size:1.2rem;margin:0}
+  /* Help sign beside the heading: how the points are counted. */
+  .help{display:inline-grid;place-items:center;width:20px;height:20px;border:1px solid #4a5568;border-radius:50%;
+    color:#aab6c8;font-size:.75rem;font-weight:700;text-decoration:none}
+  .help:hover,.help:focus-visible{color:#eef4fd;border-color:#aab6c8}
   /* Totals double as the legend: their colours are the colours of the points beside each statement. */
   .totals{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 12px}
   .totals div{display:flex;align-items:baseline;gap:7px;padding:4px 8px;border-radius:6px;background:var(--surface,#283346);color:var(--tone,#eef4fd)}
@@ -151,7 +161,7 @@ const balance = rating && (rating.balance < 0 ? `−${-rating.balance}` : rating
   a{color:#c4d3eb;font-size:.85rem}
   .meta a{font-size:inherit}
   .related-summary{margin:7px 0;font-size:.9rem}
-  .statements>a{display:inline-block;margin-top:10px}
+  .more{display:inline-block;margin-top:10px}
   .related{display:grid;gap:10px;margin:16px 0 10px}
   .related h3{color:#eef4fd;font-size:.95rem;margin:0}
   .entities{margin:0 0 4px;font-size:.82rem;color:#aab6c8}

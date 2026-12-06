@@ -12,9 +12,8 @@ interface Props {
   links: CatalogLink[];
   linksTitle?: string;
   facts?: Array<{ label: string; value: string }>;
-  note?: string;
 }
-const { links, linksTitle = 'Ресурси', facts = [], note } = Astro.props;
+const { links, linksTitle = 'Ресурси', facts = [] } = Astro.props;
 const visibleLinks = links.filter(item => item.public !== false);
 ---
 <aside class="page-sidebar" aria-label="Додаткова інформація та ресурси">
@@ -26,7 +25,6 @@ const visibleLinks = links.filter(item => item.public !== false);
         <dl class="side-facts">
           {facts.map(fact => <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
         </dl>
-        {note && <p class="side-note">{note}</p>}
       </div>
     </section>
   )}
@@ -57,7 +55,6 @@ const visibleLinks = links.filter(item => item.public !== false);
   .side-facts>div{display:flex;flex-direction:column;gap:4px;padding-bottom:11px;border-bottom:1px solid #ffffff16;min-width:0;}
   .side-facts>div:last-child{border:0;padding:0;}
   dt{font-size:.73rem;color:#9cacbf;}dd{margin:0;color:#e7ebf4;overflow-wrap:anywhere;font-size:.87rem;}
-  .side-note,.muted{font-size:.77rem;line-height:1.6;color:#99a8bb;}
-  .side-note{margin:14px 0 0;}
+  .muted{font-size:.77rem;line-height:1.6;color:#99a8bb;}
   .resources-panel :global(a){overflow-wrap:anywhere;}
 </style>

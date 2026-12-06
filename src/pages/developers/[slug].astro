@@ -138,7 +138,6 @@ const country = developer.country?.trim() || 'Не встановлено';
           <div class="section-head">
             <div>
               <h2>Ігри та внески</h2>
-              <p>Ігри, де розробник зазначений безпосередньо, або є підтверджений персональний внесок.</p>
             </div>
             <span class="section-count">{relatedGames.length}</span>
           </div>
@@ -166,7 +165,6 @@ const country = developer.country?.trim() || 'Не встановлено';
             <div class="section-head">
               <div>
                 <h2>{isPerson ? 'Команди та студії' : 'Учасники'}</h2>
-                <p>{isPerson ? 'Підтверджені організації, до яких належить розробник.' : 'Люди з підтвердженим зв’язком із командою або студією.'}</p>
               </div>
               <span class="section-count">{relatedDevelopers.length}</span>
             </div>
@@ -180,7 +178,6 @@ const country = developer.country?.trim() || 'Не встановлено';
                 </div>
               ))}
             </div>
-            <p class="qualification">Членство в команді не підтверджує участі людини в кожній грі цієї команди.</p>
           </section>
         )}
 
@@ -189,7 +186,6 @@ const country = developer.country?.trim() || 'Не встановлено';
 
       <PageSidebar
         facts={[{ label: 'Тип', value: typeLabel }, { label: 'Країна', value: country }]}
-        note="Країна характеризує підтверджене базування або діяльність, не обов’язково громадянство."
         links={visibleLinks}
         linksTitle="Ресурси розробника"
       />
@@ -235,7 +231,6 @@ const country = developer.country?.trim() || 'Не встановлено';
   .content-panel{min-width:0}
   .section-head{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-bottom:12px}
   .section-head h2{font-size:1.2rem;margin:0 0 4px}
-  .section-head p{font-size:.8rem;color:#a6b0c3;line-height:1.5;margin:0}
   .section-count{flex:none;border:1px solid #364356;background:#273041;border-radius:7px;padding:3px 8px;color:#c5d5f0;font-size:.8rem}
   .game-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:16px 14px}
   .game-entry{min-width:0}.game-entry[hidden]{display:none}
@@ -244,7 +239,6 @@ const country = developer.country?.trim() || 'Не встановлено';
   .show-all:hover{background:#354d76}.show-all[hidden]{display:none}
   .people-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px}
   .affiliation-entry{min-width:0}.source-link{display:inline-block;font-size:.75rem;margin:6px 2px 0;text-decoration:none}
-  .qualification{font-size:.78rem;line-height:1.55;color:#9eaabe;margin:12px 0 0}
   .empty{color:#a8b3c4;font-size:.88rem;margin:0;line-height:1.6}
   @media(max-width:1120px){.layout{grid-template-columns:minmax(0,1fr) 292px}}
   @media(max-width:930px){.layout{grid-template-columns:1fr}}
