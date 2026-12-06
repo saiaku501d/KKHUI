@@ -63,6 +63,8 @@ export type CuratorReview = {
   reviewedOn: string | null;
   text: string;
   sourceUrl: string;
+  /** The full review, when the curator links one; it is also visible without a Steam login. */
+  reviewUrl?: string;
 };
 const curatorStatements = {
   recommended: { reason: 'curator_positive', assessment: 'positive' },
@@ -180,7 +182,7 @@ function automaticClaims(
     claims.push({
       ...curatorStatements[review.rating],
       description: review.text || 'Куратор залишив оцінку без тексту.',
-      sourceUrl: review.sourceUrl,
+      sourceUrl: review.reviewUrl ?? review.sourceUrl,
       observedOn: review.reviewedOn ?? curatorCheckedAt?.slice(0, 10) ?? '',
       origin: 'automatic',
     });

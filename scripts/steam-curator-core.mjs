@@ -16,6 +16,9 @@ export const curatorRatings = {
   color_not_recommended: "not_recommended",
 };
 
+/** Review types in the data of a game's store page (`recommendation_state`). */
+export const recommendationStates = {0: "recommended", 1: "not_recommended", 2: "informational"};
+
 /** The game's store page with the curator's note shown on it. */
 export const curatorReviewUrl = appId => `https://store.steampowered.com/app/${appId}/?curator_clanid=${curator.id}`;
 
@@ -79,8 +82,54 @@ export function parseCuratorReviews(html, now = new Date()) {
     const dateNode = find(block, node => classes(node).includes("curator_review_date"));
     const textNode = find(block, node => classes(node).includes("recommendation_desc"));
     if (!/^\d+$/.test(appId ?? "") || !rating) return [];
-    return [{appId, rating, reviewedOn: dateNode ? parseReviewDate(reviewText(dateNode), now) : null, text: textNode ? reviewText(textNode) : ""}];
+    return [{appId, rating, reviewedOn: dateNode ? parseReviewDate(reviewText(dateNode), now) : null, text: textNode ? reviewText(textNode) : "", via: "list"}];
   });
+}
+
+const reviewLines = text => String(text ?? "").split(/\r?\n/).map(line => line.replace(/\s+/g, " ").trim()).filter(Boolean).join("\n");
+
+/**
+ * The curator's review on a game's store page opened with ?curator_clanid=: Steam keeps it as JSON in
+ * <div data-featuretarget="referring-curator-review" data-props="…">. Null when the page has no review of this curator.
+ */
+export function parseStorePageReview(html, appId) {
+  const block = find(parseFragment(String(html ?? "")), node => attr(node, "data-featuretarget") === "referring-curator-review");
+  if (!block) return null;
+  let review;
+  try { review = JSON.parse(attr(block, "data-props") ?? "")?.recommendation; } catch { return null; }
+  const rating = recommendationStates[review?.recommendation_state];
+  if (!review || String(review.clanid) !== curator.id || String(review.appid) !== String(appId) || !rating) return null;
+  const time = Number(review.time_recommended);
+  const link = URL.parse(String(review.link_url ?? ""));
+  return {
+    appId: String(appId), rating,
+    reviewedOn: Number.isFinite(time) && time > 0 ? new Date(time * 1000).toISOString().slice(0, 10) : null,
+    text: reviewLines(review.blurb),
+    ...(link && ["http:", "https:"].includes(link.protocol) && !link.username && !link.password ? {reviewUrl: link.href} : {}),
+    via: "page",
+  };
+}
+
+/** A Steam login cookie value: letters, digits and the separators Steam uses, nothing that could break a header. */
+export const validSteamSession = value => /^[A-Za-z0-9%._|-]{20,4096}$/.test(String(value ?? ""));
+
+/**
+ * The curator's review from a game's store page, as the signed-in user sees it. Steam shows games for adults
+ * only to signed-in users who allow such content, and leaves them out of the curator's list.
+ */
+export async function fetchStorePageReview(appId, {session, fetcher = fetch}) {
+  if (!validSteamSession(session)) throw new Error("STEAM_LOGIN_SECURE має неправильний формат.");
+  const response = await fetcher(curatorReviewUrl(appId), {
+    headers: {Accept: "text/html", Cookie: `steamLoginSecure=${session}; ${ageConfirmed.Cookie}`},
+    redirect: "manual", signal: AbortSignal.timeout(20000),
+  });
+  if (response.status >= 300 && response.status < 400)
+    throw Object.assign(new Error("Steam перенаправив на вхід або перевірку віку: онови STEAM_LOGIN_SECURE."), {session: true});
+  if (!response.ok) throw Object.assign(new Error(`HTTP ${response.status}`), {status: response.status});
+  const html = await response.text();
+  if (/g_steamID\s*=\s*false/.test(html))
+    throw Object.assign(new Error("Steam не впізнав вхід: онови STEAM_LOGIN_SECURE."), {session: true});
+  return parseStorePageReview(html, appId);
 }
 
 /**
@@ -111,12 +160,13 @@ export async function fetchCuratorReviews({fetcher = fetch, pageSize = 100, now 
 
 /** Snapshot entries for catalog games only: game ID → the curator's review of its Steam app. */
 export function curatorSnapshot(games, {total, reviews}, checkedAt) {
-  const byApp = new Map(reviews.map(review => [review.appId, review]));
+  const byApp = new Map();
+  for (const review of reviews) if (!byApp.has(review.appId)) byApp.set(review.appId, review);
   const entries = {};
   for (const game of games) {
     const appId = game.steam?.appId == null ? null : String(game.steam.appId);
     const review = appId && byApp.get(appId);
-    if (review) entries[game.id] = {...review, sourceUrl: curatorReviewUrl(appId)};
+    if (review) entries[game.id] = {...review, sourceUrl: curatorReviewUrl(appId), via: review.via ?? "list"};
   }
   return {schemaVersion: 1, curator, checkedAt, totalReviews: total, entries};
 }
@@ -132,5 +182,9 @@ export const curatorSnapshotSchema = z.strictObject({
     reviewedOn: z.iso.date().nullable(),
     text: z.string().max(8000),
     sourceUrl: z.httpUrl(),
+    // The full review, when the curator links one (often a Telegram post).
+    reviewUrl: z.httpUrl().optional(),
+    // "list": the curator's public list; "page": the game's store page seen by a signed-in user (games for adults).
+    via: z.enum(["list", "page"]),
   })),
 });

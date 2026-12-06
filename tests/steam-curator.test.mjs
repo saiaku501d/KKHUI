@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import page from './fixtures/steam-curator-page.json' with {type: 'json'};
-import {curatorPageUrl, curatorSnapshot, curatorSnapshotSchema, fetchCuratorReviews, parseCuratorReviews, parseReviewDate}
-  from '../scripts/steam-curator-core.mjs';
+import {curatorPageUrl, curatorSnapshot, curatorSnapshotSchema, fetchCuratorReviews, fetchStorePageReview, parseCuratorReviews,
+  parseReviewDate, parseStorePageReview} from '../scripts/steam-curator-core.mjs';
 
 const now = new Date('2026-12-06T12:00:00Z');
 
@@ -50,4 +50,54 @@ test('у знімок потрапляють лише ігри каталогу;
   assert.equal(snapshot.entries.a.sourceUrl, 'https://store.steampowered.com/app/3109280/?curator_clanid=45100494');
   assert.equal(curatorSnapshotSchema.safeParse(snapshot).success, true);
   assert.equal(curatorSnapshotSchema.safeParse({...snapshot, entries: {a: {...snapshot.entries.a, rating: 'liked'}}}).success, false);
+});
+
+// The block of a game's store page opened with ?curator_clanid=, as a signed-in user sees it.
+const storeBlock = (props) => `<html><body><div class="game_area"></div>
+<div data-featuretarget="referring-curator-review" data-props="${JSON.stringify(props).replaceAll('"', '&quot;')}"></div>
+<script>g_steamID = "76561190000000000";</script></body></html>`;
+const hentaiAngel = {recommendation: {appid: 2380590, clanid: 45100494, link_url: 'https://t.me/bloodgamedev/180?single', link_text: '',
+  blurb: '❗️Згідно SteamDB, продається на росії ціною в 82 рублі 🔴 Вийшла після 24.02.2022 ⚠️Сумнівна позиція розробника',
+  time_recommended: 1778696719, comment_count: 0, upvote_count: 0, accountid_creator: 892893209, recommendation_state: 1,
+  received_compensation: 0, received_for_free: 0}};
+
+test('відгук зі сторінки гри: тип, дата, текст і посилання на повну рецензію', () => {
+  assert.deepEqual(parseStorePageReview(storeBlock(hentaiAngel), '2380590'), {
+    appId: '2380590', rating: 'not_recommended', reviewedOn: '2026-05-13',
+    text: '❗️Згідно SteamDB, продається на росії ціною в 82 рублі 🔴 Вийшла після 24.02.2022 ⚠️Сумнівна позиція розробника',
+    reviewUrl: 'https://t.me/bloodgamedev/180?single', via: 'page',
+  });
+  const state = recommendation_state => parseStorePageReview(storeBlock({recommendation: {...hentaiAngel.recommendation, recommendation_state}}), '2380590')?.rating;
+  assert.deepEqual([state(0), state(1), state(2), state(7)], ['recommended', 'not_recommended', 'informational', undefined]);
+  // Another curator, another game or no block: no review.
+  assert.equal(parseStorePageReview(storeBlock({recommendation: {...hentaiAngel.recommendation, clanid: 1}}), '2380590'), null);
+  assert.equal(parseStorePageReview(storeBlock(hentaiAngel), '1'), null);
+  assert.equal(parseStorePageReview('<div class="game_area"></div>', '2380590'), null);
+  const noLink = parseStorePageReview(storeBlock({recommendation: {...hentaiAngel.recommendation, link_url: 'javascript:alert(1)'}}), '2380590');
+  assert.equal(noLink.reviewUrl, undefined);
+});
+
+test('сторінка гри читається від імені акаунта; недійсний вхід зупиняє оновлення', async () => {
+  const session = '76561190000000000%7C%7CeyJhbGciOiJFZERTQSJ9.test';
+  let request;
+  const page = html => async (url, options) => { request = {url: String(url), options}; return new Response(html, {status: 200}); };
+  const review = await fetchStorePageReview('2380590', {session, fetcher: page(storeBlock(hentaiAngel))});
+  assert.equal(review.rating, 'not_recommended');
+  assert.equal(request.url, 'https://store.steampowered.com/app/2380590/?curator_clanid=45100494');
+  assert.match(request.options.headers.Cookie, new RegExp(`^steamLoginSecure=${session.replaceAll('|', '\\|')};`));
+  assert.equal(request.options.redirect, 'manual');
+  assert.equal(await fetchStorePageReview('2380590', {session, fetcher: page('<script>g_steamID = "7656";</script>')}), null);
+  await assert.rejects(fetchStorePageReview('2380590', {session, fetcher: page('<script>g_steamID = false;</script>')}), /не впізнав вхід/);
+  await assert.rejects(fetchStorePageReview('2380590', {session, fetcher: async () => new Response(null, {status: 302,
+    headers: {Location: 'https://store.steampowered.com/agecheck/app/2380590/'}})}), /онови STEAM_LOGIN_SECURE/);
+  await assert.rejects(fetchStorePageReview('2380590', {session: 'abc; other=1', fetcher: page('')}), /неправильний формат/);
+});
+
+test('у знімку відгук зі сторінки гри йде після списку й має посилання на повну рецензію', () => {
+  const fromPage = parseStorePageReview(storeBlock(hentaiAngel), '2380590');
+  const snapshot = curatorSnapshot([{id: 'angel', steam: {appId: '2380590'}}], {total: 654, reviews: [fromPage]}, now.toISOString());
+  assert.equal(snapshot.entries.angel.via, 'page');
+  assert.equal(snapshot.entries.angel.reviewUrl, 'https://t.me/bloodgamedev/180?single');
+  assert.equal(snapshot.entries.angel.sourceUrl, 'https://store.steampowered.com/app/2380590/?curator_clanid=45100494');
+  assert.equal(curatorSnapshotSchema.safeParse(snapshot).success, true);
 });
