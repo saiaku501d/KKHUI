@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {getUkrainianLocalization, isReleaseAfterCutoff, scoreWarnings} from '../src/lib/warning-scores.ts';
+import {countsRussianLocalization, getUkrainianLocalization, isReleaseAfterCutoff, scoreWarnings} from '../src/lib/warning-scores.ts';
 
 const standards = [
   ['ru_localization','warning'], ['uk_localization','positive'],
@@ -321,4 +321,20 @@ test('відгук куратора: рекомендація й інформа�
   assert.equal(good.rows[0].sources[0].url, 'https://store.steampowered.com/app/1/?curator_clanid=45100494');
   // A review of another Steam app (the game's AppID changed) is not about this game.
   assert.deepEqual(byGame.get('moved').rows, []);
+});
+
+test('російська локалізація рахується для гри, що вийшла після 24.02.2022 або ще не вийшла', () => {
+  const unreleased = {...game('a'), year: null};
+  for (const releaseStatus of ['announced', 'in_development', 'early_access'])
+    assert.equal(countsRussianLocalization({...unreleased, releaseStatus}), true, releaseStatus);
+  // Released before the cutoff, cancelled or unknown: the translation may be pre-war.
+  assert.equal(countsRussianLocalization({...game('a'), dates: milestone('2021-05-01')}), false);
+  for (const releaseStatus of ['cancelled', 'unknown', 'not_collected'])
+    assert.equal(countsRussianLocalization({...unreleased, releaseStatus}), false, releaseStatus);
+  assert.equal(countsRussianLocalization({...game('a'), dates: milestone('2023-01-10')}), true);
+
+  const catalogGame = {...unreleased, releaseStatus: 'in_development', steam: {appId: 123}, localization: {ru: 'available'}};
+  const rating = scoreWarnings([catalogGame], [], [], standards, {a: steam('not_listed')}).byGame.get('a');
+  assert.deepEqual(rating.rows.map(row => row.reason), ['ru_localization']);
+  assert.equal(rating.severity, 'warning');
 });

@@ -126,6 +126,17 @@ export function isReleaseAfterCutoff(game: Pick<Game, 'dates' | 'year' | 'releas
   return game.releaseStatus === 'released' && game.year !== null && game.year > 2022;
 }
 
+/** Games still being made: whatever languages they have, they support them now, after 24.02.2022. */
+const unreleasedStatuses = new Set(['announced', 'in_development', 'early_access']);
+
+/**
+ * Whether a Russian localization counts as a warning: the game came out after 24.02.2022 or has not come out
+ * yet. A game released earlier keeps its pre-war translation without a warning.
+ */
+export function countsRussianLocalization(game: Pick<Game, 'dates' | 'year' | 'releaseStatus'>) {
+  return isReleaseAfterCutoff(game) || unreleasedStatuses.has(game.releaseStatus);
+}
+
 export function matchesSteamApp(url: string, expectedAppId: string | number | null | undefined) {
   const source = URL.parse(url);
   return expectedAppId != null && source?.origin === 'https://store.steampowered.com'
@@ -347,8 +358,8 @@ export function scoreWarnings(
     const facts = automaticClaims(game, steam[game.id], evidenceByGame.get(game.id) ?? [], review, curator.checkedAt);
     const statements = [...manual, ...facts];
     confirmedGameReasons.set(game.id, new Set(statements.map(row => row.reason)));
-    const afterCutoff = isReleaseAfterCutoff(game);
-    gameRows.set(game.id, ownRows(statements.filter(row => row.reason !== 'ru_localization' || afterCutoff)));
+    const russianCounts = countsRussianLocalization(game);
+    gameRows.set(game.id, ownRows(statements.filter(row => row.reason !== 'ru_localization' || russianCounts)));
   }
   const developerRows = new Map(developers.map(developer =>
     [developer.id, ownRows(confirmed.get(`developer:${developer.id}`) ?? [])]));
