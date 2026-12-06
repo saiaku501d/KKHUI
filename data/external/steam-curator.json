@@ -5,7 +5,75 @@
     "name": "Кривавий GameDev",
     "url": "https://store.steampowered.com/curator/45100494/"
   },
-  "checkedAt": null,
-  "totalReviews": 0,
-  "entries": {}
+  "checkedAt": "2026-12-06T18:40:39.349Z",
+  "totalReviews": 654,
+  "entries": {
+    "game-hentai-nazi-girl-c18157d3e2746c65": {
+      "appId": "2084520",
+      "rating": "not_recommended",
+      "reviewedOn": "2026-05-13",
+      "text": "❗️Згідно SteamDB, продається на росії ціною в 82 рублі 🔴 Вийшла після 24.02.2022 ❇️ Гра не підтримує російську локалізацію ❌ Не підтримує українську локалізацію ⚠️Сумнівна позиція розробника",
+      "reviewUrl": "https://t.me/bloodgamedev/180?single",
+      "via": "page",
+      "sourceUrl": "https://store.steampowered.com/app/2084520/?curator_clanid=45100494"
+    },
+    "game-hentai-secrets-82a396856e8a0e0d": {
+      "appId": "2301040",
+      "rating": "not_recommended",
+      "reviewedOn": "2026-05-13",
+      "text": "❗️Згідно SteamDB, продається на росії ціною в 82 рублі\n🔴 Вийшла після 24.02.2022\n❇️ Не підтримує російську локалізацію\n❌ Не підтримує українську локалізацію\n⚠️Сумнівна позиція розробника",
+      "reviewUrl": "https://t.me/bloodgamedev/180",
+      "via": "page",
+      "sourceUrl": "https://store.steampowered.com/app/2301040/?curator_clanid=45100494"
+    },
+    "game-hentai-angel-smite-the-nazis-3e4511c258dc3ed6": {
+      "appId": "2380590",
+      "rating": "not_recommended",
+      "reviewedOn": "2026-05-13",
+      "text": "❗️Згідно SteamDB, продається на росії ціною в 82 рублі 🔴 Вийшла після 24.02.2022 ❕ Має підтримку російської локалізації ❇️ Гра підтримує українську локалізацію ⚠️Сумнівна позиція розробника",
+      "reviewUrl": "https://t.me/bloodgamedev/180?single",
+      "via": "page",
+      "sourceUrl": "https://store.steampowered.com/app/2380590/?curator_clanid=45100494"
+    },
+    "game-the-knight-of-the-crimson-tower-064bd31ef2b74d07": {
+      "appId": "1187190",
+      "rating": "informational",
+      "reviewedOn": "2024-07-11",
+      "text": "❗️The Knight of the Crimson Tower, згідно SteamDB, продається на росії ціною в 240 рублів.\n❇️ Гра підтримує українську локалізацію\n❇️ Гра не підтримує російську локалізацію",
+      "via": "page",
+      "sourceUrl": "https://store.steampowered.com/app/1187190/?curator_clanid=45100494"
+    },
+    "game-raid-496c17c2efdb8f93": {
+      "appId": "1239470",
+      "rating": "informational",
+      "reviewedOn": "2024-07-11",
+      "text": "❗️Raid, згідно SteamDB, продається на росії ціною в 120 рублів.\n❇️ Гра підтримує українську локалізацію\n❇️ Гра не підтримує російську локалізацію",
+      "via": "page",
+      "sourceUrl": "https://store.steampowered.com/app/1239470/?curator_clanid=45100494"
+    },
+    "game-lifesigns-576d7de7f319ad8d": {
+      "appId": "1383620",
+      "rating": "informational",
+      "reviewedOn": "2024-07-26",
+      "text": "❗️Lifesigns, згідно SteamDB, продається на росії ціною в 240 рублів.\n❔Гра вийшла до 24.02.2022\n❌ Не підтримує українську локалізацію\n❇️ Гра не підтримує російську локалізацію",
+      "via": "page",
+      "sourceUrl": "https://store.steampowered.com/app/1383620/?curator_clanid=45100494"
+    },
+    "game-for-ever-melancholia-a4c792d498b1badd": {
+      "appId": "2812800",
+      "rating": "informational",
+      "reviewedOn": "2024-07-26",
+      "text": "❗️For Ever Melancholia, за даними SteamDB, продається на росії ціною в 240 рублів.\n🔴 Гра вийшла після 24.02.2022\n❇️ Гра не підтримує російську локалізацію\n❌ Не підтримує українську локалізацію",
+      "via": "page",
+      "sourceUrl": "https://store.steampowered.com/app/2812800/?curator_clanid=45100494"
+    },
+    "game-sand-story-1f4eb384413c81dc": {
+      "appId": "1749420",
+      "rating": "informational",
+      "reviewedOn": "2025-07-27",
+      "text": "❗️Sand Story, за даними SteamDB, продається на росії ціною в 61 рубль",
+      "via": "page",
+      "sourceUrl": "https://store.steampowered.com/app/1749420/?curator_clanid=45100494"
+    }
+  }
 }
