@@ -1,0 +1,84 @@
+---
+import { changedFieldsSummary, fieldLabel, formatHistoryValue, originLabel } from '../lib/edit-history';
+import type { HistoryContext, HistoryEntry } from '../lib/edit-history';
+import { formatCatalogDate } from '../lib/catalog-updated';
+
+/** Side panel with the applied edits of one game or developer; opened by the «Історія правок» button. */
+interface Props { entries: HistoryEntry[]; context: HistoryContext; }
+const { entries, context } = Astro.props;
+---
+{entries.length > 0 && (
+  <dialog class="history-drawer" id="edit-history" aria-labelledby="edit-history-title">
+    <header>
+      <h2 id="edit-history-title">Історія правок <span>{entries.length}</span></h2>
+      <button type="button" class="close" data-history-close aria-label="Закрити історію правок">×</button>
+    </header>
+    <p class="intro">Правки, застосовані після редакторської перевірки. Найновіші — вгорі; натисни на правку, щоб побачити зміни.</p>
+    <ol>
+      {entries.map(entry => (
+        <li>
+          <details>
+            <summary>
+              <span class="meta">
+                <time datetime={entry.appliedAt}>{formatCatalogDate(entry.appliedAt.slice(0, 10))}</time>
+                · {originLabel(entry.origin)}
+              </span>
+              <span class="title">{entry.action === 'created' ? 'Додано до каталогу' : changedFieldsSummary(entry)}</span>
+            </summary>
+            <dl>
+              {entry.changes.map(change => (
+                <div class="change">
+                  <dt>{fieldLabel(change.field)}</dt>
+                  {entry.fieldsOnly ? null : (
+                    <dd>
+                      {entry.action === 'updated' && <p class="before"><span>Було</span>{formatHistoryValue(change.field, change.before, context)}</p>}
+                      <p class="after"><span>{entry.action === 'created' ? 'Значення' : 'Стало'}</span>{formatHistoryValue(change.field, change.after, context)}</p>
+                    </dd>
+                  )}
+                </div>
+              ))}
+            </dl>
+            {entry.fieldsOnly && <p class="note">Для цієї давньої правки збереглися лише назви змінених полів.</p>}
+            {entry.sourceUrl && <a class="source" href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">Джерело правки</a>}
+          </details>
+        </li>
+      ))}
+    </ol>
+  </dialog>
+)}
+
+<script>
+  for (const dialog of document.querySelectorAll<HTMLDialogElement>('#edit-history')) {
+    for (const button of document.querySelectorAll('[data-history-open]')) {
+      button.addEventListener('click', () => dialog.showModal());
+    }
+    dialog.querySelector('[data-history-close]')?.addEventListener('click', () => dialog.close());
+    // A click on the dimmed backdrop (outside the panel) closes it.
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  }
+</script>
+
+<style>
+  .history-drawer{position:fixed;inset:0 0 0 auto;margin:0;width:min(460px,100vw);height:100dvh;max-height:100dvh;box-sizing:border-box;padding:0 0 24px;border:0;border-left:1px solid #303744;background:#14181f;color:#eef2f8;overflow-y:auto}
+  .history-drawer::backdrop{background:#05070bb3}
+  header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:#14181f;border-bottom:1px solid #2a313d}
+  h2{margin:0;font-size:1.1rem}
+  h2 span{font-size:.78rem;font-weight:500;color:#9fb0c6;margin-left:6px}
+  .close{border:0;background:transparent;color:#cfd9ea;font-size:1.6rem;line-height:1;cursor:pointer;padding:0 4px}
+  .intro{margin:12px 18px 6px;font-size:.8rem;line-height:1.5;color:#9fb0c6}
+  ol{list-style:none;margin:0;padding:0 10px}
+  li{border-bottom:1px solid #232a35}
+  summary{cursor:pointer;display:flex;flex-direction:column;gap:3px;padding:11px 8px;border-radius:7px}
+  summary:hover{background:#1b212b}
+  .meta{font-size:.74rem;color:#9fb0c6}
+  .title{font-size:.88rem;font-weight:600;overflow-wrap:anywhere}
+  dl{margin:2px 8px 10px;display:grid;gap:10px}
+  dt{font-size:.78rem;font-weight:700;color:#c9d6ea;margin-bottom:4px}
+  dd{margin:0;display:grid;gap:5px}
+  dd p{margin:0;padding:6px 8px;border-radius:6px;font-size:.8rem;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere;max-height:240px;overflow-y:auto}
+  dd span{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;opacity:.75}
+  .before{background:#2a1f24;color:#f2d3d6}
+  .after{background:#1b2b24;color:#d3f2e1}
+  .note{margin:0 8px 10px;font-size:.76rem;color:#9fb0c6}
+  .source{display:inline-block;margin:0 8px 12px;font-size:.8rem}
+</style>

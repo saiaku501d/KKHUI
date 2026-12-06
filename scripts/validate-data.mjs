@@ -487,6 +487,20 @@ const projectLinks = loadData(
     linkSchema
 );
 
+// Публічна історія правок: застосовані правки черги з полями «було / стало».
+const editHistory = loadData("src/data/edit-history.json", z.strictObject({
+    id: text,
+    proposalId: text.nullable(),
+    subject: z.strictObject({ kind: z.enum(["game", "developer"]), id: text }),
+    appliedAt: z.iso.datetime(),
+    origin: text,
+    action: z.enum(["created", "updated"]),
+    sourceUrl: z.httpUrl().optional(),
+    fieldsOnly: z.literal(true).optional(),
+    changes: z.array(z.strictObject({ field: text, before: z.unknown().optional(), after: z.unknown().optional() })).min(1),
+}));
+if (editHistory) checkUnique(editHistory, "id", "edit history");
+
 const catalogEvents = loadData(
     "src/data/catalog-events.json",
     catalogEventSchema

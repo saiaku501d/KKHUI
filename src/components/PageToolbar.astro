@@ -8,15 +8,24 @@ interface Props {
   id: string;
   updatedAt?: string | null;
   createdAt?: string | null;
+  /** Number of applied edits; the button opens the EditHistory side panel. */
+  historyCount?: number;
 }
-const { kind, id, updatedAt, createdAt } = Astro.props;
+const { kind, id, updatedAt, createdAt, historyCount = 0 } = Astro.props;
 ---
 <div class="page-toolbar" role="group" aria-label="Відомості про запис">
   <CatalogUpdated updatedAt={updatedAt} createdAt={createdAt} showUnknown />
+  {historyCount > 0 && (
+    <button type="button" class="history-button" data-history-open aria-controls="edit-history" aria-haspopup="dialog">
+      Історія правок · {historyCount}
+    </button>
+  )}
   <LocalEditLink kind={kind} id={id} />
 </div>
 
 <style>
   .page-toolbar{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:8px 14px;min-width:0;min-height:30px;margin:0 0 14px}
+  .history-button{border:1px solid #3a4660;background:transparent;color:#c8d6f0;border-radius:6px;padding:5px 10px;font:inherit;font-size:.8rem;cursor:pointer}
+  .history-button:hover{background:#1f2633;color:#fff}
   @media(max-width:670px){.page-toolbar{justify-content:flex-start}}
 </style>

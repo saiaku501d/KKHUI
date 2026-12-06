@@ -9,6 +9,8 @@ import DeveloperCard from '../../components/DeveloperCard.astro';
 import GameCard from '../../components/GameCard.astro';
 import PageSidebar from '../../components/PageSidebar.astro';
 import PageToolbar from '../../components/PageToolbar.astro';
+import EditHistory from '../../components/EditHistory.astro';
+import { historyFor } from '../../lib/edit-history';
 import DescriptionTabs from '../../components/DescriptionTabs.astro';
 import WarningStatements from '../../components/WarningStatements.astro';
 import { catalogWarnings } from '../../lib/catalog-warnings';
@@ -60,6 +62,8 @@ const aliases = (developer.aliases ?? [])
 // JSON з порожніми масивами може породжувати never[] у TypeScript.
 const participation = participationJson as { memberships: Membership[]; credits: Credit[] };
 const developersById = new Map(developers.map(item => [item.id, item]));
+const history = historyFor('developer', developer.id);
+const historyContext = { developers: new Map(developers.map(item => [item.id, item.name])), links: developer.links };
 const directGames = games.filter(game => (game.developerIds as string[]).includes(developer.id));
 const personCredits = isPerson
   ? participation.credits.filter(credit => credit.personId === developer.id)
@@ -108,7 +112,8 @@ const country = developer.country?.trim() || 'Не встановлено';
 
 <BaseLayout title={`${developer.name} — Каталог українських ігор`}>
   <main class="developer-page">
-    <PageToolbar kind="developer" id={developer.id} updatedAt={recordTimestamp.updatedAt} createdAt={recordTimestamp.createdAt} />
+    <PageToolbar kind="developer" id={developer.id} updatedAt={recordTimestamp.updatedAt} createdAt={recordTimestamp.createdAt} historyCount={history.length} />
+    <EditHistory entries={history} context={historyContext} />
 
     <div class="layout">
       <div class="main-column">

@@ -32,6 +32,7 @@ test('редактор зберігає незмінені старі URL і п�
     write('src/data/developers.json', [original]),
     write('src/data/project-links.json', []),
     write('src/data/catalog-events.json', []),
+    write('src/data/edit-history.json', []),
     write('src/data/evidence.json', []),
     write('src/data/warning-claims.json', []),
     write('src/data/warning-standards.json', warningStandards),

@@ -14,7 +14,7 @@ test('Steam catalog sync keeps useful snapshots through incomplete and blocked r
     'scripts/check-steam-localizations.mjs','scripts/steam-localizations-core.mjs',
     'scripts/normalize-steam.mjs','scripts/reconcile-steam.mjs','scripts/diff-steam-history.mjs',
     'scripts/review-queue.mjs','scripts/steam-cover-pipeline.mjs','scripts/steam-cover-lib.mjs',
-    'scripts/catalog-edits.mjs','scripts/catalog-import-edits.mjs','scripts/game-dates.mjs','scripts/itch-cover-lib.mjs',
+    'scripts/catalog-edits.mjs','scripts/edit-fields.mjs','scripts/edit-history.mjs','scripts/catalog-import-edits.mjs','scripts/game-dates.mjs','scripts/itch-cover-lib.mjs',
     'scripts/warning-claims-core.mjs','src/lib/warning-scores.ts','src/lib/labels.ts','src/lib/platforms.ts',
     'scripts/check-steam-regions.mjs','scripts/steam-regions-core.mjs',
   ];

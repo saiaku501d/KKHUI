@@ -8,6 +8,8 @@ import {DATE_TYPES, readGameDatesFromForm, resolveReleaseYear} from "./game-date
 import {validSourceUrl} from "./steam-cover-lib.mjs";
 import {itchLinks, validItchCoverUrl} from "./itch-cover-lib.mjs";
 import {sortLinks} from "../src/lib/platforms.ts";
+import {editableFields} from "./edit-fields.mjs";
+import {appendHistory, historyEntry} from "./edit-history.mjs";
 
 const run = promisify(execFile);
 const root = fileURLToPath(new URL("../",import.meta.url));
@@ -22,20 +24,7 @@ const files = {
 const textFields = new Set(["text","name","country","type","avatar","title","originalTitle","releaseStatus","engine","cover","localization.uk","localization.ru"]);
 const nullableTextFields = new Set(["engine","cover","avatar"]);
 
-export const editableFields = {
-  game: {
-    title:"Українська назва",originalTitle:"Оригінальна назва",developerIds:"Основні розробники",
-    releaseStatus:"Статус релізу",engine:"Рушій",year:"Рік виходу",
-    "dates.firstKnown":"Перші відомості", "dates.lastActivity":"Остання активність", "dates.releaseMilestone":"Релізний рубіж",
-    genres:"Жанри",cover:"Обкладинка","localization.uk":"Українська локалізація",
-    "localization.ru":"Російська локалізація",links:"Посилання",regionalAvailability:"Регіональна доступність",
-    sourceDescriptions:"Описи з джерел",steam:"Steam",
-  },
-  developer: {name:"Назва",country:"Країна",type:"Тип",aliases:"Псевдоніми",links:"Посилання",avatar:"Аватар",profile:"Профіль",
-    sourceDescriptions:"Описи з джерел"},
-  description: {text:"Опис каталогу"},
-  steamDescription: {entry:"Короткий опис Steam"},
-};
+export {editableFields};
 
 const hash = text => createHash("sha256").update(text).digest("hex");
 const json = value => JSON.stringify(value,null,2)+"\n";
@@ -384,6 +373,11 @@ export async function decideCatalogEdit(edit,action,note,form) {
         await mkdir(dirname(at(audit)),{recursive:true});
         await appendFile(at(audit),JSON.stringify(decision.audit)+"\n");
       }
+    }
+    // Публічна історія правок: що саме змінилося і звідки. Повторне застосування не дублює запис.
+    if (plan) {
+      const appliedAt = previous?.verdict === "applying" && previous.fingerprint === fingerprint ? previous.decidedAt : decidedAt;
+      await appendHistory([historyEntry(edit,{changes,appliedAt})]);
     }
     await save(applying,{...decision,verdict:"accepted"});
   });

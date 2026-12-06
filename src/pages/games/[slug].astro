@@ -14,6 +14,8 @@ import EvidenceList from '../../components/EvidenceList.astro';
 import GameInfoSidebar from '../../components/GameInfoSidebar.astro';
 import PageSidebar from '../../components/PageSidebar.astro';
 import PageToolbar from '../../components/PageToolbar.astro';
+import EditHistory from '../../components/EditHistory.astro';
+import { historyFor } from '../../lib/edit-history';
 import { releaseLabels } from '../../lib/labels';
 import { getGameTitles } from '../../lib/game-titles';
 import { getEngineBadge } from '../../lib/game-engines';
@@ -54,6 +56,8 @@ const steamDescription: {appId: number; language: 'uk' | 'en'; text: string} | u
   ? {appId: storeDescription.appId, language: storeDescription.language, text: storeDescription.shortDescription}
   : undefined;
 const developersById = new Map(developers.map(item => [item.id, item]));
+const history = historyFor('game', game.id);
+const historyContext = { developers: new Map(developers.map(item => [item.id, item.name])), links: game.links };
 const gameDevelopers = (game.developerIds as string[]).map(id => ({
   id,
   developer: developersById.get(id),
@@ -68,7 +72,8 @@ const releaseYear = fullMilestone?.kind === 'full_release'
 
 <BaseLayout title={`${titles.primary} — Каталог українських ігор`}>
   <main class="game-page">
-    <PageToolbar kind="game" id={game.id} updatedAt={extended.updatedAt} createdAt={extended.createdAt} />
+    <PageToolbar kind="game" id={game.id} updatedAt={extended.updatedAt} createdAt={extended.createdAt} historyCount={history.length} />
+    <EditHistory entries={history} context={historyContext} />
 
     <div class="page-columns">
       <article class="main-column">

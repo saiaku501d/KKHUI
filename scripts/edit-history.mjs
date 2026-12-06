@@ -1,0 +1,90 @@
+// Public edit history: every edit applied through the review queue, with what changed and where it came from.
+// Stored in src/data/edit-history.json and shown on game and developer pages. Editor notes are not published.
+import {randomUUID} from "node:crypto";
+import {readFile, rename, rm, writeFile} from "node:fs/promises";
+import {fileURLToPath} from "node:url";
+
+export const historyPath = fileURLToPath(new URL("../src/data/edit-history.json", import.meta.url));
+
+/** Description edits belong to their game; their single field gets a name of its own in the history. */
+const historyFields = {description: {text: "catalogDescription"}, steamDescription: {entry: "steamDescription"}};
+
+export function historySubject(kind, recordId) {
+  return {kind: kind === "developer" ? "developer" : "game", id: recordId};
+}
+
+/** One history entry for an applied edit; `changes` are the values actually written. */
+export function historyEntry(edit, {changes, appliedAt}) {
+  return {
+    id: `history-${randomUUID()}`,
+    proposalId: edit.id,
+    subject: historySubject(edit.kind, edit.recordId),
+    appliedAt,
+    origin: edit.origin ?? "editor",
+    action: edit.create ? "created" : "updated",
+    ...(edit.sourceUrl ? {sourceUrl: edit.sourceUrl} : {}),
+    changes: changes.map(({field, before, after}) => ({
+      field: historyFields[edit.kind]?.[field] ?? field,
+      ...(before === undefined ? {} : {before}),
+      ...(after === undefined ? {} : {after}),
+    })),
+  };
+}
+
+export async function readHistory(path = historyPath) {
+  try { return JSON.parse(await readFile(path, "utf8")); }
+  catch (error) {
+    if (error.code === "ENOENT") return [];
+    throw error;
+  }
+}
+
+async function writeHistory(entries, path) {
+  const tmp = `${path}.${randomUUID()}.tmp`;
+  try {
+    await writeFile(tmp, JSON.stringify(entries, null, 2) + "\n", {flag: "wx"});
+    await rename(tmp, path);
+  } finally { await rm(tmp, {force: true}); }
+}
+
+const sameApplication = (a, b) => a.proposalId === b.proposalId && a.appliedAt === b.appliedAt;
+
+/**
+ * Adds entries in date order. An entry for the same proposal and time is written once; an entry that only
+ * knows the changed fields (from an old audit log) gives way to one with the values.
+ */
+export function mergeHistory(current, incoming) {
+  const entries = [...current];
+  for (const entry of incoming) {
+    const index = entries.findIndex(item => sameApplication(item, entry) ||
+      (entry.proposalId && item.proposalId === entry.proposalId && (item.fieldsOnly || entry.fieldsOnly)));
+    if (index === -1) entries.push(entry);
+    else if (entries[index].fieldsOnly && !entry.fieldsOnly) entries[index] = entry;
+  }
+  return entries.sort((a, b) => a.appliedAt.localeCompare(b.appliedAt));
+}
+
+export async function appendHistory(entries, path = historyPath) {
+  await writeHistory(mergeHistory(await readHistory(path), entries), path);
+}
+
+/** Past applications from the local review queue (data/review/catalog-edits.json). */
+export function entriesFromQueue(store) {
+  return Object.values(store?.entries ?? {}).flatMap(({edit, decision}) =>
+    edit && decision?.verdict === "accepted" && Array.isArray(decision.changes) && decision.changes.length
+      ? [historyEntry(edit, {changes: decision.changes, appliedAt: decision.decidedAt})] : []);
+}
+
+/** Older audit logs keep only the names of changed fields; their values are lost. */
+export function entriesFromAudit(lines, kind) {
+  return lines.flatMap(line => {
+    const audit = JSON.parse(line);
+    const id = kind === "developer" ? audit.developerId : audit.gameId;
+    if (!id || !audit.editedAt || !Array.isArray(audit.changedFields)) return [];
+    return [{
+      id: `history-${randomUUID()}`, proposalId: audit.proposalId ?? null, subject: {kind, id},
+      appliedAt: audit.editedAt, origin: "editor", action: /_(created|added)$/.test(audit.action) ? "created" : "updated",
+      fieldsOnly: true, changes: audit.changedFields.map(field => ({field})),
+    }];
+  });
+}

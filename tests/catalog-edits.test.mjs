@@ -197,6 +197,15 @@ test('локальна панель застосовує редаговану п
   assert.deepEqual(applied.dates.releaseMilestone,{date:'2022-02-26',kind:'full_release',sourceUrl});
   assert.match(await get(release),/>Застосовано</);
 
+  // Кожна застосована правка потрапляє в публічну історію: що було, що стало й звідки правка.
+  const appliedHistory = (await read('src/data/edit-history.json')).filter(entry=>entry.subject.id === game.id);
+  const changeOf = field => appliedHistory.flatMap(entry=>entry.changes.map(change=>({...change,origin:entry.origin}))).find(change=>change.field === field);
+  assert.deepEqual(changeOf('title'),{field:'title',before:game.title,after:'Назва від редактора',origin:'editor'});
+  assert.equal(changeOf('catalogDescription').after,'Опис із основної форми');
+  assert.equal(changeOf('dates.releaseMilestone').origin,'steam');
+  assert.equal(changeOf('localization.ru').after,'available');
+  assert.ok(appliedHistory.every(entry=>entry.subject.kind === 'game' && !('note' in entry)));
+
   const developerId = game.developerIds[0];
   const developers = await read(developerFile);
   const developerForm = formData(await get(`/developer-editor?id=${developerId}`),'/developer-editor/save');

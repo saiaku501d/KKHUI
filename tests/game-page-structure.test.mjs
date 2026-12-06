@@ -70,3 +70,16 @@ test('layout includes explicit min-widths and responsive breakpoints', () => {
   assert.match(page, /@media\(max-width:930px\)/);
   assert.match(page, /box-sizing:border-box/);
 });
+test('edit history: toolbar button opens a side panel on game and developer pages', () => {
+  const toolbar = read('src/components/PageToolbar.astro');
+  const drawer = read('src/components/EditHistory.astro');
+  const developerPage = read('src/pages/developers/[slug].astro');
+  assert.match(toolbar, /historyCount > 0 &&[\s\S]*data-history-open[\s\S]*aria-controls="edit-history"/);
+  assert.match(drawer, /<dialog class="history-drawer" id="edit-history"/);
+  assert.match(drawer, /showModal\(\)/);
+  for (const [source, kind] of [[page, 'game'], [developerPage, 'developer']]) {
+    assert.match(source, new RegExp(`historyFor\\('${kind}'`));
+    assert.match(source, /historyCount=\{history\.length\}/);
+    assert.match(source, /<EditHistory entries=\{history\}/);
+  }
+});
