@@ -1,6 +1,10 @@
 {
-  "generatedAt": "2026-12-06T09:45:44.809Z",
-  "firstSnapshots": [],
+  "generatedAt": "2026-12-06T13:22:23.194Z",
+  "firstSnapshots": [
+    "game-002",
+    "game-our-red-string-f3ca82a2dc3cdf89",
+    "game-shut-up-and-dance-ed486ae5f9829f55"
+  ],
   "changes": [],
   "skipped": [],
   "retained": []

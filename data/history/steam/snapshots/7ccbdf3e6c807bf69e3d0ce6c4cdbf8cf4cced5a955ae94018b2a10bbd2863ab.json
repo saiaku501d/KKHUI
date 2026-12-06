@@ -1,0 +1,24 @@
+{
+  "sha256": "7ccbdf3e6c807bf69e3d0ce6c4cdbf8cf4cced5a955ae94018b2a10bbd2863ab",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-our-red-string-f3ca82a2dc3cdf89",
+    "appId": "3669040",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "Our Red String",
+      "developers": [
+        "Eva Kiss"
+      ],
+      "supportedLanguagesRaw": "English",
+      "isFree": false,
+      "releaseDate": "Mar 19, 2026",
+      "comingSoon": false,
+      "isEarlyAccess": true
+    }
+  }
+}

@@ -324,7 +324,6 @@
         "label": "Patreon",
         "url": "https://www.patreon.com/cw/NDFerretStudio",
         "roles": [
-          "distribution",
           "support"
         ],
         "public": true
@@ -344,12 +343,24 @@
         "platform": "twitter",
         "label": "Twitter",
         "url": "https://x.com/NDFerretStudio",
-        "roles": [],
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-62332bd2-d818-44d3-bad7-58781cc23496",
+        "platform": "f95zone",
+        "label": "F95Zone",
+        "url": "https://f95zone.to/members/nd-ferret-studio.2210729/",
+        "roles": [
+          "other"
+        ],
         "public": true
       }
     ],
     "avatar": "https://i.postimg.cc/cLBGXWt5/ND-Ferret-Studio.png",
-    "updatedAt": "2026-11-25"
+    "updatedAt": "2026-12-06"
   },
   {
     "id": "dev-great-chicken-studio-edca38b47a7de8c4",
@@ -720,8 +731,8 @@
     "id": "dev-mrstarraccoon-e2f1141ebd41af24",
     "slug": "mrstarraccoon",
     "name": "MrStarRaccoon",
-    "country": "Не встановлено",
-    "type": "unknown",
+    "country": "Україна",
+    "type": "person",
     "aliases": [],
     "links": [
       {
@@ -729,6 +740,16 @@
         "platform": "patreon",
         "label": "Patreon",
         "url": "https://www.patreon.com/cw/MrStarRaccoon",
+        "roles": [
+          "support"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-32c27fa2-3fc6-4450-8193-13c936725cf7",
+        "platform": "subscribestar",
+        "label": "SubscribeStar",
+        "url": "https://subscribestar.adult/MrStarRaccoon",
         "roles": [
           "support"
         ],
@@ -743,10 +764,30 @@
           "other"
         ],
         "public": true
+      },
+      {
+        "id": "link-0e048547-843c-46d9-930a-f505f40defda",
+        "platform": "f95zone",
+        "label": "F95Zone",
+        "url": "https://f95zone.to/members/mrstarraccoon.1716464/",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-4f72535b-8c8d-41d0-ac5d-91641cfe5a2a",
+        "platform": "other",
+        "label": "Buy Me a Coffee",
+        "url": "https://buymeacoffee.com/mrstarraccoon",
+        "roles": [
+          "other"
+        ],
+        "public": true
       }
     ],
     "avatar": "https://i.postimg.cc/XNBLLzf8/Mr-Star-Raccon.png",
-    "updatedAt": "2026-11-25"
+    "updatedAt": "2026-12-06"
   },
   {
     "id": "dev-eva-kiss-098ef9b8b70b8d88",

@@ -500,5 +500,39 @@
       "at": "2026-12-06T20:51:46.698Z",
       "note": ""
     }
+  },
+  {
+    "id": "cb92383a-a5d8-439d-b5ac-7333b3ab8016",
+    "kind": "game",
+    "subjectId": "game-glimpses-of-the-past-619fc079d297087f",
+    "reason": "ru_localization",
+    "assessment": "warning",
+    "description": "Відповідна локалізація наявна у грі.",
+    "sourceUrl": "https://f95zone.to/threads/glimpses-of-the-past-v0-4-0-mrstarraccoon.39395/",
+    "observedOn": "2026-12-06",
+    "origin": "manual",
+    "status": "rejected",
+    "review": {
+      "by": "editor",
+      "at": "2026-12-06T17:11:20.415Z",
+      "note": ""
+    }
+  },
+  {
+    "id": "63bfbab0-e6f3-4a46-b2a7-f88453820f11",
+    "kind": "developer",
+    "subjectId": "dev-mrstarraccoon-e2f1141ebd41af24",
+    "reason": "standard-6339669f-0bca-4b3d-aea4-c30dc10bdff8",
+    "assessment": "positive",
+    "description": "Має публікації щодо російського вторгнення",
+    "sourceUrl": "https://www.patreon.com/MrStarRaccoon/posts/news-63092980",
+    "observedOn": "2026-12-06",
+    "origin": "manual",
+    "status": "confirmed",
+    "review": {
+      "by": "editor",
+      "at": "2026-12-06T17:18:51.928Z",
+      "note": ""
+    }
   }
 ]
