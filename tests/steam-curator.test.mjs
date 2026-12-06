@@ -104,7 +104,23 @@ test('сторінка гри читається від імені акаунт�
   assert.equal(visited[1], 'https://store.steampowered.com/app/2380590/Hentai_Angel_Smite_the_Nazis/?curator_clanid=45100494');
   // A removed game leads to the store's main page: no review, not a login problem.
   assert.equal(await fetchStorePageReview('2380590', {session, fetcher: async () => redirect('https://store.steampowered.com/')}), null);
-  await assert.rejects(fetchStorePageReview('2380590', {session, fetcher: async () => redirect('/app/2380590/Loop/')}), /по колу/);
+  await assert.rejects(fetchStorePageReview('2380590', {session, fetcher: async () => redirect('/app/2380590/Loop/')}),
+    /по колу: \/app\/2380590\/\?curator_clanid=45100494 → \/app\/2380590\/Loop\/.*Cookie, які ставив Steam: немає/);
+  // Steam sets a cookie while redirecting and expects it back, as a browser would send it.
+  const cookies = [];
+  const withCookie = async (url, options) => {
+    cookies.push(options.headers.Cookie);
+    if (cookies.length === 1) {
+      const response = redirect('/app/2380590/?curator_clanid=45100494');
+      response.headers.append('Set-Cookie', 'sessionid=abc123; Path=/; Secure');
+      response.headers.append('Set-Cookie', 'other=1; Domain=steamcommunity.com');
+      return response;
+    }
+    return new Response(storeBlock(hentaiAngel), {status: 200});
+  };
+  assert.equal((await fetchStorePageReview('2380590', {session, fetcher: withCookie})).rating, 'not_recommended');
+  assert.match(cookies[1], /; sessionid=abc123$/);
+  assert.doesNotMatch(cookies[1], /other=1/);
   await assert.rejects(fetchStorePageReview('2380590', {session: 'abc; other=1', fetcher: page('')}), /неправильний формат/);
 });
 

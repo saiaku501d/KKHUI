@@ -117,21 +117,47 @@ export const validSteamSession = value => /^[A-Za-z0-9%._|-]{20,4096}$/.test(Str
  * The curator's review from a game's store page, as the signed-in user sees it. Steam shows games for adults
  * only to signed-in users who allow such content, and leaves them out of the curator's list.
  */
+/** Cookies the store sets while redirecting (a browser keeps them for the next request). */
+function keepSetCookies(jar, response) {
+  const lines = response.headers.getSetCookie?.() ?? [];
+  for (const line of lines) {
+    const [pair, ...attributes] = line.split(";");
+    const index = pair.indexOf("=");
+    if (index < 1) continue;
+    const name = pair.slice(0, index).trim();
+    const value = pair.slice(index + 1).trim();
+    const domain = attributes.map(item => item.trim()).find(item => /^domain=/i.test(item))?.slice(7).replace(/^\./, "").toLowerCase();
+    if (domain && !"store.steampowered.com".endsWith(domain)) continue;
+    if (!/^[\w.-]+$/.test(name) || /[;\r\n]/.test(value)) continue;
+    const expired = attributes.some(item => /^\s*max-age=0\s*$/i.test(item)) || value === "deleted";
+    if (expired) jar.delete(name);
+    else jar.set(name, value);
+  }
+}
+
 export async function fetchStorePageReview(appId, {session, fetcher = fetch}) {
   if (!validSteamSession(session)) throw new Error("STEAM_LOGIN_SECURE має неправильний формат.");
   const sessionProblem = message => Object.assign(new Error(message), {session: true});
-  let url = curatorReviewUrl(appId);
+  const jar = new Map([["steamLoginSecure", session], ...ageConfirmed.Cookie.split("; ").map(item => item.split("="))]);
+  let url = new URL(curatorReviewUrl(appId));
+  const visited = [];
   for (let hops = 0; ; hops++) {
+    visited.push(url.pathname + url.search);
     const response = await fetcher(url, {
-      headers: {Accept: "text/html", Cookie: `steamLoginSecure=${session}; ${ageConfirmed.Cookie}`},
+      headers: {Accept: "text/html", Cookie: [...jar].map(([name, value]) => `${name}=${value}`).join("; ")},
       redirect: "manual", signal: AbortSignal.timeout(20000),
     });
+    keepSetCookies(jar, response);
     if (response.status >= 300 && response.status < 400) {
       const next = URL.parse(response.headers.get("location") ?? "", url);
       if (!next) throw new Error(`Steam перенаправив без адреси (HTTP ${response.status}).`);
       // The store adds the game's name to the address: /app/<id>/ → /app/<id>/<Name>/. Follow it.
       if (next.origin === "https://store.steampowered.com" && next.pathname.match(/^\/app\/(\d+)(?:\/|$)/)?.[1] === String(appId)) {
-        if (hops >= 3) throw new Error("Steam перенаправляє сторінку гри по колу.");
+        if (hops >= 5) {
+          // Paths and cookie names only: the values may carry the login.
+          throw new Error(`Steam перенаправляє сторінку гри по колу: ${[...visited, next.pathname + next.search].join(" → ")}.` +
+            ` Cookie, які ставив Steam: ${[...jar.keys()].filter(name => !["steamLoginSecure", "birthtime", "lastagecheckage", "wants_mature_content"].includes(name)).join(", ") || "немає"}.`);
+        }
         url = next;
         continue;
       }

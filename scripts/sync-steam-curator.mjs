@@ -30,7 +30,12 @@ const unlisted = games.filter(game => game.steam?.appId != null && !listed.has(S
 const fromPages = [];
 if (session) {
   for (const game of unlisted) {
-    const review = await fetchStorePageReview(String(game.steam.appId), {session, fetcher: throttled});
+    let review;
+    try {
+      review = await fetchStorePageReview(String(game.steam.appId), {session, fetcher: throttled});
+    } catch (error) {
+      throw new Error(`${game.title || game.originalTitle || game.id} (AppID ${game.steam.appId}): ${error.message}`, {cause: error});
+    }
     if (review) fromPages.push(review);
   }
 } else {
