@@ -88,8 +88,23 @@ test('сторінка гри читається від імені акаунт�
   assert.equal(request.options.redirect, 'manual');
   assert.equal(await fetchStorePageReview('2380590', {session, fetcher: page('<script>g_steamID = "7656";</script>')}), null);
   await assert.rejects(fetchStorePageReview('2380590', {session, fetcher: page('<script>g_steamID = false;</script>')}), /не впізнав вхід/);
-  await assert.rejects(fetchStorePageReview('2380590', {session, fetcher: async () => new Response(null, {status: 302,
-    headers: {Location: 'https://store.steampowered.com/agecheck/app/2380590/'}})}), /онови STEAM_LOGIN_SECURE/);
+  const redirect = location => new Response(null, {status: 302, headers: {Location: location}});
+  await assert.rejects(fetchStorePageReview('2380590', {session, fetcher: async () => redirect('https://store.steampowered.com/agecheck/app/2380590/')}),
+    /agecheck.*Онови STEAM_LOGIN_SECURE/);
+  await assert.rejects(fetchStorePageReview('2380590', {session, fetcher: async () => redirect('https://store.steampowered.com/login/?redir=app')}),
+    /login/);
+  // The store first adds the game's name to the address; the review is on that page.
+  const visited = [];
+  const named = async url => {
+    visited.push(String(url));
+    return visited.length === 1 ? redirect('/app/2380590/Hentai_Angel_Smite_the_Nazis/?curator_clanid=45100494')
+      : new Response(storeBlock(hentaiAngel), {status: 200});
+  };
+  assert.equal((await fetchStorePageReview('2380590', {session, fetcher: named})).rating, 'not_recommended');
+  assert.equal(visited[1], 'https://store.steampowered.com/app/2380590/Hentai_Angel_Smite_the_Nazis/?curator_clanid=45100494');
+  // A removed game leads to the store's main page: no review, not a login problem.
+  assert.equal(await fetchStorePageReview('2380590', {session, fetcher: async () => redirect('https://store.steampowered.com/')}), null);
+  await assert.rejects(fetchStorePageReview('2380590', {session, fetcher: async () => redirect('/app/2380590/Loop/')}), /по колу/);
   await assert.rejects(fetchStorePageReview('2380590', {session: 'abc; other=1', fetcher: page('')}), /неправильний формат/);
 });
 

@@ -119,17 +119,32 @@ export const validSteamSession = value => /^[A-Za-z0-9%._|-]{20,4096}$/.test(Str
  */
 export async function fetchStorePageReview(appId, {session, fetcher = fetch}) {
   if (!validSteamSession(session)) throw new Error("STEAM_LOGIN_SECURE має неправильний формат.");
-  const response = await fetcher(curatorReviewUrl(appId), {
-    headers: {Accept: "text/html", Cookie: `steamLoginSecure=${session}; ${ageConfirmed.Cookie}`},
-    redirect: "manual", signal: AbortSignal.timeout(20000),
-  });
-  if (response.status >= 300 && response.status < 400)
-    throw Object.assign(new Error("Steam перенаправив на вхід або перевірку віку: онови STEAM_LOGIN_SECURE."), {session: true});
-  if (!response.ok) throw Object.assign(new Error(`HTTP ${response.status}`), {status: response.status});
-  const html = await response.text();
-  if (/g_steamID\s*=\s*false/.test(html))
-    throw Object.assign(new Error("Steam не впізнав вхід: онови STEAM_LOGIN_SECURE."), {session: true});
-  return parseStorePageReview(html, appId);
+  const sessionProblem = message => Object.assign(new Error(message), {session: true});
+  let url = curatorReviewUrl(appId);
+  for (let hops = 0; ; hops++) {
+    const response = await fetcher(url, {
+      headers: {Accept: "text/html", Cookie: `steamLoginSecure=${session}; ${ageConfirmed.Cookie}`},
+      redirect: "manual", signal: AbortSignal.timeout(20000),
+    });
+    if (response.status >= 300 && response.status < 400) {
+      const next = URL.parse(response.headers.get("location") ?? "", url);
+      if (!next) throw new Error(`Steam перенаправив без адреси (HTTP ${response.status}).`);
+      // The store adds the game's name to the address: /app/<id>/ → /app/<id>/<Name>/. Follow it.
+      if (next.origin === "https://store.steampowered.com" && next.pathname.match(/^\/app\/(\d+)(?:\/|$)/)?.[1] === String(appId)) {
+        if (hops >= 3) throw new Error("Steam перенаправляє сторінку гри по колу.");
+        url = next;
+        continue;
+      }
+      if (/^\/(agecheck|login)\b/.test(next.pathname) || next.hostname !== "store.steampowered.com")
+        throw sessionProblem(`Steam перенаправив на ${next.hostname}${next.pathname}: вхід не впізнано або не дозволено вміст для дорослих. Онови STEAM_LOGIN_SECURE.`);
+      // A removed or hidden app leads elsewhere in the store (usually its main page): no review to read.
+      return null;
+    }
+    if (!response.ok) throw Object.assign(new Error(`HTTP ${response.status}`), {status: response.status});
+    const html = await response.text();
+    if (/g_steamID\s*=\s*false/.test(html)) throw sessionProblem("Steam не впізнав вхід: онови STEAM_LOGIN_SECURE.");
+    return parseStorePageReview(html, appId);
+  }
 }
 
 /**
