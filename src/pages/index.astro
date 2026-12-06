@@ -171,11 +171,9 @@ const recentEvents = events
     padding: 20px 24px 40px;
   }
 
+  /* Sections have no frame of their own: the heading floats above the content, as on the game pages. */
   .hero {
-    background: #1c2029;
-    border: 1px solid #303541;
-    border-radius: 14px;
-    padding: 28px 32px;
+    padding: 12px 0 8px;
   }
 
   .eyebrow {
@@ -235,7 +233,7 @@ const recentEvents = events
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
-    margin: 14px 0;
+    margin: 18px 0 32px;
   }
 
   .stat-card {
@@ -261,21 +259,17 @@ const recentEvents = events
   .info-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+    gap: 30px 36px;
     align-items: start;
   }
 
   .info-card {
     min-width: 0;
-    padding: 18px;
-    border: 1px solid #303541;
-    border-radius: 10px;
-    background: #1c2029;
   }
 
   .info-card h2 {
     margin: 0 0 12px;
-    font-size: 1.1rem;
+    font-size: 1.2rem;
   }
 
   .info-card p {
@@ -317,10 +311,6 @@ const recentEvents = events
       padding: 20px 14px 40px;
     }
 
-    .hero {
-      padding: 24px;
-    }
-
     .info-grid {
       grid-template-columns: 1fr;
     }
@@ -331,16 +321,12 @@ const recentEvents = events
   }
 
   .updates {
-    margin-top: 14px;
-    padding: 18px;
-    border: 1px solid #303541;
-    border-radius: 10px;
-    background: #1c2029;
+    margin-top: 30px;
   }
 
   .updates h2 {
     margin: 0 0 12px;
-    font-size: 1.1rem;
+    font-size: 1.2rem;
   }
 
   .updates-list {
