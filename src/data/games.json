@@ -768,7 +768,7 @@
     "releaseStatus": "cancelled",
     "year": null,
     "genres": [],
-    "cover": null,
+    "cover": "/covers/The Last Barbarian.jpg",
     "localization": {
       "uk": "unavailable",
       "ru": "available"
@@ -2777,36 +2777,62 @@
       {
         "id": "link-6d9a5cde-d49c-47ed-b472-15e774988fee",
         "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/1602920/The_Last_Barbarian/",
         "roles": [
           "distribution"
         ],
-        "label": "Steam",
-        "url": "https://store.steampowered.com/app/1602920/The_Last_Barbarian/",
         "public": true
       },
       {
         "id": "link-a70b2546-fd38-41be-96b4-988363c63a3d",
         "platform": "patreon",
-        "roles": [
-          "distribution"
-        ],
         "label": "Patreon",
         "url": "https://www.patreon.com/cw/thelastbarbarian",
+        "roles": [
+          "distribution",
+          "support"
+        ],
         "public": true
       },
       {
         "id": "link-fe262762-712c-4c7a-8f34-e344cb318391",
         "platform": "discord",
+        "label": "Discord",
+        "url": "https://discord.com/invite/fdHGEyA",
         "roles": [
           "community"
         ],
-        "label": "Discord",
-        "url": "https://discord.com/invite/fdHGEyA",
+        "public": true
+      },
+      {
+        "id": "link-a345dc9f-b336-45e2-be34-473bde096d31",
+        "platform": "f95zone",
+        "label": "F95Zone",
+        "url": "https://f95zone.to/threads/the-last-barbarian-v0-9-39-viktor-black.14637/",
+        "roles": [
+          "distribution",
+          "other"
+        ],
         "public": true
       }
     ],
     "createdAt": "2026-11-22",
-    "updatedAt": "2026-12-06"
+    "updatedAt": "2026-12-06",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-a70b2546-fd38-41be-96b4-988363c63a3d",
+        "language": "en",
+        "text": "The Last Barbarian is a massive, open-world Fantasy Adventure game set in the original world of N'ul-realm. Full of many of the fantasy tropes you’re familiar with, it has hack-and-slash action, riddles,, magic, treasure and plenty of quests - along with all kinds of kink!",
+        "observedOn": "2026-12-06"
+      },
+      {
+        "linkId": "link-a345dc9f-b336-45e2-be34-473bde096d31",
+        "language": "en",
+        "text": "\"The Last Barbarian\" — is a third-person action role-playing game. You are encouraged by the game to proceed with caution, learn from past mistakes, or find alternate areas to explore.\n“The Last Barbarian” takes place in a fantasy N'ul-realm, plunged into darkness and debauchery after the arrival of the ancient Goddess of Flesh. She gives everyone what they want most. But she distorts all desires and so the whole world is plunged into perversion and violence. Everything around is nourished by sexual energy.\nThe protagonist of the game woke up in the dungeon after the battle with the orcs in her village. She is the last barbarian from a tribe of local Amazons. They never submitted to anyone and valued only their freedom and love. But now she is driven by a thirst for revenge and a desire to revive her tribe.",
+        "observedOn": "2026-12-06"
+      }
+    ]
   },
   {
     "id": "game-manuscript-another-way-a4e00f485a50622d",

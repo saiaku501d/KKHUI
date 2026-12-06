@@ -977,7 +977,7 @@
     "slug": "viktor-black",
     "name": "Viktor Black",
     "country": "Україна",
-    "type": "unknown",
+    "type": "person",
     "aliases": [
       {
         "name": "Viktor Black Production",
@@ -992,7 +992,7 @@
         "label": "Steam",
         "url": "https://store.steampowered.com/search/?developer=Viktor%20Black",
         "roles": [
-          "other"
+          "distribution"
         ],
         "public": true
       },
@@ -1012,7 +1012,7 @@
         "label": "Patreon",
         "url": "https://www.patreon.com/cw/VBPRODEV",
         "roles": [
-          "other"
+          "support"
         ],
         "public": true
       },
@@ -1022,7 +1022,7 @@
         "label": "SubscribeStar",
         "url": "https://subscribestar.adult/viktorblack",
         "roles": [
-          "other"
+          "support"
         ],
         "public": true
       },
@@ -1045,10 +1045,34 @@
           "other"
         ],
         "public": true
+      },
+      {
+        "id": "link-164ee89f-a0f4-45a8-a2c9-53a7e92748aa",
+        "platform": "f95zone",
+        "label": "F95Zone",
+        "url": "https://f95zone.to/members/viktor-black.684288/",
+        "roles": [
+          "other"
+        ],
+        "public": true
       }
     ],
     "avatar": "https://i.postimg.cc/fWVVbPY0/Viktor-Black.png",
-    "updatedAt": "2026-11-22"
+    "updatedAt": "2026-12-06",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-40b637e2-d595-48a5-8d09-c42f3b86e462",
+        "language": "en",
+        "text": "Hello Everyone! I'm Viktor Black, creator of The Last Barbarian.",
+        "observedOn": "2026-12-06"
+      },
+      {
+        "linkId": "link-164ee89f-a0f4-45a8-a2c9-53a7e92748aa",
+        "language": "en",
+        "text": "Developer of The Last Barbarian game",
+        "observedOn": "2026-12-06"
+      }
+    ]
   },
   {
     "id": "dev-blue-dahlia-games-7c7e89be5be31882",

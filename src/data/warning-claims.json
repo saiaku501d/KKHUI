@@ -534,5 +534,22 @@
       "at": "2026-12-06T17:18:51.928Z",
       "note": ""
     }
+  },
+  {
+    "id": "1b194bbc-dc0d-48e5-a522-445b2d7b9382",
+    "kind": "developer",
+    "subjectId": "dev-viktor-black-223e45452a39d35f",
+    "reason": "standard-6339669f-0bca-4b3d-aea4-c30dc10bdff8",
+    "assessment": "positive",
+    "description": "Зазначено у профілі",
+    "sourceUrl": "https://f95zone.to/members/viktor-black.684288/",
+    "observedOn": "2026-12-06",
+    "origin": "manual",
+    "status": "confirmed",
+    "review": {
+      "by": "editor",
+      "at": "2026-12-06T21:10:14.768Z",
+      "note": ""
+    }
   }
 ]
