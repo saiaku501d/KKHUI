@@ -102,7 +102,7 @@ const releaseYear = fullMilestone?.kind === 'full_release'
 
             <GameTagChips gameId={game.id} genres={game.genres} />
 
-            <DescriptionTabs subject="game" catalog={catalogDescription} steam={steamDescription} sources={publicSourceDescriptions(game)} />
+            <DescriptionTabs subject="game" catalog={catalogDescription} steam={steamDescription} sources={publicSourceDescriptions(game, 'game', developers)} />
           </div>
         </header>
 

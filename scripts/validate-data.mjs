@@ -542,7 +542,7 @@ if (
 
     for (const [kind, records] of [["game", games], ["developer", developers]]) {
         for (const record of records) {
-            for (const issue of sourceDescriptionIssues(record, kind)) {
+            for (const issue of sourceDescriptionIssues(record, kind, developers ?? [])) {
                 report(`${kind === "game" ? "Гра" : "Розробник"} "${record.title || record.originalTitle || record.name}": ${issue}`);
             }
         }

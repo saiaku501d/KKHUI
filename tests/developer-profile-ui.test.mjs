@@ -19,7 +19,7 @@ test('side links, profile tabs and warnings are isolated components', async () =
   assert.match(page, /<PageSidebar\b[\s\S]*?links=\{visibleLinks\}\s+linksTitle="Ресурси розробника"/);
   assert.match(sidebar, /links\.filter\(item => item\.public !== false\)/);
   assert.match(sidebar, /<LinksList links=\{visibleLinks\} title=\{linksTitle\}/);
-  assert.match(page, /<DescriptionTabs subject="developer" catalog=\{profile\?\.about\} sources=\{publicSourceDescriptions\(developer\)\} \/>/);
+  assert.match(page, /<DescriptionTabs subject="developer" catalog=\{profile\?\.about\} sources=\{publicSourceDescriptions\(developer, 'developer'\)\} \/>/);
   assert.doesNotMatch(page, /DeveloperTextTabs|profile\?\.history/);
   assert.doesNotMatch(page, /WarningStatements mode="summary"/);
   assert.match(page, /WarningStatements mode="details" rating=\{rating\}/);

@@ -5,7 +5,7 @@ import PlatformLabel from './PlatformLabel.astro';
  * Description of a game or developer as tabs, one per source. A tab appears only when its source has text.
  * Developers have only the catalog text for now; other sources can be added as further tabs.
  */
-type SourceTab = {id: string; platform: string; label: string; url: string; language: string; text: string; observedOn: string};
+type SourceTab = {id: string; platform: string; label: string; url: string; language: string; text: string; observedOn: string; owner?: string};
 interface Props {
   subject: 'game' | 'developer';
   catalog?: string | null;
@@ -64,7 +64,7 @@ const tabs = [
         <p class="tab-text" lang={tab.steam?.language ?? (tab.source?.language === 'other' ? undefined : tab.source?.language)}>{tab.text}</p>
         {tab.source && (
           <p class="description-source">
-            <a href={tab.source.url} target="_blank" rel="noopener noreferrer">Джерело</a> · текст узято <time datetime={tab.source.observedOn}>{tab.source.observedOn}</time>
+            <a href={tab.source.url} target="_blank" rel="noopener noreferrer">Джерело{tab.source.owner && ` · ${tab.source.owner}`}</a> · текст узято <time datetime={tab.source.observedOn}>{tab.source.observedOn}</time>
           </p>
         )}
         {tab.steam && (

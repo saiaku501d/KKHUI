@@ -276,7 +276,7 @@ export async function renderGameEditor(id, csrfToken, notice = "") {
       <button class="add-row" type="button" id="add-link">+ Додати посилання</button>
       <template id="link-template">${linkRow({ id: "__NEW_LINK_ID__", platform: "", label: "", url: "", roles: [], public: true }, "__INDEX__", true)}</template>
     </section>
-    ${descriptionsSectionHtml(game, game.links, "game")}
+    ${descriptionsSectionHtml(game, "game", developers)}
     <section class="card"><h3>Регіональна доступність</h3>
       <p class="note">Для Steam цей розділ заповнює синхронізація (<code>npm run sync:steam:catalog</code>): зміни приходять у чергу як пропозиції. Вручну додавай лише інші майданчики, коли є джерело.</p>
       <p class="muted">Невідомі дані залишай як «Не перевірено» або «Невідомо». «Не застосовується» передбачено тільки для придбання.</p>
@@ -431,7 +431,7 @@ export async function saveGameFromForm(form) {
     links,
     regionalAvailability,
     steam,
-    sourceDescriptions: readSourceDescriptions(form, { ...original, steam, links }, "game"),
+    sourceDescriptions: readSourceDescriptions(form, { ...original, steam, links, developerIds }, "game", developers),
   };
   if (!nextGame.sourceDescriptions.length) delete nextGame.sourceDescriptions;
 
@@ -485,7 +485,7 @@ export async function renderNewGame(csrfToken) {
       <button class="add-row" type="button" id="add-link">+ Додати посилання</button>
       <template id="link-template">${linkRow({ id: "__NEW_LINK_ID__", platform: "", label: "", url: "", roles: [], public: true }, "__INDEX__", true)}</template>
     </section>
-    ${descriptionsSectionHtml(null, [], "game")}
+    ${descriptionsSectionHtml(null, "game", developers)}
     <section class="card"><h3>Регіональна доступність</h3>
       <p class="note">Для Steam цей розділ заповнює синхронізація (<code>npm run sync:steam:catalog</code>) після створення гри.</p>
       <p class="muted">Не додавай регіональний запис, якщо інформацію ще не збирали. Для конкретного майданчика можна вказати «Не перевірено»; «Не застосовується» дозволене для придбання.</p>
@@ -573,7 +573,7 @@ export async function createGameFromForm(form) {
     links,
     createdAt: date,
   };
-  const sourceDescriptions = readSourceDescriptions(form, game, "game");
+  const sourceDescriptions = readSourceDescriptions(form, game, "game", developers);
   if (sourceDescriptions.length) game.sourceDescriptions = sourceDescriptions;
 
   return submitCatalogEdit("game", undefined, game);

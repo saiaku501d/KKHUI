@@ -200,7 +200,7 @@ export async function renderDeveloperEditor(id, csrfToken, notice = "") {
       <section class="card"><h3>Основні відомості</h3><div class="grid">
         <div class="field"><label for="name">Назва розробника</label><input id="name" name="name" required maxlength="300" value="${esc(dev.name)}"></div>
         <div class="field"><label for="country">Країна / позначка невизначеності</label><input id="country" name="country" required maxlength="150" value="${esc(dev.country)}"><small class="hint">Якщо країну не встановлено, вкажи «Не встановлено», а не здогад.</small></div>
-      </div>${avatarField(dev.avatar ?? null)}${typeField(dev.type ?? "unknown")}</section>${profileFields(dev.profile)}${aliasesSection(dev.aliases ?? [])}${linksSection(dev.links)}${descriptionsSectionHtml(dev, dev.links, "developer")}
+      </div>${avatarField(dev.avatar ?? null)}${typeField(dev.type ?? "unknown")}</section>${profileFields(dev.profile)}${aliasesSection(dev.aliases ?? [])}${linksSection(dev.links)}${descriptionsSectionHtml(dev, "developer")}
       <section class="card"><h3>Збереження</h3><p class="hint">Перед записом — перевірка всього каталогу, резервна копія та журнал.</p>
       <button type="submit">Подати правку на перевірку</button></section></form>`);
 }
@@ -215,7 +215,7 @@ export async function renderNewDeveloper(csrfToken) {
       <section class="card"><h3>Основна інформація</h3><div class="grid">
         <div class="field"><label for="name">Назва розробника</label><input id="name" name="name" required maxlength="300" autofocus></div>
         <div class="field"><label for="country">Країна</label><input id="country" name="country" required maxlength="150" placeholder="Україна / Не встановлено"><small class="hint">Не підставляємо країну автоматично.</small></div>
-      </div>${avatarField()}${typeField()}</section>${profileFields()}${aliasesSection([])}${linksSection([])}${descriptionsSectionHtml(null, [], "developer")}
+      </div>${avatarField()}${typeField()}</section>${profileFields()}${aliasesSection([])}${linksSection([])}${descriptionsSectionHtml(null, "developer")}
       <section class="card"><button type="submit">Подати нового розробника на перевірку</button></section>
     </form>`);
 }
