@@ -443,7 +443,7 @@
       },
       {
         "id": "link-c911fd62-da4a-4ab7-9d46-8fd5fcc4261e",
-        "platform": "other",
+        "platform": "imdb",
         "label": "IMDB",
         "url": "http://imdb.com/title/tt39778389",
         "roles": [
