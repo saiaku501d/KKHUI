@@ -1,0 +1,29 @@
+---
+import type { InlineCredit } from '../lib/participation';
+
+/** One person without a page: name (linked to them when known), role (linked to the source), country and game. */
+interface Props { credit: InlineCredit; game?: { slug: string; title: string } }
+const { credit, game } = Astro.props;
+const { person } = credit;
+---
+<li>
+  <span class="who">{person.url ? <a href={person.url} target="_blank" rel="noopener noreferrer">{person.name}</a> : person.name}</span>
+  <span class="role">{credit.sourceUrl
+    ? <a class="source" href={credit.sourceUrl} target="_blank" rel="noopener noreferrer" title="Джерело внеску">{credit.role}</a>
+    : credit.role}</span>
+  {(person.country || game) && (
+    <span class="meta">
+      {person.country}{person.country && game && ' · '}{game && <a href={`/games/${game.slug}/`}>{game.title}</a>}
+    </span>
+  )}
+</li>
+
+<style>
+  li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;min-width:0;padding:6px 0;border-bottom:1px solid #232a35;font-size:.86rem}
+  .who{font-weight:600;color:#eef2f8}
+  .who a{color:inherit;text-decoration:underline;text-decoration-color:#4a5568;text-underline-offset:3px}
+  .role{color:#b8c4d6}
+  .source{color:inherit;text-decoration:underline dotted #7f93b8;text-underline-offset:3px}
+  .meta{flex-basis:100%;font-size:.76rem;color:#8f9db3}
+  .meta a{color:#aec4ff}
+</style>

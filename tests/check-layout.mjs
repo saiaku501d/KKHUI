@@ -20,7 +20,7 @@ test('page retains existing resources, participation, and evidence', () => {
   assert.ok(info.includes(`dates?.${slot}`), slot);
  }
  assert.match(code, /<GameContributorCards gameId=\{game\.id\}/);
- assert.match(contributors, /\.filter\(credit => credit\.gameId === gameId\)/);
+ assert.match(contributors, /\.filter\(credit => credit\.gameId === gameId && credit\.personId\)/);
  assert.match(code, /<EvidenceList gameId=\{game\.id\}/);
  assert.match(code, /<WarningStatements mode="details" rating=\{rating\} \/>/);
  assert.doesNotMatch(code, /GameWarnings|game\.warnings/);

@@ -26,6 +26,8 @@
 | Підтвердження імпорту Excel     | `node scripts/review-excel-import.mjs`        | http://127.0.0.1:4312/  |
 | Словник теґів Steam             | `npm run admin:tags` (порт: `TAG_EDITOR_PORT`) | http://127.0.0.1:4313/  |
 
+Учасників гри без окремої сторінки (фрилансерів) вносять у розділі [учасники та команди](http://127.0.0.1:4311/participation), форма «Учасник без сторінки».
+
 Розділи редакторської черги: [ігри](http://127.0.0.1:4311/game-editor), [розробники](http://127.0.0.1:4311/developer-editor), [учасники та команди](http://127.0.0.1:4311/participation), [твердження](http://127.0.0.1:4311/warning-claims), [перевірка мов](http://127.0.0.1:4311/localization-review), [історія Steam](http://127.0.0.1:4311/?source=steam_history).
 
 ## Теґи Steam

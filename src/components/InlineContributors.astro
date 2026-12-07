@@ -1,0 +1,27 @@
+---
+import InlineContributorRow from './InlineContributorRow.astro';
+import type { InlineCredit } from '../lib/participation';
+
+/** People without a page of their own, one row each. A long list shows its first rows and folds the rest. */
+interface Props { credits: InlineCredit[]; games?: Map<string, { slug: string; title: string }>; visible?: number }
+const { credits, games, visible = 10 } = Astro.props;
+const shown = credits.slice(0, visible);
+const rest = credits.slice(visible);
+---
+{credits.length > 0 && (
+  <div class="inline-contributors">
+    <ul>{shown.map(credit => <InlineContributorRow credit={credit} game={games?.get(credit.gameId)} />)}</ul>
+    {rest.length > 0 && (
+      <details>
+        <summary>Показати всіх ({credits.length})</summary>
+        <ul>{rest.map(credit => <InlineContributorRow credit={credit} game={games?.get(credit.gameId)} />)}</ul>
+      </details>
+    )}
+  </div>
+)}
+
+<style>
+  ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:0 18px;list-style:none;margin:0;padding:0}
+  details{margin-top:6px}
+  summary{cursor:pointer;color:#aec4ff;font-size:.84rem;padding:4px 0}
+</style>

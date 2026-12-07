@@ -11,13 +11,22 @@ export const participationSchema = z.strictObject({
     role: text,
     sourceUrl,
   })),
+  // A credit names either a developer with a page (personId) or a person without one (person):
+  // freelancers and one-off contributors, who would only clutter the list of developers.
   credits: z.array(z.strictObject({
     id: z.string().regex(/^credit-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/),
     gameId: text,
-    personId: text,
+    personId: text.optional(),
+    person: z.strictObject({
+      name: text.max(120),
+      country: text.max(80).nullable().optional(),
+      url: z.httpUrl().nullable().optional(),
+    }).optional(),
     organizationId: text.nullable(),
     role: text,
     sourceUrl,
+  }).refine(credit => Boolean(credit.personId) !== Boolean(credit.person), {
+    message: "Внесок має вказувати або розробника (personId), або учасника без сторінки (person).",
   })),
 });
 
@@ -53,16 +62,21 @@ export function validateParticipation(doc, developers, games) {
     if (creditIds.has(c.id)) errors.push(`Повторюється ID внеску ${c.id}`);
     creditIds.add(c.id);
     if (!gameIds.has(c.gameId)) errors.push(`Внесок ${c.id}: гру ${c.gameId} не знайдено`);
-    if (byDev.get(c.personId)?.type !== "person") {
+    if (c.person) {
+      if (c.organizationId !== null && !["team", "studio"].includes(byDev.get(c.organizationId)?.type)) {
+        errors.push(`Внесок ${c.id}: ${c.organizationId} не є team/studio`);
+      }
+    } else if (byDev.get(c.personId)?.type !== "person") {
       errors.push(`Внесок ${c.id}: ${c.personId} не є розробником типу person`);
     }
-    if (c.organizationId !== null) {
+    if (c.personId && c.organizationId !== null) {
       const pair = JSON.stringify([c.personId, c.organizationId]);
       if (!memberships.has(pair)) {
         errors.push(`Внесок ${c.id}: не встановлено членство ${c.personId} у ${c.organizationId}`);
       }
     }
-    const key = JSON.stringify([c.gameId, c.personId, c.organizationId, c.role.toLocaleLowerCase("uk-UA")]);
+    const who = c.personId ?? `name:${c.person.name.toLocaleLowerCase("uk-UA")}`;
+    const key = JSON.stringify([c.gameId, who, c.organizationId, c.role.toLocaleLowerCase("uk-UA")]);
     if (creditCombinations.has(key)) errors.push(`Дублюється внесок ${c.id}`);
     creditCombinations.add(key);
   }

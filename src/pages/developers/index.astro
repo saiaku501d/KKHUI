@@ -1,13 +1,11 @@
 ---
 import developers from '../../data/developers.json';
 import games from '../../data/games.json';
-import participationJson from '../../data/participation.json';
+import { participation } from '../../lib/participation';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DeveloperCard from '../../components/DeveloperCard.astro';
 import { sortCatalogDate } from '../../lib/catalog-updated';
 
-interface Credit { personId: string; gameId: string }
-const participation = participationJson as { credits: Credit[] };
 
 const cards = developers.map(developer => {
   const linked = new Set(

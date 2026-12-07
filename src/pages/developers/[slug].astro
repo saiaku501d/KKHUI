@@ -1,7 +1,9 @@
 ---
 import developers from '../../data/developers.json';
 import games from '../../data/games.json';
-import participationJson from '../../data/participation.json';
+import InlineContributors from '../../components/InlineContributors.astro';
+import { inlineCreditsOfDeveloper, participation } from '../../lib/participation';
+import type { Credit } from '../../lib/participation';
 
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DeveloperAvatar from '../../components/DeveloperAvatar.astro';
@@ -25,21 +27,6 @@ export function getStaticPaths() {
 }
 
 interface Props { developer: (typeof developers)[number]; }
-interface Membership {
-  id: string;
-  personId: string;
-  organizationId: string;
-  role: string;
-  sourceUrl: string | null;
-}
-interface Credit {
-  id: string;
-  gameId: string;
-  personId: string;
-  organizationId: string | null;
-  role: string;
-  sourceUrl: string | null;
-}
 interface DeveloperProfile {
   about?: string;
 }
@@ -60,8 +47,6 @@ const aliases = (developer.aliases ?? [])
   .map(alias => alias.name.trim())
   .filter((name, index, all) => name && name !== developer.name && all.indexOf(name) === index);
 
-// JSON з порожніми масивами може породжувати never[] у TypeScript.
-const participation = participationJson as { memberships: Membership[]; credits: Credit[] };
 const developersById = new Map(developers.map(item => [item.id, item]));
 const history = historyRows('developer', developer.id, localReviewQueue());
 const directGames = games.filter(game => (game.developerIds as string[]).includes(developer.id));
@@ -96,9 +81,12 @@ const relatedDevelopers = memberships
 const affiliationCount = new Set(relatedDevelopers.map(entry => entry.other.id)).size;
 const creditGameCount = creditsByGame.size;
 const organizationCreditGameCount = isPerson ? 0 : new Set(
-  participation.credits.filter(item => item.organizationId === developer.id).map(item => item.gameId)
+  participation.credits.filter(item => item.personId && item.organizationId === developer.id).map(item => item.gameId)
 ).size;
 const visibleLinks = developer.links.filter(link => link.public !== false);
+// People without a page who worked with this developer; always shown below its members.
+const otherContributors = inlineCreditsOfDeveloper(developer.id, games as { id: string; developerIds: string[] }[]);
+const gameLinks = new Map(games.map(game => [game.id, { slug: game.slug, title: game.title || game.originalTitle }]));
 // Компактна статистика: перший показник завжди, решта — лише коли додають нову інформацію.
 const creditStat = isPerson ? creditGameCount : organizationCreditGameCount;
 const stats = [
@@ -175,6 +163,17 @@ const country = developer.country?.trim() || 'Не встановлено';
                 </div>
               ))}
             </div>
+          </section>
+        )}
+
+        {otherContributors.length > 0 && (
+          <section class="content-panel" id="other-contributors">
+            <div class="section-head">
+              <div>
+                <h2>Інші учасники <span class="section-count">({otherContributors.length})</span></h2>
+              </div>
+            </div>
+            <InlineContributors credits={otherContributors} games={gameLinks} />
           </section>
         )}
 
