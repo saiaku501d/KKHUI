@@ -647,7 +647,15 @@
     ],
     "createdAt": "2026-11-21",
     "engine": "RPGM",
-    "updatedAt": "2026-11-22"
+    "updatedAt": "2026-12-07",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-9c1d07e6-426b-404c-83d2-acfcbc263840",
+        "language": "en",
+        "text": "High Pressure is an adult RPG game built in RPGMaker MV where decisions matter.\nDepending on your choices Adelina will be able to remain pure or fall into lustful wanton. Keep her loyalty to the Empire, side with the Rebels or simply remain impartial as a true journalist. Earn fame and claim her prize in the contest or fade into obscurity.\nThe decisions you take will change what Adelina is willing to do. Such as changing her clothing or being more willing to engage in lewd activities.",
+        "observedOn": "2026-12-07"
+      }
+    ]
   },
   {
     "id": "game-routes-into-the-tomorrow-600fb863329cefe9",

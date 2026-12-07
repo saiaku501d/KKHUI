@@ -27,6 +27,20 @@
       "organizationId": "dev-call-of-beyond-team-8b68683f5eaf2845",
       "role": "3D-арт",
       "sourceUrl": "https://discord.com/channels/1104704760327720990/1104714439342706688/1104720379374751774"
+    },
+    {
+      "id": "mbr-b4474f3d-202c-4a96-9db5-37bef3c9bac5",
+      "personId": "dev-peter-snayde-ec650269a2e44b1f",
+      "organizationId": "dev-steamup-18067cefc69c5f54",
+      "role": "Ігровий дизайн, Менеджмент проєкту, Анімація 3D, Програмування",
+      "sourceUrl": "https://patreon.com/SteamUP"
+    },
+    {
+      "id": "mbr-42ea02f9-1be0-4291-85b1-bf67b6a5ed75",
+      "personId": "dev-yoroi-2648517f9d3c389f",
+      "organizationId": "dev-steamup-18067cefc69c5f54",
+      "role": "Англійська локалізація",
+      "sourceUrl": "https://patreon.com/SteamUP"
     }
   ],
   "credits": [

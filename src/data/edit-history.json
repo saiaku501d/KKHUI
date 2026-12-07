@@ -6565,5 +6565,308 @@
         "after": "https://i.postimg.cc/m2SrhY8C/Steam-UP.png"
       }
     ]
+  },
+  {
+    "id": "history-4e587936-9f1c-45af-9e5c-c54e8a051b4e",
+    "proposalId": "catalog:99a92ed4-ab0f-42a7-a3f4-ace6f5e4ec08",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-steamup-18067cefc69c5f54"
+    },
+    "appliedAt": "2026-12-07T12:24:50.050Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "aliases",
+        "before": [
+          {
+            "name": "Peter Snayde",
+            "platform": "itch",
+            "sourceUrl": "https://itch.io/profile/peter-snayde"
+          },
+          {
+            "name": "Phablo Snayde",
+            "platform": "twitter",
+            "sourceUrl": "https://x.com/PSnayde"
+          }
+        ],
+        "after": []
+      },
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-62559191-85a1-4c83-b2c2-d5de3c5d536c",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://itch.io/profile/peter-snayde",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-9c1d07e6-426b-404c-83d2-acfcbc263840",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/SteamUP",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-4e9ebc90-77e9-48e5-b9e9-6c29ff97c626",
+            "platform": "subscribestar",
+            "label": "SubscribeStar",
+            "url": "https://subscribestar.adult/steamup",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-bfcca3d4-4d2f-456c-ae70-4bffc93be3c2",
+            "platform": "kofi",
+            "label": "Ko-Fi",
+            "url": "https://ko-fi.com/petersnayde",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-7a71554d-3ce3-4688-8dd2-08bfc0c31119",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/sey64Kx",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-21ff9907-aef8-495b-b1e7-734481c5e432",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/PSnayde",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-9c1d07e6-426b-404c-83d2-acfcbc263840",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/SteamUP",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-4e9ebc90-77e9-48e5-b9e9-6c29ff97c626",
+            "platform": "subscribestar",
+            "label": "SubscribeStar",
+            "url": "https://subscribestar.adult/steamup",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-7a71554d-3ce3-4688-8dd2-08bfc0c31119",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/sey64Kx",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-1785b847-8fc3-4bd3-bd09-6fa0f210f9db",
+    "proposalId": "catalog:66134619-0be1-4df3-81d1-65b921026ba1",
+    "subject": {
+      "kind": "game",
+      "id": "game-high-pressure-2c6751feaf1331af"
+    },
+    "appliedAt": "2026-12-07T12:53:06.465Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-9c1d07e6-426b-404c-83d2-acfcbc263840",
+            "language": "en",
+            "text": "High Pressure is an adult RPG game built in RPGMaker MV where decisions matter.\nDepending on your choices Adelina will be able to remain pure or fall into lustful wanton. Keep her loyalty to the Empire, side with the Rebels or simply remain impartial as a true journalist. Earn fame and claim her prize in the contest or fade into obscurity.\nThe decisions you take will change what Adelina is willing to do. Such as changing her clothing or being more willing to engage in lewd activities.",
+            "observedOn": "2026-12-07"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-bb8775b8-ed34-4952-acca-39d0f389f553",
+    "proposalId": "catalog:d0b919ec-6679-4585-a597-0cce1dfe9df3",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-peter-snayde-ec650269a2e44b1f"
+    },
+    "appliedAt": "2026-12-07T12:53:15.469Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "name",
+        "after": "Peter Snayde"
+      },
+      {
+        "field": "country",
+        "after": "Не встановлено"
+      },
+      {
+        "field": "type",
+        "after": "person"
+      },
+      {
+        "field": "aliases",
+        "after": [
+          {
+            "name": "Phablo Snayde",
+            "platform": "twitter",
+            "sourceUrl": "https://x.com/PSnayde"
+          }
+        ]
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-e4244f2f-420c-4f70-87e1-cc2c628cfc35",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/users/398239749145493535",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-d3192c83-0a51-4d85-9095-bd5eee1fa803",
+            "platform": "other",
+            "label": "Reddit",
+            "url": "https://www.reddit.com/user/Peter_Snayde/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-7a5a2508-ac18-428a-9720-80a0d351ae1b",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/PSnayde",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-96e46562-bcde-42ba-9c8a-adcd820c3710",
+            "platform": "itch",
+            "label": "itch.io",
+            "url": "https://itch.io/profile/peter-snayde",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-e8d0dedb-911f-4269-b954-368e14535721",
+            "platform": "kofi",
+            "label": "Ko-fi",
+            "url": "https://ko-fi.com/petersnayde",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "avatar",
+        "after": "https://i.postimg.cc/m2SrhY8C/Steam-UP.png"
+      },
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-e8d0dedb-911f-4269-b954-368e14535721",
+            "language": "en",
+            "text": "Hi! I'm Peter Snayde developer of \"High Pressure\" - Adult RPG in Steampunk setting.",
+            "observedOn": "2026-12-07"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-3b5bc6a4-de0c-4a99-aff8-fc03cd8df91f",
+    "proposalId": "catalog:3635cff1-2650-4b02-86dd-35e8d511f6d7",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-yoroi-2648517f9d3c389f"
+    },
+    "appliedAt": "2026-12-07T12:58:06.413Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "name",
+        "after": "Yoroi"
+      },
+      {
+        "field": "country",
+        "after": "Україна"
+      },
+      {
+        "field": "type",
+        "after": "person"
+      },
+      {
+        "field": "aliases",
+        "after": []
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-a3d6965e-d38d-45c5-8a0a-a2b049380f50",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/users/395277816326782978",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "avatar",
+        "after": "https://i.postimg.cc/0NgZ4bBN/Yoroi.png"
+      }
+    ]
   }
 ]
