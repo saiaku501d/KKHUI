@@ -3,6 +3,7 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { randomBytes } from "node:crypto";
 import { readFile } from "node:fs/promises";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isAllowedDeveloperAvatar } from "./avatar-url.mjs";
@@ -14,6 +15,10 @@ import {
 } from "./developer-editor.mjs";
 import { renderParticipationEditor, saveParticipationFromForm } from "./participation-editor.mjs";
 import { decideCatalogEdit, editableFields, proposalInput } from "./catalog-edits.mjs";
+import { historyFieldName } from "./edit-fields.mjs";
+import { textDiff } from "./text-diff.mjs";
+import { descriptionLanguages } from "./language-detect.js";
+import { formatHistoryValue } from "../src/lib/edit-history.ts";
 import { DATE_TYPES } from "./game-dates.mjs";
 import { availabilityLabels, releaseLabels } from "../src/lib/labels.ts";
 import {
@@ -87,7 +92,55 @@ function proposalOptions(options, selected) {
     `<option value="${escapeHtml(value)}"${value === selected ? " selected" : ""}>${escapeHtml(label)}</option>`).join("");
 }
 
-function proposalEditor(edit,change,index) {
+/**
+ * Names the values of an edit refer to: developers by ID and the links a description can cite (the record's own
+ * and, for a game, its developers'). Read on each page, so the panel follows the files.
+ */
+function recordContext(edit) {
+  const read = file => JSON.parse(readFileSync(join(root, "src", "data", file), "utf8"));
+  const developers = read("developers.json");
+  const record = edit.kind === "developer" ? developers.find(item => item.id === edit.recordId)
+    : read("games.json").find(item => item.id === edit.recordId);
+  const changed = edit.changes.find(change => change.field === "links")?.after ?? [];
+  const ownLinks = [...(record?.links ?? []), ...changed];
+  const developerLinks = edit.kind === "developer" ? [] : developers.filter(item => record?.developerIds?.includes(item.id))
+    .flatMap(item => (item.links ?? []).map(link => ({...link, label: `${link.label || link.platform} · ${item.name}`})));
+  return {developers: new Map(developers.map(item => [item.id, item.name])), links: [...ownLinks, ...developerLinks]};
+}
+
+/** A value as text a person reads, like on the public page of an edit: «—» for nothing. */
+function readable(edit, change, value, context) {
+  return formatHistoryValue(historyFieldName(edit.kind, change.field), value, context);
+}
+
+/** What changed between two readable values: removed words struck through, added ones marked. */
+function diffHtml(before, after) {
+  if (before === "—" || after === "—" || before === after) return "";
+  const parts = textDiff(before, after);
+  if (!parts.some(part => part.type === "same")) return "";
+  return `<details class="diff" open><summary>Що змінилося</summary><div class="value">${parts.map(({type, text}) =>
+    type === "same" ? escapeHtml(text) : `<${type === "added" ? "ins" : "del"}>${escapeHtml(text)}</${type === "added" ? "ins" : "del"}>`).join("")}</div></details>`;
+}
+
+/** Descriptions from sources, one block each: its source, language, date and text in plain fields. */
+function descriptionsEditor(change, index, context) {
+  const name = `change.${index}.desc`;
+  const linkName = id => context.links.find(link => link.id === id)?.label ?? id;
+  const entries = change.after ?? [];
+  return `<input type="hidden" name="change.${index}.descriptions" value="1">${entries.map((entry, i) => `
+    <div class="desc-entry">
+      <strong>${escapeHtml(linkName(entry.linkId))}</strong>
+      <input type="hidden" name="${name}.${i}.linkId" value="${escapeHtml(entry.linkId)}">
+      <div class="desc-meta">
+        <label>Мова<select name="${name}.${i}.language">${proposalOptions(descriptionLanguages, entry.language)}</select></label>
+        <label>Дата, коли текст узято<input type="date" name="${name}.${i}.observedOn" value="${escapeHtml(entry.observedOn)}"></label>
+      </div>
+      <label>Текст<textarea name="${name}.${i}.text" rows="${Math.min(16, Math.max(4, String(entry.text ?? "").split("\n").length + 1))}">${escapeHtml(entry.text)}</textarea></label>
+    </div>`).join("")}
+    <p class="mini">Щоб прибрати опис, очисти його текст.</p>`;
+}
+
+function proposalEditor(edit,change,index,context) {
   const value = proposalInput(change);
   const id = `change-${index}`;
   const name = `change.${index}`;
@@ -106,7 +159,14 @@ function proposalEditor(edit,change,index) {
     return `${label}<textarea id="${id}" name="${name}.text" rows="5">${escapeHtml(change.after?.shortDescription)}</textarea>
       <label>Мова<select name="${name}.language">${proposalOptions({uk:"Українська",en:"Англійська"},change.after?.language)}</select></label>`;
   }
-  return `${label}<textarea id="${id}" name="${name}" rows="${value.includes("\n") ? 6 : 2}">${escapeHtml(value)}</textarea>`;
+  if (change.field === "sourceDescriptions") return descriptionsEditor(change, index, context);
+  if (typeof change.after === "string" || change.after == null) {
+    return `${label}<textarea id="${id}" name="${name}" rows="${value.includes("\n") ? 6 : 2}">${escapeHtml(value)}</textarea>`;
+  }
+  // Lists and objects: read as text first; the raw value can still be changed when needed.
+  return `<strong>Запропоновано</strong><div class="value">${escapeHtml(readable(edit, change, change.after, context))}</div>
+    <details class="json"><summary>Змінити значення (JSON)</summary>
+      <textarea id="${id}" name="${name}" rows="${Math.min(16, value.split("\n").length + 1)}">${escapeHtml(value)}</textarea></details>`;
 }
 
 function short(value, n = 100) {
@@ -171,6 +231,8 @@ const styles = `
 header{padding:23px max(20px,calc((100vw - 1360px)/2));border-bottom:1px solid #2e3542;background:#151a24}
 header h1{font-size:1.55rem;margin:0 0 5px}header p{margin:0;color:#aab4c5;font-size:.9rem}
 main{max-width:1400px;margin:auto;padding:20px;display:grid;grid-template-columns:minmax(330px, 0.94fr) minmax(400px,1.15fr);gap:18px;align-items:start}
+main.single{display:block;max-width:1100px}.item-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.item-nav .next{margin-left:auto}main.single .list{max-height:none}
 .panel{border:1px solid #303948;border-radius:12px;background:#1b202b;min-width:0;overflow:hidden}
 .panel-title{padding:17px 18px;border-bottom:1px solid #303948;font-size:1.12rem;font-weight:650;margin:0}
 .filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:15px}
@@ -193,7 +255,12 @@ button:hover{filter:brightness(1.12)}.secondary{background:#384253}.danger{backg
 .changes{width:100%;border-collapse:collapse;font-size:.88rem}.changes th,.changes td{padding:10px;border-bottom:1px solid #354050;text-align:left;vertical-align:top}
 .changes td{overflow-wrap:anywhere;max-width:250px}.raw{margin-top:23px}.raw summary{cursor:pointer;color:#aabcf8}.raw pre{font-size:.78rem;max-height:320px;overflow:auto;padding:12px;margin-top:10px;background:#0f141d;border-radius:7px}
 .proposal-values{display:grid;gap:15px;margin:15px 0}.proposal-values fieldset{min-width:0;border:1px solid #38465a;border-radius:8px;padding:10px}
-.proposal-values textarea{min-height:46px}.proposal-values .compare div{min-width:0}
+.proposal-values textarea{min-height:46px}
+.proposal-values .value{white-space:pre-line;overflow-wrap:anywhere;background:#101722;border:1px solid #303948;border-radius:7px;padding:9px 10px;max-height:420px;overflow-y:auto;font-size:.88rem;line-height:1.5}
+.diff{margin:0 0 10px}.diff summary{cursor:pointer;font-size:.85rem;color:#aabcf8;margin-bottom:6px}
+.diff ins{background:#1f4a33;color:#d7ffe6;text-decoration:none;border-radius:3px}.diff del{background:#4c2328;color:#ffd6db;border-radius:3px}
+.desc-entry{border:1px solid #303948;border-radius:8px;padding:10px;margin-bottom:10px}.desc-entry>strong{display:block;margin-bottom:6px}
+.desc-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px}details.json{margin-top:8px}details.json summary{cursor:pointer;font-size:.85rem;color:#aabcf8}.proposal-values .compare div{min-width:0}
 .proposal-values .compare label{display:block;margin-bottom:7px}.proposal-values pre{max-height:260px;overflow:auto}
 .notice{margin:14px 0;padding:11px;border:1px solid #566e9c;border-radius:8px;background:#28364c}.empty{padding:20px;color:#aab4c5}
 .status-counts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 15px}.status-counts span{color:#b7c3d6;font-size:.85rem}
@@ -269,12 +336,13 @@ function detailHtml(item) {
 function proposalDetail(item, link, editLink) {
   const {edit} = item;
   const applied = item.status === "accepted";
+  const context = recordContext(edit);
   const values = (item.appliedChanges ?? edit.changes).map((change,index) => {
-    const value = proposalInput(change);
     const field = editableFields[edit.kind][change.field];
-    return `<fieldset><legend>${escapeHtml(field)}</legend><div class="compare"><div><strong>У каталозі до правки</strong><pre>${escapeHtml(pretty(change.before))}</pre></div>
-      <div>${applied || item.applying ? `<strong>${applied ? "Записано" : "Значення для завершення"}</strong><pre>${escapeHtml(value || "—")}</pre>` :
-        proposalEditor(edit,change,index)}</div>
+    const diff = diffHtml(readable(edit, change, change.before, context), readable(edit, change, change.after, context));
+    return `<fieldset><legend>${escapeHtml(field)}</legend>${diff}<div class="compare"><div><strong>У каталозі до правки</strong><div class="value">${escapeHtml(readable(edit, change, change.before, context))}</div></div>
+      <div>${applied || item.applying ? `<strong>${applied ? "Записано" : "Значення для завершення"}</strong><div class="value">${escapeHtml(readable(edit, change, change.after, context))}</div>` :
+        proposalEditor(edit,change,index,context)}</div>
     </div></fieldset>`;
   }).join("");
   const details = `<h2>${escapeHtml(item.title)}</h2><p class="meta">${escapeHtml(origins[item.origin])} · ${escapeHtml(item.observedAt)}</p>
@@ -307,7 +375,12 @@ function page(items, url) {
     const haystack = `${item.title} ${item.summary} ${item.id} ${item.gameId ?? ""}`.toLowerCase();
     return haystack.includes(search.toLowerCase());
   });
-  const selected = items.find(item => item.id === id) ?? filtered[0] ?? null;
+  // The list and an edit are separate pages: «/» lists, «/?id=…» shows one edit with the way back and to the next one.
+  const selected = id ? items.find(item => item.id === id) ?? null : null;
+  const position = selected ? filtered.findIndex(item => item.id === selected.id) : -1;
+  const next = filtered.find((item, index) => index > position && item.id !== selected?.id && ["needs_review", "changed"].includes(item.status))
+    ?? (position >= 0 ? filtered[position + 1] : filtered[0]);
+  const listUrl = (() => { const q = new URLSearchParams(url.searchParams); q.delete("id"); q.delete("notice"); return `/${q.size ? `?${q}` : ""}`; })();
   const label = {
     submitted: "Правку подано на перевірку.", applied: "Правку застосовано до каталогу.",
     accepted: "Позначено переглянутим.", rejected: "Рішення збережено: відхилено.",
@@ -326,18 +399,21 @@ function page(items, url) {
   return `<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Редакторська панель · Локальний каталог</title><style>${styles}</style></head><body>
     <header><h1>Редакторська черга</h1><p>Локальна панель · тільки цей комп'ютер · жодної автоматичної публікації · <a href="/game-editor">Ігри</a> · <a href="/game-editor/new">+ Нова гра</a> · <a href="/developer-editor">Розробники</a> · <a href="/developer-editor/new">+ Новий розробник</a> · <a href="/participation">Учасники та команди</a> · <a href="/warning-claims">Твердження</a> · <a href="/localization-review">Перевірка мов</a> · <a href="/?source=steam_history">Історія Steam</a></p></header>
-    <main><section class="panel"><h2 class="panel-title">Записи (${filtered.length}${filtered.length > 200 ? ", показано 200" : ""})</h2>
+    ${id ? `<main class="single"><nav class="item-nav"><a href="${escapeHtml(listUrl)}">← До списку</a>
+      ${next && next.id !== selected?.id ? `<a class="next" href="${escapeHtml(urlFor(next.id, url.searchParams))}">Наступна правка: ${escapeHtml(next.title)} →</a>` : ""}</nav>
+      <section class="panel"><h2 class="panel-title">${selected?.status === "observed" ? "Історія Steam" : "Перегляд і рішення"}</h2>
+      ${label ? `<div class="notice" ${draft}>${escapeHtml(label)}</div>` : ""}
+      ${selected ? detailHtml(selected) : `<div class="empty">Запис не знайдено: можливо, його вже прибрано з черги. <a href="${escapeHtml(listUrl)}">До списку</a></div>`}
+    </section></main>` : `<main class="single"><section class="panel"><h2 class="panel-title">Записи (${filtered.length}${filtered.length > 200 ? ", показано 200" : ""})</h2>
       <form class="filters" method="get" action="/">
         <input name="q" type="search" placeholder="Пошук за грою, ID, описом" value="${escapeHtml(search)}">
         <select name="status" aria-label="Статус">${options([["pending","Потребують уваги"],["all","Усі"],...Object.entries(states)],mode)}</select>
         <select name="source" aria-label="Джерело">${options([["all","Усі джерела"],...Object.entries(origins)],source)}</select>
         <button type="submit">Застосувати фільтри</button>
       </form>
+      ${label ? `<div class="notice">${escapeHtml(label)}</div>` : ""}
       <div class="list">${list || `<p class="empty">Записів за фільтром немає.</p>`}</div>
-    </section><section class="panel"><h2 class="panel-title">${selected?.status === "observed" ? "Історія Steam" : "Перегляд і рішення"}</h2>
-      ${label ? `<div class="notice" ${draft}>${escapeHtml(label)}</div>` : ""}
-      ${detailHtml(selected)}
-    </section></main>${draft ? '<script src="/admin/form-drafts.js" defer></script>' : ""}</body></html>`;
+    </section></main>`}${draft ? '<script src="/admin/form-drafts.js" defer></script>' : ""}</body></html>`;
 }
 
 async function bodyText(req, maxBytes = 8192) {

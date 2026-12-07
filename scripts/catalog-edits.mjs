@@ -110,6 +110,16 @@ function changesFor(edit, form) {
       }
       return {...change,after:readGameDatesFromForm(dateForm)?.[slot]};
     }
+    if (change.field === "sourceDescriptions" && form.has(prefix+".descriptions")) {
+      // One block per description: an emptied text removes it; the source link stays as proposed.
+      const after = (change.after ?? []).flatMap((entry,i) => {
+        const field = key => form.get(`${prefix}.desc.${i}.${key}`);
+        if (field("linkId") !== entry.linkId) throw problem("Опис не відповідає запропонованому джерелу. Онови сторінку.");
+        const text = String(field("text") ?? "").replace(/\r\n?/g,"\n").trim();
+        return text ? [{...entry,language:String(field("language") ?? entry.language),text,observedOn:String(field("observedOn") || entry.observedOn)}] : [];
+      });
+      return {...change,after:after.length ? after : undefined};
+    }
     if (edit.kind === "steamDescription" && form.has(prefix+".text")) {
       const text = form.get(prefix+".text").trim();
       return {...change,after:text ? {appId:Number(edit.appId),language:form.get(prefix+".language"),shortDescription:text} : undefined};

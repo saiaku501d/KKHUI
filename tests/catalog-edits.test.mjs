@@ -208,6 +208,36 @@ test('локальна панель застосовує редаговану п
   assert.equal(changeOf('localization.ru').after,'available');
   assert.ok(appliedHistory.every(entry=>entry.subject.kind === 'game' && !('note' in entry)));
 
+  // A description from itch.io: the queue shows it as plain fields, the editor fixes the text, the fix is applied.
+  const itchLink = {id:'link-itch-test',platform:'itch',label:'itch.io',url:'https://dev.itch.io/game',roles:['distribution'],public:true};
+  const withLink = (await read(gameFile)).map(item => item.id === game.id ? {...item,links:[...item.links,itchLink]} : item);
+  await write(gameFile,withLink);
+  await writeFile(join(root,'queue-itch.mjs'),`
+    import {readFile} from "node:fs/promises";
+    import {makeCatalogEdit, queueImportedEdits} from "./scripts/catalog-edits.mjs";
+    import {withItchDescription} from "./scripts/itch-descriptions-core.mjs";
+    const game = JSON.parse(await readFile("src/data/games.json","utf8")).find(item => item.id === ${JSON.stringify(game.id)});
+    const link = game.links.find(item => item.id === "link-itch-test");
+    const after = withItchDescription(game, link, "Raw text from itch.io\\nwith a [broken] line.", "2026-12-07");
+    await queueImportedEdits(new Map([["itch-description:" + game.id, makeCatalogEdit({id:"itch-description:" + game.id, origin:"itch",
+      kind:"game", recordId:game.id, before:game, after, title:"Гра", sourceUrl:link.url, observedAt:"2026-12-07T10:00:00Z"})]]));
+  `);
+  await run(process.execPath,['queue-itch.mjs'],{cwd:root});
+  const itchItem = `/?id=${encodeURIComponent('itch-description:'+game.id)}`;
+  const itchPage = await get(itchItem);
+  assert.match(itchPage,/name="change\.0\.desc\.0\.text"/);
+  // The list and an edit are separate pages; the edit leads back to the list.
+  const listPage = await get('/');
+  assert.match(listPage,/class="list"/);
+  assert.doesNotMatch(listPage,/Перегляд і рішення/);
+  assert.match(itchPage,/← До списку/);
+  assert.doesNotMatch(itchPage,/class="list"/);
+  assert.doesNotMatch(itchPage,/&quot;linkId&quot;/);
+  assert.match(itchPage,/<details class="json">|name="change\.0\.desc\.0\.language"/);
+  await review(itchItem,'accept',{'change.0.desc.0.text':'Виправлений текст опису з itch.io.','change.0.desc.0.language':'uk'});
+  assert.deepEqual((await read(gameFile))[gameIndex].sourceDescriptions.find(entry => entry.linkId === 'link-itch-test'),
+    {linkId:'link-itch-test',language:'uk',text:'Виправлений текст опису з itch.io.',observedOn:'2026-12-07'});
+
   const developerId = game.developerIds[0];
   const developers = await read(developerFile);
   const developerForm = formData(await get(`/developer-editor?id=${developerId}`),'/developer-editor/save');
