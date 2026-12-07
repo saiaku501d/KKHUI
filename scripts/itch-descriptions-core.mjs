@@ -59,3 +59,20 @@ export async function fetchItchPage(url, fetcher = fetch) {
   if (!response.ok) throw Object.assign(new Error(`HTTP ${response.status}`), {status: response.status});
   return response.text();
 }
+
+/**
+ * Whether a description read from itch.io should be proposed. The comparison is with the raw text read last time
+ * (data/external/itch-descriptions.json), not with the catalog, whose text the editor may have corrected:
+ * - the same raw text as last time: nothing to propose, whatever the catalog holds;
+ * - nothing read before: proposed only when the link has no description yet (an existing one is taken as the
+ *   corrected version of this text);
+ * - a changed raw text: proposed, with what changed on itch.io.
+ */
+export function itchDescriptionChange(game, link, raw, previousRaw) {
+  if (!raw || raw === previousRaw) return null;
+  const existing = (game.sourceDescriptions ?? []).find(entry => entry.linkId === link.id);
+  if (previousRaw === undefined && existing) return null;
+  return previousRaw === undefined ? {} : {before: previousRaw, after: raw};
+}
+
+export const emptyItchSnapshot = () => ({schemaVersion: 1, entries: {}});

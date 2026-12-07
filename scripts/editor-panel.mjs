@@ -114,11 +114,11 @@ function readable(edit, change, value, context) {
 }
 
 /** What changed between two readable values: removed words struck through, added ones marked. */
-function diffHtml(before, after) {
+function diffHtml(before, after, title = "Що змінилося", always = false) {
   if (before === "—" || after === "—" || before === after) return "";
   const parts = textDiff(before, after);
-  if (!parts.some(part => part.type === "same")) return "";
-  return `<details class="diff" open><summary>Що змінилося</summary><div class="value">${parts.map(({type, text}) =>
+  if (!always && !parts.some(part => part.type === "same")) return "";
+  return `<details class="diff" open><summary>${escapeHtml(title)}</summary><div class="value">${parts.map(({type, text}) =>
     type === "same" ? escapeHtml(text) : `<${type === "added" ? "ins" : "del"}>${escapeHtml(text)}</${type === "added" ? "ins" : "del"}>`).join("")}</div></details>`;
 }
 
@@ -345,11 +345,15 @@ function proposalDetail(item, link, editLink) {
         proposalEditor(edit,change,index,context)}</div>
     </div></fieldset>`;
   }).join("");
+  // An import whose source text changed since it was last read: what changed there, to carry over into a corrected text.
+  const sourceChanges = (edit.sourceChanges ?? []).map(change =>
+    diffHtml(change.before, change.after, `Що змінилося на ${URL.parse(change.url)?.hostname ?? "джерелі"} з минулого разу`, true)).join("");
   const details = `<h2>${escapeHtml(item.title)}</h2><p class="meta">${escapeHtml(origins[item.origin])} · ${escapeHtml(item.observedAt)}</p>
     ${link ? `<p>${link}</p>` : ""}${editLink}
     ${item.previousDecision ? '<p class="mini">Попередня черга зберегла рішення окремо. Тут можна перевірити правку та застосувати її.</p>' : ""}
     ${item.note ? `<p>${escapeHtml(item.note)}</p>` : ""}`;
   return `<div class="details"><span class="tag ${escapeHtml(item.status)}">${escapeHtml(itemStatus(item))}</span>${details}
+    ${sourceChanges ? `<div class="proposal-values source-changes">${sourceChanges}</div>` : ""}
     ${applied ? `<div class="proposal-values">${values}</div>` :
     `<form class="actions" method="post" action="/decision"><div class="proposal-values">${values}</div>
       <input type="hidden" name="token" value="${csrfToken}">

@@ -219,13 +219,16 @@ test('локальна панель застосовує редаговану п
     const game = JSON.parse(await readFile("src/data/games.json","utf8")).find(item => item.id === ${JSON.stringify(game.id)});
     const link = game.links.find(item => item.id === "link-itch-test");
     const after = withItchDescription(game, link, "Raw text from itch.io\\nwith a [broken] line.", "2026-12-07");
-    await queueImportedEdits(new Map([["itch-description:" + game.id, makeCatalogEdit({id:"itch-description:" + game.id, origin:"itch",
-      kind:"game", recordId:game.id, before:game, after, title:"Гра", sourceUrl:link.url, observedAt:"2026-12-07T10:00:00Z"})]]));
+    const edit = makeCatalogEdit({id:"itch-description:" + game.id, origin:"itch",
+      kind:"game", recordId:game.id, before:game, after, title:"Гра", sourceUrl:link.url, observedAt:"2026-12-07T10:00:00Z"});
+    edit.sourceChanges = [{linkId:link.id, url:link.url, before:"Raw text from itch.io.", after:"Raw text from itch.io\\nwith a [broken] line."}];
+    await queueImportedEdits(new Map([["itch-description:" + game.id, edit]]));
   `);
   await run(process.execPath,['queue-itch.mjs'],{cwd:root});
   const itchItem = `/?id=${encodeURIComponent('itch-description:'+game.id)}`;
   const itchPage = await get(itchItem);
   assert.match(itchPage,/name="change\.0\.desc\.0\.text"/);
+  assert.match(itchPage,/Що змінилося на dev\.itch\.io з минулого разу/);
   // The list and an edit are separate pages; the edit leads back to the list.
   const listPage = await get('/');
   assert.match(listPage,/class="list"/);

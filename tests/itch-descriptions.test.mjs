@@ -35,3 +35,18 @@ test('відповідь 429 зупиняє синхронізацію', async (
   await assert.rejects(fetchItchPage('https://dev.itch.io/game', async () => new Response('', {status: 429})), ItchRateLimit);
   assert.equal(await fetchItchPage('https://dev.itch.io/game', async () => new Response(page, {status: 200})), page);
 });
+
+test('зміни шукаються в сирому тексті itch.io, а не у виправленому тексті каталогу', async () => {
+  const {itchDescriptionChange} = await import('../scripts/itch-descriptions-core.mjs');
+  const link = {id: 'l', platform: 'itch', url: 'https://dev.itch.io/game'};
+  const corrected = {id: 'g', links: [link], sourceDescriptions: [{linkId: 'l', language: 'en', text: 'Corrected text.', observedOn: '2026-12-07'}]};
+  const fresh = {id: 'g', links: [link]};
+  // The same raw text as last time: nothing, though the catalog holds a corrected version.
+  assert.equal(itchDescriptionChange(corrected, link, 'Raw text.', 'Raw text.'), null);
+  // Read for the first time: an existing description is taken as the corrected version; a missing one is proposed.
+  assert.equal(itchDescriptionChange(corrected, link, 'Raw text.', undefined), null);
+  assert.deepEqual(itchDescriptionChange(fresh, link, 'Raw text.', undefined), {});
+  // The text changed on itch.io: proposed, with what changed there.
+  assert.deepEqual(itchDescriptionChange(corrected, link, 'Raw text, new part.', 'Raw text.'), {before: 'Raw text.', after: 'Raw text, new part.'});
+  assert.equal(itchDescriptionChange(fresh, link, '', undefined), null);
+});
