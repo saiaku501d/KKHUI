@@ -947,7 +947,7 @@
     "type": "studio",
     "aliases": [
       {
-        "name": "Peter_Snayde",
+        "name": "Peter Snayde",
         "platform": "itch",
         "sourceUrl": "https://itch.io/profile/peter-snayde"
       },
@@ -963,7 +963,9 @@
         "platform": "itch",
         "label": "Itch",
         "url": "https://itch.io/profile/peter-snayde",
-        "roles": [],
+        "roles": [
+          "distribution"
+        ],
         "public": true
       },
       {
@@ -972,7 +974,7 @@
         "label": "Patreon",
         "url": "https://www.patreon.com/SteamUP",
         "roles": [
-          "distribution"
+          "support"
         ],
         "public": true
       },
@@ -982,7 +984,7 @@
         "label": "SubscribeStar",
         "url": "https://subscribestar.adult/steamup",
         "roles": [
-          "distribution"
+          "support"
         ],
         "public": true
       },
@@ -992,7 +994,6 @@
         "label": "Ko-Fi",
         "url": "https://ko-fi.com/petersnayde",
         "roles": [
-          "distribution",
           "support"
         ],
         "public": true
@@ -1002,7 +1003,9 @@
         "platform": "discord",
         "label": "Discord",
         "url": "https://discord.com/invite/sey64Kx",
-        "roles": [],
+        "roles": [
+          "community"
+        ],
         "public": true
       },
       {
@@ -1010,10 +1013,14 @@
         "platform": "twitter",
         "label": "Twitter",
         "url": "https://x.com/PSnayde",
-        "roles": [],
+        "roles": [
+          "other"
+        ],
         "public": true
       }
-    ]
+    ],
+    "avatar": "https://i.postimg.cc/m2SrhY8C/Steam-UP.png",
+    "updatedAt": "2026-12-07"
   },
   {
     "id": "dev-road-foster-6410a0a841065208",

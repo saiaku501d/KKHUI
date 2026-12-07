@@ -6399,5 +6399,171 @@
         ]
       }
     ]
+  },
+  {
+    "id": "history-d2d8d6f2-34e6-4442-906e-08c3b2c9a8ee",
+    "proposalId": "catalog:a4c255f1-c07e-445c-bfcd-5217c0edbe2d",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-steamup-18067cefc69c5f54"
+    },
+    "appliedAt": "2026-12-07T12:13:16.525Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "aliases",
+        "before": [
+          {
+            "name": "Peter_Snayde",
+            "platform": "itch",
+            "sourceUrl": "https://itch.io/profile/peter-snayde"
+          },
+          {
+            "name": "Phablo Snayde",
+            "platform": "twitter",
+            "sourceUrl": "https://x.com/PSnayde"
+          }
+        ],
+        "after": [
+          {
+            "name": "Peter Snayde",
+            "platform": "itch",
+            "sourceUrl": "https://itch.io/profile/peter-snayde"
+          },
+          {
+            "name": "Phablo Snayde",
+            "platform": "twitter",
+            "sourceUrl": "https://x.com/PSnayde"
+          }
+        ]
+      },
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-62559191-85a1-4c83-b2c2-d5de3c5d536c",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://itch.io/profile/peter-snayde",
+            "roles": [],
+            "public": true
+          },
+          {
+            "id": "link-9c1d07e6-426b-404c-83d2-acfcbc263840",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/SteamUP",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-4e9ebc90-77e9-48e5-b9e9-6c29ff97c626",
+            "platform": "subscribestar",
+            "label": "SubscribeStar",
+            "url": "https://subscribestar.adult/steamup",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-bfcca3d4-4d2f-456c-ae70-4bffc93be3c2",
+            "platform": "kofi",
+            "label": "Ko-Fi",
+            "url": "https://ko-fi.com/petersnayde",
+            "roles": [
+              "distribution",
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-7a71554d-3ce3-4688-8dd2-08bfc0c31119",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/sey64Kx",
+            "roles": [],
+            "public": true
+          },
+          {
+            "id": "link-21ff9907-aef8-495b-b1e7-734481c5e432",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/PSnayde",
+            "roles": [],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-62559191-85a1-4c83-b2c2-d5de3c5d536c",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://itch.io/profile/peter-snayde",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-9c1d07e6-426b-404c-83d2-acfcbc263840",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/SteamUP",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-4e9ebc90-77e9-48e5-b9e9-6c29ff97c626",
+            "platform": "subscribestar",
+            "label": "SubscribeStar",
+            "url": "https://subscribestar.adult/steamup",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-bfcca3d4-4d2f-456c-ae70-4bffc93be3c2",
+            "platform": "kofi",
+            "label": "Ko-Fi",
+            "url": "https://ko-fi.com/petersnayde",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-7a71554d-3ce3-4688-8dd2-08bfc0c31119",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/sey64Kx",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-21ff9907-aef8-495b-b1e7-734481c5e432",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/PSnayde",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "avatar",
+        "after": "https://i.postimg.cc/m2SrhY8C/Steam-UP.png"
+      }
+    ]
   }
 ]
