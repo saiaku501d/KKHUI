@@ -66,19 +66,22 @@ const tabs = [
     {tabs.map((tab, index) => (
       <section class="tab-panel" role="tabpanel" id={`${subject}-description-panel-${tab.id}`}
         aria-labelledby={`${subject}-description-tab-${tab.id}`} tabindex="0" hidden={index !== 0}>
-        <div class="tab-body"><p class="tab-text" lang={tab.steam?.language ?? (tab.source?.language === 'other' ? undefined : tab.source?.language)}>{tab.text}</p></div>
+        {/* The source lines fold with the text; the button stays outside, under the fold. */}
+        <div class="tab-body">
+          <p class="tab-text" lang={tab.steam?.language ?? (tab.source?.language === 'other' ? undefined : tab.source?.language)}>{tab.text}</p>
+          {tab.source && (
+            <p class="description-source">
+              <a href={tab.source.url} target="_blank" rel="noopener noreferrer">Джерело{tab.source.owner && ` · ${tab.source.owner}`}</a> · текст узято <time datetime={tab.source.observedOn}>{tab.source.observedOn}</time>
+            </p>
+          )}
+          {tab.steam && (
+            <p class="description-source">
+              <PlatformLabel platform="steam" label="Повний опис у Steam"
+                href={`https://store.steampowered.com/app/${tab.steam.appId}/?l=${tab.steam.language === 'uk' ? 'ukrainian' : 'english'}#game_area_description`} />
+            </p>
+          )}
+        </div>
         <button type="button" class="more" data-description-more aria-expanded="false" hidden>Розгорнути опис</button>
-        {tab.source && (
-          <p class="description-source">
-            <a href={tab.source.url} target="_blank" rel="noopener noreferrer">Джерело{tab.source.owner && ` · ${tab.source.owner}`}</a> · текст узято <time datetime={tab.source.observedOn}>{tab.source.observedOn}</time>
-          </p>
-        )}
-        {tab.steam && (
-          <p class="description-source">
-            <PlatformLabel platform="steam" label="Повний опис у Steam"
-              href={`https://store.steampowered.com/app/${tab.steam.appId}/?l=${tab.steam.language === 'uk' ? 'ukrainian' : 'english'}#game_area_description`} />
-          </p>
-        )}
       </section>
     ))}
   </section>
@@ -106,11 +109,12 @@ const tabs = [
         if (anchor) {
           const poster = anchor.getBoundingClientRect();
           const text = body.getBoundingClientRect();
-          // Only while the poster stands beside the text; on narrow screens it is above it.
-          // Room is left for the «Розгорнути опис» line, so that it ends level with the poster.
-          if (poster.right <= text.left) height = Math.max(line * 4, poster.bottom - text.top - 30);
+          // Only while the poster stands beside the text; on narrow screens it is above it. Room is left for the
+          // «Розгорнути опис» line (its height and margin), so that the button ends level with the poster.
+          if (poster.right <= text.left) height = Math.max(line * 4, poster.bottom - text.top - 24);
+        } else {
+          height = Math.floor(height / line) * line;
         }
-        height = Math.floor(height / line) * line;
         const folds = body.scrollHeight > height + line;
         more.hidden = !folds;
         if (folds && !expanded) {
@@ -171,7 +175,8 @@ const tabs = [
   .tab-panel[hidden]{display:none}
   .tab-text{color:#d2dbe8;font-size:.89rem;line-height:1.68;margin:0;white-space:pre-line;overflow-wrap:anywhere}
   .tab-body.folded{overflow:hidden;mask-image:linear-gradient(#000 calc(100% - 2em),transparent)}
-  .more{margin:6px 0 0;padding:0;border:0;background:none;color:#aec4ff;font:inherit;font-size:.82rem;text-decoration:underline;cursor:pointer}
+  .more[hidden]{display:none}
+  .more{display:block;line-height:18px;margin:6px 0 0;padding:0;border:0;background:none;color:#aec4ff;font:inherit;font-size:.82rem;text-decoration:underline;cursor:pointer}
   .description-source{color:#a7b4c9;font-size:.8rem;margin:8px 0 0}
   .description-empty{margin:16px 0 0;color:#a7b4c9;font-size:.85rem}
 </style>

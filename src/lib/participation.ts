@@ -62,7 +62,7 @@ type Data = { memberships: Membership[]; credits: Credit[] };
 export function inlineRowsOfGame(gameId: string, data: Data = participation): InlineRow[] {
   return data.credits.filter(isInlineCredit).filter(credit => credit.gameId === gameId)
     .map(credit => ({
-      key: credit.id, person: credit.person, roles: rolesText(credit), former: Boolean(credit.former),
+      key: credit.id, person: credit.person, roles: rolesText(credit, { former: false }), former: Boolean(credit.former),
       sourceUrl: credit.sourceUrl, gameIds: [],
     }))
     .sort(order);
@@ -81,7 +81,7 @@ export function inlineRowsOfDeveloper(
   for (const membership of data.memberships.filter(hasNoPage)) {
     if (membership.organizationId !== developerId) continue;
     rows.set(nameKey(membership.person), {
-      key: membership.id, person: membership.person, roles: rolesText(membership), former: Boolean(membership.former),
+      key: membership.id, person: membership.person, roles: rolesText(membership, { former: false }), former: Boolean(membership.former),
       sourceUrl: membership.sourceUrl, gameIds: [],
     });
   }
@@ -94,7 +94,7 @@ export function inlineRowsOfDeveloper(
       row.person = { ...credit.person, ...Object.fromEntries(Object.entries(row.person).filter(([, value]) => value)) } as InlinePerson;
     } else {
       rows.set(nameKey(credit.person), {
-        key: credit.id, person: credit.person, roles: rolesText(credit), former: Boolean(credit.former),
+        key: credit.id, person: credit.person, roles: rolesText(credit, { former: false }), former: Boolean(credit.former),
         sourceUrl: credit.sourceUrl, gameIds: [credit.gameId],
       });
     }

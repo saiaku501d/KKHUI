@@ -79,10 +79,14 @@ const relatedDevelopers = memberships
   }))
   .filter((entry): entry is typeof entry & { other: (typeof developers)[number] } => Boolean(entry.other))
   .sort((a, b) => Number(Boolean(a.membership.former)) - Number(Boolean(b.membership.former)));
-const affiliationCount = new Set(relatedDevelopers.map(entry => entry.other.id)).size;
+// A studio counts its current members, with a page or without; a person counts its teams.
+const affiliationCount = isPerson
+  ? new Set(relatedDevelopers.map(entry => entry.other.id)).size
+  : relatedDevelopers.filter(entry => !entry.membership.former).length
+    + participation.memberships.filter(item => !item.personId && item.organizationId === developer.id && !item.former).length;
 const creditGameCount = creditsByGame.size;
 const organizationCreditGameCount = isPerson ? 0 : new Set(
-  participation.credits.filter(item => item.personId && item.organizationId === developer.id).map(item => item.gameId)
+  participation.credits.filter(item => item.organizationId === developer.id).map(item => item.gameId)
 ).size;
 const visibleLinks = developer.links.filter(link => link.public !== false);
 // People without a page who worked with this developer; always shown below its members.

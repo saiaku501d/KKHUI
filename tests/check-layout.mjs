@@ -13,7 +13,7 @@ test('page retains existing resources, participation, and evidence', () => {
  const info = file('src/components/GameInfoSidebar.astro');
  const contributors = file('src/components/GameContributorCards.astro');
  const sidebar = file('src/components/PageSidebar.astro');
- assert.match(code, /<PageSidebar links=\{game\.links\}/);
+ assert.match(code, /<PageSidebar links=\{\[\.\.\.game\.links, \.\.\.developerLinks\]\}/);
  assert.match(sidebar, /<LinksList links=\{visibleLinks\}/);
  assert.match(code, /<GameInfoSidebar\s+slot="before"\s+dates=\{extended\.dates\}/);
  for (const slot of ['firstKnown', 'lastActivity', 'releaseMilestone']) {

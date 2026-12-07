@@ -80,6 +80,12 @@ const roleGroups: [string, PlatformGroup][] = [
   ['distribution', 'store'], ['hub', 'hub'], ['official', 'site'], ['support', 'support'], ['community', 'community'],
 ];
 
+/**
+ * Platforms where a developer nearly always offers its games: their developer pages are also shown on the page
+ * of a game that has no page of its own there (many games live only on the team's Patreon).
+ */
+export const developerPlatformsForGames = new Set(['patreon', 'subscribestar', 'boosty', 'fanbox', 'fantia']);
+
 export function platformKey(platform: string | null | undefined) {
   const key = String(platform ?? '').trim().toLowerCase();
   return aliases[key] ?? key;

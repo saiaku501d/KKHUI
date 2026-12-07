@@ -91,7 +91,7 @@
       "id": "mbr-eb248448-db45-4422-91bb-40869c12707a",
       "person": {
         "name": "Sunkeytail",
-        "country": "Не встановлено",
+        "country": null,
         "url": "https://x.com/sunkeytail"
       },
       "organizationId": "dev-steamup-18067cefc69c5f54",
@@ -104,20 +104,21 @@
       "id": "mbr-5176a98a-8a4c-4e32-baf2-baf685a17125",
       "person": {
         "name": "Fanatisk",
-        "country": "Не встановлено",
+        "country": null,
         "url": "https://www.hentai-foundry.com/user/Fanatisk/profile"
       },
       "organizationId": "dev-steamup-18067cefc69c5f54",
       "roles": [
         "Режисура сцен"
       ],
+      "former": true,
       "sourceUrl": "https://www.patreon.com/cw/SteamUP"
     },
     {
       "id": "mbr-85623bec-0cd4-4b4c-a4da-98e6c5361dab",
       "person": {
         "name": "Myrhail",
-        "country": "Не встановлено",
+        "country": null,
         "url": "https://x.com/myrhail"
       },
       "organizationId": "dev-steamup-18067cefc69c5f54",
@@ -146,7 +147,7 @@
       "id": "mbr-0b8b81c8-0c8d-4629-9afb-899efb4f79bd",
       "person": {
         "name": "Beyumi (Ms Cloud)",
-        "country": "Не встановлено",
+        "country": null,
         "url": "https://x.com/ms_cloud"
       },
       "organizationId": "dev-steamup-18067cefc69c5f54",
@@ -154,6 +155,7 @@
         "backgrounds"
       ],
       "note": "Сцена душу та темного провулку",
+      "former": true,
       "sourceUrl": "https://www.patreon.com/cw/SteamUP"
     },
     {

@@ -64,20 +64,51 @@ fieldset.roles{border:1px solid #303948;border-radius:8px;margin:12px 0 0;paddin
 .role-group{margin-top:8px}.role-group strong{display:block;font-size:.78rem;color:#afbdd0;margin-bottom:4px}
 .role-group label{display:inline-flex;align-items:center;gap:5px;margin:0 12px 5px 0;font-weight:400;font-size:.86rem}.role-group input,.check input{width:auto}
 .check{display:flex;align-items:center;gap:8px;font-weight:400}
+details.edit{margin-top:6px}details.edit summary{cursor:pointer;color:#aabcf8;font-size:.85rem}details.edit form{margin-top:6px}
+.list li.actions{align-items:flex-start}.list li>div{flex:1;min-width:0}
 @media(max-width:800px){.grid{grid-template-columns:1fr}main{padding:0 12px}.card{padding:15px}}
 `;
 
 /** Typical roles as grouped check boxes, a field for roles outside the list, a note and, optionally, «former». */
-function rolePicker({former = true} = {}) {
+function rolePicker({former = true, record} = {}) {
+  const chosen = new Set(record?.roles ?? []);
   const groups = Object.entries(roleGroups).map(([group, title]) => {
     const roles = Object.entries(typicalRoles).filter(([, role]) => role.group === group);
     return `<div class="role-group"><strong>${esc(title)}</strong>${roles.map(([key, role]) =>
-      `<label><input type="checkbox" name="roles" value="${esc(key)}">${esc(role.label)}</label>`).join("")}</div>`;
+      `<label><input type="checkbox" name="roles" value="${esc(key)}"${chosen.has(key) ? " checked" : ""}>${esc(role.label)}</label>`).join("")}</div>`;
   }).join("");
+  const custom = (record?.roles ?? []).filter(role => !Object.hasOwn(typicalRoles, role)).join(", ");
   return `<fieldset class="roles"><legend>Ролі</legend>${groups}
-    <label>Інші ролі (через кому, якщо немає в списку)</label><input name="customRoles" maxlength="300" placeholder="Наприклад: Режисура катсцен">
-    <label>Примітка (необов'язково)</label><input name="note" maxlength="200" placeholder="Наприклад: дизайн Аделіни; сцени душу й темного провулку">
-    ${former ? `<label class="check"><input type="checkbox" name="former" value="1"> Колишній учасник команди</label>` : ""}</fieldset>`;
+    <label>Інші ролі (через кому, якщо немає в списку)</label><input name="customRoles" maxlength="300" value="${esc(custom)}" placeholder="Наприклад: Режисура катсцен">
+    <label>Примітка (необов'язково)</label><input name="note" maxlength="200" value="${esc(record?.note ?? "")}" placeholder="Наприклад: дизайн Аделіни; сцени душу й темного провулку">
+    ${former ? `<label class="check"><input type="checkbox" name="former" value="1"${record?.former ? " checked" : ""}> Колишній учасник команди</label>` : ""}</fieldset>`;
+}
+
+/** The person fields of a record without a page; «Не встановлено» and the like mean no country. */
+function personFields(person = {}) {
+  return `<label>Ім'я або псевдонім</label><input name="name" maxlength="120" required value="${esc(person.name ?? "")}">
+    <label>Країна (необов'язково)</label><input name="country" maxlength="80" list="participation-countries" value="${esc(person.country ?? "")}">
+    <label>Посилання на людину (необов'язково)</label><input name="url" type="url" maxlength="1800" value="${esc(person.url ?? "")}">`;
+}
+
+/** «Змінити» under a record: the same fields, filled in; the game, team and person link stay as they are. */
+function editForm(csrfToken, version, record, collection) {
+  return `<details class="edit"><summary>Змінити</summary>
+    <form method="post" action="/participation/save">${hidden(csrfToken, version, record.id)}
+    <input type="hidden" name="action" value="update"><input type="hidden" name="collection" value="${collection}">
+    ${record.person ? personFields(record.person) : ""}
+    ${rolePicker({record})}
+    <label>Джерело (URL, необов'язково)</label><input name="sourceUrl" type="url" maxlength="1800" value="${esc(record.sourceUrl ?? "")}">
+    <button type="submit">Зберегти зміни</button></form></details>`;
+}
+
+function readPerson(form) {
+  const country = one(form, "country");
+  return {
+    name: one(form, "name"),
+    country: !country || /^(не встановлено|невідомо|—|-)$/i.test(country) ? null : country,
+    url: optionalUrl(form, "url", "Посилання на людину"),
+  };
 }
 
 /** Roles of a form: ticked typical roles first, then the ones written by hand, each once. */
@@ -103,7 +134,7 @@ export async function renderParticipationEditor(csrfToken, notice = "") {
   const names = new Map(developers.map(d => [d.id, d.name]));
   const gameNames = new Map(games.map(g => [g.id, g.title || g.originalTitle || g.id]));
   const gameChoices = games.map(g => `<option value="${esc(g.id)}">${esc(g.title || g.originalTitle || g.id)} (${esc(g.id)})</option>`).join("");
-  const noticeText = ({ membership: "Зв'язок учасника з командою збережено.", credit: "Внесок у гру збережено.", inlinePerson: "Учасника без сторінки додано.", deleted: "Запис видалено.", unchanged: "Дані не змінено." })[notice];
+  const noticeText = ({ membership: "Зв'язок учасника з командою збережено.", credit: "Внесок у гру збережено.", inlinePerson: "Учасника без сторінки додано.", updated: "Зміни збережено.", deleted: "Запис видалено.", unchanged: "Дані не змінено." })[notice];
   const countries = [...new Set(developers.map(d => d.country?.trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, "uk"));
   const personName = c => c.person ? `${c.person.name} (без сторінки${c.person.country ? `, ${c.person.country}` : ""})` : (names.get(c.personId) ?? c.personId);
   const creditName = personName;
@@ -156,11 +187,11 @@ export async function renderParticipationEditor(csrfToken, notice = "") {
     <button type="submit">Додати учасника</button></form>
   </section>
   <div class="grid"><section class="card"><h2>Членства (${data.memberships.length})</h2><ul class="list">
-  ${data.memberships.map(m => `<li class="actions"><div><strong>${esc(personName(m))}</strong> → ${esc(names.get(m.organizationId) ?? m.organizationId)}<br><small>${esc(rolesText(m))} ${m.sourceUrl ? `· <a href="${esc(m.sourceUrl)}" target="_blank" rel="noopener noreferrer">Джерело</a>` : ""}</small></div>
+  ${data.memberships.map(m => `<li class="actions"><div><strong>${esc(personName(m))}</strong> → ${esc(names.get(m.organizationId) ?? m.organizationId)}<br><small>${esc(rolesText(m))} ${m.sourceUrl ? `· <a href="${esc(m.sourceUrl)}" target="_blank" rel="noopener noreferrer">Джерело</a>` : ""}</small>${editForm(csrfToken, version, m, "memberships")}</div>
     <form method="post" action="/participation/save">${hidden(csrfToken, version, m.id)}<input type="hidden" name="action" value="deleteMembership"><button class="delete" type="submit">Видалити</button></form></li>`).join("") || "<li>Записів немає.</li>"}
   </ul></section><section class="card"><h2>Внески в ігри (${data.credits.length})</h2><ul class="list">
   ${data.credits.map(c => `<li class="actions"><div><strong>${esc(creditName(c))}</strong> — ${esc(gameNames.get(c.gameId) ?? c.gameId)}<br>
-    <small>${esc(rolesText(c))}${c.organizationId ? ` · у складі ${esc(names.get(c.organizationId) ?? c.organizationId)}` : ""} ${c.sourceUrl ? `· <a href="${esc(c.sourceUrl)}" target="_blank" rel="noopener noreferrer">Джерело</a>` : ""}</small></div>
+    <small>${esc(rolesText(c))}${c.organizationId ? ` · у складі ${esc(names.get(c.organizationId) ?? c.organizationId)}` : ""} ${c.sourceUrl ? `· <a href="${esc(c.sourceUrl)}" target="_blank" rel="noopener noreferrer">Джерело</a>` : ""}</small>${editForm(csrfToken, version, c, "credits")}</div>
     <form method="post" action="/participation/save">${hidden(csrfToken, version, c.id)}<input type="hidden" name="action" value="deleteCredit"><button class="delete" type="submit">Видалити</button></form></li>`).join("") || "<li>Записів немає.</li>"}
   </ul></section></div>
   </main></body></html>`;
@@ -215,12 +246,9 @@ export async function saveParticipationFromForm(form) {
     const kind = one(form, "kind");
     const gameId = one(form, "gameId");
     const organizationId = one(form, "organizationId") || null;
-    const name = one(form, "name");
     const roles = readRoles(form);
-    const country = one(form, "country") || null;
-    const url = optionalUrl(form, "url", "Посилання на людину");
     const sourceUrl = urlOrNull(form);
-    const person = { name, country, url };
+    const person = readPerson(form);
     if (kind === "member") {
       // Known only from the team's list: no game is claimed.
       if (!organizationId) throw problem("Для учасника команди обери команду або студію.");
@@ -234,6 +262,20 @@ export async function saveParticipationFromForm(form) {
       throw problem("Обери, що відомо про учасника.");
     }
     notice = "inlinePerson";
+  } else if (action === "update") {
+    affectedId = one(form, "id");
+    const collection = one(form, "collection");
+    if (!["memberships", "credits"].includes(collection)) throw problem("Невідомий тип запису", 400);
+    const index = next[collection].findIndex(item => item.id === affectedId);
+    if (index === -1) throw problem("Запис для зміни не знайдено", 404);
+    const current = next[collection][index];
+    // Keys in a stable order; roles, note and «former» are replaced as a whole.
+    const { roles: _roles, note: _note, former: _former, sourceUrl: _source, ...kept } = current;
+    const roles = readRoles(form);
+    const updated = { ...kept, ...(current.person ? { person: readPerson(form) } : {}), ...roles, sourceUrl: urlOrNull(form) };
+    if (JSON.stringify(updated) === JSON.stringify(current)) return { notice: "unchanged" };
+    next[collection][index] = updated;
+    notice = "updated";
   } else if (action === "deleteMembership" || action === "deleteCredit") {
     affectedId = one(form, "id");
     const key = action === "deleteMembership" ? "memberships" : "credits";

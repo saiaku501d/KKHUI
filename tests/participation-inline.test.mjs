@@ -51,8 +51,10 @@ test('учасник без сторінки в складі команди — 
   const rows = inlineRowsOfDeveloper('studio', games, data);
   assert.deepEqual(rows.map(row => [row.person.name, row.roles, row.gameIds]), [
     ['Bob', '2D-арт', ['g2']], ['Alice', 'Сценарій', []],
-    ['Eollyn', '2D-арт, Дизайн персонажів (дизайн Аделіни) · колишній учасник', ['g1']],
+    ['Eollyn', '2D-арт, Дизайн персонажів (дизайн Аделіни)', ['g1']],
   ]);
+  // «Former» is a tag of its own, not part of the roles.
+  assert.deepEqual(rows.map(row => row.former), [false, false, true]);
   assert.equal(rows[2].person.country, 'Польща');
   // A game shows only credits: membership in the team does not prove work on every game.
   assert.deepEqual(inlineRowsOfGame('g1', data).map(row => row.person.name), ['eollyn']);

@@ -20,6 +20,7 @@ import { localReviewQueue } from '../../lib/local-review-queue.mjs';
 import { releaseLabels } from '../../lib/labels';
 import { getGameTitles } from '../../lib/game-titles';
 import { getEngineBadge } from '../../lib/game-engines';
+import { developerPlatformsForGames, platformKey, platformName } from '../../lib/platforms';
 import { engineStyle, statusStyle } from '../../lib/badge-colors';
 import type { GameDates } from '../../lib/game-dates';
 import { catalogWarnings } from '../../lib/catalog-warnings';
@@ -63,6 +64,12 @@ const gameDevelopers = (game.developerIds as string[]).map(id => ({
   id,
   developer: developersById.get(id),
 }));
+// Developer pages on platforms where games are usually offered (Patreon and the like), for a game without its own
+// page there; the developer's name tells them apart from the game's links.
+const ownPlatforms = new Set(game.links.map(link => platformKey(link.platform)));
+const developerLinks = gameDevelopers.flatMap(item => (item.developer?.links ?? [])
+  .filter(link => link.public !== false && developerPlatformsForGames.has(platformKey(link.platform)) && !ownPlatforms.has(platformKey(link.platform)))
+  .map(link => ({ ...link, id: `developer-${item.developer!.id}-${link.id}`, label: `${link.label || platformName(link.platform)} · ${item.developer!.name}` })));
 
 // Рік поруч із назвою — лише для повного релізу, а не для анонсу / версії 1.0.
 const fullMilestone = extended.dates?.releaseMilestone;
@@ -134,7 +141,7 @@ const releaseYear = fullMilestone?.kind === 'full_release'
         <EvidenceList gameId={game.id} />
       </article>
 
-      <PageSidebar links={game.links} linksTitle="Ресурси гри">
+      <PageSidebar links={[...game.links, ...developerLinks]} linksTitle="Ресурси гри">
         <GameInfoSidebar
           slot="before"
           dates={extended.dates}

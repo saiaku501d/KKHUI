@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {platformFromUrl, platformIcon, platformKey, platformName, sortLinks} from '../src/lib/platforms.ts';
+import {readFileSync} from 'node:fs';
 
 const link = (platform, roles = [], label = platform) => ({platform, roles, label, url: `https://example.org/${platform}/${label}`});
 
@@ -58,4 +59,11 @@ test('each platform with an icon has its file; Cults3D and YCH.commishes are rec
   assert.match(platformColor('vgen'), /^#[0-9a-f]{6}$/);
   assert.equal(platformFromUrl('https://cults3d.com/en/users/someone/3d-models'), 'cults');
   assert.equal(platformFromUrl('https://ych.commishes.com/user/someone/'), 'ych');
+});
+
+test('game pages borrow only Patreon-like developer pages, and only where the game has none of its own', async () => {
+  const {developerPlatformsForGames} = await import('../src/lib/platforms.ts');
+  assert.deepEqual([...developerPlatformsForGames].sort(), ['boosty', 'fanbox', 'fantia', 'patreon', 'subscribestar']);
+  const page = readFileSync(new URL('../src/pages/games/[slug].astro', import.meta.url), 'utf8');
+  assert.match(page, /developerPlatformsForGames\.has\(platformKey\(link\.platform\)\) && !ownPlatforms\.has\(platformKey\(link\.platform\)\)/);
 });
