@@ -55,7 +55,11 @@ test('home page: game search instead of duplicated buttons, updates, new games, 
   assert.match(source, /name="q"/);
   assert.match(file('src/components/GameCatalog.astro'), /params\.get\('q'\)/);
   for (const heading of ['Оновлення ігор', 'Нове в каталозі', 'Про каталог']) assert.ok(source.includes(`>${heading}</h2>`), heading);
-  assert.match(source, /latestNewsOfGames\(/);
+  assert.match(source, /latestNewsOfGames\(promoted/);
+  // New games first, then the news; games with a balance of −3 or lower get no news on the home page.
+  assert.ok(source.indexOf('id="added-title"') < source.indexOf('id="updates-title"'));
+  assert.match(source, /homeNewsMinBalance = -2;/);
+  assert.match(source, /max-width: 1420px/);
   assert.match(source, /href="\/warnings\/"/);
   assert.doesNotMatch(source, /Посилання проєкту|Останні зміни каталогу|catalog-events|primary-button/);
   // News titles Steam marks adult-only are never shown.

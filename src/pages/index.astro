@@ -8,6 +8,7 @@ import GameCover from "../components/GameCover.astro";
 import PlatformLabel from "../components/PlatformLabel.astro";
 import { getGameTitles } from "../lib/game-titles";
 import { latestNewsOfGames, newsKindLabels } from "../lib/game-news";
+import { catalogWarnings } from "../lib/catalog-warnings";
 
 /** «56 ігор», «33 розробники», «21 розробник». */
 const plural = (count: number, [one, few, many]: [string, string, string]) => {
@@ -17,15 +18,18 @@ const plural = (count: number, [one, few, many]: [string, string, string]) => {
   return `${count} ${word}`;
 };
 
-// The latest news of the developers, one per game.
-const updates = latestNewsOfGames(games, 8).map(({ game, news }) => ({
+// The latest news of the developers, one per game. Games with a balance of −3 or lower get no promotion here;
+// their news stay on their own pages.
+const homeNewsMinBalance = -2;
+const promoted = games.filter((game) => (catalogWarnings.byGame.get(game.id)?.balance ?? 0) >= homeNewsMinBalance);
+const updates = latestNewsOfGames(promoted, 8).map(({ game, news }) => ({
   game, news, title: getGameTitles(game).primary,
 }));
 // Games most recently added to the catalog.
 const added = games
   .filter((game) => game.createdAt)
   .toSorted((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
-  .slice(0, 5);
+  .slice(0, 6);
 ---
 
 <BaseLayout
@@ -52,6 +56,18 @@ const added = games
         <a href="/developers/">{plural(developers.length, ["розробник", "розробники", "розробників"])}</a>
       </p>
     </section>
+
+    {added.length > 0 && (
+      <section class="added" aria-labelledby="added-title">
+        <div class="section-head">
+          <h2 id="added-title">Нове в каталозі</h2>
+          <a href="/games/">Усі ігри →</a>
+        </div>
+        <div class="added-grid">
+          {added.map((game) => <GameCard game={game as any} />)}
+        </div>
+      </section>
+    )}
 
     {updates.length > 0 && (
       <section class="updates" aria-labelledby="updates-title">
@@ -83,18 +99,6 @@ const added = games
       </section>
     )}
 
-    {added.length > 0 && (
-      <section class="added" aria-labelledby="added-title">
-        <div class="section-head">
-          <h2 id="added-title">Нове в каталозі</h2>
-          <a href="/games/">Усі ігри →</a>
-        </div>
-        <div class="added-grid">
-          {added.map((game) => <GameCard game={game as any} />)}
-        </div>
-      </section>
-    )}
-
     <section class="about" aria-labelledby="about-title">
       <h2 id="about-title">Про каталог</h2>
       <p>
@@ -110,10 +114,12 @@ const added = games
 </BaseLayout>
 
 <style>
+  /* As wide as the catalog and the game and developer pages. */
   main {
-    max-width: 1160px;
+    box-sizing: border-box;
+    max-width: 1420px;
     margin: 0 auto;
-    padding: 20px 24px 40px;
+    padding: 16px 24px 40px;
   }
 
   h2 {
@@ -349,9 +355,10 @@ const added = games
     text-decoration: underline;
   }
 
+  /* One row of cards: as many as fit, the rest are left out rather than wrapped into a ragged row. */
   .added-grid {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 16px 14px;
   }
 
@@ -370,13 +377,22 @@ const added = games
     color: #aec4ff;
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 1120px) {
     .added-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
     }
 
-    /* Only three fit in a row: the other two would make a ragged second one. */
-    .added-grid > :global(:nth-child(n + 4)) {
+    .added-grid > :global(:nth-child(n + 6)) {
+      display: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .added-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .added-grid > :global(:nth-child(n + 5)) {
       display: none;
     }
   }
@@ -389,8 +405,17 @@ const added = games
     .updates ol {
       grid-template-columns: 1fr;
     }
+
+    .added-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .added-grid > :global(:nth-child(n + 4)) {
+      display: none;
+    }
   }
 
+  /* Phones: two rows of two. */
   @media (max-width: 475px) {
     .added-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -399,10 +424,6 @@ const added = games
 
     .added-grid > :global(:nth-child(4)) {
       display: flex;
-    }
-
-    .added-grid > :global(:nth-child(5)) {
-      display: none;
     }
   }
 </style>
