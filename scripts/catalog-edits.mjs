@@ -281,7 +281,11 @@ export async function submitCatalogEdit(kind,before,after,{id,title} = {}) {
   return {id:recordId,proposalId};
 }
 
-export async function queueSteamDescriptions(observations) {
+/**
+ * Puts edits observed by an import (Steam or itch.io descriptions) into the queue: id → edit, or null when the
+ * source has nothing to propose any more. Edits already applied or being applied are not offered again.
+ */
+export async function queueImportedEdits(observations) {
   const {raw,store} = await loadCatalogEdits();
   let pending = 0;
   let changed = false;
@@ -304,6 +308,8 @@ export async function queueSteamDescriptions(observations) {
   if (changed) await saveStore(store,raw);
   return pending;
 }
+
+export const queueSteamDescriptions = queueImportedEdits;
 
 export async function decideCatalogEdit(edit,action,note,form) {
   if (!["accept","reject","reset"].includes(action)) throw problem("Невідоме рішення.");
