@@ -357,7 +357,7 @@ test('відгук куратора: рекомендація й інформа�
   assert.deepEqual(good.rows.map(row => [row.reason, row.assessment, row.points]), [['curator_positive','positive',0]]);
   assert.equal(good.rows[0].sources[0].observations[0].description, '✅ Не продається на рф\n❇️ Українська локалізація');
   assert.equal(good.rows[0].sources[0].observations[0].origin, 'automatic');
-  // A neutral statement is information only: no points and no «Є застереження» mark.
+  // A neutral statement is information only: no points and no «Застерігаємо» mark.
   const info = byGame.get('info');
   assert.deepEqual([info.rows[0].assessment, info.negativePoints, info.severity], ['neutral', 0, null]);
   const bad = byGame.get('bad');

@@ -65,3 +65,13 @@ test('home page: game search instead of duplicated buttons, updates, new games, 
   // News titles Steam marks adult-only are never shown.
   assert.match(source, /news\.adult \? "Оголошення з позначкою «лише для дорослих»"/);
 });
+test('«Правовласникам»: сторінка з порядком звернень і посилання на неї в підвалі', () => {
+  const layout = file('src/layouts/BaseLayout.astro');
+  assert.match(layout, /href="\/rights-holders\/"[^>]*>Правовласникам</);
+  const page = file('src/pages/rights-holders.astro');
+  for (const heading of ['Що є в каталозі', 'З чим можна звернутися', 'Що вказати у зверненні', 'Як ми розглядаємо звернення', 'Контакт'])
+    assert.ok(page.includes(`<h2>${heading}</h2>`), heading);
+  // The same contact as «Зворотний зв'язок»: one place decides it.
+  assert.match(page, /projectContact/);
+  assert.match(layout, /projectContact/);
+});

@@ -42,7 +42,7 @@ export const defaultClaimPoints = {positive: 1, neutral: 0, warning: 1, critical
 
 /**
  * Where a statement goes: positive ones add positive points, negative ones (warnings) add negative points and
- * give the «Є застереження» mark. Neutral ones are information only: no points and no mark.
+ * give the «Застерігаємо» mark. Neutral ones are information only: no points and no mark.
  */
 export const claimPolarities = {positive: "Позитивні", neutral: "Нейтральні", negative: "Застереження"};
 export function polarityOf(assessment) {
