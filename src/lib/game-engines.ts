@@ -10,12 +10,12 @@ export function getEngineBadge(value?: string | null): { label: string; tone: st
     return { label:name.replace(/^unreal/i,'Unreal'), tone:'unreal' };
   }
   if (key === 'godot' || key === 'godot engine') return { label:'Godot',tone:'godot' };
-  if (key.startsWith('rpg maker')) return { label:name, tone:'rpgmaker' };
+  if (key.startsWith('rpg maker') || key === 'rpgm') return { label:name, tone:'rpgmaker' };
   if (key === 'gamemaker' || key === 'game maker' || key.startsWith('gamemaker studio')) {
     return {label:name,tone:'gamemaker'};
   }
   if (key === 'construct' || /^construct [23]$/.test(key)) return {label:name,tone:'construct'};
   if (key === 'twine') return {label:'Twine',tone:'twine'};
-  if (key === 'web' || key === 'html5') return {label:name,tone:'web'};
+  if (key === 'web' || key === 'html' || key === 'html5') return {label:name,tone:'web'};
   return {label:name,tone:'other'};
 }

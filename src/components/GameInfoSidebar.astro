@@ -46,11 +46,13 @@ const showLegacyYear = !dates?.releaseMilestone && releaseStatus === 'released' 
           <div class="date-row">
             <dt>{title}</dt>
             <dd>
-              <time datetime={data.date}>{data.date}</time>
+              {/* The date itself links to its source, so the row needs no separate «Джерело». */}
+              {data.sourceUrl ? (
+                <a class="date-link" href={data.sourceUrl} target="_blank" rel="noopener noreferrer" title="Відкрити джерело дати">
+                  <time datetime={data.date}>{data.date}</time>
+                </a>
+              ) : <time datetime={data.date}>{data.date}</time>}
               <span class="event-kind">{dateKindLabels[data.kind] ?? data.kind}</span>
-              {data.sourceUrl && (
-                <a href={data.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={`Джерело: ${title}`}>Джерело</a>
-              )}
             </dd>
           </div>
         ))}
@@ -86,6 +88,7 @@ const showLegacyYear = !dates?.releaseMilestone && releaseStatus === 'released' 
   dd{margin:0;display:flex;align-items:baseline;gap:5px 8px;flex-wrap:wrap;min-width:0}
   time{font-size:.91rem;font-weight:750;color:#f0f4ff;white-space:nowrap;font-variant-numeric:tabular-nums}
   .event-kind{font-size:.75rem;color:#adbace;overflow-wrap:anywhere}
-  a{font-size:.73rem;color:#b6cafa}
+  .date-link{color:inherit;text-decoration:underline dotted #7f93b8;text-underline-offset:3px}
+  .date-link:hover{text-decoration-color:currentColor}
   .muted{font-size:.74rem;line-height:1.55;color:#98a7ba}
 </style>
