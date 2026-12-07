@@ -27,8 +27,8 @@ test('side links, profile tabs and warnings are isolated components', async () =
   assert.doesNotMatch(page, /breadcrumbs/);
   assert.doesNotMatch(page, /DeveloperWarnings|profile\?\.warnings/);
 });
-test('developer card has no nested hyperlinks and local edit only in dev mode', async () => {
+test('developer card has no nested hyperlinks and no edit button (editing is in the edit history panel)', async () => {
   const card = await get('../src/components/DeveloperCard.astro');
   assert.match(card, /<div class="developer-card">/);
-  assert.match(card, /import\.meta\.env\.DEV/);
+  assert.doesNotMatch(card, /edit-mini|developer-editor/);
 });

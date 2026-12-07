@@ -1,1 +1,6012 @@
-[]
+[
+  {
+    "id": "history-c1fadfb5-dc89-41ba-85cb-e4b922e760fa",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-001"
+    },
+    "appliedAt": "2026-11-20T20:16:23.855Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "title"
+      },
+      {
+        "field": "originalTitle"
+      },
+      {
+        "field": "releaseStatus"
+      },
+      {
+        "field": "year"
+      },
+      {
+        "field": "genres"
+      },
+      {
+        "field": "localization"
+      }
+    ]
+  },
+  {
+    "id": "history-554c878d-ce3d-44e5-8550-756176a22c88",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-001"
+    },
+    "appliedAt": "2026-11-21T13:03:56.120Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "title"
+      },
+      {
+        "field": "links"
+      },
+      {
+        "field": "regionalAvailability"
+      }
+    ]
+  },
+  {
+    "id": "history-6677cb1a-303e-4219-981a-0ae48bee3064",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-001"
+    },
+    "appliedAt": "2026-11-21T13:09:33.586Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "year"
+      }
+    ]
+  },
+  {
+    "id": "history-4ac7c359-4407-45c4-a374-ddd95abee11b",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-c7ce2fb0-65bc-417a-b420-453376c7b615"
+    },
+    "appliedAt": "2026-11-21T13:30:53.307Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "releaseStatus"
+      },
+      {
+        "field": "localization"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-6d92d865-6b92-447e-92a4-56ec6c8c4fbb",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-c7ce2fb0-65bc-417a-b420-453376c7b615"
+    },
+    "appliedAt": "2026-11-21T13:31:17.171Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "year"
+      }
+    ]
+  },
+  {
+    "id": "history-1c0ed5b2-b6a8-4264-98c4-45873c29bda5",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "studio-8dc75abe-9005-4b3d-b30f-8a42611aaad3"
+    },
+    "appliedAt": "2026-11-21T13:48:45.940Z",
+    "origin": "editor",
+    "action": "created",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "id"
+      },
+      {
+        "field": "slug"
+      },
+      {
+        "field": "name"
+      },
+      {
+        "field": "country"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-4659ef21-5abd-44f4-bce0-35ad9ed0ea14",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "studio-001"
+    },
+    "appliedAt": "2026-11-21T13:49:24.308Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "name"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-2462d598-dd7d-45c0-aa34-dae0273b6e6d",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "Voytsik-003"
+    },
+    "appliedAt": "2026-11-21T14:43:55.176Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "type"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-22f95ea9-615a-47be-b373-2854d9f94590",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "studio-001"
+    },
+    "appliedAt": "2026-11-21T14:49:24.317Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "type"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-fe4abbd2-d0ff-45a6-bce4-84f956f2816e",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-6e13f46e-0219-4e10-b646-7e6c30ddb2d5"
+    },
+    "appliedAt": "2026-11-21T14:50:53.206Z",
+    "origin": "editor",
+    "action": "created",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "id"
+      },
+      {
+        "field": "slug"
+      },
+      {
+        "field": "name"
+      },
+      {
+        "field": "country"
+      },
+      {
+        "field": "type"
+      },
+      {
+        "field": "aliases"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-be82a008-b4fc-4c72-84fa-c307dc95c97c",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "studio-8dc75abe-9005-4b3d-b30f-8a42611aaad3"
+    },
+    "appliedAt": "2026-11-21T15:20:14.429Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "aliases"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-5c4f56b2-0dc3-4f66-b5db-04f3917f98b9",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "Be The Girl-003"
+    },
+    "appliedAt": "2026-11-21T15:22:11.913Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-056f1a65-1921-4623-8cea-83cd080b1d8a",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "Be The Girl-003"
+    },
+    "appliedAt": "2026-11-21T15:22:59.159Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "title"
+      }
+    ]
+  },
+  {
+    "id": "history-675b774c-a5c3-46ee-bba7-16d4249c3405",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-ludvig-5e0bccae0e3104a8"
+    },
+    "appliedAt": "2026-11-21T15:33:54.683Z",
+    "origin": "editor",
+    "action": "created",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "id"
+      },
+      {
+        "field": "slug"
+      },
+      {
+        "field": "name"
+      },
+      {
+        "field": "country"
+      },
+      {
+        "field": "type"
+      },
+      {
+        "field": "aliases"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-697d2023-cc1b-450f-8ab0-a417cf50a7d8",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-sweetdosya-51334e216199ef2d"
+    },
+    "appliedAt": "2026-11-21T15:43:27.044Z",
+    "origin": "editor",
+    "action": "created",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "id"
+      },
+      {
+        "field": "slug"
+      },
+      {
+        "field": "name"
+      },
+      {
+        "field": "country"
+      },
+      {
+        "field": "type"
+      },
+      {
+        "field": "aliases"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-2a4173f1-3d25-40fa-ad4d-e8358c63dd54",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-bd99ae9d-a3ed-4b9e-8914-e5950d84d4cd"
+    },
+    "appliedAt": "2026-11-21T15:57:04.203Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "developerIds"
+      }
+    ]
+  },
+  {
+    "id": "history-ce411153-7c50-43c3-80d9-c0749cf7b051",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-nd-ferret-studio-b41081e2c696d9da"
+    },
+    "appliedAt": "2026-11-21T16:05:52.677Z",
+    "origin": "editor",
+    "action": "created",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "id"
+      },
+      {
+        "field": "slug"
+      },
+      {
+        "field": "name"
+      },
+      {
+        "field": "country"
+      },
+      {
+        "field": "type"
+      },
+      {
+        "field": "aliases"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-ef5d9f58-cf0b-4f8f-8e59-99eef0172dbb",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-bd99ae9d-a3ed-4b9e-8914-e5950d84d4cd"
+    },
+    "appliedAt": "2026-11-21T16:06:20.004Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "developerIds"
+      }
+    ]
+  },
+  {
+    "id": "history-e934efe2-c45d-4630-94ea-4ebc63404f59",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-great-chicken-studio-edca38b47a7de8c4"
+    },
+    "appliedAt": "2026-11-21T16:43:09.806Z",
+    "origin": "editor",
+    "action": "created",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "id"
+      },
+      {
+        "field": "slug"
+      },
+      {
+        "field": "name"
+      },
+      {
+        "field": "country"
+      },
+      {
+        "field": "type"
+      },
+      {
+        "field": "aliases"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-b6b8eeec-55d5-493a-9bab-3fb141e0093d",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-bd99ae9d-a3ed-4b9e-8914-e5950d84d4cd"
+    },
+    "appliedAt": "2026-11-21T21:36:43.283Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "engine"
+      }
+    ]
+  },
+  {
+    "id": "history-a9731018-efea-493b-ac23-f4278ddc92e3",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-honhonmaid-8519cfa311ef06e1"
+    },
+    "appliedAt": "2026-11-21T21:42:05.043Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-02e38233-a69a-4f55-851f-148b80d12148",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-ambers-breeding-quest-89fb125954721ad7"
+    },
+    "appliedAt": "2026-11-21T21:42:15.995Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "releaseStatus"
+      },
+      {
+        "field": "engine"
+      },
+      {
+        "field": "localization"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-325c9ed4-cca6-4e93-974c-b798c982de3f",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-beauty-and-the-thug-7153058a1a9d9eff"
+    },
+    "appliedAt": "2026-11-21T21:47:03.463Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "releaseStatus"
+      },
+      {
+        "field": "engine"
+      },
+      {
+        "field": "localization"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-4b73547f-6e44-4469-bb19-11129f6a171c",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-call-of-beyond-team-8b68683f5eaf2845"
+    },
+    "appliedAt": "2026-11-21T21:49:06.840Z",
+    "origin": "editor",
+    "action": "created",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "id"
+      },
+      {
+        "field": "slug"
+      },
+      {
+        "field": "name"
+      },
+      {
+        "field": "country"
+      },
+      {
+        "field": "type"
+      },
+      {
+        "field": "aliases"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-0bce484d-027b-40e4-b00f-67161deecc4c",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-call-of-beyond-14de4fe8ff0f6956"
+    },
+    "appliedAt": "2026-11-21T21:50:02.019Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "developerIds"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-2741870c-7ffb-441e-a9da-503a8f4f4237",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-p-s-y-c-h-o-e8ca7b07481c29a4"
+    },
+    "appliedAt": "2026-11-21T21:51:30.619Z",
+    "origin": "editor",
+    "action": "created",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "id"
+      },
+      {
+        "field": "slug"
+      },
+      {
+        "field": "name"
+      },
+      {
+        "field": "country"
+      },
+      {
+        "field": "type"
+      },
+      {
+        "field": "aliases"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-de159c42-7ade-4ee9-b106-be3e2717e0db",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-gates-motel-c6a1d5d9281da2aa"
+    },
+    "appliedAt": "2026-11-21T21:52:36.518Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "developerIds"
+      },
+      {
+        "field": "releaseStatus"
+      },
+      {
+        "field": "engine"
+      },
+      {
+        "field": "localization"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-6acc5887-e5f7-4ac0-ad77-f908f98a3b7c",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-mrstarraccoon-e2f1141ebd41af24"
+    },
+    "appliedAt": "2026-11-21T21:54:36.786Z",
+    "origin": "editor",
+    "action": "created",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "id"
+      },
+      {
+        "field": "slug"
+      },
+      {
+        "field": "name"
+      },
+      {
+        "field": "country"
+      },
+      {
+        "field": "type"
+      },
+      {
+        "field": "aliases"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-0691d895-93f3-4be9-9a98-f017fbaa583b",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-glimpses-of-the-past-619fc079d297087f"
+    },
+    "appliedAt": "2026-11-21T21:54:55.715Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "developerIds"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-0cf60cf6-a298-4f31-b859-7f4a6b5c3a9d",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-eva-kiss-098ef9b8b70b8d88"
+    },
+    "appliedAt": "2026-11-21T22:02:24.435Z",
+    "origin": "editor",
+    "action": "created",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "id"
+      },
+      {
+        "field": "slug"
+      },
+      {
+        "field": "name"
+      },
+      {
+        "field": "country"
+      },
+      {
+        "field": "type"
+      },
+      {
+        "field": "aliases"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-ffb02ef2-e646-466f-b395-3558d0de621a",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-good-girl-gone-bad-e51e3e9b27aa90eb"
+    },
+    "appliedAt": "2026-11-21T22:05:01.656Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "developerIds"
+      },
+      {
+        "field": "releaseStatus"
+      },
+      {
+        "field": "year"
+      },
+      {
+        "field": "localization"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-24e13ef5-f98c-4800-aee3-49f615ff6073",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-steamup-18067cefc69c5f54"
+    },
+    "appliedAt": "2026-11-21T22:11:57.461Z",
+    "origin": "editor",
+    "action": "created",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "id"
+      },
+      {
+        "field": "slug"
+      },
+      {
+        "field": "name"
+      },
+      {
+        "field": "country"
+      },
+      {
+        "field": "type"
+      },
+      {
+        "field": "aliases"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-cbe536eb-3192-48b8-9f03-d188f62a0abe",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-high-pressure-2c6751feaf1331af"
+    },
+    "appliedAt": "2026-11-21T22:13:29.591Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "developerIds"
+      },
+      {
+        "field": "releaseStatus"
+      },
+      {
+        "field": "engine"
+      },
+      {
+        "field": "localization"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-6dd0250e-2ea6-4148-8451-22db13817b08",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-road-foster-6410a0a841065208"
+    },
+    "appliedAt": "2026-11-21T22:16:22.177Z",
+    "origin": "editor",
+    "action": "created",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "id"
+      },
+      {
+        "field": "slug"
+      },
+      {
+        "field": "name"
+      },
+      {
+        "field": "country"
+      },
+      {
+        "field": "type"
+      },
+      {
+        "field": "aliases"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-fb5bde8f-f402-4b3b-b433-d520a0703026",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-road-foster-6410a0a841065208"
+    },
+    "appliedAt": "2026-11-21T22:21:17.016Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-787fa401-4319-4529-838f-e08e3ced1d69",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-tavern-of-lust-eae2a7cd9469d06e"
+    },
+    "appliedAt": "2026-11-21T22:21:51.503Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "developerIds"
+      },
+      {
+        "field": "releaseStatus"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-aff1ebce-22ed-40bd-b863-8562907a0b47",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-routes-into-the-tomorrow-600fb863329cefe9"
+    },
+    "appliedAt": "2026-11-22T14:04:59.699Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "developerIds"
+      },
+      {
+        "field": "engine"
+      },
+      {
+        "field": "dates"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-e2e58cbf-2fb2-4bb5-bbf3-b19c0b39fcad",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-routes-into-the-tomorrow-600fb863329cefe9"
+    },
+    "appliedAt": "2026-11-22T14:51:56.139Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "dates"
+      },
+      {
+        "field": "localization"
+      }
+    ]
+  },
+  {
+    "id": "history-756aaec4-2975-4ac3-9113-c48a86b60f2c",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-tavern-of-lust-eae2a7cd9469d06e"
+    },
+    "appliedAt": "2026-11-22T14:57:09.006Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "dates"
+      }
+    ]
+  },
+  {
+    "id": "history-05211001-7a3e-4e2a-8776-f9d95c295da7",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-tavern-of-lust-eae2a7cd9469d06e"
+    },
+    "appliedAt": "2026-11-22T15:00:01.472Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "cover"
+      }
+    ]
+  },
+  {
+    "id": "history-66a67ba9-a656-4fca-8e26-abaf9dc3f042",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-viktor-black-223e45452a39d35f"
+    },
+    "appliedAt": "2026-11-22T15:10:56.524Z",
+    "origin": "editor",
+    "action": "created",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "id"
+      },
+      {
+        "field": "slug"
+      },
+      {
+        "field": "name"
+      },
+      {
+        "field": "country"
+      },
+      {
+        "field": "type"
+      },
+      {
+        "field": "aliases"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-962aec06-0688-4c36-b8d5-5d22d0ec656c",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-viktor-black-223e45452a39d35f"
+    },
+    "appliedAt": "2026-11-22T15:11:55.021Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "country"
+      }
+    ]
+  },
+  {
+    "id": "history-3bff2d31-7f79-48cc-bed9-a878b2d439e0",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-the-dungeons-of-nul-92bcca42cc0902e6"
+    },
+    "appliedAt": "2026-11-22T15:12:58.031Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "developerIds"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-27a65f5e-ad83-494f-bcca-16dbe7b691cf",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-the-dungeons-of-nul-92bcca42cc0902e6"
+    },
+    "appliedAt": "2026-11-22T15:35:04.492Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "engine"
+      },
+      {
+        "field": "localization"
+      }
+    ]
+  },
+  {
+    "id": "history-50e205c7-83fd-41e1-9519-ab45ade3993a",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-the-last-barbarian-81abea4377cc46b4"
+    },
+    "appliedAt": "2026-11-22T15:42:05.251Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "developerIds"
+      },
+      {
+        "field": "releaseStatus"
+      },
+      {
+        "field": "engine"
+      },
+      {
+        "field": "dates"
+      },
+      {
+        "field": "localization"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-64153dee-fe32-48b3-8459-4645fb20a0cc",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-blue-dahlia-games-7c7e89be5be31882"
+    },
+    "appliedAt": "2026-11-22T16:26:54.490Z",
+    "origin": "editor",
+    "action": "created",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "id"
+      },
+      {
+        "field": "slug"
+      },
+      {
+        "field": "name"
+      },
+      {
+        "field": "country"
+      },
+      {
+        "field": "type"
+      },
+      {
+        "field": "aliases"
+      },
+      {
+        "field": "links"
+      },
+      {
+        "field": "avatar"
+      }
+    ]
+  },
+  {
+    "id": "history-d9fef1a2-15d0-40e8-ad5e-37e1fceec052",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-the-silver-lining-8dbc0ae9842322b0"
+    },
+    "appliedAt": "2026-11-22T16:31:51.215Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "developerIds"
+      },
+      {
+        "field": "engine"
+      },
+      {
+        "field": "dates"
+      },
+      {
+        "field": "localization"
+      }
+    ]
+  },
+  {
+    "id": "history-e3395ee9-6a0d-4b9d-8904-5e27179404ef",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "studio-001"
+    },
+    "appliedAt": "2026-11-22T17:02:48.470Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "type"
+      },
+      {
+        "field": "avatar"
+      }
+    ]
+  },
+  {
+    "id": "history-dd1afb21-df7d-4e3e-8d67-e52b61a14753",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-6e13f46e-0219-4e10-b646-7e6c30ddb2d5"
+    },
+    "appliedAt": "2026-11-22T17:03:21.600Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "avatar"
+      }
+    ]
+  },
+  {
+    "id": "history-0e2f5026-5c51-47fe-827c-1145474e0c78",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "studio-001"
+    },
+    "appliedAt": "2026-11-22T17:04:46.478Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "avatar"
+      }
+    ]
+  },
+  {
+    "id": "history-0f63121f-5aa1-4671-b538-0ed1af712680",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-our-red-string-f3ca82a2dc3cdf89"
+    },
+    "appliedAt": "2026-11-22T17:16:49.163Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "developerIds"
+      },
+      {
+        "field": "releaseStatus"
+      },
+      {
+        "field": "engine"
+      },
+      {
+        "field": "dates"
+      },
+      {
+        "field": "localization"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-5cbf4f3b-2710-4305-b6e3-aa2916f1da73",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-eva-kiss-098ef9b8b70b8d88"
+    },
+    "appliedAt": "2026-11-22T17:18:56.820Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "avatar"
+      }
+    ]
+  },
+  {
+    "id": "history-c7519e97-6c60-4491-8066-a11522314ae8",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-wands-and-witches-2dedd44ac029d065"
+    },
+    "appliedAt": "2026-11-22T17:23:10.768Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "developerIds"
+      },
+      {
+        "field": "engine"
+      },
+      {
+        "field": "year"
+      },
+      {
+        "field": "dates"
+      },
+      {
+        "field": "localization"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-2ca5da1a-08f3-4767-83d1-06d9e547bf36",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-great-chicken-studio-edca38b47a7de8c4"
+    },
+    "appliedAt": "2026-11-22T17:24:13.458Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "avatar"
+      }
+    ]
+  },
+  {
+    "id": "history-fe91fe2c-1db4-4530-b3af-0866c99a4d6b",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-alex-horn-ed51045be26a6555"
+    },
+    "appliedAt": "2026-11-22T17:30:36.008Z",
+    "origin": "editor",
+    "action": "created",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "id"
+      },
+      {
+        "field": "slug"
+      },
+      {
+        "field": "name"
+      },
+      {
+        "field": "country"
+      },
+      {
+        "field": "type"
+      },
+      {
+        "field": "aliases"
+      },
+      {
+        "field": "links"
+      },
+      {
+        "field": "avatar"
+      },
+      {
+        "field": "profile"
+      }
+    ]
+  },
+  {
+    "id": "history-ab7dbc5e-8be4-44dd-bb74-2b9c05b672b2",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-yuna-reborn-5ac72d2dbf3e096f"
+    },
+    "appliedAt": "2026-11-22T17:32:07.050Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "developerIds"
+      },
+      {
+        "field": "releaseStatus"
+      },
+      {
+        "field": "engine"
+      },
+      {
+        "field": "dates"
+      },
+      {
+        "field": "cover"
+      },
+      {
+        "field": "localization"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-a55e2add-0ca3-4eda-8ccd-52b16d79f711",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "Voytsik-003"
+    },
+    "appliedAt": "2026-11-22T17:37:21.974Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "links"
+      },
+      {
+        "field": "avatar"
+      }
+    ]
+  },
+  {
+    "id": "history-88590978-44a7-4f27-9d0e-1796de26d645",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-001"
+    },
+    "appliedAt": "2026-11-22T18:54:51.395Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "engine"
+      }
+    ]
+  },
+  {
+    "id": "history-81798350-698a-46bb-9800-9488f7f62eca",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-road-foster-6410a0a841065208"
+    },
+    "appliedAt": "2026-11-22T19:10:47.147Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "avatar"
+      }
+    ]
+  },
+  {
+    "id": "history-47d04146-617c-4a53-879b-2e6425355f70",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-shut-up-and-dance-ed486ae5f9829f55"
+    },
+    "appliedAt": "2026-11-22T19:35:03.345Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "releaseStatus"
+      },
+      {
+        "field": "engine"
+      },
+      {
+        "field": "dates"
+      },
+      {
+        "field": "localization"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-9ef98702-6a94-44c8-af5a-d42043dd09a2",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-boring-games-d08a86651c18efdb"
+    },
+    "appliedAt": "2026-11-22T19:37:46.929Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "links"
+      },
+      {
+        "field": "avatar"
+      }
+    ]
+  },
+  {
+    "id": "history-fd93755c-262b-4be0-bbcb-202174462ca7",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "studio-8dc75abe-9005-4b3d-b30f-8a42611aaad3"
+    },
+    "appliedAt": "2026-11-22T19:47:45.707Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "avatar"
+      }
+    ]
+  },
+  {
+    "id": "history-f8bc3db2-7ae8-4410-adb4-634627ea4aca",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-c7ce2fb0-65bc-417a-b420-453376c7b615"
+    },
+    "appliedAt": "2026-11-22T19:49:37.015Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "developerIds"
+      },
+      {
+        "field": "engine"
+      },
+      {
+        "field": "dates"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-2f62d058-ce5e-404c-91f5-25064fb80395",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "studio-8dc75abe-9005-4b3d-b30f-8a42611aaad3"
+    },
+    "appliedAt": "2026-11-22T19:49:51.397Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "type"
+      }
+    ]
+  },
+  {
+    "id": "history-54d75ab7-0422-4ab0-b89f-86612b14e772",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-sweetdosya-51334e216199ef2d"
+    },
+    "appliedAt": "2026-11-22T20:14:23.588Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "avatar"
+      }
+    ]
+  },
+  {
+    "id": "history-eb816e4b-fa24-41fd-a0be-c1a7110205a3",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-theaesthetik-9abffe252ed57906"
+    },
+    "appliedAt": "2026-11-22T20:19:35.500Z",
+    "origin": "editor",
+    "action": "created",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "id"
+      },
+      {
+        "field": "slug"
+      },
+      {
+        "field": "name"
+      },
+      {
+        "field": "country"
+      },
+      {
+        "field": "type"
+      },
+      {
+        "field": "aliases"
+      },
+      {
+        "field": "links"
+      },
+      {
+        "field": "avatar"
+      },
+      {
+        "field": "profile"
+      }
+    ]
+  },
+  {
+    "id": "history-ffa63f8c-927a-4235-9c6a-67df30743418",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-lewd-massage-027320f782322637"
+    },
+    "appliedAt": "2026-11-22T20:23:20.801Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "developerIds"
+      },
+      {
+        "field": "releaseStatus"
+      },
+      {
+        "field": "engine"
+      },
+      {
+        "field": "dates"
+      },
+      {
+        "field": "localization"
+      }
+    ]
+  },
+  {
+    "id": "history-4a37b7c1-3734-4ba7-8caa-a9b817632c0e",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-theaesthetik-9abffe252ed57906"
+    },
+    "appliedAt": "2026-11-22T20:41:48.961Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "links"
+      },
+      {
+        "field": "profile"
+      }
+    ]
+  },
+  {
+    "id": "history-bbf68fc6-a2db-4e7d-9bb9-0e6bd223468e",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-theaesthetik-9abffe252ed57906"
+    },
+    "appliedAt": "2026-11-22T20:43:00.146Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "profile"
+      }
+    ]
+  },
+  {
+    "id": "history-7275b799-6a97-4b40-ba3b-8f1b611a8b7e",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-parasite-echo-ddebf6ade16924b3"
+    },
+    "appliedAt": "2026-11-22T20:51:32.379Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "developerIds"
+      },
+      {
+        "field": "releaseStatus"
+      },
+      {
+        "field": "engine"
+      },
+      {
+        "field": "dates"
+      },
+      {
+        "field": "localization"
+      }
+    ]
+  },
+  {
+    "id": "history-42b68687-e0e1-412d-abe6-f0cb895cf742",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-the-ark-sci-fi-adult-game-9a04ec974026090e"
+    },
+    "appliedAt": "2026-11-22T20:55:50.183Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "developerIds"
+      },
+      {
+        "field": "releaseStatus"
+      },
+      {
+        "field": "engine"
+      },
+      {
+        "field": "dates"
+      },
+      {
+        "field": "localization"
+      }
+    ]
+  },
+  {
+    "id": "history-5090057c-3419-427d-b8bb-f24912114545",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-the-ark-sci-fi-adult-game-9a04ec974026090e"
+    },
+    "appliedAt": "2026-11-22T20:58:12.426Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-06fb99bb-4378-45c9-8ab9-e2bdcbda3c6a",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-velvets-veil-ea02e8bff1225991"
+    },
+    "appliedAt": "2026-11-22T21:00:05.285Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "developerIds"
+      },
+      {
+        "field": "releaseStatus"
+      },
+      {
+        "field": "engine"
+      },
+      {
+        "field": "dates"
+      },
+      {
+        "field": "localization"
+      }
+    ]
+  },
+  {
+    "id": "history-93ccfdae-8e00-4738-aa49-712ca223d319",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-ecclesia-feriae-42a294f95881816f"
+    },
+    "appliedAt": "2026-11-22T21:04:32.003Z",
+    "origin": "editor",
+    "action": "created",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "id"
+      },
+      {
+        "field": "slug"
+      },
+      {
+        "field": "name"
+      },
+      {
+        "field": "country"
+      },
+      {
+        "field": "type"
+      },
+      {
+        "field": "aliases"
+      },
+      {
+        "field": "links"
+      },
+      {
+        "field": "avatar"
+      },
+      {
+        "field": "profile"
+      }
+    ]
+  },
+  {
+    "id": "history-0c99c62f-c7a3-43e6-95b9-50e8ce29697b",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-ecclesia-feriae-42a294f95881816f"
+    },
+    "appliedAt": "2026-11-22T21:11:56.024Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "aliases"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-83d4aca0-aaf7-475d-95e8-e6711f165ac8",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-st-maria-village-6019b853e56f3191"
+    },
+    "appliedAt": "2026-11-22T21:23:59.269Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "developerIds"
+      },
+      {
+        "field": "releaseStatus"
+      },
+      {
+        "field": "engine"
+      },
+      {
+        "field": "dates"
+      },
+      {
+        "field": "localization"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-e39f1a8a-81ca-4588-8fcd-74fb4b1fcf91",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-the-silver-lining-8dbc0ae9842322b0"
+    },
+    "appliedAt": "2026-11-22T21:33:40.446Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "cover"
+      }
+    ]
+  },
+  {
+    "id": "history-5f1cab82-d8cc-454f-a860-9ff7f6e59051",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-001"
+    },
+    "appliedAt": "2026-11-22T21:37:21.700Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "cover"
+      }
+    ]
+  },
+  {
+    "id": "history-66ca15ec-1acd-4ac8-bf64-6a4c001a11f1",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-routes-into-the-tomorrow-600fb863329cefe9"
+    },
+    "appliedAt": "2026-11-22T21:40:10.869Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "cover"
+      }
+    ]
+  },
+  {
+    "id": "history-61f8c1a9-a0f1-48cf-97cf-a12d36d1f269",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-viktor-black-223e45452a39d35f"
+    },
+    "appliedAt": "2026-11-22T21:43:15.304Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "avatar"
+      }
+    ]
+  },
+  {
+    "id": "history-1d323911-6a2e-4b95-9f25-11d7c3b7beb9",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-gates-motel-c6a1d5d9281da2aa"
+    },
+    "appliedAt": "2026-11-22T21:45:37.714Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "dates"
+      },
+      {
+        "field": "cover"
+      }
+    ]
+  },
+  {
+    "id": "history-6ba24014-20bf-4738-80b2-766e533aee9a",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-wands-and-witches-2dedd44ac029d065"
+    },
+    "appliedAt": "2026-11-22T21:46:42.011Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "cover"
+      }
+    ]
+  },
+  {
+    "id": "history-ac748213-15ea-456c-8c6b-f191bf0fdabd",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-the-dungeons-of-nul-92bcca42cc0902e6"
+    },
+    "appliedAt": "2026-11-22T21:49:58.518Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "dates"
+      },
+      {
+        "field": "cover"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-392a00d3-028d-4cd4-9d33-532416ac05c7",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-darklight-studio-feb104d58f2cbe06"
+    },
+    "appliedAt": "2026-11-23T19:47:57.176Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "links"
+      },
+      {
+        "field": "avatar"
+      }
+    ]
+  },
+  {
+    "id": "history-810984e2-49ac-40b5-89e8-102a9c586c31",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-honhonmaid-8519cfa311ef06e1"
+    },
+    "appliedAt": "2026-11-23T19:49:29.999Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "avatar"
+      }
+    ]
+  },
+  {
+    "id": "history-7dd83b02-450e-4908-a801-2f501f3cde05",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-nd-ferret-studio-b41081e2c696d9da"
+    },
+    "appliedAt": "2026-11-23T19:51:05.976Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "avatar"
+      }
+    ]
+  },
+  {
+    "id": "history-56ca841b-e2ae-4987-987d-fb51a8a438ed",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-angel-smite-the-nazis-3e4511c258dc3ed6"
+    },
+    "appliedAt": "2026-11-23T19:53:06.468Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "developerIds"
+      },
+      {
+        "field": "releaseStatus"
+      },
+      {
+        "field": "dates"
+      }
+    ]
+  },
+  {
+    "id": "history-28276d11-13ef-417e-b28e-310874af708c",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-milk-poison-b25b7bc1175abf8f"
+    },
+    "appliedAt": "2026-11-23T20:04:26.230Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "links"
+      },
+      {
+        "field": "avatar"
+      }
+    ]
+  },
+  {
+    "id": "history-693e165e-6b75-493c-8356-0e21dd91f0f6",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-ikuku-1fdfdd76d3d39c15"
+    },
+    "appliedAt": "2026-11-23T20:06:30.920Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "links"
+      },
+      {
+        "field": "avatar"
+      }
+    ]
+  },
+  {
+    "id": "history-b5bb3f02-61b7-4d47-bd81-3807984e8c00",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-for-ever-melancholia-a4c792d498b1badd"
+    },
+    "appliedAt": "2026-11-23T20:08:58.595Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "releaseStatus"
+      },
+      {
+        "field": "year"
+      },
+      {
+        "field": "dates"
+      },
+      {
+        "field": "localization"
+      }
+    ]
+  },
+  {
+    "id": "history-2dc92e51-a4bd-4d48-90dc-af9d06aa0499",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-lifesigns-576d7de7f319ad8d"
+    },
+    "appliedAt": "2026-11-23T20:10:21.029Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "year"
+      },
+      {
+        "field": "dates"
+      },
+      {
+        "field": "localization"
+      }
+    ]
+  },
+  {
+    "id": "history-68599232-7158-4e48-83ff-8946860f2cd1",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-lifesigns-576d7de7f319ad8d"
+    },
+    "appliedAt": "2026-11-23T20:10:37.133Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "releaseStatus"
+      }
+    ]
+  },
+  {
+    "id": "history-79acb630-aaf4-47ac-8bcc-23c9f9814806",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-phantoms-68a6602cc8feab89"
+    },
+    "appliedAt": "2026-11-23T20:13:01.100Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "releaseStatus"
+      },
+      {
+        "field": "year"
+      },
+      {
+        "field": "dates"
+      },
+      {
+        "field": "localization"
+      }
+    ]
+  },
+  {
+    "id": "history-ec0e53f3-6328-439a-b801-17e62ef8dafb",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-frazunk-69bfca5458f95be4"
+    },
+    "appliedAt": "2026-11-24T18:12:41.797Z",
+    "origin": "editor",
+    "action": "created",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "id"
+      },
+      {
+        "field": "slug"
+      },
+      {
+        "field": "name"
+      },
+      {
+        "field": "country"
+      },
+      {
+        "field": "type"
+      },
+      {
+        "field": "aliases"
+      },
+      {
+        "field": "links"
+      },
+      {
+        "field": "avatar"
+      },
+      {
+        "field": "profile"
+      }
+    ]
+  },
+  {
+    "id": "history-48a8941d-1598-4845-b012-8bf5425f9c77",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-nd-ferret-studio-b41081e2c696d9da"
+    },
+    "appliedAt": "2026-11-25T12:32:22.812Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-4937c48e-515f-40db-b6f1-31cbca62ab44",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-nd-ferret-studio-b41081e2c696d9da"
+    },
+    "appliedAt": "2026-11-25T12:33:00.539Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-368baf4e-f672-4b05-8543-ea7a27008d96",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-nd-ferret-studio-b41081e2c696d9da"
+    },
+    "appliedAt": "2026-11-25T12:33:40.747Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "country"
+      }
+    ]
+  },
+  {
+    "id": "history-dbaa6ef3-611c-4485-931d-32c2e258849d",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-6e13f46e-0219-4e10-b646-7e6c30ddb2d5"
+    },
+    "appliedAt": "2026-11-25T13:01:45.006Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-a9228b50-a707-4ceb-bd28-2fbf4d93fe16",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-ludvig-5e0bccae0e3104a8"
+    },
+    "appliedAt": "2026-11-25T13:12:07.865Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "links"
+      },
+      {
+        "field": "avatar"
+      }
+    ]
+  },
+  {
+    "id": "history-63686127-3fd5-44e9-a023-f2350cc1da17",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-animal-wish-d6f71fece5e514bf"
+    },
+    "appliedAt": "2026-11-25T15:18:25.720Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "localization"
+      }
+    ]
+  },
+  {
+    "id": "history-08f2837e-1dae-4f9b-83d6-bf74ebbe10d7",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-call-of-beyond-team-8b68683f5eaf2845"
+    },
+    "appliedAt": "2026-11-25T15:23:53.166Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "links"
+      },
+      {
+        "field": "avatar"
+      }
+    ]
+  },
+  {
+    "id": "history-d13642db-d809-4477-8660-79fcd57a0c1b",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-desktop-companion-alt-girl-1753fe7a3fb36f59"
+    },
+    "appliedAt": "2026-11-25T15:25:24.895Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "localization"
+      }
+    ]
+  },
+  {
+    "id": "history-d7245e2e-2155-4120-ae3c-ff6b5425f213",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-spacepine-development-215048ab57960974"
+    },
+    "appliedAt": "2026-11-25T15:28:15.082Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "links"
+      },
+      {
+        "field": "avatar"
+      }
+    ]
+  },
+  {
+    "id": "history-6cb0b5c3-72f4-442e-aa9f-bc44b273a8b1",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-spacepine-development-215048ab57960974"
+    },
+    "appliedAt": "2026-11-25T15:29:15.684Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-2472c316-accd-48f9-b295-dbe6db35b1ff",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-desktop-companion-alt-girl-1753fe7a3fb36f59"
+    },
+    "appliedAt": "2026-11-25T15:58:23.510Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "year"
+      },
+      {
+        "field": "dates"
+      }
+    ]
+  },
+  {
+    "id": "history-a258507d-42ac-40db-aab6-a82905fd5d97",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-lustful-beauties-forbidden-pleasures-03a50720370b30e3"
+    },
+    "appliedAt": "2026-11-25T16:03:54.996Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "year"
+      },
+      {
+        "field": "dates"
+      },
+      {
+        "field": "localization"
+      }
+    ]
+  },
+  {
+    "id": "history-af6afc08-5661-4972-bcbb-08d2cdeae01d",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-for-ever-melancholia-a4c792d498b1badd"
+    },
+    "appliedAt": "2026-11-25T16:07:50.897Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "releaseStatus"
+      },
+      {
+        "field": "year"
+      },
+      {
+        "field": "dates"
+      },
+      {
+        "field": "localization"
+      }
+    ]
+  },
+  {
+    "id": "history-c80e43ba-25f7-413a-9f03-6e9cb7a61d59",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-mrstarraccoon-e2f1141ebd41af24"
+    },
+    "appliedAt": "2026-11-25T16:09:07.961Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "avatar"
+      }
+    ]
+  },
+  {
+    "id": "history-b69c2bde-a7ad-4524-8154-95e038dff432",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-angel-smite-the-nazis-3e4511c258dc3ed6"
+    },
+    "appliedAt": "2026-11-25T16:09:41.180Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "localization"
+      }
+    ]
+  },
+  {
+    "id": "history-71c55bcc-074f-4d85-b497-b1e9cefb64f1",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-milk-poison-b25b7bc1175abf8f"
+    },
+    "appliedAt": "2026-11-25T16:26:53.790Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "links"
+      },
+      {
+        "field": "avatar"
+      }
+    ]
+  },
+  {
+    "id": "history-4ddf1803-88d7-4d1d-af8d-d539eceb96f9",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-milk-poison-b25b7bc1175abf8f"
+    },
+    "appliedAt": "2026-11-25T16:29:58.025Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-81064d38-f029-4555-80ac-8a044d24b2fe",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-new-life-with-aunt-5ebc4be95dd35fa3"
+    },
+    "appliedAt": "2026-11-25T19:32:29.528Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "cover"
+      }
+    ]
+  },
+  {
+    "id": "history-3a39030a-4e73-4453-8ede-0273941d02ea",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-the-last-barbarian-rebirth-f591746094c76992"
+    },
+    "appliedAt": "2026-11-26T20:20:02.556Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "engine"
+      },
+      {
+        "field": "localization"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-c7105f91-7e8b-47e7-b193-b1496f101f69",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-soergamestudio-f8d2a9184c4de64d"
+    },
+    "appliedAt": "2026-11-26T20:25:40.896Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "links"
+      },
+      {
+        "field": "avatar"
+      }
+    ]
+  },
+  {
+    "id": "history-cde3ba4e-6436-46c5-b39f-b77950f5425d",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-virtual-girlfriend-25dbb009421347d3"
+    },
+    "appliedAt": "2026-11-26T20:26:55.632Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "year"
+      },
+      {
+        "field": "dates"
+      },
+      {
+        "field": "localization"
+      }
+    ]
+  },
+  {
+    "id": "history-f9ba8a8f-d0b3-40a8-9db1-ebdb0d42cf7c",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-002"
+    },
+    "appliedAt": "2026-11-26T20:28:51.787Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "title"
+      },
+      {
+        "field": "originalTitle"
+      },
+      {
+        "field": "developerIds"
+      },
+      {
+        "field": "releaseStatus"
+      },
+      {
+        "field": "year"
+      },
+      {
+        "field": "dates"
+      },
+      {
+        "field": "genres"
+      },
+      {
+        "field": "localization"
+      },
+      {
+        "field": "links"
+      }
+    ]
+  },
+  {
+    "id": "history-627a5186-83fd-4d01-a5a7-6d9f7cfc4fde",
+    "proposalId": null,
+    "subject": {
+      "kind": "game",
+      "id": "game-002"
+    },
+    "appliedAt": "2026-11-26T20:29:07.235Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "originalTitle"
+      }
+    ]
+  },
+  {
+    "id": "history-61cd7f91-713b-4332-8c59-6d8fe0d830d4",
+    "proposalId": null,
+    "subject": {
+      "kind": "developer",
+      "id": "dev-soergamestudio-f8d2a9184c4de64d"
+    },
+    "appliedAt": "2026-11-26T20:30:11.916Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "aliases"
+      }
+    ]
+  },
+  {
+    "id": "history-6db21a7d-532f-4327-8725-6f026a4c4a0c",
+    "proposalId": "steam-localization:game-hentai-archer-be658618ab9256b9:ru",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-archer-be658618ab9256b9"
+    },
+    "appliedAt": "2026-11-27T12:14:53.158Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "localization.ru"
+      }
+    ]
+  },
+  {
+    "id": "history-89054484-dd31-48db-8a80-e2fc8cace68a",
+    "proposalId": "steam-localization:game-hentai-barmaid-b028b0b5b4089f62:ru",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-barmaid-b028b0b5b4089f62"
+    },
+    "appliedAt": "2026-11-27T16:11:16.537Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "localization.ru"
+      }
+    ]
+  },
+  {
+    "id": "history-018209c5-b027-41f5-899c-7629ddec2da0",
+    "proposalId": "steam-localization:game-hentai-cowgirl-a7906a61e6d0484c:ru",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-cowgirl-a7906a61e6d0484c"
+    },
+    "appliedAt": "2026-11-27T16:12:30.320Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "localization.ru"
+      }
+    ]
+  },
+  {
+    "id": "history-b4690764-d98a-47e0-a0ee-9c3be66a5686",
+    "proposalId": "steam-localization:game-hentai-pop-star-966435f5d1dc4ec3:ru",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-pop-star-966435f5d1dc4ec3"
+    },
+    "appliedAt": "2026-11-27T16:12:33.942Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "localization.ru"
+      }
+    ]
+  },
+  {
+    "id": "history-d523fad6-9e35-434e-a181-4fd4b86447b9",
+    "proposalId": "steam-localization:game-hentai-shinobi-d1fdf8c9a37d3166:ru",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-shinobi-d1fdf8c9a37d3166"
+    },
+    "appliedAt": "2026-11-27T16:12:35.683Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "localization.ru"
+      }
+    ]
+  },
+  {
+    "id": "history-227f9c0c-fc23-4633-87a2-39b9be3f02bd",
+    "proposalId": "steam-localization:game-hentai-spacegirl-ab8f443e0722b3d1:ru",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-spacegirl-ab8f443e0722b3d1"
+    },
+    "appliedAt": "2026-11-27T16:12:41.037Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "localization.ru"
+      }
+    ]
+  },
+  {
+    "id": "history-7f815bc9-53db-488d-85b5-5a487e428019",
+    "proposalId": "steam-localization:game-isekai-hero-86790cccaa1fcc71:ru",
+    "subject": {
+      "kind": "game",
+      "id": "game-isekai-hero-86790cccaa1fcc71"
+    },
+    "appliedAt": "2026-11-27T16:12:53.581Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "localization.ru"
+      }
+    ]
+  },
+  {
+    "id": "history-d1932e4d-f1e5-466b-a43c-efe7b0a030cf",
+    "proposalId": "steam-localization:game-sister-wish-cf8a45a619236197:ru",
+    "subject": {
+      "kind": "game",
+      "id": "game-sister-wish-cf8a45a619236197"
+    },
+    "appliedAt": "2026-11-27T16:12:58.007Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "localization.ru"
+      }
+    ]
+  },
+  {
+    "id": "history-a5c83756-c935-45d7-bfa9-ffbd4d98718e",
+    "proposalId": "steam-localization:game-yokais-wish-aa58e89fd4b20a52:ru",
+    "subject": {
+      "kind": "game",
+      "id": "game-yokais-wish-aa58e89fd4b20a52"
+    },
+    "appliedAt": "2026-11-27T16:13:13.631Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "localization.ru"
+      }
+    ]
+  },
+  {
+    "id": "history-4ab18a1f-ebe2-4fc3-a2db-c4860224c4f9",
+    "proposalId": "steam-localization:game-milf-city-8b0d57aff86f0893:ru",
+    "subject": {
+      "kind": "game",
+      "id": "game-milf-city-8b0d57aff86f0893"
+    },
+    "appliedAt": "2026-11-27T16:13:33.702Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "localization.ru"
+      }
+    ]
+  },
+  {
+    "id": "history-12251535-5890-4892-ab14-e83fba2d76ba",
+    "proposalId": "steam-localization:game-milf-hunter-50663ac809db3081:ru",
+    "subject": {
+      "kind": "game",
+      "id": "game-milf-hunter-50663ac809db3081"
+    },
+    "appliedAt": "2026-11-27T16:13:39.026Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "localization.ru"
+      }
+    ]
+  },
+  {
+    "id": "history-bd4e8a31-70b4-4449-93aa-bc99a36d0fc1",
+    "proposalId": "steam-localization:game-office-love-affair-c8a163e28d8ae2ca:ru",
+    "subject": {
+      "kind": "game",
+      "id": "game-office-love-affair-c8a163e28d8ae2ca"
+    },
+    "appliedAt": "2026-11-27T16:13:50.617Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "localization.ru"
+      }
+    ]
+  },
+  {
+    "id": "history-fc459bc8-8f71-41cc-9511-2c1b60356427",
+    "proposalId": "steam-localization:game-sand-story-1f4eb384413c81dc:ru",
+    "subject": {
+      "kind": "game",
+      "id": "game-sand-story-1f4eb384413c81dc"
+    },
+    "appliedAt": "2026-11-27T16:14:07.666Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "localization.ru"
+      }
+    ]
+  },
+  {
+    "id": "history-802a7c7a-1bc6-40d0-a1a2-2ba8e9bfb279",
+    "proposalId": "steam-release:game-hentai-archer-be658618ab9256b9",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-archer-be658618ab9256b9"
+    },
+    "appliedAt": "2026-11-27T16:14:31.933Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "year"
+      },
+      {
+        "field": "dates.releaseMilestone"
+      }
+    ]
+  },
+  {
+    "id": "history-361ed3d3-9d66-40ba-9f08-ee67c5160463",
+    "proposalId": "steam-release:game-hentai-spacegirl-ab8f443e0722b3d1",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-spacegirl-ab8f443e0722b3d1"
+    },
+    "appliedAt": "2026-11-27T16:15:09.575Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "year"
+      },
+      {
+        "field": "dates.releaseMilestone"
+      }
+    ]
+  },
+  {
+    "id": "history-2ce05ea1-e4b9-40e8-b3a0-5b4f53ee308c",
+    "proposalId": "steam-release:game-hentai-pop-star-966435f5d1dc4ec3",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-pop-star-966435f5d1dc4ec3"
+    },
+    "appliedAt": "2026-11-27T16:15:15.424Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "year"
+      },
+      {
+        "field": "dates.releaseMilestone"
+      }
+    ]
+  },
+  {
+    "id": "history-dbbfe501-a191-43d1-81c5-be1cdd03b42b",
+    "proposalId": "steam-release:game-hentai-barmaid-b028b0b5b4089f62",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-barmaid-b028b0b5b4089f62"
+    },
+    "appliedAt": "2026-11-27T16:15:19.247Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "year"
+      },
+      {
+        "field": "dates.releaseMilestone"
+      }
+    ]
+  },
+  {
+    "id": "history-55e6dab6-113c-4113-a8a3-cc8f3612d6b6",
+    "proposalId": "steam-release:game-hentai-cowgirl-a7906a61e6d0484c",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-cowgirl-a7906a61e6d0484c"
+    },
+    "appliedAt": "2026-11-27T16:15:23.071Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "year"
+      },
+      {
+        "field": "dates.releaseMilestone"
+      }
+    ]
+  },
+  {
+    "id": "history-186fcfe3-e96c-48b9-8727-28f2c7505999",
+    "proposalId": "steam-release:game-hentai-shinobi-d1fdf8c9a37d3166",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-shinobi-d1fdf8c9a37d3166"
+    },
+    "appliedAt": "2026-11-27T16:15:27.614Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "year"
+      },
+      {
+        "field": "dates.releaseMilestone"
+      }
+    ]
+  },
+  {
+    "id": "history-7bef22a1-ab4a-468e-9232-897dd0819837",
+    "proposalId": "steam-release:game-isekai-hero-86790cccaa1fcc71",
+    "subject": {
+      "kind": "game",
+      "id": "game-isekai-hero-86790cccaa1fcc71"
+    },
+    "appliedAt": "2026-11-27T16:15:30.992Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "year"
+      },
+      {
+        "field": "dates.releaseMilestone"
+      }
+    ]
+  },
+  {
+    "id": "history-8c4d4431-67cf-4f83-bd36-8af4fa69c0e5",
+    "proposalId": "steam-release:game-sister-wish-cf8a45a619236197",
+    "subject": {
+      "kind": "game",
+      "id": "game-sister-wish-cf8a45a619236197"
+    },
+    "appliedAt": "2026-11-27T16:15:34.267Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "year"
+      },
+      {
+        "field": "dates.releaseMilestone"
+      }
+    ]
+  },
+  {
+    "id": "history-26ba02b2-96f2-439d-820c-a07f8b4429b4",
+    "proposalId": "steam-release:game-yokais-wish-aa58e89fd4b20a52",
+    "subject": {
+      "kind": "game",
+      "id": "game-yokais-wish-aa58e89fd4b20a52"
+    },
+    "appliedAt": "2026-11-27T16:15:38.214Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "year"
+      },
+      {
+        "field": "dates.releaseMilestone"
+      }
+    ]
+  },
+  {
+    "id": "history-d5f4ee93-5911-49bb-836e-6eaa7ce80652",
+    "proposalId": "steam-release:game-animal-wish-d6f71fece5e514bf",
+    "subject": {
+      "kind": "game",
+      "id": "game-animal-wish-d6f71fece5e514bf"
+    },
+    "appliedAt": "2026-11-27T16:15:41.346Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "year"
+      },
+      {
+        "field": "dates.releaseMilestone"
+      }
+    ]
+  },
+  {
+    "id": "history-608653f6-1164-4b57-993b-34ad75eaa1a2",
+    "proposalId": "steam-release:game-milf-hunter-50663ac809db3081",
+    "subject": {
+      "kind": "game",
+      "id": "game-milf-hunter-50663ac809db3081"
+    },
+    "appliedAt": "2026-11-27T16:15:44.571Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "year"
+      },
+      {
+        "field": "dates.releaseMilestone"
+      }
+    ]
+  },
+  {
+    "id": "history-190b119a-fe5f-4dbd-9ffb-b493608453c9",
+    "proposalId": "steam-release:game-milf-city-8b0d57aff86f0893",
+    "subject": {
+      "kind": "game",
+      "id": "game-milf-city-8b0d57aff86f0893"
+    },
+    "appliedAt": "2026-11-27T16:15:48.688Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "year"
+      },
+      {
+        "field": "dates.releaseMilestone"
+      }
+    ]
+  },
+  {
+    "id": "history-e76493c0-f20b-4f19-8d1f-d3705cc0a888",
+    "proposalId": "steam-release:game-office-love-affair-c8a163e28d8ae2ca",
+    "subject": {
+      "kind": "game",
+      "id": "game-office-love-affair-c8a163e28d8ae2ca"
+    },
+    "appliedAt": "2026-11-27T16:15:52.856Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "year"
+      },
+      {
+        "field": "dates.releaseMilestone"
+      }
+    ]
+  },
+  {
+    "id": "history-33507574-1361-4dae-a706-b4bfead8d581",
+    "proposalId": "steam-release:game-sand-story-1f4eb384413c81dc",
+    "subject": {
+      "kind": "game",
+      "id": "game-sand-story-1f4eb384413c81dc"
+    },
+    "appliedAt": "2026-11-27T16:16:00.327Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "releaseStatus"
+      },
+      {
+        "field": "year"
+      },
+      {
+        "field": "dates.releaseMilestone"
+      }
+    ]
+  },
+  {
+    "id": "history-a615ea26-cfa9-42b8-9b7e-0df316dac191",
+    "proposalId": "steam-release:game-lifesigns-576d7de7f319ad8d",
+    "subject": {
+      "kind": "game",
+      "id": "game-lifesigns-576d7de7f319ad8d"
+    },
+    "appliedAt": "2026-11-27T16:16:16.249Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "dates.releaseMilestone"
+      }
+    ]
+  },
+  {
+    "id": "history-931ded9d-a8f4-45e4-ac2f-417f2b11e52f",
+    "proposalId": "steam-release:game-raid-496c17c2efdb8f93",
+    "subject": {
+      "kind": "game",
+      "id": "game-raid-496c17c2efdb8f93"
+    },
+    "appliedAt": "2026-11-27T16:16:22.763Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "releaseStatus"
+      },
+      {
+        "field": "year"
+      },
+      {
+        "field": "dates.releaseMilestone"
+      }
+    ]
+  },
+  {
+    "id": "history-47161a00-71eb-49bd-84ce-a1ab806a1628",
+    "proposalId": "steam-release:game-the-knight-of-the-crimson-tower-064bd31ef2b74d07",
+    "subject": {
+      "kind": "game",
+      "id": "game-the-knight-of-the-crimson-tower-064bd31ef2b74d07"
+    },
+    "appliedAt": "2026-11-27T16:16:27.949Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "releaseStatus"
+      },
+      {
+        "field": "year"
+      },
+      {
+        "field": "dates.releaseMilestone"
+      }
+    ]
+  },
+  {
+    "id": "history-66cd689d-c6d3-41ca-a923-28cec8996c9a",
+    "proposalId": "steam-release:game-hentai-angel-smite-the-nazis-3e4511c258dc3ed6",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-angel-smite-the-nazis-3e4511c258dc3ed6"
+    },
+    "appliedAt": "2026-11-27T16:16:32.338Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "year"
+      },
+      {
+        "field": "dates.releaseMilestone"
+      }
+    ]
+  },
+  {
+    "id": "history-d6eb733b-e8f4-4c4f-ace9-6671945fc9b6",
+    "proposalId": "steam-release:game-hentai-secrets-82a396856e8a0e0d",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-secrets-82a396856e8a0e0d"
+    },
+    "appliedAt": "2026-11-27T16:16:36.204Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "releaseStatus"
+      },
+      {
+        "field": "year"
+      },
+      {
+        "field": "dates.releaseMilestone"
+      }
+    ]
+  },
+  {
+    "id": "history-5dc2efe6-e897-4d36-8c12-32444a4daf62",
+    "proposalId": "steam-release:game-hentai-nazi-girl-c18157d3e2746c65",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-nazi-girl-c18157d3e2746c65"
+    },
+    "appliedAt": "2026-11-27T16:16:40.286Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "releaseStatus"
+      },
+      {
+        "field": "year"
+      },
+      {
+        "field": "dates.releaseMilestone"
+      }
+    ]
+  },
+  {
+    "id": "history-d0c7de89-c046-4967-8660-acf793161db8",
+    "proposalId": "steam-release:game-lewd-massage-027320f782322637",
+    "subject": {
+      "kind": "game",
+      "id": "game-lewd-massage-027320f782322637"
+    },
+    "appliedAt": "2026-11-27T16:16:44.259Z",
+    "origin": "editor",
+    "action": "updated",
+    "fieldsOnly": true,
+    "changes": [
+      {
+        "field": "releaseStatus"
+      },
+      {
+        "field": "year"
+      },
+      {
+        "field": "dates.releaseMilestone"
+      }
+    ]
+  },
+  {
+    "id": "history-8b04fb05-b255-4dac-84d7-f4977f8ef5bd",
+    "proposalId": "steam-region:game-desktop-companion-alt-girl-1753fe7a3fb36f59",
+    "subject": {
+      "kind": "game",
+      "id": "game-desktop-companion-alt-girl-1753fe7a3fb36f59"
+    },
+    "appliedAt": "2026-12-05T21:45:26.996Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/4977520/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-aaf3fecd3b538c40b92493d9",
+            "accessModel": "purchase",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "available"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-2a56fbbc-03ed-4c11-aa51-4b14b5dada0e",
+    "proposalId": "steam-region:game-hentai-archer-be658618ab9256b9",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-archer-be658618ab9256b9"
+    },
+    "appliedAt": "2026-12-05T21:45:30.083Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/4220540/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-4c9c6062bef0fe4832f3823e",
+            "accessModel": "purchase",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "available"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-ab1a0490-b968-4e87-af53-d82de20b3a95",
+    "proposalId": "steam-region:game-hentai-barmaid-b028b0b5b4089f62",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-barmaid-b028b0b5b4089f62"
+    },
+    "appliedAt": "2026-12-05T21:45:34.368Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/4188460/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-fc352b7888fb954a586d614b",
+            "accessModel": "purchase",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "available"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-cccef9b2-420b-4a3e-8111-4c99ce6f4474",
+    "proposalId": "steam-region:game-hentai-cowgirl-a7906a61e6d0484c",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-cowgirl-a7906a61e6d0484c"
+    },
+    "appliedAt": "2026-12-05T21:45:36.285Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/4188100/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-bd11529799a691dfe4652f62",
+            "accessModel": "purchase",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "available"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-9d36d1a8-26b4-4870-b0f5-797d82c76967",
+    "proposalId": "steam-region:game-hentai-pop-star-966435f5d1dc4ec3",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-pop-star-966435f5d1dc4ec3"
+    },
+    "appliedAt": "2026-12-05T21:45:38.036Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/4219490/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-83cb3454c9f675e40e40d653",
+            "accessModel": "purchase",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "available"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-e14bafd2-63e5-45b0-b6fe-ff935757b90e",
+    "proposalId": "steam-region:game-hentai-shinobi-d1fdf8c9a37d3166",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-shinobi-d1fdf8c9a37d3166"
+    },
+    "appliedAt": "2026-12-05T21:45:39.712Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/4186830/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-95374ac76f45599fab3e7873",
+            "accessModel": "purchase",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "available"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-c9b29b82-c5ee-4d82-b951-0678450308dc",
+    "proposalId": "steam-region:game-hentai-spacegirl-ab8f443e0722b3d1",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-spacegirl-ab8f443e0722b3d1"
+    },
+    "appliedAt": "2026-12-05T21:45:41.418Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/4220470/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-bd9ddbdd79183002e6659ca7",
+            "accessModel": "purchase",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "available"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-073d7eb4-f252-4591-8e16-bc66b368024d",
+    "proposalId": "steam-region:game-isekai-hero-86790cccaa1fcc71",
+    "subject": {
+      "kind": "game",
+      "id": "game-isekai-hero-86790cccaa1fcc71"
+    },
+    "appliedAt": "2026-12-05T21:45:43.130Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/2587950/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-adbae84be9e05c95e57ca131",
+            "accessModel": "purchase",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "available"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-814a5dde-40e2-4eee-9c17-610f10429437",
+    "proposalId": "steam-region:game-lustful-beauties-forbidden-pleasures-03a50720370b30e3",
+    "subject": {
+      "kind": "game",
+      "id": "game-lustful-beauties-forbidden-pleasures-03a50720370b30e3"
+    },
+    "appliedAt": "2026-12-05T21:45:45.012Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/4596020/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-777113af56b1644c6830f852",
+            "accessModel": "purchase",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "available"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-b21171c2-56e2-495d-b30d-cb15549d634e",
+    "proposalId": "steam-region:game-sister-wish-cf8a45a619236197",
+    "subject": {
+      "kind": "game",
+      "id": "game-sister-wish-cf8a45a619236197"
+    },
+    "appliedAt": "2026-12-05T21:45:46.597Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/2251510/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-04374c8c63043146e39b47f2",
+            "accessModel": "purchase",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "available"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-38467c5f-0a8d-42f6-aeb8-2966cfff8d70",
+    "proposalId": "steam-region:game-the-last-barbarian-rebirth-f591746094c76992",
+    "subject": {
+      "kind": "game",
+      "id": "game-the-last-barbarian-rebirth-f591746094c76992"
+    },
+    "appliedAt": "2026-12-05T21:45:48.274Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/1602920/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-6d9a5cde-d49c-47ed-b472-15e774988fee",
+            "accessModel": "unknown",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "not_collected"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-31690866-c5e9-4092-be4d-87316e7a21af",
+    "proposalId": "steam-region:game-virtual-girlfriend-25dbb009421347d3",
+    "subject": {
+      "kind": "game",
+      "id": "game-virtual-girlfriend-25dbb009421347d3"
+    },
+    "appliedAt": "2026-12-05T21:45:50.088Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/3710450/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-aff809196d4dd4284269c7db",
+            "accessModel": "unknown",
+            "regions": {
+              "ru": {
+                "access": "unavailable",
+                "purchase": "unavailable"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-3de5dd3a-8bfd-4725-8c8e-4dcb171a3d0d",
+    "proposalId": "steam-region:game-yokais-wish-aa58e89fd4b20a52",
+    "subject": {
+      "kind": "game",
+      "id": "game-yokais-wish-aa58e89fd4b20a52"
+    },
+    "appliedAt": "2026-12-05T21:45:51.702Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/2151700/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-05419e12627eac196455df07",
+            "accessModel": "purchase",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "available"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-527dbab3-8a53-42a0-9468-7a7aa38acbbe",
+    "proposalId": "steam-region:game-001",
+    "subject": {
+      "kind": "game",
+      "id": "game-001"
+    },
+    "appliedAt": "2026-12-05T21:45:53.397Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/4546480/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "game-001-itch",
+            "accessModel": "unknown",
+            "regions": {
+              "ru": {
+                "access": "unavailable",
+                "purchase": "unavailable"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-a1a9d7e1-8246-4eb9-b5e1-ae6cda747dec",
+    "proposalId": "steam-region:game-animal-wish-d6f71fece5e514bf",
+    "subject": {
+      "kind": "game",
+      "id": "game-animal-wish-d6f71fece5e514bf"
+    },
+    "appliedAt": "2026-12-05T21:45:55.278Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/2056970/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-38416ebfd643874f9b2b7d57",
+            "accessModel": "purchase",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "available"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-d65c092a-4b09-4b99-b2d5-246ed4d57ec8",
+    "proposalId": "steam-region:game-c7ce2fb0-65bc-417a-b420-453376c7b615",
+    "subject": {
+      "kind": "game",
+      "id": "game-c7ce2fb0-65bc-417a-b420-453376c7b615"
+    },
+    "appliedAt": "2026-12-05T21:45:56.840Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/5200360/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-0db73ad6-c313-4cdf-9c3c-37b445c36853",
+            "accessModel": "unknown",
+            "regions": {
+              "ru": {
+                "access": "unavailable",
+                "purchase": "unavailable"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-cdcb0603-ffb4-4443-b9a3-2dd400431187",
+    "proposalId": "steam-region:game-for-ever-melancholia-a4c792d498b1badd",
+    "subject": {
+      "kind": "game",
+      "id": "game-for-ever-melancholia-a4c792d498b1badd"
+    },
+    "appliedAt": "2026-12-05T21:45:58.447Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/2812800/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-99141cababaf33b4050bfe14",
+            "accessModel": "purchase",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "available"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-cad5dbc4-71db-482e-8c22-e30dce9d8e31",
+    "proposalId": "steam-region:game-hentai-angel-smite-the-nazis-3e4511c258dc3ed6",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-angel-smite-the-nazis-3e4511c258dc3ed6"
+    },
+    "appliedAt": "2026-12-05T21:46:00.007Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/2380590/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-76014f192817aaa57c206da3",
+            "accessModel": "purchase",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "available"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-4dd62e2e-86de-4e2e-af13-fe144647cb81",
+    "proposalId": "steam-region:game-hentai-nazi-girl-c18157d3e2746c65",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-nazi-girl-c18157d3e2746c65"
+    },
+    "appliedAt": "2026-12-05T21:46:01.514Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/2084520/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-bf8935317a956445bc5dc2f4",
+            "accessModel": "purchase",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "available"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-1a68d64f-9d6c-47b1-95fe-bf6b7267d6e2",
+    "proposalId": "steam-region:game-hentai-secrets-82a396856e8a0e0d",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-secrets-82a396856e8a0e0d"
+    },
+    "appliedAt": "2026-12-05T21:46:03.243Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/2301040/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-7cff4d386fc82682fc879b47",
+            "accessModel": "purchase",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "available"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-9944d3c0-8c03-4af7-a9d7-2cbd531ba240",
+    "proposalId": "steam-region:game-lewd-massage-027320f782322637",
+    "subject": {
+      "kind": "game",
+      "id": "game-lewd-massage-027320f782322637"
+    },
+    "appliedAt": "2026-12-05T21:46:04.787Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/4373950/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-6ff5f8ea7edb291cc4faf9e4",
+            "accessModel": "purchase",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "available"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-0adbca5b-db8e-4df5-b54e-694453f733da",
+    "proposalId": "steam-region:game-lifesigns-576d7de7f319ad8d",
+    "subject": {
+      "kind": "game",
+      "id": "game-lifesigns-576d7de7f319ad8d"
+    },
+    "appliedAt": "2026-12-05T21:46:06.749Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/1383620/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-67944c94ad231194766c18e1",
+            "accessModel": "purchase",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "available"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-e13cf5ad-072f-44c5-9c33-15b688b0f181",
+    "proposalId": "steam-region:game-milf-city-8b0d57aff86f0893",
+    "subject": {
+      "kind": "game",
+      "id": "game-milf-city-8b0d57aff86f0893"
+    },
+    "appliedAt": "2026-12-05T21:46:08.426Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/1706820/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-2710108661765ce3466e64c8",
+            "accessModel": "purchase",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "available"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-298a55ac-22f9-4fd9-ba21-68eef43f50ca",
+    "proposalId": "steam-region:game-milf-hunter-50663ac809db3081",
+    "subject": {
+      "kind": "game",
+      "id": "game-milf-hunter-50663ac809db3081"
+    },
+    "appliedAt": "2026-12-05T21:46:10.171Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/1854970/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-ab9ecbcaa244c2916c99e9c1",
+            "accessModel": "purchase",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "available"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-9dd36fc2-db98-4d6a-ac86-c4b9a567087e",
+    "proposalId": "steam-region:game-office-love-affair-c8a163e28d8ae2ca",
+    "subject": {
+      "kind": "game",
+      "id": "game-office-love-affair-c8a163e28d8ae2ca"
+    },
+    "appliedAt": "2026-12-05T21:46:11.803Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/1597430/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-0c015263220757bfa632f172",
+            "accessModel": "purchase",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "available"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-5ac22eaa-2027-494c-8fa5-6d290fc6b4ab",
+    "proposalId": "steam-region:game-parasite-echo-ddebf6ade16924b3",
+    "subject": {
+      "kind": "game",
+      "id": "game-parasite-echo-ddebf6ade16924b3"
+    },
+    "appliedAt": "2026-12-05T21:46:13.379Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/3645530/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-0bf5fd1187fd349e6b0addd4",
+            "accessModel": "unknown",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "not_collected"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-a2b1f705-2f37-4e71-8586-6c2bd3737b77",
+    "proposalId": "steam-region:game-phantoms-68a6602cc8feab89",
+    "subject": {
+      "kind": "game",
+      "id": "game-phantoms-68a6602cc8feab89"
+    },
+    "appliedAt": "2026-12-05T21:46:15.060Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/3393580/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-39b74118458255a1c55dbcae",
+            "accessModel": "purchase",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "available"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-51a5c72d-d64b-43ba-9938-b541a0b2c6ce",
+    "proposalId": "steam-region:game-raid-496c17c2efdb8f93",
+    "subject": {
+      "kind": "game",
+      "id": "game-raid-496c17c2efdb8f93"
+    },
+    "appliedAt": "2026-12-05T21:46:16.598Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/1239470/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-a88c4d26d9eef3bd049a801f",
+            "accessModel": "purchase",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "available"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-3728d6dc-96c2-4227-a156-ca5dfaf691d1",
+    "proposalId": "steam-region:game-sand-story-1f4eb384413c81dc",
+    "subject": {
+      "kind": "game",
+      "id": "game-sand-story-1f4eb384413c81dc"
+    },
+    "appliedAt": "2026-12-05T21:46:18.742Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/1749420/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-4bde7dcdba7b9ef101287d24",
+            "accessModel": "purchase",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "available"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-1cc70d2f-5fda-4366-a46c-19730b2fbd25",
+    "proposalId": "steam-region:game-st-maria-village-6019b853e56f3191",
+    "subject": {
+      "kind": "game",
+      "id": "game-st-maria-village-6019b853e56f3191"
+    },
+    "appliedAt": "2026-12-05T21:46:20.426Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/2900860/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-f7cc1e4d7f4f5cc2ba9cf47b",
+            "accessModel": "unknown",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "not_collected"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-a33ba59f-69e6-4c9c-b46c-8f6fc9d3b8a9",
+    "proposalId": "steam-region:game-the-ark-sci-fi-adult-game-9a04ec974026090e",
+    "subject": {
+      "kind": "game",
+      "id": "game-the-ark-sci-fi-adult-game-9a04ec974026090e"
+    },
+    "appliedAt": "2026-12-05T21:46:22.075Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/2940250/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-7e4ab8907a99b2bff3a74a47",
+            "accessModel": "purchase",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "available"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-974a8256-15d0-4c9a-9694-4d7d6b2d4c93",
+    "proposalId": "steam-region:game-the-knight-of-the-crimson-tower-064bd31ef2b74d07",
+    "subject": {
+      "kind": "game",
+      "id": "game-the-knight-of-the-crimson-tower-064bd31ef2b74d07"
+    },
+    "appliedAt": "2026-12-05T21:46:23.677Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/1187190/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-1c51327c4971a06260c1aced",
+            "accessModel": "purchase",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "available"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-e60bb52c-ecf6-4d48-adaa-440dca640f12",
+    "proposalId": "steam-region:game-velvets-veil-ea02e8bff1225991",
+    "subject": {
+      "kind": "game",
+      "id": "game-velvets-veil-ea02e8bff1225991"
+    },
+    "appliedAt": "2026-12-05T21:46:25.581Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/3350440/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-3358982a39c366a412b75144",
+            "accessModel": "purchase",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "available"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-784baab8-fd1d-4ff5-ab68-498c7c2d6d1a",
+    "proposalId": "steam-cover:game-002",
+    "subject": {
+      "kind": "game",
+      "id": "game-002"
+    },
+    "appliedAt": "2026-12-06T13:32:10.165Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/3333940/",
+    "changes": [
+      {
+        "field": "cover",
+        "before": null,
+        "after": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3333940/079ac3dcafcf5be4c52d532d3ca6220a05d6b646/library_600x900_2x.jpg?t=1740172451"
+      }
+    ]
+  },
+  {
+    "id": "history-6d62a2cb-c8b0-43c1-86f4-6a768786acc0",
+    "proposalId": "steam-cover:game-our-red-string-f3ca82a2dc3cdf89",
+    "subject": {
+      "kind": "game",
+      "id": "game-our-red-string-f3ca82a2dc3cdf89"
+    },
+    "appliedAt": "2026-12-06T13:32:14.306Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/3669040/",
+    "changes": [
+      {
+        "field": "cover",
+        "before": null,
+        "after": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3669040/d2259bd7560f390080d0b66fc881fbeeb817c7ea/library_600x900_2x.jpg?t=1785122012"
+      }
+    ]
+  },
+  {
+    "id": "history-b285ef4e-8532-47a3-bc7d-b0eeabb532c4",
+    "proposalId": "steam-cover:game-shut-up-and-dance-ed486ae5f9829f55",
+    "subject": {
+      "kind": "game",
+      "id": "game-shut-up-and-dance-ed486ae5f9829f55"
+    },
+    "appliedAt": "2026-12-06T13:32:18.567Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/2218930/",
+    "changes": [
+      {
+        "field": "cover",
+        "before": null,
+        "after": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2218930/library_600x900.jpg?t=1792156398"
+      }
+    ]
+  },
+  {
+    "id": "history-fa8b501b-71c7-4721-8ad1-47ec11d12429",
+    "proposalId": "steam-region:game-002",
+    "subject": {
+      "kind": "game",
+      "id": "game-002"
+    },
+    "appliedAt": "2026-12-06T13:32:21.152Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/3333940/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-75bcf690-27ce-46a6-9568-8d5e0ecd8b1b",
+            "accessModel": "unknown",
+            "regions": {
+              "ru": {
+                "access": "unavailable",
+                "purchase": "unavailable"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-18ade941-d4a7-4e7a-b6e2-30fe3aaedc10",
+    "proposalId": "steam-region:game-our-red-string-f3ca82a2dc3cdf89",
+    "subject": {
+      "kind": "game",
+      "id": "game-our-red-string-f3ca82a2dc3cdf89"
+    },
+    "appliedAt": "2026-12-06T13:32:23.136Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/3669040/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-afa3f605-b5bb-4a81-862a-e848be7eb74a",
+            "accessModel": "unknown",
+            "regions": {
+              "ru": {
+                "access": "unavailable",
+                "purchase": "unavailable"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-b06830d4-08cc-4af4-9ebe-7972a957c362",
+    "proposalId": "steam-region:game-shut-up-and-dance-ed486ae5f9829f55",
+    "subject": {
+      "kind": "game",
+      "id": "game-shut-up-and-dance-ed486ae5f9829f55"
+    },
+    "appliedAt": "2026-12-06T13:32:28.578Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/2218930/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-9b2079f2a3758f422a748608",
+            "accessModel": "purchase",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "available"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-b5fc2df9-69d6-42f0-af57-ea30b8eb05db",
+    "proposalId": "catalog:0eee5129-a0aa-4fb2-918c-a5699566b529",
+    "subject": {
+      "kind": "game",
+      "id": "game-yuna-reborn-5ac72d2dbf3e096f"
+    },
+    "appliedAt": "2026-12-06T14:27:50.592Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-0f3d6b60-0386-44ed-9392-00f88b23cc12",
+            "language": "en",
+            "text": "YUNA is a third-person RPG action shooter set in a world that has collapsed under the weight of a deadly virus - a catastrophe that threw humanity centuries back in its development. Those who survived must adapt and rebuild on the ruins of a forgotten civilization, using strange new technologies that blur the lines between biology and machinery.",
+            "observedOn": "2026-12-06"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-73a2a456-5992-4e30-b0f4-c8791fafc1ff",
+    "proposalId": "catalog:2452c035-215a-43be-be89-30ea69cf2938",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-nd-ferret-studio-b41081e2c696d9da"
+    },
+    "appliedAt": "2026-12-06T16:33:41.569Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-a1c7d81e-2c83-4655-9a10-57f9f5897400",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://itch.io/profile/ndferretstudio",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-486ab306-038c-4b50-a6a7-1a68a5bbc625",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/NDFerretStudio",
+            "roles": [
+              "distribution",
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-987871e6-7c74-4902-973d-a1673ce1efc5",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/mdj99HFPbn",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-ea361754-84fc-4ffd-b861-2a619b11a1c2",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/NDFerretStudio",
+            "roles": [],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-a1c7d81e-2c83-4655-9a10-57f9f5897400",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://itch.io/profile/ndferretstudio",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-486ab306-038c-4b50-a6a7-1a68a5bbc625",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/NDFerretStudio",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-987871e6-7c74-4902-973d-a1673ce1efc5",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/mdj99HFPbn",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-ea361754-84fc-4ffd-b861-2a619b11a1c2",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/NDFerretStudio",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-62332bd2-d818-44d3-bad7-58781cc23496",
+            "platform": "f95zone",
+            "label": "F95Zone",
+            "url": "https://f95zone.to/members/nd-ferret-studio.2210729/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-6d9bb274-b7e6-4432-a5c7-64bc5e3d15ea",
+    "proposalId": "catalog:c617df72-9daf-424a-b437-a7f35d2525f2",
+    "subject": {
+      "kind": "game",
+      "id": "game-bd99ae9d-a3ed-4b9e-8914-e5950d84d4cd"
+    },
+    "appliedAt": "2026-12-06T16:34:01.487Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-486ab306-038c-4b50-a6a7-1a68a5bbc625",
+            "language": "en",
+            "text": "Everyone is used to the fact, that Izuku Midoriya is a typical “true hero” that would do a lot for peace and safety of others. But what if the story had turned out to be completely different from the very start? In the reality, where there wouldn’t be a hero №1, that gifted him his powers, but a cold, unscrupulous man, that counts on the fact that the main hero can’t simply deny him… What if we had seen a completely different Izuku – not so “ideal” and “pure”, but, at the same time, not a complete bastard that forgot what it means to be a human.",
+            "observedOn": "2026-12-06"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-e49e00bb-3ad0-489c-a9ad-1ac3f90854ea",
+    "proposalId": "catalog:fb4ecdb8-73cd-4b41-919e-4cf948215020",
+    "subject": {
+      "kind": "game",
+      "id": "game-glimpses-of-the-past-619fc079d297087f"
+    },
+    "appliedAt": "2026-12-06T17:08:36.608Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "cover",
+        "before": null,
+        "after": "/covers/Glimpses of the Past.png"
+      },
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-409362ee-3c4a-4175-b8a6-361aaac5dca5",
+            "platform": "discord",
+            "roles": [
+              "community"
+            ],
+            "label": "Discord",
+            "url": "https://discord.com/invite/DEYye9u",
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-409362ee-3c4a-4175-b8a6-361aaac5dca5",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/DEYye9u",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-db86aa6e-7203-4b3f-b6b5-db46b466362a",
+            "platform": "f95zone",
+            "label": "F95Zone",
+            "url": "https://f95zone.to/threads/glimpses-of-the-past-v0-4-0-mrstarraccoon.39395/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-33c52568-3198-4a14-a9c7-7e8f4ea311c4",
+            "language": "en",
+            "text": "This story will take you to the world of a lonely guy, who is trying to find himself.\nHe had very difficult childhood, the failure followed him everywhere. Now he is selfconfident grownup. But his old fucked up memories are following him.\nYou will have to make a decisions for him to conduct his future and change his past.",
+            "observedOn": "2026-12-06"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-c99eb983-b967-4152-b773-5ab2ed950c34",
+    "proposalId": "catalog:5bbc209a-6729-4946-8622-b0d34f909e3d",
+    "subject": {
+      "kind": "game",
+      "id": "game-glimpses-of-the-past-619fc079d297087f"
+    },
+    "appliedAt": "2026-12-06T17:12:26.549Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "engine",
+        "before": null,
+        "after": "Ren'Py"
+      },
+      {
+        "field": "dates.lastActivity",
+        "after": {
+          "date": "2021-08-25",
+          "kind": "game_update"
+        }
+      },
+      {
+        "field": "localization.uk",
+        "before": "not_collected",
+        "after": "unavailable"
+      },
+      {
+        "field": "localization.ru",
+        "before": "not_collected",
+        "after": "available"
+      }
+    ]
+  },
+  {
+    "id": "history-3f5c9083-4bf7-4a01-9ac2-6f0f4ab3229e",
+    "proposalId": "catalog:a66589e4-f461-4dea-8526-14307a3c95ac",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-mrstarraccoon-e2f1141ebd41af24"
+    },
+    "appliedAt": "2026-12-06T17:16:10.740Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "country",
+        "before": "Не встановлено",
+        "after": "Україна"
+      },
+      {
+        "field": "type",
+        "before": "unknown",
+        "after": "person"
+      },
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-33c52568-3198-4a14-a9c7-7e8f4ea311c4",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/MrStarRaccoon",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-f4127c74-c71d-4763-b47c-31239e5c50f1",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/raccon_star",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-33c52568-3198-4a14-a9c7-7e8f4ea311c4",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/MrStarRaccoon",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-f4127c74-c71d-4763-b47c-31239e5c50f1",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/raccon_star",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-0e048547-843c-46d9-930a-f505f40defda",
+            "platform": "f95zone",
+            "label": "F95Zone",
+            "url": "https://f95zone.to/members/mrstarraccoon.1716464/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-4f72535b-8c8d-41d0-ac5d-91641cfe5a2a",
+            "platform": "other",
+            "label": "Buy Me a Coffee",
+            "url": "https://buymeacoffee.com/mrstarraccoon",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-32c27fa2-3fc6-4450-8193-13c936725cf7",
+            "platform": "subscribestar",
+            "label": "SubscribeStar",
+            "url": "https://subscribestar.adult/MrStarRaccoon",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-3b26e63c-8871-4c6a-a076-986f4d43a306",
+    "proposalId": "catalog:290a8970-e519-4242-aa4c-c0f96b21e9e7",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-secrets-82a396856e8a0e0d"
+    },
+    "appliedAt": "2026-12-06T18:46:57.922Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "engine",
+        "after": null
+      },
+      {
+        "field": "localization.uk",
+        "before": "not_collected",
+        "after": "unavailable"
+      },
+      {
+        "field": "localization.ru",
+        "before": "not_collected",
+        "after": "unavailable"
+      }
+    ]
+  },
+  {
+    "id": "history-87c6ab55-d8cd-44cd-97ef-395183787285",
+    "proposalId": "catalog:c994f1fd-8b61-4e81-9f09-bc7bd30e608e",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-ikuku-1fdfdd76d3d39c15"
+    },
+    "appliedAt": "2026-12-06T20:36:30.773Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-625d426c-5216-4382-92a6-abd5a9ef4346",
+            "platform": "website",
+            "label": "Офіційний сайт",
+            "url": "https://ikuku.vision/",
+            "roles": [
+              "official"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-625d426c-5216-4382-92a6-abd5a9ef4346",
+            "platform": "website",
+            "label": "Офіційний сайт",
+            "url": "https://ikuku.vision/",
+            "roles": [
+              "official"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-38ec3a85-cb00-4506-9e24-c883523a66de",
+            "platform": "other",
+            "label": "VK",
+            "url": "https://vk.ru/b.ikuku",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-bce2191e-2b96-4dac-b7d7-d2cfe42d03b5",
+            "platform": "other",
+            "label": "VK Група",
+            "url": "https://vk.ru/beautyikuku",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-6714b998-b1cd-4d89-a0eb-caadd819c29c",
+    "proposalId": "catalog:4b36e37d-8b04-4395-aef7-2147b646e176",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-ikuku-1fdfdd76d3d39c15"
+    },
+    "appliedAt": "2026-12-06T20:48:43.377Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "type",
+        "before": "unknown",
+        "after": "person"
+      },
+      {
+        "field": "aliases",
+        "before": [],
+        "after": [
+          {
+            "name": "Krasavitsa Ikoekoe",
+            "platform": "vk",
+            "sourceUrl": "https://vk.ru/b.ikuku"
+          },
+          {
+            "name": "Красавіца Ікуку",
+            "platform": "vk",
+            "sourceUrl": "https://vk.ru/beautyikuku"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-066ab303-e0fb-4b23-b21c-c79ce467a4cf",
+    "proposalId": "catalog:018c5496-595a-4544-9d49-544d4f53d281",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-viktor-black-223e45452a39d35f"
+    },
+    "appliedAt": "2026-12-06T21:01:34.911Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "type",
+        "before": "unknown",
+        "after": "person"
+      },
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-2e13591c-2e33-49e2-8331-fbaa1afe3ab2",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/search/?developer=Viktor%20Black",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-e0c1d0bf-a34c-445f-9147-24bc7f63d77d",
+            "platform": "website",
+            "label": "Офіційний сайт",
+            "url": "https://viktor.black/",
+            "roles": [
+              "official"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-40b637e2-d595-48a5-8d09-c42f3b86e462",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/VBPRODEV",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-37292fab-0d1b-47b7-a3df-1d2f3d9b3362",
+            "platform": "subscribestar",
+            "label": "SubscribeStar",
+            "url": "https://subscribestar.adult/viktorblack",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-4fb79845-1951-4f04-a9a8-483ac49cb6f1",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/ViktorBarbarian",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-b04c016c-4fe7-4cb5-bad6-091186e5bce9",
+            "platform": "youtube",
+            "label": "YouTube",
+            "url": "https://www.youtube.com/c/ViktorBlack",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-2e13591c-2e33-49e2-8331-fbaa1afe3ab2",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/search/?developer=Viktor%20Black",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-e0c1d0bf-a34c-445f-9147-24bc7f63d77d",
+            "platform": "website",
+            "label": "Офіційний сайт",
+            "url": "https://viktor.black/",
+            "roles": [
+              "official"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-40b637e2-d595-48a5-8d09-c42f3b86e462",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/VBPRODEV",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-37292fab-0d1b-47b7-a3df-1d2f3d9b3362",
+            "platform": "subscribestar",
+            "label": "SubscribeStar",
+            "url": "https://subscribestar.adult/viktorblack",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-4fb79845-1951-4f04-a9a8-483ac49cb6f1",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/ViktorBarbarian",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-b04c016c-4fe7-4cb5-bad6-091186e5bce9",
+            "platform": "youtube",
+            "label": "YouTube",
+            "url": "https://www.youtube.com/c/ViktorBlack",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-e86cc175-1d39-4daf-b644-c03f808fe8d4",
+    "proposalId": "catalog:003ae9e6-3308-41b5-b06c-e450cc67a617",
+    "subject": {
+      "kind": "game",
+      "id": "game-the-last-barbarian-81abea4377cc46b4"
+    },
+    "appliedAt": "2026-12-06T21:06:48.763Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "cover",
+        "before": null,
+        "after": "/covers/The Last Barbarian.jpg"
+      }
+    ]
+  },
+  {
+    "id": "history-b4116663-da41-4a2d-af20-fb888c602ae3",
+    "proposalId": "catalog:35255a66-b45e-453d-8816-b3d95c14767b",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-viktor-black-223e45452a39d35f"
+    },
+    "appliedAt": "2026-12-06T21:09:40.037Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-2e13591c-2e33-49e2-8331-fbaa1afe3ab2",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/search/?developer=Viktor%20Black",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-e0c1d0bf-a34c-445f-9147-24bc7f63d77d",
+            "platform": "website",
+            "label": "Офіційний сайт",
+            "url": "https://viktor.black/",
+            "roles": [
+              "official"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-40b637e2-d595-48a5-8d09-c42f3b86e462",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/VBPRODEV",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-37292fab-0d1b-47b7-a3df-1d2f3d9b3362",
+            "platform": "subscribestar",
+            "label": "SubscribeStar",
+            "url": "https://subscribestar.adult/viktorblack",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-4fb79845-1951-4f04-a9a8-483ac49cb6f1",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/ViktorBarbarian",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-b04c016c-4fe7-4cb5-bad6-091186e5bce9",
+            "platform": "youtube",
+            "label": "YouTube",
+            "url": "https://www.youtube.com/c/ViktorBlack",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-2e13591c-2e33-49e2-8331-fbaa1afe3ab2",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/search/?developer=Viktor%20Black",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-e0c1d0bf-a34c-445f-9147-24bc7f63d77d",
+            "platform": "website",
+            "label": "Офіційний сайт",
+            "url": "https://viktor.black/",
+            "roles": [
+              "official"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-40b637e2-d595-48a5-8d09-c42f3b86e462",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/VBPRODEV",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-37292fab-0d1b-47b7-a3df-1d2f3d9b3362",
+            "platform": "subscribestar",
+            "label": "SubscribeStar",
+            "url": "https://subscribestar.adult/viktorblack",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-4fb79845-1951-4f04-a9a8-483ac49cb6f1",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/ViktorBarbarian",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-b04c016c-4fe7-4cb5-bad6-091186e5bce9",
+            "platform": "youtube",
+            "label": "YouTube",
+            "url": "https://www.youtube.com/c/ViktorBlack",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-164ee89f-a0f4-45a8-a2c9-53a7e92748aa",
+            "platform": "f95zone",
+            "label": "F95Zone",
+            "url": "https://f95zone.to/members/viktor-black.684288/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-40b637e2-d595-48a5-8d09-c42f3b86e462",
+            "language": "en",
+            "text": "Hello Everyone! I'm Viktor Black, creator of The Last Barbarian.",
+            "observedOn": "2026-12-06"
+          },
+          {
+            "linkId": "link-164ee89f-a0f4-45a8-a2c9-53a7e92748aa",
+            "language": "en",
+            "text": "Developer of The Last Barbarian game",
+            "observedOn": "2026-12-06"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-04122dd4-9ef0-41d2-adfa-01154222bfdb",
+    "proposalId": "catalog:d4437125-0f59-415a-b922-5d1d6e793d72",
+    "subject": {
+      "kind": "game",
+      "id": "game-the-last-barbarian-rebirth-f591746094c76992"
+    },
+    "appliedAt": "2026-12-06T21:15:34.432Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-6d9a5cde-d49c-47ed-b472-15e774988fee",
+            "platform": "steam",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/1602920/The_Last_Barbarian/",
+            "public": true
+          },
+          {
+            "id": "link-a70b2546-fd38-41be-96b4-988363c63a3d",
+            "platform": "patreon",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/thelastbarbarian",
+            "public": true
+          },
+          {
+            "id": "link-fe262762-712c-4c7a-8f34-e344cb318391",
+            "platform": "discord",
+            "roles": [
+              "community"
+            ],
+            "label": "Discord",
+            "url": "https://discord.com/invite/fdHGEyA",
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-6d9a5cde-d49c-47ed-b472-15e774988fee",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/1602920/The_Last_Barbarian/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-a70b2546-fd38-41be-96b4-988363c63a3d",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/thelastbarbarian",
+            "roles": [
+              "distribution",
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-fe262762-712c-4c7a-8f34-e344cb318391",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/fdHGEyA",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-a345dc9f-b336-45e2-be34-473bde096d31",
+            "platform": "f95zone",
+            "label": "F95Zone",
+            "url": "https://f95zone.to/threads/the-last-barbarian-v0-9-39-viktor-black.14637/",
+            "roles": [
+              "distribution",
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-a70b2546-fd38-41be-96b4-988363c63a3d",
+            "language": "en",
+            "text": "The Last Barbarian is a massive, open-world Fantasy Adventure game set in the original world of N'ul-realm. Full of many of the fantasy tropes you’re familiar with, it has hack-and-slash action, riddles,, magic, treasure and plenty of quests - along with all kinds of kink!",
+            "observedOn": "2026-12-06"
+          },
+          {
+            "linkId": "link-a345dc9f-b336-45e2-be34-473bde096d31",
+            "language": "en",
+            "text": "\"The Last Barbarian\" — is a third-person action role-playing game. You are encouraged by the game to proceed with caution, learn from past mistakes, or find alternate areas to explore.\n“The Last Barbarian” takes place in a fantasy N'ul-realm, plunged into darkness and debauchery after the arrival of the ancient Goddess of Flesh. She gives everyone what they want most. But she distorts all desires and so the whole world is plunged into perversion and violence. Everything around is nourished by sexual energy.\nThe protagonist of the game woke up in the dungeon after the battle with the orcs in her village. She is the last barbarian from a tribe of local Amazons. They never submitted to anyone and valued only their freedom and love. But now she is driven by a thirst for revenge and a desire to revive her tribe.",
+            "observedOn": "2026-12-06"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-83ade688-5d3f-4f5d-bf31-d9b7245fb71d",
+    "proposalId": "catalog:052a7bd8-cae3-4ea8-a72f-7df1f7770f0c",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-meowgical-games-ff821124bfd610f5"
+    },
+    "appliedAt": "2026-12-06T22:53:24.092Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "country",
+        "before": "Не встановлено",
+        "after": "Україна"
+      },
+      {
+        "field": "links",
+        "before": [],
+        "after": [
+          {
+            "id": "link-58338436-070c-416d-8b66-55dbf8a893ae",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/MeowgicalGames",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-a3195a92-e593-45a2-9129-f9724998b9c2",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/curator/41161771",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-119fe73f-7fb2-4c14-99fc-99f7fa79bff9",
+            "platform": "other",
+            "label": "Facebook",
+            "url": "https://www.facebook.com/MeowgicalGames",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-89f03f0d-e6ab-4275-82a7-8a037676756a",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/mgwDaqaCWT",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "avatar",
+        "after": "https://i.postimg.cc/kgyyCQfx/Meowgical-Games.png"
+      },
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-58338436-070c-416d-8b66-55dbf8a893ae",
+            "language": "en",
+            "text": "Indie duo crafting Charming Blood, a dark romance visual novel about vampires and the things we hunger for 🩸",
+            "observedOn": "2026-12-06"
+          },
+          {
+            "linkId": "link-119fe73f-7fb2-4c14-99fc-99f7fa79bff9",
+            "language": "en",
+            "text": "MEOWGICAL GAMES: love, comedy, dating and excitement. Do you ready to start?",
+            "observedOn": "2026-12-06"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-aa7273cd-7688-40c2-a23f-91b4b0a020ed",
+    "proposalId": "catalog:3f856b21-58df-441e-97cf-37ceec858a08",
+    "subject": {
+      "kind": "game",
+      "id": "game-call-of-beyond-14de4fe8ff0f6956"
+    },
+    "appliedAt": "2026-12-06T23:20:07.145Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "engine",
+        "before": null,
+        "after": "Unreal Engine"
+      },
+      {
+        "field": "dates.lastActivity",
+        "after": {
+          "date": "2025-11-05",
+          "kind": "game_update",
+          "sourceUrl": "https://call-of-beyond-team.itch.io/call-of-beyond-08"
+        }
+      },
+      {
+        "field": "localization.uk",
+        "before": "not_collected",
+        "after": "unavailable"
+      },
+      {
+        "field": "localization.ru",
+        "before": "not_collected",
+        "after": "unavailable"
+      },
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-167065bc-4b64-4d78-bdc2-39f6e548603d",
+            "platform": "itch",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Itch",
+            "url": "https://call-of-beyond-team.itch.io/call-of-beyond-07",
+            "public": true
+          },
+          {
+            "id": "link-a7e7ed24-0125-4437-8613-c786fb7f310c",
+            "platform": "patreon",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/callofbeyond",
+            "public": true
+          },
+          {
+            "id": "link-fde70fe0-9cb8-4d70-8e10-255d72a3d531",
+            "platform": "discord",
+            "roles": [
+              "community"
+            ],
+            "label": "Discord",
+            "url": "https://discord.com/invite/sxnhHaTmAc",
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-167065bc-4b64-4d78-bdc2-39f6e548603d",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://call-of-beyond-team.itch.io/call-of-beyond-07",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-a7e7ed24-0125-4437-8613-c786fb7f310c",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/callofbeyond",
+            "roles": [
+              "distribution",
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-fde70fe0-9cb8-4d70-8e10-255d72a3d531",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/sxnhHaTmAc",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-a7e7ed24-0125-4437-8613-c786fb7f310c",
+            "language": "en",
+            "text": "\"Call of Beyond\" is an upcoming free third-person RPG that immerses you in a dark fantasy world where your wits and keen sense of danger will be keys to your survival.\n\nAs you embark on your journey, you will confront trials that will strip away your humanity, molding you into something altogether new.\n\nIn this immersive adventure, you play as a young acolyte of the All-Mother - a female-only religious order dedicated to uncovering the secrets of a mysterious newly-created area of the world called Ghost Frontier. Your research mission will take you to places where humans dare not tread, and where strange and terrifying creatures roam.\n\nIn \"Call of Beyond,\" you will have to use all your wits and survival skills to stay alive and thrive in this dangerous world. You will encounter a vast array of creatures, both familiar and bizarre, and navigate a landscape that is both beautiful and treacherous. As you progress, you will also have the opportunity to engage in fully animated erotic scenes, adding an extra layer of excitement to your journey.\n\n-Expansive simulated ecosystem, including bizarre flora and fauna that engage in an unending battle for survival and scarce resources.\n\n-During the day, explore the ever-sinister Ghost Frontier, scavenge for materials, craft weapons, and uncover new secrets. As night falls, find shelter, set up traps, and hide or defend yourself from the horrors that lurk in the darkness.\n\n-Unravel dark truths of the Ghost Frontier and humanity itself with the help of beings from beyond that will accompany you.\n\n-On your journey's path you will encounter a diverse cast of characters, each with their own story to tell. \n\n-As the nights go by, the lines between reality and nightmarish fantasies begin to blur. Will you be brave enough to follow the Call of Beyond?",
+            "observedOn": "2026-12-06"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-5515b030-b71c-470c-8c40-277b199ddc68",
+    "proposalId": "catalog:1c55d889-48ce-4a6d-8bee-7d05db74fbdd",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-orest-kwitka-c2d350afb7839cae"
+    },
+    "appliedAt": "2026-12-06T23:31:48.429Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "name",
+        "after": "Orest Kwitka"
+      },
+      {
+        "field": "country",
+        "after": "Україна"
+      },
+      {
+        "field": "type",
+        "after": "person"
+      },
+      {
+        "field": "aliases",
+        "after": []
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-5cf916e1-8df8-4981-bfcb-b5131f887f93",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/users/1104700524684656720",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "avatar",
+        "after": "https://i.postimg.cc/Z5XtpvGn/Orest-Kwitka.png"
+      },
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-5cf916e1-8df8-4981-bfcb-b5131f887f93",
+            "language": "en",
+            "text": "Programmer & artist.",
+            "observedOn": "2026-12-06"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-b29553c3-d709-470c-a3bf-24090460d74f",
+    "proposalId": "catalog:51563060-2350-4bf2-bbfd-8f908c444629",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-sirene-facadf166294530b"
+    },
+    "appliedAt": "2026-12-06T23:33:02.318Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "name",
+        "after": "Sirene"
+      },
+      {
+        "field": "country",
+        "after": "Україна"
+      },
+      {
+        "field": "type",
+        "after": "person"
+      },
+      {
+        "field": "aliases",
+        "after": []
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-89ba1fb3-9ae0-4cf2-9672-115aad9ee9b1",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/users/965304059793899550",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "avatar",
+        "after": "https://i.postimg.cc/j5K14HZj/Sirene.png"
+      }
+    ]
+  },
+  {
+    "id": "history-9958c32f-2f18-4414-bf30-35f60435e127",
+    "proposalId": "catalog:7c146d0f-201b-4a3b-b47a-d16dfd545c46",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-call-of-beyond-team-8b68683f5eaf2845"
+    },
+    "appliedAt": "2026-12-06T23:39:45.811Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "country",
+        "before": "Не встановлено",
+        "after": "Україна"
+      },
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-7fc4b6d7-016a-4fc4-be57-2a165748d247",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://call-of-beyond-team.itch.io/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-7fc4b6d7-016a-4fc4-be57-2a165748d247",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://call-of-beyond-team.itch.io/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-54bf4369-6e58-4bac-bab7-cd3a9bd73868",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.gg/sxnhHaTmAc",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-7fc4b6d7-016a-4fc4-be57-2a165748d247",
+            "language": "en",
+            "text": "Small group of artists & coders making NSFW games about monsters and battle-nuns.",
+            "observedOn": "2026-12-06"
+          },
+          {
+            "linkId": "link-54bf4369-6e58-4bac-bab7-cd3a9bd73868",
+            "language": "en",
+            "text": "We are a small Ukrainian game development studio with just two core team members who are also close friends. As digital artists in the game industry, we decided to develop our own projects in 2018. Call of Beyond is our first passion project that we began developing in 2022. I handled the coding while my friend had a knack for animations, making it a blast to work on the project.\n\n\nHowever, on February 24th, 2022, war broke out and Russians invaded our country. Missiles started falling on our city, which halted the development of the project somewhat. Despite days without electricity, copious amounts of anxiety, and an unbelievable amount of hate from neighboring Russians for our identity, language, and culture, we continued working on the project, sometimes in the dark. We refused to allow them to stomp on our dreams, as that would mean they had won. We couldn't allow that.\n\nIn 2023, when the massive missile attacks somewhat subsided, the blackouts were no more, and major damage to electrical generation facilities in our city was fixed, we pushed hard with the project. We aimed to deliver the tightest, most optimized, and smoothest running adult project out there. On May 5th, 2023, we published version 0.1, and the rest is history. \n\nWe continue our work despite everything, and we appreciate your attention to our project. \n\nCheers!",
+            "observedOn": "2026-12-06"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-4d08c34c-9953-44a2-ad01-cce28764f751",
+    "proposalId": "catalog:41337018-d687-49e5-b1ed-a879ef55e3ee",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-alex-horn-ed51045be26a6555"
+    },
+    "appliedAt": "2026-12-06T23:49:06.680Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-0f3d6b60-0386-44ed-9392-00f88b23cc12",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/AlexHorner",
+            "roles": [],
+            "public": true
+          },
+          {
+            "id": "link-ae0dcfbc-fbe1-4555-a235-f2efc1a099bb",
+            "platform": "f95zone",
+            "label": "F95Zone",
+            "url": "https://f95zone.to/members/alex_horn.3450305/",
+            "roles": [],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-0f3d6b60-0386-44ed-9392-00f88b23cc12",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/AlexHorner",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-ae0dcfbc-fbe1-4555-a235-f2efc1a099bb",
+            "platform": "f95zone",
+            "label": "F95Zone",
+            "url": "https://f95zone.to/members/alex_horn.3450305/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-2affd785-6953-487e-b699-5ae22c98889e",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/users/807671269482168330",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-41b87265-c185-4138-86b3-5673f25abc2e",
+    "proposalId": "catalog:0027da00-5994-4f1f-abd1-39ba4be7df67",
+    "subject": {
+      "kind": "game",
+      "id": "game-call-of-beyond-14de4fe8ff0f6956"
+    },
+    "appliedAt": "2026-12-06T23:56:21.708Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-167065bc-4b64-4d78-bdc2-39f6e548603d",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://call-of-beyond-team.itch.io/call-of-beyond-07",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-a7e7ed24-0125-4437-8613-c786fb7f310c",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/callofbeyond",
+            "roles": [
+              "distribution",
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-fde70fe0-9cb8-4d70-8e10-255d72a3d531",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/sxnhHaTmAc",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-167065bc-4b64-4d78-bdc2-39f6e548603d",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://call-of-beyond-team.itch.io/call-of-beyond-07",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-a7e7ed24-0125-4437-8613-c786fb7f310c",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/callofbeyond",
+            "roles": [
+              "distribution",
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-fde70fe0-9cb8-4d70-8e10-255d72a3d531",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/sxnhHaTmAc",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-c911fd62-da4a-4ab7-9d46-8fd5fcc4261e",
+            "platform": "other",
+            "label": "IMDB",
+            "url": "http://imdb.com/title/tt39778389",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  }
+]

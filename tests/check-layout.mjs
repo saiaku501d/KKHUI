@@ -25,7 +25,7 @@ test('page retains existing resources, participation, and evidence', () => {
  assert.match(code, /<WarningStatements mode="details" rating=\{rating\} \/>/);
  assert.doesNotMatch(code, /GameWarnings|game\.warnings/);
  assert.match(code, /<PageToolbar kind="game" id=\{game\.id\}/);
- assert.match(code, /<DescriptionTabs subject="game" catalog=\{catalogDescription\} steam=\{steamDescription\}/);
+ assert.match(code, /<DescriptionTabs subject="game" limit="anchor" catalog=\{catalogDescription\} steam=\{steamDescription\}/);
  assert.doesNotMatch(code, /Регіональна доступність/);
 });
 test('short and full warning modes point at the same details', () => {

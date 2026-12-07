@@ -33,12 +33,6 @@ const typeLabels: Record<string, string> = {
       {typeof gameCount === 'number' && <span class="game-count">Ігор: {gameCount}</span>}
     </span>
   </a>
-  {import.meta.env.DEV && (
-    <a class="edit-mini" href={`http://127.0.0.1:4311/developer-editor?id=${encodeURIComponent(developer.id)}`}
-      target="_blank" rel="noopener noreferrer"
-      title={`Редагувати ${developer.name} в локальній панелі`}
-      aria-label={`Редагувати ${developer.name}`}>✎</a>
-  )}
 </div>
 
 <style>
@@ -50,7 +44,5 @@ const typeLabels: Record<string, string> = {
   .developer-name{font-size:.9rem;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .developer-details,.developer-context,.game-count{display:block;color:#a8b6cb;font-size:.75rem;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .developer-context{color:#cfdbf0}
-  .edit-mini{position:absolute;right:10px;top:10px;border:1px solid #495e83;border-radius:5px;color:#d7e4fb;text-decoration:none;font-size:.85rem;display:grid;place-items:center;width:25px;height:25px;background:#30415b}
-  .edit-mini:hover{background:#45628b}
   @media(prefers-reduced-motion:reduce){.developer-card{transition:none}}
 </style>

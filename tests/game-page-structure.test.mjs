@@ -14,7 +14,7 @@ test('technical row keeps the record date and edit action without breadcrumbs', 
   const toolbar = read('src/components/PageToolbar.astro');
   assert.match(page, /<PageToolbar kind="game" id=\{game\.id\}/);
   assert.match(toolbar, /<CatalogUpdated\b/);
-  assert.match(toolbar, /<LocalEditLink kind=\{kind\}/);
+  assert.match(toolbar, /data-history-open/);
   assert.doesNotMatch(page, /breadcrumbs|poster-actions|record-date|hero-developers/);
   assert.doesNotMatch(info, /ukPoints|б\./);
 });
@@ -76,15 +76,19 @@ test('edit history: toolbar button opens a compact side panel; each applied edit
   const developerPage = read('src/pages/developers/[slug].astro');
   const editPage = read('src/pages/edits/[id].astro');
   const queue = read('src/lib/local-review-queue.mjs');
-  assert.match(toolbar, /historyCount > 0 &&[\s\S]*data-history-open[\s\S]*aria-controls="edit-history"/);
+  // One button, always shown: it opens the history, where the local editors are (dev server only).
+  assert.match(toolbar, /<button[^>]*data-history-open aria-controls="edit-history"/);
+  assert.doesNotMatch(toolbar, /LocalEditLink|historyCount > 0 &&\s*\(/);
+  assert.match(drawer, /import\.meta\.env\.DEV && \([\s\S]*Створити правку[\s\S]*Додати твердження/);
+  assert.doesNotMatch(read('src/components/GameCard.astro') + read('src/components/DeveloperCard.astro'), /edit-mini|4311/);
   assert.match(drawer, /<dialog class="history-drawer" id="edit-history"/);
   assert.match(drawer, /showModal\(\)/);
   assert.match(drawer, /location\.hash === '#edit-history'/);
   assert.doesNotMatch(drawer, /formatHistoryValue|<details/);
   for (const [source, kind] of [[page, 'game'], [developerPage, 'developer']]) {
     assert.match(source, new RegExp(`historyRows\\('${kind}', \\w+\\.id, localReviewQueue\\(\\)\\)`));
-    assert.match(source, /historyCount=\{history\.length\}/);
-    assert.match(source, /<EditHistory rows=\{history\} \/>/);
+    assert.doesNotMatch(source, /historyCount/);
+    assert.match(source, new RegExp(`<EditHistory rows=\\{history\\} kind="${kind}"`));
   }
   assert.match(editPage, /allHistory\(\)\.map\(entry => \(\{ params: \{ id: entry\.id \}/);
   assert.match(editPage, /#edit-history/);
@@ -96,5 +100,17 @@ test('statements: each own statement is one collapsible line; related ones are g
   const statements = read('src/components/WarningStatements.astro');
   assert.match(statements, /<details class="statement">\s*<summary class="row-heading">/);
   assert.match(statements, /entityGroups\.map\(group =>/);
+  // Points come first in a row; the totals above name the kinds instead of group headings.
+  assert.match(statements, /<summary class="row-heading"><span class="points"[^>]*>\{points\(row\)\}<\/span><strong>/);
+  assert.match(statements, /<dt>Нейтральні<\/dt>/);
+  assert.doesNotMatch(statements, /Джерела — на сторінках|<h3>\{group\.label\}/);
   assert.match(statements, /claimPolarities/);
+});
+
+test('long descriptions fold: by the poster on a game page, after about ten lines elsewhere', () => {
+  const tabs = read('src/components/DescriptionTabs.astro');
+  assert.match(page, /<div class="poster" data-description-anchor>/);
+  assert.match(page, /<DescriptionTabs subject="game" limit="anchor"/);
+  assert.match(tabs, /data-description-more[^>]*hidden>Розгорнути опис/);
+  assert.match(tabs, /line \* 10/);
 });

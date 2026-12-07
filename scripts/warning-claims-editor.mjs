@@ -275,7 +275,7 @@ export async function renderLocalizationReview(url, token, styles) {
     <div class="details">
       <nav class="language-nav" aria-label="Мова для перевірки">${navigation}</nav>
       ${Number.isSafeInteger(saved) && saved > 0 ? `<p role="status" class="notice">Позначок підтверджено — ${saved}.</p>` : ""}
-      ${language === "ru" ? "<p>Застереження за російську локалізацію враховується для ігор, що вийшли після 24.02.2022.</p>" : ""}
+      ${language === "ru" ? "<p>Застереження за російську локалізацію враховується для ігор, що вийшли після 24.02.2022 або ще не вийшли (анонс, розробка, ранній доступ).</p>" : ""}
       ${conflictsSection(conflicts)}
       ${entries ? `<p>Відкрий сторінку магазину й відміть мови, які там зазначено. Якщо є кілька магазинів, вибери джерело.
           Мови зі Steam підтверджує синхронізація; для іншого джерела (сайт, Patreon, сама гра) відкрий окреме твердження.</p>

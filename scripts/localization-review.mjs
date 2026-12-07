@@ -1,4 +1,4 @@
-import {isReleaseAfterCutoff, scoreWarnings, steamLanguageVerdict} from "../src/lib/warning-scores.ts";
+import {countsRussianLocalization, scoreWarnings, steamLanguageVerdict} from "../src/lib/warning-scores.ts";
 import {canonicalPageUrl, validItchPageUrl} from "./itch-cover-lib.mjs";
 
 export const localizationLanguages = {uk: "Українська", ru: "Російська"};
@@ -35,7 +35,7 @@ export function localizationReviewRows(games, claims, standards, steam, evidence
       rows.push({
         key: `${game.id}/${code}`, gameId: game.id,
         title: game.title || game.originalTitle || game.slug || game.id,
-        reason, code, sources, countsForScore: code === "uk" || isReleaseAfterCutoff(game),
+        reason, code, sources, countsForScore: code === "uk" || countsRussianLocalization(game),
         hasSteam: game.steam?.appId != null,
         steam: steamLanguageVerdict(game, code, steam[game.id], gameEvidence(sorted, game)),
         existing: existing.find(claim => claim.status === "pending") ?? existing.at(-1),

@@ -25,7 +25,6 @@ const credits = participation.credits
 {credits.length > 0 && (
   <section class="contributors-panel" id="game-contributors">
     <h2>Учасники розробки</h2>
-    <p class="explanation">Тут наведено лише підтверджені персональні внески, а не весь склад студії.</p>
     <div class="contributors-grid">
       {credits.map(credit => (
         <div class="credit-entry">
@@ -49,7 +48,6 @@ const credits = participation.credits
 <style>
   .contributors-panel{min-width:0;}
   h2{font-size:1.2rem;margin:0 0 10px;}
-  .explanation{color:#a9b6ca;line-height:1.5;font-size:.8rem;margin:0 0 16px;}
   .contributors-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:13px;}
   .credit-entry{min-width:0;}
   .credit-meta{font-size:.74rem;line-height:1.5;color:#a5b5c8;margin:7px 2px 0;overflow-wrap:anywhere;}

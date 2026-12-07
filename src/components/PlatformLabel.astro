@@ -12,7 +12,7 @@ const name = label || platformName(platform);
 const icon = platformIcon(platform);
 const Element = href ? 'a' : 'span';
 ---
-<Element class="platform-label" href={href} target={href ? '_blank' : undefined}
+<Element class="platform-label" href={href} title={href ? name : undefined} target={href ? '_blank' : undefined}
   rel={href ? 'noopener noreferrer' : undefined}>
   <span class="platform-icon" style={`--platform-icon: url('/platform-icons/${icon}.svg')`} aria-hidden="true"></span>
   <span>{name}</span>

@@ -47,7 +47,7 @@
     "engine": "Ren'Py"
   },
   {
-    "cover": null,
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3333940/079ac3dcafcf5be4c52d532d3ca6220a05d6b646/library_600x900_2x.jpg?t=1740172451",
     "id": "game-002",
     "slug": "test-game-2",
     "title": "",
@@ -62,7 +62,18 @@
       "uk": "available",
       "ru": "unavailable"
     },
-    "regionalAvailability": [],
+    "regionalAvailability": [
+      {
+        "linkId": "link-75bcf690-27ce-46a6-9568-8d5e0ecd8b1b",
+        "accessModel": "unknown",
+        "regions": {
+          "ru": {
+            "access": "unavailable",
+            "purchase": "unavailable"
+          }
+        }
+      }
+    ],
     "steam": {
       "appId": "3333940",
       "listingStatus": "unknown"
@@ -87,7 +98,7 @@
         "sourceUrl": "https://store.steampowered.com/app/3333940/Virtual_Girlfriend_Lia"
       }
     },
-    "updatedAt": "2026-11-26"
+    "updatedAt": "2026-12-06"
   },
   {
     "id": "Be The Girl-003",
@@ -159,8 +170,16 @@
       }
     ],
     "createdAt": "2026-11-21",
-    "updatedAt": "2026-11-22",
-    "engine": "Ren'Py"
+    "updatedAt": "2026-12-06",
+    "engine": "Ren'Py",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-486ab306-038c-4b50-a6a7-1a68a5bbc625",
+        "language": "en",
+        "text": "Everyone is used to the fact, that Izuku Midoriya is a typical “true hero” that would do a lot for peace and safety of others. But what if the story had turned out to be completely different from the very start? In the reality, where there wouldn’t be a hero №1, that gifted him his powers, but a cold, unscrupulous man, that counts on the fact that the main hero can’t simply deny him… What if we had seen a completely different Izuku – not so “ideal” and “pure”, but, at the same time, not a complete bastard that forgot what it means to be a human.",
+        "observedOn": "2026-12-06"
+      }
+    ]
   },
   {
     "id": "game-c7ce2fb0-65bc-417a-b420-453376c7b615",
@@ -382,8 +401,8 @@
     "genres": [],
     "cover": "https://img.itch.zone/aW1nLzE4NjI1NTUzLmpwZw==/original/B9mJyO.jpg",
     "localization": {
-      "uk": "not_collected",
-      "ru": "not_collected"
+      "uk": "unavailable",
+      "ru": "unavailable"
     },
     "regionalAvailability": [],
     "steam": {
@@ -394,37 +413,63 @@
       {
         "id": "link-167065bc-4b64-4d78-bdc2-39f6e548603d",
         "platform": "itch",
+        "label": "Itch",
+        "url": "https://call-of-beyond-team.itch.io/call-of-beyond-07",
         "roles": [
           "distribution"
         ],
-        "label": "Itch",
-        "url": "https://call-of-beyond-team.itch.io/call-of-beyond-07",
         "public": true
       },
       {
         "id": "link-a7e7ed24-0125-4437-8613-c786fb7f310c",
         "platform": "patreon",
-        "roles": [
-          "distribution"
-        ],
         "label": "Patreon",
         "url": "https://www.patreon.com/cw/callofbeyond",
+        "roles": [
+          "distribution",
+          "support"
+        ],
         "public": true
       },
       {
         "id": "link-fde70fe0-9cb8-4d70-8e10-255d72a3d531",
         "platform": "discord",
+        "label": "Discord",
+        "url": "https://discord.com/invite/sxnhHaTmAc",
         "roles": [
           "community"
         ],
-        "label": "Discord",
-        "url": "https://discord.com/invite/sxnhHaTmAc",
+        "public": true
+      },
+      {
+        "id": "link-c911fd62-da4a-4ab7-9d46-8fd5fcc4261e",
+        "platform": "other",
+        "label": "IMDB",
+        "url": "http://imdb.com/title/tt39778389",
+        "roles": [
+          "other"
+        ],
         "public": true
       }
     ],
     "createdAt": "2026-11-21",
-    "engine": null,
-    "updatedAt": "2026-11-22"
+    "engine": "Unreal Engine",
+    "updatedAt": "2026-12-06",
+    "dates": {
+      "lastActivity": {
+        "date": "2025-11-05",
+        "kind": "game_update",
+        "sourceUrl": "https://call-of-beyond-team.itch.io/call-of-beyond-08"
+      }
+    },
+    "sourceDescriptions": [
+      {
+        "linkId": "link-a7e7ed24-0125-4437-8613-c786fb7f310c",
+        "language": "en",
+        "text": "\"Call of Beyond\" is an upcoming free third-person RPG that immerses you in a dark fantasy world where your wits and keen sense of danger will be keys to your survival.\n\nAs you embark on your journey, you will confront trials that will strip away your humanity, molding you into something altogether new.\n\nIn this immersive adventure, you play as a young acolyte of the All-Mother - a female-only religious order dedicated to uncovering the secrets of a mysterious newly-created area of the world called Ghost Frontier. Your research mission will take you to places where humans dare not tread, and where strange and terrifying creatures roam.\n\nIn \"Call of Beyond,\" you will have to use all your wits and survival skills to stay alive and thrive in this dangerous world. You will encounter a vast array of creatures, both familiar and bizarre, and navigate a landscape that is both beautiful and treacherous. As you progress, you will also have the opportunity to engage in fully animated erotic scenes, adding an extra layer of excitement to your journey.\n\n-Expansive simulated ecosystem, including bizarre flora and fauna that engage in an unending battle for survival and scarce resources.\n\n-During the day, explore the ever-sinister Ghost Frontier, scavenge for materials, craft weapons, and uncover new secrets. As night falls, find shelter, set up traps, and hide or defend yourself from the horrors that lurk in the darkness.\n\n-Unravel dark truths of the Ghost Frontier and humanity itself with the help of beings from beyond that will accompany you.\n\n-On your journey's path you will encounter a diverse cast of characters, each with their own story to tell. \n\n-As the nights go by, the lines between reality and nightmarish fantasies begin to blur. Will you be brave enough to follow the Call of Beyond?",
+        "observedOn": "2026-12-06"
+      }
+    ]
   },
   {
     "id": "game-gates-motel-c6a1d5d9281da2aa",
@@ -480,10 +525,10 @@
     "releaseStatus": "cancelled",
     "year": null,
     "genres": [],
-    "cover": null,
+    "cover": "/covers/Glimpses of the Past.png",
     "localization": {
-      "uk": "not_collected",
-      "ru": "not_collected"
+      "uk": "unavailable",
+      "ru": "available"
     },
     "regionalAvailability": [],
     "steam": {
@@ -494,17 +539,41 @@
       {
         "id": "link-409362ee-3c4a-4175-b8a6-361aaac5dca5",
         "platform": "discord",
+        "label": "Discord",
+        "url": "https://discord.com/invite/DEYye9u",
         "roles": [
           "community"
         ],
-        "label": "Discord",
-        "url": "https://discord.com/invite/DEYye9u",
+        "public": true
+      },
+      {
+        "id": "link-db86aa6e-7203-4b3f-b6b5-db46b466362a",
+        "platform": "f95zone",
+        "label": "F95Zone",
+        "url": "https://f95zone.to/threads/glimpses-of-the-past-v0-4-0-mrstarraccoon.39395/",
+        "roles": [
+          "other"
+        ],
         "public": true
       }
     ],
     "createdAt": "2026-11-21",
-    "engine": null,
-    "updatedAt": "2026-11-22"
+    "engine": "Ren'Py",
+    "updatedAt": "2026-12-06",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-33c52568-3198-4a14-a9c7-7e8f4ea311c4",
+        "language": "en",
+        "text": "This story will take you to the world of a lonely guy, who is trying to find himself.\nHe had very difficult childhood, the failure followed him everywhere. Now he is selfconfident grownup. But his old fucked up memories are following him.\nYou will have to make a decisions for him to conduct his future and change his past.",
+        "observedOn": "2026-12-06"
+      }
+    ],
+    "dates": {
+      "lastActivity": {
+        "date": "2021-08-25",
+        "kind": "game_update"
+      }
+    }
   },
   {
     "id": "game-good-girl-gone-bad-e51e3e9b27aa90eb",
@@ -725,7 +794,7 @@
     "releaseStatus": "cancelled",
     "year": null,
     "genres": [],
-    "cover": null,
+    "cover": "/covers/The Last Barbarian.jpg",
     "localization": {
       "uk": "unavailable",
       "ru": "available"
@@ -796,12 +865,23 @@
     "releaseStatus": "in_development",
     "year": null,
     "genres": [],
-    "cover": null,
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3669040/d2259bd7560f390080d0b66fc881fbeeb817c7ea/library_600x900_2x.jpg?t=1785122012",
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"
     },
-    "regionalAvailability": [],
+    "regionalAvailability": [
+      {
+        "linkId": "link-afa3f605-b5bb-4a81-862a-e848be7eb74a",
+        "accessModel": "unknown",
+        "regions": {
+          "ru": {
+            "access": "unavailable",
+            "purchase": "unavailable"
+          }
+        }
+      }
+    ],
     "steam": {
       "appId": "3669040",
       "listingStatus": "unknown"
@@ -837,7 +917,7 @@
         "sourceUrl": "https://eva-kiss.itch.io/our-red-string/devlog/1700805/our-red-string-chapter-1523-is-out"
       }
     },
-    "updatedAt": "2026-11-22"
+    "updatedAt": "2026-12-06"
   },
   {
     "id": "game-wands-and-witches-2dedd44ac029d065",
@@ -930,7 +1010,15 @@
         "sourceUrl": "https://www.patreon.com/AlexHorner/posts/public-game-171515822"
       }
     },
-    "updatedAt": "2026-11-22"
+    "updatedAt": "2026-12-06",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-0f3d6b60-0386-44ed-9392-00f88b23cc12",
+        "language": "en",
+        "text": "YUNA is a third-person RPG action shooter set in a world that has collapsed under the weight of a deadly virus - a catastrophe that threw humanity centuries back in its development. Those who survived must adapt and rebuild on the ruins of a forgotten civilization, using strange new technologies that blur the lines between biology and machinery.",
+        "observedOn": "2026-12-06"
+      }
+    ]
   },
   {
     "id": "game-shut-up-and-dance-ed486ae5f9829f55",
@@ -943,12 +1031,23 @@
     "releaseStatus": "in_development",
     "year": null,
     "genres": [],
-    "cover": null,
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2218930/library_600x900.jpg?t=1792156398",
     "localization": {
       "uk": "unavailable",
       "ru": "available"
     },
-    "regionalAvailability": [],
+    "regionalAvailability": [
+      {
+        "linkId": "link-9b2079f2a3758f422a748608",
+        "accessModel": "purchase",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "available"
+          }
+        }
+      }
+    ],
     "steam": {
       "appId": "2218930",
       "listingStatus": "unknown"
@@ -986,7 +1085,7 @@
       }
     ],
     "createdAt": "2026-11-21",
-    "updatedAt": "2026-11-22",
+    "updatedAt": "2026-12-06",
     "engine": "Ren'Py",
     "dates": {
       "lastActivity": {
@@ -1296,8 +1395,8 @@
     "genres": [],
     "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2301040/library_600x900_2x.jpg?t=1679338794",
     "localization": {
-      "uk": "not_collected",
-      "ru": "not_collected"
+      "uk": "unavailable",
+      "ru": "unavailable"
     },
     "regionalAvailability": [
       {
@@ -1328,7 +1427,7 @@
       }
     ],
     "createdAt": "2026-11-21",
-    "updatedAt": "2026-12-05",
+    "updatedAt": "2026-12-06",
     "dates": {
       "releaseMilestone": {
         "date": "2023-03-20",
@@ -1336,7 +1435,8 @@
         "sourceUrl": "https://store.steampowered.com/app/2301040/"
       }
     },
-    "year": 2023
+    "year": 2023,
+    "engine": null
   },
   {
     "id": "game-hentai-angel-smite-the-nazis-3e4511c258dc3ed6",
@@ -2703,36 +2803,62 @@
       {
         "id": "link-6d9a5cde-d49c-47ed-b472-15e774988fee",
         "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/1602920/The_Last_Barbarian/",
         "roles": [
           "distribution"
         ],
-        "label": "Steam",
-        "url": "https://store.steampowered.com/app/1602920/The_Last_Barbarian/",
         "public": true
       },
       {
         "id": "link-a70b2546-fd38-41be-96b4-988363c63a3d",
         "platform": "patreon",
-        "roles": [
-          "distribution"
-        ],
         "label": "Patreon",
         "url": "https://www.patreon.com/cw/thelastbarbarian",
+        "roles": [
+          "distribution",
+          "support"
+        ],
         "public": true
       },
       {
         "id": "link-fe262762-712c-4c7a-8f34-e344cb318391",
         "platform": "discord",
+        "label": "Discord",
+        "url": "https://discord.com/invite/fdHGEyA",
         "roles": [
           "community"
         ],
-        "label": "Discord",
-        "url": "https://discord.com/invite/fdHGEyA",
+        "public": true
+      },
+      {
+        "id": "link-a345dc9f-b336-45e2-be34-473bde096d31",
+        "platform": "f95zone",
+        "label": "F95Zone",
+        "url": "https://f95zone.to/threads/the-last-barbarian-v0-9-39-viktor-black.14637/",
+        "roles": [
+          "distribution",
+          "other"
+        ],
         "public": true
       }
     ],
     "createdAt": "2026-11-22",
-    "updatedAt": "2026-12-06"
+    "updatedAt": "2026-12-06",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-a70b2546-fd38-41be-96b4-988363c63a3d",
+        "language": "en",
+        "text": "The Last Barbarian is a massive, open-world Fantasy Adventure game set in the original world of N'ul-realm. Full of many of the fantasy tropes you’re familiar with, it has hack-and-slash action, riddles,, magic, treasure and plenty of quests - along with all kinds of kink!",
+        "observedOn": "2026-12-06"
+      },
+      {
+        "linkId": "link-a345dc9f-b336-45e2-be34-473bde096d31",
+        "language": "en",
+        "text": "\"The Last Barbarian\" — is a third-person action role-playing game. You are encouraged by the game to proceed with caution, learn from past mistakes, or find alternate areas to explore.\n“The Last Barbarian” takes place in a fantasy N'ul-realm, plunged into darkness and debauchery after the arrival of the ancient Goddess of Flesh. She gives everyone what they want most. But she distorts all desires and so the whole world is plunged into perversion and violence. Everything around is nourished by sexual energy.\nThe protagonist of the game woke up in the dungeon after the battle with the orcs in her village. She is the last barbarian from a tribe of local Amazons. They never submitted to anyone and valued only their freedom and love. But now she is driven by a thirst for revenge and a desire to revive her tribe.",
+        "observedOn": "2026-12-06"
+      }
+    ]
   },
   {
     "id": "game-manuscript-another-way-a4e00f485a50622d",

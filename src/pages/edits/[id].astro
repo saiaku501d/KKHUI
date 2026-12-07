@@ -21,7 +21,7 @@ const heading = entry.action === 'created' ? 'Додано до каталогу
 ---
 <BaseLayout title={`${heading}: ${subjectName}`}>
   <main class="edit-page">
-    {subjectPath && <a class="back" href={`${subjectPath}#edit-history`}>← Історія правок: {subjectName}</a>}
+    {subjectPath && <a class="back" href={`${subjectPath}#edit-history`}>← Історія змін: {subjectName}</a>}
     <h1>{heading}</h1>
     <p class="subject">
       {entry.subject.kind === 'game' ? 'Гра: ' : 'Розробник: '}

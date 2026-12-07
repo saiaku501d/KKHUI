@@ -85,6 +85,8 @@ test('локальна панель застосовує редаговану п
   const sourceUrl = `https://store.steampowered.com/app/${appId}/`;
   const checkedAt = '2026-11-27T09:00:00Z';
   await write(gameFile,games);
+  // The copied history holds real edits; the test reads only the ones it applies.
+  await write('src/data/edit-history.json',[]);
   const releaseData = {comingSoon:false,releaseDate:'Feb 25, 2022'};
   const snapshot = (time,earlyAccess,added,missing,name) => ({
     provider:'steam',query:{cc:'us',l:'english'},entries:{

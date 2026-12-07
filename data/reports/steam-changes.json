@@ -1,7 +1,140 @@
 {
-  "checkedAt": "2026-12-06T09:45:40.536Z",
-  "successful": 33,
-  "targets": 33,
-  "changes": [],
+  "checkedAt": "2026-12-06T13:22:20.390Z",
+  "successful": 36,
+  "targets": 36,
+  "changes": [
+    {
+      "gameId": "game-002",
+      "title": "Virtual Girlfriend Lia",
+      "kind": "first_snapshot",
+      "fields": [
+        {
+          "field": "name",
+          "before": null,
+          "after": "Virtual Girlfriend Lia"
+        },
+        {
+          "field": "developers",
+          "before": null,
+          "after": [
+            "Soer Game Sudio"
+          ]
+        },
+        {
+          "field": "supportedLanguagesRaw",
+          "before": null,
+          "after": "English<strong>*</strong>, French, Italian, German, Spanish - Spain, Simplified Chinese, Ukrainian, Japanese<br><strong>*</strong>languages with full audio support"
+        },
+        {
+          "field": "isFree",
+          "before": null,
+          "after": false
+        },
+        {
+          "field": "releaseDate",
+          "before": null,
+          "after": "Jan 30, 2025"
+        },
+        {
+          "field": "comingSoon",
+          "before": null,
+          "after": false
+        },
+        {
+          "field": "isEarlyAccess",
+          "before": null,
+          "after": false
+        }
+      ]
+    },
+    {
+      "gameId": "game-our-red-string-f3ca82a2dc3cdf89",
+      "title": "Our Red String",
+      "kind": "first_snapshot",
+      "fields": [
+        {
+          "field": "name",
+          "before": null,
+          "after": "Our Red String"
+        },
+        {
+          "field": "developers",
+          "before": null,
+          "after": [
+            "Eva Kiss"
+          ]
+        },
+        {
+          "field": "supportedLanguagesRaw",
+          "before": null,
+          "after": "English"
+        },
+        {
+          "field": "isFree",
+          "before": null,
+          "after": false
+        },
+        {
+          "field": "releaseDate",
+          "before": null,
+          "after": "Mar 19, 2026"
+        },
+        {
+          "field": "comingSoon",
+          "before": null,
+          "after": false
+        },
+        {
+          "field": "isEarlyAccess",
+          "before": null,
+          "after": true
+        }
+      ]
+    },
+    {
+      "gameId": "game-shut-up-and-dance-ed486ae5f9829f55",
+      "title": "Shut Up and Dance",
+      "kind": "first_snapshot",
+      "fields": [
+        {
+          "field": "name",
+          "before": null,
+          "after": "Shut Up and Dance: Special Edition"
+        },
+        {
+          "field": "developers",
+          "before": null,
+          "after": [
+            "Boring Games"
+          ]
+        },
+        {
+          "field": "supportedLanguagesRaw",
+          "before": null,
+          "after": "English, Simplified Chinese, Traditional Chinese, Russian, Turkish"
+        },
+        {
+          "field": "isFree",
+          "before": null,
+          "after": false
+        },
+        {
+          "field": "releaseDate",
+          "before": null,
+          "after": "May 30, 2024"
+        },
+        {
+          "field": "comingSoon",
+          "before": null,
+          "after": false
+        },
+        {
+          "field": "isEarlyAccess",
+          "before": null,
+          "after": true
+        }
+      ]
+    }
+  ],
   "errors": []
 }

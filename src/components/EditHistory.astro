@@ -3,19 +3,23 @@ import { formatHistoryTime, statusLabels } from '../lib/edit-history';
 import type { HistoryRow } from '../lib/edit-history';
 
 /**
- * Side panel with a compact list of edits of one game or developer; opened by the «Історія правок» button
+ * Side panel with a compact list of edits of one game or developer; opened by the «Історія змін» button
  * or by the #edit-history address. An applied edit opens its own page; an unapplied one (dev server only)
  * opens the local review queue.
  */
-interface Props { rows: HistoryRow[]; }
-const { rows } = Astro.props;
+interface Props { rows: HistoryRow[]; kind: 'game' | 'developer'; id: string; }
+const { rows, kind, id } = Astro.props;
+// On the dev server the panel also leads to the local editors of this record (npm run admin:local).
+const panel = 'http://127.0.0.1:4311';
+const editHref = `${panel}/${kind === 'game' ? 'game-editor' : 'developer-editor'}?id=${encodeURIComponent(id)}`;
+const claimHref = `${panel}/warning-claims?target=${encodeURIComponent(`${kind}:${id}`)}`;
 ---
-{rows.length > 0 && (
-  <dialog class="history-drawer" id="edit-history" aria-labelledby="edit-history-title">
+<dialog class="history-drawer" id="edit-history" aria-labelledby="edit-history-title">
     <header>
-      <h2 id="edit-history-title">Історія правок <span>{rows.length}</span></h2>
-      <button type="button" class="close" data-history-close aria-label="Закрити історію правок">×</button>
+      <h2 id="edit-history-title">Історія змін {rows.length > 0 && <span>{rows.length}</span>}</h2>
+      <button type="button" class="close" data-history-close aria-label="Закрити історію змін">×</button>
     </header>
+    {rows.length === 0 && <p class="empty">Правок ще немає.</p>}
     <ol>
       {rows.map(row => (
         <li>
@@ -31,8 +35,13 @@ const { rows } = Astro.props;
         </li>
       ))}
     </ol>
+    {import.meta.env.DEV && (
+      <footer>
+        <a href={editHref} target="_blank" rel="noopener noreferrer">✎ Створити правку</a>
+        <a href={claimHref} target="_blank" rel="noopener noreferrer">+ Додати твердження</a>
+      </footer>
+    )}
   </dialog>
-)}
 
 <script>
   for (const dialog of document.querySelectorAll<HTMLDialogElement>('#edit-history')) {
@@ -50,16 +59,22 @@ const { rows } = Astro.props;
 </script>
 
 <style>
-  .history-drawer{position:fixed;inset:0 0 0 auto;margin:0;width:min(400px,100vw);height:100dvh;max-height:100dvh;box-sizing:border-box;padding:0 0 18px;border:0;border-left:1px solid #303744;background:#14181f;color:#eef2f8;overflow-y:auto}
+  .history-drawer[open]{display:flex;flex-direction:column}
+  .history-drawer{position:fixed;inset:0 0 0 auto;margin:0;width:min(400px,100vw);height:100dvh;max-height:100dvh;box-sizing:border-box;padding:0;border:0;border-left:1px solid #303744;background:#14181f;color:#eef2f8;overflow-y:auto}
   .history-drawer::backdrop{background:#05070bb3}
   header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:#14181f;border-bottom:1px solid #2a313d}
   h2{margin:0;font-size:1.05rem}
   h2 span{font-size:.78rem;font-weight:500;color:#9fb0c6;margin-left:6px}
   .close{border:0;background:transparent;color:#cfd9ea;font-size:1.6rem;line-height:1;cursor:pointer;padding:0 4px}
-  ol{list-style:none;margin:0;padding:6px 8px}
+  ol{list-style:none;margin:0;padding:6px 8px;flex:1}
+  .empty{margin:16px 18px;color:#9fb0c6;font-size:.86rem}
+  /* Local editors of this record, pinned to the bottom of the panel. */
+  footer{position:sticky;bottom:0;display:flex;gap:8px;padding:12px 18px;background:#14181f;border-top:1px solid #2a313d}
+  footer a{flex:1;text-align:center;padding:7px 10px;border:1px solid #465c85;border-radius:6px;background:#263753;color:#dce7ff;font-size:.82rem;text-decoration:none}
+  footer a:hover{background:#354d76}
   li+li{border-top:1px solid #222935}
-  a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;padding:9px 10px;border-radius:7px;color:inherit;text-decoration:none}
-  a:hover,a:focus-visible{background:#1c232e}
+  li>a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;padding:9px 10px;border-radius:7px;color:inherit;text-decoration:none}
+  li>a:hover,li>a:focus-visible{background:#1c232e}
   .meta{display:flex;flex-wrap:wrap;gap:0 8px;font-size:.72rem;color:#9fb0c6;min-width:0}
   time{font-variant-numeric:tabular-nums}
   .fields{grid-column:1;font-size:.84rem;font-weight:600;overflow-wrap:anywhere}

@@ -324,7 +324,6 @@
         "label": "Patreon",
         "url": "https://www.patreon.com/cw/NDFerretStudio",
         "roles": [
-          "distribution",
           "support"
         ],
         "public": true
@@ -344,12 +343,24 @@
         "platform": "twitter",
         "label": "Twitter",
         "url": "https://x.com/NDFerretStudio",
-        "roles": [],
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-62332bd2-d818-44d3-bad7-58781cc23496",
+        "platform": "f95zone",
+        "label": "F95Zone",
+        "url": "https://f95zone.to/members/nd-ferret-studio.2210729/",
+        "roles": [
+          "other"
+        ],
         "public": true
       }
     ],
     "avatar": "https://i.postimg.cc/cLBGXWt5/ND-Ferret-Studio.png",
-    "updatedAt": "2026-11-25"
+    "updatedAt": "2026-12-06"
   },
   {
     "id": "dev-great-chicken-studio-edca38b47a7de8c4",
@@ -504,9 +515,20 @@
     "id": "dev-ikuku-1fdfdd76d3d39c15",
     "slug": "ikuku",
     "name": "Ikuku",
-    "type": "unknown",
+    "type": "person",
     "country": "Не встановлено",
-    "aliases": [],
+    "aliases": [
+      {
+        "name": "Krasavitsa Ikoekoe",
+        "platform": "vk",
+        "sourceUrl": "https://vk.ru/b.ikuku"
+      },
+      {
+        "name": "Красавіца Ікуку",
+        "platform": "vk",
+        "sourceUrl": "https://vk.ru/beautyikuku"
+      }
+    ],
     "links": [
       {
         "id": "link-625d426c-5216-4382-92a6-abd5a9ef4346",
@@ -517,19 +539,96 @@
           "official"
         ],
         "public": true
+      },
+      {
+        "id": "link-38ec3a85-cb00-4506-9e24-c883523a66de",
+        "platform": "other",
+        "label": "VK",
+        "url": "https://vk.ru/b.ikuku",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-bce2191e-2b96-4dac-b7d7-d2cfe42d03b5",
+        "platform": "other",
+        "label": "VK Група",
+        "url": "https://vk.ru/beautyikuku",
+        "roles": [
+          "other"
+        ],
+        "public": true
       }
     ],
     "avatar": "https://i.postimg.cc/RVTShwV6/ikuku.png",
-    "updatedAt": "2026-11-23"
+    "updatedAt": "2026-12-06"
   },
   {
     "id": "dev-meowgical-games-ff821124bfd610f5",
     "slug": "meowgical-games",
     "name": "Meowgical Games",
     "type": "studio",
-    "country": "Не встановлено",
+    "country": "Україна",
     "aliases": [],
-    "links": []
+    "links": [
+      {
+        "id": "link-a3195a92-e593-45a2-9129-f9724998b9c2",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/curator/41161771",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-89f03f0d-e6ab-4275-82a7-8a037676756a",
+        "platform": "discord",
+        "label": "Discord",
+        "url": "https://discord.com/invite/mgwDaqaCWT",
+        "roles": [
+          "community"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-58338436-070c-416d-8b66-55dbf8a893ae",
+        "platform": "twitter",
+        "label": "Twitter",
+        "url": "https://x.com/MeowgicalGames",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-119fe73f-7fb2-4c14-99fc-99f7fa79bff9",
+        "platform": "other",
+        "label": "Facebook",
+        "url": "https://www.facebook.com/MeowgicalGames",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      }
+    ],
+    "avatar": "https://i.postimg.cc/kgyyCQfx/Meowgical-Games.png",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-58338436-070c-416d-8b66-55dbf8a893ae",
+        "language": "en",
+        "text": "Indie duo crafting Charming Blood, a dark romance visual novel about vampires and the things we hunger for 🩸",
+        "observedOn": "2026-12-06"
+      },
+      {
+        "linkId": "link-119fe73f-7fb2-4c14-99fc-99f7fa79bff9",
+        "language": "en",
+        "text": "MEOWGICAL GAMES: love, comedy, dating and excitement. Do you ready to start?",
+        "observedOn": "2026-12-06"
+      }
+    ],
+    "updatedAt": "2026-12-06"
   },
   {
     "id": "dev-milk-poison-b25b7bc1175abf8f",
@@ -637,7 +736,7 @@
     "id": "dev-call-of-beyond-team-8b68683f5eaf2845",
     "slug": "call-of-beyond-team",
     "name": "Call of Beyond Team",
-    "country": "Не встановлено",
+    "country": "Україна",
     "type": "studio",
     "aliases": [],
     "links": [
@@ -650,10 +749,34 @@
           "distribution"
         ],
         "public": true
+      },
+      {
+        "id": "link-54bf4369-6e58-4bac-bab7-cd3a9bd73868",
+        "platform": "discord",
+        "label": "Discord",
+        "url": "https://discord.gg/sxnhHaTmAc",
+        "roles": [
+          "community"
+        ],
+        "public": true
       }
     ],
     "avatar": "https://i.postimg.cc/8C4sdtYH/Call-of-Beyond-Team.png",
-    "updatedAt": "2026-11-25"
+    "updatedAt": "2026-12-06",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-7fc4b6d7-016a-4fc4-be57-2a165748d247",
+        "language": "en",
+        "text": "Small group of artists & coders making NSFW games about monsters and battle-nuns.",
+        "observedOn": "2026-12-06"
+      },
+      {
+        "linkId": "link-54bf4369-6e58-4bac-bab7-cd3a9bd73868",
+        "language": "en",
+        "text": "We are a small Ukrainian game development studio with just two core team members who are also close friends. As digital artists in the game industry, we decided to develop our own projects in 2018. Call of Beyond is our first passion project that we began developing in 2022. I handled the coding while my friend had a knack for animations, making it a blast to work on the project.\n\n\nHowever, on February 24th, 2022, war broke out and Russians invaded our country. Missiles started falling on our city, which halted the development of the project somewhat. Despite days without electricity, copious amounts of anxiety, and an unbelievable amount of hate from neighboring Russians for our identity, language, and culture, we continued working on the project, sometimes in the dark. We refused to allow them to stomp on our dreams, as that would mean they had won. We couldn't allow that.\n\nIn 2023, when the massive missile attacks somewhat subsided, the blackouts were no more, and major damage to electrical generation facilities in our city was fixed, we pushed hard with the project. We aimed to deliver the tightest, most optimized, and smoothest running adult project out there. On May 5th, 2023, we published version 0.1, and the rest is history. \n\nWe continue our work despite everything, and we appreciate your attention to our project. \n\nCheers!",
+        "observedOn": "2026-12-06"
+      }
+    ]
   },
   {
     "id": "dev-p-s-y-c-h-o-e8ca7b07481c29a4",
@@ -689,8 +812,8 @@
     "id": "dev-mrstarraccoon-e2f1141ebd41af24",
     "slug": "mrstarraccoon",
     "name": "MrStarRaccoon",
-    "country": "Не встановлено",
-    "type": "unknown",
+    "country": "Україна",
+    "type": "person",
     "aliases": [],
     "links": [
       {
@@ -698,6 +821,16 @@
         "platform": "patreon",
         "label": "Patreon",
         "url": "https://www.patreon.com/cw/MrStarRaccoon",
+        "roles": [
+          "support"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-32c27fa2-3fc6-4450-8193-13c936725cf7",
+        "platform": "subscribestar",
+        "label": "SubscribeStar",
+        "url": "https://subscribestar.adult/MrStarRaccoon",
         "roles": [
           "support"
         ],
@@ -712,10 +845,30 @@
           "other"
         ],
         "public": true
+      },
+      {
+        "id": "link-0e048547-843c-46d9-930a-f505f40defda",
+        "platform": "f95zone",
+        "label": "F95Zone",
+        "url": "https://f95zone.to/members/mrstarraccoon.1716464/",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-4f72535b-8c8d-41d0-ac5d-91641cfe5a2a",
+        "platform": "other",
+        "label": "Buy Me a Coffee",
+        "url": "https://buymeacoffee.com/mrstarraccoon",
+        "roles": [
+          "other"
+        ],
+        "public": true
       }
     ],
     "avatar": "https://i.postimg.cc/XNBLLzf8/Mr-Star-Raccon.png",
-    "updatedAt": "2026-11-25"
+    "updatedAt": "2026-12-06"
   },
   {
     "id": "dev-eva-kiss-098ef9b8b70b8d88",
@@ -905,7 +1058,7 @@
     "slug": "viktor-black",
     "name": "Viktor Black",
     "country": "Україна",
-    "type": "unknown",
+    "type": "person",
     "aliases": [
       {
         "name": "Viktor Black Production",
@@ -920,7 +1073,7 @@
         "label": "Steam",
         "url": "https://store.steampowered.com/search/?developer=Viktor%20Black",
         "roles": [
-          "other"
+          "distribution"
         ],
         "public": true
       },
@@ -940,7 +1093,7 @@
         "label": "Patreon",
         "url": "https://www.patreon.com/cw/VBPRODEV",
         "roles": [
-          "other"
+          "support"
         ],
         "public": true
       },
@@ -950,7 +1103,7 @@
         "label": "SubscribeStar",
         "url": "https://subscribestar.adult/viktorblack",
         "roles": [
-          "other"
+          "support"
         ],
         "public": true
       },
@@ -973,10 +1126,34 @@
           "other"
         ],
         "public": true
+      },
+      {
+        "id": "link-164ee89f-a0f4-45a8-a2c9-53a7e92748aa",
+        "platform": "f95zone",
+        "label": "F95Zone",
+        "url": "https://f95zone.to/members/viktor-black.684288/",
+        "roles": [
+          "other"
+        ],
+        "public": true
       }
     ],
     "avatar": "https://i.postimg.cc/fWVVbPY0/Viktor-Black.png",
-    "updatedAt": "2026-11-22"
+    "updatedAt": "2026-12-06",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-40b637e2-d595-48a5-8d09-c42f3b86e462",
+        "language": "en",
+        "text": "Hello Everyone! I'm Viktor Black, creator of The Last Barbarian.",
+        "observedOn": "2026-12-06"
+      },
+      {
+        "linkId": "link-164ee89f-a0f4-45a8-a2c9-53a7e92748aa",
+        "language": "en",
+        "text": "Developer of The Last Barbarian game",
+        "observedOn": "2026-12-06"
+      }
+    ]
   },
   {
     "id": "dev-blue-dahlia-games-7c7e89be5be31882",
@@ -1032,7 +1209,19 @@
         "platform": "patreon",
         "label": "Patreon",
         "url": "https://www.patreon.com/cw/AlexHorner",
-        "roles": [],
+        "roles": [
+          "support"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-2affd785-6953-487e-b699-5ae22c98889e",
+        "platform": "discord",
+        "label": "Discord",
+        "url": "https://discord.com/users/807671269482168330",
+        "roles": [
+          "community"
+        ],
         "public": true
       },
       {
@@ -1040,11 +1229,14 @@
         "platform": "f95zone",
         "label": "F95Zone",
         "url": "https://f95zone.to/members/alex_horn.3450305/",
-        "roles": [],
+        "roles": [
+          "other"
+        ],
         "public": true
       }
     ],
-    "avatar": "https://i.postimg.cc/LhKr8mxj/Alex-Horn.png"
+    "avatar": "https://i.postimg.cc/LhKr8mxj/Alex-Horn.png",
+    "updatedAt": "2026-12-06"
   },
   {
     "id": "dev-theaesthetik-9abffe252ed57906",
@@ -1245,5 +1437,59 @@
     "avatar": "https://i.postimg.cc/j5BxzpMS/Frazunk.png",
     "createdAt": "2026-11-24",
     "updatedAt": "2026-11-24"
+  },
+  {
+    "id": "dev-orest-kwitka-c2d350afb7839cae",
+    "slug": "orest-kwitka",
+    "name": "Orest Kwitka",
+    "country": "Україна",
+    "type": "person",
+    "aliases": [],
+    "links": [
+      {
+        "id": "link-5cf916e1-8df8-4981-bfcb-b5131f887f93",
+        "platform": "discord",
+        "label": "Discord",
+        "url": "https://discord.com/users/1104700524684656720",
+        "roles": [
+          "community"
+        ],
+        "public": true
+      }
+    ],
+    "avatar": "https://i.postimg.cc/Z5XtpvGn/Orest-Kwitka.png",
+    "createdAt": "2026-12-06",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-5cf916e1-8df8-4981-bfcb-b5131f887f93",
+        "language": "en",
+        "text": "Programmer & artist.",
+        "observedOn": "2026-12-06"
+      }
+    ],
+    "updatedAt": "2026-12-06"
+  },
+  {
+    "id": "dev-sirene-facadf166294530b",
+    "slug": "sirene",
+    "name": "Sirene",
+    "country": "Україна",
+    "type": "person",
+    "aliases": [],
+    "links": [
+      {
+        "id": "link-89ba1fb3-9ae0-4cf2-9672-115aad9ee9b1",
+        "platform": "discord",
+        "label": "Discord",
+        "url": "https://discord.com/users/965304059793899550",
+        "roles": [
+          "community"
+        ],
+        "public": true
+      }
+    ],
+    "avatar": "https://i.postimg.cc/j5K14HZj/Sirene.png",
+    "createdAt": "2026-12-06",
+    "updatedAt": "2026-12-06"
   }
 ]
