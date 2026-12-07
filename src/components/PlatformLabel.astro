@@ -1,5 +1,5 @@
 ---
-import { platformIcon, platformName } from '../lib/platforms';
+import { platformColor, platformHasIcon, platformIcon, platformName } from '../lib/platforms';
 
 interface Props {
   platform: string;
@@ -9,16 +9,23 @@ interface Props {
 
 const {platform, label, href} = Astro.props;
 const name = label || platformName(platform);
+// The platform's own icon in its brand colour; a platform without one shows its first letter instead.
+const hasIcon = platformHasIcon(platform) || ['website', 'other', ''].includes(String(platform ?? ''));
 const icon = platformIcon(platform);
+const letter = (platformName(platform) || name).trim().charAt(0).toUpperCase();
 const Element = href ? 'a' : 'span';
 ---
 <Element class="platform-label" href={href} title={href ? name : undefined} target={href ? '_blank' : undefined}
-  rel={href ? 'noopener noreferrer' : undefined}>
-  <span class="platform-icon" style={`--platform-icon: url('/platform-icons/${icon}.svg')`} aria-hidden="true"></span>
-  <span>{name}</span>
+  rel={href ? 'noopener noreferrer' : undefined} style={`--brand:${platformColor(platform)}`}>
+  {hasIcon
+    ? <span class="platform-icon" style={`--platform-icon: url('/platform-icons/${icon}.svg')`} aria-hidden="true"></span>
+    : <span class="platform-letter" aria-hidden="true">{letter}</span>}
+  <span class="platform-name">{name}</span>
 </Element>
 
 <style>
-  .platform-label{display:inline-flex;align-items:baseline;gap:.35em;min-width:0}
-  .platform-icon{flex:none;width:1em;height:1em;align-self:center;background-color:currentColor;mask:var(--platform-icon) center/contain no-repeat}
+  .platform-label{display:inline-flex;align-items:baseline;gap:.4em;min-width:0}
+  .platform-icon{flex:none;width:1em;height:1em;align-self:center;background-color:var(--brand);mask:var(--platform-icon) center/contain no-repeat}
+  .platform-letter{flex:none;display:inline-grid;place-items:center;width:1.15em;height:1.15em;align-self:center;border-radius:4px;
+    background:var(--brand);color:#111318;font-size:.72em;font-weight:800;line-height:1}
 </style>

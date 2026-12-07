@@ -1030,6 +1030,16 @@
     ],
     "links": [
       {
+        "id": "link-713f115d-5374-4c9a-84bb-5547593880f6",
+        "platform": "cults",
+        "label": "Cults.",
+        "url": "https://cults3d.com/en/users/RoadFoster/3d-models",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      },
+      {
         "id": "link-813ac5b4-2ab9-4e85-a974-40faea996cd4",
         "platform": "patreon",
         "label": "Patreon",
@@ -1044,6 +1054,16 @@
         "platform": "kickstarter",
         "label": "KickStarter",
         "url": "https://www.kickstarter.com/profile/roadfoster",
+        "roles": [
+          "support"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-c65e2eee-658d-4b9d-85ea-cc5727f93a25",
+        "platform": "ych",
+        "label": "YCH.commishes",
+        "url": "https://ych.commishes.com/user/RoadFoster/",
         "roles": [
           "support"
         ],
@@ -1101,29 +1121,9 @@
       },
       {
         "id": "link-e484345f-8237-4ba0-a0dc-73144f96ce44",
-        "platform": "other",
+        "platform": "artstation",
         "label": "ArtStation",
         "url": "https://www.artstation.com/road_foster",
-        "roles": [
-          "other"
-        ],
-        "public": true
-      },
-      {
-        "id": "link-713f115d-5374-4c9a-84bb-5547593880f6",
-        "platform": "other",
-        "label": "Cults.",
-        "url": "https://cults3d.com/en/users/RoadFoster/3d-models",
-        "roles": [
-          "other"
-        ],
-        "public": true
-      },
-      {
-        "id": "link-c65e2eee-658d-4b9d-85ea-cc5727f93a25",
-        "platform": "other",
-        "label": "YCH.commishes",
-        "url": "https://ych.commishes.com/user/RoadFoster/",
         "roles": [
           "other"
         ],

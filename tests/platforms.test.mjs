@@ -46,3 +46,16 @@ test('platforms met in developer links are recognised by URL', () => {
   };
   for (const [url, platform] of Object.entries(cases)) assert.equal(platformFromUrl(url), platform, url);
 });
+
+test('each platform with an icon has its file; Cults3D and YCH.commishes are recognised', async () => {
+  const {platformColor, platformHasIcon} = await import('../src/lib/platforms.ts');
+  const {existsSync} = await import('node:fs');
+  for (const platform of ['steam', 'patreon', 'twitter', 'telegram', 'bluesky', 'artstation', 'kickstarter', 'vk']) {
+    assert.ok(platformHasIcon(platform), platform);
+    assert.ok(existsSync(new URL(`../public/platform-icons/${platformIcon(platform)}.svg`, import.meta.url)), platform);
+  }
+  assert.equal(platformHasIcon('vgen'), false);
+  assert.match(platformColor('vgen'), /^#[0-9a-f]{6}$/);
+  assert.equal(platformFromUrl('https://cults3d.com/en/users/someone/3d-models'), 'cults');
+  assert.equal(platformFromUrl('https://ych.commishes.com/user/someone/'), 'ych');
+});
