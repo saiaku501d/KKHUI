@@ -5,51 +5,57 @@
  */
 export type PlatformGroup = 'store' | 'hub' | 'site' | 'support' | 'community' | 'social' | 'other';
 
-type Platform = { name: string; group: PlatformGroup; icon?: string; hosts?: string[] };
+/**
+ * icon: a file in public/platform-icons (Simple Icons, CC0); color: the brand colour, lightened where it is too dark
+ * for the site's dark background. Platforms without an icon show their first letter in that colour.
+ */
+type Platform = { name: string; group: PlatformGroup; icon?: string; color?: string; hosts?: string[] };
 
 const groupOrder: PlatformGroup[] = ['store', 'hub', 'site', 'support', 'community', 'social', 'other'];
 
 const platforms: Record<string, Platform> = {
-  steam: { name: 'Steam', group: 'store', icon: 'steam', hosts: ['store.steampowered.com', 'steamcommunity.com'] },
-  gog: { name: 'GOG', group: 'store', icon: 'gogdotcom', hosts: ['gog.com'] },
-  itch: { name: 'itch.io', group: 'store', icon: 'itchdotio', hosts: ['itch.io'] },
-  epic: { name: 'Epic Games Store', group: 'store', hosts: ['store.epicgames.com'] },
-  dlsite: { name: 'DLsite', group: 'store', hosts: ['dlsite.com'] },
-  erobits: { name: 'EroBits', group: 'store', hosts: ['erobits.com'] },
-  gamejolt: { name: 'Game Jolt', group: 'store', hosts: ['gamejolt.com'] },
-  newgrounds: { name: 'Newgrounds', group: 'store', hosts: ['newgrounds.com'] },
-  gumroad: { name: 'Gumroad', group: 'store', hosts: ['gumroad.com'] },
-  linktree: { name: 'LinkTree', group: 'hub', hosts: ['linktr.ee'] },
-  carrd: { name: 'Carrd', group: 'hub', hosts: ['carrd.co'] },
+  steam: { name: 'Steam', group: 'store', icon: 'steam', color: '#c7d5e0', hosts: ['store.steampowered.com', 'steamcommunity.com'] },
+  gog: { name: 'GOG', group: 'store', icon: 'gogdotcom', color: '#b56bb3', hosts: ['gog.com'] },
+  itch: { name: 'itch.io', group: 'store', icon: 'itchdotio', color: '#fa5c5c', hosts: ['itch.io'] },
+  epic: { name: 'Epic Games Store', group: 'store', icon: 'epicgames', color: '#e6e6e6', hosts: ['store.epicgames.com'] },
+  dlsite: { name: 'DLsite', group: 'store', color: '#2f7be0', hosts: ['dlsite.com'] },
+  erobits: { name: 'EroBits', group: 'store', color: '#e64980', hosts: ['erobits.com'] },
+  gamejolt: { name: 'Game Jolt', group: 'store', icon: 'gamejolt', color: '#ccff00', hosts: ['gamejolt.com'] },
+  newgrounds: { name: 'Newgrounds', group: 'store', icon: 'newgrounds', color: '#fda238', hosts: ['newgrounds.com'] },
+  cults: { name: 'Cults3D', group: 'store', color: '#23d2a0', hosts: ['cults3d.com'] },
+  gumroad: { name: 'Gumroad', group: 'store', icon: 'gumroad', color: '#ff90e8', hosts: ['gumroad.com'] },
+  linktree: { name: 'LinkTree', group: 'hub', icon: 'linktree', color: '#43e55e', hosts: ['linktr.ee'] },
+  carrd: { name: 'Carrd', group: 'hub', icon: 'carrd', color: '#8f9ee0', hosts: ['carrd.co'] },
   website: { name: 'Офіційний сайт', group: 'site' },
-  patreon: { name: 'Patreon', group: 'support', hosts: ['patreon.com'] },
-  subscribestar: { name: 'SubscribeStar', group: 'support', hosts: ['subscribestar.adult', 'subscribestar.com'] },
-  boosty: { name: 'Boosty', group: 'support', hosts: ['boosty.to'] },
-  kofi: { name: 'Ko-fi', group: 'support', hosts: ['ko-fi.com'] },
-  kickstarter: { name: 'Kickstarter', group: 'support', hosts: ['kickstarter.com'] },
-  buymeacoffee: { name: 'Buy Me a Coffee', group: 'support', hosts: ['buymeacoffee.com'] },
-  fanbox: { name: 'Fanbox', group: 'support', hosts: ['fanbox.cc'] },
-  fantia: { name: 'Fantia', group: 'support', hosts: ['fantia.jp'] },
-  discord: { name: 'Discord', group: 'community', hosts: ['discord.gg', 'discord.com'] },
-  telegram: { name: 'Telegram', group: 'community', hosts: ['t.me', 'telegram.me'] },
-  reddit: { name: 'Reddit', group: 'community', hosts: ['reddit.com'] },
-  twitter: { name: 'Twitter', group: 'social', hosts: ['x.com', 'twitter.com'] },
-  bluesky: { name: 'Bluesky', group: 'social', hosts: ['bsky.app', 'bsky.social'] },
-  instagram: { name: 'Instagram', group: 'social', hosts: ['instagram.com'] },
-  youtube: { name: 'YouTube', group: 'social', hosts: ['youtube.com', 'youtu.be'] },
-  pixiv: { name: 'Pixiv', group: 'social', hosts: ['pixiv.net'] },
-  furaffinity: { name: 'Fur Affinity', group: 'social', hosts: ['furaffinity.net'] },
-  vgen: { name: 'VGen', group: 'social', hosts: ['vgen.co'] },
-  deviantart: { name: 'DeviantArt', group: 'social', hosts: ['deviantart.com'] },
-  artstation: { name: 'ArtStation', group: 'social', hosts: ['artstation.com'] },
-  tiktok: { name: 'TikTok', group: 'social', hosts: ['tiktok.com'] },
-  tumblr: { name: 'Tumblr', group: 'social', hosts: ['tumblr.com'] },
-  twitch: { name: 'Twitch', group: 'social', hosts: ['twitch.tv'] },
-  facebook: { name: 'Facebook', group: 'social', hosts: ['facebook.com', 'fb.com'] },
-  vk: { name: 'VK', group: 'social', hosts: ['vk.com', 'vk.ru'] },
-  f95zone: { name: 'F95Zone', group: 'other', hosts: ['f95zone.to'] },
-  redbubble: { name: 'Redbubble', group: 'other', hosts: ['redbubble.com'] },
-  imdb: { name: 'IMDb', group: 'other', hosts: ['imdb.com'] },
+  patreon: { name: 'Patreon', group: 'support', icon: 'patreon', color: '#ff424d', hosts: ['patreon.com'] },
+  subscribestar: { name: 'SubscribeStar', group: 'support', color: '#f5b301', hosts: ['subscribestar.adult', 'subscribestar.com'] },
+  boosty: { name: 'Boosty', group: 'support', icon: 'boosty', color: '#f15f2c', hosts: ['boosty.to'] },
+  kofi: { name: 'Ko-fi', group: 'support', icon: 'kofi', color: '#ff6433', hosts: ['ko-fi.com'] },
+  kickstarter: { name: 'Kickstarter', group: 'support', icon: 'kickstarter', color: '#05ce78', hosts: ['kickstarter.com'] },
+  buymeacoffee: { name: 'Buy Me a Coffee', group: 'support', icon: 'buymeacoffee', color: '#ffdd00', hosts: ['buymeacoffee.com'] },
+  fanbox: { name: 'Fanbox', group: 'support', color: '#fdc52c', hosts: ['fanbox.cc'] },
+  ych: { name: 'YCH.commishes', group: 'support', color: '#ff7a59', hosts: ['ych.commishes.com'] },
+  fantia: { name: 'Fantia', group: 'support', color: '#ea4c89', hosts: ['fantia.jp'] },
+  discord: { name: 'Discord', group: 'community', icon: 'discord', color: '#7984f5', hosts: ['discord.gg', 'discord.com'] },
+  telegram: { name: 'Telegram', group: 'community', icon: 'telegram', color: '#26a5e4', hosts: ['t.me', 'telegram.me'] },
+  reddit: { name: 'Reddit', group: 'community', icon: 'reddit', color: '#ff4500', hosts: ['reddit.com'] },
+  twitter: { name: 'Twitter', group: 'social', icon: 'x', color: '#e7e9ea', hosts: ['x.com', 'twitter.com'] },
+  bluesky: { name: 'Bluesky', group: 'social', icon: 'bluesky', color: '#3b9bff', hosts: ['bsky.app', 'bsky.social'] },
+  instagram: { name: 'Instagram', group: 'social', icon: 'instagram', color: '#ff3d8a', hosts: ['instagram.com'] },
+  youtube: { name: 'YouTube', group: 'social', icon: 'youtube', color: '#ff3b3b', hosts: ['youtube.com', 'youtu.be'] },
+  pixiv: { name: 'Pixiv', group: 'social', icon: 'pixiv', color: '#3aa9ff', hosts: ['pixiv.net'] },
+  furaffinity: { name: 'Fur Affinity', group: 'social', icon: 'furaffinity', color: '#faaf3a', hosts: ['furaffinity.net'] },
+  vgen: { name: 'VGen', group: 'social', color: '#5ed69a', hosts: ['vgen.co'] },
+  deviantart: { name: 'DeviantArt', group: 'social', icon: 'deviantart', color: '#05cc47', hosts: ['deviantart.com'] },
+  artstation: { name: 'ArtStation', group: 'social', icon: 'artstation', color: '#13aff0', hosts: ['artstation.com'] },
+  tiktok: { name: 'TikTok', group: 'social', icon: 'tiktok', color: '#ff2d6f', hosts: ['tiktok.com'] },
+  tumblr: { name: 'Tumblr', group: 'social', icon: 'tumblr', color: '#9fb6d6', hosts: ['tumblr.com'] },
+  twitch: { name: 'Twitch', group: 'social', icon: 'twitch', color: '#a970ff', hosts: ['twitch.tv'] },
+  facebook: { name: 'Facebook', group: 'social', icon: 'facebook', color: '#3b8bff', hosts: ['facebook.com', 'fb.com'] },
+  vk: { name: 'VK', group: 'social', icon: 'vk', color: '#3d8bff', hosts: ['vk.com', 'vk.ru'] },
+  f95zone: { name: 'F95Zone', group: 'other', color: '#d9534f', hosts: ['f95zone.to'] },
+  redbubble: { name: 'Redbubble', group: 'other', icon: 'redbubble', color: '#ff4b4b', hosts: ['redbubble.com'] },
+  imdb: { name: 'IMDb', group: 'other', icon: 'imdb', color: '#f5c518', hosts: ['imdb.com'] },
   other: { name: 'Інший ресурс', group: 'other' },
 };
 
@@ -89,12 +95,33 @@ export function platformIcon(platform: string | null | undefined) {
   return (Object.hasOwn(platforms, key) && platforms[key].icon) || 'link';
 }
 
+/** Whether the platform has its own icon; without one it is shown by its first letter. */
+export function platformHasIcon(platform: string | null | undefined) {
+  const key = platformKey(platform);
+  return Object.hasOwn(platforms, key) && Boolean(platforms[key].icon);
+}
+
+const neutralColor = '#aab6c8';
+
+/** Brand colour of a platform; the site, «other» and unknown platforms get a neutral one. */
+export function platformColor(platform: string | null | undefined) {
+  const key = platformKey(platform);
+  return (Object.hasOwn(platforms, key) && platforms[key].color) || neutralColor;
+}
+
+/** Group of a link: by its platform, or by its roles when the platform is unknown. */
+export function platformGroup(link: { platform: string; roles?: string[] }): PlatformGroup {
+  const key = platformKey(link.platform);
+  return (Object.hasOwn(platforms, key) ? platforms[key].group : undefined)
+    ?? roleGroups.find(([role]) => link.roles?.includes(role))?.[1] ?? 'other';
+}
+
 type OrderedLink = { platform: string; roles?: string[]; label?: string; url: string };
 
 function rank(link: OrderedLink) {
   const key = platformKey(link.platform);
   const known = Object.hasOwn(platforms, key) ? platforms[key] : undefined;
-  const group = known?.group ?? roleGroups.find(([role]) => link.roles?.includes(role))?.[1] ?? 'other';
+  const group = platformGroup(link);
   const keys = Object.keys(platforms);
   return [groupOrder.indexOf(group), known ? keys.indexOf(key) : keys.length];
 }
