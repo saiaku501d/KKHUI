@@ -2,7 +2,7 @@
 import developers from '../data/developers.json';
 import DeveloperCard from './DeveloperCard.astro';
 import InlineContributors from './InlineContributors.astro';
-import { inlineCreditsOfGame, participation } from '../lib/participation';
+import { inlineCreditsOfGame, participation, rolesText } from '../lib/participation';
 interface Props { gameId: string }
 const { gameId } = Astro.props;
 const developersById = new Map(developers.map(dev => [dev.id, dev]));
@@ -22,9 +22,9 @@ const credits = participation.credits
       {credits.map(credit => (
         <div class="credit-entry">
           {credit.person ? (
-            <DeveloperCard developer={credit.person} context={credit.role} />
+            <DeveloperCard developer={credit.person} context={rolesText(credit)} />
           ) : (
-            <div class="unknown-person">Учасник {credit.personId} · {credit.role}</div>
+            <div class="unknown-person">Учасник {credit.personId} · {rolesText(credit)}</div>
           )}
           {(credit.organization || credit.sourceUrl) && (
             <p class="credit-meta">

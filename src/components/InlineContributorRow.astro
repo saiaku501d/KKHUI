@@ -1,16 +1,18 @@
 ---
+import { rolesText } from '../lib/participation';
 import type { InlineCredit } from '../lib/participation';
 
 /** One person without a page: name (linked to them when known), role (linked to the source), country and game. */
 interface Props { credit: InlineCredit; game?: { slug: string; title: string } }
 const { credit, game } = Astro.props;
 const { person } = credit;
+const roles = rolesText(credit);
 ---
 <li>
   <span class="who">{person.url ? <a href={person.url} target="_blank" rel="noopener noreferrer">{person.name}</a> : person.name}</span>
   <span class="role">{credit.sourceUrl
-    ? <a class="source" href={credit.sourceUrl} target="_blank" rel="noopener noreferrer" title="Джерело внеску">{credit.role}</a>
-    : credit.role}</span>
+    ? <a class="source" href={credit.sourceUrl} target="_blank" rel="noopener noreferrer" title="Джерело внеску">{roles}</a>
+    : roles}</span>
   {(person.country || game) && (
     <span class="meta">
       {person.country}{person.country && game && ' · '}{game && <a href={`/games/${game.slug}/`}>{game.title}</a>}

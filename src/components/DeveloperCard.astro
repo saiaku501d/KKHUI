@@ -29,7 +29,7 @@ const typeLabels: Record<string, string> = {
     <span class="developer-info">
       <strong class="developer-name" title={developer.name}>{developer.name}</strong>
       <span class="developer-details">{typeLabels[developer.type ?? 'unknown'] ?? 'Розробник'}</span>
-      {context && <span class="developer-context" title={context}>Роль: {context}</span>}
+      {context && <span class="developer-context" title={context}>{context}</span>}
       {typeof gameCount === 'number' && <span class="game-count">Ігор: {gameCount}</span>}
     </span>
   </a>

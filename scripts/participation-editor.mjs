@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { validateParticipation } from "./participation-validation.mjs";
+import { parseCustomRoles, roleGroups, rolesText, typicalRoles } from "./participation-roles.mjs";
 
 const run = promisify(execFile);
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -59,8 +60,34 @@ button:hover{filter:brightness(1.1)}button.delete{background:#793f4c;margin:0}
 small,.note{color:#afbdd0;line-height:1.5}small{display:block;font-size:.8rem;margin-top:5px}.note{background:#232d40;border-left:3px solid #6279bd;padding:11px;margin-bottom:15px}
 .actions{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}.actions form{margin:0}
 .notice{background:#28364c;border:1px solid #566e9c;border-radius:8px;padding:12px;margin-bottom:15px}
+fieldset.roles{border:1px solid #303948;border-radius:8px;margin:12px 0 0;padding:8px 12px 12px}fieldset.roles legend{font-weight:600;font-size:.9rem;padding:0 4px}
+.role-group{margin-top:8px}.role-group strong{display:block;font-size:.78rem;color:#afbdd0;margin-bottom:4px}
+.role-group label{display:inline-flex;align-items:center;gap:5px;margin:0 12px 5px 0;font-weight:400;font-size:.86rem}.role-group input,.check input{width:auto}
+.check{display:flex;align-items:center;gap:8px;font-weight:400}
 @media(max-width:800px){.grid{grid-template-columns:1fr}main{padding:0 12px}.card{padding:15px}}
 `;
+
+/** Typical roles as grouped check boxes, a field for roles outside the list, a note and, optionally, «former». */
+function rolePicker({former = true} = {}) {
+  const groups = Object.entries(roleGroups).map(([group, title]) => {
+    const roles = Object.entries(typicalRoles).filter(([, role]) => role.group === group);
+    return `<div class="role-group"><strong>${esc(title)}</strong>${roles.map(([key, role]) =>
+      `<label><input type="checkbox" name="roles" value="${esc(key)}">${esc(role.label)}</label>`).join("")}</div>`;
+  }).join("");
+  return `<fieldset class="roles"><legend>Ролі</legend>${groups}
+    <label>Інші ролі (через кому, якщо немає в списку)</label><input name="customRoles" maxlength="300" placeholder="Наприклад: Режисура катсцен">
+    <label>Примітка (необов'язково)</label><input name="note" maxlength="200" placeholder="Наприклад: дизайн Аделіни; сцени душу й темного провулку">
+    ${former ? `<label class="check"><input type="checkbox" name="former" value="1"> Колишній учасник команди</label>` : ""}</fieldset>`;
+}
+
+/** Roles of a form: ticked typical roles first, then the ones written by hand, each once. */
+function readRoles(form) {
+  const roles = [...new Set([...form.getAll("roles").map(String), ...parseCustomRoles(one(form, "customRoles"))])];
+  if (!roles.length) throw problem("Обери хоча б одну роль або впиши свою.");
+  if (roles.some(role => role.length > 60)) throw problem("Назва ролі має бути не довшою за 60 символів.");
+  const note = one(form, "note");
+  return {roles, ...(note ? {note} : {}), ...(form.get("former") ? {former: true} : {})};
+}
 
 function hidden(csrfToken, version, id = "") {
   return `<input type="hidden" name="token" value="${esc(csrfToken)}">
@@ -92,7 +119,7 @@ export async function renderParticipationEditor(csrfToken, notice = "") {
     ${hidden(csrfToken, version)}<input type="hidden" name="action" value="addMembership">
     <label>Людина</label><select name="personId" required><option value="">— Обери —</option>${selectOptions(people)}</select>
     <label>Команда або студія</label><select name="organizationId" required><option value="">— Обери —</option>${selectOptions(organizations)}</select>
-    <label>Роль у команді</label><input name="role" maxlength="200" required placeholder="Програміст, художник, учасник…">
+    ${rolePicker()}
     <label>Джерело (URL, необов'язково)</label><input name="sourceUrl" type="url" maxlength="1800" placeholder="https://...">
     <button type="submit">Додати членство</button></form>
     <small>Якщо людина працює самостійно, окрему студію створювати не потрібно.</small>
@@ -103,32 +130,32 @@ export async function renderParticipationEditor(csrfToken, notice = "") {
     <label>Людина</label><select name="personId" required><option value="">— Обери —</option>${selectOptions(people)}</select>
     <label>У складі якої команди (необов'язково)</label><select name="organizationId"><option value="">Без прив'язки до команди</option>${selectOptions(organizations)}</select>
     <small>Якщо вибрана команда, членство цієї людини в ній повинно бути вже додане.</small>
-    <label>Роль у грі</label><input name="role" maxlength="200" required placeholder="Сценарій, код, ілюстрації…">
+    ${rolePicker()}
     <label>Джерело (URL, необов'язково)</label><input name="sourceUrl" type="url" maxlength="1800" placeholder="https://...">
     <button type="submit">Додати внесок</button></form>
   </section></div>
   <section class="card"><h2>3. Учасник без сторінки</h2>
-    <p class="note">Для людей, які трапляються в одній грі: фрилансерів, запрошених художників, композиторів. Вони показуються в учасниках гри та окремим блоком на сторінці її розробника, але не в списку розробників. Один запис — одна людина з однією роллю.</p>
+    <p class="note">Для людей, які трапляються в одній грі: фрилансерів, запрошених художників, композиторів. Вони показуються в учасниках гри та окремим блоком на сторінці її розробника, але не в списку розробників. Один запис — одна людина.</p>
     <form method="post" action="/participation/save">
     ${hidden(csrfToken, version)}<input type="hidden" name="action" value="addInlineCredit">
     <div class="grid">
       <div><label>Гра</label><select name="gameId" required><option value="">— Обери —</option>${gameChoices}</select></div>
       <div><label>У складі якої команди (необов'язково)</label><select name="organizationId"><option value="">Без прив'язки — показати в розробника гри</option>${selectOptions(organizations)}</select></div>
       <div><label>Ім'я або псевдонім</label><input name="name" maxlength="120" required></div>
-      <div><label>Роль у грі</label><input name="role" maxlength="200" required placeholder="Ілюстрації, музика, переклад…"></div>
       <div><label>Країна (необов'язково)</label><input name="country" maxlength="80" list="participation-countries" placeholder="Україна, Польща…"></div>
       <div><label>Посилання на людину (необов'язково)</label><input name="url" type="url" maxlength="1800" placeholder="Портфоліо, ArtStation, соцмережа…"></div>
     </div>
+    ${rolePicker()}
     <label>Джерело внеску (URL, необов'язково)</label><input name="sourceUrl" type="url" maxlength="1800" placeholder="Титри, сторінка гри, допис…">
     <datalist id="participation-countries">${countries.map(country => `<option value="${esc(country)}">`).join("")}</datalist>
     <button type="submit">Додати учасника</button></form>
   </section>
   <div class="grid"><section class="card"><h2>Членства (${data.memberships.length})</h2><ul class="list">
-  ${data.memberships.map(m => `<li class="actions"><div><strong>${esc(names.get(m.personId) ?? m.personId)}</strong> → ${esc(names.get(m.organizationId) ?? m.organizationId)}<br><small>${esc(m.role)} ${m.sourceUrl ? `· <a href="${esc(m.sourceUrl)}" target="_blank" rel="noopener noreferrer">Джерело</a>` : ""}</small></div>
+  ${data.memberships.map(m => `<li class="actions"><div><strong>${esc(names.get(m.personId) ?? m.personId)}</strong> → ${esc(names.get(m.organizationId) ?? m.organizationId)}<br><small>${esc(rolesText(m))} ${m.sourceUrl ? `· <a href="${esc(m.sourceUrl)}" target="_blank" rel="noopener noreferrer">Джерело</a>` : ""}</small></div>
     <form method="post" action="/participation/save">${hidden(csrfToken, version, m.id)}<input type="hidden" name="action" value="deleteMembership"><button class="delete" type="submit">Видалити</button></form></li>`).join("") || "<li>Записів немає.</li>"}
   </ul></section><section class="card"><h2>Внески в ігри (${data.credits.length})</h2><ul class="list">
   ${data.credits.map(c => `<li class="actions"><div><strong>${esc(creditName(c))}</strong> — ${esc(gameNames.get(c.gameId) ?? c.gameId)}<br>
-    <small>${esc(c.role)}${c.organizationId ? ` · у складі ${esc(names.get(c.organizationId) ?? c.organizationId)}` : ""} ${c.sourceUrl ? `· <a href="${esc(c.sourceUrl)}" target="_blank" rel="noopener noreferrer">Джерело</a>` : ""}</small></div>
+    <small>${esc(rolesText(c))}${c.organizationId ? ` · у складі ${esc(names.get(c.organizationId) ?? c.organizationId)}` : ""} ${c.sourceUrl ? `· <a href="${esc(c.sourceUrl)}" target="_blank" rel="noopener noreferrer">Джерело</a>` : ""}</small></div>
     <form method="post" action="/participation/save">${hidden(csrfToken, version, c.id)}<input type="hidden" name="action" value="deleteCredit"><button class="delete" type="submit">Видалити</button></form></li>`).join("") || "<li>Записів немає.</li>"}
   </ul></section></div>
   </main></body></html>`;
@@ -165,30 +192,30 @@ export async function saveParticipationFromForm(form) {
   if (action === "addMembership") {
     const personId = one(form, "personId");
     const organizationId = one(form, "organizationId");
-    const role = one(form, "role");
+    const roles = readRoles(form);
     const sourceUrl = urlOrNull(form);
     affectedId = `mbr-${randomUUID()}`;
-    next.memberships.push({ id: affectedId, personId, organizationId, role, sourceUrl });
+    next.memberships.push({ id: affectedId, personId, organizationId, ...roles, sourceUrl });
     notice = "membership";
   } else if (action === "addCredit") {
     const gameId = one(form, "gameId");
     const personId = one(form, "personId");
     const organizationId = one(form, "organizationId") || null;
-    const role = one(form, "role");
+    const roles = readRoles(form);
     const sourceUrl = urlOrNull(form);
     affectedId = `credit-${randomUUID()}`;
-    next.credits.push({ id: affectedId, gameId, personId, organizationId, role, sourceUrl });
+    next.credits.push({ id: affectedId, gameId, personId, organizationId, ...roles, sourceUrl });
     notice = "credit";
   } else if (action === "addInlineCredit") {
     const gameId = one(form, "gameId");
     const organizationId = one(form, "organizationId") || null;
     const name = one(form, "name");
-    const role = one(form, "role");
+    const roles = readRoles(form);
     const country = one(form, "country") || null;
     const url = optionalUrl(form, "url", "Посилання на людину");
     const sourceUrl = urlOrNull(form);
     affectedId = `credit-${randomUUID()}`;
-    next.credits.push({ id: affectedId, gameId, person: { name, country, url }, organizationId, role, sourceUrl });
+    next.credits.push({ id: affectedId, gameId, person: { name, country, url }, organizationId, ...roles, sourceUrl });
     notice = "inlineCredit";
   } else if (action === "deleteMembership" || action === "deleteCredit") {
     affectedId = one(form, "id");

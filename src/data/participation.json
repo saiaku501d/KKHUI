@@ -4,42 +4,59 @@
       "id": "mbr-2e9ba9aa-f362-449b-93cb-cdcd40685f99",
       "personId": "dev-6e13f46e-0219-4e10-b646-7e6c30ddb2d5",
       "organizationId": "studio-001",
-      "role": "Арт",
+      "roles": [
+        "art"
+      ],
       "sourceUrl": null
     },
     {
       "id": "mbr-a9e62374-0011-4ba2-a5dd-123d81ed0d01",
       "personId": "dev-ludvig-5e0bccae0e3104a8",
       "organizationId": "studio-001",
-      "role": "Програмна частина?",
+      "roles": [
+        "programming"
+      ],
+      "note": "роль не підтверджена",
       "sourceUrl": "https://t.me/sphenodaileNSFW/497"
     },
     {
       "id": "mbr-b43d5809-80ae-4b4a-951c-6267f1d91fd5",
       "personId": "dev-orest-kwitka-c2d350afb7839cae",
       "organizationId": "dev-call-of-beyond-team-8b68683f5eaf2845",
-      "role": "Програмування",
+      "roles": [
+        "programming"
+      ],
       "sourceUrl": "https://discord.com/channels/1104704760327720990/1104714439342706688/1104720379374751774"
     },
     {
       "id": "mbr-7626aec4-886f-4391-b5a1-751fe71aab10",
       "personId": "dev-sirene-facadf166294530b",
       "organizationId": "dev-call-of-beyond-team-8b68683f5eaf2845",
-      "role": "3D-арт",
+      "roles": [
+        "art3d"
+      ],
       "sourceUrl": "https://discord.com/channels/1104704760327720990/1104714439342706688/1104720379374751774"
     },
     {
       "id": "mbr-b4474f3d-202c-4a96-9db5-37bef3c9bac5",
       "personId": "dev-peter-snayde-ec650269a2e44b1f",
       "organizationId": "dev-steamup-18067cefc69c5f54",
-      "role": "Ігровий дизайн, Менеджмент проєкту, Анімація 3D, Програмування",
+      "roles": [
+        "game_design",
+        "project_management",
+        "animation3d",
+        "programming"
+      ],
       "sourceUrl": "https://patreon.com/SteamUP"
     },
     {
       "id": "mbr-42ea02f9-1be0-4291-85b1-bf67b6a5ed75",
       "personId": "dev-yoroi-2648517f9d3c389f",
       "organizationId": "dev-steamup-18067cefc69c5f54",
-      "role": "Англійська локалізація",
+      "roles": [
+        "translation"
+      ],
+      "note": "англійська",
       "sourceUrl": "https://patreon.com/SteamUP"
     }
   ],
@@ -49,7 +66,9 @@
       "gameId": "game-001",
       "personId": "dev-6e13f46e-0219-4e10-b646-7e6c30ddb2d5",
       "organizationId": "studio-001",
-      "role": "Арт",
+      "roles": [
+        "art"
+      ],
       "sourceUrl": null
     },
     {
@@ -57,7 +76,10 @@
       "gameId": "game-001",
       "personId": "dev-ludvig-5e0bccae0e3104a8",
       "organizationId": "studio-001",
-      "role": "Програмна частина?",
+      "roles": [
+        "programming"
+      ],
+      "note": "роль не підтверджена",
       "sourceUrl": "https://t.me/sphenodaileNSFW/497"
     },
     {
@@ -65,7 +87,9 @@
       "gameId": "game-call-of-beyond-14de4fe8ff0f6956",
       "personId": "dev-orest-kwitka-c2d350afb7839cae",
       "organizationId": "dev-call-of-beyond-team-8b68683f5eaf2845",
-      "role": "Програмування",
+      "roles": [
+        "programming"
+      ],
       "sourceUrl": "https://discord.com/channels/1104704760327720990/1104714439342706688/1104720379374751774"
     },
     {
@@ -73,7 +97,9 @@
       "gameId": "game-call-of-beyond-14de4fe8ff0f6956",
       "personId": "dev-sirene-facadf166294530b",
       "organizationId": "dev-call-of-beyond-team-8b68683f5eaf2845",
-      "role": "3D-арт",
+      "roles": [
+        "art3d"
+      ],
       "sourceUrl": "https://discord.com/channels/1104704760327720990/1104714439342706688/1104720379374751774"
     }
   ]

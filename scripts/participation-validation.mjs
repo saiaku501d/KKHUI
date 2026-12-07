@@ -1,14 +1,22 @@
 import { z } from "zod";
+import { isTypicalRole } from "./participation-roles.mjs";
 
 const text = z.string().trim().min(1);
 const sourceUrl = z.httpUrl().nullable();
+// Typical role keys (participation-roles.mjs) or, for work they do not cover, a role written by hand.
+const roles = z.array(text.max(60)).min(1).max(12)
+  .refine(list => new Set(list).size === list.length, "Роль повторюється.");
+const note = text.max(200).optional();
+const former = z.literal(true).optional();
 
 export const participationSchema = z.strictObject({
   memberships: z.array(z.strictObject({
     id: z.string().regex(/^mbr-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/),
     personId: text,
     organizationId: text,
-    role: text,
+    roles,
+    note,
+    former,
     sourceUrl,
   })),
   // A credit names either a developer with a page (personId) or a person without one (person):
@@ -23,7 +31,9 @@ export const participationSchema = z.strictObject({
       url: z.httpUrl().nullable().optional(),
     }).optional(),
     organizationId: text.nullable(),
-    role: text,
+    roles,
+    note,
+    former,
     sourceUrl,
   }).refine(credit => Boolean(credit.personId) !== Boolean(credit.person), {
     message: "Внесок має вказувати або розробника (personId), або учасника без сторінки (person).",
@@ -76,7 +86,8 @@ export function validateParticipation(doc, developers, games) {
       }
     }
     const who = c.personId ?? `name:${c.person.name.toLocaleLowerCase("uk-UA")}`;
-    const key = JSON.stringify([c.gameId, who, c.organizationId, c.role.toLocaleLowerCase("uk-UA")]);
+    const roleKey = [...c.roles].map(role => isTypicalRole(role) ? role : role.toLocaleLowerCase("uk-UA")).sort().join("|");
+    const key = JSON.stringify([c.gameId, who, c.organizationId, roleKey]);
     if (creditCombinations.has(key)) errors.push(`Дублюється внесок ${c.id}`);
     creditCombinations.add(key);
   }

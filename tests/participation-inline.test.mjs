@@ -9,11 +9,11 @@ const developers = [
 const games = [{id: 'g1', developerIds: ['studio']}, {id: 'g2', developerIds: ['solo']}];
 const id = n => `credit-00000000-0000-4000-8000-00000000000${n}`;
 const inline = (n, over = {}) => ({id: id(n), gameId: 'g1', person: {name: 'Anna K.', country: 'Польща', url: 'https://example.org/anna'},
-  organizationId: null, role: 'Ілюстрації', sourceUrl: null, ...over});
+  organizationId: null, roles: ['art'], sourceUrl: null, ...over});
 const doc = credits => ({memberships: [], credits});
 
 test('внесок учасника без сторінки: ім\'я, роль, країна й посилання без запису розробника', () => {
-  assert.deepEqual(validateParticipation(doc([inline(1), inline(2, {organizationId: 'studio', role: 'Музика'})]), developers, games), []);
+  assert.deepEqual(validateParticipation(doc([inline(1), inline(2, {organizationId: 'studio', roles: ['music']})]), developers, games), []);
   // Exactly one of personId and person.
   assert.match(validateParticipation(doc([inline(1, {personId: 'member'})]), developers, games).join('\n'), /або розробника/);
   const {person, ...neither} = inline(1);

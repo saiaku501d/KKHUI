@@ -1,6 +1,9 @@
 // Who took part in a game: members of teams and studios, and personal credits. A credit names either a developer
 // with a page (personId) or a person without one (person), such as a freelancer met in a single game.
 import participationJson from '../data/participation.json';
+import { rolesText } from '../../scripts/participation-roles.mjs';
+
+export { rolesText };
 
 export type InlinePerson = { name: string; country?: string | null; url?: string | null };
 export type Credit = {
@@ -9,10 +12,16 @@ export type Credit = {
   personId?: string;
   person?: InlinePerson;
   organizationId: string | null;
-  role: string;
+  /** Typical role keys (scripts/participation-roles.mjs) or roles written by hand. */
+  roles: string[];
+  note?: string;
+  /** No longer in the team. */
+  former?: true;
   sourceUrl: string | null;
 };
-export type Membership = { id: string; personId: string; organizationId: string; role: string; sourceUrl: string | null };
+export type Membership = {
+  id: string; personId: string; organizationId: string; roles: string[]; note?: string; former?: true; sourceUrl: string | null;
+};
 export type InlineCredit = Credit & { person: InlinePerson };
 
 // JSON with empty or mixed arrays gives TypeScript narrow types; the data is checked by validate:data.
@@ -20,8 +29,9 @@ export const participation = participationJson as unknown as { memberships: Memb
 
 export const isInlineCredit = (credit: Credit): credit is InlineCredit => !credit.personId && Boolean(credit.person);
 
-const byRoleAndName = (a: InlineCredit, b: InlineCredit) =>
-  a.role.localeCompare(b.role, 'uk') || a.person.name.localeCompare(b.person.name, 'uk');
+// Current members first, then by role and name.
+const byRoleAndName = (a: InlineCredit, b: InlineCredit) => Number(Boolean(a.former)) - Number(Boolean(b.former))
+  || rolesText(a, { former: false }).localeCompare(rolesText(b, { former: false }), 'uk') || a.person.name.localeCompare(b.person.name, 'uk');
 
 export function inlineCreditsOfGame(gameId: string): InlineCredit[] {
   return participation.credits.filter(isInlineCredit).filter(credit => credit.gameId === gameId).sort(byRoleAndName);

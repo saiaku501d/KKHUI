@@ -2,7 +2,7 @@
 import developers from '../../data/developers.json';
 import games from '../../data/games.json';
 import InlineContributors from '../../components/InlineContributors.astro';
-import { inlineCreditsOfDeveloper, participation } from '../../lib/participation';
+import { inlineCreditsOfDeveloper, participation, rolesText } from '../../lib/participation';
 import type { Credit } from '../../lib/participation';
 
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -77,7 +77,8 @@ const relatedDevelopers = memberships
     membership,
     other: developersById.get(isPerson ? membership.organizationId : membership.personId),
   }))
-  .filter((entry): entry is typeof entry & { other: (typeof developers)[number] } => Boolean(entry.other));
+  .filter((entry): entry is typeof entry & { other: (typeof developers)[number] } => Boolean(entry.other))
+  .sort((a, b) => Number(Boolean(a.membership.former)) - Number(Boolean(b.membership.former)));
 const affiliationCount = new Set(relatedDevelopers.map(entry => entry.other.id)).size;
 const creditGameCount = creditsByGame.size;
 const organizationCreditGameCount = isPerson ? 0 : new Set(
@@ -133,8 +134,8 @@ const country = developer.country?.trim() || 'Не встановлено';
                 <div class="game-entry">
                   <GameCard game={game} />
                   {creditsByGame.has(game.id) && (
-                    <p class="credit-label" title={creditsByGame.get(game.id)!.map(item => item.role).join(', ')}>
-                      Внесок: {Array.from(new Set(creditsByGame.get(game.id)!.map(item => item.role))).join(', ')}
+                    <p class="credit-label" title={creditsByGame.get(game.id)!.map(item => rolesText(item)).join('; ')}>
+                      Внесок: {creditsByGame.get(game.id)!.map(item => rolesText(item, { former: false })).join('; ')}
                     </p>
                   )}
                 </div>
@@ -156,7 +157,7 @@ const country = developer.country?.trim() || 'Не встановлено';
             <div class="people-grid">
               {relatedDevelopers.map(({ membership, other }) => (
                 <div class="affiliation-entry">
-                  <DeveloperCard developer={other} context={membership.role} />
+                  <DeveloperCard developer={other} context={rolesText(membership)} />
                   {membership.sourceUrl && (
                     <a class="source-link" href={membership.sourceUrl} target="_blank" rel="noopener noreferrer">Джерело зв'язку</a>
                   )}
