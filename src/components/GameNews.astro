@@ -1,0 +1,61 @@
+---
+import PlatformLabel from './PlatformLabel.astro';
+import { newsOfGame } from '../lib/game-news';
+
+/**
+ * The latest news of a game from its developers: date, source, version named in the title, the start of the text and
+ * a link to the original. Items Steam marks as adult-only show neither title nor text.
+ */
+interface Props { gameId: string; steamAppId?: string | number | null }
+const { gameId, steamAppId } = Astro.props;
+const items = newsOfGame(gameId);
+// «All news» leads to the sources the shown items come from: Steam's news hub of the app, the itch.io devlog.
+const itchDevlog = items.find(item => item.source === 'itch')?.url.replace(/(\/devlog)\/.*$/, '$1');
+const all = [
+  ...(steamAppId != null && items.some(item => item.source === 'steam') ? [{ platform: 'steam', url: `https://store.steampowered.com/news/app/${steamAppId}` }] : []),
+  ...(itchDevlog ? [{ platform: 'itch', url: itchDevlog }] : []),
+];
+---
+{items.length > 0 && (
+  <section class="game-news" id="game-news" aria-labelledby="game-news-title">
+    <h2 id="game-news-title">Новини розробника</h2>
+    <ol>
+      {items.map(item => (
+        <li>
+          <p class="meta">
+            <time datetime={item.date}>{item.date}</time>
+            <PlatformLabel platform={item.source} />
+            {item.version && <span class="version">v{item.version}</span>}
+          </p>
+          {item.adult ? (
+            <p class="title"><a href={item.url} target="_blank" rel="noopener noreferrer">Оголошення з позначкою «лише для дорослих»</a></p>
+          ) : (
+            <>
+              <p class="title"><a href={item.url} target="_blank" rel="noopener noreferrer">{item.title}</a></p>
+              {item.excerpt && <p class="excerpt">{item.excerpt}</p>}
+            </>
+          )}
+        </li>
+      ))}
+    </ol>
+    {all.length > 0 && (
+      <p class="all">Усі новини: {all.map((source, index) => <>{index > 0 && ' · '}<PlatformLabel platform={source.platform} href={source.url} /></>)}</p>
+    )}
+  </section>
+)}
+
+<style>
+  .game-news{min-width:0}
+  h2{font-size:1.2rem;margin:0 0 10px}
+  ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+  li{padding:10px 0;border-bottom:1px solid #232a35;min-width:0}
+  .meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin:0 0 3px;font-size:.76rem;color:#9fb0c6}
+  time{font-variant-numeric:tabular-nums}
+  .version{padding:0 6px;border:1px solid #3a4252;border-radius:5px;font-size:.7rem;color:#c4ccda}
+  .title{margin:0;font-weight:600;font-size:.95rem}
+  .title a{color:#eef2f8;text-decoration:none}
+  .title a:hover{text-decoration:underline}
+  .excerpt{margin:3px 0 0;color:#b8c4d6;font-size:.86rem;line-height:1.55;overflow-wrap:anywhere}
+  .all{margin:10px 0 0;font-size:.82rem;color:#9fb0c6}
+  .all :global(a){color:#aec4ff}
+</style>

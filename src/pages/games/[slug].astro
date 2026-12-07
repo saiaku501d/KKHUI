@@ -9,6 +9,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import GameCover from '../../components/GameCover.astro';
 import DeveloperCard from '../../components/DeveloperCard.astro';
 import GameContributorCards from '../../components/GameContributorCards.astro';
+import GameNews from '../../components/GameNews.astro';
 import WarningStatements from '../../components/WarningStatements.astro';
 import EvidenceList from '../../components/EvidenceList.astro';
 import GameInfoSidebar from '../../components/GameInfoSidebar.astro';
@@ -137,6 +138,7 @@ const releaseYear = fullMilestone?.kind === 'full_release'
         </section>
 
         <GameContributorCards gameId={game.id} />
+        <GameNews gameId={game.id} steamAppId={game.steam?.appId} />
         <WarningStatements mode="details" rating={rating} />
         <EvidenceList gameId={game.id} />
       </article>
