@@ -619,5 +619,39 @@
       "at": "2026-12-06T23:44:11.576Z",
       "note": ""
     }
+  },
+  {
+    "id": "4575bfea-c632-4a9a-a8fd-b1ad5b1494c6",
+    "kind": "developer",
+    "subjectId": "Voytsik-003",
+    "reason": "standard-6339669f-0bca-4b3d-aea4-c30dc10bdff8",
+    "assessment": "positive",
+    "description": "Зазначено у профілі",
+    "sourceUrl": "https://f95zone.to/members/voytsik.2795178/",
+    "observedOn": "2026-12-07",
+    "origin": "manual",
+    "status": "confirmed",
+    "review": {
+      "by": "editor",
+      "at": "2026-12-07T10:36:39.116Z",
+      "note": ""
+    }
+  },
+  {
+    "id": "d70fe542-363e-4199-8065-4cc92360a9ad",
+    "kind": "developer",
+    "subjectId": "dev-p-s-y-c-h-o-e8ca7b07481c29a4",
+    "reason": "standard-6339669f-0bca-4b3d-aea4-c30dc10bdff8",
+    "assessment": "positive",
+    "description": "Не зазначено в профілях, проте є допис про початок війни",
+    "sourceUrl": "https://www.patreon.com/P_S_Y_C_H_O/posts/war-war-never-65827043",
+    "observedOn": "2026-12-07",
+    "origin": "manual",
+    "status": "confirmed",
+    "review": {
+      "by": "editor",
+      "at": "2026-12-07T10:55:49.148Z",
+      "note": ""
+    }
   }
 ]

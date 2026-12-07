@@ -6008,5 +6008,396 @@
         ]
       }
     ]
+  },
+  {
+    "id": "history-1d383bbc-7ab7-41ec-851b-618ea0e5965a",
+    "proposalId": "catalog:9ac00f36-71b2-4037-9e10-5819633281c0",
+    "subject": {
+      "kind": "developer",
+      "id": "Voytsik-003"
+    },
+    "appliedAt": "2026-12-07T10:38:04.839Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-f6505003-6a7d-414a-a945-2197d7ba086b",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://voytsik.itch.io/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-9764faa9-7c38-4fc7-8e7b-4529ef2f0102",
+            "platform": "telegram",
+            "label": "Telegram",
+            "url": "https://t.me/voytsik",
+            "roles": [
+              "community",
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-fed8e664-61b2-4526-8f48-2b4dda5435fc",
+            "platform": "f95zone",
+            "label": "F95Zone",
+            "url": "https://f95zone.to/members/voytsik.2795178/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-f6505003-6a7d-414a-a945-2197d7ba086b",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://voytsik.itch.io/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-9764faa9-7c38-4fc7-8e7b-4529ef2f0102",
+            "platform": "telegram",
+            "label": "Telegram",
+            "url": "https://t.me/voytsik",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-fed8e664-61b2-4526-8f48-2b4dda5435fc",
+            "platform": "f95zone",
+            "label": "F95Zone",
+            "url": "https://f95zone.to/members/voytsik.2795178/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-f9e90264-f920-42c9-805c-fed0f87ef7ed",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/users/405104388680712202",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-d6a66816-6a5a-4977-a639-7f95e1986c11",
+    "proposalId": "catalog:cc7271f7-c20a-4788-8007-a600d797e654",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-p-s-y-c-h-o-e8ca7b07481c29a4"
+    },
+    "appliedAt": "2026-12-07T10:52:59.141Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "country",
+        "before": "Не встановлено",
+        "after": "Україна"
+      },
+      {
+        "field": "type",
+        "before": "unknown",
+        "after": "person"
+      },
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-e781a849-0953-415b-85c0-4c4ac06d9d9c",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/P_S_Y_C_H_O",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-fcd7c370-108c-452f-800f-fc4d3a9708c1",
+            "platform": "subscribestar",
+            "label": "SubscribeStar",
+            "url": "https://subscribestar.adult/p_s_y_c_h_o",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-e781a849-0953-415b-85c0-4c4ac06d9d9c",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/P_S_Y_C_H_O",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-fcd7c370-108c-452f-800f-fc4d3a9708c1",
+            "platform": "subscribestar",
+            "label": "SubscribeStar",
+            "url": "https://subscribestar.adult/p_s_y_c_h_o",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "avatar",
+        "after": "https://i.postimg.cc/mgvZ5mr8/P-S-Y-C-H-O.png"
+      },
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-e781a849-0953-415b-85c0-4c4ac06d9d9c",
+            "language": "en",
+            "text": "I create 3D art for commissions",
+            "observedOn": "2026-12-07"
+          },
+          {
+            "linkId": "link-fcd7c370-108c-452f-800f-fc4d3a9708c1",
+            "language": "en",
+            "text": "Hi! I create Gates Motel. 3D visual novel for adults.",
+            "observedOn": "2026-12-07"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-a8e290eb-06aa-4ba2-b0ef-d9be0843f071",
+    "proposalId": "catalog:4b485c2e-5e55-41ed-89d0-f9b40708a2b4",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-road-foster-6410a0a841065208"
+    },
+    "appliedAt": "2026-12-07T11:11:06.652Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-813ac5b4-2ab9-4e85-a974-40faea996cd4",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/RoadFoster_Artist3D",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-686491ae-a22f-4370-9b70-1ee3828aa1dd",
+            "platform": "kickstarter",
+            "label": "KickStarter",
+            "url": "https://www.kickstarter.com/profile/roadfoster",
+            "roles": [],
+            "public": true
+          },
+          {
+            "id": "link-a85ab8ed-e9ec-42e7-9e07-5a37a72a0705",
+            "platform": "telegram",
+            "label": "Telegram",
+            "url": "https://t.me/RoadFoster_3dArt",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-04d101b2-21bf-43a8-9235-33371a5eda05",
+            "platform": "instagram",
+            "label": "Instagram",
+            "url": "https://www.instagram.com/roadfoster_artist3d",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-ded496cb-76c0-4c56-bd86-30626d085505",
+            "platform": "vgen",
+            "label": "VGen",
+            "url": "https://vgen.co/RoadFoster",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-813ac5b4-2ab9-4e85-a974-40faea996cd4",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/RoadFoster_Artist3D",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-686491ae-a22f-4370-9b70-1ee3828aa1dd",
+            "platform": "kickstarter",
+            "label": "KickStarter",
+            "url": "https://www.kickstarter.com/profile/roadfoster",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-a85ab8ed-e9ec-42e7-9e07-5a37a72a0705",
+            "platform": "telegram",
+            "label": "Telegram",
+            "url": "https://t.me/RoadFoster_3dArt",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-04d101b2-21bf-43a8-9235-33371a5eda05",
+            "platform": "instagram",
+            "label": "Instagram",
+            "url": "https://www.instagram.com/roadfoster_artist3d",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-ded496cb-76c0-4c56-bd86-30626d085505",
+            "platform": "vgen",
+            "label": "VGen",
+            "url": "https://vgen.co/RoadFoster",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-49175e38-8df2-4697-b877-ae1a141ee53a",
+            "platform": "bluesky",
+            "label": "Bluesky",
+            "url": "https://bsky.app/profile/roadfoster3d.bsky.social",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-c65e2eee-658d-4b9d-85ea-cc5727f93a25",
+            "platform": "other",
+            "label": "YCH.commishes",
+            "url": "https://ych.commishes.com/user/RoadFoster/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-713f115d-5374-4c9a-84bb-5547593880f6",
+            "platform": "other",
+            "label": "Cults.",
+            "url": "https://cults3d.com/en/users/RoadFoster/3d-models",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-20094217-d18a-4010-aed0-80df65d16c65",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/Roadfoster_3D",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-e484345f-8237-4ba0-a0dc-73144f96ce44",
+            "platform": "other",
+            "label": "ArtStation",
+            "url": "https://www.artstation.com/road_foster",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-813ac5b4-2ab9-4e85-a974-40faea996cd4",
+            "language": "en",
+            "text": "Hey there welcome to my creative corner! >W<\n\nI'm a passionate 3D artist from Ukraine which specialize in creating 3D OC models, models for printing, and some NSFW content like animations and nude 3D models 👉👈\n\nIf you would like to purchase a model from me or support me, I would greatly appreciate it^^",
+            "observedOn": "2026-12-07"
+          },
+          {
+            "linkId": "link-20094217-d18a-4010-aed0-80df65d16c65",
+            "language": "en",
+            "text": "3D artist from Ukraine. Contact me if you'd like to make an order or buy my auctions on ych.",
+            "observedOn": "2026-12-07"
+          },
+          {
+            "linkId": "link-49175e38-8df2-4697-b877-ae1a141ee53a",
+            "language": "en",
+            "text": "3D artist from Ukraine. If you wanna commission please get in touch with me or make a bet on my YCH auctions.",
+            "observedOn": "2026-12-07"
+          },
+          {
+            "linkId": "link-04d101b2-21bf-43a8-9235-33371a5eda05",
+            "language": "en",
+            "text": "3D artist from Ukraine. Contact me in Direct if you'd like to make an order or buy my auctions on ych.",
+            "observedOn": "2026-12-07"
+          },
+          {
+            "linkId": "link-ded496cb-76c0-4c56-bd86-30626d085505",
+            "language": "en",
+            "text": "I'm RoadFoster, a 3D artist specializing in creating detailed character models and YCH artworks.\nI work in semi-realistic and stylized styles, and I offer both SFW and NSFW projects, depending on the client's needs.\nI am passionate about bringing characters to life, whether it's through custom models, dynamic poses, or expressive scenes.\nFeel free to reach out — I'd love to work with you and help bring your ideas into reality!\n\nI’d like to thank these wonderful artists — @gwennessss and @wissteria_art — for the amazing works they created for me and kindly allowed me to use in my banner and profile icon.",
+            "observedOn": "2026-12-07"
+          },
+          {
+            "linkId": "link-e484345f-8237-4ba0-a0dc-73144f96ce44",
+            "language": "en",
+            "text": "I am a beginner 3D modeler specializing in character creation using Zbrush. I possess basic skills in sculpting, texturing, and retopology, which allow me to create original and detailed models. I am eager to develop in this field, constantly improving my knowledge and skills. I have a good understanding of anatomy and composition, which helps me create expressive and interesting characters. I am ready for new challenges and open to collaboration on exciting projects.",
+            "observedOn": "2026-12-07"
+          }
+        ]
+      }
+    ]
   }
 ]
