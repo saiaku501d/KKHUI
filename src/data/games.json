@@ -401,8 +401,8 @@
     "genres": [],
     "cover": "https://img.itch.zone/aW1nLzE4NjI1NTUzLmpwZw==/original/B9mJyO.jpg",
     "localization": {
-      "uk": "not_collected",
-      "ru": "not_collected"
+      "uk": "unavailable",
+      "ru": "unavailable"
     },
     "regionalAvailability": [],
     "steam": {
@@ -413,37 +413,63 @@
       {
         "id": "link-167065bc-4b64-4d78-bdc2-39f6e548603d",
         "platform": "itch",
+        "label": "Itch",
+        "url": "https://call-of-beyond-team.itch.io/call-of-beyond-07",
         "roles": [
           "distribution"
         ],
-        "label": "Itch",
-        "url": "https://call-of-beyond-team.itch.io/call-of-beyond-07",
         "public": true
       },
       {
         "id": "link-a7e7ed24-0125-4437-8613-c786fb7f310c",
         "platform": "patreon",
-        "roles": [
-          "distribution"
-        ],
         "label": "Patreon",
         "url": "https://www.patreon.com/cw/callofbeyond",
+        "roles": [
+          "distribution",
+          "support"
+        ],
         "public": true
       },
       {
         "id": "link-fde70fe0-9cb8-4d70-8e10-255d72a3d531",
         "platform": "discord",
+        "label": "Discord",
+        "url": "https://discord.com/invite/sxnhHaTmAc",
         "roles": [
           "community"
         ],
-        "label": "Discord",
-        "url": "https://discord.com/invite/sxnhHaTmAc",
+        "public": true
+      },
+      {
+        "id": "link-c911fd62-da4a-4ab7-9d46-8fd5fcc4261e",
+        "platform": "other",
+        "label": "IMDB",
+        "url": "http://imdb.com/title/tt39778389",
+        "roles": [
+          "other"
+        ],
         "public": true
       }
     ],
     "createdAt": "2026-11-21",
-    "engine": null,
-    "updatedAt": "2026-11-22"
+    "engine": "Unreal Engine",
+    "updatedAt": "2026-12-06",
+    "dates": {
+      "lastActivity": {
+        "date": "2025-11-05",
+        "kind": "game_update",
+        "sourceUrl": "https://call-of-beyond-team.itch.io/call-of-beyond-08"
+      }
+    },
+    "sourceDescriptions": [
+      {
+        "linkId": "link-a7e7ed24-0125-4437-8613-c786fb7f310c",
+        "language": "en",
+        "text": "\"Call of Beyond\" is an upcoming free third-person RPG that immerses you in a dark fantasy world where your wits and keen sense of danger will be keys to your survival.\n\nAs you embark on your journey, you will confront trials that will strip away your humanity, molding you into something altogether new.\n\nIn this immersive adventure, you play as a young acolyte of the All-Mother - a female-only religious order dedicated to uncovering the secrets of a mysterious newly-created area of the world called Ghost Frontier. Your research mission will take you to places where humans dare not tread, and where strange and terrifying creatures roam.\n\nIn \"Call of Beyond,\" you will have to use all your wits and survival skills to stay alive and thrive in this dangerous world. You will encounter a vast array of creatures, both familiar and bizarre, and navigate a landscape that is both beautiful and treacherous. As you progress, you will also have the opportunity to engage in fully animated erotic scenes, adding an extra layer of excitement to your journey.\n\n-Expansive simulated ecosystem, including bizarre flora and fauna that engage in an unending battle for survival and scarce resources.\n\n-During the day, explore the ever-sinister Ghost Frontier, scavenge for materials, craft weapons, and uncover new secrets. As night falls, find shelter, set up traps, and hide or defend yourself from the horrors that lurk in the darkness.\n\n-Unravel dark truths of the Ghost Frontier and humanity itself with the help of beings from beyond that will accompany you.\n\n-On your journey's path you will encounter a diverse cast of characters, each with their own story to tell. \n\n-As the nights go by, the lines between reality and nightmarish fantasies begin to blur. Will you be brave enough to follow the Call of Beyond?",
+        "observedOn": "2026-12-06"
+      }
+    ]
   },
   {
     "id": "game-gates-motel-c6a1d5d9281da2aa",

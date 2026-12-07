@@ -5471,5 +5471,542 @@
         ]
       }
     ]
+  },
+  {
+    "id": "history-83ade688-5d3f-4f5d-bf31-d9b7245fb71d",
+    "proposalId": "catalog:052a7bd8-cae3-4ea8-a72f-7df1f7770f0c",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-meowgical-games-ff821124bfd610f5"
+    },
+    "appliedAt": "2026-12-06T22:53:24.092Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "country",
+        "before": "Не встановлено",
+        "after": "Україна"
+      },
+      {
+        "field": "links",
+        "before": [],
+        "after": [
+          {
+            "id": "link-58338436-070c-416d-8b66-55dbf8a893ae",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/MeowgicalGames",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-a3195a92-e593-45a2-9129-f9724998b9c2",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/curator/41161771",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-119fe73f-7fb2-4c14-99fc-99f7fa79bff9",
+            "platform": "other",
+            "label": "Facebook",
+            "url": "https://www.facebook.com/MeowgicalGames",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-89f03f0d-e6ab-4275-82a7-8a037676756a",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/mgwDaqaCWT",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "avatar",
+        "after": "https://i.postimg.cc/kgyyCQfx/Meowgical-Games.png"
+      },
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-58338436-070c-416d-8b66-55dbf8a893ae",
+            "language": "en",
+            "text": "Indie duo crafting Charming Blood, a dark romance visual novel about vampires and the things we hunger for 🩸",
+            "observedOn": "2026-12-06"
+          },
+          {
+            "linkId": "link-119fe73f-7fb2-4c14-99fc-99f7fa79bff9",
+            "language": "en",
+            "text": "MEOWGICAL GAMES: love, comedy, dating and excitement. Do you ready to start?",
+            "observedOn": "2026-12-06"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-aa7273cd-7688-40c2-a23f-91b4b0a020ed",
+    "proposalId": "catalog:3f856b21-58df-441e-97cf-37ceec858a08",
+    "subject": {
+      "kind": "game",
+      "id": "game-call-of-beyond-14de4fe8ff0f6956"
+    },
+    "appliedAt": "2026-12-06T23:20:07.145Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "engine",
+        "before": null,
+        "after": "Unreal Engine"
+      },
+      {
+        "field": "dates.lastActivity",
+        "after": {
+          "date": "2025-11-05",
+          "kind": "game_update",
+          "sourceUrl": "https://call-of-beyond-team.itch.io/call-of-beyond-08"
+        }
+      },
+      {
+        "field": "localization.uk",
+        "before": "not_collected",
+        "after": "unavailable"
+      },
+      {
+        "field": "localization.ru",
+        "before": "not_collected",
+        "after": "unavailable"
+      },
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-167065bc-4b64-4d78-bdc2-39f6e548603d",
+            "platform": "itch",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Itch",
+            "url": "https://call-of-beyond-team.itch.io/call-of-beyond-07",
+            "public": true
+          },
+          {
+            "id": "link-a7e7ed24-0125-4437-8613-c786fb7f310c",
+            "platform": "patreon",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/callofbeyond",
+            "public": true
+          },
+          {
+            "id": "link-fde70fe0-9cb8-4d70-8e10-255d72a3d531",
+            "platform": "discord",
+            "roles": [
+              "community"
+            ],
+            "label": "Discord",
+            "url": "https://discord.com/invite/sxnhHaTmAc",
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-167065bc-4b64-4d78-bdc2-39f6e548603d",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://call-of-beyond-team.itch.io/call-of-beyond-07",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-a7e7ed24-0125-4437-8613-c786fb7f310c",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/callofbeyond",
+            "roles": [
+              "distribution",
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-fde70fe0-9cb8-4d70-8e10-255d72a3d531",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/sxnhHaTmAc",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-a7e7ed24-0125-4437-8613-c786fb7f310c",
+            "language": "en",
+            "text": "\"Call of Beyond\" is an upcoming free third-person RPG that immerses you in a dark fantasy world where your wits and keen sense of danger will be keys to your survival.\n\nAs you embark on your journey, you will confront trials that will strip away your humanity, molding you into something altogether new.\n\nIn this immersive adventure, you play as a young acolyte of the All-Mother - a female-only religious order dedicated to uncovering the secrets of a mysterious newly-created area of the world called Ghost Frontier. Your research mission will take you to places where humans dare not tread, and where strange and terrifying creatures roam.\n\nIn \"Call of Beyond,\" you will have to use all your wits and survival skills to stay alive and thrive in this dangerous world. You will encounter a vast array of creatures, both familiar and bizarre, and navigate a landscape that is both beautiful and treacherous. As you progress, you will also have the opportunity to engage in fully animated erotic scenes, adding an extra layer of excitement to your journey.\n\n-Expansive simulated ecosystem, including bizarre flora and fauna that engage in an unending battle for survival and scarce resources.\n\n-During the day, explore the ever-sinister Ghost Frontier, scavenge for materials, craft weapons, and uncover new secrets. As night falls, find shelter, set up traps, and hide or defend yourself from the horrors that lurk in the darkness.\n\n-Unravel dark truths of the Ghost Frontier and humanity itself with the help of beings from beyond that will accompany you.\n\n-On your journey's path you will encounter a diverse cast of characters, each with their own story to tell. \n\n-As the nights go by, the lines between reality and nightmarish fantasies begin to blur. Will you be brave enough to follow the Call of Beyond?",
+            "observedOn": "2026-12-06"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-5515b030-b71c-470c-8c40-277b199ddc68",
+    "proposalId": "catalog:1c55d889-48ce-4a6d-8bee-7d05db74fbdd",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-orest-kwitka-c2d350afb7839cae"
+    },
+    "appliedAt": "2026-12-06T23:31:48.429Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "name",
+        "after": "Orest Kwitka"
+      },
+      {
+        "field": "country",
+        "after": "Україна"
+      },
+      {
+        "field": "type",
+        "after": "person"
+      },
+      {
+        "field": "aliases",
+        "after": []
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-5cf916e1-8df8-4981-bfcb-b5131f887f93",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/users/1104700524684656720",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "avatar",
+        "after": "https://i.postimg.cc/Z5XtpvGn/Orest-Kwitka.png"
+      },
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-5cf916e1-8df8-4981-bfcb-b5131f887f93",
+            "language": "en",
+            "text": "Programmer & artist.",
+            "observedOn": "2026-12-06"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-b29553c3-d709-470c-a3bf-24090460d74f",
+    "proposalId": "catalog:51563060-2350-4bf2-bbfd-8f908c444629",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-sirene-facadf166294530b"
+    },
+    "appliedAt": "2026-12-06T23:33:02.318Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "name",
+        "after": "Sirene"
+      },
+      {
+        "field": "country",
+        "after": "Україна"
+      },
+      {
+        "field": "type",
+        "after": "person"
+      },
+      {
+        "field": "aliases",
+        "after": []
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-89ba1fb3-9ae0-4cf2-9672-115aad9ee9b1",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/users/965304059793899550",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "avatar",
+        "after": "https://i.postimg.cc/j5K14HZj/Sirene.png"
+      }
+    ]
+  },
+  {
+    "id": "history-9958c32f-2f18-4414-bf30-35f60435e127",
+    "proposalId": "catalog:7c146d0f-201b-4a3b-b47a-d16dfd545c46",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-call-of-beyond-team-8b68683f5eaf2845"
+    },
+    "appliedAt": "2026-12-06T23:39:45.811Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "country",
+        "before": "Не встановлено",
+        "after": "Україна"
+      },
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-7fc4b6d7-016a-4fc4-be57-2a165748d247",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://call-of-beyond-team.itch.io/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-7fc4b6d7-016a-4fc4-be57-2a165748d247",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://call-of-beyond-team.itch.io/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-54bf4369-6e58-4bac-bab7-cd3a9bd73868",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.gg/sxnhHaTmAc",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-7fc4b6d7-016a-4fc4-be57-2a165748d247",
+            "language": "en",
+            "text": "Small group of artists & coders making NSFW games about monsters and battle-nuns.",
+            "observedOn": "2026-12-06"
+          },
+          {
+            "linkId": "link-54bf4369-6e58-4bac-bab7-cd3a9bd73868",
+            "language": "en",
+            "text": "We are a small Ukrainian game development studio with just two core team members who are also close friends. As digital artists in the game industry, we decided to develop our own projects in 2018. Call of Beyond is our first passion project that we began developing in 2022. I handled the coding while my friend had a knack for animations, making it a blast to work on the project.\n\n\nHowever, on February 24th, 2022, war broke out and Russians invaded our country. Missiles started falling on our city, which halted the development of the project somewhat. Despite days without electricity, copious amounts of anxiety, and an unbelievable amount of hate from neighboring Russians for our identity, language, and culture, we continued working on the project, sometimes in the dark. We refused to allow them to stomp on our dreams, as that would mean they had won. We couldn't allow that.\n\nIn 2023, when the massive missile attacks somewhat subsided, the blackouts were no more, and major damage to electrical generation facilities in our city was fixed, we pushed hard with the project. We aimed to deliver the tightest, most optimized, and smoothest running adult project out there. On May 5th, 2023, we published version 0.1, and the rest is history. \n\nWe continue our work despite everything, and we appreciate your attention to our project. \n\nCheers!",
+            "observedOn": "2026-12-06"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-4d08c34c-9953-44a2-ad01-cce28764f751",
+    "proposalId": "catalog:41337018-d687-49e5-b1ed-a879ef55e3ee",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-alex-horn-ed51045be26a6555"
+    },
+    "appliedAt": "2026-12-06T23:49:06.680Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-0f3d6b60-0386-44ed-9392-00f88b23cc12",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/AlexHorner",
+            "roles": [],
+            "public": true
+          },
+          {
+            "id": "link-ae0dcfbc-fbe1-4555-a235-f2efc1a099bb",
+            "platform": "f95zone",
+            "label": "F95Zone",
+            "url": "https://f95zone.to/members/alex_horn.3450305/",
+            "roles": [],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-0f3d6b60-0386-44ed-9392-00f88b23cc12",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/AlexHorner",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-ae0dcfbc-fbe1-4555-a235-f2efc1a099bb",
+            "platform": "f95zone",
+            "label": "F95Zone",
+            "url": "https://f95zone.to/members/alex_horn.3450305/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-2affd785-6953-487e-b699-5ae22c98889e",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/users/807671269482168330",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-41b87265-c185-4138-86b3-5673f25abc2e",
+    "proposalId": "catalog:0027da00-5994-4f1f-abd1-39ba4be7df67",
+    "subject": {
+      "kind": "game",
+      "id": "game-call-of-beyond-14de4fe8ff0f6956"
+    },
+    "appliedAt": "2026-12-06T23:56:21.708Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-167065bc-4b64-4d78-bdc2-39f6e548603d",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://call-of-beyond-team.itch.io/call-of-beyond-07",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-a7e7ed24-0125-4437-8613-c786fb7f310c",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/callofbeyond",
+            "roles": [
+              "distribution",
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-fde70fe0-9cb8-4d70-8e10-255d72a3d531",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/sxnhHaTmAc",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-167065bc-4b64-4d78-bdc2-39f6e548603d",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://call-of-beyond-team.itch.io/call-of-beyond-07",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-a7e7ed24-0125-4437-8613-c786fb7f310c",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/callofbeyond",
+            "roles": [
+              "distribution",
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-fde70fe0-9cb8-4d70-8e10-255d72a3d531",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/sxnhHaTmAc",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-c911fd62-da4a-4ab7-9d46-8fd5fcc4261e",
+            "platform": "other",
+            "label": "IMDB",
+            "url": "http://imdb.com/title/tt39778389",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
   }
 ]
