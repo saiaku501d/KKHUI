@@ -169,11 +169,21 @@
       {
         "id": "link-ef215851-c434-4f71-80b7-7d4ea5176f94",
         "platform": "itch",
+        "label": "Itch",
+        "url": "https://ndferretstudio.itch.io/the-bloodriver-saga-retransmitter",
         "roles": [
           "distribution"
         ],
-        "label": "Itch",
-        "url": "https://ndferretstudio.itch.io/the-bloodriver-saga-retransmitter",
+        "public": true
+      },
+      {
+        "id": "link-22f09fc9-2e7f-4376-9fd4-78ad026950f4",
+        "platform": "f95zone",
+        "label": "F95Zone",
+        "url": "https://f95zone.to/threads/the-bloodriver-saga-retransmitter-v0-07-hotfix-nd-ferret-studio.55066/",
+        "roles": [
+          "other"
+        ],
         "public": true
       }
     ],
@@ -193,7 +203,14 @@
         "text": "Everyone is used to the fact, that Izuku Midoriya is a typical “true hero” that would do a lot for peace and safety of others. But what if the story had turned out to be completely different from the very start? In the reality, where there wouldn’t be a hero №1, that gifted him his powers, but a cold, unscrupulous man, that counts on the fact that the main hero can’t simply deny him… What if we had seen a completely different Izuku – not so “ideal” and “pure”, but, at the same time, not a complete bastard that forgot what it means to be a human.",
         "observedOn": "2026-12-06"
       }
-    ]
+    ],
+    "dates": {
+      "lastActivity": {
+        "date": "2026-05-24",
+        "kind": "game_update",
+        "sourceUrl": "https://www.patreon.com/NDFerretStudio/posts/bloodriver-saga-159114006"
+      }
+    }
   },
   {
     "id": "game-c7ce2fb0-65bc-417a-b420-453376c7b615",

@@ -687,5 +687,22 @@
       "at": "2026-12-07T13:57:11.776Z",
       "note": ""
     }
+  },
+  {
+    "id": "d0c1140e-42cc-40e1-84d3-0a3307bf55f6",
+    "kind": "developer",
+    "subjectId": "dev-road-foster-6410a0a841065208",
+    "reason": "standard-6339669f-0bca-4b3d-aea4-c30dc10bdff8",
+    "assessment": "positive",
+    "description": "Прямо зазначено в соцмережах",
+    "sourceUrl": "https://www.patreon.com/cw/RoadFoster_Artist3D",
+    "observedOn": "2026-12-07",
+    "origin": "manual",
+    "status": "confirmed",
+    "review": {
+      "by": "editor",
+      "at": "2026-12-07T19:02:20.602Z",
+      "note": ""
+    }
   }
 ]

@@ -7450,5 +7450,358 @@
         ]
       }
     ]
+  },
+  {
+    "id": "history-535222ac-c1f4-47b2-93ad-8671a29d7a9b",
+    "proposalId": "catalog:ced8815e-97fb-4b9a-b350-0cdf03e34d50",
+    "subject": {
+      "kind": "game",
+      "id": "game-bd99ae9d-a3ed-4b9e-8914-e5950d84d4cd"
+    },
+    "appliedAt": "2026-12-07T18:21:15.331Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "dates.lastActivity",
+        "after": {
+          "date": "2026-05-24",
+          "kind": "game_update",
+          "sourceUrl": "https://www.patreon.com/NDFerretStudio/posts/bloodriver-saga-159114006"
+        }
+      },
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-ef215851-c434-4f71-80b7-7d4ea5176f94",
+            "platform": "itch",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Itch",
+            "url": "https://ndferretstudio.itch.io/the-bloodriver-saga-retransmitter",
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-ef215851-c434-4f71-80b7-7d4ea5176f94",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://ndferretstudio.itch.io/the-bloodriver-saga-retransmitter",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-22f09fc9-2e7f-4376-9fd4-78ad026950f4",
+            "platform": "f95zone",
+            "label": "F95Zone",
+            "url": "https://f95zone.to/threads/the-bloodriver-saga-retransmitter-v0-07-hotfix-nd-ferret-studio.55066/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-506927db-11b3-4937-b171-c962cbfe9ac9",
+    "proposalId": "catalog:43ebccb3-d953-40d5-b77c-bbbc7cb404ec",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-ludvig-5e0bccae0e3104a8"
+    },
+    "appliedAt": "2026-12-07T18:44:34.184Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-c7762d7b-d5cb-47d0-b23b-0f7e092009a1",
+            "language": "en",
+            "text": "🐧Penguin\n🎩Hats enthusiast\nI live with an Alien and learn things",
+            "observedOn": "2026-12-07"
+          },
+          {
+            "linkId": "link-8c3c090f-826d-48cb-aa92-3643ef6f485d",
+            "language": "en",
+            "text": "🐧Penguin\n🎩Hats enthusiast\nI live with an Alien and learn things",
+            "observedOn": "2026-12-07"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-a2a5a451-a4bd-4094-9918-6026bfb63340",
+    "proposalId": "catalog:0645516c-4a5f-42af-a0e6-595b23ac7924",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-6e13f46e-0219-4e10-b646-7e6c30ddb2d5"
+    },
+    "appliedAt": "2026-12-07T19:06:53.855Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-4c688639-c77d-40a2-b255-aea4dcd27b39",
+            "platform": "newgrounds",
+            "label": "Newgrounds",
+            "url": "https://sphenodaile.newgrounds.com/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-908998f8-ccd7-45f7-8245-f19bf5de78a0",
+            "platform": "linktree",
+            "label": "LinkTree",
+            "url": "https://linktr.ee/sphenodaile",
+            "roles": [
+              "hub"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-7e583e42-e136-4015-8a07-02e97df4e2c6",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/sphenodaile",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-d9bcd0d1-0e46-4c08-8b9a-f24a0c872dd7",
+            "platform": "telegram",
+            "label": "Telegram",
+            "url": "https://t.me/sphenodaileNSFW",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-ecac9ddf-2942-4da3-84ff-145b91f6aedf",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/sphenodaile_dew",
+            "roles": [],
+            "public": true
+          },
+          {
+            "id": "link-24de5fcb-7359-490b-9208-d94178c6ed1b",
+            "platform": "twitter",
+            "label": "Twitter (NSFW)",
+            "url": "https://x.com/sphenodaile",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-3b8caf4f-ae51-49ff-9833-8e1ff0895651",
+            "platform": "bluesky",
+            "label": "BlueSky",
+            "url": "http://sphenodaile.bsky.social/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-5da3d30d-5707-4e69-b145-74e6b5ad3011",
+            "platform": "instagram",
+            "label": "Instagram",
+            "url": "https://www.instagram.com/sphenodaile_nsfw/",
+            "roles": [],
+            "public": true
+          },
+          {
+            "id": "link-94deb6d3-c334-43e5-b2bf-be22903a4f4b",
+            "platform": "youtube",
+            "label": "YouTube",
+            "url": "https://www.youtube.com/@Sphenodaile",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-e32d2258-e663-4284-ac80-d1ec3e2d22b2",
+            "platform": "pixiv",
+            "label": "Pixiv",
+            "url": "https://www.pixiv.net/en/users/94080299",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-e12d844f-d423-470b-b0cf-a26d9f885645",
+            "platform": "redbubble",
+            "label": "Мерч",
+            "url": "https://www.redbubble.com/people/sphenodaile/shop?asc=u",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-4c688639-c77d-40a2-b255-aea4dcd27b39",
+            "platform": "newgrounds",
+            "label": "Newgrounds",
+            "url": "https://sphenodaile.newgrounds.com/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-908998f8-ccd7-45f7-8245-f19bf5de78a0",
+            "platform": "linktree",
+            "label": "LinkTree",
+            "url": "https://linktr.ee/sphenodaile",
+            "roles": [
+              "hub"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-7e583e42-e136-4015-8a07-02e97df4e2c6",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/sphenodaile",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-d9bcd0d1-0e46-4c08-8b9a-f24a0c872dd7",
+            "platform": "telegram",
+            "label": "Telegram",
+            "url": "https://t.me/sphenodaileNSFW",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-ecac9ddf-2942-4da3-84ff-145b91f6aedf",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/sphenodaile_dew",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-24de5fcb-7359-490b-9208-d94178c6ed1b",
+            "platform": "twitter",
+            "label": "Twitter (NSFW)",
+            "url": "https://x.com/sphenodaile",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-3b8caf4f-ae51-49ff-9833-8e1ff0895651",
+            "platform": "bluesky",
+            "label": "BlueSky",
+            "url": "http://sphenodaile.bsky.social/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-5da3d30d-5707-4e69-b145-74e6b5ad3011",
+            "platform": "instagram",
+            "label": "Instagram",
+            "url": "https://www.instagram.com/sphenodaile_nsfw/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-94deb6d3-c334-43e5-b2bf-be22903a4f4b",
+            "platform": "youtube",
+            "label": "YouTube",
+            "url": "https://www.youtube.com/@Sphenodaile",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-e32d2258-e663-4284-ac80-d1ec3e2d22b2",
+            "platform": "pixiv",
+            "label": "Pixiv",
+            "url": "https://www.pixiv.net/en/users/94080299",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-e12d844f-d423-470b-b0cf-a26d9f885645",
+            "platform": "redbubble",
+            "label": "Мерч",
+            "url": "https://www.redbubble.com/people/sphenodaile/shop?asc=u",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-7e583e42-e136-4015-8a07-02e97df4e2c6",
+            "language": "en",
+            "text": "Hi,dear network traveler!\n\nWho am I ?\nI'm Sphenodaile! But you can call me Sphen, I'm a space merchant so travel with my friend Ludvig (yes, he is a penguin and a cool guy tho).We accidentally crashed on your planet ... I got a full-time job and now I don't have much time to draw, so your support on patreon will be a huge help to us!\nWhat i'm drawing ?\nI am an adult artist\nNow I'm trying to do comics and illustration series with beautiful girls",
+            "observedOn": "2026-12-07"
+          },
+          {
+            "linkId": "link-d9bcd0d1-0e46-4c08-8b9a-f24a0c872dd7",
+            "language": "uk",
+            "text": "Ваш дружній прибулець-торговець по сусідству. Малюю хтиве вечорами✨\nПродаю за дорого, показую від щирого серця💙",
+            "observedOn": "2026-12-07"
+          },
+          {
+            "linkId": "link-24de5fcb-7359-490b-9208-d94178c6ed1b",
+            "language": "en",
+            "text": "I live with a penguin and draw porn.",
+            "observedOn": "2026-12-07"
+          },
+          {
+            "linkId": "link-94deb6d3-c334-43e5-b2bf-be22903a4f4b",
+            "language": "en",
+            "text": "Hi, I'm Sphenodaile! But you can call me Sphen, I'm a space merchant who crashed here with my friend Ludvig :)\nNow, I'm an adult artist, so beware of my other social media\nI'm trying to do comics and illustration series with beautiful girls.",
+            "observedOn": "2026-12-07"
+          }
+        ]
+      }
+    ]
   }
 ]

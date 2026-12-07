@@ -130,7 +130,7 @@
         "label": "Newgrounds",
         "url": "https://sphenodaile.newgrounds.com/",
         "roles": [
-          "other"
+          "distribution"
         ],
         "public": true
       },
@@ -150,7 +150,7 @@
         "label": "Patreon",
         "url": "https://www.patreon.com/sphenodaile",
         "roles": [
-          "other"
+          "support"
         ],
         "public": true
       },
@@ -160,7 +160,7 @@
         "label": "Telegram",
         "url": "https://t.me/sphenodaileNSFW",
         "roles": [
-          "other"
+          "community"
         ],
         "public": true
       },
@@ -169,7 +169,9 @@
         "platform": "twitter",
         "label": "Twitter",
         "url": "https://x.com/sphenodaile_dew",
-        "roles": [],
+        "roles": [
+          "other"
+        ],
         "public": true
       },
       {
@@ -197,7 +199,9 @@
         "platform": "instagram",
         "label": "Instagram",
         "url": "https://www.instagram.com/sphenodaile_nsfw/",
-        "roles": [],
+        "roles": [
+          "other"
+        ],
         "public": true
       },
       {
@@ -232,7 +236,33 @@
       }
     ],
     "avatar": "https://i.postimg.cc/Y2YNvmvs/Kramnicka-Sfen.jpg",
-    "updatedAt": "2026-11-25"
+    "updatedAt": "2026-12-07",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-7e583e42-e136-4015-8a07-02e97df4e2c6",
+        "language": "en",
+        "text": "Hi,dear network traveler!\n\nWho am I ?\nI'm Sphenodaile! But you can call me Sphen, I'm a space merchant so travel with my friend Ludvig (yes, he is a penguin and a cool guy tho).We accidentally crashed on your planet ... I got a full-time job and now I don't have much time to draw, so your support on patreon will be a huge help to us!\nWhat i'm drawing ?\nI am an adult artist\nNow I'm trying to do comics and illustration series with beautiful girls",
+        "observedOn": "2026-12-07"
+      },
+      {
+        "linkId": "link-d9bcd0d1-0e46-4c08-8b9a-f24a0c872dd7",
+        "language": "uk",
+        "text": "Ваш дружній прибулець-торговець по сусідству. Малюю хтиве вечорами✨\nПродаю за дорого, показую від щирого серця💙",
+        "observedOn": "2026-12-07"
+      },
+      {
+        "linkId": "link-24de5fcb-7359-490b-9208-d94178c6ed1b",
+        "language": "en",
+        "text": "I live with a penguin and draw porn.",
+        "observedOn": "2026-12-07"
+      },
+      {
+        "linkId": "link-94deb6d3-c334-43e5-b2bf-be22903a4f4b",
+        "language": "en",
+        "text": "Hi, I'm Sphenodaile! But you can call me Sphen, I'm a space merchant who crashed here with my friend Ludvig :)\nNow, I'm an adult artist, so beware of my other social media\nI'm trying to do comics and illustration series with beautiful girls.",
+        "observedOn": "2026-12-07"
+      }
+    ]
   },
   {
     "id": "dev-ludvig-5e0bccae0e3104a8",
@@ -290,7 +320,21 @@
       }
     ],
     "avatar": "https://i.postimg.cc/5tpsWShV/Ludvig.png",
-    "updatedAt": "2026-11-25"
+    "updatedAt": "2026-12-07",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-c7762d7b-d5cb-47d0-b23b-0f7e092009a1",
+        "language": "en",
+        "text": "🐧Penguin\n🎩Hats enthusiast\nI live with an Alien and learn things",
+        "observedOn": "2026-12-07"
+      },
+      {
+        "linkId": "link-8c3c090f-826d-48cb-aa92-3643ef6f485d",
+        "language": "en",
+        "text": "🐧Penguin\n🎩Hats enthusiast\nI live with an Alien and learn things",
+        "observedOn": "2026-12-07"
+      }
+    ]
   },
   {
     "id": "dev-sweetdosya-51334e216199ef2d",
