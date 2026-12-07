@@ -30,13 +30,12 @@ const visibleLinks = links.filter(item => item.public !== false);
   )}
   <section class="side-panel resources-panel">
     <h2 class="side-title">{linksTitle}</h2>
-    <div class="side-box">
-      {visibleLinks.length > 0 ? (
-        <LinksList links={visibleLinks} title={linksTitle} showTitle={false} />
-      ) : (
-        <p class="muted">Публічних посилань ще не додано.</p>
-      )}
-    </div>
+    {/* No frame of its own: the link tiles already set the block apart. */}
+    {visibleLinks.length > 0 ? (
+      <LinksList links={visibleLinks} title={linksTitle} showTitle={false} />
+    ) : (
+      <p class="muted">Публічних посилань ще не додано.</p>
+    )}
   </section>
   {Astro.slots.has('extra') && (
     <section class="side-panel">
