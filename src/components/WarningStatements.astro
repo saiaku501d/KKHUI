@@ -38,13 +38,31 @@ for (const statement of relatedStatements) {
   if (!group) entityGroups.push(group = {key, entities: statement.entities, rows: []});
   group.rows.push(statement.row);
 }
+const lines = new Map(entityGroups.map(group => [group, entityLine(group.entities)]));
 for (const group of entityGroups) {
   group.rows.sort((a, b) => polarityKeys.indexOf(polarity(a)) - polarityKeys.indexOf(polarity(b)) || b.points - a.points);
 }
 // One list: positive, neutral, then warnings; within each, more points first (as scored).
 const ownRows = [...(rating?.rows ?? [])].sort((a, b) => polarityKeys.indexOf(polarity(a)) - polarityKeys.indexOf(polarity(b)));
 const neutralCount = ownRows.filter(row => polarity(row) === 'neutral').length;
-const summaryEntities = related.slice(0, 3);
+// Other games of the same developers are named under their developer, a few at a time: a developer with many
+// games would otherwise fill the line with titles.
+const siblingsShown = 3;
+const gamesWord = (count: number) => `${count} ${count % 10 >= 2 && count % 10 <= 4 && (count % 100 < 12 || count % 100 > 14) ? 'гри' : 'ігор'}`;
+function entityLine(entities: RelatedEntity[]) {
+  const direct = entities.filter(item => !item.via);
+  const siblings: {key: string; developers: NonNullable<RelatedEntity['via']>; games: RelatedEntity[]}[] = [];
+  for (const item of entities.filter(item => item.via)) {
+    const key = item.via!.map(developer => developer.id).join('|');
+    let group = siblings.find(entry => entry.key === key);
+    if (!group) siblings.push(group = {key, developers: item.via!, games: []});
+    group.games.push(item);
+  }
+  return {direct, siblings};
+}
+const summaryLine = entityLine(related);
+const summaryEntities = summaryLine.direct.slice(0, 3);
+const summaryRest = summaryLine.direct.length - summaryEntities.length;
 const balance = rating && (rating.balance < 0 ? `−${-rating.balance}` : rating.balance > 0 ? `+${rating.balance}` : '0');
 ---
 
@@ -98,14 +116,26 @@ const balance = rating && (rating.balance < 0 ? `−${-rating.balance}` : rating
     {related.length > 0 && (mode === 'summary' ? (
       <p class="related-summary">Також враховано: {summaryEntities.map((item, index) => (
         <>{index > 0 && ', '}{relatedLabels[item.kind]} <a href={relatedHref(item)}>{item.title}</a></>
-      ))}{related.length > summaryEntities.length && ` та ще ${related.length - summaryEntities.length}`}.</p>
+      ))}{summaryRest > 0 && ` та ще ${summaryRest}`}{summaryLine.siblings.map((group, index) => (
+        <>{(summaryEntities.length > 0 || index > 0) && ', '}{group.games.length === 1
+          ? <>гра <a href={relatedHref(group.games[0])}>{group.games[0].title}</a></>
+          : <>{gamesWord(group.games.length)} розробника {group.developers.map((developer, n) => (
+            <>{n > 0 && ', '}<a href={`/developers/${developer.slug}/`}>{developer.title}</a></>
+          ))}</>}</>
+      ))}.</p>
     ) : (
       <div class="related">
         <h3>Пов’язані твердження</h3>
-        {entityGroups.map(group => (
+        {entityGroups.map(group => ({...group, line: lines.get(group)!})).map(group => (
           <div class="entity-group">
-            <p class="entities">{group.entities.map((item, index) => (
+            <p class="entities">{group.line.direct.map((item, index) => (
               <>{index > 0 && ', '}{relatedLabels[item.kind]} <a href={relatedHref(item)}>{item.title}</a></>
+            ))}{group.line.siblings.map((sibling, index) => (
+              <>{(group.line.direct.length > 0 || index > 0) && '; '}{sibling.games.length > 1 ? 'ігри' : 'гра'} розробника {sibling.developers.map((developer, n) => (
+                <>{n > 0 && ', '}<a href={`/developers/${developer.slug}/`}>{developer.title}</a></>
+              ))}: {sibling.games.slice(0, siblingsShown).map((item, n) => (
+                <>{n > 0 && ', '}<a href={relatedHref(item)}>{item.title}</a></>
+              ))}{sibling.games.length > siblingsShown && <span class="via"> та ще {sibling.games.length - siblingsShown}</span>}</>
             ))}</p>
             <ul class="statement-list">
               {group.rows.map(row => (
@@ -161,6 +191,7 @@ const balance = rating && (rating.balance < 0 ? `−${-rating.balance}` : rating
   a{color:#c4d3eb;font-size:.85rem}
   .meta a{font-size:inherit}
   .related-summary{margin:7px 0;font-size:.9rem}
+  .via{color:#9fb0c6;font-size:.85em}
   .more{display:inline-block;margin-top:10px}
   .related{display:grid;gap:10px;margin:16px 0 10px}
   .related h3{color:#eef4fd;font-size:.95rem;margin:0}

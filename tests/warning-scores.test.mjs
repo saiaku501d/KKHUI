@@ -208,7 +208,7 @@ test('твердження розробника переходять на всі
   assert.equal(first.negativePoints,4);
   assert.equal(first.severity,'warning');
 
-  // Statements of one game do not spread to the other games of the same developer.
+  // Statements of one game do not spread to the other games of the same developer, unless the standard says so.
   const second = byGame.get('second');
   assert.equal(second.rows.length,0);
   assert.deepEqual(second.related.map(item=>item.id),['dev-a','dev-b']);
@@ -224,6 +224,52 @@ test('твердження розробника переходять на всі
   assert.equal(devA.negativePoints,4);
   assert.equal(byDeveloper.get('dev-b').related.length,0);
   assert.equal(byDeveloper.get('dev-b').severity,'critical');
+});
+
+test('застереження про роботу розробника переходить на інші його ігри: один крок, один раз', () => {
+  const spreading = standards.map(item => item.id === 'ru_localization' ? {...item, spreadsToDeveloperGames:true} : item);
+  const games = [game('source',['dev-a','dev-b']), game('sibling',['dev-a']), game('shared',['dev-a','dev-b']),
+    game('own',['dev-a']), game('far',['dev-c'])];
+  const claims = [
+    claim('source','ru_localization'), claim('source','ru_region_available'),
+    claim('own','ru_localization'),
+    // Another developer's game: nothing links it to the others.
+    claim('far','ru_localization'),
+  ];
+  const {byGame,byDeveloper} = scoreWarnings(games,[developer('dev-a'),developer('dev-b'),developer('dev-c')],claims,spreading);
+
+  const sibling = byGame.get('sibling');
+  assert.deepEqual(sibling.related.map(item=>[item.kind,item.id,item.via.map(dev=>dev.id)]),[['game','source',['dev-a']],['game','own',['dev-a']]]);
+  // Only flagged standards spread: the region is a fact about one game.
+  assert.ok(sibling.related.every(item=>item.rows.every(row=>row.reason === 'ru_localization')));
+  assert.equal(sibling.negativePoints,1, 'та сама причина з кількох ігор рахується один раз');
+  assert.equal(sibling.severity,'warning');
+
+  // A game made by both developers is reached through each of them once.
+  assert.deepEqual(byGame.get('shared').related.find(item=>item.id === 'source').via.map(dev=>dev.id),['dev-a','dev-b']);
+  assert.equal(byGame.get('shared').related.filter(item=>item.id === 'source').length,1);
+
+  // The game's own statement counts; the one from its siblings is a repeat.
+  const own = byGame.get('own');
+  assert.equal(own.negativePoints,1);
+  assert.equal(own.rows[0].counted,true);
+  assert.ok(own.related.every(item=>item.rows.every(row=>!row.counted)));
+
+  // The source itself gets nothing back from its siblings' copy, and other developers stay apart.
+  assert.ok(byGame.get('source').related.every(item=>item.id !== 'source'));
+  assert.ok(byGame.get('far').related.every(item=>item.kind !== 'game'));
+  assert.equal(byDeveloper.get('dev-c').negativePoints,1);
+  assert.equal(byDeveloper.get('dev-a').negativePoints,2, 'розробник: локалізація й регіон, кожне по разу');
+});
+
+test('на інші ігри розробника може переходити лише застереження, не твердження про самого розробника', async () => {
+  const {warningStandardSchema} = await import('../scripts/warning-claims-core.mjs');
+  const base = {label:'x', description:'x', points:1, spreadsToDeveloperGames:true};
+  assert.ok(warningStandardSchema.safeParse({...base, id:'ru_localization', assessment:'warning'}).success);
+  assert.ok(warningStandardSchema.safeParse({...base, id:'custom', assessment:'critical', points:5}).success);
+  assert.ok(!warningStandardSchema.safeParse({...base, id:'uk_localization', assessment:'positive'}).success);
+  assert.ok(!warningStandardSchema.safeParse({...base, id:'custom', assessment:'neutral', points:0}).success);
+  assert.ok(!warningStandardSchema.safeParse({...base, id:'pro_ukrainian_stance', assessment:'warning'}).success);
 });
 
 test('однакове стандартне твердження гри й розробника враховується один раз', () => {
