@@ -17,3 +17,6 @@
 {"action":"addInlinePerson","affectedId":"mbr-0b8b81c8-0c8d-4629-9afb-899efb4f79bd","editedAt":"2026-12-07T14:33:50.280Z","backup":"data/backups/manual/participation-2026-12-07T14-33-50-280Z-69822aa4372d.json"}
 {"action":"addInlinePerson","affectedId":"mbr-734169b7-dece-4ea6-afd6-d1c451c454c6","editedAt":"2026-12-07T14:35:31.714Z","backup":"data/backups/manual/participation-2026-12-07T14-35-31-714Z-28eab5b0888d.json"}
 {"action":"addCredit","affectedId":"credit-2568b067-f4fb-4857-88ec-ae89a0167e99","editedAt":"2026-12-07T14:41:37.576Z","backup":"data/backups/manual/participation-2026-12-07T14-41-37-576Z-829a175930e3.json"}
+{"action":"update","affectedId":"mbr-5176a98a-8a4c-4e32-baf2-baf685a17125","editedAt":"2026-12-07T15:12:28.681Z","backup":"data/backups/manual/participation-2026-12-07T15-12-28-681Z-faced3e379a3.json"}
+{"action":"update","affectedId":"mbr-85623bec-0cd4-4b4c-a4da-98e6c5361dab","editedAt":"2026-12-07T15:12:48.482Z","backup":"data/backups/manual/participation-2026-12-07T15-12-48-482Z-1052f8fb89cf.json"}
+{"action":"update","affectedId":"mbr-0b8b81c8-0c8d-4629-9afb-899efb4f79bd","editedAt":"2026-12-07T15:15:14.123Z","backup":"data/backups/manual/participation-2026-12-07T15-15-14-123Z-e2f34a572271.json"}
