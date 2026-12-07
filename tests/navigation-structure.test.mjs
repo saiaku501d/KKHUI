@@ -49,3 +49,15 @@ test('header: brand links home, sections on the left, service links on the right
   assert.match(layout, /\.site-header \{\s*position: sticky;/);
   assert.match(layout, /<footer class="site-footer">[\s\S]*Зворотний зв'язок/);
 });
+test('home page: game search instead of duplicated buttons, updates, new games, short about', () => {
+  const source = file('src/pages/index.astro');
+  assert.match(source, /<form[^>]*action="\/games\/"[^>]*method="get"/);
+  assert.match(source, /name="q"/);
+  assert.match(file('src/components/GameCatalog.astro'), /params\.get\('q'\)/);
+  for (const heading of ['Оновлення ігор', 'Нове в каталозі', 'Про каталог']) assert.ok(source.includes(`>${heading}</h2>`), heading);
+  assert.match(source, /latestNewsOfGames\(/);
+  assert.match(source, /href="\/warnings\/"/);
+  assert.doesNotMatch(source, /Посилання проєкту|Останні зміни каталогу|catalog-events|primary-button/);
+  // News titles Steam marks adult-only are never shown.
+  assert.match(source, /news\.adult \? "Оголошення з позначкою «лише для дорослих»"/);
+});

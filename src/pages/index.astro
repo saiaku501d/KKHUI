@@ -1,51 +1,30 @@
 ---
 import games from "../data/games.json";
 import developers from "../data/developers.json";
-import projectLinks from "../data/project-links.json";
 
 import BaseLayout from "../layouts/BaseLayout.astro";
-import LinksList from "../components/LinksList.astro";
+import GameCard from "../components/GameCard.astro";
+import GameCover from "../components/GameCover.astro";
+import PlatformLabel from "../components/PlatformLabel.astro";
+import { getGameTitles } from "../lib/game-titles";
+import { latestNewsOfGames, newsKindLabels } from "../lib/game-news";
 
-import catalogEvents from "../data/catalog-events.json";
-
-type CatalogEvent = {
-  id: string;
-  type: "game_added" | "game_updated" | "developer_added" | "developer_updated";
-  entityId: string;
-  occurredAt: string;
-  title: string;
-  summary: string;
-  sourceUrl: string | null;
+/** «56 ігор», «33 розробники», «21 розробник». */
+const plural = (count: number, [one, few, many]: [string, string, string]) => {
+  const tens = count % 100;
+  const units = count % 10;
+  const word = tens >= 11 && tens <= 14 ? many : units === 1 ? one : units >= 2 && units <= 4 ? few : many;
+  return `${count} ${word}`;
 };
 
-const events: CatalogEvent[] = catalogEvents;
-
-const gameCount = games.length;
-const developerCount = developers.length;
-
-const hasPublicLinks = projectLinks.some((link) => link.public);
-
-const recentEvents = events
-  .flatMap((event) => {
-    const isGame = event.type.startsWith("game_");
-
-    const entity = isGame
-      ? games.find((game) => game.id === event.entityId)
-      : developers.find((dev) => dev.id === event.entityId);
-
-    if (!entity) return [];
-
-    return [
-      {
-        ...event,
-        href: isGame ? `/games/${entity.slug}/` : `/developers/${entity.slug}/`,
-      },
-    ];
-  })
-  .sort(
-    (a, b) =>
-      new Date(b.occurredAt).getTime() - new Date(a.occurredAt).getTime(),
-  )
+// The latest news of the developers, one per game.
+const updates = latestNewsOfGames(games, 8).map(({ game, news }) => ({
+  game, news, title: getGameTitles(game).primary,
+}));
+// Games most recently added to the catalog.
+const added = games
+  .filter((game) => game.createdAt)
+  .toSorted((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
   .slice(0, 5);
 ---
 
@@ -56,111 +35,77 @@ const recentEvents = events
   <main>
     <section class="hero">
       <p class="eyebrow">НЕЗАЛЕЖНИЙ ДОВІДНИК · 18+</p>
-
       <h1>Каталог українських NSFW-ігор</h1>
-
       <p class="hero-description">
-        Інформація про українські ігри, їхніх розробників, локалізацію та
-        доступні ресурси в одному місці.
+        Українські ігри, їхні розробники, локалізація та офіційні ресурси в одному місці.
       </p>
 
-      <div class="hero-actions">
-        <a class="primary-button" href="/games/">
-          Переглянути ігри
-        </a>
+      <form class="search" action="/games/" method="get" role="search">
+        <label class="visually-hidden" for="home-search">Пошук гри</label>
+        <input id="home-search" name="q" type="search" autocomplete="off" placeholder="Назва гри українською або в оригіналі…" />
+        <button type="submit">Знайти</button>
+      </form>
 
-        <a class="secondary-button" href="/developers/">
-          Розробники
-        </a>
-      </div>
+      <p class="stats">
+        <a href="/games/">{plural(games.length, ["гра", "гри", "ігор"])}</a>
+        <span aria-hidden="true">·</span>
+        <a href="/developers/">{plural(developers.length, ["розробник", "розробники", "розробників"])}</a>
+      </p>
     </section>
 
-    <section class="stats" aria-label="Статистика каталогу">
-      <div class="stat-card">
-        <span class="stat-number">{gameCount}</span>
-        <span class="stat-label">Ігор у каталозі</span>
-      </div>
-
-      <div class="stat-card">
-        <span class="stat-number">{developerCount}</span>
-        <span class="stat-label">Розробників</span>
-      </div>
-    </section>
-
-    <div class="info-grid">
-      <section class="info-card">
-        <h2>Про каталог</h2>
-
-        <p>
-          Проєкт збирає інформацію про українські ігри та їхніх розробників із
-          різних джерел.
-        </p>
-
-        <p>
-          У каталозі можна знайти посилання на ігрові майданчики, сторінки
-          розробників, відомості про локалізацію та інші характеристики.
-        </p>
-
-        <p>
-          Частина інформації може бути неповною або потребувати додаткової
-          перевірки.
-        </p>
-      </section>
-
-      <section class="info-card project-resources">
-        <h2>Посилання проєкту</h2>
-
-        <div class="internal-links">
-          <a href="/games/">Каталог ігор</a>
-          <a href="/developers/">Каталог розробників</a>
-        </div>
-
-        {hasPublicLinks && (
-          <LinksList
-            links={projectLinks}
-            title="Спільнота та зовнішні ресурси"
-          />
-        )}
-      </section>
-    </div>
-
-    {recentEvents.length > 0 && (
-      <section class="updates">
-        <h2>Останні зміни каталогу</h2>
-
-        <div class="updates-list">
-          {recentEvents.map((event) => (
-            <article class="update-item">
-              <div class="update-header">
-                <a href={event.href}>{event.title}</a>
-
-                <time datetime={event.occurredAt}>
-                  {new Date(event.occurredAt).toLocaleDateString("uk-UA", {
-                    day: "2-digit",
-                    month: "2-digit",
-                    year: "numeric",
-                    timeZone: "UTC",
-                  })}
-                </time>
+    {updates.length > 0 && (
+      <section class="updates" aria-labelledby="updates-title">
+        <h2 id="updates-title">Оновлення ігор</h2>
+        <p class="lead">Останні новини розробників зі Steam, itch.io та Telegram — по одній на гру.</p>
+        <ol>
+          {updates.map(({ game, news, title }) => (
+            <li>
+              <a class="thumb" href={`/games/${game.slug}/`} tabindex="-1" aria-hidden="true">
+                <GameCover title={title} cover={game.cover} />
+              </a>
+              <div class="update-body">
+                <p class="game"><a href={`/games/${game.slug}/`}>{title}</a></p>
+                <p class="meta">
+                  <time datetime={news.date}>{news.date}</time>
+                  <PlatformLabel platform={news.source} />
+                  {news.kind && <span class="kind" data-kind={news.kind}>{newsKindLabels[news.kind]}</span>}
+                  {news.version && <span class="version">v{news.version}</span>}
+                </p>
+                <p class="news-title">
+                  <a href={news.url} target="_blank" rel="noopener noreferrer">
+                    {news.adult ? "Оголошення з позначкою «лише для дорослих»" : news.title}
+                  </a>
+                </p>
               </div>
-
-              <p>{event.summary}</p>
-
-              {event.sourceUrl && (
-                <a
-                  class="source-link"
-                  href={event.sourceUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Джерело
-                </a>
-              )}
-            </article>
+            </li>
           ))}
+        </ol>
+      </section>
+    )}
+
+    {added.length > 0 && (
+      <section class="added" aria-labelledby="added-title">
+        <div class="section-head">
+          <h2 id="added-title">Нове в каталозі</h2>
+          <a href="/games/">Усі ігри →</a>
+        </div>
+        <div class="added-grid">
+          {added.map((game) => <GameCard game={game as any} />)}
         </div>
       </section>
     )}
+
+    <section class="about" aria-labelledby="about-title">
+      <h2 id="about-title">Про каталог</h2>
+      <p>
+        Незалежний довідник: ми збираємо відомості про українські ігри для дорослих з відкритих джерел — сторінок у
+        крамницях, сайтів і дописів самих розробників. Посилання ведуть лише на офіційні ресурси.
+      </p>
+      <p>
+        Біля деяких ігор і розробників є <a href="/warnings/">застереження</a> — зібрані твердження з джерелами,
+        які допомагають скласти власну думку. Частина відомостей може бути неповною; кожна зміна видна в історії змін.
+      </p>
+    </section>
   </main>
 </BaseLayout>
 
@@ -169,6 +114,11 @@ const recentEvents = events
     max-width: 1160px;
     margin: 0 auto;
     padding: 20px 24px 40px;
+  }
+
+  h2 {
+    margin: 0 0 12px;
+    font-size: 1.2rem;
   }
 
   /* Sections have no frame of their own: the heading floats above the content, as on the game pages. */
@@ -192,118 +142,243 @@ const recentEvents = events
 
   .hero-description {
     max-width: 650px;
+    margin: 0;
     color: #aab4c5;
     line-height: 1.7;
   }
 
-  .hero-actions {
+  .search {
     display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+    gap: 8px;
+    max-width: 620px;
     margin-top: 18px;
   }
 
-  .hero-actions a {
-    padding: 10px 16px;
+  .search input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    box-sizing: border-box;
+    background: #141a23;
+    color: #eff3fa;
+    border: 1px solid #46536a;
     border-radius: 8px;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.9rem;
+    padding: 0 14px;
+    font: inherit;
+    font-size: 0.95rem;
   }
 
-  .primary-button {
+  .search input:focus {
+    outline: 2px solid #7088d6;
+    outline-offset: 1px;
+  }
+
+  .search button {
+    height: 44px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 8px;
     background: #5266a8;
-    color: white;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
   }
 
-  .primary-button:hover {
+  .search button:hover {
     background: #657bc0;
   }
 
-  .secondary-button {
-    background: #303747;
-    color: #f1f3f8;
-  }
-
-  .secondary-button:hover {
-    background: #3b4558;
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 
   .stats {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-    margin: 18px 0 32px;
-  }
-
-  .stat-card {
     display: flex;
-    flex-direction: column;
-    gap: 4px;
-    background: #1c2029;
-    border: 1px solid #303541;
-    border-radius: 10px;
-    padding: 14px 18px;
+    gap: 10px;
+    margin: 12px 0 0;
+    color: #6f7b8f;
+    font-size: 0.9rem;
   }
 
-  .stat-number {
-    font-size: 1.6rem;
-    font-weight: 700;
+  .stats a {
+    color: #c4d0ff;
+    text-decoration: none;
+    font-weight: 600;
   }
 
-  .stat-label {
-    color: #9ba4b5;
+  .stats a:hover {
+    text-decoration: underline;
+  }
+
+  .updates,
+  .added,
+  .about {
+    margin-top: 34px;
+  }
+
+  .lead {
+    margin: -6px 0 12px;
+    color: #8f9bb0;
     font-size: 0.85rem;
   }
 
-  .info-grid {
+  .updates ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 30px 36px;
-    align-items: start;
+    gap: 0 28px;
   }
 
-  .info-card {
+  .updates li {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #232a35;
     min-width: 0;
   }
 
-  .info-card h2 {
-    margin: 0 0 12px;
-    font-size: 1.2rem;
+  .thumb {
+    flex: 0 0 46px;
+    height: 62px;
+    border-radius: 5px;
+    overflow: hidden;
   }
 
-  .info-card p {
+  .thumb :global(.cover-placeholder span) {
+    font-size: 0.5rem;
+    -webkit-line-clamp: 3;
+  }
+
+  .update-body {
+    min-width: 0;
+  }
+
+  .update-body p {
+    margin: 0;
+  }
+
+  .game {
+    font-weight: 700;
+    font-size: 0.92rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .game a {
+    color: #eef2f8;
+    text-decoration: none;
+  }
+
+  .game a:hover,
+  .news-title a:hover {
+    text-decoration: underline;
+  }
+
+  .meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2px 9px;
+    margin: 2px 0 !important;
+    font-size: 0.74rem;
+    color: #9fb0c6;
+  }
+
+  time {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kind {
+    padding: 0 6px;
+    border-radius: 5px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    background: #2a3140;
+    color: #c4ccda;
+  }
+
+  .kind[data-kind="major"] { background: #5a4512; color: #ffe29a; }
+  .kind[data-kind="update"] { background: #1f3d5c; color: #cfe4ff; }
+  .kind[data-kind="dlc"] { background: #3d2a5c; color: #e3d2ff; }
+
+  .version {
+    padding: 0 6px;
+    border: 1px solid #3a4252;
+    border-radius: 5px;
+    font-size: 0.68rem;
+    color: #c4ccda;
+  }
+
+  .news-title {
+    font-size: 0.85rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+
+  .news-title a {
+    color: #b8c4d6;
+    text-decoration: none;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .section-head a {
+    color: #9daff5;
+    font-size: 0.85rem;
+    text-decoration: none;
+  }
+
+  .section-head a:hover {
+    text-decoration: underline;
+  }
+
+  .added-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px 14px;
+  }
+
+  .about {
+    max-width: 760px;
+  }
+
+  .about p {
     color: #aab4c5;
     line-height: 1.6;
     font-size: 0.9rem;
     margin: 0 0 10px;
   }
 
-  .internal-links {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+  .about a {
+    color: #aec4ff;
   }
 
-  .internal-links a {
-    display: block;
-    padding: 9px 13px;
-    background: #292e39;
-    border-radius: 7px;
-    text-decoration: none;
-    color: #f1f3f8;
-  }
+  @media (max-width: 900px) {
+    .added-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 
-  .internal-links a:hover {
-    background: #303747;
-  }
-
-  .project-resources :global(.links-list) {
-    margin-top: 16px;
-  }
-
-  .project-resources :global(.links-list h2) {
-    font-size: 0.95rem;
+    /* Only three fit in a row: the other two would make a ragged second one. */
+    .added-grid > :global(:nth-child(n + 4)) {
+      display: none;
+    }
   }
 
   @media (max-width: 700px) {
@@ -311,74 +386,23 @@ const recentEvents = events
       padding: 20px 14px 40px;
     }
 
-    .info-grid {
+    .updates ol {
       grid-template-columns: 1fr;
     }
+  }
 
-    .stat-card {
-      padding: 18px;
+  @media (max-width: 475px) {
+    .added-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
     }
-  }
 
-  .updates {
-    margin-top: 30px;
-  }
+    .added-grid > :global(:nth-child(4)) {
+      display: flex;
+    }
 
-  .updates h2 {
-    margin: 0 0 12px;
-    font-size: 1.2rem;
-  }
-
-  .updates-list {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .update-item {
-    padding: 12px 0;
-    border-bottom: 1px solid #303541;
-  }
-
-  .update-item:first-child {
-    padding-top: 0;
-  }
-
-  .update-item:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
-  }
-
-  .update-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .update-header a {
-    color: #c4d0ff;
-    font-weight: 600;
-    text-decoration: none;
-  }
-
-  .update-header a:hover {
-    text-decoration: underline;
-  }
-
-  .update-header time {
-    color: #9ba4b5;
-    font-size: 0.8rem;
-  }
-
-  .update-item p {
-    color: #aab4c5;
-    line-height: 1.6;
-    font-size: 0.9rem;
-  }
-
-  .source-link {
-    color: #9daff5;
-    font-size: 0.85rem;
+    .added-grid > :global(:nth-child(5)) {
+      display: none;
+    }
   }
 </style>

@@ -64,3 +64,14 @@ export function newsOfGame(game: GameWithRelease, count = 3): NewsItem[] {
   }
   return items;
 }
+
+/**
+ * The home page's «Оновлення ігор»: the latest developer news of each game (Steam, itch.io, Telegram; not the
+ * catalog's own release notes), one per game so that one busy developer does not fill the list, newest first.
+ */
+export function latestNewsOfGames<Game extends GameWithRelease>(games: Game[], count = 8): { game: Game; news: NewsItem }[] {
+  return games
+    .flatMap(game => newsOfGame(game, 1).filter(item => item.source !== 'catalog').map(news => ({ game, news })))
+    .sort((a, b) => b.news.date.localeCompare(a.news.date))
+    .slice(0, count);
+}

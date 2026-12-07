@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { excerpt, fetchSteamNews, newsText, parseItchDevlog, versionOf } from '../scripts/game-news-core.mjs';
 
 test('версія з заголовка; дати й епізоди не версії', () => {
@@ -59,6 +60,19 @@ test('коли новин мало, додається реліз гри з її
   const game = {id: 'no-news', dates: {releaseMilestone: {date: '2024-03-01', kind: 'full_release', sourceUrl: 'https://store.steampowered.com/app/1/'}}};
   assert.deepEqual(newsOfGame(game).map(item => [item.kind, item.title, item.date]), [['release', 'Гра вийшла', '2024-03-01']]);
   assert.deepEqual(newsOfGame({id: 'no-news'}), []);
+});
+
+test('головна: остання новина кожної гри, без приміток каталогу про реліз', async () => {
+  const {latestNewsOfGames, newsOfGame} = await import('../src/lib/game-news.ts');
+  const games = JSON.parse(readFileSync(new URL('../src/data/games.json', import.meta.url), 'utf8'));
+  const latest = latestNewsOfGames(games, 50);
+  assert.ok(latest.length > 0);
+  assert.equal(new Set(latest.map(entry => entry.game.id)).size, latest.length);
+  assert.ok(latest.every(entry => entry.news.source !== 'catalog'));
+  assert.deepEqual(latest.map(entry => entry.news.date), latest.map(entry => entry.news.date).toSorted().reverse());
+  for (const entry of latest) assert.deepEqual(entry.news, newsOfGame(entry.game, 1)[0]);
+  assert.equal(latestNewsOfGames(games, 3).length, 3);
+  assert.deepEqual(latestNewsOfGames([{id: 'no-news', dates: {releaseMilestone: {date: '2024-03-01', kind: 'full_release', sourceUrl: 'https://store.steampowered.com/app/1/'}}}]), []);
 });
 
 test('девлог itch.io з RSS', () => {
