@@ -1,14 +1,18 @@
 ---
 import PlatformLabel from './PlatformLabel.astro';
-import { newsOfGame } from '../lib/game-news';
+import { newsKindLabels, newsOfGame } from '../lib/game-news';
 
 /**
  * The latest news of a game from its developers: date, source, version named in the title, the start of the text and
  * a link to the original. Items Steam marks as adult-only show neither title nor text.
  */
-interface Props { gameId: string; steamAppId?: string | number | null }
-const { gameId, steamAppId } = Astro.props;
-const items = newsOfGame(gameId);
+interface Props {
+  game: { id: string; dates?: { releaseMilestone?: { date: string; kind: string; sourceUrl?: string | null } | null } | null };
+  steamAppId?: string | number | null;
+}
+const { game, steamAppId } = Astro.props;
+const items = newsOfGame(game);
+const flags = { uk: { country: 'ua', name: 'Українською' }, en: { country: 'gb', name: 'Англійською' } } as const;
 // «All news» leads to the sources the shown items come from: Steam's news hub of the app, the itch.io devlog.
 const itchDevlog = items.find(item => item.source === 'itch')?.url.replace(/(\/devlog)\/.*$/, '$1');
 const all = [
@@ -24,8 +28,11 @@ const all = [
         <li>
           <p class="meta">
             <time datetime={item.date}>{item.date}</time>
-            <PlatformLabel platform={item.source} />
+            {item.source !== 'catalog' && <PlatformLabel platform={item.source} />}
+            {item.kind && <span class="kind" data-kind={item.kind}>{newsKindLabels[item.kind]}</span>}
             {item.version && <span class="version">v{item.version}</span>}
+            {item.language && <img class="flag" width="16" height="12" src={`/description-flags/${flags[item.language].country}.svg`}
+              alt={flags[item.language].name} title={flags[item.language].name} />}
           </p>
           {item.adult ? (
             <p class="title"><a href={item.url} target="_blank" rel="noopener noreferrer">Оголошення з позначкою «лише для дорослих»</a></p>
@@ -51,6 +58,12 @@ const all = [
   li{padding:10px 0;border-bottom:1px solid #232a35;min-width:0}
   .meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin:0 0 3px;font-size:.76rem;color:#9fb0c6}
   time{font-variant-numeric:tabular-nums}
+  .kind{padding:0 6px;border-radius:5px;font-size:.7rem;font-weight:700;background:#2a3140;color:#c4ccda}
+  .kind[data-kind='major']{background:#5a4512;color:#ffe29a}
+  .kind[data-kind='update']{background:#1f3d5c;color:#cfe4ff}
+  .kind[data-kind='dlc']{background:#3d2a5c;color:#e3d2ff}
+  .kind[data-kind='release']{background:#1d4a33;color:#c9f5dc}
+  .flag{border-radius:2px;box-shadow:0 0 0 1px #ffffff24}
   .version{padding:0 6px;border:1px solid #3a4252;border-radius:5px;font-size:.7rem;color:#c4ccda}
   .title{margin:0;font-weight:600;font-size:.95rem}
   .title a{color:#eef2f8;text-decoration:none}

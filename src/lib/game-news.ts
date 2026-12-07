@@ -1,4 +1,4 @@
-// News of a game from its developers (Steam announcements, itch.io devlogs), read by npm run sync:game-news.
+// News of a game from its developers (Steam events, itch.io devlogs), read by npm run sync:game-news.
 import { z } from 'zod';
 import snapshot from '../../data/external/game-news.json' with { type: 'json' };
 
@@ -8,6 +8,10 @@ const item = z.strictObject({
   date: z.iso.date(),
   url: z.httpUrl(),
   excerpt: z.string().nullable(),
+  /** Steam's kind of the event: a small, regular or major update, or a DLC; plain news have none. */
+  kind: z.enum(['patch', 'update', 'major', 'dlc']).optional(),
+  /** Language of the text when known: Steam gives the Ukrainian version where the developer wrote one. */
+  language: z.enum(['uk', 'en']).optional(),
   /** Steam marks it adult-only: no title or text is kept. */
   adult: z.literal(true).optional(),
 });
@@ -17,14 +21,35 @@ const schema = z.strictObject({
   entries: z.record(z.string(), z.strictObject({ steam: source.optional(), itch: source.optional() })),
 });
 
-export type NewsItem = z.infer<typeof item> & { source: 'steam' | 'itch' };
+export type NewsItem = Omit<z.infer<typeof item>, 'kind'> & {
+  source: 'steam' | 'itch' | 'catalog';
+  kind?: z.infer<typeof item>['kind'] | 'release';
+};
+export const newsKindLabels: Record<NonNullable<NewsItem['kind']>, string> = {
+  major: 'Велике оновлення', update: 'Оновлення', patch: 'Невелике оновлення', dlc: 'DLC', release: 'Реліз',
+};
 const news = schema.parse(snapshot);
 
-/** The latest news of a game from all its sources, newest first. */
-export function newsOfGame(gameId: string, count = 3): NewsItem[] {
-  const entry = Object.hasOwn(news.entries, gameId) ? news.entries[gameId] : undefined;
-  return [
+type GameWithRelease = { id: string; dates?: { releaseMilestone?: { date: string; kind: string; sourceUrl?: string | null } | null } | null };
+
+/**
+ * The latest news of a game from all its sources, newest first. When there are fewer than `count`, the game's
+ * release (from its dates) joins them, so that later news do not read as if out of nowhere.
+ */
+export function newsOfGame(game: GameWithRelease, count = 3): NewsItem[] {
+  const entry = Object.hasOwn(news.entries, game.id) ? news.entries[game.id] : undefined;
+  const items: NewsItem[] = [
     ...(entry?.steam?.items ?? []).map(news => ({ ...news, source: 'steam' as const })),
     ...(entry?.itch?.items ?? []).map(news => ({ ...news, source: 'itch' as const })),
   ].sort((a, b) => b.date.localeCompare(a.date)).slice(0, count);
+  const release = game.dates?.releaseMilestone;
+  if (items.length < count && release && /^\d{4}-\d{2}-\d{2}$/.test(release.date) && release.sourceUrl
+      && !items.some(item => item.date === release.date && item.kind === 'release')) {
+    items.push({
+      source: 'catalog', kind: 'release', date: release.date, url: release.sourceUrl, version: null, excerpt: null,
+      title: release.kind === 'full_release' ? 'Гра вийшла' : release.kind === 'version_1_0' ? 'Вийшла версія 1.0' : 'Реліз гри',
+    });
+    items.sort((a, b) => b.date.localeCompare(a.date));
+  }
+  return items;
 }

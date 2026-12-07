@@ -138,7 +138,7 @@ const releaseYear = fullMilestone?.kind === 'full_release'
         </section>
 
         <GameContributorCards gameId={game.id} />
-        <GameNews gameId={game.id} steamAppId={game.steam?.appId} />
+        <GameNews game={game as any} steamAppId={game.steam?.appId} />
         <WarningStatements mode="details" rating={rating} />
         <EvidenceList gameId={game.id} />
       </article>

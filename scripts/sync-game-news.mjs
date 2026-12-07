@@ -49,6 +49,8 @@ if (source !== "steam") {
         items.push(...parseItchDevlog(await fetchItchPage(itchDevlogFeed(link.url))));
         ok = true;
       } catch (error) {
+        // A game without a devlog has no feed: not an error.
+        if (error.status === 404) { ok = true; continue; }
         failed++;
         console.error(`${game.title || game.originalTitle || game.id} (itch.io): ${error.message}`);
         if (error instanceof ItchRateLimit) break outer;

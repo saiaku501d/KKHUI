@@ -42,24 +42,60 @@ export function versionOf(title) {
   return match?.[1] ?? null;
 }
 
-/** Steam announcements of an app, newest first. Items Steam marks as adult-only keep no title or text. */
-export async function fetchSteamNews(appId, {fetcher = fetch, count = newsPerSource} = {}) {
-  const url = new URL("https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/");
-  for (const [key, value] of Object.entries({appid: appId, count, maxlength: 0, feeds: "steam_community_announcements"}))
+/** Kinds of Steam events (their `event_type`) worth a mark on the page; other kinds are plain news. */
+export const steamEventKinds = {12: "patch", 13: "update", 14: "major", 15: "dlc"};
+/** Steam's language numbers of the texts the page can show; Russian (8) is never shown. */
+const steamLanguages = {0: "en", 8: "ru", 26: "uk"};
+
+const ownAppLinks = (body, appId) => {
+  const apps = new Set([...String(body).matchAll(/store\.steampowered\.com\/app\/(\d+)/g)].map(match => match[1]));
+  return {others: [...apps].filter(app => app !== String(appId)).length, own: apps.has(String(appId))};
+};
+
+/**
+ * Not news of this game: a promotion of the publisher's other games (it links only to other apps on Steam) or a sale.
+ */
+export function isPromotion(event, appId) {
+  const links = ownAppLinks(event.announcement_body?.body, appId);
+  return (links.others > 0 && !links.own) || /\b(sale|discount)\b|розпродаж|знижк/i.test(event.event_name ?? "");
+}
+
+async function steamEvents(appId, language, fetcher, count) {
+  const url = new URL("https://store.steampowered.com/events/ajaxgetpartnereventspageable/");
+  for (const [key, value] of Object.entries({clan_accountid: 0, appid: appId, offset: 0, count, l: language}))
     url.searchParams.set(key, String(value));
   const response = await fetcher(url, {headers: {Accept: "application/json"}, signal: AbortSignal.timeout(20000)});
   if (!response.ok) throw Object.assign(new Error(`HTTP ${response.status}`), {status: response.status});
-  const items = (await response.json())?.appnews?.newsitems;
-  if (!Array.isArray(items)) throw new Error("Steam повернув неочікувану відповідь.");
-  return items.map(item => {
-    const adult = (item.tags ?? []).includes("adult_only_content");
-    const title = String(item.title ?? "").trim();
+  const data = await response.json();
+  // An app without events answers without a list.
+  return Array.isArray(data?.events) ? data.events : [];
+}
+
+/**
+ * Steam events of an app, newest first: in Ukrainian where the developer wrote it, otherwise in English. Promotions
+ * of other games and sales are left out; items Steam marks as adult-only keep no title or text.
+ */
+export async function fetchSteamNews(appId, {fetcher = fetch, count = newsPerSource} = {}) {
+  let events = await steamEvents(appId, "ukrainian", fetcher, count * 2);
+  // A text in Russian is replaced by the English one of the same event.
+  if (events.some(event => steamLanguages[event.announcement_body?.language] === "ru")) {
+    const english = new Map((await steamEvents(appId, "english", fetcher, count * 2)).map(event => [event.gid, event]));
+    events = events.map(event => steamLanguages[event.announcement_body?.language] === "ru" ? english.get(event.gid) ?? event : event);
+  }
+  return events.filter(event => !isPromotion(event, appId)).map(event => {
+    const body = event.announcement_body ?? {};
+    const adult = (body.tags ?? []).includes("adult_only_content");
+    const language = steamLanguages[body.language] ?? "other";
+    const hidden = adult || language === "ru";
+    const title = String(body.headline || event.event_name || "").trim();
     return {
-      title: adult ? null : title,
+      title: hidden ? null : title,
       version: versionOf(title),
-      date: new Date(Number(item.date) * 1000).toISOString().slice(0, 10),
-      url: `https://store.steampowered.com/news/app/${appId}/view/${item.gid}`,
-      excerpt: adult ? null : excerpt(newsText(item.contents)) || null,
+      date: new Date(Number(body.posttime ?? event.rtime32_start_time) * 1000).toISOString().slice(0, 10),
+      url: `https://store.steampowered.com/news/app/${appId}/view/${event.gid}`,
+      excerpt: hidden ? null : excerpt(newsText(body.body)) || null,
+      ...(steamEventKinds[event.event_type] ? {kind: steamEventKinds[event.event_type]} : {}),
+      ...(language !== "other" && !hidden ? {language} : {}),
       ...(adult ? {adult: true} : {}),
     };
   }).sort((a, b) => b.date.localeCompare(a.date)).slice(0, count);

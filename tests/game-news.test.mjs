@@ -19,16 +19,46 @@ test('текст новини Steam без розмітки й зображен�
   assert.equal(excerpt('short', 13), 'short');
 });
 
-test('новини Steam: посилання на сторінку новини; позначені «лише для дорослих» без заголовка й тексту', async () => {
-  const fetcher = async () => Response.json({appnews: {newsitems: [
-    {gid: '1', title: 'Update 0.2.4', contents: '[p]New AI chat.[/p]', date: 1739318400, tags: []},
-    {gid: '2', title: 'Explicit title', contents: 'Explicit text', date: 1796230856, tags: ['adult_only_content']},
-  ]}});
+const event = (gid, type, name, body, over = {}) => ({gid, event_type: type, event_name: name, rtime32_start_time: 1796230856,
+  announcement_body: {headline: name, body, posttime: 1796230856, language: 0, tags: [], ...over}});
+
+test('події Steam: категорія, посилання на подію; «лише для дорослих» без заголовка й тексту; реклама й розпродажі відсіяні', async () => {
+  const fetcher = async () => Response.json({events: [
+    event('1', 14, 'Update 0.2.4', '[p]New AI chat.[/p]'),
+    event('2', 28, 'Explicit title', 'Explicit text', {tags: ['adult_only_content']}),
+    event('3', 28, 'Our other game is out', 'See https://store.steampowered.com/app/999/'),
+    event('4', 28, 'The Halloween Sale Is Live!', 'Discounts'),
+  ]});
   const items = await fetchSteamNews('3333940', {fetcher});
-  assert.deepEqual(items, [
-    {title: null, version: null, date: '2026-12-02', url: 'https://store.steampowered.com/news/app/3333940/view/2', excerpt: null, adult: true},
-    {title: 'Update 0.2.4', version: '0.2.4', date: '2025-02-12', url: 'https://store.steampowered.com/news/app/3333940/view/1', excerpt: 'New AI chat.'},
+  assert.deepEqual(items.map(item => [item.title, item.kind, item.version, item.adult ?? false, item.url]), [
+    ['Update 0.2.4', 'major', '0.2.4', false, 'https://store.steampowered.com/news/app/3333940/view/1'],
+    [null, undefined, null, true, 'https://store.steampowered.com/news/app/3333940/view/2'],
   ]);
+  assert.equal(items[0].excerpt, 'New AI chat.');
+  assert.equal(items[0].language, 'en');
+});
+
+test('події Steam: український текст, якщо є; російський замінюється англійським', async () => {
+  const requested = [];
+  const fetcher = async url => {
+    const language = url.searchParams.get('l');
+    requested.push(language);
+    return Response.json({events: language === 'ukrainian'
+      ? [event('1', 12, 'Оновлення 1.2', 'Текст українською', {language: 26}), event('2', 13, 'Обновление', 'Текст', {language: 8})]
+      : [event('1', 12, 'Update 1.2', 'English text'), event('2', 13, 'Update 1.3', 'English text two')]});
+  };
+  const items = await fetchSteamNews('1', {fetcher});
+  assert.deepEqual(requested, ['ukrainian', 'english']);
+  assert.deepEqual(items.map(item => [item.title, item.language]), [['Оновлення 1.2', 'uk'], ['Update 1.3', 'en']]);
+  // An app without events answers without a list.
+  assert.deepEqual(await fetchSteamNews('1', {fetcher: async () => Response.json({success: 2})}), []);
+});
+
+test('коли новин мало, додається реліз гри з її дат', async () => {
+  const {newsOfGame} = await import('../src/lib/game-news.ts');
+  const game = {id: 'no-news', dates: {releaseMilestone: {date: '2024-03-01', kind: 'full_release', sourceUrl: 'https://store.steampowered.com/app/1/'}}};
+  assert.deepEqual(newsOfGame(game).map(item => [item.kind, item.title, item.date]), [['release', 'Гра вийшла', '2024-03-01']]);
+  assert.deepEqual(newsOfGame({id: 'no-news'}), []);
 });
 
 test('девлог itch.io з RSS', () => {
