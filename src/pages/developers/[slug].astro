@@ -112,7 +112,7 @@ const country = developer.country?.trim() || 'Не встановлено';
 
 <BaseLayout title={`${developer.name} — Каталог українських ігор`}>
   <main class="developer-page">
-    <PageToolbar kind="developer" id={developer.id} updatedAt={recordTimestamp.updatedAt} createdAt={recordTimestamp.createdAt} historyCount={history.length} />
+    <PageToolbar kind="developer" id={developer.id} updatedAt={recordTimestamp.updatedAt} createdAt={recordTimestamp.createdAt} />
     <EditHistory rows={history} kind="developer" id={developer.id} />
 
     <div class="layout">
@@ -230,7 +230,7 @@ const country = developer.country?.trim() || 'Не встановлено';
   .section-head{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-bottom:12px}
   .section-head h2{font-size:1.2rem;margin:0 0 4px}
   .section-count{font-weight:400;color:#9fb0c6}
-  .game-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:16px 14px}
+  .game-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 12px}
   .game-entry{min-width:0}.game-entry[hidden]{display:none}
   .credit-label{font-size:.74rem;line-height:1.4;color:#b5c9e7;margin:5px 0 0;overflow-wrap:anywhere}
   .show-all{display:block;margin:14px auto 0;padding:7px 14px;border:1px solid #465c85;border-radius:7px;background:#263753;color:#dce7ff;font:inherit;font-size:.82rem;cursor:pointer}
@@ -239,6 +239,8 @@ const country = developer.country?.trim() || 'Не встановлено';
   .affiliation-entry{min-width:0}.source-link{display:inline-block;font-size:.75rem;margin:6px 2px 0;text-decoration:none}
   .empty{color:#a8b3c4;font-size:.88rem;margin:0;line-height:1.6}
   @media(max-width:1120px){.layout{grid-template-columns:minmax(0,1fr) 292px}}
+  @media(max-width:1120px){.game-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
   @media(max-width:930px){.layout{grid-template-columns:1fr}}
+  @media(max-width:760px){.game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
   @media(max-width:600px){.developer-page{padding:12px 14px 32px}.profile-head{gap:14px;align-items:start}.profile-head :global(.developer-avatar){--avatar-size:76px!important}.game-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:12px 10px}}
 </style>

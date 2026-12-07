@@ -12,9 +12,14 @@ interface Props {
   steam?: {appId: number; language: 'uk' | 'en'; text: string};
   /** Texts from the entity's own resources, already filtered for the site (public links, no Russian). */
   sources?: SourceTab[];
+  /**
+   * How far a long text goes before it is folded: down to the bottom of the element marked
+   * data-description-anchor (the game's poster) or, without one, about ten lines.
+   */
+  limit?: 'anchor' | 'lines';
 }
 
-const {subject, catalog, steam, sources = []} = Astro.props;
+const {subject, catalog, steam, sources = [], limit = 'lines'} = Astro.props;
 const names = {
   game: {label: 'Описи гри', empty: 'Опису гри поки немає.'},
   developer: {label: 'Описи розробника', empty: 'Опису розробника поки немає.'},
@@ -30,7 +35,7 @@ const tabs = [
 ].filter(tab => tab.text);
 ---
 {tabs.length > 0 ? (
-  <section class="descriptions" data-description-tabs aria-label={names.label}>
+  <section class="descriptions" data-description-tabs data-limit={limit} aria-label={names.label}>
     <div class="tab-list" role="tablist" aria-label="Джерело опису">
       {tabs.map((tab, index) => (
         <button type="button" role="tab" id={`${subject}-description-tab-${tab.id}`}
@@ -61,7 +66,8 @@ const tabs = [
     {tabs.map((tab, index) => (
       <section class="tab-panel" role="tabpanel" id={`${subject}-description-panel-${tab.id}`}
         aria-labelledby={`${subject}-description-tab-${tab.id}`} tabindex="0" hidden={index !== 0}>
-        <p class="tab-text" lang={tab.steam?.language ?? (tab.source?.language === 'other' ? undefined : tab.source?.language)}>{tab.text}</p>
+        <div class="tab-body"><p class="tab-text" lang={tab.steam?.language ?? (tab.source?.language === 'other' ? undefined : tab.source?.language)}>{tab.text}</p></div>
+        <button type="button" class="more" data-description-more aria-expanded="false" hidden>Розгорнути опис</button>
         {tab.source && (
           <p class="description-source">
             <a href={tab.source.url} target="_blank" rel="noopener noreferrer">Джерело{tab.source.owner && ` · ${tab.source.owner}`}</a> · текст узято <time datetime={tab.source.observedOn}>{tab.source.observedOn}</time>
@@ -82,13 +88,63 @@ const tabs = [
     const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
     const panels = [...root.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
 
+    const anchor = (root as HTMLElement).dataset.limit === 'anchor'
+      ? document.querySelector<HTMLElement>('[data-description-anchor]') : null;
+    let expanded = false;
+
+    // A long text is folded so that the description ends near the poster's bottom edge (or after about
+    // ten lines); the button unfolds it. A text that would hide less than a line is left whole.
+    function fit() {
+      for (const panel of panels) {
+        const body = panel.querySelector<HTMLElement>('.tab-body')!;
+        const more = panel.querySelector<HTMLButtonElement>('[data-description-more]')!;
+        body.style.maxHeight = '';
+        body.classList.remove('folded');
+        if (panel.hidden) continue;
+        const line = parseFloat(getComputedStyle(body.firstElementChild!).lineHeight) || 24;
+        let height = line * 10;
+        if (anchor) {
+          const poster = anchor.getBoundingClientRect();
+          const text = body.getBoundingClientRect();
+          // Only while the poster stands beside the text; on narrow screens it is above it.
+          // Room is left for the «Розгорнути опис» line, so that it ends level with the poster.
+          if (poster.right <= text.left) height = Math.max(line * 4, poster.bottom - text.top - 30);
+        }
+        height = Math.floor(height / line) * line;
+        const folds = body.scrollHeight > height + line;
+        more.hidden = !folds;
+        if (folds && !expanded) {
+          body.style.maxHeight = `${height}px`;
+          body.classList.add('folded');
+        }
+        more.textContent = expanded ? 'Згорнути опис' : 'Розгорнути опис';
+        more.setAttribute('aria-expanded', String(expanded && folds));
+      }
+    }
+
     function activate(index: number) {
       tabs.forEach((tab, i) => {
         tab.setAttribute('aria-selected', String(i === index));
         tab.tabIndex = i === index ? 0 : -1;
         panels[i].hidden = i !== index;
       });
+      fit();
     }
+
+    for (const more of root.querySelectorAll<HTMLButtonElement>('[data-description-more]')) {
+      more.addEventListener('click', () => {
+        expanded = !expanded;
+        fit();
+        if (!expanded && root.getBoundingClientRect().top < 0) root.scrollIntoView({block: 'start'});
+      });
+    }
+    let width = -1;
+    new ResizeObserver(([entry]) => {
+      if (entry.contentRect.width === width) return;
+      width = entry.contentRect.width;
+      fit();
+    }).observe(root);
+    document.fonts?.ready.then(fit);
 
     tabs.forEach((tab, i) => {
       tab.addEventListener('click', () => activate(i));
@@ -114,6 +170,8 @@ const tabs = [
   .tab-panel{padding:12px 0;min-width:0}
   .tab-panel[hidden]{display:none}
   .tab-text{color:#d2dbe8;font-size:.89rem;line-height:1.68;margin:0;white-space:pre-line;overflow-wrap:anywhere}
+  .tab-body.folded{overflow:hidden;mask-image:linear-gradient(#000 calc(100% - 2em),transparent)}
+  .more{margin:6px 0 0;padding:0;border:0;background:none;color:#aec4ff;font:inherit;font-size:.82rem;text-decoration:underline;cursor:pointer}
   .description-source{color:#a7b4c9;font-size:.8rem;margin:8px 0 0}
   .description-empty{margin:16px 0 0;color:#a7b4c9;font-size:.85rem}
 </style>

@@ -72,14 +72,14 @@ const releaseYear = fullMilestone?.kind === 'full_release'
 
 <BaseLayout title={`${titles.primary} — Каталог українських ігор`}>
   <main class="game-page">
-    <PageToolbar kind="game" id={game.id} updatedAt={extended.updatedAt} createdAt={extended.createdAt} historyCount={history.length} />
+    <PageToolbar kind="game" id={game.id} updatedAt={extended.updatedAt} createdAt={extended.createdAt} />
     <EditHistory rows={history} kind="game" id={game.id} />
 
     <div class="page-columns">
       <article class="main-column">
         <header class="hero">
           <div class="poster-column">
-            <div class="poster">
+            <div class="poster" data-description-anchor>
               <GameCover title={titles.primary} cover={game.cover} priority />
               <span class="poster-status">{releaseStatus}</span>
               {engine && <span class="poster-engine" data-tone={engine.tone} title={`Рушій: ${engine.label}`}>{engine.label}</span>}
@@ -107,7 +107,7 @@ const releaseYear = fullMilestone?.kind === 'full_release'
 
             <GameTagChips gameId={game.id} genres={game.genres} />
 
-            <DescriptionTabs subject="game" catalog={catalogDescription} steam={steamDescription} sources={publicSourceDescriptions(game, 'game', developers)} />
+            <DescriptionTabs subject="game" limit="anchor" catalog={catalogDescription} steam={steamDescription} sources={publicSourceDescriptions(game, 'game', developers)} />
           </div>
         </header>
 

@@ -7,15 +7,13 @@ interface Props {
   id: string;
   updatedAt?: string | null;
   createdAt?: string | null;
-  /** Number of edits in the history; the button opens the EditHistory side panel. */
-  historyCount?: number;
 }
-const { updatedAt, createdAt, historyCount = 0 } = Astro.props;
+const { updatedAt, createdAt } = Astro.props;
 ---
 <div class="page-toolbar" role="group" aria-label="Відомості про запис">
   <CatalogUpdated updatedAt={updatedAt} createdAt={createdAt} showUnknown />
   <button type="button" class="history-button" data-history-open aria-controls="edit-history" aria-haspopup="dialog">
-    Історія правок{historyCount > 0 && ` · ${historyCount}`}
+    {import.meta.env.DEV ? '✎ Редагування й історія змін' : 'Історія змін'}
   </button>
 </div>
 

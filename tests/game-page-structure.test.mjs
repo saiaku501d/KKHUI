@@ -87,7 +87,7 @@ test('edit history: toolbar button opens a compact side panel; each applied edit
   assert.doesNotMatch(drawer, /formatHistoryValue|<details/);
   for (const [source, kind] of [[page, 'game'], [developerPage, 'developer']]) {
     assert.match(source, new RegExp(`historyRows\\('${kind}', \\w+\\.id, localReviewQueue\\(\\)\\)`));
-    assert.match(source, /historyCount=\{history\.length\}/);
+    assert.doesNotMatch(source, /historyCount/);
     assert.match(source, new RegExp(`<EditHistory rows=\\{history\\} kind="${kind}"`));
   }
   assert.match(editPage, /allHistory\(\)\.map\(entry => \(\{ params: \{ id: entry\.id \}/);
@@ -105,4 +105,12 @@ test('statements: each own statement is one collapsible line; related ones are g
   assert.match(statements, /<dt>Нейтральні<\/dt>/);
   assert.doesNotMatch(statements, /Джерела — на сторінках|<h3>\{group\.label\}/);
   assert.match(statements, /claimPolarities/);
+});
+
+test('long descriptions fold: by the poster on a game page, after about ten lines elsewhere', () => {
+  const tabs = read('src/components/DescriptionTabs.astro');
+  assert.match(page, /<div class="poster" data-description-anchor>/);
+  assert.match(page, /<DescriptionTabs subject="game" limit="anchor"/);
+  assert.match(tabs, /data-description-more[^>]*hidden>Розгорнути опис/);
+  assert.match(tabs, /line \* 10/);
 });
