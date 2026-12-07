@@ -6868,5 +6868,102 @@
         "after": "https://i.postimg.cc/0NgZ4bBN/Yoroi.png"
       }
     ]
+  },
+  {
+    "id": "history-9d745c5f-3b0e-4f63-b7a3-e7e074371f77",
+    "proposalId": "catalog:4cb0bcf5-51a0-4832-a68e-339a84a35961",
+    "subject": {
+      "kind": "game",
+      "id": "game-noble-seed-5369cd3c01f33529"
+    },
+    "appliedAt": "2026-12-07T13:55:16.604Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "title",
+        "after": ""
+      },
+      {
+        "field": "originalTitle",
+        "after": "Noble Seed"
+      },
+      {
+        "field": "developerIds",
+        "after": [
+          "dev-steamup-18067cefc69c5f54"
+        ]
+      },
+      {
+        "field": "releaseStatus",
+        "after": "cancelled"
+      },
+      {
+        "field": "engine",
+        "after": "Unity"
+      },
+      {
+        "field": "year",
+        "after": null
+      },
+      {
+        "field": "dates.firstKnown",
+        "after": {
+          "date": "2022-10-02",
+          "kind": "first_public_mention",
+          "sourceUrl": "https://www.patreon.com/SteamUP/posts/new-project-72786944"
+        }
+      },
+      {
+        "field": "dates.lastActivity",
+        "after": {
+          "date": "2024-01-04",
+          "kind": "devlog",
+          "sourceUrl": "https://www.patreon.com/SteamUP/posts/noble-seed-poll-99714762"
+        }
+      },
+      {
+        "field": "genres",
+        "after": []
+      },
+      {
+        "field": "cover",
+        "after": "/covers/Noble Seed.png"
+      },
+      {
+        "field": "localization.uk",
+        "after": "unavailable"
+      },
+      {
+        "field": "localization.ru",
+        "after": "unavailable"
+      },
+      {
+        "field": "links",
+        "after": []
+      },
+      {
+        "field": "regionalAvailability",
+        "after": []
+      },
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-9c1d07e6-426b-404c-83d2-acfcbc263840",
+            "language": "en",
+            "text": "Once upon a time, in a distant kingdom, the King had 2 children - a princess (our MC, Anna Vermilion), and a prince. They were twins. King thinks of passing the throne to the prince since the princess is very arrogant, mean, and vicious by nature, prone to impulsive decisions.\n\nThe King and the prince have left the capital to lead war somewhere near the border. After that major rebellion arisen in the city putting it into a state of anarchy. Central District and palace are yet to be taken by the rebels. Our MC senses, that there is some fishy plot behind this rebellion, and she wants to use this opportunity to prove, that she's capable to become the next ruler by crushing the rebels and fixing her relationship with the capital's population.\n\nSince she's the only representative of the royal family so she has any and all the tools and opportunities to do as she like, and no one would be able to interfere with her decisions. She is a very skillful fencer, and there are rumors, that her skill can become legendary. She has a killing sex appeal and is a buxom, strong-willed, and well-educated, yet somewhat impatient and rough person.",
+            "observedOn": "2026-12-07"
+          }
+        ]
+      },
+      {
+        "field": "steam",
+        "after": {
+          "appId": null,
+          "listingStatus": "not_collected"
+        }
+      }
+    ]
   }
 ]
