@@ -7,6 +7,7 @@ import {
 
 import { readFileSync } from "node:fs";
 import { z } from "zod";
+import { manualNewsSchema } from "./telegram-news.mjs";
 
 import {
     releaseLabels,
@@ -500,6 +501,21 @@ const editHistory = loadData("src/data/edit-history.json", z.strictObject({
     changes: z.array(z.strictObject({ field: text, before: z.unknown().optional(), after: z.unknown().optional() })).min(1),
 }));
 if (editHistory) checkUnique(editHistory, "id", "edit history");
+
+// Hand-picked Telegram news: the schema of the panel, and each one about a known game.
+{
+    const file = "src/data/game-news-manual.json";
+    try {
+        const parsed = manualNewsSchema.safeParse(JSON.parse(readFileSync(file, "utf8")));
+        if (!parsed.success) for (const issue of parsed.error.issues) report(`${file} → ${issue.path.join(".")}: ${issue.message}`);
+        else for (const item of parsed.data) {
+            if (games && !games.some(game => game.id === item.gameId)) report(`${file}: гру ${item.gameId} не знайдено`);
+        }
+    } catch (error) {
+        // No file yet means no hand-picked news.
+        if (error.code !== "ENOENT") report(`${file}: ${error.message}`);
+    }
+}
 
 const catalogEvents = loadData(
     "src/data/catalog-events.json",

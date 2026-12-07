@@ -1,6 +1,9 @@
 // News of a game from its developers (Steam events, itch.io devlogs), read by npm run sync:game-news.
 import { z } from 'zod';
 import snapshot from '../../data/external/game-news.json' with { type: 'json' };
+import manualNews from '../data/game-news-manual.json' with { type: 'json' };
+import { excerpt, versionOf } from '../../scripts/game-news-core.mjs';
+import { manualNewsSchema } from '../../scripts/telegram-news.mjs';
 
 const item = z.strictObject({
   title: z.string().nullable(),
@@ -22,13 +25,16 @@ const schema = z.strictObject({
 });
 
 export type NewsItem = Omit<z.infer<typeof item>, 'kind'> & {
-  source: 'steam' | 'itch' | 'catalog';
+  source: 'steam' | 'itch' | 'telegram' | 'catalog';
   kind?: z.infer<typeof item>['kind'] | 'release';
 };
 export const newsKindLabels: Record<NonNullable<NewsItem['kind']>, string> = {
   major: 'Велике оновлення', update: 'Оновлення', patch: 'Невелике оновлення', dlc: 'DLC', release: 'Реліз',
 };
 const news = schema.parse(snapshot);
+// Hand-picked posts from developers' Telegram channels (local panel, «Новини з Telegram»).
+const manual = (manualNewsSchema.parse(manualNews) as { gameId: string; url: string; date: string; title: string; text: string;
+  kind?: string; language: string }[]);
 
 type GameWithRelease = { id: string; dates?: { releaseMilestone?: { date: string; kind: string; sourceUrl?: string | null } | null } | null };
 
@@ -41,6 +47,11 @@ export function newsOfGame(game: GameWithRelease, count = 3): NewsItem[] {
   const items: NewsItem[] = [
     ...(entry?.steam?.items ?? []).map(news => ({ ...news, source: 'steam' as const })),
     ...(entry?.itch?.items ?? []).map(news => ({ ...news, source: 'itch' as const })),
+    ...manual.filter(news => news.gameId === game.id).map(news => ({
+      source: 'telegram' as const, title: news.title, version: versionOf(news.title), date: news.date, url: news.url,
+      excerpt: excerpt(news.text) || null, ...(news.kind ? { kind: news.kind as NewsItem['kind'] } : {}),
+      ...(news.language === 'uk' || news.language === 'en' ? { language: news.language as 'uk' | 'en' } : {}),
+    })),
   ].sort((a, b) => b.date.localeCompare(a.date)).slice(0, count);
   const release = game.dates?.releaseMilestone;
   if (items.length < count && release && /^\d{4}-\d{2}-\d{2}$/.test(release.date) && release.sourceUrl
