@@ -135,14 +135,6 @@
         "public": true
       },
       {
-        "id": "link-e12d844f-d423-470b-b0cf-a26d9f885645",
-        "platform": "website",
-        "label": "Мерч",
-        "url": "https://www.redbubble.com/people/sphenodaile/shop?asc=u",
-        "roles": [],
-        "public": true
-      },
-      {
         "id": "link-7e583e42-e136-4015-8a07-02e97df4e2c6",
         "platform": "patreon",
         "label": "Patreon",
@@ -213,6 +205,16 @@
         "platform": "pixiv",
         "label": "Pixiv",
         "url": "https://www.pixiv.net/en/users/94080299",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-e12d844f-d423-470b-b0cf-a26d9f885645",
+        "platform": "redbubble",
+        "label": "Мерч",
+        "url": "https://www.redbubble.com/people/sphenodaile/shop?asc=u",
         "roles": [
           "other"
         ],
@@ -542,7 +544,7 @@
       },
       {
         "id": "link-38ec3a85-cb00-4506-9e24-c883523a66de",
-        "platform": "other",
+        "platform": "vk",
         "label": "VK",
         "url": "https://vk.ru/b.ikuku",
         "roles": [
@@ -552,7 +554,7 @@
       },
       {
         "id": "link-bce2191e-2b96-4dac-b7d7-d2cfe42d03b5",
-        "platform": "other",
+        "platform": "vk",
         "label": "VK Група",
         "url": "https://vk.ru/beautyikuku",
         "roles": [
@@ -604,7 +606,7 @@
       },
       {
         "id": "link-119fe73f-7fb2-4c14-99fc-99f7fa79bff9",
-        "platform": "other",
+        "platform": "facebook",
         "label": "Facebook",
         "url": "https://www.facebook.com/MeowgicalGames",
         "roles": [
@@ -837,6 +839,16 @@
         "public": true
       },
       {
+        "id": "link-4f72535b-8c8d-41d0-ac5d-91641cfe5a2a",
+        "platform": "buymeacoffee",
+        "label": "Buy Me a Coffee",
+        "url": "https://buymeacoffee.com/mrstarraccoon",
+        "roles": [
+          "support"
+        ],
+        "public": true
+      },
+      {
         "id": "link-f4127c74-c71d-4763-b47c-31239e5c50f1",
         "platform": "twitter",
         "label": "Twitter",
@@ -851,16 +863,6 @@
         "platform": "f95zone",
         "label": "F95Zone",
         "url": "https://f95zone.to/members/mrstarraccoon.1716464/",
-        "roles": [
-          "other"
-        ],
-        "public": true
-      },
-      {
-        "id": "link-4f72535b-8c8d-41d0-ac5d-91641cfe5a2a",
-        "platform": "other",
-        "label": "Buy Me a Coffee",
-        "url": "https://buymeacoffee.com/mrstarraccoon",
         "roles": [
           "other"
         ],
