@@ -50,6 +50,8 @@ export type InlineRow = {
   former: boolean;
   sourceUrl: string | null;
   gameIds: string[];
+  /** Teams the person belongs or belonged to; filled for the list of all developers. */
+  organizationIds?: string[];
 };
 
 const nameKey = (person: InlinePerson) => person.name.trim().toLocaleLowerCase('uk-UA');
@@ -98,6 +100,27 @@ export function inlineRowsOfDeveloper(
         sourceUrl: credit.sourceUrl, gameIds: [credit.gameId],
       });
     }
+  }
+  return [...rows.values()].sort(order);
+}
+
+/**
+ * Everyone without a page, for the list of developers: one row per person (same name), with the roles of their
+ * first membership (or credit), the teams and the games.
+ */
+export function allInlineRows(data: Data = participation): InlineRow[] {
+  const rows = new Map<string, InlineRow>();
+  const records = [...data.memberships.filter(hasNoPage), ...data.credits.filter(isInlineCredit)];
+  for (const record of records) {
+    const key = nameKey(record.person);
+    const row = rows.get(key) ?? {
+      key: record.id, person: record.person, roles: rolesText(record, { former: false }), former: Boolean(record.former),
+      sourceUrl: record.sourceUrl, gameIds: [], organizationIds: [],
+    };
+    if ('gameId' in record && !row.gameIds.includes(record.gameId)) row.gameIds.push(record.gameId);
+    if (record.organizationId && !row.organizationIds!.includes(record.organizationId)) row.organizationIds!.push(record.organizationId);
+    if (!row.person.country && record.person.country) row.person = { ...row.person, country: record.person.country };
+    rows.set(key, row);
   }
   return [...rows.values()].sort(order);
 }

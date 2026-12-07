@@ -19,12 +19,18 @@ test('game page uses developer cards rather than duplicating developer resources
   assert.match(source, /<GameContributorCards\b/);
   assert.doesNotMatch(source, /item\.developer\.links/);
 });
-test('developer directory supports searching, type filters and sort', () => {
+test('developer directory: search and sort above, type and country filters in a side panel, people without a page below', () => {
   const source = file('src/pages/developers/index.astro');
   assert.match(source, /id="developer-search"/);
-  assert.match(source, /id="developer-type"/);
   assert.match(source, /id="developer-sort"/);
+  assert.match(source, /<aside id="developer-facets" class="facets"/);
+  assert.match(source, /data-filter-group="type"/);
+  assert.match(source, /data-filter-group="country"/);
+  assert.doesNotMatch(source, /id="developer-type"/);
   assert.match(source, /<DeveloperCard\b/);
+  // The people block comes after the grid of developers.
+  assert.ok(source.indexOf('id="developer-results"') < source.indexOf('id="developer-other-people"'));
+  assert.match(source, /allInlineRows\(\)/);
 });
 test('record dates are shown only on entity pages, not on cards', () => {
   for (const path of ['src/components/GameCard.astro', 'src/components/DeveloperCard.astro']) {

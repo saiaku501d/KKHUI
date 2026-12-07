@@ -3,19 +3,26 @@ import InlineContributorRow from './InlineContributorRow.astro';
 import type { InlineRow } from '../lib/participation';
 
 /** People without a page of their own, one row each. A long list shows its first rows and folds the rest. */
-interface Props { rows: InlineRow[]; games?: Map<string, { slug: string; title: string }>; visible?: number }
-const { rows, games, visible = 10 } = Astro.props;
+interface Props {
+  rows: InlineRow[];
+  games?: Map<string, { slug: string; title: string }>;
+  /** Teams by ID, to name them in each row (the list of all developers). */
+  teams?: Map<string, { slug: string; name: string }>;
+  visible?: number;
+}
+const { rows, games, teams, visible = 10 } = Astro.props;
 const gamesOf = (row: InlineRow) => row.gameIds.flatMap(id => games?.get(id) ?? []);
+const teamsOf = (row: InlineRow) => (teams ? row.organizationIds ?? [] : []).flatMap(id => teams?.get(id) ?? []);
 const shown = rows.slice(0, visible);
 const rest = rows.slice(visible);
 ---
 {rows.length > 0 && (
   <div class="inline-contributors">
-    <ul>{shown.map(row => <InlineContributorRow row={row} games={gamesOf(row)} />)}</ul>
+    <ul>{shown.map(row => <InlineContributorRow row={row} games={gamesOf(row)} teams={teamsOf(row)} />)}</ul>
     {rest.length > 0 && (
       <details>
         <summary>Показати всіх ({rows.length})</summary>
-        <ul>{rest.map(row => <InlineContributorRow row={row} games={gamesOf(row)} />)}</ul>
+        <ul>{rest.map(row => <InlineContributorRow row={row} games={gamesOf(row)} teams={teamsOf(row)} />)}</ul>
       </details>
     )}
   </div>

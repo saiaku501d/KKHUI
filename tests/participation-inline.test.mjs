@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { validateParticipation } from '../scripts/participation-validation.mjs';
-import { inlineRowsOfDeveloper, inlineRowsOfGame } from '../src/lib/participation.ts';
+import { allInlineRows, inlineRowsOfDeveloper, inlineRowsOfGame } from '../src/lib/participation.ts';
 
 const developers = [
   {id: 'studio', type: 'studio'}, {id: 'team', type: 'team'}, {id: 'solo', type: 'person'}, {id: 'member', type: 'person'},
@@ -59,4 +59,8 @@ test('учасник без сторінки в складі команди — 
   // A game shows only credits: membership in the team does not prove work on every game.
   assert.deepEqual(inlineRowsOfGame('g1', data).map(row => row.person.name), ['eollyn']);
   assert.deepEqual(inlineRowsOfGame('g2', data).map(row => row.person.name), ['Bob']);
+  // The list of all developers: one row per person, with teams and games.
+  const all = allInlineRows(data);
+  assert.deepEqual(all.map(row => [row.person.name, row.organizationIds, row.gameIds]),
+    [['Bob', ['studio'], ['g2']], ['Alice', ['studio'], []], ['Eollyn', ['studio'], ['g1']]]);
 });

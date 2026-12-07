@@ -5,11 +5,12 @@ import type { InlineRow } from '../lib/participation';
  * One person without a page, always in the same three lines: name (linked to them when known) with a «колишній» tag,
  * roles (linked to the source), and country with the games.
  */
-interface Props { row: InlineRow; games?: { slug: string; title: string }[] }
-const { row, games = [] } = Astro.props;
+interface Props { row: InlineRow; games?: { slug: string; title: string }[]; teams?: { slug: string; name: string }[] }
+const { row, games = [], teams = [] } = Astro.props;
 const { person } = row;
 ---
-<li data-former={row.former ? '' : undefined}>
+<li data-former={row.former ? '' : undefined} data-inline-row data-search={person.name.toLocaleLowerCase('uk-UA')}
+  data-country={person.country ?? ''}>
   <div class="head">
     <span class="who">{person.url ? <a href={person.url} target="_blank" rel="noopener noreferrer">{person.name}</a> : person.name}</span>
     {row.former && <span class="tag">колишній</span>}
@@ -17,11 +18,13 @@ const { person } = row;
   <div class="role">{row.sourceUrl
     ? <a class="source" href={row.sourceUrl} target="_blank" rel="noopener noreferrer" title="Джерело">{row.roles}</a>
     : row.roles}</div>
-  {(person.country || games.length > 0) && (
+  {(person.country || games.length > 0 || teams.length > 0) && (
     <div class="meta">
-      {person.country}{person.country && games.length > 0 && ' · '}{games.map((game, index) => (
-        <>{index > 0 && ', '}<a href={`/games/${game.slug}/`}>{game.title}</a></>
-      ))}
+      {[
+        ...(person.country ? [<>{person.country}</>] : []),
+        ...teams.map(team => <a href={`/developers/${team.slug}/`}>{team.name}</a>),
+        ...games.map(game => <a href={`/games/${game.slug}/`}>{game.title}</a>),
+      ].map((part, index) => <>{index > 0 && ' · '}{part}</>)}
     </div>
   )}
 </li>
