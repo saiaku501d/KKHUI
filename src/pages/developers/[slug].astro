@@ -2,7 +2,7 @@
 import developers from '../../data/developers.json';
 import games from '../../data/games.json';
 import InlineContributors from '../../components/InlineContributors.astro';
-import { inlineCreditsOfDeveloper, participation, rolesText } from '../../lib/participation';
+import { inlineRowsOfDeveloper, pageMemberships, participation, rolesText } from '../../lib/participation';
 import type { Credit } from '../../lib/participation';
 
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -69,7 +69,7 @@ const relatedGames = games
     (a.title || a.originalTitle).localeCompare(b.title || b.originalTitle, 'uk')
   );
 
-const memberships = participation.memberships.filter(item =>
+const memberships = pageMemberships().filter(item =>
   isPerson ? item.personId === developer.id : item.organizationId === developer.id
 );
 const relatedDevelopers = memberships
@@ -86,7 +86,7 @@ const organizationCreditGameCount = isPerson ? 0 : new Set(
 ).size;
 const visibleLinks = developer.links.filter(link => link.public !== false);
 // People without a page who worked with this developer; always shown below its members.
-const otherContributors = inlineCreditsOfDeveloper(developer.id, games as { id: string; developerIds: string[] }[]);
+const otherContributors = inlineRowsOfDeveloper(developer.id, games as { id: string; developerIds: string[] }[]);
 const gameLinks = new Map(games.map(game => [game.id, { slug: game.slug, title: game.title || game.originalTitle }]));
 // Компактна статистика: перший показник завжди, решта — лише коли додають нову інформацію.
 const creditStat = isPerson ? creditGameCount : organizationCreditGameCount;
@@ -174,7 +174,7 @@ const country = developer.country?.trim() || 'Не встановлено';
                 <h2>Інші учасники <span class="section-count">({otherContributors.length})</span></h2>
               </div>
             </div>
-            <InlineContributors credits={otherContributors} games={gameLinks} />
+            <InlineContributors rows={otherContributors} games={gameLinks} />
           </section>
         )}
 

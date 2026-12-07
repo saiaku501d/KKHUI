@@ -1,21 +1,21 @@
 ---
-import { rolesText } from '../lib/participation';
-import type { InlineCredit } from '../lib/participation';
+import type { InlineRow } from '../lib/participation';
 
-/** One person without a page: name (linked to them when known), role (linked to the source), country and game. */
-interface Props { credit: InlineCredit; game?: { slug: string; title: string } }
-const { credit, game } = Astro.props;
-const { person } = credit;
-const roles = rolesText(credit);
+/** One person without a page: name (linked to them when known), roles (linked to the source), country and games. */
+interface Props { row: InlineRow; games?: { slug: string; title: string }[] }
+const { row, games = [] } = Astro.props;
+const { person } = row;
 ---
 <li>
   <span class="who">{person.url ? <a href={person.url} target="_blank" rel="noopener noreferrer">{person.name}</a> : person.name}</span>
-  <span class="role">{credit.sourceUrl
-    ? <a class="source" href={credit.sourceUrl} target="_blank" rel="noopener noreferrer" title="Джерело внеску">{roles}</a>
-    : roles}</span>
-  {(person.country || game) && (
+  <span class="role">{row.sourceUrl
+    ? <a class="source" href={row.sourceUrl} target="_blank" rel="noopener noreferrer" title="Джерело">{row.roles}</a>
+    : row.roles}</span>
+  {(person.country || games.length > 0) && (
     <span class="meta">
-      {person.country}{person.country && game && ' · '}{game && <a href={`/games/${game.slug}/`}>{game.title}</a>}
+      {person.country}{person.country && games.length > 0 && ' · '}{games.map((game, index) => (
+        <>{index > 0 && ', '}<a href={`/games/${game.slug}/`}>{game.title}</a></>
+      ))}
     </span>
   )}
 </li>

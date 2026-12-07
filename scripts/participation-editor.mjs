@@ -103,9 +103,10 @@ export async function renderParticipationEditor(csrfToken, notice = "") {
   const names = new Map(developers.map(d => [d.id, d.name]));
   const gameNames = new Map(games.map(g => [g.id, g.title || g.originalTitle || g.id]));
   const gameChoices = games.map(g => `<option value="${esc(g.id)}">${esc(g.title || g.originalTitle || g.id)} (${esc(g.id)})</option>`).join("");
-  const noticeText = ({ membership: "Зв'язок учасника з командою збережено.", credit: "Внесок у гру збережено.", inlineCredit: "Учасника без сторінки додано.", deleted: "Запис видалено.", unchanged: "Дані не змінено." })[notice];
+  const noticeText = ({ membership: "Зв'язок учасника з командою збережено.", credit: "Внесок у гру збережено.", inlinePerson: "Учасника без сторінки додано.", deleted: "Запис видалено.", unchanged: "Дані не змінено." })[notice];
   const countries = [...new Set(developers.map(d => d.country?.trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, "uk"));
-  const creditName = c => c.person ? `${c.person.name} (без сторінки${c.person.country ? `, ${c.person.country}` : ""})` : (names.get(c.personId) ?? c.personId);
+  const personName = c => c.person ? `${c.person.name} (без сторінки${c.person.country ? `, ${c.person.country}` : ""})` : (names.get(c.personId) ?? c.personId);
+  const creditName = personName;
 
   return `<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Зв'язки учасників · Локальна панель</title><style>${styles}</style></head><body>
@@ -135,23 +136,27 @@ export async function renderParticipationEditor(csrfToken, notice = "") {
     <button type="submit">Додати внесок</button></form>
   </section></div>
   <section class="card"><h2>3. Учасник без сторінки</h2>
-    <p class="note">Для людей, які трапляються в одній грі: фрилансерів, запрошених художників, композиторів. Вони показуються в учасниках гри та окремим блоком на сторінці її розробника, але не в списку розробників. Один запис — одна людина.</p>
+    <p class="note">Для людей без власної сторінки: фрилансерів, запрошених художників, учасників зі списку команди. Вони показуються блоком «Інші учасники» на сторінці студії, а з внеском у гру — ще й в учасниках гри; у списку розробників їх немає. Один запис — одна людина. Ім'я пиши однаково в членстві та внесках: тоді на сторінці студії це один рядок.</p>
     <form method="post" action="/participation/save">
-    ${hidden(csrfToken, version)}<input type="hidden" name="action" value="addInlineCredit">
+    ${hidden(csrfToken, version)}<input type="hidden" name="action" value="addInlinePerson">
+    <fieldset class="roles"><legend>Що відомо</legend>
+      <label class="check"><input type="radio" name="kind" value="member" checked> Учасник команди або студії — без конкретної гри</label>
+      <label class="check"><input type="radio" name="kind" value="credit"> Внесок у конкретну гру</label>
+    </fieldset>
     <div class="grid">
-      <div><label>Гра</label><select name="gameId" required><option value="">— Обери —</option>${gameChoices}</select></div>
-      <div><label>У складі якої команди (необов'язково)</label><select name="organizationId"><option value="">Без прив'язки — показати в розробника гри</option>${selectOptions(organizations)}</select></div>
+      <div><label>Команда або студія (для учасника — обов'язково)</label><select name="organizationId"><option value="">— Без команди (лише для внеску) —</option>${selectOptions(organizations)}</select></div>
+      <div><label>Гра (лише для внеску)</label><select name="gameId"><option value="">— Обери —</option>${gameChoices}</select></div>
       <div><label>Ім'я або псевдонім</label><input name="name" maxlength="120" required></div>
       <div><label>Країна (необов'язково)</label><input name="country" maxlength="80" list="participation-countries" placeholder="Україна, Польща…"></div>
       <div><label>Посилання на людину (необов'язково)</label><input name="url" type="url" maxlength="1800" placeholder="Портфоліо, ArtStation, соцмережа…"></div>
     </div>
     ${rolePicker()}
-    <label>Джерело внеску (URL, необов'язково)</label><input name="sourceUrl" type="url" maxlength="1800" placeholder="Титри, сторінка гри, допис…">
+    <label>Джерело (URL, необов'язково)</label><input name="sourceUrl" type="url" maxlength="1800" placeholder="Список команди, титри, допис…">
     <datalist id="participation-countries">${countries.map(country => `<option value="${esc(country)}">`).join("")}</datalist>
     <button type="submit">Додати учасника</button></form>
   </section>
   <div class="grid"><section class="card"><h2>Членства (${data.memberships.length})</h2><ul class="list">
-  ${data.memberships.map(m => `<li class="actions"><div><strong>${esc(names.get(m.personId) ?? m.personId)}</strong> → ${esc(names.get(m.organizationId) ?? m.organizationId)}<br><small>${esc(rolesText(m))} ${m.sourceUrl ? `· <a href="${esc(m.sourceUrl)}" target="_blank" rel="noopener noreferrer">Джерело</a>` : ""}</small></div>
+  ${data.memberships.map(m => `<li class="actions"><div><strong>${esc(personName(m))}</strong> → ${esc(names.get(m.organizationId) ?? m.organizationId)}<br><small>${esc(rolesText(m))} ${m.sourceUrl ? `· <a href="${esc(m.sourceUrl)}" target="_blank" rel="noopener noreferrer">Джерело</a>` : ""}</small></div>
     <form method="post" action="/participation/save">${hidden(csrfToken, version, m.id)}<input type="hidden" name="action" value="deleteMembership"><button class="delete" type="submit">Видалити</button></form></li>`).join("") || "<li>Записів немає.</li>"}
   </ul></section><section class="card"><h2>Внески в ігри (${data.credits.length})</h2><ul class="list">
   ${data.credits.map(c => `<li class="actions"><div><strong>${esc(creditName(c))}</strong> — ${esc(gameNames.get(c.gameId) ?? c.gameId)}<br>
@@ -206,7 +211,8 @@ export async function saveParticipationFromForm(form) {
     affectedId = `credit-${randomUUID()}`;
     next.credits.push({ id: affectedId, gameId, personId, organizationId, ...roles, sourceUrl });
     notice = "credit";
-  } else if (action === "addInlineCredit") {
+  } else if (action === "addInlinePerson") {
+    const kind = one(form, "kind");
     const gameId = one(form, "gameId");
     const organizationId = one(form, "organizationId") || null;
     const name = one(form, "name");
@@ -214,9 +220,20 @@ export async function saveParticipationFromForm(form) {
     const country = one(form, "country") || null;
     const url = optionalUrl(form, "url", "Посилання на людину");
     const sourceUrl = urlOrNull(form);
-    affectedId = `credit-${randomUUID()}`;
-    next.credits.push({ id: affectedId, gameId, person: { name, country, url }, organizationId, ...roles, sourceUrl });
-    notice = "inlineCredit";
+    const person = { name, country, url };
+    if (kind === "member") {
+      // Known only from the team's list: no game is claimed.
+      if (!organizationId) throw problem("Для учасника команди обери команду або студію.");
+      affectedId = `mbr-${randomUUID()}`;
+      next.memberships.push({ id: affectedId, person, organizationId, ...roles, sourceUrl });
+    } else if (kind === "credit") {
+      if (!gameId) throw problem("Для внеску обери гру.");
+      affectedId = `credit-${randomUUID()}`;
+      next.credits.push({ id: affectedId, gameId, person, organizationId, ...roles, sourceUrl });
+    } else {
+      throw problem("Обери, що відомо про учасника.");
+    }
+    notice = "inlinePerson";
   } else if (action === "deleteMembership" || action === "deleteCredit") {
     affectedId = one(form, "id");
     const key = action === "deleteMembership" ? "memberships" : "credits";

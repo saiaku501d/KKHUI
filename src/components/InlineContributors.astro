@@ -1,20 +1,21 @@
 ---
 import InlineContributorRow from './InlineContributorRow.astro';
-import type { InlineCredit } from '../lib/participation';
+import type { InlineRow } from '../lib/participation';
 
 /** People without a page of their own, one row each. A long list shows its first rows and folds the rest. */
-interface Props { credits: InlineCredit[]; games?: Map<string, { slug: string; title: string }>; visible?: number }
-const { credits, games, visible = 10 } = Astro.props;
-const shown = credits.slice(0, visible);
-const rest = credits.slice(visible);
+interface Props { rows: InlineRow[]; games?: Map<string, { slug: string; title: string }>; visible?: number }
+const { rows, games, visible = 10 } = Astro.props;
+const gamesOf = (row: InlineRow) => row.gameIds.flatMap(id => games?.get(id) ?? []);
+const shown = rows.slice(0, visible);
+const rest = rows.slice(visible);
 ---
-{credits.length > 0 && (
+{rows.length > 0 && (
   <div class="inline-contributors">
-    <ul>{shown.map(credit => <InlineContributorRow credit={credit} game={games?.get(credit.gameId)} />)}</ul>
+    <ul>{shown.map(row => <InlineContributorRow row={row} games={gamesOf(row)} />)}</ul>
     {rest.length > 0 && (
       <details>
-        <summary>Показати всіх ({credits.length})</summary>
-        <ul>{rest.map(credit => <InlineContributorRow credit={credit} game={games?.get(credit.gameId)} />)}</ul>
+        <summary>Показати всіх ({rows.length})</summary>
+        <ul>{rest.map(row => <InlineContributorRow row={row} games={gamesOf(row)} />)}</ul>
       </details>
     )}
   </div>

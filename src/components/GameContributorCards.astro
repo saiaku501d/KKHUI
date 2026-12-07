@@ -2,11 +2,11 @@
 import developers from '../data/developers.json';
 import DeveloperCard from './DeveloperCard.astro';
 import InlineContributors from './InlineContributors.astro';
-import { inlineCreditsOfGame, participation, rolesText } from '../lib/participation';
+import { inlineRowsOfGame, participation, rolesText } from '../lib/participation';
 interface Props { gameId: string }
 const { gameId } = Astro.props;
 const developersById = new Map(developers.map(dev => [dev.id, dev]));
-const inlineCredits = inlineCreditsOfGame(gameId);
+const inlineRows = inlineRowsOfGame(gameId);
 const credits = participation.credits
   .filter(credit => credit.gameId === gameId && credit.personId)
   .map(credit => ({
@@ -15,7 +15,7 @@ const credits = participation.credits
     organization: credit.organizationId ? developersById.get(credit.organizationId) : null,
   }));
 ---
-{(credits.length > 0 || inlineCredits.length > 0) && (
+{(credits.length > 0 || inlineRows.length > 0) && (
   <section class="contributors-panel" id="game-contributors">
     <h2>Учасники розробки</h2>
     {credits.length > 0 && <div class="contributors-grid">
@@ -36,7 +36,7 @@ const credits = participation.credits
         </div>
       ))}
     </div>}
-    <InlineContributors credits={inlineCredits} />
+    <InlineContributors rows={inlineRows} />
   </section>
 )}
 <style>

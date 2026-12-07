@@ -1,49 +1,103 @@
-// Who took part in a game: members of teams and studios, and personal credits. A credit names either a developer
-// with a page (personId) or a person without one (person), such as a freelancer met in a single game.
-import participationJson from '../data/participation.json';
+// Who took part in a game or a team. Two facts are kept apart: membership in a team or studio, and a credit
+// for a particular game; the first does not prove the second. Either names a developer with a page (personId)
+// or a person without one (person): a freelancer, or a member known only from the team's own list.
+import participationJson from '../data/participation.json' with { type: 'json' };
 import { rolesText } from '../../scripts/participation-roles.mjs';
 
 export { rolesText };
 
 export type InlinePerson = { name: string; country?: string | null; url?: string | null };
-export type Credit = {
-  id: string;
-  gameId: string;
-  personId?: string;
-  person?: InlinePerson;
-  organizationId: string | null;
+type Roles = {
   /** Typical role keys (scripts/participation-roles.mjs) or roles written by hand. */
   roles: string[];
   note?: string;
   /** No longer in the team. */
   former?: true;
+};
+export type Credit = Roles & {
+  id: string;
+  gameId: string;
+  personId?: string;
+  person?: InlinePerson;
+  organizationId: string | null;
   sourceUrl: string | null;
 };
-export type Membership = {
-  id: string; personId: string; organizationId: string; roles: string[]; note?: string; former?: true; sourceUrl: string | null;
+export type Membership = Roles & {
+  id: string;
+  personId?: string;
+  person?: InlinePerson;
+  organizationId: string;
+  sourceUrl: string | null;
 };
 export type InlineCredit = Credit & { person: InlinePerson };
+export type InlineMembership = Membership & { person: InlinePerson };
 
 // JSON with empty or mixed arrays gives TypeScript narrow types; the data is checked by validate:data.
 export const participation = participationJson as unknown as { memberships: Membership[]; credits: Credit[] };
 
-export const isInlineCredit = (credit: Credit): credit is InlineCredit => !credit.personId && Boolean(credit.person);
+const hasNoPage = <T extends { personId?: string; person?: InlinePerson }>(item: T): item is T & { person: InlinePerson } =>
+  !item.personId && Boolean(item.person);
+export const isInlineCredit = (credit: Credit): credit is InlineCredit => hasNoPage(credit);
 
-// Current members first, then by role and name.
-const byRoleAndName = (a: InlineCredit, b: InlineCredit) => Number(Boolean(a.former)) - Number(Boolean(b.former))
-  || rolesText(a, { former: false }).localeCompare(rolesText(b, { former: false }), 'uk') || a.person.name.localeCompare(b.person.name, 'uk');
+/** Memberships and credits of developers with a page: the inline ones have no record to link to. */
+export const pageMemberships = () => participation.memberships.filter(item => item.personId) as (Membership & { personId: string })[];
 
-export function inlineCreditsOfGame(gameId: string): InlineCredit[] {
-  return participation.credits.filter(isInlineCredit).filter(credit => credit.gameId === gameId).sort(byRoleAndName);
+/** One person without a page, as a row: roles, the source of the fact and, on a developer page, the games. */
+export type InlineRow = {
+  key: string;
+  person: InlinePerson;
+  roles: string;
+  former: boolean;
+  sourceUrl: string | null;
+  gameIds: string[];
+};
+
+const nameKey = (person: InlinePerson) => person.name.trim().toLocaleLowerCase('uk-UA');
+const order = (a: InlineRow, b: InlineRow) => Number(a.former) - Number(b.former)
+  || a.roles.localeCompare(b.roles, 'uk') || a.person.name.localeCompare(b.person.name, 'uk');
+
+/** People without a page credited for a game. */
+type Data = { memberships: Membership[]; credits: Credit[] };
+
+export function inlineRowsOfGame(gameId: string, data: Data = participation): InlineRow[] {
+  return data.credits.filter(isInlineCredit).filter(credit => credit.gameId === gameId)
+    .map(credit => ({
+      key: credit.id, person: credit.person, roles: rolesText(credit), former: Boolean(credit.former),
+      sourceUrl: credit.sourceUrl, gameIds: [],
+    }))
+    .sort(order);
 }
 
 /**
- * People without a page who worked with a developer: in its team or studio, or, when the credit names no team,
- * in a game it develops.
+ * People without a page who worked with a developer: its members known only from the team's list, and credits made
+ * in its team or, when a credit names no team, in its games. A person with both a membership and credits is one row:
+ * the roles of the membership and the games of the credits.
  */
-export function inlineCreditsOfDeveloper(developerId: string, games: { id: string; developerIds: string[] }[]): InlineCredit[] {
+export function inlineRowsOfDeveloper(
+  developerId: string, games: { id: string; developerIds: string[] }[], data: Data = participation,
+): InlineRow[] {
   const own = new Set(games.filter(game => game.developerIds.includes(developerId)).map(game => game.id));
-  return participation.credits.filter(isInlineCredit)
-    .filter(credit => credit.organizationId === developerId || (credit.organizationId === null && own.has(credit.gameId)))
-    .sort(byRoleAndName);
+  const rows = new Map<string, InlineRow>();
+  for (const membership of data.memberships.filter(hasNoPage)) {
+    if (membership.organizationId !== developerId) continue;
+    rows.set(nameKey(membership.person), {
+      key: membership.id, person: membership.person, roles: rolesText(membership), former: Boolean(membership.former),
+      sourceUrl: membership.sourceUrl, gameIds: [],
+    });
+  }
+  const credits = data.credits.filter(isInlineCredit)
+    .filter(credit => credit.organizationId === developerId || (credit.organizationId === null && own.has(credit.gameId)));
+  for (const credit of credits) {
+    const row = rows.get(nameKey(credit.person));
+    if (row) {
+      if (!row.gameIds.includes(credit.gameId)) row.gameIds.push(credit.gameId);
+      row.person = { ...credit.person, ...Object.fromEntries(Object.entries(row.person).filter(([, value]) => value)) } as InlinePerson;
+    } else {
+      rows.set(nameKey(credit.person), {
+        key: credit.id, person: credit.person, roles: rolesText(credit), former: Boolean(credit.former),
+        sourceUrl: credit.sourceUrl, gameIds: [credit.gameId],
+      });
+    }
+  }
+  return [...rows.values()].sort(order);
 }
