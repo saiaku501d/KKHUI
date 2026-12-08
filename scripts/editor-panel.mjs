@@ -7,6 +7,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isAllowedDeveloperAvatar } from "./avatar-url.mjs";
+import { coverPreviewOrigins } from "./cover-editor.mjs";
+import { validLocalCover } from "./covers-core.mjs";
 import {
   renderGameEditor, saveGameFromForm, renderNewGame, createGameFromForm,
 } from "./game-editor.mjs";
@@ -37,10 +39,13 @@ const browserScripts = {
   "/admin/link-editor.js": linkEditorScript,
   "/admin/source-descriptions.js": join(root, "scripts", "source-descriptions-ui.js"),
   "/admin/language-detect.js": join(root, "scripts", "language-detect.js"),
+  "/admin/cover-editor.js": join(root, "scripts", "cover-editor-ui.js"),
 };
 const warningClaimsUiScript = join(root, "scripts", "warning-claims-ui.js");
 const queueFile = join(root, "data", "review", "unified-queue.json");
 const avatarTypes = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", gif: "image/gif" };
+// A request path with its escapes decoded; null when they are malformed.
+const decodedPath = (path) => { try { return decodeURIComponent(path); } catch { return null; } };
 const HOST = "127.0.0.1";
 const PORT = 4311;
 const BASE = `http://${HOST}:${PORT}`;
@@ -208,7 +213,7 @@ function respond(res, code, body, type = "text/html; charset=utf-8") {
     "X-Frame-Options": "DENY",
     "Referrer-Policy": "no-referrer",
     // Зображення: локальні аватари панелі та дозволені зовнішні аватари розробників.
-    "Content-Security-Policy": "default-src 'none'; img-src 'self' https://i.postimg.cc; style-src 'unsafe-inline'; script-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+    "Content-Security-Policy": `default-src 'none'; img-src 'self' https://i.postimg.cc ${coverPreviewOrigins.join(" ")}; style-src 'unsafe-inline'; script-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`,
   });
   res.end(body);
 }
@@ -536,6 +541,18 @@ const server = createServer(async (req, res) => {
     } else if (req.method === "GET" && url.pathname === "/admin/form-drafts.js") {
       const javascript = await readFile(formDraftScript, "utf8");
       respond(res, 200, javascript, "application/javascript; charset=utf-8");
+    } else if (req.method === "GET" && url.pathname.startsWith("/covers/") && validLocalCover(decodedPath(url.pathname))) {
+      // Локальні обкладинки з public/covers, щоб превʼю в редакторі гри збігалося з сайтом.
+      const path = decodedPath(url.pathname);
+      const type = { ...avatarTypes, avif: "image/avif" }[path.split(".").pop().toLowerCase()];
+      try {
+        const image = await readFile(join(root, "public", ...path.slice(1).split("/")));
+        res.writeHead(200, { "Content-Type": type, "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" });
+        res.end(image);
+      } catch (error) {
+        if (error.code !== "ENOENT") throw error;
+        respond(res, 404, "Обкладинку не знайдено.", "text/plain; charset=utf-8");
+      }
     } else if (req.method === "GET" && url.pathname.startsWith("/avatars/") && isAllowedDeveloperAvatar(url.pathname)) {
       // Локальні аватари з public/avatars, щоб превʼю в редакторі збігалося з сайтом.
       const type = avatarTypes[url.pathname.split(".").pop().toLowerCase()];

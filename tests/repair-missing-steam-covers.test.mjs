@@ -14,13 +14,15 @@ test('dry-run, safe repair, backup and repeat', async () => {
       await mkdir(join(root, dir), {recursive: true});
     }
     await copyFile(source, join(root, 'scripts', 'repair-missing-steam-covers.mjs'));
-    await writeFile(join(root, 'scripts', 'validate-data.mjs'), `import{readFileSync}from'node:fs';const g=JSON.parse(readFileSync(process.env.GAMES_JSON_PATH,'utf8'));if(!Array.isArray(g)||!g.every(x=>x.cover===null||typeof x.cover==='string'))process.exit(1);`);
+    for (const name of ['covers-core.mjs', 'steam-cover-lib.mjs', 'itch-cover-lib.mjs'])
+      await copyFile(fileURLToPath(new URL(`../scripts/${name}`, import.meta.url)), join(root, 'scripts', name));
+    await writeFile(join(root, 'scripts', 'validate-data.mjs'), `import{readFileSync}from'node:fs';const g=JSON.parse(readFileSync(process.env.GAMES_JSON_PATH,'utf8'));if(!Array.isArray(g)||!g.every(x=>x.covers===undefined||typeof x.covers==='object'))process.exit(1);`);
     const games = [
-      {id: 'missing', title:'A', cover:'/covers/steam/111-aa.jpg', steam:{appId:111}},
-      {id: 'present', title:'B', cover:'/covers/steam/222-bb.jpg', steam:{appId:222}},
-      {id: 'remote', title:'C', cover:'https://img.itch.zone/good.png', steam:{appId:333}},
-      {id: 'other-local', title:'D', cover:'/covers/manual.png', steam:{appId:444}},
-      {id: 'no-appid', title:'E', cover:'/covers/steam/555-aa.jpg', steam:{appId:null}},
+      {id: 'missing', title:'A', covers:{local:'/covers/steam/111-aa.jpg'}, steam:{appId:111}},
+      {id: 'present', title:'B', covers:{local:'/covers/steam/222-bb.jpg'}, steam:{appId:222}},
+      {id: 'remote', title:'C', covers:{itch:'https://img.itch.zone/good.png'}, steam:{appId:333}},
+      {id: 'other-local', title:'D', covers:{local:'/covers/manual.png'}, steam:{appId:444}},
+      {id: 'no-appid', title:'E', covers:{local:'/covers/steam/555-aa.jpg'}, steam:{appId:null}},
     ];
     const original = JSON.stringify(games, null, 2)+'\n';
     const p = join(root,'src/data/games.json');
@@ -34,11 +36,8 @@ test('dry-run, safe repair, backup and repeat', async () => {
     const written = run('--write');
     assert.equal(written.status,0,written.stderr);
     const current = JSON.parse(await readFile(p,'utf8'));
-    assert.equal(current[0].cover,null);
-    assert.equal(current[1].cover,games[1].cover);
-    assert.equal(current[2].cover,games[2].cover);
-    assert.equal(current[3].cover,games[3].cover);
-    assert.equal(current[4].cover,games[4].cover);
+    assert.equal(current[0].covers,undefined);
+    for (const index of [1,2,3,4]) assert.deepEqual(current[index].covers,games[index].covers);
     const backupNames = await readdir(join(root, 'data/backups/manual'));
     assert.equal(backupNames.length,1);
     assert.equal(await readFile(join(root,'data/backups/manual',backupNames[0]),'utf8'),original);

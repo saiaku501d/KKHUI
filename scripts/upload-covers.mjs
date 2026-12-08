@@ -13,7 +13,7 @@ try { process.loadEnvFile(fileURLToPath(new URL("../.env", import.meta.url))); }
 catch (error) { if (error.code !== "ENOENT") throw error; }
 const settings = r2Settings();
 if (settings.missing.length) {
-  console.error(`У .env бракує: ${settings.missing.join(", ")}. Як їх отримати — README, «Обкладинки в Cloudflare R2».`);
+  console.error(`У .env бракує: ${settings.missing.join(", ")}. Як їх отримати — README, «Локальні обкладинки в Cloudflare R2».`);
   process.exit(1);
 }
 const games = JSON.parse(await readFile(new URL("../src/data/games.json", import.meta.url), "utf8"));

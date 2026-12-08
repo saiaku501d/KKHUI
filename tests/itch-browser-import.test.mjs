@@ -9,22 +9,22 @@ import { spawnSync } from 'node:child_process';
 // After installation, the tests and scripts live in the same Astro project.
 const kit = fileURLToPath(new URL('../', import.meta.url));
 const sourceRoot = kit;
-const game = (id, page, cover = null) => ({
+const game = (id, page, covers = undefined) => ({
   id, slug:id, title:`Гра ${id}`, originalTitle:`Game ${id}`,
-  cover, links:[{id:`${id}-itch`,url:page,platform:'itch',roles:['distribution'],public:true,label:'itch.io'}],
+  ...(covers ? {covers} : {}), links:[{id:`${id}-itch`,url:page,platform:'itch',roles:['distribution'],public:true,label:'itch.io'}],
 });
 async function project() {
   const root = await mkdtemp(join(tmpdir(),'itch-import-'));
   for (const path of ['scripts','src/data','data/inbox','data/review','data/backups/manual']) {
     await mkdir(join(root,path),{recursive:true});
   }
-  for (const name of ['itch-cover-lib.mjs','itch-cover-pipeline.mjs']) {
+  for (const name of ['itch-cover-lib.mjs','itch-cover-pipeline.mjs','covers-core.mjs','steam-cover-lib.mjs']) {
     await copyFile(join(sourceRoot,'scripts',name),join(root,'scripts',name));
   }
   await copyFile(join(kit,'scripts','import-itch-cover-urls.mjs'),join(root,'scripts','import-itch-cover-urls.mjs'));
   await writeFile(join(root,'scripts','validate-data.mjs'),`import {readFileSync} from 'node:fs';
 const games=JSON.parse(readFileSync(process.env.GAMES_JSON_PATH,'utf8'));
-if (!Array.isArray(games)||games.some(g=>typeof g.cover!=='string')) process.exit(1);\n`);
+if (!Array.isArray(games)||games.some(g=>typeof g.covers?.itch!=='string')) process.exit(1);\n`);
   return root;
 }
 function run(root, script, args) {
@@ -45,11 +45,11 @@ test('browser TSV -> compatible review -> approval -> URL write',async t=>{
   r=run(root,'itch-cover-pipeline.mjs',['approve','--all']);assert.equal(r.status,0,r.stderr);
   r=run(root,'itch-cover-pipeline.mjs',['apply','--url']);assert.equal(r.status,0,r.stderr);
   let catalog=JSON.parse(await readFile(join(root,'src/data/games.json'),'utf8'));
-  assert.equal(catalog[0].cover,null);
+  assert.equal(catalog[0].covers,undefined);
   r=run(root,'itch-cover-pipeline.mjs',['apply','--url','--write']);assert.equal(r.status,0,r.stderr);
   catalog=JSON.parse(await readFile(join(root,'src/data/games.json'),'utf8'));
-  assert.equal(catalog[0].cover,image('one'));
-  assert.equal(catalog[1].cover,image('two'));
+  assert.deepEqual(catalog[0].covers,{itch:image('one')});
+  assert.deepEqual(catalog[1].covers,{itch:image('two')});
   r=run(root,'itch-cover-pipeline.mjs',['apply','--url','--write']);assert.notEqual(r.status,0);
 });
 
@@ -72,9 +72,9 @@ test('rejects image URL outside itch CDN',async t=>{
   assert.notEqual(r.status,0);
 });
 
-test('does not overwrite preexisting cover',async t=>{
+test('does not overwrite preexisting itch.io cover',async t=>{
   const root=await project();t.after(()=>rm(root,{recursive:true,force:true}));
-  await writeFile(join(root,'src/data/games.json'),JSON.stringify([game('one',url('one'),'/covers/existing.jpg')]));
+  await writeFile(join(root,'src/data/games.json'),JSON.stringify([game('one',url('one'),{itch:image('old')})]));
   await writeFile(join(root,'data/inbox/urls.tsv'),`${url('one')}\t${image('one')}\n`);
   const r=run(root,'import-itch-cover-urls.mjs',['--file','data/inbox/urls.tsv']);
   assert.notEqual(r.status,0);

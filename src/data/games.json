@@ -1,6 +1,8 @@
 [
   {
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4546480/17f522d0c434130ddab193b3d70fac4f8daee8f5/library_capsule_2x.jpg?t=1779820561",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4546480/17f522d0c434130ddab193b3d70fac4f8daee8f5/library_capsule_2x.jpg?t=1779820561"
+    },
     "id": "game-001",
     "slug": "test-game-1",
     "title": "Вздовж самотніх тіней",
@@ -47,7 +49,9 @@
     "engine": "Ren'Py"
   },
   {
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3333940/079ac3dcafcf5be4c52d532d3ca6220a05d6b646/library_600x900_2x.jpg?t=1740172451",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3333940/079ac3dcafcf5be4c52d532d3ca6220a05d6b646/library_600x900_2x.jpg?t=1740172451"
+    },
     "id": "game-002",
     "slug": "test-game-2",
     "title": "",
@@ -111,7 +115,9 @@
     "releaseStatus": "released",
     "year": 2022,
     "genres": [],
-    "cover": "/covers/poster-be-the-girl.webp",
+    "covers": {
+      "local": "/covers/poster-be-the-girl.webp"
+    },
     "localization": {
       "uk": "available",
       "ru": "unavailable"
@@ -155,7 +161,9 @@
     "releaseStatus": "in_development",
     "year": null,
     "genres": [],
-    "cover": "https://img.itch.zone/aW1nLzk4MDIxMDAucG5n/original/TTNUfX.png",
+    "covers": {
+      "itch": "https://img.itch.zone/aW1nLzk4MDIxMDAucG5n/original/TTNUfX.png"
+    },
     "localization": {
       "uk": "available",
       "ru": "unavailable"
@@ -223,7 +231,9 @@
     "releaseStatus": "released",
     "year": 2026,
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5200360/57dea7df810b6bac531f928c0c0071193596679f/library_capsule_2x.jpg?t=1794861168",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5200360/57dea7df810b6bac531f928c0c0071193596679f/library_capsule_2x.jpg?t=1794861168"
+    },
     "localization": {
       "uk": "available",
       "ru": "available"
@@ -334,7 +344,9 @@
     "releaseStatus": "cancelled",
     "year": null,
     "genres": [],
-    "cover": "https://img.itch.zone/aW1nLzc2MTQzMzgucG5n/original/dDOH2i.png",
+    "covers": {
+      "itch": "https://img.itch.zone/aW1nLzc2MTQzMzgucG5n/original/dDOH2i.png"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"
@@ -380,7 +392,9 @@
     "releaseStatus": "in_development",
     "year": null,
     "genres": [],
-    "cover": "https://img.itch.zone/aW1nLzIzMjcxNTE2LmpwZw==/original/VSnweD.jpg",
+    "covers": {
+      "itch": "https://img.itch.zone/aW1nLzIzMjcxNTE2LmpwZw==/original/VSnweD.jpg"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"
@@ -446,7 +460,9 @@
     "releaseStatus": "cancelled",
     "year": null,
     "genres": [],
-    "cover": "https://img.itch.zone/aW1nLzE4NjI1NTUzLmpwZw==/original/B9mJyO.jpg",
+    "covers": {
+      "itch": "https://img.itch.zone/aW1nLzE4NjI1NTUzLmpwZw==/original/B9mJyO.jpg"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"
@@ -535,7 +551,9 @@
     "releaseStatus": "cancelled",
     "year": null,
     "genres": [],
-    "cover": "/covers/Gates Motel.jpg",
+    "covers": {
+      "local": "/covers/Gates Motel.jpg"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"
@@ -578,7 +596,9 @@
     "releaseStatus": "cancelled",
     "year": null,
     "genres": [],
-    "cover": "/covers/Glimpses of the Past.png",
+    "covers": {
+      "local": "/covers/Glimpses of the Past.png"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "available"
@@ -639,7 +659,9 @@
     "releaseStatus": "released",
     "year": 2020,
     "genres": [],
-    "cover": "https://img.itch.zone/aW1nLzUzMDkxMTYucG5n/original/fBqg%2FD.png",
+    "covers": {
+      "itch": "https://img.itch.zone/aW1nLzUzMDkxMTYucG5n/original/fBqg%2FD.png"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"
@@ -684,7 +706,9 @@
     "releaseStatus": "cancelled",
     "year": null,
     "genres": [],
-    "cover": "https://img.itch.zone/aW1nLzgyMTY0OTQuanBn/original/YzT%2FQ6.jpg",
+    "covers": {
+      "itch": "https://img.itch.zone/aW1nLzgyMTY0OTQuanBn/original/YzT%2FQ6.jpg"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"
@@ -735,7 +759,9 @@
     "releaseStatus": "cancelled",
     "year": null,
     "genres": [],
-    "cover": "https://img.itch.zone/aW1hZ2UvMTg4NDgwOS8xMzU3NzQwNi5qcGc=/original/s3SIUE.jpg",
+    "covers": {
+      "itch": "https://img.itch.zone/aW1hZ2UvMTg4NDgwOS8xMzU3NzQwNi5qcGc=/original/s3SIUE.jpg"
+    },
     "localization": {
       "uk": "available",
       "ru": "unavailable"
@@ -802,7 +828,9 @@
     "releaseStatus": "announced",
     "year": null,
     "genres": [],
-    "cover": "/covers/Tavern Of Lust.webp",
+    "covers": {
+      "local": "/covers/Tavern Of Lust.webp"
+    },
     "localization": {
       "uk": "not_collected",
       "ru": "not_collected"
@@ -844,7 +872,9 @@
     "releaseStatus": "cancelled",
     "year": null,
     "genres": [],
-    "cover": "/covers/The Dungeons of N’ul.jpg",
+    "covers": {
+      "local": "/covers/The Dungeons of N’ul.jpg"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"
@@ -877,7 +907,9 @@
     "releaseStatus": "cancelled",
     "year": null,
     "genres": [],
-    "cover": "/covers/The Last Barbarian.jpg",
+    "covers": {
+      "local": "/covers/The Last Barbarian.jpg"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "available"
@@ -915,7 +947,9 @@
     "releaseStatus": "cancelled",
     "year": null,
     "genres": [],
-    "cover": "/covers/The Silver Lining.png",
+    "covers": {
+      "local": "/covers/The Silver Lining.png"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"
@@ -948,7 +982,9 @@
     "releaseStatus": "in_development",
     "year": null,
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3669040/d2259bd7560f390080d0b66fc881fbeeb817c7ea/library_600x900_2x.jpg?t=1785122012",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3669040/d2259bd7560f390080d0b66fc881fbeeb817c7ea/library_600x900_2x.jpg?t=1785122012"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"
@@ -1021,7 +1057,9 @@
     "releaseStatus": "released",
     "year": 2024,
     "genres": [],
-    "cover": "https://img.itch.zone/aW1hZ2UvMTg4MTU2Lzg4MDAyMy5wbmc=/315x250%23c/A31gGn.png",
+    "covers": {
+      "itch": "https://img.itch.zone/aW1hZ2UvMTg4MTU2Lzg4MDAyMy5wbmc=/315x250%23c/A31gGn.png"
+    },
     "localization": {
       "uk": "available",
       "ru": "available"
@@ -1078,7 +1116,9 @@
     "releaseStatus": "in_development",
     "year": null,
     "genres": [],
-    "cover": "/covers/Yuna Reborn.png",
+    "covers": {
+      "local": "/covers/Yuna Reborn.png"
+    },
     "localization": {
       "uk": "available",
       "ru": "unavailable"
@@ -1130,7 +1170,9 @@
     "releaseStatus": "in_development",
     "year": null,
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2218930/library_600x900.jpg?t=1792156398",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2218930/library_600x900.jpg?t=1792156398"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "available"
@@ -1212,7 +1254,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4373950/6a3b04482edbd06374f685b9f316905f5e187ba3/library_capsule_2x.jpg?t=1791477425",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4373950/6a3b04482edbd06374f685b9f316905f5e187ba3/library_capsule_2x.jpg?t=1791477425"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "available"
@@ -1272,7 +1316,9 @@
     "releaseStatus": "in_development",
     "year": null,
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3645530/ea2f47a027f908a9a04592125c384a44e16383e0/library_600x900_2x.jpg?t=1784992833",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3645530/ea2f47a027f908a9a04592125c384a44e16383e0/library_600x900_2x.jpg?t=1784992833"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"
@@ -1327,7 +1373,9 @@
     "releaseStatus": "released",
     "year": null,
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2940250/library_600x900_2x.jpg?t=1719573249",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2940250/library_600x900_2x.jpg?t=1719573249"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"
@@ -1401,7 +1449,9 @@
     "releaseStatus": "cancelled",
     "year": null,
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3350440/e9c2714f25e842bdde01c309519a7b8a07f5c876/library_600x900_2x.jpg?t=1742242829",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3350440/e9c2714f25e842bdde01c309519a7b8a07f5c876/library_600x900_2x.jpg?t=1742242829"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"
@@ -1454,7 +1504,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2084520/library_600x900_2x.jpg?t=1664312601",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2084520/library_600x900_2x.jpg?t=1664312601"
+    },
     "localization": {
       "uk": "not_collected",
       "ru": "not_collected"
@@ -1508,7 +1560,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2301040/library_600x900_2x.jpg?t=1679338794",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2301040/library_600x900_2x.jpg?t=1679338794"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"
@@ -1563,7 +1617,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2380590/library_600x900_2x.jpg?t=1685012839",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2380590/library_600x900_2x.jpg?t=1685012839"
+    },
     "localization": {
       "uk": "available",
       "ru": "available"
@@ -1623,7 +1679,9 @@
     "releaseStatus": "cancelled",
     "year": null,
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2900860/library_600x900_2x.jpg?t=1724268212",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2900860/library_600x900_2x.jpg?t=1724268212"
+    },
     "localization": {
       "uk": "available",
       "ru": "unavailable"
@@ -1695,7 +1753,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1187190/library_600x900_2x.jpg?t=1690282894",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1187190/library_600x900_2x.jpg?t=1690282894"
+    },
     "localization": {
       "uk": "available",
       "ru": "not_collected"
@@ -1749,7 +1809,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1239470/library_600x900_2x.jpg?t=1684145291",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1239470/library_600x900_2x.jpg?t=1684145291"
+    },
     "localization": {
       "uk": "available",
       "ru": "not_collected"
@@ -1804,7 +1866,9 @@
     "releaseStatus": "released",
     "year": 2021,
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1383620/library_600x900_2x.jpg?t=1693762536",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1383620/library_600x900_2x.jpg?t=1693762536"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"
@@ -1859,7 +1923,9 @@
     "releaseStatus": "released",
     "year": 2024,
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2812800/library_600x900_2x.jpg?t=1709055485",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2812800/library_600x900_2x.jpg?t=1709055485"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"
@@ -1914,7 +1980,9 @@
     "releaseStatus": "released",
     "year": 2025,
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3393580/56a358245b6a4a7669e19014602e5636e15720df/library_600x900_2x.jpg?t=1744113179",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3393580/56a358245b6a4a7669e19014602e5636e15720df/library_600x900_2x.jpg?t=1744113179"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"
@@ -1967,7 +2035,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1749420/library_600x900_2x.jpg?t=1705672149",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1749420/library_600x900_2x.jpg?t=1705672149"
+    },
     "localization": {
       "uk": "available",
       "ru": "available"
@@ -2021,7 +2091,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1597430/library_600x900_2x.jpg?t=1755566678",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1597430/library_600x900_2x.jpg?t=1755566678"
+    },
     "localization": {
       "uk": "not_collected",
       "ru": "available"
@@ -2075,7 +2147,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1706820/library_600x900_2x.jpg?t=1727857236",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1706820/library_600x900_2x.jpg?t=1727857236"
+    },
     "localization": {
       "uk": "available",
       "ru": "available"
@@ -2129,7 +2203,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1854970/library_600x900_2x.jpg?t=1727857272",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1854970/library_600x900_2x.jpg?t=1727857272"
+    },
     "localization": {
       "uk": "available",
       "ru": "available"
@@ -2183,7 +2259,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2056970/library_600x900_2x.jpg?t=1727857309",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2056970/library_600x900_2x.jpg?t=1727857309"
+    },
     "localization": {
       "uk": "available",
       "ru": "available"
@@ -2238,7 +2316,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2151700/library_600x900_2x.jpg?t=1727857384",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2151700/library_600x900_2x.jpg?t=1727857384"
+    },
     "localization": {
       "uk": "available",
       "ru": "available"
@@ -2292,7 +2372,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2251510/library_600x900_2x.jpg?t=1727857402",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2251510/library_600x900_2x.jpg?t=1727857402"
+    },
     "localization": {
       "uk": "available",
       "ru": "available"
@@ -2346,7 +2428,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2587950/library_600x900_2x.jpg?t=1732868907",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2587950/library_600x900_2x.jpg?t=1732868907"
+    },
     "localization": {
       "uk": "available",
       "ru": "available"
@@ -2400,7 +2484,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4186830/d4a9d5c27d08f58de5a4e96f58e90e9e15ff2e7a/library_capsule_2x.jpg?t=1769191602",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4186830/d4a9d5c27d08f58de5a4e96f58e90e9e15ff2e7a/library_capsule_2x.jpg?t=1769191602"
+    },
     "localization": {
       "uk": "available",
       "ru": "available"
@@ -2454,7 +2540,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4188100/e78dbc15bacdb152abf70717405c7993b1fe0282/library_capsule_2x.jpg?t=1769798015",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4188100/e78dbc15bacdb152abf70717405c7993b1fe0282/library_capsule_2x.jpg?t=1769798015"
+    },
     "localization": {
       "uk": "available",
       "ru": "available"
@@ -2508,7 +2596,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4188460/58082fb03dd2d7f0db33bcb75291c944c8a05b98/library_capsule_2x.jpg?t=1768673924",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4188460/58082fb03dd2d7f0db33bcb75291c944c8a05b98/library_capsule_2x.jpg?t=1768673924"
+    },
     "localization": {
       "uk": "available",
       "ru": "available"
@@ -2562,7 +2652,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4219490/5e65297625aa63279e587afd75ebbb352f9ee3e6/library_capsule_2x.jpg?t=1770473161",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4219490/5e65297625aa63279e587afd75ebbb352f9ee3e6/library_capsule_2x.jpg?t=1770473161"
+    },
     "localization": {
       "uk": "available",
       "ru": "available"
@@ -2616,7 +2708,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4220470/cb3e1bbd4f5a6a05b12094af29ecc51ac9d30241/library_capsule_2x.jpg?t=1771062167",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4220470/cb3e1bbd4f5a6a05b12094af29ecc51ac9d30241/library_capsule_2x.jpg?t=1771062167"
+    },
     "localization": {
       "uk": "available",
       "ru": "available"
@@ -2670,7 +2764,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4220540/f6ffb782a05bb69ce1f2dedf7b5d4c870fe34654/library_capsule_2x.jpg?t=1771691961",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4220540/f6ffb782a05bb69ce1f2dedf7b5d4c870fe34654/library_capsule_2x.jpg?t=1771691961"
+    },
     "localization": {
       "uk": "available",
       "ru": "available"
@@ -2725,7 +2821,9 @@
     "releaseStatus": "released",
     "year": 2025,
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3710450/a051b2598a21daf93a25323fed17d0a018f97c4b/library_capsule_2x.jpg?t=1771268680",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3710450/a051b2598a21daf93a25323fed17d0a018f97c4b/library_capsule_2x.jpg?t=1771268680"
+    },
     "localization": {
       "uk": "available",
       "ru": "unavailable"
@@ -2780,7 +2878,9 @@
     "releaseStatus": "released",
     "year": 2026,
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4596020/21fc67439fd638cfff11cad2971175513c9c8042/library_capsule_2x.jpg?t=1794496740",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4596020/21fc67439fd638cfff11cad2971175513c9c8042/library_capsule_2x.jpg?t=1794496740"
+    },
     "localization": {
       "uk": "available",
       "ru": "available"
@@ -2834,7 +2934,9 @@
     "releaseStatus": "released",
     "year": 2026,
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4977520/b656601e4fd106f9563141b2812066a03b9d2102/library_capsule_2x.jpg?t=1794496778",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4977520/b656601e4fd106f9563141b2812066a03b9d2102/library_capsule_2x.jpg?t=1794496778"
+    },
     "localization": {
       "uk": "available",
       "ru": "available"
@@ -2901,7 +3003,9 @@
       }
     },
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1602920/library_600x900_2x.jpg?t=1633012409",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1602920/library_600x900_2x.jpg?t=1633012409"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "available"
@@ -3002,7 +3106,9 @@
       }
     },
     "genres": [],
-    "cover": "/covers/Manuscript Another Way.png",
+    "covers": {
+      "local": "/covers/Manuscript Another Way.png"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "available"
@@ -3053,7 +3159,9 @@
       }
     },
     "genres": [],
-    "cover": "https://img.itch.zone/aW1nLzE1NTQ1NTY5LnBuZw==/original/6122%2Bd.png",
+    "covers": {
+      "itch": "https://img.itch.zone/aW1nLzE1NTQ1NTY5LnBuZw==/original/6122%2Bd.png"
+    },
     "localization": {
       "uk": "available",
       "ru": "unavailable"
@@ -3114,7 +3222,9 @@
       }
     },
     "genres": [],
-    "cover": "/covers/New Life with Aunt.jpg",
+    "covers": {
+      "local": "/covers/New Life with Aunt.jpg"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"
@@ -3171,7 +3281,9 @@
       }
     },
     "genres": [],
-    "cover": "/covers/Noble Seed.png",
+    "covers": {
+      "local": "/covers/Noble Seed.png"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"

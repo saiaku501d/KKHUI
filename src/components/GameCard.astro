@@ -1,5 +1,6 @@
 ---
 import GameCover from './GameCover.astro';
+import type { Covers } from '../lib/covers';
 import developers from '../data/developers.json';
 import { releaseLabels } from '../lib/labels';
 import { getGameTitles } from '../lib/game-titles';
@@ -22,7 +23,7 @@ interface Game {
   genres: string[];
   releaseStatus: string;
   year: number | null;
-  cover?: string | null;
+  covers?: Covers | null;
   engine?: string | null;
   dates?: GameDates | null;
   localization: { uk: string };
@@ -56,7 +57,7 @@ const developerTitle = devs.map(dev => dev.name).join(', ') || 'Розробни
   data-genres={JSON.stringify(game.genres)}
 >
   <a class="cover-link" href={`/games/${game.slug}/`} aria-label={`Відкрити гру «${titles.primary}»${severity ? `. ${warningLabel}` : ""}${showBalance && balance ? `. Баланс ${balanceLabel}` : ""}`}>
-    <GameCover title={titles.primary} cover={game.cover} />
+    <GameCover title={titles.primary} covers={game.covers} />
     <div class="cover-top-left" aria-hidden="true">
       <span class="status-badge" style={statusStyle(game.releaseStatus)}>{releaseLabels[game.releaseStatus] ?? 'Невідомо'}</span>
       {date && (
@@ -89,7 +90,7 @@ const developerTitle = devs.map(dev => dev.name).join(', ') || 'Розробни
   /* Як у каталогах на кшталт hikka.io: обкладинка — окремий блок, текст лежить просто на тлі сторінки. */
   .game-card{box-sizing:border-box;width:100%;max-width:100%;height:auto;display:flex;flex-direction:column;min-width:0}
   .game-card[hidden]{display:none!important}
-  .cover-link{position:relative;display:block;flex:none;width:100%;height:auto;aspect-ratio:2/3;overflow:hidden;background:#282d39;isolation:isolate;border:1px solid #303541;border-radius:10px;box-sizing:border-box;transition:border-color .2s,transform .2s}
+  .cover-link{position:relative;display:block;text-decoration:none;flex:none;width:100%;height:auto;aspect-ratio:2/3;overflow:hidden;background:#282d39;isolation:isolate;border:1px solid #303541;border-radius:10px;box-sizing:border-box;transition:border-color .2s,transform .2s}
   .cover-link:hover{border-color:#7788b0;transform:translateY(-2px)}
   .cover-link::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(to bottom,#10162088,transparent 22%,transparent 62%,#10162099)}
   .cover-top-left{position:absolute;z-index:1;left:8px;top:8px;display:flex;align-items:flex-start;gap:5px;max-width:calc(100% - 52px)}

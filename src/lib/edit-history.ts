@@ -65,6 +65,15 @@ export function formatHistoryValue(field: string, value: unknown, context: Histo
   if (field === 'sourceDescriptions' && Array.isArray(value)) {
     return value.map(entry => `${linkName(context.links.find(item => item.id === entry?.linkId), entry?.linkId)} (${languageNames[entry?.language] ?? entry?.language}): ${entry?.text ?? ''}`).join('\n\n');
   }
+  if (field === 'covers' && isObject(value)) {
+    const sources = { local: 'Локальна', steam: 'Steam', itch: 'itch.io' } as const;
+    const lines = (Object.keys(sources) as (keyof typeof sources)[]).filter(source => value[source]).map(source => {
+      const frame = value.frames?.[source];
+      const framing = frame ? ` (кадр: ${frame.x}% × ${frame.y}%, масштаб ${frame.zoom})` : '';
+      return `${sources[source]}: ${value[source]}${framing}`;
+    });
+    return [...lines, `Показується: ${value.use ? sources[value.use as keyof typeof sources] : 'авто'}`].join('\n');
+  }
   if (field === 'steam' && isObject(value)) return value.appId ? `AppID ${value.appId}` : '—';
   if (field === 'profile' && isObject(value)) return value.about || '—';
   if (field === 'steamDescription' && isObject(value)) return value.shortDescription ?? '—';

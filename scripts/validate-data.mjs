@@ -21,8 +21,8 @@ import {
     validateParticipation
 } from "./participation-validation.mjs";
 
-import { validItchCoverUrl } from "./itch-cover-lib.mjs";
-import { validSourceUrl, steamAppIdsOfLinks } from "./steam-cover-lib.mjs";
+import { coverSources, coversIssues } from "./covers-core.mjs";
+import { steamAppIdsOfLinks } from "./steam-cover-lib.mjs";
 import { isKnownPlatform } from "../src/lib/platforms.ts";
 import { sourceDescriptionIssues, sourceDescriptionLimit } from "./source-descriptions.mjs";
 import { descriptionLanguages } from "./language-detect.js";
@@ -105,33 +105,14 @@ const developerSchema = z.strictObject({
     sourceDescriptions: z.array(sourceDescriptionSchema).min(1).optional(),
 });
 
-const coverSchema = z.string().trim().refine((value) => {
-    // Локальні обкладинки
-    if (value.startsWith("/covers/")) {
-        return true;
-    }
-
-    // Обкладинки itch.io
-    if (validItchCoverUrl(value)) {
-        return true;
-    }
-
-    // Обкладинки Steam CDN
-    const steamMatch = value.match(
-        /^https:\/\/shared\.akamai\.steamstatic\.com\/store_item_assets\/steam\/apps\/([1-9]\d*)\//
-    );
-
-    if (steamMatch) {
-        return validSourceUrl(value, steamMatch[1]);
-    }
-
-    // Інші зовнішні адреси не дозволяємо
-    return false;
-}, {
-    message:
-        "Обкладинка повинна бути локальною (/covers/) " +
-        "або мати перевірений URL Steam чи itch.io."
-}).nullable();
+// Обкладинки з трьох джерел: локальна, Steam, itch.io; адреси перевіряються разом із грою (coversIssues).
+const coversShapeSchema = z.strictObject({
+    local: z.string().optional(),
+    steam: z.string().optional(),
+    itch: z.string().optional(),
+    use: z.enum(coverSources).optional(),
+    frames: z.record(z.string(), z.strictObject({ x: z.number(), y: z.number(), zoom: z.number() })).optional(),
+});
 
 // Структура гри
 
@@ -170,7 +151,7 @@ const gameSchema = z.strictObject({
     year: z.number().int().nullable(),
     genres: z.array(text),
 
-    cover: coverSchema.optional(),
+    covers: coversShapeSchema.optional(),
 
     localization: z.strictObject({
         uk: availability,
@@ -218,7 +199,9 @@ const gameSchema = z.strictObject({
         message: "Потрібна хоча б одна назва гри",
         path: ["title"],
     }
-);
+).superRefine((game, ctx) => {
+    for (const message of coversIssues(game.covers, game)) ctx.addIssue({ code: "custom", path: ["covers"], message });
+});
 
 
 const catalogEventSchema = z.strictObject({

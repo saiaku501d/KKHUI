@@ -2,6 +2,7 @@
 // in public/covers/ and not in git) are served from public/ locally, and from the Cloudflare R2 bucket on the
 // published site: PUBLIC_COVERS_BASE is the bucket's public address (npm run covers:upload puts them there).
 import { encodeKey } from '../../scripts/r2-core.mjs';
+import { coverAspect, coverCandidates, frameStyle } from '../../scripts/covers-core.mjs';
 
 /** The bucket's public address without a trailing slash; empty when covers are served locally. */
 export function coversBase(value: string | undefined | null): string {
@@ -27,3 +28,20 @@ if (!configured && buildEnv.CF_PAGES)
 
 /** A cover's address on this build of the site. */
 export const siteCoverUrl = (cover: string | null | undefined) => coverUrl(cover, configured);
+
+export type Covers = {
+  local?: string; steam?: string; itch?: string; use?: 'local' | 'steam' | 'itch';
+  frames?: Partial<Record<'local' | 'steam' | 'itch', { x: number; y: number; zoom: number }>>;
+};
+
+/** The cover frame on every page, as a CSS aspect-ratio. */
+export const coverAspectRatio = `${coverAspect.width} / ${coverAspect.height}`;
+
+/**
+ * What a page shows for a game's covers: the chosen source first, then the others to fall back on when an image does
+ * not load; each with its address on this build and its framing.
+ */
+export function siteCoverCandidates(covers: Covers | null | undefined, base = configured) {
+  return coverCandidates(covers).map(({ source, url, frame }: { source: string; url: string; frame: { x: number; y: number; zoom: number } }) =>
+    ({ source, url: coverUrl(url, base)!, style: frameStyle(frame) }));
+}

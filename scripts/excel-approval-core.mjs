@@ -188,7 +188,7 @@ export function buildPlan(report, decisions, games, developers) {
     const {id,slug} = generateIdentifiers('game', originalTitle || title, nextGames);
     const game = {
       id,slug,title,originalTitle,developerIds:selected,
-      releaseStatus:'not_collected',year:yearRaw?Number(yearRaw):null,genres:[],cover:null,
+      releaseStatus:'not_collected',year:yearRaw?Number(yearRaw):null,genres:[],
       localization:{uk:'not_collected',ru:'not_collected'},regionalAvailability:[],
       steam:{appId:steamId||null,listingStatus:steamId?'unknown':'not_collected'},
       links:[],

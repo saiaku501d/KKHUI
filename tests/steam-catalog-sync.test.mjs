@@ -14,7 +14,7 @@ test('Steam catalog sync keeps useful snapshots through incomplete and blocked r
     'scripts/check-steam-localizations.mjs','scripts/steam-localizations-core.mjs',
     'scripts/normalize-steam.mjs','scripts/reconcile-steam.mjs','scripts/diff-steam-history.mjs',
     'scripts/review-queue.mjs','scripts/steam-cover-pipeline.mjs','scripts/steam-cover-lib.mjs',
-    'scripts/catalog-edits.mjs','scripts/edit-fields.mjs','scripts/edit-history.mjs','scripts/catalog-import-edits.mjs','scripts/game-dates.mjs','scripts/itch-cover-lib.mjs',
+    'scripts/catalog-edits.mjs','scripts/edit-fields.mjs','scripts/edit-history.mjs','scripts/catalog-import-edits.mjs','scripts/game-dates.mjs','scripts/itch-cover-lib.mjs','scripts/covers-core.mjs',
     'scripts/warning-claims-core.mjs','src/lib/warning-scores.ts','src/lib/labels.ts','src/lib/platforms.ts',
     'scripts/check-steam-regions.mjs','scripts/steam-regions-core.mjs',
   ];
@@ -28,10 +28,10 @@ test('Steam catalog sync keeps useful snapshots through incomplete and blocked r
   const write = (file,value)=>writeFile(join(fixture,file),JSON.stringify(value,null,2)+'\n');
   const coverUrl = 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1602920/old.jpg';
   const games = [
-    {id:'test-a',title:'The Last Barbarian Rebirth',cover:coverUrl,steam:{appId:1602920},releaseStatus:'released',year:null,localization:{uk:'not_collected',ru:'not_collected'},
+    {id:'test-a',title:'The Last Barbarian Rebirth',covers:{steam:coverUrl},steam:{appId:1602920},releaseStatus:'released',year:null,localization:{uk:'not_collected',ru:'not_collected'},
       links:[{id:'steam-a',platform:'steam',label:'Steam',url:'https://store.steampowered.com/app/1602920/',roles:['distribution'],public:true}],
       regionalAvailability:[]},
-    {id:'test-b',title:'Тест B',cover:null,steam:{appId:731},localization:{uk:'not_collected',ru:'unknown'}},
+    {id:'test-b',title:'Тест B',steam:{appId:731},localization:{uk:'not_collected',ru:'unknown'}},
   ];
   const paths = {
     games:'src/data/games.json', raw:'data/external/steam.json', facts:'data/derived/steam-facts.json',

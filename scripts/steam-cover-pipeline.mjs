@@ -8,6 +8,7 @@ import {
   sha256, esc, normalizeAppId, makeSteamRequestUrl, resolveSteamImage,
   validSourceUrl, limitedImageFetch, explainMissingSteamImage, sameSteamImage
 } from './steam-cover-lib.mjs';
+import { withCoverSource } from './covers-core.mjs';
 
 const run = promisify(execFile);
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -51,7 +52,8 @@ async function writeJson(path, data) {
 function fail(message) { throw new Error(message); }
 function titleOf(game) { return String(game.title || game.originalTitle || game.id); }
 function rowFingerprint(game) {
-  return sha256(JSON.stringify({ id:game.id, appId:game.steam?.appId ?? null, cover:game.cover ?? null }));
+  // The Steam source and the local one (a downloaded image goes there): a change of either outdates the report.
+  return sha256(JSON.stringify({ id:game.id, appId:game.steam?.appId ?? null, cover:game.covers?.steam ?? null, local:game.covers?.local ?? null }));
 }
 
 function htmlReport(report) {
@@ -78,7 +80,7 @@ async function scan(refresh) {
   const games = await loadJson(GAMES);
   if (!Array.isArray(games)) fail('games.json повинен бути масивом.');
   const eligible = games.filter(g => normalizeAppId(g.steam?.appId) &&
-    (!g.cover || (refresh && validSourceUrl(g.cover, g.steam.appId))));
+    (!g.covers?.steam || refresh));
   const byApp = new Map();
   for (const g of eligible) {
     const id = normalizeAppId(g.steam.appId);
@@ -128,9 +130,9 @@ async function scan(refresh) {
     const appId = normalizeAppId(g.steam.appId);
     const result = results.get(appId);
     return {
-      gameId:g.id, title:titleOf(g), appId, currentCover:g.cover ?? null,
+      gameId:g.id, title:titleOf(g), appId, currentCover:g.covers?.steam ?? null,
       recordFingerprint:rowFingerprint(g), ...result,
-      ...(result.status === 'ready' && sameSteamImage(result.sourceUrl, g.cover) ? {status:'unchanged'} : {}),
+      ...(result.status === 'ready' && sameSteamImage(result.sourceUrl, g.covers?.steam) ? {status:'unchanged'} : {}),
     };
   });
   const previous = await loadPreviousReport();
@@ -211,7 +213,7 @@ async function apply(write, urlOnly = false) {
     if (item.status !== 'ready' || !validSourceUrl(item.sourceUrl, item.appId)) fail(`Некоректне джерело: ${item.gameId}`);
     const game = games.find(g=>g.id===item.gameId);
     if (!game || rowFingerprint(game)!==item.recordFingerprint ||
-        (game.cover && (game.cover !== item.currentCover || !validSourceUrl(game.cover,item.appId)))) {
+        (game.covers?.steam && (game.covers.steam !== item.currentCover || !validSourceUrl(game.covers.steam,item.appId)))) {
       fail(`Картка ${item.gameId} змінилася після сканування. Перескануй кандидати й переглянь рішення.`);
     }
   }
@@ -238,7 +240,8 @@ async function apply(write, urlOnly = false) {
     }
     files.push({item, asset, diskPath, coverValue});
     const game = games.find(g=>g.id===item.gameId);
-    game.cover = coverValue;
+    // A downloaded file is a local cover; a Steam CDN address fills the Steam source.
+    game.covers = withCoverSource(game.covers, urlOnly ? 'steam' : 'local', coverValue);
     game.updatedAt = new Date().toISOString().slice(0,10);
   }
   const nonce = randomBytes(6).toString('hex');

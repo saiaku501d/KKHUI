@@ -27,7 +27,7 @@ const titleFor = (game) => String(game.title || game.originalTitle || game.id);
 function recordHash(game) {
   return sha256(JSON.stringify({
     id: game.id,
-    cover: game.cover ?? null,
+    cover: game.covers?.itch ?? null,
     itchPages: itchLinks(game),
   }));
 }
@@ -154,7 +154,7 @@ async function main() {
       continue;
     }
     const game = matches[0];
-    if (game.cover) { covered++; continue; }
+    if (game.covers?.itch) { covered++; continue; }
     if (entries.some(e => e.gameId === game.id)) {
       problems.push(`Рядок ${pair.lineNumber}: кілька itch-сторінок для гри ${game.id}. Потрібно вибрати одну.`);
       continue;

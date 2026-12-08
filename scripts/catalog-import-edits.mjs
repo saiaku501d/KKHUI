@@ -2,6 +2,7 @@ import {makeCatalogEdit} from "./catalog-edits.mjs";
 import {isValidPartialDate} from "./game-dates.mjs";
 import {normalizeAppId, sameSteamImage, sha256, validSourceUrl} from "./steam-cover-lib.mjs";
 import {itchLinks, validItchCoverUrl} from "./itch-cover-lib.mjs";
+import {withCoverSource} from "./covers-core.mjs";
 import {matchesSteamApp} from "../src/lib/warning-scores.ts";
 
 const months = "january february march april may june july august september october november december".split(" ");
@@ -91,24 +92,26 @@ export function steamRegionEdit(game,fact) {
     observedAt:fact.regions.checkedAt,appId});
 }
 
+/** Covers found by the Steam and itch.io cover pipelines: each fills its own source of the game's covers. */
 export function coverEdits(games,steam,itch) {
   const byId = new Map(games.map(game=>[game.id,game]));
   return [[steam,"steam"],[itch,"itch"]].flatMap(([report,origin]) =>
     (report?.entries ?? []).flatMap(candidate => {
       const game = byId.get(candidate.gameId);
-      if (!game || candidate.status !== "ready" || game.cover === candidate.sourceUrl ||
-        (origin === "steam" && sameSteamImage(candidate.sourceUrl,game.cover))) return [];
+      const cover = game?.covers?.[origin] ?? null;
+      if (!game || candidate.status !== "ready" || cover === candidate.sourceUrl ||
+        (origin === "steam" && sameSteamImage(candidate.sourceUrl,cover))) return [];
       const appId = normalizeAppId(game.steam?.appId);
-      const cover = game.cover ?? null;
       const itchPages = itchLinks(game);
       const verified = origin === "steam" ? appId === normalizeAppId(candidate.appId) &&
         validSourceUrl(candidate.sourceUrl,appId) && (!cover || validSourceUrl(cover,appId)) &&
-        candidate.recordFingerprint === sha256(JSON.stringify({id:game.id,appId:game.steam?.appId ?? null,cover}))
+        candidate.recordFingerprint === sha256(JSON.stringify({id:game.id,appId:game.steam?.appId ?? null,cover,local:game.covers?.local ?? null}))
         : !cover && itchPages.includes(candidate.pageUrl) && validItchCoverUrl(candidate.sourceUrl) &&
           candidate.recordFingerprint === sha256(JSON.stringify({id:game.id,cover,itchPages}));
       if (!verified) return [];
       const sourceUrl = origin === "steam" ? `https://store.steampowered.com/app/${appId}/` : candidate.pageUrl;
-      return [gameEdit(game,{id:`${origin}-cover:${game.id}`,origin,after:{...game,cover:candidate.sourceUrl},
+      return [gameEdit(game,{id:`${origin}-cover:${game.id}`,origin,
+        after:{...game,covers:withCoverSource(game.covers,origin,candidate.sourceUrl)},
         sourceUrl,observedAt:report.generatedAt,appId:origin==="steam" ? appId : undefined})];
     }));
 }

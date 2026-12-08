@@ -77,7 +77,7 @@ const added = games
           {updates.map(({ game, news, title }) => (
             <li>
               <a class="thumb" href={`/games/${game.slug}/`} tabindex="-1" aria-hidden="true">
-                <GameCover title={title} cover={game.cover} />
+                <GameCover title={title} covers={game.covers} />
               </a>
               <div class="update-body">
                 <p class="game"><a href={`/games/${game.slug}/`}>{title}</a></p>
@@ -251,9 +251,11 @@ const added = games
     min-width: 0;
   }
 
+  /* The same 2:3 frame as the cards. */
   .thumb {
     flex: 0 0 46px;
-    height: 62px;
+    height: 69px;
+    text-decoration: none;
     border-radius: 5px;
     overflow: hidden;
   }

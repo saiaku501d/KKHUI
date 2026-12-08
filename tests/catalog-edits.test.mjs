@@ -277,6 +277,8 @@ test('локальна панель застосовує редаговану п
     sourceDescriptions:[{linkId:'link-site',language:'en',text:'About the studio',observedOn:'2026-12-06'}],
     warnings:{reviewStatus:'not_collected',manualOverride:null,manualReason:null,findings:[]}};
   delete legacyGame.updatedAt;
+  // Before covers had three sources a game had a single «cover»; an old queued game still carries it.
+  delete legacyGame.covers;
   const currentDeveloper = (await read(developerFile)).find(item=>item.id === developerId);
   const legacyEdits = [
     makeCatalogEdit({id:'catalog:legacy-game',kind:'game',recordId:legacyGame.id,after:legacyGame,create:true}),
@@ -296,6 +298,8 @@ test('локальна панель застосовує редаговану п
   const created = (await read(gameFile)).find(item=>item.id === legacyGame.id);
   assert.ok(created);
   assert.equal(Object.hasOwn(created,'warnings'),false);
+  assert.equal(Object.hasOwn(created,'cover'),false);
+  assert.equal(Object.hasOwn(created,'covers'),false);
   // Посилання зберігаються в сталому порядку незалежно від порядку внесення.
   assert.deepEqual(created.links.map(link=>link.id),['link-site','link-patreon']);
   // Опис із джерела проходить чергу й перевірку даних разом із посиланням, до якого прив'язаний.

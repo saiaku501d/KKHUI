@@ -3,8 +3,8 @@ import { readFile } from "node:fs/promises";
 import { submitCatalogEdit } from "./catalog-edits.mjs";
 import { createHash } from "node:crypto";
 import { generateIdentifiers } from "./id-utils.mjs";
-import { steamAppIdFromLinks, validSourceUrl } from "./steam-cover-lib.mjs";
-import { validItchCoverUrl, itchLinks } from "./itch-cover-lib.mjs";
+import { steamAppIdFromLinks } from "./steam-cover-lib.mjs";
+import { coverEditorFields, coverEditorStyles, readCoversFromForm } from "./cover-editor.mjs";
 import { linkEditorStyles, linkRowHtml, platformsAttribute, readLinkRows } from "./link-editor.mjs";
 import { descriptionsSectionHtml, readSourceDescriptions } from "./source-descriptions.mjs";
 import { join } from "node:path";
@@ -163,7 +163,7 @@ function regionRow(entry, i, links) {
   </div>`;
 }
 
-const styles = `${linkEditorStyles}
+const styles = `${linkEditorStyles}${coverEditorStyles}
 :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark;background:#0e1119;color:#eff2f8}
 *{box-sizing:border-box}body{margin:0}a{color:#aabcf8;text-decoration:none}a:hover{text-decoration:underline}
 header{background:#151a24;border-bottom:1px solid #303948;padding:22px max(20px,calc((100vw - 1100px)/2))}
@@ -207,7 +207,7 @@ const frame = (content) => `<!doctype html><html lang="uk"><head>
 <title>Картки ігор · Редакторська панель</title><style>${styles}</style>
 </head><body><header><h1>Редактор карток ігор</h1><nav>
 <a href="/">Черга перевірки</a><a href="/game-editor">Список ігор</a><a href="/game-editor/new">+ Нова гра</a>
-</nav></header><main>${content}</main><script src="/game-editor/ui.js" defer></script><script src="/admin/link-editor.js" defer></script><script type="module" src="/admin/source-descriptions.js"></script><script src="/admin/form-drafts.js" defer></script></body></html>`;
+</nav></header><main>${content}</main><script src="/game-editor/ui.js" defer></script><script src="/admin/cover-editor.js" defer></script><script src="/admin/link-editor.js" defer></script><script type="module" src="/admin/source-descriptions.js"></script><script src="/admin/form-drafts.js" defer></script></body></html>`;
 
 export async function renderGameEditor(id, csrfToken, notice = "") {
   const { games, version } = await loadGames();
@@ -255,8 +255,8 @@ export async function renderGameEditor(id, csrfToken, notice = "") {
         <a href="/warning-claims?${esc(new URLSearchParams({target:`game:${game.id}`,reason:"ru_localization"}))}">Підтвердити російську</a>
       </p>
       <div class="field"><label for="genres">Жанри (по одному в рядку)</label><textarea id="genres" name="genres" rows="4">${esc(game.genres.join("\n"))}</textarea></div>
-      <div class="field"><label for="cover">Обкладинка (локальний шлях або URL Steam / itch.io CDN)</label><input id="cover" name="cover" value="${esc(game.cover ?? "")}"><small>Порожнє поле означає відсутність обкладинки.</small></div>
     </section>
+    ${coverEditorFields(game.covers)}
     <section class="card" id="catalog-description"><h3>Опис каталогу</h3>
       <input type="hidden" name="descriptionVersion" value="${hash(description)}">
       <div class="field"><label for="description">Власний текст каталогу</label>
@@ -394,7 +394,6 @@ export async function saveGameFromForm(form) {
   const uk = exactlyOne(form, "uk");
   const ru = exactlyOne(form, "ru");
   const genres = exactlyOne(form, "genres").split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
-  const coverRaw = exactlyOne(form, "cover").trim();
   const links = readLinks(form, original.links);
   const regionalAvailability = readRegions(form);
   // Без AppID гра випадає із синхронізації Steam, тож беремо його з посилання на її сторінку в Steam.
@@ -408,12 +407,7 @@ export async function saveGameFromForm(form) {
   if (!Object.hasOwn(availabilityLabels, uk) || !Object.hasOwn(availabilityLabels, ru)) {
     throw problem("Невідомий статус локалізації.");
   }
-  const cover = coverRaw || null;
-  if (cover !== null && !cover.startsWith("/covers/") &&
-      !validSourceUrl(cover, steam?.appId) &&
-      !(validItchCoverUrl(cover) && itchLinks({ links }).length > 0)) {
-    throw problem("Обкладинка: допустимий /covers/, Steam CDN або itch.io CDN за наявності посилання itch.io у гри.");
-  }
+  const covers = readCoversFromForm(form, { steam, links });
 
   const nextGame = {
     ...original,
@@ -426,7 +420,7 @@ export async function saveGameFromForm(form) {
     year: resolveReleaseYear(dates?.releaseMilestone?.kind === "full_release" ? null : original.year ?? null, dates),
     dates,
     genres,
-    cover,
+    covers,
     localization: { ...original.localization, uk, ru },
     links,
     regionalAvailability,
@@ -471,8 +465,8 @@ export async function renderNewGame(csrfToken) {
         <div class="field"><label for="ru">Російська локалізація</label><select id="ru" name="ru">${options(availabilityLabels,"not_collected")}</select></div>
       </div>
       <div class="field"><label for="genres">Жанри (по одному в рядку)</label><textarea id="genres" name="genres" rows="3"></textarea></div>
-      <div class="field"><label for="cover">Обкладинка (локальний шлях або URL Steam / itch.io CDN)</label><input id="cover" name="cover" placeholder="/covers/game.webp"></div>
     </section>
+    ${coverEditorFields()}
     ${renderGameDateFields()}
     <section class="card"><h3>Розробники</h3>
       <p class="muted">Можна вибрати кількох. Якщо розробника ще немає в каталозі, залиш поле порожнім і додай його згодом.</p>
@@ -541,12 +535,7 @@ export async function createGameFromForm(form) {
   // Обробляємо посилання перед обкладинкою, щоб перевірити джерело itch.io.
   const links = readLinks(form, []);
   if (!steamId) steamId = steamAppIdFromLinks(links, current.games) ?? "";
-  const coverRaw = exactlyOne(form, "cover").trim();
-  if (coverRaw && !coverRaw.startsWith("/covers/") &&
-      !validSourceUrl(coverRaw, steamId) &&
-      !(validItchCoverUrl(coverRaw) && itchLinks({ links }).length > 0)) {
-    throw problem("Обкладинка: допустимий /covers/, Steam CDN або itch.io CDN за наявності посилання itch.io у гри.");
-  }
+  const covers = readCoversFromForm(form, { steam: { appId: steamId || null }, links });
 
   const developerIds = readDeveloperIds(form, developers);
   // Повторна перевірка цілісності посилань виконується в validate-data.mjs.
@@ -566,7 +555,7 @@ export async function createGameFromForm(form) {
     year: resolveReleaseYear(null, dates),
     dates,
     genres,
-    cover: coverRaw || null,
+    ...(covers ? { covers } : {}),
     localization: { uk, ru },
     regionalAvailability,
     steam: { appId: steamId || null, listingStatus: steamId ? "unknown" : "not_collected" },

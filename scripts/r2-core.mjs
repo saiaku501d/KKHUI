@@ -74,9 +74,9 @@ export function r2Client({accountId, accessKeyId, secretAccessKey, bucket}, {fet
 const contentTypes = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".gif": "image/gif", ".avif": "image/avif"};
 export const coverContentType = path => contentTypes[/\.[^./]+$/.exec(path.toLowerCase())?.[0] ?? ""] ?? null;
 
-/** Local covers the catalog uses (`/covers/…`), each once, as their object keys (`covers/…`). */
+/** Local covers the catalog uses (`covers.local`, `/covers/…`), each once, as their object keys (`covers/…`). */
 export function localCoverKeys(games) {
-  return [...new Set(games.map(game => game.cover).filter(cover => typeof cover === "string" && cover.startsWith("/covers/")))]
+  return [...new Set(games.map(game => game.covers?.local).filter(cover => typeof cover === "string" && cover.startsWith("/covers/")))]
     .map(cover => cover.slice(1)).sort();
 }
 

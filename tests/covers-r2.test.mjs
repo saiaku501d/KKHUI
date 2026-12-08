@@ -60,8 +60,8 @@ test('викладання: лише локальні обкладинки ка�
   await writeFile(join(root, 'covers', 'Noble Seed.png'), 'new');
   await writeFile(join(root, 'covers', 'steam', 'same.jpg'), 'same');
   const games = [
-    { cover: '/covers/Noble Seed.png' }, { cover: '/covers/Noble Seed.png' }, { cover: '/covers/steam/same.jpg' },
-    { cover: '/covers/gone.png' }, { cover: 'https://img.itch.zone/a.png' }, { cover: null }, {},
+    { covers: { local: '/covers/Noble Seed.png' } }, { covers: { local: '/covers/Noble Seed.png', steam: 'https://shared.akamai.steamstatic.com/x.jpg' } },
+    { covers: { local: '/covers/steam/same.jpg' } }, { covers: { local: '/covers/gone.png' } }, { covers: { itch: 'https://img.itch.zone/a.png' } }, {},
   ];
   assert.deepEqual(localCoverKeys(games), ['covers/Noble Seed.png', 'covers/gone.png', 'covers/steam/same.jpg']);
 

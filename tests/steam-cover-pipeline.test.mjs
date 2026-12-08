@@ -15,14 +15,14 @@ function png(width, height) { const head = Buffer.alloc(13); head.writeUInt32BE(
 async function makeFixture() {
   const root = await mkdtemp(join(tmpdir(), 'steam-cover-pipeline-'));
   for (const dir of ['src/data', 'scripts', 'data/review', 'public/covers']) await mkdir(join(root, dir), { recursive: true });
-  for (const name of ['steam-cover-lib.mjs', 'steam-cover-pipeline.mjs']) await cp(join(sourceScripts, name), join(root, 'scripts', name));
+  for (const name of ['steam-cover-lib.mjs', 'steam-cover-pipeline.mjs', 'covers-core.mjs', 'itch-cover-lib.mjs']) await cp(join(sourceScripts, name), join(root, 'scripts', name));
   const games = [
-    { id: 'game-1', slug: 'test', title: 'Тестова гра', originalTitle: 'Test', cover: null, steam: { appId: '730' } },
-    { id: 'game-2', slug: 'existing', title: 'Інша гра', originalTitle: 'Existing', cover: '/covers/existing.jpg', steam: { appId: '1091500' } },
+    { id: 'game-1', slug: 'test', title: 'Тестова гра', originalTitle: 'Test', steam: { appId: '730' } },
+    { id: 'game-2', slug: 'existing', title: 'Інша гра', originalTitle: 'Existing', covers: { steam: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/existing.jpg' }, steam: { appId: '1091500' } },
   ];
   await writeFile(join(root, 'src/data/games.json'), JSON.stringify(games, null, 2) + '\n');
   // Ізольований валідатор для тесту механізму; не замінює реальний Zod валідатор каталогу.
-  await writeFile(join(root, 'scripts/validate-data.mjs'), `import {readFileSync} from 'node:fs';const g=JSON.parse(readFileSync(process.env.GAMES_JSON_PATH,'utf8'));if(!g[0].cover?.startsWith('/covers/steam/'))process.exit(1);`);
+  await writeFile(join(root, 'scripts/validate-data.mjs'), `import {readFileSync} from 'node:fs';const g=JSON.parse(readFileSync(process.env.GAMES_JSON_PATH,'utf8'));if(!g[0].covers?.local?.startsWith('/covers/steam/'))process.exit(1);`);
   const image = png(300, 450);
   await writeFile(join(root, 'image.bin'), image);
   const mock = `import {readFileSync} from 'node:fs';\n` +
@@ -51,24 +51,25 @@ function cmd(root, command, env = {}) {
 
 
 test('scan, approve, dry-run, write and reject duplicate application', async () => {
-  const { root } = await makeFixture();
+  const { root, games } = await makeFixture();
   try {
     let res = cmd(root, ['scan']);
     assert.equal(res.status, 0, res.stderr);
     const preview = await readFile(join(root, 'data/review/steam-cover-preview.html'), 'utf8');
     assert.match(preview, /Тестова гра/);
-    assert.doesNotMatch(preview, /Інша гра/); // existing cover skipped
+    assert.doesNotMatch(preview, /Інша гра/); // existing Steam cover skipped
     const report = JSON.parse(await readFile(join(root, 'data/review/steam-cover-candidates.json'), 'utf8'));
     assert.equal(report.entries[0].status, 'ready');
     res = cmd(root, ['approve', '--all']); assert.equal(res.status, 0, res.stderr);
     res = cmd(root, ['apply']); assert.equal(res.status, 0, res.stderr);
     assert.match(res.stdout, /DRY-RUN/);
-    assert.equal(JSON.parse(await readFile(join(root, 'src/data/games.json'), 'utf8'))[0].cover, null);
+    assert.equal(JSON.parse(await readFile(join(root, 'src/data/games.json'), 'utf8'))[0].covers, undefined);
     res = cmd(root, ['apply', '--write']); assert.equal(res.status, 0, res.stderr);
     const next = JSON.parse(await readFile(join(root, 'src/data/games.json'), 'utf8'));
-    assert.match(next[0].cover, /^\/covers\/steam\/730-[a-f0-9]{16}\.png$/);
-    assert.equal(next[1].cover, '/covers/existing.jpg');
-    const saved = await readFile(join(root, 'public', next[0].cover));
+    // A downloaded Steam image is a local cover.
+    assert.match(next[0].covers.local, /^\/covers\/steam\/730-[a-f0-9]{16}\.png$/);
+    assert.deepEqual(next[1].covers, games[1].covers);
+    const saved = await readFile(join(root, 'public', next[0].covers.local));
     assert.ok(saved.length > 100);
     assert.ok((await readdir(join(root, 'data/backups/manual'))).length > 0);
     const audit = await readFile(join(root, 'data/review/steam-covers-applied.jsonl'), 'utf8');
@@ -84,7 +85,9 @@ test('refresh proposes Steam replacements, preserves decisions on identical and 
   const reportPath = join(root,'data/review/steam-cover-candidates.json');
   const prior = 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/old.jpg';
   const next = 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/abc/library_600x900.jpg?t=1760000000';
-  games[0].cover = prior;
+  games[0].covers = {steam: prior};
+  // Only the first game is refreshed here: the second has no AppID.
+  games[1].steam = {appId: null};
   await writeFile(gamesPath,JSON.stringify(games));
   await writeFile(join(root,'scripts/validate-data.mjs'),"if (!process.argv.includes('--editor-save')) process.exit(1);");
   const scan = () => cmd(root,['scan','--refresh']);
@@ -106,7 +109,7 @@ test('refresh proposes Steam replacements, preserves decisions on identical and 
   result = cmd(root,['apply','--url','--write']);
   assert.equal(result.status,0,result.stderr);
   const applied = JSON.parse(await readFile(gamesPath,'utf8'));
-  assert.equal(applied[0].cover,next);
+  assert.deepEqual(applied[0].covers,{steam: next});
   assert.deepEqual(applied[1],games[1]);
   result = scan();
   assert.equal(result.status,0,result.stderr);

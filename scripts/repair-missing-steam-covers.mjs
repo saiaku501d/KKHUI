@@ -1,3 +1,4 @@
+import { withCoverSource } from './covers-core.mjs';
 import { readFile, stat, mkdir, writeFile, copyFile, rename, rm } from 'node:fs/promises';
 import { join, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -31,7 +32,7 @@ async function main() {
   const repaired = [];
   const skipped = [];
   for (const game of games) {
-    const cover = game?.cover;
+    const cover = game?.covers?.local;
     if (typeof cover !== 'string' || !cover.startsWith('/covers/')) continue;
     if (!validLocalCover.test(cover)) {
       skipped.push({ id: game.id, reason: 'Незвичний формат локального шляху', cover });
@@ -48,7 +49,8 @@ async function main() {
       continue;
     }
     repaired.push({ id: game.id, title: game.title || game.originalTitle || '', appId: game.steam.appId, cover });
-    game.cover = null;
+    game.covers = withCoverSource(game.covers, 'local', null);
+    if (!game.covers) delete game.covers;
   }
 
   console.log(`У каталозі ${games.length} ігор. Зламаних Steam-обкладинок для ремонту: ${repaired.length}.`);
