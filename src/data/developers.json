@@ -465,9 +465,20 @@
     "id": "dev-honhonmaid-8519cfa311ef06e1",
     "slug": "honhonmaid",
     "name": "HonHonMaid",
-    "type": "studio",
-    "country": "Не встановлено",
-    "aliases": [],
+    "type": "person",
+    "country": "Україна",
+    "aliases": [
+      {
+        "name": "Hon-Hon Chan",
+        "platform": "youtube",
+        "sourceUrl": "https://www.youtube.com/@hon-honchan1339"
+      },
+      {
+        "name": "Hitsuhon",
+        "platform": "other",
+        "sourceUrl": "https://x.com/hitsuhon"
+      }
+    ],
     "links": [
       {
         "id": "link-d5024bf2-c044-4d6e-9d2b-caa695a689d1",
@@ -475,7 +486,17 @@
         "label": "Patreon",
         "url": "https://www.patreon.com/ambersquest",
         "roles": [
-          "other"
+          "support"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-1fbb5313-dcf1-41ba-98a6-1087b35bc9a8",
+        "platform": "discord",
+        "label": "Discord (особистий)",
+        "url": "https://discord.com/users/165608560682598400",
+        "roles": [
+          "community"
         ],
         "public": true
       },
@@ -488,10 +509,40 @@
           "other"
         ],
         "public": true
+      },
+      {
+        "id": "link-9bac6bda-09de-4866-9230-895979c8e892",
+        "platform": "twitter",
+        "label": "Twitter (неактивний)",
+        "url": "https://x.com/hitsuhon",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-dfdfb18b-17fe-4e84-ac2c-760c68a648d0",
+        "platform": "youtube",
+        "label": "YouTube",
+        "url": "https://www.youtube.com/@hon-honchan1339",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-1744c8a9-0329-4591-82f9-3ea7c171275f",
+        "platform": "other",
+        "label": "Picarto",
+        "url": "https://picarto.tv/hitsuhon/profile",
+        "roles": [
+          "other"
+        ],
+        "public": true
       }
     ],
     "avatar": "https://i.postimg.cc/9FkX5Cx3/Hon-Hon-Maid.png",
-    "updatedAt": "2026-11-23"
+    "updatedAt": "2026-12-08"
   },
   {
     "id": "dev-boring-games-d08a86651c18efdb",
@@ -770,7 +821,17 @@
         "label": "Steam",
         "url": "https://store.steampowered.com/curator/45981182-SpacePine-Development/",
         "roles": [
-          "other"
+          "distribution"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-54f29726-d536-4f69-a2fe-07fd2d678191",
+        "platform": "steam",
+        "label": "Steam (група)",
+        "url": "https://steamcommunity.com/groups/SpacePine",
+        "roles": [
+          "distribution"
         ],
         "public": true
       },
@@ -783,10 +844,20 @@
           "community"
         ],
         "public": true
+      },
+      {
+        "id": "link-cf13c63c-e938-4819-998a-3adff7a4d3fa",
+        "platform": "discord",
+        "label": "Discord (особистий)",
+        "url": "https://discord.com/users/1339603594219094076",
+        "roles": [
+          "community"
+        ],
+        "public": true
       }
     ],
     "avatar": "https://i.postimg.cc/CL41pvFP/Space-Pine-Development.png",
-    "updatedAt": "2026-11-25"
+    "updatedAt": "2026-12-07"
   },
   {
     "id": "dev-call-of-beyond-team-8b68683f5eaf2845",
@@ -1719,5 +1790,58 @@
     "avatar": "https://i.postimg.cc/0NgZ4bBN/Yoroi.png",
     "createdAt": "2026-12-07",
     "updatedAt": "2026-12-07"
+  },
+  {
+    "id": "dev-kitsuneyin-858449a92d5709a5",
+    "slug": "kitsuneyin",
+    "name": "KitsuneYin",
+    "country": "Не встановлено",
+    "type": "person",
+    "aliases": [],
+    "links": [
+      {
+        "id": "link-e19d0ff7-4a49-42a6-abce-09977510351c",
+        "platform": "patreon",
+        "label": "Patreon",
+        "url": "https://www.patreon.com/cw/KitsuneYin",
+        "roles": [
+          "support"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-6464ac25-ac27-4a6d-9ad5-91453964244d",
+        "platform": "discord",
+        "label": "Discord (особистий)",
+        "url": "https://discord.com/users/474357701347115010",
+        "roles": [
+          "community"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-1d4a2e57-2902-4070-810e-292c399676e9",
+        "platform": "furaffinity",
+        "label": "Fur Affinity",
+        "url": "https://www.furaffinity.net/user/kitsuneyin/",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-4e809e51-a6b0-46a5-b9cb-9629ad1078ea",
+        "platform": "deviantart",
+        "label": "DeviantArt",
+        "url": "https://www.deviantart.com/kitsuneyin",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      }
+    ],
+    "avatar": "https://i.postimg.cc/wMkqZdGL/Kitsune-Yin.png",
+    "createdAt": "2026-12-08",
+    "updatedAt": "2026-12-08"
   }
 ]
