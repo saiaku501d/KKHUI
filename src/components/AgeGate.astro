@@ -1,0 +1,66 @@
+---
+import { ageGateDays, ageGateKey } from '../lib/age-gate';
+
+/**
+ * The 18+ screen over every page until the visitor confirms their age. It works without JavaScript too: the
+ * button is the label of a checkbox, and CSS hides the screen once it is checked (then the choice is not kept).
+ * With JavaScript the choice is kept for a year; the head script of the layout hides the screen before the page
+ * shows, so a returning visitor does not see it flash.
+ */
+---
+<input class="age-ok" id="age-ok" type="checkbox" aria-label="Мені виповнилося 18 років — увійти" />
+<div class="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-gate-title" aria-describedby="age-gate-text">
+  <div class="age-gate-box">
+    <p class="age-badge" aria-hidden="true">18+</p>
+    <h2 id="age-gate-title">Лише для дорослих</h2>
+    <p id="age-gate-text">
+      Каталог розповідає про ігри для дорослих: описи, обкладинки й новини можуть містити відвертий вміст.
+      Продовжуючи, ви підтверджуєте, що вам виповнилося 18 років або більше, якщо у вашій країні повноліття настає пізніше.
+    </p>
+    <div class="age-actions">
+      <label class="age-enter" for="age-ok">Мені є 18 — увійти</label>
+      <a class="age-leave" href="https://www.google.com/" rel="noreferrer">Вийти</a>
+    </div>
+    <p class="age-note">Вибір запам’ятовується в цьому браузері на {ageGateDays === 365 ? 'рік' : `${ageGateDays} днів`}.</p>
+  </div>
+</div>
+
+<script>
+  import { ageGateKey } from '../lib/age-gate';
+
+  const box = document.getElementById('age-ok') as HTMLInputElement | null;
+  if (box && !document.documentElement.hasAttribute('data-age-confirmed')) box.focus({ preventScroll: true });
+  box?.addEventListener('change', () => {
+    if (!box.checked) return;
+    try { localStorage.setItem(ageGateKey, new Date().toISOString()); } catch { /* Private mode: asked again next time. */ }
+    document.documentElement.setAttribute('data-age-confirmed', '');
+  });
+</script>
+
+<style is:global>
+  /* The checkbox stays focusable (Space confirms), but is not seen: its label is the button. */
+  .age-ok{position:fixed;top:0;left:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+  .age-gate{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;
+    box-sizing:border-box;overflow:auto;background:radial-gradient(circle at 50% 30%,#1b2233,#0b0d12 70%)}
+  /* Once confirmed, neither the screen nor its checkbox stays in the page (nor in the keyboard order). */
+  html[data-age-confirmed] .age-gate,html[data-age-confirmed] .age-ok,.age-ok:checked ~ .age-gate{display:none}
+  .age-ok:checked{display:none}
+  /* Until confirmed, the page behind is neither seen, nor reachable by keyboard or screen reader. */
+  html:not([data-age-confirmed]) body:not(:has(.age-ok:checked)){overflow:hidden}
+  html:not([data-age-confirmed]) body:not(:has(.age-ok:checked)) > :not(.age-gate):not(.age-ok){visibility:hidden}
+  .age-gate-box{max-width:480px;width:100%;box-sizing:border-box;padding:28px 28px 22px;background:#161a23;border:1px solid #303848;
+    border-radius:14px;box-shadow:0 20px 60px #0009;text-align:center;color:#eef2f8}
+  .age-gate .age-badge{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;margin:0 0 12px;border-radius:50%;
+    border:3px solid #d65a5a;color:#ff8f8f;font-size:1.4rem;font-weight:800}
+  .age-gate h2{margin:0 0 10px;font-size:1.4rem}
+  .age-gate p{line-height:1.6;color:#c4ccda;margin:0}
+  .age-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:20px 0 14px}
+  .age-enter,.age-leave{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;font-weight:700;
+    text-decoration:none;cursor:pointer;font-size:.95rem}
+  .age-enter{background:#5266a8;color:#fff}
+  .age-enter:hover{background:#657bc0}
+  .age-ok:focus-visible ~ .age-gate .age-enter{outline:2px solid #9daff5;outline-offset:3px}
+  .age-leave{background:#2a303c;color:#e3e8f2}
+  .age-leave:hover{background:#353d4c}
+  .age-gate .age-note{font-size:.8rem;color:#8f9bb0}
+</style>

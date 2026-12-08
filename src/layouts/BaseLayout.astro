@@ -1,5 +1,7 @@
 ---
 import { projectContact as contact } from "../lib/project-contact";
+import AgeGate from "../components/AgeGate.astro";
+import { ageGateDays, ageGateKey } from "../lib/age-gate";
 
 interface Props {
     title: string;
@@ -23,9 +25,21 @@ const current = (prefix: string) => (currentPath.startsWith(prefix) ? "page" : u
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="description" content={description} />
         <title>{title}</title>
+        <!-- Adult content: for search engines' safe search and for parental filters. -->
+        <meta name="rating" content="adult" />
+        <meta name="rating" content="RTA-5042-1996-1400-1577-RTA" />
+        <!-- Hides the 18+ screen before the page shows when this browser has confirmed the age (see AgeGate). -->
+        <script is:inline define:vars={{ ageGateKey, ageGateDays }}>
+            try {
+                const at = Date.parse(localStorage.getItem(ageGateKey) ?? "");
+                if (Number.isFinite(at) && at <= Date.now() && Date.now() - at < ageGateDays * 864e5)
+                    document.documentElement.setAttribute("data-age-confirmed", "");
+            } catch {}
+        </script>
     </head>
 
     <body>
+        <AgeGate />
         <header class="site-header">
             <div class="header-inner">
                 <a class="brand" href="/" aria-current={currentPath === "/" ? "page" : undefined}>
