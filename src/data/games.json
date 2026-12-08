@@ -3341,7 +3341,9 @@
       }
     },
     "genres": [],
-    "cover": "/covers/Breeding Hunt.png",
+    "covers": {
+      "local": "/covers/Breeding Hunt.png"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"
