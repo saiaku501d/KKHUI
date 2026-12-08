@@ -1,10 +1,13 @@
 ---
+import { siteCoverUrl } from '../lib/covers';
+
 interface Props {
     title: string;
     cover?: string | null;
     priority?: boolean;
 }
-const { title, cover = null, priority = false } = Astro.props;
+const { title, cover: stored = null, priority = false } = Astro.props;
+const cover = siteCoverUrl(stored);
 ---
 
 <div class="game-cover-art">
