@@ -1,6 +1,4 @@
 ---
-import { ageGateDays, ageGateKey } from '../lib/age-gate';
-
 /**
  * The 18+ screen over every page until the visitor confirms their age. It works without JavaScript too: the
  * button is the label of a checkbox, and CSS hides the screen once it is checked (then the choice is not kept).
@@ -14,14 +12,13 @@ import { ageGateDays, ageGateKey } from '../lib/age-gate';
     <p class="age-badge" aria-hidden="true">18+</p>
     <h2 id="age-gate-title">Лише для дорослих</h2>
     <p id="age-gate-text">
-      Каталог розповідає про ігри для дорослих: описи, обкладинки й новини можуть містити відвертий вміст.
+      Каталог розповідає про ігри для дорослих, тож графічні й текстові матеріали на сайті можуть містити відвертий вміст.
       Продовжуючи, ви підтверджуєте, що вам виповнилося 18 років або більше, якщо у вашій країні повноліття настає пізніше.
     </p>
     <div class="age-actions">
       <label class="age-enter" for="age-ok">Мені є 18 — увійти</label>
       <a class="age-leave" href="https://www.google.com/" rel="noreferrer">Вийти</a>
     </div>
-    <p class="age-note">Вибір запам’ятовується в цьому браузері на {ageGateDays === 365 ? 'рік' : `${ageGateDays} днів`}.</p>
   </div>
 </div>
 
@@ -54,7 +51,7 @@ import { ageGateDays, ageGateKey } from '../lib/age-gate';
     border:3px solid #d65a5a;color:#ff8f8f;font-size:1.4rem;font-weight:800}
   .age-gate h2{margin:0 0 10px;font-size:1.4rem}
   .age-gate p{line-height:1.6;color:#c4ccda;margin:0}
-  .age-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:20px 0 14px}
+  .age-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:20px 0 4px}
   .age-enter,.age-leave{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;font-weight:700;
     text-decoration:none;cursor:pointer;font-size:.95rem}
   .age-enter{background:#5266a8;color:#fff}
@@ -62,5 +59,4 @@ import { ageGateDays, ageGateKey } from '../lib/age-gate';
   .age-ok:focus-visible ~ .age-gate .age-enter{outline:2px solid #9daff5;outline-offset:3px}
   .age-leave{background:#2a303c;color:#e3e8f2}
   .age-leave:hover{background:#353d4c}
-  .age-gate .age-note{font-size:.8rem;color:#8f9bb0}
 </style>
