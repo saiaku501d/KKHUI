@@ -7803,5 +7803,655 @@
         ]
       }
     ]
+  },
+  {
+    "id": "history-95f02ab7-a88b-4943-8359-cf1e848ca3d7",
+    "proposalId": "catalog:268c454c-d7d5-4e1b-99fc-791da45c7c8d",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-spacepine-development-215048ab57960974"
+    },
+    "appliedAt": "2026-12-07T20:48:12.099Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-0afab318-8690-4d1c-bc1a-a881334c5f51",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/curator/45981182-SpacePine-Development/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-95070790-e411-4976-9b7a-6515dd53ed24",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/Be78KC4FQE",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-0afab318-8690-4d1c-bc1a-a881334c5f51",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/curator/45981182-SpacePine-Development/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-95070790-e411-4976-9b7a-6515dd53ed24",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/Be78KC4FQE",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-cf13c63c-e938-4819-998a-3adff7a4d3fa",
+            "platform": "discord",
+            "label": "Discord (особистий)",
+            "url": "https://discord.com/users/1339603594219094076",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-6ce663c9-4f68-4ec7-bf8e-583aa62e58c2",
+    "proposalId": "catalog:bc7f1664-4f8e-4164-9e48-1652579f0ba2",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-spacepine-development-215048ab57960974"
+    },
+    "appliedAt": "2026-12-07T20:50:55.836Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-0afab318-8690-4d1c-bc1a-a881334c5f51",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/curator/45981182-SpacePine-Development/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-95070790-e411-4976-9b7a-6515dd53ed24",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/Be78KC4FQE",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-cf13c63c-e938-4819-998a-3adff7a4d3fa",
+            "platform": "discord",
+            "label": "Discord (особистий)",
+            "url": "https://discord.com/users/1339603594219094076",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-0afab318-8690-4d1c-bc1a-a881334c5f51",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/curator/45981182-SpacePine-Development/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-95070790-e411-4976-9b7a-6515dd53ed24",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/Be78KC4FQE",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-cf13c63c-e938-4819-998a-3adff7a4d3fa",
+            "platform": "discord",
+            "label": "Discord (особистий)",
+            "url": "https://discord.com/users/1339603594219094076",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-54f29726-d536-4f69-a2fe-07fd2d678191",
+            "platform": "steam",
+            "label": "Steam (група)",
+            "url": "https://steamcommunity.com/groups/SpacePine",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-cbb38075-4729-4b93-8a4d-87a8b9ee88fe",
+    "proposalId": "catalog:df2490b0-a005-4334-b7b6-a03aa1b3cb2e",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-honhonmaid-8519cfa311ef06e1"
+    },
+    "appliedAt": "2026-12-08T10:25:56.675Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "type",
+        "before": "studio",
+        "after": "person"
+      },
+      {
+        "field": "aliases",
+        "before": [],
+        "after": [
+          {
+            "name": "Hon-Hon Chan",
+            "platform": "youtube",
+            "sourceUrl": "https://www.youtube.com/@hon-honchan1339"
+          },
+          {
+            "name": "Hitsuhon",
+            "platform": "other",
+            "sourceUrl": "https://x.com/hitsuhon"
+          }
+        ]
+      },
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-d5024bf2-c044-4d6e-9d2b-caa695a689d1",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/ambersquest",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-86ce2cc8-737a-42a9-a8a8-bd45bb305b17",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/honmaid",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-d5024bf2-c044-4d6e-9d2b-caa695a689d1",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/ambersquest",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-86ce2cc8-737a-42a9-a8a8-bd45bb305b17",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/honmaid",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-dfdfb18b-17fe-4e84-ac2c-760c68a648d0",
+            "platform": "youtube",
+            "label": "YouTube",
+            "url": "https://www.youtube.com/@hon-honchan1339",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-1fbb5313-dcf1-41ba-98a6-1087b35bc9a8",
+            "platform": "discord",
+            "label": "Discord (особистий)",
+            "url": "https://discord.com/users/165608560682598400",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-9bac6bda-09de-4866-9230-895979c8e892",
+            "platform": "twitter",
+            "label": "Twitter (неактивний)",
+            "url": "https://x.com/hitsuhon",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-4c9be05d-764f-4084-afd9-1dc6261963fb",
+    "proposalId": "catalog:d4261778-3c52-4646-9611-5a6175aa7eee",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-honhonmaid-8519cfa311ef06e1"
+    },
+    "appliedAt": "2026-12-08T10:26:20.807Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "country",
+        "before": "Не встановлено",
+        "after": "Україна"
+      }
+    ]
+  },
+  {
+    "id": "history-bde5ca23-bb8f-467e-b15e-b10666cfe743",
+    "proposalId": "catalog:af893f9f-9583-41d0-b186-df89636ae7c0",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-kitsuneyin-858449a92d5709a5"
+    },
+    "appliedAt": "2026-12-08T10:40:44.141Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "name",
+        "after": "KitsuneYin"
+      },
+      {
+        "field": "country",
+        "after": "Не встановлено"
+      },
+      {
+        "field": "type",
+        "after": "person"
+      },
+      {
+        "field": "aliases",
+        "after": []
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-6464ac25-ac27-4a6d-9ad5-91453964244d",
+            "platform": "discord",
+            "label": "Discord (особистий)",
+            "url": "https://discord.com/users/474357701347115010",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-4e809e51-a6b0-46a5-b9cb-9629ad1078ea",
+            "platform": "deviantart",
+            "label": "DeviantArt",
+            "url": "https://www.deviantart.com/kitsuneyin",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-e19d0ff7-4a49-42a6-abce-09977510351c",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/KitsuneYin",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-1d4a2e57-2902-4070-810e-292c399676e9",
+            "platform": "furaffinity",
+            "label": "Fur Affinity",
+            "url": "https://www.furaffinity.net/user/kitsuneyin/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "avatar",
+        "after": "https://i.postimg.cc/wMkqZdGL/Kitsune-Yin.png"
+      }
+    ]
+  },
+  {
+    "id": "history-155da56a-db6c-41dd-a975-4d2803de7488",
+    "proposalId": "catalog:47193ba9-6fa2-480a-a383-cc0beb08a7be",
+    "subject": {
+      "kind": "game",
+      "id": "game-ambers-breeding-quest-89fb125954721ad7"
+    },
+    "appliedAt": "2026-12-08T10:41:29.621Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "developerIds",
+        "before": [
+          "dev-honhonmaid-8519cfa311ef06e1"
+        ],
+        "after": [
+          "dev-honhonmaid-8519cfa311ef06e1",
+          "dev-kitsuneyin-858449a92d5709a5"
+        ]
+      },
+      {
+        "field": "dates.firstKnown",
+        "after": {
+          "date": "2021-12-07",
+          "kind": "announcement",
+          "sourceUrl": "https://www.patreon.com/ambersquest"
+        }
+      },
+      {
+        "field": "dates.lastActivity",
+        "after": {
+          "date": "2022-02-02",
+          "kind": "game_update",
+          "sourceUrl": "https://honhonmaid.itch.io/amber-quest/devlog/342180/january-update"
+        }
+      },
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-eb0291a0-2a49-4983-96ad-83f6d626cc30",
+            "platform": "itch",
+            "roles": [
+              "distribution",
+              "support"
+            ],
+            "label": "Itch",
+            "url": "https://honhonmaid.itch.io/amber-quest",
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-eb0291a0-2a49-4983-96ad-83f6d626cc30",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://honhonmaid.itch.io/amber-quest",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-6763d851-8f4c-455a-9c95-de4ccb7b56d7",
+    "proposalId": "catalog:b69627a1-d776-4b79-ad29-1674b4abf0d7",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-honhonmaid-8519cfa311ef06e1"
+    },
+    "appliedAt": "2026-12-08T10:57:44.916Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-d5024bf2-c044-4d6e-9d2b-caa695a689d1",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/ambersquest",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-1fbb5313-dcf1-41ba-98a6-1087b35bc9a8",
+            "platform": "discord",
+            "label": "Discord (особистий)",
+            "url": "https://discord.com/users/165608560682598400",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-86ce2cc8-737a-42a9-a8a8-bd45bb305b17",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/honmaid",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-9bac6bda-09de-4866-9230-895979c8e892",
+            "platform": "twitter",
+            "label": "Twitter (неактивний)",
+            "url": "https://x.com/hitsuhon",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-dfdfb18b-17fe-4e84-ac2c-760c68a648d0",
+            "platform": "youtube",
+            "label": "YouTube",
+            "url": "https://www.youtube.com/@hon-honchan1339",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-d5024bf2-c044-4d6e-9d2b-caa695a689d1",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/ambersquest",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-1fbb5313-dcf1-41ba-98a6-1087b35bc9a8",
+            "platform": "discord",
+            "label": "Discord (особистий)",
+            "url": "https://discord.com/users/165608560682598400",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-86ce2cc8-737a-42a9-a8a8-bd45bb305b17",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/honmaid",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-9bac6bda-09de-4866-9230-895979c8e892",
+            "platform": "twitter",
+            "label": "Twitter (неактивний)",
+            "url": "https://x.com/hitsuhon",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-dfdfb18b-17fe-4e84-ac2c-760c68a648d0",
+            "platform": "youtube",
+            "label": "YouTube",
+            "url": "https://www.youtube.com/@hon-honchan1339",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-1744c8a9-0329-4591-82f9-3ea7c171275f",
+            "platform": "other",
+            "label": "Picarto",
+            "url": "https://picarto.tv/hitsuhon/profile",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-c73cea1a-d866-4148-9f27-5a1435058938",
+    "proposalId": "catalog:a2dd527a-bd1d-4836-a18e-e8b80187559a",
+    "subject": {
+      "kind": "game",
+      "id": "game-breeding-hunt-7026d4786a616bc2"
+    },
+    "appliedAt": "2026-12-08T10:59:36.673Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "title",
+        "after": ""
+      },
+      {
+        "field": "originalTitle",
+        "after": "Breeding Hunt"
+      },
+      {
+        "field": "developerIds",
+        "after": [
+          "dev-honhonmaid-8519cfa311ef06e1"
+        ]
+      },
+      {
+        "field": "releaseStatus",
+        "after": "cancelled"
+      },
+      {
+        "field": "engine",
+        "after": null
+      },
+      {
+        "field": "year",
+        "after": null
+      },
+      {
+        "field": "dates.firstKnown",
+        "after": {
+          "date": "2019-06-03",
+          "kind": "first_public_mention",
+          "sourceUrl": "https://www.patreon.com/ambersquest"
+        }
+      },
+      {
+        "field": "dates.lastActivity",
+        "after": {
+          "date": "2019-08-05",
+          "kind": "devlog",
+          "sourceUrl": "https://www.youtube.com/watch?v=t56mey7jxds"
+        }
+      },
+      {
+        "field": "genres",
+        "after": []
+      },
+      {
+        "field": "cover",
+        "after": "/covers/Breeding Hunt.png"
+      },
+      {
+        "field": "localization.uk",
+        "after": "unavailable"
+      },
+      {
+        "field": "localization.ru",
+        "after": "unavailable"
+      },
+      {
+        "field": "links",
+        "after": []
+      },
+      {
+        "field": "regionalAvailability",
+        "after": []
+      },
+      {
+        "field": "steam",
+        "after": {
+          "appId": null,
+          "listingStatus": "not_collected"
+        }
+      }
+    ]
   }
 ]

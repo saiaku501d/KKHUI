@@ -329,7 +329,8 @@
     "title": "",
     "originalTitle": "Amber's Breeding Quest",
     "developerIds": [
-      "dev-honhonmaid-8519cfa311ef06e1"
+      "dev-honhonmaid-8519cfa311ef06e1",
+      "dev-kitsuneyin-858449a92d5709a5"
     ],
     "releaseStatus": "cancelled",
     "year": null,
@@ -348,18 +349,17 @@
       {
         "id": "link-eb0291a0-2a49-4983-96ad-83f6d626cc30",
         "platform": "itch",
-        "roles": [
-          "distribution",
-          "support"
-        ],
         "label": "Itch",
         "url": "https://honhonmaid.itch.io/amber-quest",
+        "roles": [
+          "distribution"
+        ],
         "public": true
       }
     ],
     "createdAt": "2026-11-21",
     "engine": "Unity",
-    "updatedAt": "2026-12-07",
+    "updatedAt": "2026-12-08",
     "sourceDescriptions": [
       {
         "linkId": "link-eb0291a0-2a49-4983-96ad-83f6d626cc30",
@@ -367,7 +367,19 @@
         "text": "Amber is a beastkin. Like most animals, she mates at a certain time of year when her brain goes haywire and she can't think of anything but obscene things. This year wasn't supposed to be any different, but a massive magical incident ruined all Amber's plans.",
         "observedOn": "2026-12-07"
       }
-    ]
+    ],
+    "dates": {
+      "firstKnown": {
+        "date": "2021-12-07",
+        "kind": "announcement",
+        "sourceUrl": "https://www.patreon.com/ambersquest"
+      },
+      "lastActivity": {
+        "date": "2022-02-02",
+        "kind": "game_update",
+        "sourceUrl": "https://honhonmaid.itch.io/amber-quest/devlog/342180/january-update"
+      }
+    }
   },
   {
     "id": "game-beauty-and-the-thug-7153058a1a9d9eff",
@@ -3192,5 +3204,43 @@
       }
     ],
     "updatedAt": "2026-12-07"
+  },
+  {
+    "id": "game-breeding-hunt-7026d4786a616bc2",
+    "slug": "breeding-hunt",
+    "title": "",
+    "originalTitle": "Breeding Hunt",
+    "developerIds": [
+      "dev-honhonmaid-8519cfa311ef06e1"
+    ],
+    "releaseStatus": "cancelled",
+    "engine": null,
+    "year": null,
+    "dates": {
+      "firstKnown": {
+        "date": "2019-06-03",
+        "kind": "first_public_mention",
+        "sourceUrl": "https://www.patreon.com/ambersquest"
+      },
+      "lastActivity": {
+        "date": "2019-08-05",
+        "kind": "devlog",
+        "sourceUrl": "https://www.youtube.com/watch?v=t56mey7jxds"
+      }
+    },
+    "genres": [],
+    "cover": "/covers/Breeding Hunt.png",
+    "localization": {
+      "uk": "unavailable",
+      "ru": "unavailable"
+    },
+    "regionalAvailability": [],
+    "steam": {
+      "appId": null,
+      "listingStatus": "not_collected"
+    },
+    "links": [],
+    "createdAt": "2026-12-08",
+    "updatedAt": "2026-12-08"
   }
 ]
