@@ -49,18 +49,20 @@ test('header: brand links home, sections on the left, service links on the right
   assert.match(layout, /\.site-header \{\s*position: sticky;/);
   assert.match(layout, /<footer class="site-footer">[\s\S]*Зворотний зв'язок/);
 });
-test('home page: game search instead of duplicated buttons, updates, new games, short about', () => {
+test('home page: game search instead of duplicated buttons, new games, updates, a link to «Про каталог»', () => {
   const source = file('src/pages/index.astro');
   assert.match(source, /<form[^>]*action="\/games\/"[^>]*method="get"/);
   assert.match(source, /name="q"/);
   assert.match(file('src/components/GameCatalog.astro'), /params\.get\('q'\)/);
-  for (const heading of ['Оновлення ігор', 'Нове в каталозі', 'Про каталог']) assert.ok(source.includes(`>${heading}</h2>`), heading);
+  for (const heading of ['Оновлення ігор', 'Нове в каталозі']) assert.ok(source.includes(`>${heading}</h2>`), heading);
+  // What the catalog is now lives on its own page, linked beside the counts.
+  assert.match(source, /<a class="about-link" href="\/about\/">Про каталог<\/a>/);
+  assert.doesNotMatch(source, /<section class="about"/);
   assert.match(source, /latestNewsOfGames\(promoted/);
   // New games first, then the news; games with a balance of −3 or lower get no news on the home page.
   assert.ok(source.indexOf('id="added-title"') < source.indexOf('id="updates-title"'));
   assert.match(source, /homeNewsMinBalance = -2;/);
   assert.match(source, /max-width: 1420px/);
-  assert.match(source, /href="\/warnings\/"/);
   assert.doesNotMatch(source, /Посилання проєкту|Останні зміни каталогу|catalog-events|primary-button/);
   // News titles Steam marks adult-only are never shown.
   assert.match(source, /news\.adult \? "Оголошення з позначкою «лише для дорослих»"/);
@@ -74,4 +76,17 @@ test('«Правовласникам»: сторінка з порядком з�
   // The same contact as «Зворотний зв'язок»: one place decides it.
   assert.match(page, /projectContact/);
   assert.match(layout, /projectContact/);
+});
+test('«Про каталог»: окрема сторінка з посиланням у підвалі; у підвалі лише назва й посилання', () => {
+  const layout = file('src/layouts/BaseLayout.astro');
+  assert.match(layout, /href="\/about\/"[^>]*>Про каталог</);
+  assert.doesNotMatch(layout, /Каталог не продає/);
+  const about = file('src/pages/about.astro');
+  for (const heading of ['Звідки відомості', 'Посилання', 'Вміст ігор', 'Застереження', "Зв'язок"])
+    assert.ok(about.includes(`<h2>${heading}</h2>`), heading);
+  assert.match(about, /За зміст сторонніх матеріалів каталог не відповідає/);
+  assert.match(about, /href="\/warnings\/"/);
+  assert.match(about, /href="\/rights-holders\/"/);
+  // The content levels come from the same texts as the badge hints.
+  assert.match(about, /Object\.entries\(adultContentDescriptions\)/);
 });

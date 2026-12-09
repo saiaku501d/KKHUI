@@ -240,9 +240,9 @@ test('сторінка гри: вітрина відео, список стат�
   const developerPage = await readFile(new URL('../src/pages/developers/[slug].astro', import.meta.url), 'utf8');
   assert.match(developerPage, /<GameMaterials developerId=\{developer\.id\} \/>/);
   assert.match(developerPage, /<GameResources slot="after" developerId=\{developer\.id\} \/>\s*<\/PageSidebar>/);
-  // The note about others' content lives in the footer and on «Правовласникам», not under the heading.
+  // The note about others' content lives on «Про каталог» and «Правовласникам», not under the heading.
   assert.doesNotMatch(source, /class="lead"/);
-  assert.match(await readFile(new URL('../src/layouts/BaseLayout.astro', import.meta.url), 'utf8'), /За зміст сторонніх матеріалів каталог не відповідає/);
+  assert.match(await readFile(new URL('../src/pages/about.astro', import.meta.url), 'utf8'), /За зміст сторонніх матеріалів каталог не відповідає/);
   assert.match(source, /<ul class="articles">/);
   assert.equal(source.match(/<label class="more"/g).length, 1);
   assert.match(source, /class="more-toggle"[^>]*type="checkbox"/);

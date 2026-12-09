@@ -54,6 +54,8 @@ const added = games
         <a href="/games/">{plural(games.length, ["гра", "гри", "ігор"])}</a>
         <span aria-hidden="true">·</span>
         <a href="/developers/">{plural(developers.length, ["розробник", "розробники", "розробників"])}</a>
+        <span aria-hidden="true">·</span>
+        <a class="about-link" href="/about/">Про каталог</a>
       </p>
     </section>
 
@@ -99,18 +101,6 @@ const added = games
       </section>
     )}
 
-    <section class="about" aria-labelledby="about-title">
-      <h2 id="about-title">Про каталог</h2>
-      <p>
-        Незалежний довідник: ми збираємо відомості про українські ігри для дорослих з відкритих джерел — сторінок у
-        крамницях, сайтів і дописів самих розробників. Посилання ведуть на офіційні ресурси й на публікації про ігри, без
-        завантажень і зламаних версій.
-      </p>
-      <p>
-        Біля деяких ігор і розробників є <a href="/warnings/">застереження</a> — зібрані твердження з джерелами,
-        які допомагають скласти власну думку. Частина відомостей може бути неповною; кожна зміна видна в історії змін.
-      </p>
-    </section>
   </main>
 </BaseLayout>
 
@@ -223,11 +213,14 @@ const added = games
     text-decoration: underline;
   }
 
+  /* A quieter link beside the counts: what the catalog is, on its own page. */
+  .stats .about-link {
+    font-weight: 500;
+    color: #9daff5;
+  }
+
   .updates,
   .added,
-  .about {
-    margin-top: 34px;
-  }
 
   .lead {
     margin: -6px 0 12px;
@@ -365,20 +358,8 @@ const added = games
     gap: 16px 14px;
   }
 
-  .about {
-    max-width: 760px;
-  }
 
-  .about p {
-    color: #aab4c5;
-    line-height: 1.6;
-    font-size: 0.9rem;
-    margin: 0 0 10px;
-  }
 
-  .about a {
-    color: #aec4ff;
-  }
 
   @media (max-width: 1120px) {
     .added-grid {
