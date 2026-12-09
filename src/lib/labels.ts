@@ -41,3 +41,11 @@ export const accessModelLabels: Record<string, string> = {
     subscription: "Підписка",
     unknown: "Спосіб отримання невідомий",
 };
+
+/** What kind of adult game it is (field adultContent.level). */
+export const adultContentLabels: Record<string, string> = {
+  explicit: 'Відверта',
+  erotic: 'Еротична',
+};
+/** adultContent.unconfirmed: the sources do not say clearly how explicit the game is. */
+export const adultUnconfirmedLabel = 'Не підтверджено';

@@ -153,6 +153,11 @@ const gameSchema = z.strictObject({
     genres: z.array(text),
 
     covers: coversShapeSchema.optional(),
+    // Відверта чи еротична гра; unconfirmed — джерела не кажуть цього однозначно.
+    adultContent: z.strictObject({
+        level: z.enum(["explicit", "erotic"]),
+        unconfirmed: z.literal(true).optional(),
+    }),
 
     localization: z.strictObject({
         uk: availability,

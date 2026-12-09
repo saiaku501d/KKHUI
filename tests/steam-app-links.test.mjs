@@ -29,7 +29,7 @@ test('перевірка даних не пропускає гру з посил
   await mkdir(join(root, 'src/data'), {recursive: true});
   const write = (name, data) => writeFile(join(root, 'src/data', name), JSON.stringify(data));
   const game = (id, appId, url) => ({
-    id, slug: id, title: id, originalTitle: id, developerIds: [], releaseStatus: 'announced', year: null, genres: [],
+    id, slug: id, title: id, originalTitle: id, developerIds: [], releaseStatus: 'announced', year: null, genres: [], adultContent: {level: 'explicit'},
     localization: {uk: 'not_collected', ru: 'not_collected'}, regionalAvailability: [],
     steam: {appId, listingStatus: appId ? 'unknown' : 'not_collected'}, links: [link(url, `link-${id}`)],
   });

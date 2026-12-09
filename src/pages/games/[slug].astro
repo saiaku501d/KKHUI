@@ -152,6 +152,7 @@ const releaseYear = fullMilestone?.kind === 'full_release'
           releaseStatus={game.releaseStatus}
           year={game.year}
           ukStatus={ukrainian.status}
+          adultContent={(game as any).adultContent}
         />
       </PageSidebar>
     </div>

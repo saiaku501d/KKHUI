@@ -32,6 +32,16 @@ const availabilityLabels = {
   not_collected: "Не перевірено",
 };
 const availabilityValue = value => Object.hasOwn(availabilityLabels, value) ? value : "not_collected";
+// Відверта чи еротична гра; «Не підтверджено» — джерела не кажуть цього однозначно.
+const adultLevelLabels = { explicit: "Відверта", erotic: "Еротична" };
+const adultContentFields = (adult = { level: "explicit" }) => `
+        <div class="field"><label for="adultLevel">Вміст</label><select id="adultLevel" name="adultLevel">${options(adultLevelLabels, adult.level)}</select>
+          <label class="check-label"><input type="checkbox" name="adultUnconfirmed" value="1"${adult.unconfirmed ? " checked" : ""}> Не підтверджено: джерела не кажуть однозначно</label></div>`;
+function readAdultContent(form) {
+  const level = exactlyOne(form, "adultLevel");
+  if (!Object.hasOwn(adultLevelLabels, level)) throw problem("Невідомий рівень вмісту.");
+  return form.getAll("adultUnconfirmed").includes("1") ? { level, unconfirmed: true } : { level };
+}
 
 const modelLabels = {
   free: "Безкоштовно",
@@ -248,7 +258,7 @@ export async function renderGameEditor(id, csrfToken, notice = "") {
         <div class="field"><label for="releaseStatus">Статус релізу</label><select id="releaseStatus" name="releaseStatus">${options(releaseLabels,game.releaseStatus)}</select></div>
         <div class="field"><label for="engine">Рушій (якщо встановлено)</label><input id="engine" name="engine" list="engine-presets" maxlength="80" value="${esc(game.engine ?? '')}" placeholder="Ren'Py, Unity, Godot…"></div>
         <div class="field"><label for="uk">Українська локалізація</label><select id="uk" name="uk">${options(availabilityLabels,availabilityValue(game.localization.uk))}</select></div>
-        <div class="field"><label for="ru">Російська локалізація</label><select id="ru" name="ru">${options(availabilityLabels,availabilityValue(game.localization.ru))}</select></div>
+        <div class="field"><label for="ru">Російська локалізація</label><select id="ru" name="ru">${options(availabilityLabels,availabilityValue(game.localization.ru))}</select></div>${adultContentFields(game.adultContent)}
       </div>
       <p class="muted">Вибір «Є» оновлює відомості про гру. Щоб нарахувати бал, потрібна збережена перевірка Steam або підтвердження з джерелом у редакторі тверджень.
         <a href="/warning-claims?${esc(new URLSearchParams({target:`game:${game.id}`,reason:"uk_localization"}))}">Підтвердити українську</a> ·
@@ -422,6 +432,7 @@ export async function saveGameFromForm(form) {
     genres,
     covers,
     localization: { ...original.localization, uk, ru },
+    adultContent: readAdultContent(form),
     links,
     regionalAvailability,
     steam,
@@ -462,7 +473,7 @@ export async function renderNewGame(csrfToken) {
         <div class="field"><label for="releaseStatus">Статус релізу</label><select id="releaseStatus" name="releaseStatus">${options(releaseLabels,"not_collected")}</select></div>
         <div class="field"><label for="engine">Рушій (якщо встановлено)</label><input id="engine" name="engine" list="engine-presets" maxlength="80" placeholder="Ren'Py, Unity, Godot…"></div>
         <div class="field"><label for="uk">Українська локалізація</label><select id="uk" name="uk">${options(availabilityLabels,"not_collected")}</select></div>
-        <div class="field"><label for="ru">Російська локалізація</label><select id="ru" name="ru">${options(availabilityLabels,"not_collected")}</select></div>
+        <div class="field"><label for="ru">Російська локалізація</label><select id="ru" name="ru">${options(availabilityLabels,"not_collected")}</select></div>${adultContentFields()}
       </div>
       <div class="field"><label for="genres">Жанри (по одному в рядку)</label><textarea id="genres" name="genres" rows="3"></textarea></div>
     </section>
@@ -557,6 +568,7 @@ export async function createGameFromForm(form) {
     genres,
     ...(covers ? { covers } : {}),
     localization: { uk, ru },
+    adultContent: readAdultContent(form),
     regionalAvailability,
     steam: { appId: steamId || null, listingStatus: steamId ? "unknown" : "not_collected" },
     links,
