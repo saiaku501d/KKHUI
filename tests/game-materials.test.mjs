@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  canonicalMaterialUrl, guessKind, materialSchema, materialUrlIssue, officialLinks, officialMatch, parseMaterialPage, readMaterial, withinLink,
+  canonicalMaterialUrl, developerOfficialLinks, guessKind, materialSchema, materialUrlIssue, officialLinks, officialMatch, parseMaterialPage, readMaterial, withinLink,
   youTubeId, youTubeThumbnail,
 } from '../scripts/game-materials.mjs';
 
@@ -111,6 +111,27 @@ test('неофіційні ресурси: вікі, спільноти, тем�
   assert.ok(!materialSchema.safeParse({ ...base, official: true }).success, 'ресурс розробника — це посилання гри');
 });
 
+test('розробник: матеріал стосується або гри, або розробника; «Від розробника» — за його посиланнями, учасниками й студіями', () => {
+  const base = { id: 'material-00000000-0000-4000-8000-000000000002', kind: 'resource', type: 'wiki', url: 'https://studio.fandom.com/wiki/Studio',
+    title: 'Studio Wiki', site: 'Fandom', language: 'en', addedAt: '2026-12-09T10:00:00.000Z' };
+  assert.ok(materialSchema.safeParse({ ...base, developerId: 'studio' }).success);
+  assert.ok(!materialSchema.safeParse(base).success, 'ні гри, ні розробника');
+  assert.ok(!materialSchema.safeParse({ ...base, gameId: 'g', developerId: 'studio' }).success, 'і гра, і розробник');
+
+  const developers = [
+    { id: 'studio', name: 'Studio', links: [{ url: 'https://studio.example/' }] },
+    { id: 'ann', name: 'Ann', links: [{ url: 'https://www.youtube.com/@AnnDraws' }] },
+    { id: 'team', name: 'Team', links: [{ url: 'https://team.example/' }] },
+    { id: 'eve', name: 'Eve', links: [{ url: 'https://eve.example/' }] },
+  ];
+  const participation = { memberships: [{ personId: 'ann', organizationId: 'studio' }, { personId: 'ann', organizationId: 'team' }] };
+  assert.deepEqual(developerOfficialLinks(developers[0], developers, participation).map(link => link.owner), ['розробника Studio', 'учасника Ann']);
+  const ann = developerOfficialLinks(developers[1], developers, participation);
+  assert.deepEqual(ann.map(link => link.owner), ['розробника Ann', 'студії Studio', 'студії Team']);
+  assert.equal(officialMatch({ url: 'https://team.example/blog/ann' }, ann).owner, 'студії Team');
+  assert.equal(officialMatch({ url: 'https://eve.example/a' }, ann), null);
+});
+
 test('схема: прев\'ю лише YouTube, відео YouTube — відео, адреса в канонічному вигляді', () => {
   const base = { id: 'material-00000000-0000-4000-8000-000000000000', gameId: 'g', kind: 'video', type: 'review',
     url: `https://www.youtube.com/watch?v=${video}`, title: 'Огляд', site: 'YouTube', language: 'uk', thumbnail: youTubeThumbnail(video), addedAt: '2026-12-09T10:00:00.000Z' };
@@ -183,6 +204,20 @@ test('панель: підтягнути, зберегти, змінити, ви
   await assert.rejects(editor.saveMaterial(form({ ...wikiFields, url: 'https://f95zone.to/threads/game.1/', kind: 'article', type: 'review' })), /не додаються/);
   await editor.saveMaterial(form({ ...wikiFields, url: 'https://f95zone.to/threads/fan-art.2/', title: 'Fan art thread', type: 'fanart', site: 'F95zone' }));
   for (const entry of (await stored()).filter(entry => entry.kind === 'resource')) await editor.saveMaterial(form({ delete: entry.id }));
+  // A wiki article about a studio: the subject is a developer, the panel lists it under the developer.
+  const developerId = JSON.parse(await readFile(join(root, 'src/data/developers.json'), 'utf8'))[0].id;
+  const studio = await editor.fetchMaterialDraft(form({ subject: `developer:${developerId}`, url: 'https://studios.fandom.com/wiki/Studio' }),
+    async () => new Response('<meta property="og:title" content="Studio — Wiki"><meta property="og:site_name" content="Fandom">'));
+  assert.deepEqual([studio.draft.developerId, studio.draft.gameId, studio.draft.kind], [developerId, undefined, 'resource']);
+  const saved = await editor.saveMaterial(form({ subject: `developer:${developerId}`, url: studio.draft.url, title: 'Studio — Wiki', kind: 'resource', type: 'wiki', language: 'en', site: 'Fandom' }));
+  assert.equal(saved.subject, `developer:${developerId}`);
+  const page = await editor.renderMaterialsEditor('token', { subject: saved.subject });
+  assert.match(page, /Збережені матеріали: розробник/);
+  assert.match(page, /Studio — Wiki/);
+  await assert.rejects(editor.saveMaterial(form({ subject: 'developer:nobody', url: 'https://a.fandom.com/wiki/A', title: 'A', kind: 'resource', type: 'wiki', language: 'en', site: 'Fandom' })), /Обери гру чи розробника/);
+  const studioItem = (await stored()).find(entry => entry.developerId === developerId);
+  assert.ok(studioItem && !studioItem.gameId);
+  await editor.saveMaterial(form({ delete: studioItem.id }));
   assert.equal((await editor.saveMaterial(form({ delete: item.id }))).notice, 'deleted');
   assert.deepEqual(await stored(), []);
 });
@@ -190,7 +225,12 @@ test('панель: підтягнути, зберегти, змінити, ви
 test('сторінка гри: вітрина відео, список статей, одна кнопка «Показати всі» без JavaScript', async () => {
   const source = await readFile(new URL('../src/components/GameMaterials.astro', import.meta.url), 'utf8');
   assert.match(source, /<ul class="videos">/);
-  assert.match(source, />Матеріали про гру <span class="count">/);
+  assert.match(source, /const heading = developerId \? 'Матеріали про розробника' : 'Матеріали про гру';/);
+  assert.match(source, />\{heading\} <span class="count">/);
+  // The same blocks on a developer's page.
+  const developerPage = await readFile(new URL('../src/pages/developers/[slug].astro', import.meta.url), 'utf8');
+  assert.match(developerPage, /<GameMaterials developerId=\{developer\.id\} \/>/);
+  assert.match(developerPage, /<GameResources slot="after" developerId=\{developer\.id\} \/>\s*<\/PageSidebar>/);
   // The note about others' content lives in the footer and on «Правовласникам», not under the heading.
   assert.doesNotMatch(source, /class="lead"/);
   assert.match(await readFile(new URL('../src/layouts/BaseLayout.astro', import.meta.url), 'utf8'), /За зміст сторонніх матеріалів каталог не відповідає/);

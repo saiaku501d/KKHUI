@@ -1,14 +1,14 @@
 ---
 import PlatformLabel from './PlatformLabel.astro';
 import { platformFromUrl } from '../lib/platforms';
-import { resourceTypes, resourcesOfGame } from '../lib/game-materials';
+import { resourceTypes, resourcesOf } from '../lib/game-materials';
 
 /**
  * Unofficial resources of a game (a fan wiki, a community, a fan-art thread): apart from the developers' own
  * resources, in the sidebar under them. Added in the local panel «Матеріали про гру» as the kind «Ресурс».
  */
-interface Props { gameId: string }
-const items = resourcesOfGame(Astro.props.gameId);
+interface Props { gameId?: string; developerId?: string }
+const items = resourcesOf({ gameId: Astro.props.gameId, developerId: Astro.props.developerId });
 ---
 {items.length > 0 && (
   <section class="side-panel game-resources" aria-labelledby="game-resources-title">

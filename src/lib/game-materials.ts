@@ -3,7 +3,7 @@ import data from '../data/game-materials.json' with { type: 'json' };
 import { materialKinds, materialTypes, materialsSchema, resourceTypes } from '../../scripts/game-materials.mjs';
 
 export type Material = {
-  id: string; gameId: string; kind: 'video' | 'article' | 'resource'; type: string; url: string; title: string;
+  id: string; gameId?: string; developerId?: string; kind: 'video' | 'article' | 'resource'; type: string; url: string; title: string;
   site: string; author?: string; date?: string; language: 'uk' | 'en' | 'other'; note?: string; thumbnail?: string; official?: true; addedAt: string;
 };
 export { materialKinds, materialTypes, resourceTypes };
@@ -13,9 +13,14 @@ const materials = materialsSchema.parse(data) as Material[];
 /** How many of each are shown before «Показати всі»: one row of videos, three articles. */
 export const materialsShown = 3;
 
-/** A game's materials, newest first (undated ones after the dated, by when they were added): videos and articles apart. */
-export function materialsOfGame(gameId: string) {
-  const own = materials.filter(item => item.gameId === gameId)
+/** What materials are about: a game or a developer. */
+export type MaterialSubject = { gameId?: string; developerId?: string };
+const about = (item: Material, subject: MaterialSubject) =>
+  subject.developerId ? item.developerId === subject.developerId : Boolean(subject.gameId) && item.gameId === subject.gameId;
+
+/** Materials of a game or a developer, newest first (undated ones after the dated, by when added): videos and articles apart. */
+export function materialsOf(subject: MaterialSubject) {
+  const own = materials.filter(item => about(item, subject))
     .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '') || b.addedAt.localeCompare(a.addedAt));
   return { videos: own.filter(item => item.kind === 'video'), articles: own.filter(item => item.kind === 'article') };
 }
@@ -28,7 +33,9 @@ export function siteTone(site: string) {
   return tones[hash % tones.length];
 }
 
-/** A game's unofficial resources (fan wiki, community, fan-art thread), in the order they were added. */
-export function resourcesOfGame(gameId: string) {
-  return materials.filter(item => item.gameId === gameId && item.kind === 'resource').sort((a, b) => a.addedAt.localeCompare(b.addedAt));
+export const materialsOfGame = (gameId: string) => materialsOf({ gameId });
+
+/** Unofficial resources of a game or a developer (fan wiki, community, fan-art thread), in the order they were added. */
+export function resourcesOf(subject: MaterialSubject) {
+  return materials.filter(item => about(item, subject) && item.kind === 'resource').sort((a, b) => a.addedAt.localeCompare(b.addedAt));
 }

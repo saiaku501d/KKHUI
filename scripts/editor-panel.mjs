@@ -409,7 +409,7 @@ function page(items, url) {
     ? `data-submitted-draft="/${edit.kind}-editor/${edit.create ? "create" : "save"}:${escapeHtml(edit.create ? "new" : edit.recordId)}"` : "";
   return `<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Редакторська панель · Локальний каталог</title><style>${styles}</style></head><body>
-    <header><h1>Редакторська черга</h1><p>Локальна панель · тільки цей комп'ютер · жодної автоматичної публікації · <a href="/game-editor">Ігри</a> · <a href="/game-editor/new">+ Нова гра</a> · <a href="/developer-editor">Розробники</a> · <a href="/developer-editor/new">+ Новий розробник</a> · <a href="/participation">Учасники та команди</a> · <a href="/news-editor">Новини з Telegram</a> · <a href="/materials-editor">Матеріали про гру</a> · <a href="/warning-claims">Твердження</a> · <a href="/localization-review">Перевірка мов</a> · <a href="/?source=steam_history">Історія Steam</a></p></header>
+    <header><h1>Редакторська черга</h1><p>Локальна панель · тільки цей комп'ютер · жодної автоматичної публікації · <a href="/game-editor">Ігри</a> · <a href="/game-editor/new">+ Нова гра</a> · <a href="/developer-editor">Розробники</a> · <a href="/developer-editor/new">+ Новий розробник</a> · <a href="/participation">Учасники та команди</a> · <a href="/news-editor">Новини з Telegram</a> · <a href="/materials-editor">Матеріали</a> · <a href="/warning-claims">Твердження</a> · <a href="/localization-review">Перевірка мов</a> · <a href="/?source=steam_history">Історія Steam</a></p></header>
     ${id ? `<main class="single"><nav class="item-nav"><a href="${escapeHtml(listUrl)}">← До списку</a>
       ${next && next.id !== selected?.id ? `<a class="next" href="${escapeHtml(urlFor(next.id, url.searchParams))}">Наступна правка: ${escapeHtml(next.title)} →</a>` : ""}</nav>
       <section class="panel"><h2 class="panel-title">${selected?.status === "observed" ? "Історія Steam" : "Перегляд і рішення"}</h2>
@@ -518,7 +518,7 @@ const server = createServer(async (req, res) => {
       }
     } else if (req.method === "GET" && url.pathname === "/materials-editor") {
       respond(res, 200, await renderMaterialsEditor(csrfToken, {notice: url.searchParams.get("notice") ?? "",
-        gameId: url.searchParams.get("game") ?? "", editId: url.searchParams.get("edit") ?? ""}));
+        subject: url.searchParams.get("subject") ?? "", gameId: url.searchParams.get("game") ?? "", editId: url.searchParams.get("edit") ?? ""}));
     } else if (req.method === "POST" && ["/materials-editor/fetch", "/materials-editor/save"].includes(url.pathname)) {
       if (!isAllowedFormRequest(req)) {
         respond(res, 403, "Неприпустимий запит", "text/plain; charset=utf-8");
@@ -530,21 +530,25 @@ const server = createServer(async (req, res) => {
         return;
       }
       // Mistakes are shown on the same page, with what was entered kept.
-      const kept = Object.fromEntries(["id", "gameId", "url", "title", "kind", "type", "language", "site", "author", "date", "note", "thumbnail", "official"]
+      const kept = Object.fromEntries(["id", "gameId", "developerId", "url", "title", "kind", "type", "language", "site", "author", "date", "note", "thumbnail", "official"]
         .map(name => [name, form.get(name) ?? ""]).filter(([, value]) => value));
+      // The form names its game or developer as «game:<id>» / «developer:<id>».
+      const [subjectType, subjectId] = String(form.get("subject") ?? "").split(/:(.*)/s);
+      if (subjectId && subjectType === "game") kept.gameId = subjectId;
+      if (subjectId && subjectType === "developer") kept.developerId = subjectId;
       try {
         if (url.pathname === "/materials-editor/fetch") {
           const {draft, error} = await serialize(() => fetchMaterialDraft(form));
           respond(res, 200, await renderMaterialsEditor(csrfToken, {draft, error}));
         } else {
           const outcome = await serialize(() => saveMaterial(form));
-          res.writeHead(303, {Location: `/materials-editor?${new URLSearchParams({notice: outcome.notice, game: outcome.gameId ?? ""})}`, "Cache-Control": "no-store"});
+          res.writeHead(303, {Location: `/materials-editor?${new URLSearchParams({notice: outcome.notice, subject: outcome.subject ?? ""})}`, "Cache-Control": "no-store"});
           res.end();
         }
       } catch (error) {
         if (!error.status || error.status >= 500) throw error;
         const draft = url.pathname === "/materials-editor/save" && !form.get("delete") ? kept : null;
-        respond(res, error.status, await renderMaterialsEditor(csrfToken, {draft, gameId: kept.gameId ?? "", error: error.message}));
+        respond(res, error.status, await renderMaterialsEditor(csrfToken, {draft, subject: form.get("subject") ?? "", gameId: kept.gameId ?? "", error: error.message}));
       }
     } else if (req.method === "GET" && url.pathname === "/participation") {
       const html = await serialize(() => renderParticipationEditor(

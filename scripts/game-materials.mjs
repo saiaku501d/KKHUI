@@ -76,7 +76,9 @@ export function canonicalMaterialUrl(value) {
 
 export const materialSchema = z.strictObject({
   id: z.string().regex(/^material-[0-9a-f-]{36}$/),
-  gameId: z.string().min(1),
+  /** What the material is about: a game or a developer (a studio, a team or a person), exactly one of them. */
+  gameId: z.string().min(1).optional(),
+  developerId: z.string().min(1).optional(),
   kind: z.enum(Object.keys(materialKinds)),
   type: z.enum([...new Set([...Object.keys(materialTypes), ...Object.keys(resourceTypes)])]),
   url: z.httpUrl(),
@@ -93,6 +95,8 @@ export const materialSchema = z.strictObject({
   official: z.literal(true).optional(),
   addedAt: z.iso.datetime(),
 }).superRefine((item, ctx) => {
+  if (Boolean(item.gameId) === Boolean(item.developerId))
+    ctx.addIssue({code: "custom", path: ["gameId"], message: "Матеріал стосується або гри, або розробника."});
   const issue = materialUrlIssue(item.url, item.kind);
   if (!Object.hasOwn(typesOfKind(item.kind), item.type))
     ctx.addIssue({code: "custom", path: ["type"], message: `Тип «${item.type}» не підходить для «${materialKinds[item.kind]}».`});
@@ -226,4 +230,20 @@ export function officialMatch(material, links) {
     if (link) return {link: link.url, owner: link.owner, by: candidate === material.url ? "address" : "channel"};
   }
   return null;
+}
+
+/**
+ * The official links of a developer a material can be matched against: its own, those of its members and, for a
+ * person, those of the studios and teams it works in.
+ */
+export function developerOfficialLinks(developer, developers, participation = {memberships: []}) {
+  const byId = new Map(developers.map(item => [item.id, item]));
+  const members = participation.memberships.filter(item => item.organizationId === developer?.id && item.personId).map(item => item.personId);
+  const studios = participation.memberships.filter(item => item.personId === developer?.id && item.organizationId).map(item => item.organizationId);
+  const linksOf = (id, owner) => (byId.get(id)?.links ?? []).map(link => ({url: link.url, owner: `${owner} ${byId.get(id).name}`}));
+  return [
+    ...(developer?.links ?? []).map(link => ({url: link.url, owner: `розробника ${developer.name}`})),
+    ...[...new Set(members)].flatMap(id => linksOf(id, "учасника")),
+    ...[...new Set(studios)].flatMap(id => linksOf(id, "студії")),
+  ].filter(link => URL.parse(link.url));
 }

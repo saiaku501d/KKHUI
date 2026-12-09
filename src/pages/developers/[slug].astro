@@ -10,6 +10,8 @@ import DeveloperAvatar from '../../components/DeveloperAvatar.astro';
 import DeveloperCard from '../../components/DeveloperCard.astro';
 import GameCard from '../../components/GameCard.astro';
 import PageSidebar from '../../components/PageSidebar.astro';
+import GameMaterials from '../../components/GameMaterials.astro';
+import GameResources from '../../components/GameResources.astro';
 import PageToolbar from '../../components/PageToolbar.astro';
 import EditHistory from '../../components/EditHistory.astro';
 import { historyRows } from '../../lib/edit-history';
@@ -182,6 +184,7 @@ const country = developer.country?.trim() || 'Не встановлено';
           </section>
         )}
 
+        <GameMaterials developerId={developer.id} />
         <WarningStatements mode="details" rating={rating} />
       </div>
 
@@ -189,7 +192,9 @@ const country = developer.country?.trim() || 'Не встановлено';
         facts={[{ label: 'Тип', value: typeLabel }, { label: 'Країна', value: country }]}
         links={visibleLinks}
         linksTitle="Ресурси розробника"
-      />
+      >
+        <GameResources slot="after" developerId={developer.id} />
+      </PageSidebar>
     </div>
   </main>
 </BaseLayout>

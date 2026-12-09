@@ -506,8 +506,8 @@ if (editHistory) checkUnique(editHistory, "id", "edit history");
     }
 }
 
-// Materials about games by other people (local panel, «Матеріали про гру»): the panel's schema, a known game,
-// one material per address for a game.
+// Materials about games and developers (local panel «Матеріали»): the panel's schema, a known game or developer,
+// one material per address for each.
 {
     const file = "src/data/game-materials.json";
     try {
@@ -517,9 +517,12 @@ if (editHistory) checkUnique(editHistory, "id", "edit history");
             checkUnique(parsed.data, "id", "game materials");
             const seen = new Set();
             for (const item of parsed.data) {
-                if (games && !games.some(game => game.id === item.gameId)) report(`${file}: гру ${item.gameId} не знайдено`);
-                const key = `${item.gameId} ${item.url}`;
-                if (seen.has(key)) report(`${file}: матеріал ${item.url} повторюється для гри ${item.gameId}`);
+                if (item.gameId && games && !games.some(game => game.id === item.gameId)) report(`${file}: гру ${item.gameId} не знайдено`);
+                if (item.developerId && developers && !developers.some(developer => developer.id === item.developerId))
+                    report(`${file}: розробника ${item.developerId} не знайдено`);
+                const subject = item.gameId ? `гри ${item.gameId}` : `розробника ${item.developerId}`;
+                const key = `${subject} ${item.url}`;
+                if (seen.has(key)) report(`${file}: матеріал ${item.url} повторюється для ${subject}`);
                 seen.add(key);
             }
         }

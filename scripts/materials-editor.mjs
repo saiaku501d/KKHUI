@@ -7,7 +7,7 @@ import {fileURLToPath} from "node:url";
 import {detectLanguage} from "./language-detect.js";
 import {
   canonicalMaterialUrl, materialKinds, materialLanguages, materialNoteLimit, materialSchema, materialsPath, materialsSchema,
-  guessKind, materialTypes, materialUrlIssue, officialLinks, officialMatch, readMaterial, resourceTypes, siteFromUrl, typesOfKind, youTubeId,
+  developerOfficialLinks, guessKind, materialTypes, materialUrlIssue, officialLinks, officialMatch, readMaterial, resourceTypes, siteFromUrl, typesOfKind, youTubeId,
   youTubeThumbnail,
 } from "./game-materials.mjs";
 
@@ -42,41 +42,49 @@ small{color:#afbdd0}label.check{display:flex;align-items:center;gap:8px;margin-t
 `;
 
 const gameName = game => game.title || game.originalTitle || game.id;
+/** A material is about a game or a developer: «game:<id>» or «developer:<id>» in the form and the address. */
+const subjectOf = item => item?.developerId ? `developer:${item.developerId}` : item?.gameId ? `game:${item.gameId}` : "";
+function subjectNames(games, developers) {
+  return new Map([...games.map(game => [`game:${game.id}`, `гра ${gameName(game)}`]),
+    ...developers.map(developer => [`developer:${developer.id}`, `розробник ${developer.name}`])]);
+}
 const options = (entries, selected) => entries.map(([value, label]) =>
   `<option value="${esc(value)}"${value === selected ? " selected" : ""}>${esc(label)}</option>`).join("");
 
 /** The page; `draft` is a material read by «Підтягнути» or opened for a change, ready to be checked and saved. */
-export async function renderMaterialsEditor(csrfToken, {notice = "", gameId = "", draft = null, error = "", editId = ""} = {}) {
-  const {games, materials} = await loadState();
+export async function renderMaterialsEditor(csrfToken, {notice = "", subject = "", gameId = "", draft = null, error = "", editId = ""} = {}) {
+  const {games, developers, materials} = await loadState();
   if (!draft && editId) {
     const item = materials.find(entry => entry.id === editId);
     if (item) draft = item;
   }
-  const names = new Map(games.map(game => [game.id, gameName(game)]));
-  const selectedGame = draft?.gameId ?? gameId;
-  const shown = materials.filter(item => !selectedGame || item.gameId === selectedGame)
+  const names = subjectNames(games, developers);
+  const selected = subjectOf(draft) || subject || (gameId ? `game:${gameId}` : "");
+  const shown = materials.filter(item => !selected || subjectOf(item) === selected)
     .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "") || b.addedAt.localeCompare(a.addedAt));
   const token = `<input type="hidden" name="token" value="${esc(csrfToken)}">`;
-  const gameChoices = [["", "— Обери гру —"], ...games.map(game => [game.id, gameName(game)])];
+  const choices = `<option value="">— Обери гру чи розробника —</option>
+    <optgroup label="Ігри">${options(games.map(game => [`game:${game.id}`, gameName(game)]), selected)}</optgroup>
+    <optgroup label="Розробники">${options([...developers].sort((a, b) => a.name.localeCompare(b.name, "uk")).map(developer => [`developer:${developer.id}`, developer.name]), selected)}</optgroup>`;
   return `<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Матеріали про гру · Локальна панель</title><style>${styles}</style></head><body>
-  <header><h1>Матеріали про гру</h1><nav><a href="/">Черга</a><a href="/game-editor">Ігри</a><a href="/news-editor">Новини</a><a href="/materials-editor">Матеріали</a></nav></header>
+  <title>Матеріали · Локальна панель</title><style>${styles}</style></head><body>
+  <header><h1>Матеріали про ігри й розробників</h1><nav><a href="/">Черга</a><a href="/game-editor">Ігри</a><a href="/news-editor">Новини</a><a href="/materials-editor">Матеріали</a></nav></header>
   <main>
   ${notice ? `<div class="notice">${esc({saved: "Матеріал збережено.", deleted: "Матеріал видалено."}[notice] ?? notice)}</div>` : ""}
   ${error ? `<div class="error">${esc(error)}</div>` : ""}
-  <p class="note">Огляди, відео, інтерв'ю й інші матеріали про гру від сторонніх авторів, а також неофіційні ресурси: фанатські вікі, спільноти, теми з фанартами (вид «Ресурс»). Не додаються: російськомовні матеріали й російські ресурси, файлообмінники, теми із завантаженнями (тема на F95 — лише без завантажень, наприклад фанарт), зламані версії. Ресурс розробника — це посилання гри, а не ресурс тут. Назва, автор і дата підтягуються зі сторінки, якщо сайт їх віддає; перевір їх і обери тип.</p>
+  <p class="note">Огляди, відео, інтерв'ю й інші матеріали про гру чи розробника від сторонніх авторів, а також неофіційні ресурси: фанатські вікі, спільноти, теми з фанартами (вид «Ресурс»). Не додаються: російськомовні матеріали й російські ресурси, файлообмінники, теми із завантаженнями (тема на F95 — лише без завантажень, наприклад фанарт), зламані версії. Ресурс самого розробника — це посилання гри чи розробника, а не ресурс тут. Назва, автор і дата підтягуються зі сторінки, якщо сайт їх віддає; перевір їх і обери тип.</p>
   <section class="card"><h2>1. Посилання</h2>
     <form method="post" action="/materials-editor/fetch">${token}
-      <label>Гра</label><select name="gameId" required>${options(gameChoices, selectedGame)}</select>
+      <label>Про кого</label><select name="subject" required>${choices}</select>
       <label>Адреса відео чи статті</label><input name="url" type="url" required placeholder="https://www.youtube.com/watch?v=… або https://сайт/стаття" value="${esc(draft && !draft.id ? draft.url : "")}">
       <button type="submit">Підтягнути</button>
     </form>
   </section>
   ${draft ? `<section class="card"><h2>2. ${draft.id ? "Зміна матеріалу" : "Матеріал"}</h2>
     <form method="post" action="/materials-editor/save">${token}
-      <input type="hidden" name="id" value="${esc(draft.id ?? "")}"><input type="hidden" name="gameId" value="${esc(draft.gameId)}">
+      <input type="hidden" name="id" value="${esc(draft.id ?? "")}"><input type="hidden" name="subject" value="${esc(subjectOf(draft))}">
       <input type="hidden" name="url" value="${esc(draft.url)}"><input type="hidden" name="thumbnail" value="${esc(draft.thumbnail ?? "")}">
-      <p><small>${esc(names.get(draft.gameId) ?? draft.gameId)} · <a href="${esc(draft.url)}" target="_blank" rel="noopener noreferrer">${esc(draft.url)}</a></small></p>
+      <p><small>${esc(names.get(subjectOf(draft)) ?? subjectOf(draft))} · <a href="${esc(draft.url)}" target="_blank" rel="noopener noreferrer">${esc(draft.url)}</a></small></p>
       ${draft.thumbnail ? `<img class="preview" src="${esc(draft.thumbnail)}" alt="" referrerpolicy="no-referrer">` : ""}
       <label>Назва</label><input name="title" maxlength="300" required value="${esc(draft.title ?? "")}">
       <div class="row">
@@ -96,20 +104,25 @@ export async function renderMaterialsEditor(csrfToken, {notice = "", gameId = ""
       <textarea name="note" maxlength="${materialNoteLimit}" placeholder="Коротко: про що матеріал або цитата з нього">${esc(draft.note ?? "")}</textarea>
       <button type="submit">${draft.id ? "Зберегти зміни" : "Зберегти матеріал"}</button>
     </form></section>` : ""}
-  <section class="card"><h2>Збережені матеріали${selectedGame ? ` гри ${esc(names.get(selectedGame) ?? selectedGame)}` : ""} (${shown.length})</h2>
+  <section class="card"><h2>Збережені матеріали${selected ? `: ${esc(names.get(selected) ?? selected)}` : ""} (${shown.length})</h2>
     <ul class="list">${shown.map(item => `<li><div><strong>${esc(item.title)}</strong><br>
-      <small>${item.official ? "Від розробника · " : ""}${esc(materialKinds[item.kind])} · ${esc(typesOfKind(item.kind)[item.type])} · ${esc(item.site)}${item.date ? ` · ${esc(item.date)}` : ""} · ${esc(names.get(item.gameId) ?? item.gameId)} · <a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">відкрити</a></small></div>
+      <small>${item.official ? "Від розробника · " : ""}${esc(materialKinds[item.kind])} · ${esc(typesOfKind(item.kind)[item.type])} · ${esc(item.site)}${item.date ? ` · ${esc(item.date)}` : ""} · ${esc(names.get(subjectOf(item)) ?? subjectOf(item))} · <a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">відкрити</a></small></div>
       <div class="actions"><a class="button small" href="/materials-editor?${new URLSearchParams({edit: item.id})}">Змінити</a>
       <form method="post" action="/materials-editor/save">${token}<input type="hidden" name="delete" value="${esc(item.id)}"><button class="delete small" type="submit">Видалити</button></form></div></li>`).join("") || "<li>Матеріалів ще немає.</li>"}</ul>
   </section></main></body></html>`;
 }
 
-function checkAddress(form, games, kind = guessKind(form.get("url"))) {
-  const game = games.find(item => item.id === form.get("gameId"));
-  if (!game) throw problem("Обери гру.");
+/** The game or developer the form is about (field «subject»; «gameId» is read too), its official links and its key. */
+function checkAddress(form, {games, developers, participation}, kind = guessKind(form.get("url"))) {
+  const subject = String(form.get("subject") ?? "") || (form.get("gameId") ? `game:${form.get("gameId")}` : "");
+  const [type, id] = [subject.slice(0, subject.indexOf(":")), subject.slice(subject.indexOf(":") + 1)];
+  const game = type === "game" ? games.find(item => item.id === id) : null;
+  const developer = type === "developer" ? developers.find(item => item.id === id) : null;
+  if (!game && !developer) throw problem("Обери гру чи розробника.");
   const issue = materialUrlIssue(form.get("url"), kind);
   if (issue) throw problem(issue);
-  return {game, url: canonicalMaterialUrl(form.get("url"))};
+  return {subject, key: game ? {gameId: game.id} : {developerId: developer.id}, url: canonicalMaterialUrl(form.get("url")),
+    links: game ? officialLinks(game, developers, participation) : developerOfficialLinks(developer, developers, participation)};
 }
 
 const languageOf = text => {
@@ -119,9 +132,9 @@ const languageOf = text => {
 
 /** «Підтягнути»: what the page tells about the material; when it tells nothing, the editor fills the fields. */
 export async function fetchMaterialDraft(form, fetcher = fetch) {
-  const {games, developers, participation, materials} = await loadState();
-  const {game, url} = checkAddress(form, games);
-  if (materials.some(item => item.gameId === game.id && item.url === url)) throw problem("Цей матеріал уже збережено для цієї гри.");
+  const state = await loadState();
+  const {subject, key, url, links} = checkAddress(form, state);
+  if (state.materials.some(item => subjectOf(item) === subject && item.url === url)) throw problem("Цей матеріал уже збережено тут.");
   let read = {kind: guessKind(url), site: youTubeId(url) ? "YouTube" : siteFromUrl(url),
     ...(youTubeId(url) ? {thumbnail: youTubeThumbnail(youTubeId(url))} : {})};
   let error = "";
@@ -130,12 +143,12 @@ export async function fetchMaterialDraft(form, fetcher = fetch) {
   const language = languageOf(read.title);
   if (language === "ru") error = [error, "Схоже, матеріал російською: такі не додаються."].filter(Boolean).join("\n");
   // A hint only: the address or the video's channel is within an official link of the game or its people.
-  const match = officialMatch({url, authorUrl: read.authorUrl}, officialLinks(game, developers, participation));
+  const match = officialMatch({url, authorUrl: read.authorUrl}, links);
   const {authorUrl, ...fields} = read;
   // An unofficial resource is never the developers' own: a match means it belongs among the game's links instead.
   if (match && read.kind === "resource")
-    error = [error, `Адреса збігається з посиланням ${match.owner} (${match.link}): ресурс розробника додавай у посилання гри, а не сюди.`].filter(Boolean).join("\n");
-  return {draft: {gameId: game.id, url, ...fields, ...(fields.kind === "resource" ? {type: "wiki"} : {}), language: language === "ru" ? "other" : language,
+    error = [error, `Адреса збігається з посиланням ${match.owner} (${match.link}): ресурс самого розробника додавай у посилання гри чи розробника, а не сюди.`].filter(Boolean).join("\n");
+  return {draft: {...key, url, ...fields, ...(fields.kind === "resource" ? {type: "wiki"} : {}), language: language === "ru" ? "other" : language,
     ...(match && read.kind !== "resource" ? {official: true, officialMatch: match} : {})}, error};
 }
 
@@ -152,23 +165,24 @@ const field = (form, name) => String(form.get(name) ?? "").replace(/\r\n?/g, "\n
 
 /** Saves a new material or a change of a saved one (field «id»), or deletes one (field «delete»). */
 export async function saveMaterial(form) {
-  const {games, materials} = await loadState();
+  const state = await loadState();
+  const {materials} = state;
   if (form.get("delete")) {
     const next = materials.filter(item => item.id !== form.get("delete"));
     if (next.length === materials.length) throw problem("Матеріал не знайдено.", 404);
     await writeMaterials(next);
     return {notice: "deleted"};
   }
-  const {game, url} = checkAddress(form, games, field(form, "kind"));
+  const {subject, key, url} = checkAddress(form, state, field(form, "kind"));
   const id = field(form, "id");
   const current = id ? materials.find(item => item.id === id) : null;
   if (id && !current) throw problem("Матеріал не знайдено: можливо, його видалено в іншій вкладці.", 404);
-  if (materials.some(item => item.id !== id && item.gameId === game.id && item.url === url)) throw problem("Цей матеріал уже збережено для цієї гри.");
+  if (materials.some(item => item.id !== id && subjectOf(item) === subject && item.url === url)) throw problem("Цей матеріал уже збережено тут.");
   const title = field(form, "title");
   if (languageOf(`${title} ${field(form, "note")}`) === "ru") throw problem("Російськомовні матеріали не додаються.");
   const optional = name => field(form, name) || undefined;
   const item = {
-    id: current?.id ?? `material-${randomUUID()}`, gameId: game.id, kind: field(form, "kind"), type: field(form, "type"), url, title,
+    id: current?.id ?? `material-${randomUUID()}`, ...key, kind: field(form, "kind"), type: field(form, "type"), url, title,
     site: field(form, "site"), author: optional("author"), date: optional("date"), language: field(form, "language"),
     note: optional("note"), thumbnail: youTubeId(url) ? youTubeThumbnail(youTubeId(url)) : undefined,
     official: form.getAll("official").includes("1") ? true : undefined,
@@ -178,5 +192,5 @@ export async function saveMaterial(form) {
   const parsed = materialSchema.safeParse(item);
   if (!parsed.success) throw problem(parsed.error.issues.map(issue => `${issue.path.join(".")}: ${issue.message}`).join("\n"));
   await writeMaterials(current ? materials.map(entry => entry.id === id ? item : entry) : [...materials, item]);
-  return {notice: "saved", gameId: game.id};
+  return {notice: "saved", subject};
 }

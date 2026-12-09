@@ -1,21 +1,22 @@
 ---
-import { materialTypes, materialsOfGame, materialsShown, siteTone } from '../lib/game-materials';
+import { materialTypes, materialsOf, materialsShown, siteTone } from '../lib/game-materials';
 
 /**
  * «Матеріали про гру»: reviews, videos and the like by other people (the developers' own ones marked). Videos as a showcase (YouTube's preview, a click opens the video
  * there), articles as a list. One «Показати всі» opens the rest of both; it works without JavaScript.
  */
-interface Props { gameId: string }
-const { gameId } = Astro.props;
-const { videos, articles } = materialsOfGame(gameId);
+interface Props { gameId?: string; developerId?: string }
+const { gameId, developerId } = Astro.props;
+const { videos, articles } = materialsOf({ gameId, developerId });
+const heading = developerId ? 'Матеріали про розробника' : 'Матеріали про гру';
 const total = videos.length + articles.length;
 const hidden = Math.max(0, videos.length - materialsShown) + Math.max(0, articles.length - materialsShown);
 const flags = { uk: { country: 'ua', name: 'Українською' }, en: { country: 'gb', name: 'Англійською' } } as const;
-const toggleId = `materials-more-${gameId}`;
+const toggleId = `materials-more-${developerId ?? gameId}`;
 ---
 {total > 0 && (
   <section class="game-materials" id="game-materials" aria-labelledby="game-materials-title">
-    <h2 id="game-materials-title">Матеріали про гру <span class="count">({total})</span></h2>
+    <h2 id="game-materials-title">{heading} <span class="count">({total})</span></h2>
     {hidden > 0 && <input class="more-toggle" id={toggleId} type="checkbox" aria-label={`Показати всі матеріали (${total})`} />}
 
     {videos.length > 0 && (
