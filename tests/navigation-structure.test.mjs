@@ -85,6 +85,9 @@ test('«Про каталог»: окрема сторінка з посилан
   for (const heading of ['Звідки відомості', 'Посилання', 'Вміст ігор', 'Застереження', "Зв'язок"])
     assert.ok(about.includes(`<h2>${heading}</h2>`), heading);
   assert.match(about, /За зміст сторонніх матеріалів каталог не відповідає/);
+  // A general rule for forums, without naming sites.
+  assert.match(about, /Посилання на форуми й спільноти ведуть лише на профілі та дописи самих розробників або на теми без завантажень\./);
+  assert.doesNotMatch(about, /піратськ|f95/i);
   assert.match(about, /href="\/warnings\/"/);
   assert.match(about, /href="\/rights-holders\/"/);
   // The content levels come from the same texts as the badge hints.
