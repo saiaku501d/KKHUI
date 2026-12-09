@@ -8453,5 +8453,92 @@
         }
       }
     ]
+  },
+  {
+    "id": "history-93daedce-465e-4ee6-b95f-6d56353c2a70",
+    "proposalId": "catalog:1acec9c3-ac6e-4800-af98-ec21417b6308",
+    "subject": {
+      "kind": "game",
+      "id": "game-ambers-breeding-quest-89fb125954721ad7"
+    },
+    "appliedAt": "2026-12-09T11:25:06.611Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "covers",
+        "before": {
+          "itch": "https://img.itch.zone/aW1nLzc2MTQzMzgucG5n/original/dDOH2i.png"
+        },
+        "after": {
+          "itch": "https://img.itch.zone/aW1nLzc2MTQzMzgucG5n/original/dDOH2i.png",
+          "frames": {
+            "itch": {
+              "x": 1,
+              "y": 50,
+              "zoom": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-bec53607-d05f-4c48-8272-3d81369e0c1c",
+    "proposalId": "catalog:6a716d89-3ee9-451e-820f-85d2f5d449c2",
+    "subject": {
+      "kind": "game",
+      "id": "game-new-life-with-aunt-5ebc4be95dd35fa3"
+    },
+    "appliedAt": "2026-12-09T11:30:52.118Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "covers",
+        "before": {
+          "local": "/covers/New Life with Aunt.jpg"
+        },
+        "after": {
+          "local": "/covers/New Life with Aunt.jpg",
+          "frames": {
+            "local": {
+              "x": 60.4,
+              "y": 0,
+              "zoom": 1.15
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-26a904cd-2ceb-4a90-9140-ecb6c4424265",
+    "proposalId": "catalog:ee9a4c9e-4ca7-48c0-a9cf-bdae9b04fb1d",
+    "subject": {
+      "kind": "game",
+      "id": "game-the-dungeons-of-nul-92bcca42cc0902e6"
+    },
+    "appliedAt": "2026-12-09T12:46:49.861Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "covers",
+        "before": {
+          "local": "/covers/The Dungeons of N’ul.jpg"
+        },
+        "after": {
+          "local": "/covers/The Dungeons of N’ul.jpg",
+          "frames": {
+            "local": {
+              "x": 50.5,
+              "y": 43.9,
+              "zoom": 1.85
+            }
+          }
+        }
+      }
+    ]
   }
 ]

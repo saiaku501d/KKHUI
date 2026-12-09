@@ -346,7 +346,14 @@
     "year": null,
     "genres": [],
     "covers": {
-      "itch": "https://img.itch.zone/aW1nLzc2MTQzMzgucG5n/original/dDOH2i.png"
+      "itch": "https://img.itch.zone/aW1nLzc2MTQzMzgucG5n/original/dDOH2i.png",
+      "frames": {
+        "itch": {
+          "x": 1,
+          "y": 50,
+          "zoom": 1
+        }
+      }
     },
     "localization": {
       "uk": "unavailable",
@@ -371,7 +378,7 @@
     ],
     "createdAt": "2026-11-21",
     "engine": "Unity",
-    "updatedAt": "2026-12-08",
+    "updatedAt": "2026-12-09",
     "sourceDescriptions": [
       {
         "linkId": "link-eb0291a0-2a49-4983-96ad-83f6d626cc30",
@@ -885,7 +892,14 @@
     "year": null,
     "genres": [],
     "covers": {
-      "local": "/covers/The Dungeons of N’ul.jpg"
+      "local": "/covers/The Dungeons of N’ul.jpg",
+      "frames": {
+        "local": {
+          "x": 50.5,
+          "y": 43.9,
+          "zoom": 1.85
+        }
+      }
     },
     "localization": {
       "uk": "unavailable",
@@ -898,7 +912,7 @@
     },
     "links": [],
     "createdAt": "2026-11-21",
-    "updatedAt": "2026-11-22",
+    "updatedAt": "2026-12-09",
     "engine": "Unreal Engine",
     "dates": {
       "lastActivity": {
@@ -3235,7 +3249,14 @@
     },
     "genres": [],
     "covers": {
-      "local": "/covers/New Life with Aunt.jpg"
+      "local": "/covers/New Life with Aunt.jpg",
+      "frames": {
+        "local": {
+          "x": 60.4,
+          "y": 0,
+          "zoom": 1.15
+        }
+      }
     },
     "localization": {
       "uk": "unavailable",
@@ -3259,7 +3280,7 @@
       }
     ],
     "createdAt": "2026-11-24",
-    "updatedAt": "2026-12-07",
+    "updatedAt": "2026-12-09",
     "sourceDescriptions": [
       {
         "linkId": "link-7aa591a3-0e82-4919-993e-47f9a120747f",
