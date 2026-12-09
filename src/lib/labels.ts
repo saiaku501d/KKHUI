@@ -49,3 +49,14 @@ export const adultContentLabels: Record<string, string> = {
 };
 /** adultContent.unconfirmed: the sources do not say clearly how explicit the game is. */
 export const adultUnconfirmedLabel = 'Не підтверджено';
+
+/**
+ * How a game is classed (docs/decisions.md): first by what it shows, as age ratings and Steam's content survey do
+ * («Adult Only Sexual Content» vs «Some / Frequent Nudity or Sexual Content»), then by how central it is.
+ * Short texts for the badge's hint, the catalog filter and the editor.
+ */
+export const adultContentDescriptions: Record<string, string> = {
+  explicit: 'Відверто показує статеві акти; сексуальні сцени — суть гри: до них ведуть сюжет, прогрес чи нагороди.',
+  erotic: 'Оголеність, сексуальні теми й натяки або завуальовані сцени (кадр, затемнення, цензура); гра зосереджена на іншому — сюжеті чи ґеймплеї.',
+};
+export const adultUnconfirmedDescription = 'Джерела (часто описи в крамницях) не кажуть однозначно, наскільки відвертий вміст гри: позначку може бути змінено.';

@@ -2,7 +2,7 @@
 import games from '../data/games.json';
 import developers from '../data/developers.json';
 import GameCard from './GameCard.astro';
-import { adultContentLabels, releaseLabels } from '../lib/labels';
+import { adultContentDescriptions, adultContentLabels, releaseLabels } from '../lib/labels';
 import { getAvailableTagDefinitions, getGameTagIds, getGameDisplayTags } from '../lib/catalog-tags';
 import { catalogWarnings } from '../lib/catalog-warnings';
 import { getUkrainianLocalization } from '../lib/warning-scores';
@@ -171,7 +171,7 @@ const displayCards = catalogGames.map(game => {
       <details open>
         <summary>Вміст <span>{adultLevels.length}</span></summary>
         <fieldset data-filter-group="adult"><legend class="sr-only">Вміст для дорослих</legend>
-          {adultLevels.map(level => <label class="option"><input type="checkbox" name="adult" value={level}/><span>{adultContentLabels[level]}</span></label>)}
+          {adultLevels.map(level => <label class="option" title={adultContentDescriptions[level]}><input type="checkbox" name="adult" value={level}/><span>{adultContentLabels[level]}</span></label>)}
         </fieldset>
       </details>
       {allAdultChecks.length > 1 && <details>

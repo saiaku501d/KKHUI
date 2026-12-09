@@ -1,7 +1,7 @@
 ---
 import type { GameDates, DateSlot } from '../lib/game-dates';
 import { dateKindLabels } from '../lib/game-dates';
-import { adultContentLabels, adultUnconfirmedLabel, availabilityLabels } from '../lib/labels';
+import { adultContentDescriptions, adultContentLabels, adultUnconfirmedDescription, adultUnconfirmedLabel, availabilityLabels } from '../lib/labels';
 
 interface Props {
   dates?: GameDates | null;
@@ -36,10 +36,10 @@ const showLegacyYear = !dates?.releaseMilestone && releaseStatus === 'released' 
     <div class="info-group">
       <span class="info-label">Вміст</span>
       <div class="info-value">
-        <span class="content-badge" data-level={adultContent.level}>{adultContentLabels[adultContent.level] ?? adultContent.level}</span>
-        {adultContent.unconfirmed && <span class="content-badge" data-unconfirmed>{adultUnconfirmedLabel}</span>}
+        <span class="content-badge" data-level={adultContent.level} title={adultContentDescriptions[adultContent.level]}>{adultContentLabels[adultContent.level] ?? adultContent.level}</span>
+        {adultContent.unconfirmed && <span class="content-badge" data-unconfirmed title={adultUnconfirmedDescription}>{adultUnconfirmedLabel}</span>}
       </div>
-      {adultContent.unconfirmed && <small>Джерела не кажуть однозначно, наскільки відвертий вміст гри: позначку може бути змінено.</small>}
+      {adultContent.unconfirmed && <small>{adultUnconfirmedDescription}</small>}
     </div>
   )}
 

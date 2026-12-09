@@ -1,3 +1,4 @@
+import { adultContentDescriptions, adultContentLabels } from "../src/lib/labels.ts";
 import { renderGameDateFields, readGameDatesFromForm, resolveReleaseYear } from "./game-dates.mjs";
 import { readFile } from "node:fs/promises";
 import { submitCatalogEdit } from "./catalog-edits.mjs";
@@ -33,9 +34,11 @@ const availabilityLabels = {
 };
 const availabilityValue = value => Object.hasOwn(availabilityLabels, value) ? value : "not_collected";
 // Відверта чи еротична гра; «Не підтверджено» — джерела не кажуть цього однозначно.
-const adultLevelLabels = { explicit: "Відверта", erotic: "Еротична" };
+const adultLevelLabels = adultContentLabels;
 const adultContentFields = (adult = { level: "explicit" }) => `
         <div class="field"><label for="adultLevel">Вміст</label><select id="adultLevel" name="adultLevel">${options(adultLevelLabels, adult.level)}</select>
+          <small>${Object.entries(adultContentDescriptions).map(([level, text]) => `«${esc(adultContentLabels[level])}» — ${esc(text)}`).join("<br>")}
+            Спершу дивись на те, що гра показує (у Steam — «Adult Only Sexual Content» чи «Nudity or Sexual Content»), потім — наскільки це в центрі гри.</small>
           <label class="check-label"><input type="checkbox" name="adultUnconfirmed" value="1"${adult.unconfirmed ? " checked" : ""}> Не підтверджено: джерела не кажуть однозначно</label></div>`;
 function readAdultContent(form) {
   const level = exactlyOne(form, "adultLevel");

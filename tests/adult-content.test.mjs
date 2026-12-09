@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { formatHistoryValue } from '../src/lib/edit-history.ts';
-import { adultContentLabels } from '../src/lib/labels.ts';
+import { adultContentDescriptions, adultContentLabels } from '../src/lib/labels.ts';
 
 const file = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
@@ -13,6 +13,7 @@ test('кожна гра має вміст: відверта або еротич�
   const games = JSON.parse(file('src/data/games.json'));
   assert.ok(games.every(game => ['explicit', 'erotic'].includes(game.adultContent?.level)));
   assert.deepEqual(adultContentLabels, { explicit: 'Відверта', erotic: 'Еротична' });
+  assert.deepEqual(Object.keys(adultContentDescriptions), Object.keys(adultContentLabels), 'пояснення для кожного рівня');
 
   const dir = mkdtempSync(join(tmpdir(), 'adult-content-'));
   try {
@@ -31,8 +32,10 @@ test('кожна гра має вміст: відверта або еротич�
 test('сторінка гри показує вміст і «Не підтверджено» з поясненням', () => {
   const sidebar = file('src/components/GameInfoSidebar.astro');
   assert.match(sidebar, /<span class="info-label">Вміст<\/span>/);
-  assert.match(sidebar, /adultContent\.unconfirmed && <span class="content-badge" data-unconfirmed>\{adultUnconfirmedLabel\}/);
-  assert.match(sidebar, /Джерела не кажуть однозначно/);
+  assert.match(sidebar, /adultContent\.unconfirmed && <small>\{adultUnconfirmedDescription\}<\/small>/);
+  // A short explanation of each level and of «Не підтверджено» shows on hover.
+  assert.match(sidebar, /data-level=\{adultContent\.level\} title=\{adultContentDescriptions\[adultContent\.level\]\}/);
+  assert.match(sidebar, /data-unconfirmed title=\{adultUnconfirmedDescription\}/);
   assert.match(file('src/pages/games/[slug].astro'), /adultContent=\{\(game as any\)\.adultContent\}/);
 });
 
@@ -43,12 +46,15 @@ test('каталог: фільтри «Вміст» і «Підтверджен�
   assert.match(catalog, /data-adult-check=\{card\.adultCheck\}/);
   assert.match(catalog, /data-filter-group="adult"/);
   assert.match(catalog, /data-filter-group="adultCheck"/);
+  assert.match(catalog, /<label class="option" title=\{adultContentDescriptions\[level\]\}>/);
 });
 
 test('редактор і історія змін', () => {
   const editor = file('scripts/game-editor.mjs');
   assert.equal(editor.match(/\$\{adultContentFields\(/g).length, 2, 'у формі гри й у формі нової гри');
   assert.match(editor, /name="adultUnconfirmed" value="1"/);
+  // The editor shows the same criteria as the site, from one place.
+  assert.match(editor, /import \{ adultContentDescriptions, adultContentLabels \} from "\.\.\/src\/lib\/labels\.ts";/);
   const context = { developers: new Map(), links: [] };
   assert.equal(formatHistoryValue('adultContent', { level: 'erotic', unconfirmed: true }, context), 'Еротична (не підтверджено)');
   assert.equal(formatHistoryValue('adultContent', { level: 'explicit' }, context), 'Відверта');
