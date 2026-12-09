@@ -9,6 +9,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import GameCover from '../../components/GameCover.astro';
 import DeveloperCard from '../../components/DeveloperCard.astro';
 import GameContributorCards from '../../components/GameContributorCards.astro';
+import GameNews from '../../components/GameNews.astro';
 import WarningStatements from '../../components/WarningStatements.astro';
 import EvidenceList from '../../components/EvidenceList.astro';
 import GameInfoSidebar from '../../components/GameInfoSidebar.astro';
@@ -20,6 +21,8 @@ import { localReviewQueue } from '../../lib/local-review-queue.mjs';
 import { releaseLabels } from '../../lib/labels';
 import { getGameTitles } from '../../lib/game-titles';
 import { getEngineBadge } from '../../lib/game-engines';
+import { developerPlatformsForGames, platformKey, platformName } from '../../lib/platforms';
+import { engineStyle, statusStyle } from '../../lib/badge-colors';
 import type { GameDates } from '../../lib/game-dates';
 import { catalogWarnings } from '../../lib/catalog-warnings';
 import { getUkrainianLocalization, severityLabels } from '../../lib/warning-scores';
@@ -62,6 +65,12 @@ const gameDevelopers = (game.developerIds as string[]).map(id => ({
   id,
   developer: developersById.get(id),
 }));
+// Developer pages on platforms where games are usually offered (Patreon and the like), for a game without its own
+// page there; the developer's name tells them apart from the game's links.
+const ownPlatforms = new Set(game.links.map(link => platformKey(link.platform)));
+const developerLinks = gameDevelopers.flatMap(item => (item.developer?.links ?? [])
+  .filter(link => link.public !== false && developerPlatformsForGames.has(platformKey(link.platform)) && !ownPlatforms.has(platformKey(link.platform)))
+  .map(link => ({ ...link, id: `developer-${item.developer!.id}-${link.id}`, label: `${link.label || platformName(link.platform)} · ${item.developer!.name}` })));
 
 // Рік поруч із назвою — лише для повного релізу, а не для анонсу / версії 1.0.
 const fullMilestone = extended.dates?.releaseMilestone;
@@ -80,9 +89,9 @@ const releaseYear = fullMilestone?.kind === 'full_release'
         <header class="hero">
           <div class="poster-column">
             <div class="poster" data-description-anchor>
-              <GameCover title={titles.primary} cover={game.cover} priority />
-              <span class="poster-status">{releaseStatus}</span>
-              {engine && <span class="poster-engine" data-tone={engine.tone} title={`Рушій: ${engine.label}`}>{engine.label}</span>}
+              <GameCover title={titles.primary} covers={game.covers} priority />
+              <span class="poster-status" style={statusStyle(game.releaseStatus)}>{releaseStatus}</span>
+              {engine && <span class="poster-engine" style={engineStyle(engine.tone)} title={`Рушій: ${engine.label}`}>{engine.label}</span>}
               {severity && (
                 <a class="poster-warning" data-severity={severity} href="#statements-details" aria-label={`${severityLabels[severity]}: перейти до подробиць`} title={severityLabels[severity]}>!</a>
               )}
@@ -129,11 +138,12 @@ const releaseYear = fullMilestone?.kind === 'full_release'
         </section>
 
         <GameContributorCards gameId={game.id} />
+        <GameNews game={game as any} steamAppId={game.steam?.appId} />
         <WarningStatements mode="details" rating={rating} />
         <EvidenceList gameId={game.id} />
       </article>
 
-      <PageSidebar links={game.links} linksTitle="Ресурси гри">
+      <PageSidebar links={[...game.links, ...developerLinks]} linksTitle="Ресурси гри">
         <GameInfoSidebar
           slot="before"
           dates={extended.dates}
@@ -156,9 +166,9 @@ const releaseYear = fullMilestone?.kind === 'full_release'
   .poster-column,.intro-column{min-width:0}
   .poster{position:relative;aspect-ratio:2/3;border:1px solid #364052;border-radius:12px;background:#282d39;overflow:hidden;isolation:isolate}
   .poster::after{content:'';position:absolute;inset:0;background:linear-gradient(#08101d85,transparent 24%,transparent 68%,#08101d8c);pointer-events:none}
-  .poster-status,.poster-engine{position:absolute;z-index:1;left:10px;max-width:calc(100% - 55px);color:#f1f5fd;border-radius:6px;padding:6px 9px;font-size:.72rem;font-weight:750;line-height:1.25;background:#263e5c;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+  .poster-status,.poster-engine{position:absolute;z-index:1;left:10px;max-width:calc(100% - 55px);color:var(--badge-fg);border-radius:6px;padding:6px 9px;font-size:.72rem;font-weight:750;line-height:1.25;background:var(--badge-bg);white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
   .poster-status{top:10px}
-  .poster-engine{bottom:10px;background:#5d3978}
+  .poster-engine{bottom:10px}
   .poster-warning{position:absolute;z-index:2;top:10px;right:10px;display:grid;place-items:center;width:32px;height:32px;background:#93611b;border-radius:7px;text-decoration:none;font-weight:900;color:white}
   .poster-warning[data-severity="critical"]{background:#a73e4c}
   .title-row{display:flex;justify-content:space-between;align-items:start;gap:14px;min-width:0}

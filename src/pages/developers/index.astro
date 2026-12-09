@@ -1,13 +1,12 @@
 ---
 import developers from '../../data/developers.json';
 import games from '../../data/games.json';
-import participationJson from '../../data/participation.json';
+import { allInlineRows, participation } from '../../lib/participation';
+import InlineContributors from '../../components/InlineContributors.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DeveloperCard from '../../components/DeveloperCard.astro';
 import { sortCatalogDate } from '../../lib/catalog-updated';
 
-interface Credit { personId: string; gameId: string }
-const participation = participationJson as { credits: Credit[] };
 
 const cards = developers.map(developer => {
   const linked = new Set(
@@ -31,13 +30,20 @@ const cards = developers.map(developer => {
     updated: sortCatalogDate(developer),
   };
 }).sort((a, b) => a.developer.name.localeCompare(b.developer.name, 'uk'));
-const typeCounts = {
-  all: cards.length,
-  person: cards.filter(item => item.type === 'person').length,
-  studio: cards.filter(item => item.type === 'studio').length,
-  team: cards.filter(item => item.type === 'team').length,
-  unknown: cards.filter(item => item.type === 'unknown').length,
-};
+const typeLabels: Record<string, string> = { studio: 'Студії', team: 'Команди', person: 'Окремі розробники', unknown: 'Не визначено' };
+const countryOf = (developer: (typeof developers)[number]) => developer.country?.trim() || 'Не встановлено';
+const count = <T,>(values: T[]) => values.reduce((all, value) => all.set(value, (all.get(value) ?? 0) + 1), new Map<T, number>());
+const typeCounts = count(cards.map(item => item.type));
+const types = Object.keys(typeLabels).filter(type => typeCounts.has(type));
+// People without a page of their own, from all teams: below the developers, filtered by the same search and country.
+const otherPeople = allInlineRows();
+const countryCounts = count([
+  ...cards.map(item => countryOf(item.developer)),
+  ...otherPeople.map(row => row.person.country?.trim() || 'Не встановлено'),
+]);
+const countries = [...countryCounts.keys()].sort((a, b) => a === 'Не встановлено' ? 1 : b === 'Не встановлено' ? -1 : a.localeCompare(b, 'uk'));
+const teamLinks = new Map(developers.map(developer => [developer.id, { slug: developer.slug, name: developer.name }]));
+const gameLinks = new Map(games.map(game => [game.id, { slug: game.slug, title: game.title || game.originalTitle }]));
 ---
 <BaseLayout title="Розробники — Каталог українських ігор">
   <main class="developer-directory">
@@ -45,63 +51,88 @@ const typeCounts = {
       <h1>Розробники <span class="title-count">({cards.length})</span></h1>
     </header>
 
-    <section class="filters" aria-label="Пошук і фільтри розробників">
-      <div class="filter-search">
-        <label for="developer-search">Пошук за назвою або псевдонімом</label>
-        <input id="developer-search" type="search" autocomplete="off" placeholder="Назва, псевдонім або студія…" />
-      </div>
-      <div class="filter-field">
-        <label for="developer-type">Тип</label>
-        <select id="developer-type">
-          <option value="all">Усі ({typeCounts.all})</option>
-          <option value="studio">Студії ({typeCounts.studio})</option>
-          <option value="team">Команди ({typeCounts.team})</option>
-          <option value="person">Окремі розробники ({typeCounts.person})</option>
-          <option value="unknown">Не визначено ({typeCounts.unknown})</option>
-        </select>
-      </div>
-      <div class="filter-field">
-        <label for="developer-sort">Сортування</label>
-        <select id="developer-sort">
-          <option value="name">За назвою</option>
-          <option value="games">За кількістю ігор</option>
-          <option value="updated">За оновленням запису</option>
-        </select>
-      </div>
-    </section>
-    <p class="result-count" id="developer-result-count" aria-live="polite">Показано: {cards.length} із {cards.length}</p>
-    <div class="cards-grid" id="developer-results">
-      {cards.map(({ developer, gameCount, searchText, type, updated }) => (
-        <div
-          class="developer-result"
-          data-developer-card
-          data-search={searchText}
-          data-type={type}
-          data-updated={updated}
-          data-count={gameCount}
-          data-name={developer.name.toLocaleLowerCase('uk-UA')}
-        >
-          <DeveloperCard developer={developer} gameCount={gameCount} />
+    <div class="directory-layout">
+      <div class="directory-main">
+        <section class="toolbar" aria-label="Пошук і сортування розробників">
+          <div class="filter-search">
+            <label for="developer-search">Пошук за назвою або псевдонімом</label>
+            <input id="developer-search" type="search" autocomplete="off" placeholder="Назва, псевдонім або студія…" />
+          </div>
+          <div class="filter-field">
+            <label for="developer-sort">Сортування</label>
+            <select id="developer-sort">
+              <option value="name">За назвою</option>
+              <option value="games">За кількістю ігор</option>
+              <option value="updated">За оновленням запису</option>
+            </select>
+          </div>
+          <button id="developer-mobile-filters" class="mobile-filters" type="button" aria-expanded="false" aria-controls="developer-facets">Фільтри</button>
+        </section>
+        <p class="result-count" id="developer-result-count" aria-live="polite">Показано: {cards.length} із {cards.length}</p>
+        <div class="cards-grid" id="developer-results">
+          {cards.map(({ developer, gameCount, searchText, type, updated }) => (
+            <div
+              class="developer-result"
+              data-developer-card
+              data-search={searchText}
+              data-type={type}
+              data-country={countryOf(developer)}
+              data-updated={updated}
+              data-count={gameCount}
+              data-name={developer.name.toLocaleLowerCase('uk-UA')}
+            >
+              <DeveloperCard developer={developer} gameCount={gameCount} />
+            </div>
+          ))}
         </div>
-      ))}
+        <p class="empty-result" id="developer-empty" hidden>За заданими умовами нічого не знайдено.</p>
+
+        {otherPeople.length > 0 && (
+          <section class="other-people" id="developer-other-people" aria-labelledby="other-people-title">
+            <h2 id="other-people-title">Інші учасники <span class="title-count" id="other-people-count">({otherPeople.length})</span></h2>
+            <InlineContributors rows={otherPeople} teams={teamLinks} games={gameLinks} visible={otherPeople.length} />
+          </section>
+        )}
+      </div>
+
+      <aside id="developer-facets" class="facets" aria-label="Фільтри розробників">
+        <div class="facets-heading"><h2>Фільтри</h2><span>Кілька значень у кожній групі</span></div>
+        <details open>
+          <summary>Тип <span>{types.length}</span></summary>
+          <fieldset data-filter-group="type"><legend class="sr-only">Тип</legend>
+            {types.map(type => <label class="option"><input type="checkbox" name="type" value={type} /><span>{typeLabels[type]} ({typeCounts.get(type)})</span></label>)}
+          </fieldset>
+        </details>
+        <details open>
+          <summary>Країна <span>{countries.length}</span></summary>
+          <fieldset data-filter-group="country"><legend class="sr-only">Країна</legend>
+            {countries.map(country => <label class="option"><input type="checkbox" name="country" value={country} /><span>{country} ({countryCounts.get(country)})</span></label>)}
+          </fieldset>
+        </details>
+      </aside>
     </div>
-    <p class="empty-result" id="developer-empty" hidden>За заданими умовами нічого не знайдено.</p>
   </main>
 </BaseLayout>
 
 <script>
   const searchInput = document.querySelector<HTMLInputElement>('#developer-search');
-  const typeInput = document.querySelector<HTMLSelectElement>('#developer-type');
   const sortInput = document.querySelector<HTMLSelectElement>('#developer-sort');
   const results = document.querySelector<HTMLElement>('#developer-results');
   const resultCount = document.querySelector<HTMLElement>('#developer-result-count');
   const empty = document.querySelector<HTMLElement>('#developer-empty');
-  if (searchInput && typeInput && sortInput && results && resultCount && empty) {
+  const facets = document.querySelector<HTMLElement>('#developer-facets');
+  const mobileFilters = document.querySelector<HTMLButtonElement>('#developer-mobile-filters');
+  if (searchInput && sortInput && results && resultCount && empty && facets) {
     const items = Array.from(results.querySelectorAll<HTMLElement>('[data-developer-card]'));
+    const people = Array.from(document.querySelectorAll<HTMLElement>('#developer-other-people [data-inline-row]'));
+    const peopleBlock = document.querySelector<HTMLElement>('#developer-other-people');
+    const peopleCount = document.querySelector<HTMLElement>('#other-people-count');
     const normalized = (value: string) => value.trim().toLocaleLowerCase('uk-UA');
+    const checked = (name: string) => new Set([...facets.querySelectorAll<HTMLInputElement>(`input[name="${name}"]:checked`)].map(input => input.value));
     const update = () => {
       const query = normalized(searchInput.value);
-      const type = typeInput.value;
+      const types = checked('type');
+      const countries = checked('country');
       const order = sortInput.value;
       const sorted = [...items].sort((a, b) => {
         if (order === 'games') {
@@ -118,35 +149,69 @@ const typeCounts = {
       results.replaceChildren(...sorted);
       let shown = 0;
       for (const item of sorted) {
-        const ok = (type === 'all' || item.dataset.type === type) &&
-          (!query || normalized(item.dataset.search ?? '').includes(query));
+        const ok = (!types.size || types.has(item.dataset.type ?? '')) && (!countries.size || countries.has(item.dataset.country ?? ''))
+          && (!query || normalized(item.dataset.search ?? '').includes(query));
         item.hidden = !ok;
         if (ok) shown++;
       }
       resultCount.textContent = `Показано: ${shown} із ${items.length}`;
-      empty.hidden = shown !== 0;
+      // People without a page are persons: they follow the search and the country, and hide when persons are filtered out.
+      let peopleShown = 0;
+      for (const person of people) {
+        const country = person.dataset.country || 'Не встановлено';
+        const ok = (!types.size || types.has('person')) && (!countries.size || countries.has(country))
+          && (!query || normalized(person.dataset.search ?? '').includes(query));
+        person.hidden = !ok;
+        if (ok) peopleShown++;
+      }
+      if (peopleBlock) peopleBlock.hidden = peopleShown === 0;
+      if (peopleCount) peopleCount.textContent = `(${peopleShown})`;
+      empty.hidden = shown + peopleShown !== 0;
     };
     searchInput.addEventListener('input', update);
-    typeInput.addEventListener('change', update);
     sortInput.addEventListener('change', update);
+    facets.addEventListener('change', update);
+    mobileFilters?.addEventListener('click', () => {
+      const open = facets.classList.toggle('mobile-open');
+      mobileFilters.setAttribute('aria-expanded', String(open));
+    });
   }
 </script>
 
 <style>
   :global(body){margin:0;background:#111318;color:#f1f3f8;font-family:system-ui,sans-serif;}
-  .developer-directory{max-width:1420px;margin:0 auto;padding:16px 24px 40px;min-width:0;}
+  .developer-directory{box-sizing:border-box;max-width:1420px;margin:0 auto;padding:16px 24px 40px;min-width:0;}
   .directory-header{margin-bottom:12px;}
   h1{font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.1;margin:0;}
   .title-count{color:#a8b6cb;font-size:.7em;font-weight:550;white-space:nowrap;}
-  .filters{display:grid;grid-template-columns:minmax(240px,1fr) minmax(170px,210px) minmax(190px,230px);gap:12px;padding:12px;background:#1b2029;border:1px solid #313c4b;border-radius:12px;align-items:end;}
+  /* The same layout as the game catalog: search and sorting above, filters in a side panel. */
+  .directory-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px;align-items:start;}
+  .directory-main{min-width:0;}
+  .toolbar{display:flex;align-items:end;gap:12px;padding:12px;background:#1b2029;border:1px solid #303c4c;border-radius:10px;}
+  .filter-search{flex:1;}.filter-field{width:220px;min-width:145px;}
   .filter-search,.filter-field{display:flex;flex-direction:column;gap:5px;min-width:0;}
   label{font-size:.76rem;font-weight:600;color:#b6c4d8;}
-  input,select{height:38px;width:100%;box-sizing:border-box;border:1px solid #425169;border-radius:7px;padding:0 11px;background:#151b24;color:#f2f5fa;font:inherit;font-size:.85rem;}
+  input[type=search],select{height:38px;width:100%;box-sizing:border-box;border:1px solid #425169;border-radius:7px;padding:0 11px;background:#151b24;color:#f2f5fa;font:inherit;font-size:.85rem;}
   input:focus-visible,select:focus-visible{outline:2px solid #8aaaff;outline-offset:2px;}
+  .mobile-filters{display:none;}
   .result-count{font-size:.78rem;color:#9baac0;margin:12px 0 10px;}
   .cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:10px;}
-  .developer-result{min-width:0;}.developer-result[hidden],.empty-result[hidden]{display:none!important;}
+  .developer-result{min-width:0;}.developer-result[hidden],.empty-result[hidden],.other-people[hidden]{display:none!important;}
   .empty-result{background:#1b2029;border:1px solid #343d4b;border-radius:10px;padding:24px;color:#a4b2c5;}
-  @media(max-width:760px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filter-search{grid-column:1/-1}.developer-directory{padding:14px 14px 32px}}
-  @media(max-width:450px){.filters{grid-template-columns:1fr}.filter-search{grid-column:auto}}
+  .other-people{margin-top:30px;}
+  .other-people h2{font-size:1.2rem;margin:0 0 8px;}
+  .other-people :global([data-inline-row][hidden]){display:none;}
+  .facets{position:sticky;top:calc(var(--header-height) + 12px);max-height:calc(100vh - var(--header-height) - 24px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;min-width:0;padding:14px;background:#1b2029;border:1px solid #303c4c;border-radius:10px;}
+  .facets-heading{margin-bottom:10px;}.facets-heading h2{font-size:1.05rem;margin:0 0 3px;}.facets-heading span{font-size:.69rem;color:#9aaac0;}
+  details{border-top:1px solid #354051;padding:10px 0;}
+  summary{cursor:pointer;display:flex;justify-content:space-between;gap:10px;font-size:.87rem;font-weight:650;}
+  summary span{font-weight:400;color:#9daabe;}
+  fieldset{border:0;padding:9px 0 0;margin:0;display:flex;flex-wrap:wrap;gap:7px;}
+  .option{position:relative;cursor:pointer;}.option input{position:absolute;opacity:0;inset:0;cursor:pointer;}
+  .option span{display:block;border:1px solid #445067;border-radius:7px;padding:6px 9px;background:#242c38;color:#cdd9eb;font-size:.76rem;line-height:1.2;}
+  .option input:checked + span{background:#2b5b77;border-color:#70a5c0;color:white;}
+  .option input:focus-visible + span{outline:2px solid #b4d3ff;outline-offset:3px;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  @media(max-width:1050px){.directory-layout{grid-template-columns:minmax(0,1fr) 235px;gap:15px;}}
+  @media(max-width:760px){.directory-layout{grid-template-columns:minmax(0,1fr);}.facets{display:none;position:static;max-height:none;overflow:visible;}.facets.mobile-open{display:block;}.mobile-filters{display:block;height:38px;border:1px solid #526785;background:#283c56;color:#e9f0fd;border-radius:7px;padding:0 12px;cursor:pointer;}.filter-field{width:160px;}.developer-directory{padding:14px 14px 32px;}}
 </style>

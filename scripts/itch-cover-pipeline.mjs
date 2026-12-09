@@ -8,6 +8,7 @@ import {
   sha256, esc, validItchPageUrl, validItchCoverUrl,
   extractItchCover, itchLinks,
 } from './itch-cover-lib.mjs';
+import { withCoverSource } from './covers-core.mjs';
 
 const run = promisify(execFile);
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -38,7 +39,7 @@ async function writeJson(path, data) {
 }
 const gameTitle = g => String(g.title || g.originalTitle || g.id);
 function recordHash(g) {
-  return sha256(JSON.stringify({id:g.id, cover:g.cover ?? null, itchPages:itchLinks(g)}));
+  return sha256(JSON.stringify({id:g.id, cover:g.covers?.itch ?? null, itchPages:itchLinks(g)}));
 }
 function reportHash(report) {
   // Deliberately ignore generatedAt. Re-scanning identical candidates keeps approvals usable.
@@ -97,7 +98,7 @@ ${e.sourceUrl ? `<p><a href="${esc(e.sourceUrl)}" target="_blank" rel="noopener 
 async function scan() {
   const games = await loadJson(GAMES);
   if (!Array.isArray(games)) fail('games.json повинен бути масивом.');
-  const eligible = games.filter(g=>!g.cover && itchLinks(g).length > 0);
+  const eligible = games.filter(g=>!g.covers?.itch && itchLinks(g).length > 0);
   const entries=[];
   for (let i=0; i<eligible.length; i++) {
     const g=eligible[i];
@@ -195,10 +196,10 @@ async function apply(write,urlMode) {
   for (const e of selected) {
     if (e.status!=='ready' || !validItchCoverUrl(e.sourceUrl) || !validItchPageUrl(e.pageUrl)) fail(`Недійсний кандидат: ${e.gameId}`);
     const game=games.find(g=>g.id===e.gameId);
-    if (!game || game.cover || !itchLinks(game).includes(e.pageUrl) || recordHash(game)!==e.recordFingerprint) {
+    if (!game || game.covers?.itch || !itchLinks(game).includes(e.pageUrl) || recordHash(game)!==e.recordFingerprint) {
       fail(`Гра ${e.gameId} змінилася після сканування. Переглянь її та онови кандидати.`);
     }
-    game.cover=e.sourceUrl;
+    game.covers=withCoverSource(game.covers,'itch',e.sourceUrl);
     game.updatedAt=new Date().toISOString().slice(0,10);
   }
   if (!write) {

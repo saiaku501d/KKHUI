@@ -13,14 +13,14 @@ test('page retains existing resources, participation, and evidence', () => {
  const info = file('src/components/GameInfoSidebar.astro');
  const contributors = file('src/components/GameContributorCards.astro');
  const sidebar = file('src/components/PageSidebar.astro');
- assert.match(code, /<PageSidebar links=\{game\.links\}/);
+ assert.match(code, /<PageSidebar links=\{\[\.\.\.game\.links, \.\.\.developerLinks\]\}/);
  assert.match(sidebar, /<LinksList links=\{visibleLinks\}/);
  assert.match(code, /<GameInfoSidebar\s+slot="before"\s+dates=\{extended\.dates\}/);
  for (const slot of ['firstKnown', 'lastActivity', 'releaseMilestone']) {
   assert.ok(info.includes(`dates?.${slot}`), slot);
  }
  assert.match(code, /<GameContributorCards gameId=\{game\.id\}/);
- assert.match(contributors, /\.filter\(credit => credit\.gameId === gameId\)/);
+ assert.match(contributors, /\.filter\(credit => credit\.gameId === gameId && credit\.personId\)/);
  assert.match(code, /<EvidenceList gameId=\{game\.id\}/);
  assert.match(code, /<WarningStatements mode="details" rating=\{rating\} \/>/);
  assert.doesNotMatch(code, /GameWarnings|game\.warnings/);

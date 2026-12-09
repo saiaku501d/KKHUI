@@ -4,7 +4,7 @@ export const editableFields = {
     title:"Українська назва",originalTitle:"Оригінальна назва",developerIds:"Основні розробники",
     releaseStatus:"Статус релізу",engine:"Рушій",year:"Рік виходу",
     "dates.firstKnown":"Перші відомості", "dates.lastActivity":"Остання активність", "dates.releaseMilestone":"Релізний рубіж",
-    genres:"Жанри",cover:"Обкладинка","localization.uk":"Українська локалізація",
+    genres:"Жанри",covers:"Обкладинка","localization.uk":"Українська локалізація",
     "localization.ru":"Російська локалізація",links:"Посилання",regionalAvailability:"Регіональна доступність",
     sourceDescriptions:"Описи з джерел",steam:"Steam",
   },
@@ -18,6 +18,8 @@ export const editableFields = {
 export const historyFieldLabels = {
   ...editableFields.game, ...editableFields.developer,
   catalogDescription: "Опис каталогу", steamDescription: "Короткий опис Steam",
+  // Before covers had three sources, a game had a single «cover».
+  cover: "Обкладинка",
 };
 
 /** Description edits belong to their game; their single field gets a name of its own in the history. */

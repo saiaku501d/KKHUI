@@ -41,7 +41,17 @@
         "label": "Itch",
         "url": "https://voytsik.itch.io/",
         "roles": [
-          "other"
+          "distribution"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-f9e90264-f920-42c9-805c-fed0f87ef7ed",
+        "platform": "discord",
+        "label": "Discord",
+        "url": "https://discord.com/users/405104388680712202",
+        "roles": [
+          "community"
         ],
         "public": true
       },
@@ -51,8 +61,7 @@
         "label": "Telegram",
         "url": "https://t.me/voytsik",
         "roles": [
-          "community",
-          "other"
+          "community"
         ],
         "public": true
       },
@@ -69,7 +78,8 @@
     ],
     "type": "person",
     "aliases": [],
-    "avatar": "https://i.postimg.cc/L6QxD9tr/Voytsik.png"
+    "avatar": "https://i.postimg.cc/L6QxD9tr/Voytsik.png",
+    "updatedAt": "2026-12-07"
   },
   {
     "id": "studio-8dc75abe-9005-4b3d-b30f-8a42611aaad3",
@@ -120,7 +130,7 @@
         "label": "Newgrounds",
         "url": "https://sphenodaile.newgrounds.com/",
         "roles": [
-          "other"
+          "distribution"
         ],
         "public": true
       },
@@ -135,20 +145,12 @@
         "public": true
       },
       {
-        "id": "link-e12d844f-d423-470b-b0cf-a26d9f885645",
-        "platform": "website",
-        "label": "Мерч",
-        "url": "https://www.redbubble.com/people/sphenodaile/shop?asc=u",
-        "roles": [],
-        "public": true
-      },
-      {
         "id": "link-7e583e42-e136-4015-8a07-02e97df4e2c6",
         "platform": "patreon",
         "label": "Patreon",
         "url": "https://www.patreon.com/sphenodaile",
         "roles": [
-          "other"
+          "support"
         ],
         "public": true
       },
@@ -158,7 +160,7 @@
         "label": "Telegram",
         "url": "https://t.me/sphenodaileNSFW",
         "roles": [
-          "other"
+          "community"
         ],
         "public": true
       },
@@ -167,7 +169,9 @@
         "platform": "twitter",
         "label": "Twitter",
         "url": "https://x.com/sphenodaile_dew",
-        "roles": [],
+        "roles": [
+          "other"
+        ],
         "public": true
       },
       {
@@ -195,7 +199,9 @@
         "platform": "instagram",
         "label": "Instagram",
         "url": "https://www.instagram.com/sphenodaile_nsfw/",
-        "roles": [],
+        "roles": [
+          "other"
+        ],
         "public": true
       },
       {
@@ -217,10 +223,46 @@
           "other"
         ],
         "public": true
+      },
+      {
+        "id": "link-e12d844f-d423-470b-b0cf-a26d9f885645",
+        "platform": "redbubble",
+        "label": "Мерч",
+        "url": "https://www.redbubble.com/people/sphenodaile/shop?asc=u",
+        "roles": [
+          "other"
+        ],
+        "public": true
       }
     ],
     "avatar": "https://i.postimg.cc/Y2YNvmvs/Kramnicka-Sfen.jpg",
-    "updatedAt": "2026-11-25"
+    "updatedAt": "2026-12-07",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-7e583e42-e136-4015-8a07-02e97df4e2c6",
+        "language": "en",
+        "text": "Hi,dear network traveler!\n\nWho am I ?\nI'm Sphenodaile! But you can call me Sphen, I'm a space merchant so travel with my friend Ludvig (yes, he is a penguin and a cool guy tho).We accidentally crashed on your planet ... I got a full-time job and now I don't have much time to draw, so your support on patreon will be a huge help to us!\nWhat i'm drawing ?\nI am an adult artist\nNow I'm trying to do comics and illustration series with beautiful girls",
+        "observedOn": "2026-12-07"
+      },
+      {
+        "linkId": "link-d9bcd0d1-0e46-4c08-8b9a-f24a0c872dd7",
+        "language": "uk",
+        "text": "Ваш дружній прибулець-торговець по сусідству. Малюю хтиве вечорами✨\nПродаю за дорого, показую від щирого серця💙",
+        "observedOn": "2026-12-07"
+      },
+      {
+        "linkId": "link-24de5fcb-7359-490b-9208-d94178c6ed1b",
+        "language": "en",
+        "text": "I live with a penguin and draw porn.",
+        "observedOn": "2026-12-07"
+      },
+      {
+        "linkId": "link-94deb6d3-c334-43e5-b2bf-be22903a4f4b",
+        "language": "en",
+        "text": "Hi, I'm Sphenodaile! But you can call me Sphen, I'm a space merchant who crashed here with my friend Ludvig :)\nNow, I'm an adult artist, so beware of my other social media\nI'm trying to do comics and illustration series with beautiful girls.",
+        "observedOn": "2026-12-07"
+      }
+    ]
   },
   {
     "id": "dev-ludvig-5e0bccae0e3104a8",
@@ -278,7 +320,21 @@
       }
     ],
     "avatar": "https://i.postimg.cc/5tpsWShV/Ludvig.png",
-    "updatedAt": "2026-11-25"
+    "updatedAt": "2026-12-07",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-c7762d7b-d5cb-47d0-b23b-0f7e092009a1",
+        "language": "en",
+        "text": "🐧Penguin\n🎩Hats enthusiast\nI live with an Alien and learn things",
+        "observedOn": "2026-12-07"
+      },
+      {
+        "linkId": "link-8c3c090f-826d-48cb-aa92-3643ef6f485d",
+        "language": "en",
+        "text": "🐧Penguin\n🎩Hats enthusiast\nI live with an Alien and learn things",
+        "observedOn": "2026-12-07"
+      }
+    ]
   },
   {
     "id": "dev-sweetdosya-51334e216199ef2d",
@@ -409,9 +465,20 @@
     "id": "dev-honhonmaid-8519cfa311ef06e1",
     "slug": "honhonmaid",
     "name": "HonHonMaid",
-    "type": "studio",
-    "country": "Не встановлено",
-    "aliases": [],
+    "type": "person",
+    "country": "Україна",
+    "aliases": [
+      {
+        "name": "Hon-Hon Chan",
+        "platform": "youtube",
+        "sourceUrl": "https://www.youtube.com/@hon-honchan1339"
+      },
+      {
+        "name": "Hitsuhon",
+        "platform": "other",
+        "sourceUrl": "https://x.com/hitsuhon"
+      }
+    ],
     "links": [
       {
         "id": "link-d5024bf2-c044-4d6e-9d2b-caa695a689d1",
@@ -419,7 +486,17 @@
         "label": "Patreon",
         "url": "https://www.patreon.com/ambersquest",
         "roles": [
-          "other"
+          "support"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-1fbb5313-dcf1-41ba-98a6-1087b35bc9a8",
+        "platform": "discord",
+        "label": "Discord (особистий)",
+        "url": "https://discord.com/users/165608560682598400",
+        "roles": [
+          "community"
         ],
         "public": true
       },
@@ -432,10 +509,40 @@
           "other"
         ],
         "public": true
+      },
+      {
+        "id": "link-9bac6bda-09de-4866-9230-895979c8e892",
+        "platform": "twitter",
+        "label": "Twitter (неактивний)",
+        "url": "https://x.com/hitsuhon",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-dfdfb18b-17fe-4e84-ac2c-760c68a648d0",
+        "platform": "youtube",
+        "label": "YouTube",
+        "url": "https://www.youtube.com/@hon-honchan1339",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-1744c8a9-0329-4591-82f9-3ea7c171275f",
+        "platform": "other",
+        "label": "Picarto",
+        "url": "https://picarto.tv/hitsuhon/profile",
+        "roles": [
+          "other"
+        ],
+        "public": true
       }
     ],
     "avatar": "https://i.postimg.cc/9FkX5Cx3/Hon-Hon-Maid.png",
-    "updatedAt": "2026-11-23"
+    "updatedAt": "2026-12-08"
   },
   {
     "id": "dev-boring-games-d08a86651c18efdb",
@@ -542,7 +649,7 @@
       },
       {
         "id": "link-38ec3a85-cb00-4506-9e24-c883523a66de",
-        "platform": "other",
+        "platform": "vk",
         "label": "VK",
         "url": "https://vk.ru/b.ikuku",
         "roles": [
@@ -552,7 +659,7 @@
       },
       {
         "id": "link-bce2191e-2b96-4dac-b7d7-d2cfe42d03b5",
-        "platform": "other",
+        "platform": "vk",
         "label": "VK Група",
         "url": "https://vk.ru/beautyikuku",
         "roles": [
@@ -604,7 +711,7 @@
       },
       {
         "id": "link-119fe73f-7fb2-4c14-99fc-99f7fa79bff9",
-        "platform": "other",
+        "platform": "facebook",
         "label": "Facebook",
         "url": "https://www.facebook.com/MeowgicalGames",
         "roles": [
@@ -714,7 +821,17 @@
         "label": "Steam",
         "url": "https://store.steampowered.com/curator/45981182-SpacePine-Development/",
         "roles": [
-          "other"
+          "distribution"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-54f29726-d536-4f69-a2fe-07fd2d678191",
+        "platform": "steam",
+        "label": "Steam (група)",
+        "url": "https://steamcommunity.com/groups/SpacePine",
+        "roles": [
+          "distribution"
         ],
         "public": true
       },
@@ -727,10 +844,20 @@
           "community"
         ],
         "public": true
+      },
+      {
+        "id": "link-cf13c63c-e938-4819-998a-3adff7a4d3fa",
+        "platform": "discord",
+        "label": "Discord (особистий)",
+        "url": "https://discord.com/users/1339603594219094076",
+        "roles": [
+          "community"
+        ],
+        "public": true
       }
     ],
     "avatar": "https://i.postimg.cc/CL41pvFP/Space-Pine-Development.png",
-    "updatedAt": "2026-11-25"
+    "updatedAt": "2026-12-07"
   },
   {
     "id": "dev-call-of-beyond-team-8b68683f5eaf2845",
@@ -782,8 +909,8 @@
     "id": "dev-p-s-y-c-h-o-e8ca7b07481c29a4",
     "slug": "p-s-y-c-h-o",
     "name": "P_S_Y_C_H_O",
-    "country": "Не встановлено",
-    "type": "unknown",
+    "country": "Україна",
+    "type": "person",
     "aliases": [],
     "links": [
       {
@@ -792,7 +919,7 @@
         "label": "Patreon",
         "url": "https://www.patreon.com/cw/P_S_Y_C_H_O",
         "roles": [
-          "other"
+          "support"
         ],
         "public": true
       },
@@ -802,11 +929,27 @@
         "label": "SubscribeStar",
         "url": "https://subscribestar.adult/p_s_y_c_h_o",
         "roles": [
-          "distribution"
+          "support"
         ],
         "public": true
       }
-    ]
+    ],
+    "avatar": "https://i.postimg.cc/mgvZ5mr8/P-S-Y-C-H-O.png",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-e781a849-0953-415b-85c0-4c4ac06d9d9c",
+        "language": "en",
+        "text": "I create 3D art for commissions",
+        "observedOn": "2026-12-07"
+      },
+      {
+        "linkId": "link-fcd7c370-108c-452f-800f-fc4d3a9708c1",
+        "language": "en",
+        "text": "Hi! I create Gates Motel. 3D visual novel for adults.",
+        "observedOn": "2026-12-07"
+      }
+    ],
+    "updatedAt": "2026-12-07"
   },
   {
     "id": "dev-mrstarraccoon-e2f1141ebd41af24",
@@ -837,6 +980,16 @@
         "public": true
       },
       {
+        "id": "link-4f72535b-8c8d-41d0-ac5d-91641cfe5a2a",
+        "platform": "buymeacoffee",
+        "label": "Buy Me a Coffee",
+        "url": "https://buymeacoffee.com/mrstarraccoon",
+        "roles": [
+          "support"
+        ],
+        "public": true
+      },
+      {
         "id": "link-f4127c74-c71d-4763-b47c-31239e5c50f1",
         "platform": "twitter",
         "label": "Twitter",
@@ -851,16 +1004,6 @@
         "platform": "f95zone",
         "label": "F95Zone",
         "url": "https://f95zone.to/members/mrstarraccoon.1716464/",
-        "roles": [
-          "other"
-        ],
-        "public": true
-      },
-      {
-        "id": "link-4f72535b-8c8d-41d0-ac5d-91641cfe5a2a",
-        "platform": "other",
-        "label": "Buy Me a Coffee",
-        "url": "https://buymeacoffee.com/mrstarraccoon",
         "roles": [
           "other"
         ],
@@ -917,34 +1060,15 @@
     "name": "SteamUP",
     "country": "Не встановлено",
     "type": "studio",
-    "aliases": [
-      {
-        "name": "Peter_Snayde",
-        "platform": "itch",
-        "sourceUrl": "https://itch.io/profile/peter-snayde"
-      },
-      {
-        "name": "Phablo Snayde",
-        "platform": "twitter",
-        "sourceUrl": "https://x.com/PSnayde"
-      }
-    ],
+    "aliases": [],
     "links": [
-      {
-        "id": "link-62559191-85a1-4c83-b2c2-d5de3c5d536c",
-        "platform": "itch",
-        "label": "Itch",
-        "url": "https://itch.io/profile/peter-snayde",
-        "roles": [],
-        "public": true
-      },
       {
         "id": "link-9c1d07e6-426b-404c-83d2-acfcbc263840",
         "platform": "patreon",
         "label": "Patreon",
         "url": "https://www.patreon.com/SteamUP",
         "roles": [
-          "distribution"
+          "support"
         ],
         "public": true
       },
@@ -954,17 +1078,6 @@
         "label": "SubscribeStar",
         "url": "https://subscribestar.adult/steamup",
         "roles": [
-          "distribution"
-        ],
-        "public": true
-      },
-      {
-        "id": "link-bfcca3d4-4d2f-456c-ae70-4bffc93be3c2",
-        "platform": "kofi",
-        "label": "Ko-Fi",
-        "url": "https://ko-fi.com/petersnayde",
-        "roles": [
-          "distribution",
           "support"
         ],
         "public": true
@@ -974,18 +1087,14 @@
         "platform": "discord",
         "label": "Discord",
         "url": "https://discord.com/invite/sey64Kx",
-        "roles": [],
-        "public": true
-      },
-      {
-        "id": "link-21ff9907-aef8-495b-b1e7-734481c5e432",
-        "platform": "twitter",
-        "label": "Twitter",
-        "url": "https://x.com/PSnayde",
-        "roles": [],
+        "roles": [
+          "community"
+        ],
         "public": true
       }
-    ]
+    ],
+    "avatar": "https://i.postimg.cc/m2SrhY8C/Steam-UP.png",
+    "updatedAt": "2026-12-07"
   },
   {
     "id": "dev-road-foster-6410a0a841065208",
@@ -1002,12 +1111,22 @@
     ],
     "links": [
       {
+        "id": "link-713f115d-5374-4c9a-84bb-5547593880f6",
+        "platform": "cults",
+        "label": "Cults.",
+        "url": "https://cults3d.com/en/users/RoadFoster/3d-models",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      },
+      {
         "id": "link-813ac5b4-2ab9-4e85-a974-40faea996cd4",
         "platform": "patreon",
         "label": "Patreon",
         "url": "https://www.patreon.com/RoadFoster_Artist3D",
         "roles": [
-          "other"
+          "support"
         ],
         "public": true
       },
@@ -1016,7 +1135,19 @@
         "platform": "kickstarter",
         "label": "KickStarter",
         "url": "https://www.kickstarter.com/profile/roadfoster",
-        "roles": [],
+        "roles": [
+          "support"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-c65e2eee-658d-4b9d-85ea-cc5727f93a25",
+        "platform": "ych",
+        "label": "YCH.commishes",
+        "url": "https://ych.commishes.com/user/RoadFoster/",
+        "roles": [
+          "support"
+        ],
         "public": true
       },
       {
@@ -1026,6 +1157,26 @@
         "url": "https://t.me/RoadFoster_3dArt",
         "roles": [
           "community"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-20094217-d18a-4010-aed0-80df65d16c65",
+        "platform": "twitter",
+        "label": "Twitter",
+        "url": "https://x.com/Roadfoster_3D",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-49175e38-8df2-4697-b877-ae1a141ee53a",
+        "platform": "bluesky",
+        "label": "Bluesky",
+        "url": "https://bsky.app/profile/roadfoster3d.bsky.social",
+        "roles": [
+          "other"
         ],
         "public": true
       },
@@ -1048,10 +1199,58 @@
           "other"
         ],
         "public": true
+      },
+      {
+        "id": "link-e484345f-8237-4ba0-a0dc-73144f96ce44",
+        "platform": "artstation",
+        "label": "ArtStation",
+        "url": "https://www.artstation.com/road_foster",
+        "roles": [
+          "other"
+        ],
+        "public": true
       }
     ],
     "avatar": "https://i.postimg.cc/mgNSpsmB/Road-Foster.png",
-    "updatedAt": "2026-11-22"
+    "updatedAt": "2026-12-07",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-813ac5b4-2ab9-4e85-a974-40faea996cd4",
+        "language": "en",
+        "text": "Hey there welcome to my creative corner! >W<\n\nI'm a passionate 3D artist from Ukraine which specialize in creating 3D OC models, models for printing, and some NSFW content like animations and nude 3D models 👉👈\n\nIf you would like to purchase a model from me or support me, I would greatly appreciate it^^",
+        "observedOn": "2026-12-07"
+      },
+      {
+        "linkId": "link-20094217-d18a-4010-aed0-80df65d16c65",
+        "language": "en",
+        "text": "3D artist from Ukraine. Contact me if you'd like to make an order or buy my auctions on ych.",
+        "observedOn": "2026-12-07"
+      },
+      {
+        "linkId": "link-49175e38-8df2-4697-b877-ae1a141ee53a",
+        "language": "en",
+        "text": "3D artist from Ukraine. If you wanna commission please get in touch with me or make a bet on my YCH auctions.",
+        "observedOn": "2026-12-07"
+      },
+      {
+        "linkId": "link-04d101b2-21bf-43a8-9235-33371a5eda05",
+        "language": "en",
+        "text": "3D artist from Ukraine. Contact me in Direct if you'd like to make an order or buy my auctions on ych.",
+        "observedOn": "2026-12-07"
+      },
+      {
+        "linkId": "link-ded496cb-76c0-4c56-bd86-30626d085505",
+        "language": "en",
+        "text": "I'm RoadFoster, a 3D artist specializing in creating detailed character models and YCH artworks.\nI work in semi-realistic and stylized styles, and I offer both SFW and NSFW projects, depending on the client's needs.\nI am passionate about bringing characters to life, whether it's through custom models, dynamic poses, or expressive scenes.\nFeel free to reach out — I'd love to work with you and help bring your ideas into reality!\n\nI’d like to thank these wonderful artists — @gwennessss and @wissteria_art — for the amazing works they created for me and kindly allowed me to use in my banner and profile icon.",
+        "observedOn": "2026-12-07"
+      },
+      {
+        "linkId": "link-e484345f-8237-4ba0-a0dc-73144f96ce44",
+        "language": "en",
+        "text": "I am a beginner 3D modeler specializing in character creation using Zbrush. I possess basic skills in sculpting, texturing, and retopology, which allow me to create original and detailed models. I am eager to develop in this field, constantly improving my knowledge and skills. I have a good understanding of anatomy and composition, which helps me create expressive and interesting characters. I am ready for new challenges and open to collaboration on exciting projects.",
+        "observedOn": "2026-12-07"
+      }
+    ]
   },
   {
     "id": "dev-viktor-black-223e45452a39d35f",
@@ -1491,5 +1690,158 @@
     "avatar": "https://i.postimg.cc/j5K14HZj/Sirene.png",
     "createdAt": "2026-12-06",
     "updatedAt": "2026-12-06"
+  },
+  {
+    "id": "dev-peter-snayde-ec650269a2e44b1f",
+    "slug": "peter-snayde",
+    "name": "Peter Snayde",
+    "country": "Не встановлено",
+    "type": "person",
+    "aliases": [
+      {
+        "name": "Phablo Snayde",
+        "platform": "twitter",
+        "sourceUrl": "https://x.com/PSnayde"
+      }
+    ],
+    "links": [
+      {
+        "id": "link-96e46562-bcde-42ba-9c8a-adcd820c3710",
+        "platform": "itch",
+        "label": "itch.io",
+        "url": "https://itch.io/profile/peter-snayde",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-e8d0dedb-911f-4269-b954-368e14535721",
+        "platform": "kofi",
+        "label": "Ko-fi",
+        "url": "https://ko-fi.com/petersnayde",
+        "roles": [
+          "support"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-e4244f2f-420c-4f70-87e1-cc2c628cfc35",
+        "platform": "discord",
+        "label": "Discord",
+        "url": "https://discord.com/users/398239749145493535",
+        "roles": [
+          "community"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-7a5a2508-ac18-428a-9720-80a0d351ae1b",
+        "platform": "twitter",
+        "label": "Twitter",
+        "url": "https://x.com/PSnayde",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-d3192c83-0a51-4d85-9095-bd5eee1fa803",
+        "platform": "other",
+        "label": "Reddit",
+        "url": "https://www.reddit.com/user/Peter_Snayde/",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      }
+    ],
+    "avatar": "https://i.postimg.cc/m2SrhY8C/Steam-UP.png",
+    "createdAt": "2026-12-07",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-e8d0dedb-911f-4269-b954-368e14535721",
+        "language": "en",
+        "text": "Hi! I'm Peter Snayde developer of \"High Pressure\" - Adult RPG in Steampunk setting.",
+        "observedOn": "2026-12-07"
+      }
+    ],
+    "updatedAt": "2026-12-07"
+  },
+  {
+    "id": "dev-yoroi-2648517f9d3c389f",
+    "slug": "yoroi",
+    "name": "Yoroi",
+    "country": "Україна",
+    "type": "person",
+    "aliases": [],
+    "links": [
+      {
+        "id": "link-a3d6965e-d38d-45c5-8a0a-a2b049380f50",
+        "platform": "discord",
+        "label": "Discord",
+        "url": "https://discord.com/users/395277816326782978",
+        "roles": [
+          "community"
+        ],
+        "public": true
+      }
+    ],
+    "avatar": "https://i.postimg.cc/0NgZ4bBN/Yoroi.png",
+    "createdAt": "2026-12-07",
+    "updatedAt": "2026-12-07"
+  },
+  {
+    "id": "dev-kitsuneyin-858449a92d5709a5",
+    "slug": "kitsuneyin",
+    "name": "KitsuneYin",
+    "country": "Не встановлено",
+    "type": "person",
+    "aliases": [],
+    "links": [
+      {
+        "id": "link-e19d0ff7-4a49-42a6-abce-09977510351c",
+        "platform": "patreon",
+        "label": "Patreon",
+        "url": "https://www.patreon.com/cw/KitsuneYin",
+        "roles": [
+          "support"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-6464ac25-ac27-4a6d-9ad5-91453964244d",
+        "platform": "discord",
+        "label": "Discord (особистий)",
+        "url": "https://discord.com/users/474357701347115010",
+        "roles": [
+          "community"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-1d4a2e57-2902-4070-810e-292c399676e9",
+        "platform": "furaffinity",
+        "label": "Fur Affinity",
+        "url": "https://www.furaffinity.net/user/kitsuneyin/",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-4e809e51-a6b0-46a5-b9cb-9629ad1078ea",
+        "platform": "deviantart",
+        "label": "DeviantArt",
+        "url": "https://www.deviantart.com/kitsuneyin",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      }
+    ],
+    "avatar": "https://i.postimg.cc/wMkqZdGL/Kitsune-Yin.png",
+    "createdAt": "2026-12-08",
+    "updatedAt": "2026-12-08"
   }
 ]

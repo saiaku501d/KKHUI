@@ -6008,5 +6008,2450 @@
         ]
       }
     ]
+  },
+  {
+    "id": "history-1d383bbc-7ab7-41ec-851b-618ea0e5965a",
+    "proposalId": "catalog:9ac00f36-71b2-4037-9e10-5819633281c0",
+    "subject": {
+      "kind": "developer",
+      "id": "Voytsik-003"
+    },
+    "appliedAt": "2026-12-07T10:38:04.839Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-f6505003-6a7d-414a-a945-2197d7ba086b",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://voytsik.itch.io/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-9764faa9-7c38-4fc7-8e7b-4529ef2f0102",
+            "platform": "telegram",
+            "label": "Telegram",
+            "url": "https://t.me/voytsik",
+            "roles": [
+              "community",
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-fed8e664-61b2-4526-8f48-2b4dda5435fc",
+            "platform": "f95zone",
+            "label": "F95Zone",
+            "url": "https://f95zone.to/members/voytsik.2795178/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-f6505003-6a7d-414a-a945-2197d7ba086b",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://voytsik.itch.io/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-9764faa9-7c38-4fc7-8e7b-4529ef2f0102",
+            "platform": "telegram",
+            "label": "Telegram",
+            "url": "https://t.me/voytsik",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-fed8e664-61b2-4526-8f48-2b4dda5435fc",
+            "platform": "f95zone",
+            "label": "F95Zone",
+            "url": "https://f95zone.to/members/voytsik.2795178/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-f9e90264-f920-42c9-805c-fed0f87ef7ed",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/users/405104388680712202",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-d6a66816-6a5a-4977-a639-7f95e1986c11",
+    "proposalId": "catalog:cc7271f7-c20a-4788-8007-a600d797e654",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-p-s-y-c-h-o-e8ca7b07481c29a4"
+    },
+    "appliedAt": "2026-12-07T10:52:59.141Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "country",
+        "before": "Не встановлено",
+        "after": "Україна"
+      },
+      {
+        "field": "type",
+        "before": "unknown",
+        "after": "person"
+      },
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-e781a849-0953-415b-85c0-4c4ac06d9d9c",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/P_S_Y_C_H_O",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-fcd7c370-108c-452f-800f-fc4d3a9708c1",
+            "platform": "subscribestar",
+            "label": "SubscribeStar",
+            "url": "https://subscribestar.adult/p_s_y_c_h_o",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-e781a849-0953-415b-85c0-4c4ac06d9d9c",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/P_S_Y_C_H_O",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-fcd7c370-108c-452f-800f-fc4d3a9708c1",
+            "platform": "subscribestar",
+            "label": "SubscribeStar",
+            "url": "https://subscribestar.adult/p_s_y_c_h_o",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "avatar",
+        "after": "https://i.postimg.cc/mgvZ5mr8/P-S-Y-C-H-O.png"
+      },
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-e781a849-0953-415b-85c0-4c4ac06d9d9c",
+            "language": "en",
+            "text": "I create 3D art for commissions",
+            "observedOn": "2026-12-07"
+          },
+          {
+            "linkId": "link-fcd7c370-108c-452f-800f-fc4d3a9708c1",
+            "language": "en",
+            "text": "Hi! I create Gates Motel. 3D visual novel for adults.",
+            "observedOn": "2026-12-07"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-a8e290eb-06aa-4ba2-b0ef-d9be0843f071",
+    "proposalId": "catalog:4b485c2e-5e55-41ed-89d0-f9b40708a2b4",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-road-foster-6410a0a841065208"
+    },
+    "appliedAt": "2026-12-07T11:11:06.652Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-813ac5b4-2ab9-4e85-a974-40faea996cd4",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/RoadFoster_Artist3D",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-686491ae-a22f-4370-9b70-1ee3828aa1dd",
+            "platform": "kickstarter",
+            "label": "KickStarter",
+            "url": "https://www.kickstarter.com/profile/roadfoster",
+            "roles": [],
+            "public": true
+          },
+          {
+            "id": "link-a85ab8ed-e9ec-42e7-9e07-5a37a72a0705",
+            "platform": "telegram",
+            "label": "Telegram",
+            "url": "https://t.me/RoadFoster_3dArt",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-04d101b2-21bf-43a8-9235-33371a5eda05",
+            "platform": "instagram",
+            "label": "Instagram",
+            "url": "https://www.instagram.com/roadfoster_artist3d",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-ded496cb-76c0-4c56-bd86-30626d085505",
+            "platform": "vgen",
+            "label": "VGen",
+            "url": "https://vgen.co/RoadFoster",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-813ac5b4-2ab9-4e85-a974-40faea996cd4",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/RoadFoster_Artist3D",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-686491ae-a22f-4370-9b70-1ee3828aa1dd",
+            "platform": "kickstarter",
+            "label": "KickStarter",
+            "url": "https://www.kickstarter.com/profile/roadfoster",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-a85ab8ed-e9ec-42e7-9e07-5a37a72a0705",
+            "platform": "telegram",
+            "label": "Telegram",
+            "url": "https://t.me/RoadFoster_3dArt",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-04d101b2-21bf-43a8-9235-33371a5eda05",
+            "platform": "instagram",
+            "label": "Instagram",
+            "url": "https://www.instagram.com/roadfoster_artist3d",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-ded496cb-76c0-4c56-bd86-30626d085505",
+            "platform": "vgen",
+            "label": "VGen",
+            "url": "https://vgen.co/RoadFoster",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-49175e38-8df2-4697-b877-ae1a141ee53a",
+            "platform": "bluesky",
+            "label": "Bluesky",
+            "url": "https://bsky.app/profile/roadfoster3d.bsky.social",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-c65e2eee-658d-4b9d-85ea-cc5727f93a25",
+            "platform": "other",
+            "label": "YCH.commishes",
+            "url": "https://ych.commishes.com/user/RoadFoster/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-713f115d-5374-4c9a-84bb-5547593880f6",
+            "platform": "other",
+            "label": "Cults.",
+            "url": "https://cults3d.com/en/users/RoadFoster/3d-models",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-20094217-d18a-4010-aed0-80df65d16c65",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/Roadfoster_3D",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-e484345f-8237-4ba0-a0dc-73144f96ce44",
+            "platform": "other",
+            "label": "ArtStation",
+            "url": "https://www.artstation.com/road_foster",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-813ac5b4-2ab9-4e85-a974-40faea996cd4",
+            "language": "en",
+            "text": "Hey there welcome to my creative corner! >W<\n\nI'm a passionate 3D artist from Ukraine which specialize in creating 3D OC models, models for printing, and some NSFW content like animations and nude 3D models 👉👈\n\nIf you would like to purchase a model from me or support me, I would greatly appreciate it^^",
+            "observedOn": "2026-12-07"
+          },
+          {
+            "linkId": "link-20094217-d18a-4010-aed0-80df65d16c65",
+            "language": "en",
+            "text": "3D artist from Ukraine. Contact me if you'd like to make an order or buy my auctions on ych.",
+            "observedOn": "2026-12-07"
+          },
+          {
+            "linkId": "link-49175e38-8df2-4697-b877-ae1a141ee53a",
+            "language": "en",
+            "text": "3D artist from Ukraine. If you wanna commission please get in touch with me or make a bet on my YCH auctions.",
+            "observedOn": "2026-12-07"
+          },
+          {
+            "linkId": "link-04d101b2-21bf-43a8-9235-33371a5eda05",
+            "language": "en",
+            "text": "3D artist from Ukraine. Contact me in Direct if you'd like to make an order or buy my auctions on ych.",
+            "observedOn": "2026-12-07"
+          },
+          {
+            "linkId": "link-ded496cb-76c0-4c56-bd86-30626d085505",
+            "language": "en",
+            "text": "I'm RoadFoster, a 3D artist specializing in creating detailed character models and YCH artworks.\nI work in semi-realistic and stylized styles, and I offer both SFW and NSFW projects, depending on the client's needs.\nI am passionate about bringing characters to life, whether it's through custom models, dynamic poses, or expressive scenes.\nFeel free to reach out — I'd love to work with you and help bring your ideas into reality!\n\nI’d like to thank these wonderful artists — @gwennessss and @wissteria_art — for the amazing works they created for me and kindly allowed me to use in my banner and profile icon.",
+            "observedOn": "2026-12-07"
+          },
+          {
+            "linkId": "link-e484345f-8237-4ba0-a0dc-73144f96ce44",
+            "language": "en",
+            "text": "I am a beginner 3D modeler specializing in character creation using Zbrush. I possess basic skills in sculpting, texturing, and retopology, which allow me to create original and detailed models. I am eager to develop in this field, constantly improving my knowledge and skills. I have a good understanding of anatomy and composition, which helps me create expressive and interesting characters. I am ready for new challenges and open to collaboration on exciting projects.",
+            "observedOn": "2026-12-07"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-d2d8d6f2-34e6-4442-906e-08c3b2c9a8ee",
+    "proposalId": "catalog:a4c255f1-c07e-445c-bfcd-5217c0edbe2d",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-steamup-18067cefc69c5f54"
+    },
+    "appliedAt": "2026-12-07T12:13:16.525Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "aliases",
+        "before": [
+          {
+            "name": "Peter_Snayde",
+            "platform": "itch",
+            "sourceUrl": "https://itch.io/profile/peter-snayde"
+          },
+          {
+            "name": "Phablo Snayde",
+            "platform": "twitter",
+            "sourceUrl": "https://x.com/PSnayde"
+          }
+        ],
+        "after": [
+          {
+            "name": "Peter Snayde",
+            "platform": "itch",
+            "sourceUrl": "https://itch.io/profile/peter-snayde"
+          },
+          {
+            "name": "Phablo Snayde",
+            "platform": "twitter",
+            "sourceUrl": "https://x.com/PSnayde"
+          }
+        ]
+      },
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-62559191-85a1-4c83-b2c2-d5de3c5d536c",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://itch.io/profile/peter-snayde",
+            "roles": [],
+            "public": true
+          },
+          {
+            "id": "link-9c1d07e6-426b-404c-83d2-acfcbc263840",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/SteamUP",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-4e9ebc90-77e9-48e5-b9e9-6c29ff97c626",
+            "platform": "subscribestar",
+            "label": "SubscribeStar",
+            "url": "https://subscribestar.adult/steamup",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-bfcca3d4-4d2f-456c-ae70-4bffc93be3c2",
+            "platform": "kofi",
+            "label": "Ko-Fi",
+            "url": "https://ko-fi.com/petersnayde",
+            "roles": [
+              "distribution",
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-7a71554d-3ce3-4688-8dd2-08bfc0c31119",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/sey64Kx",
+            "roles": [],
+            "public": true
+          },
+          {
+            "id": "link-21ff9907-aef8-495b-b1e7-734481c5e432",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/PSnayde",
+            "roles": [],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-62559191-85a1-4c83-b2c2-d5de3c5d536c",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://itch.io/profile/peter-snayde",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-9c1d07e6-426b-404c-83d2-acfcbc263840",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/SteamUP",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-4e9ebc90-77e9-48e5-b9e9-6c29ff97c626",
+            "platform": "subscribestar",
+            "label": "SubscribeStar",
+            "url": "https://subscribestar.adult/steamup",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-bfcca3d4-4d2f-456c-ae70-4bffc93be3c2",
+            "platform": "kofi",
+            "label": "Ko-Fi",
+            "url": "https://ko-fi.com/petersnayde",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-7a71554d-3ce3-4688-8dd2-08bfc0c31119",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/sey64Kx",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-21ff9907-aef8-495b-b1e7-734481c5e432",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/PSnayde",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "avatar",
+        "after": "https://i.postimg.cc/m2SrhY8C/Steam-UP.png"
+      }
+    ]
+  },
+  {
+    "id": "history-4e587936-9f1c-45af-9e5c-c54e8a051b4e",
+    "proposalId": "catalog:99a92ed4-ab0f-42a7-a3f4-ace6f5e4ec08",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-steamup-18067cefc69c5f54"
+    },
+    "appliedAt": "2026-12-07T12:24:50.050Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "aliases",
+        "before": [
+          {
+            "name": "Peter Snayde",
+            "platform": "itch",
+            "sourceUrl": "https://itch.io/profile/peter-snayde"
+          },
+          {
+            "name": "Phablo Snayde",
+            "platform": "twitter",
+            "sourceUrl": "https://x.com/PSnayde"
+          }
+        ],
+        "after": []
+      },
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-62559191-85a1-4c83-b2c2-d5de3c5d536c",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://itch.io/profile/peter-snayde",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-9c1d07e6-426b-404c-83d2-acfcbc263840",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/SteamUP",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-4e9ebc90-77e9-48e5-b9e9-6c29ff97c626",
+            "platform": "subscribestar",
+            "label": "SubscribeStar",
+            "url": "https://subscribestar.adult/steamup",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-bfcca3d4-4d2f-456c-ae70-4bffc93be3c2",
+            "platform": "kofi",
+            "label": "Ko-Fi",
+            "url": "https://ko-fi.com/petersnayde",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-7a71554d-3ce3-4688-8dd2-08bfc0c31119",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/sey64Kx",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-21ff9907-aef8-495b-b1e7-734481c5e432",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/PSnayde",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-9c1d07e6-426b-404c-83d2-acfcbc263840",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/SteamUP",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-4e9ebc90-77e9-48e5-b9e9-6c29ff97c626",
+            "platform": "subscribestar",
+            "label": "SubscribeStar",
+            "url": "https://subscribestar.adult/steamup",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-7a71554d-3ce3-4688-8dd2-08bfc0c31119",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/sey64Kx",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-1785b847-8fc3-4bd3-bd09-6fa0f210f9db",
+    "proposalId": "catalog:66134619-0be1-4df3-81d1-65b921026ba1",
+    "subject": {
+      "kind": "game",
+      "id": "game-high-pressure-2c6751feaf1331af"
+    },
+    "appliedAt": "2026-12-07T12:53:06.465Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-9c1d07e6-426b-404c-83d2-acfcbc263840",
+            "language": "en",
+            "text": "High Pressure is an adult RPG game built in RPGMaker MV where decisions matter.\nDepending on your choices Adelina will be able to remain pure or fall into lustful wanton. Keep her loyalty to the Empire, side with the Rebels or simply remain impartial as a true journalist. Earn fame and claim her prize in the contest or fade into obscurity.\nThe decisions you take will change what Adelina is willing to do. Such as changing her clothing or being more willing to engage in lewd activities.",
+            "observedOn": "2026-12-07"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-bb8775b8-ed34-4952-acca-39d0f389f553",
+    "proposalId": "catalog:d0b919ec-6679-4585-a597-0cce1dfe9df3",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-peter-snayde-ec650269a2e44b1f"
+    },
+    "appliedAt": "2026-12-07T12:53:15.469Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "name",
+        "after": "Peter Snayde"
+      },
+      {
+        "field": "country",
+        "after": "Не встановлено"
+      },
+      {
+        "field": "type",
+        "after": "person"
+      },
+      {
+        "field": "aliases",
+        "after": [
+          {
+            "name": "Phablo Snayde",
+            "platform": "twitter",
+            "sourceUrl": "https://x.com/PSnayde"
+          }
+        ]
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-e4244f2f-420c-4f70-87e1-cc2c628cfc35",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/users/398239749145493535",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-d3192c83-0a51-4d85-9095-bd5eee1fa803",
+            "platform": "other",
+            "label": "Reddit",
+            "url": "https://www.reddit.com/user/Peter_Snayde/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-7a5a2508-ac18-428a-9720-80a0d351ae1b",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/PSnayde",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-96e46562-bcde-42ba-9c8a-adcd820c3710",
+            "platform": "itch",
+            "label": "itch.io",
+            "url": "https://itch.io/profile/peter-snayde",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-e8d0dedb-911f-4269-b954-368e14535721",
+            "platform": "kofi",
+            "label": "Ko-fi",
+            "url": "https://ko-fi.com/petersnayde",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "avatar",
+        "after": "https://i.postimg.cc/m2SrhY8C/Steam-UP.png"
+      },
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-e8d0dedb-911f-4269-b954-368e14535721",
+            "language": "en",
+            "text": "Hi! I'm Peter Snayde developer of \"High Pressure\" - Adult RPG in Steampunk setting.",
+            "observedOn": "2026-12-07"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-3b5bc6a4-de0c-4a99-aff8-fc03cd8df91f",
+    "proposalId": "catalog:3635cff1-2650-4b02-86dd-35e8d511f6d7",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-yoroi-2648517f9d3c389f"
+    },
+    "appliedAt": "2026-12-07T12:58:06.413Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "name",
+        "after": "Yoroi"
+      },
+      {
+        "field": "country",
+        "after": "Україна"
+      },
+      {
+        "field": "type",
+        "after": "person"
+      },
+      {
+        "field": "aliases",
+        "after": []
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-a3d6965e-d38d-45c5-8a0a-a2b049380f50",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/users/395277816326782978",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "avatar",
+        "after": "https://i.postimg.cc/0NgZ4bBN/Yoroi.png"
+      }
+    ]
+  },
+  {
+    "id": "history-9d745c5f-3b0e-4f63-b7a3-e7e074371f77",
+    "proposalId": "catalog:4cb0bcf5-51a0-4832-a68e-339a84a35961",
+    "subject": {
+      "kind": "game",
+      "id": "game-noble-seed-5369cd3c01f33529"
+    },
+    "appliedAt": "2026-12-07T13:55:16.604Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "title",
+        "after": ""
+      },
+      {
+        "field": "originalTitle",
+        "after": "Noble Seed"
+      },
+      {
+        "field": "developerIds",
+        "after": [
+          "dev-steamup-18067cefc69c5f54"
+        ]
+      },
+      {
+        "field": "releaseStatus",
+        "after": "cancelled"
+      },
+      {
+        "field": "engine",
+        "after": "Unity"
+      },
+      {
+        "field": "year",
+        "after": null
+      },
+      {
+        "field": "dates.firstKnown",
+        "after": {
+          "date": "2022-10-02",
+          "kind": "first_public_mention",
+          "sourceUrl": "https://www.patreon.com/SteamUP/posts/new-project-72786944"
+        }
+      },
+      {
+        "field": "dates.lastActivity",
+        "after": {
+          "date": "2024-01-04",
+          "kind": "devlog",
+          "sourceUrl": "https://www.patreon.com/SteamUP/posts/noble-seed-poll-99714762"
+        }
+      },
+      {
+        "field": "genres",
+        "after": []
+      },
+      {
+        "field": "cover",
+        "after": "/covers/Noble Seed.png"
+      },
+      {
+        "field": "localization.uk",
+        "after": "unavailable"
+      },
+      {
+        "field": "localization.ru",
+        "after": "unavailable"
+      },
+      {
+        "field": "links",
+        "after": []
+      },
+      {
+        "field": "regionalAvailability",
+        "after": []
+      },
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-9c1d07e6-426b-404c-83d2-acfcbc263840",
+            "language": "en",
+            "text": "Once upon a time, in a distant kingdom, the King had 2 children - a princess (our MC, Anna Vermilion), and a prince. They were twins. King thinks of passing the throne to the prince since the princess is very arrogant, mean, and vicious by nature, prone to impulsive decisions.\n\nThe King and the prince have left the capital to lead war somewhere near the border. After that major rebellion arisen in the city putting it into a state of anarchy. Central District and palace are yet to be taken by the rebels. Our MC senses, that there is some fishy plot behind this rebellion, and she wants to use this opportunity to prove, that she's capable to become the next ruler by crushing the rebels and fixing her relationship with the capital's population.\n\nSince she's the only representative of the royal family so she has any and all the tools and opportunities to do as she like, and no one would be able to interfere with her decisions. She is a very skillful fencer, and there are rumors, that her skill can become legendary. She has a killing sex appeal and is a buxom, strong-willed, and well-educated, yet somewhat impatient and rough person.",
+            "observedOn": "2026-12-07"
+          }
+        ]
+      },
+      {
+        "field": "steam",
+        "after": {
+          "appId": null,
+          "listingStatus": "not_collected"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-b07bb328-f404-41a9-b0ca-a02d3df71ef5",
+    "proposalId": "itch-description:game-bd99ae9d-a3ed-4b9e-8914-e5950d84d4cd",
+    "subject": {
+      "kind": "game",
+      "id": "game-bd99ae9d-a3ed-4b9e-8914-e5950d84d4cd"
+    },
+    "appliedAt": "2026-12-07T15:48:32.423Z",
+    "origin": "itch",
+    "action": "updated",
+    "sourceUrl": "https://ndferretstudio.itch.io/the-bloodriver-saga-retransmitter",
+    "changes": [
+      {
+        "field": "sourceDescriptions",
+        "before": [
+          {
+            "linkId": "link-486ab306-038c-4b50-a6a7-1a68a5bbc625",
+            "language": "en",
+            "text": "Everyone is used to the fact, that Izuku Midoriya is a typical “true hero” that would do a lot for peace and safety of others. But what if the story had turned out to be completely different from the very start? In the reality, where there wouldn’t be a hero №1, that gifted him his powers, but a cold, unscrupulous man, that counts on the fact that the main hero can’t simply deny him… What if we had seen a completely different Izuku – not so “ideal” and “pure”, but, at the same time, not a complete bastard that forgot what it means to be a human.",
+            "observedOn": "2026-12-06"
+          }
+        ],
+        "after": [
+          {
+            "linkId": "link-486ab306-038c-4b50-a6a7-1a68a5bbc625",
+            "language": "en",
+            "text": "Everyone is used to the fact, that Izuku Midoriya is a typical “true hero” that would do a lot for peace and safety of others. But what if the story had turned out to be completely different from the very start? In the reality, where there wouldn’t be a hero №1, that gifted him his powers, but a cold, unscrupulous man, that counts on the fact that the main hero can’t simply deny him… What if we had seen a completely different Izuku – not so “ideal” and “pure”, but, at the same time, not a complete bastard that forgot what it means to be a human.",
+            "observedOn": "2026-12-06"
+          },
+          {
+            "linkId": "link-ef215851-c434-4f71-80b7-7d4ea5176f94",
+            "language": "en",
+            "text": "[Adult Only / NSFW Content]\n\nDESCRIPTION\n\nEveryone is used to the fact, that Izuku Midoriya is a typical “true hero” that would do a lot for peaceand safety of others. But what if the story had turned out to be completely different from the very start? In the reality, where there wouldn’t be a hero №1, that gifted him his powers, but a cold, unscrupulous man, that counts on the fact that the main hero can’t simply deny him… What if we had seen a completely different Izuku – not so “ideal” and “pure”, but, at the same time, not a complete bastard that forgot what it means to be a human. (My Hero Academia PARODY)\n\nPLANNED FEATURES\n\n• Map of the city with multiple locations with the ability to interact.\n\n• Battle system.\n\n• Elements of the rpg system.\n\n• The development of the underlying plot, and the addition of additional events.\n\n• 10+ characters with whom you can create a relationship.\n\n• Animated all h-scenes.\n\nFETISHES\n\n(crossed out, will be in the future)\n\n• Anal\n\n• Big tits\n\n• Bisexuals(Female)\n\n• BlowJob\n\n• Titfuck\n\n• Cunnilingus\n\n• Thigh sex\n\n• Creampies\n\n• Foot Fetish\n\n• GenderBender(not MC)\n\n• Gloryhole\n\n• Light FemDom\n\n• Harem\n\n• Masturbation\n\n• Milf\n\n• Nurse\n\n• Teacher\n\n• Threesome\n\n• Toys\n\n• Virginity\n\n\\!!!ATTENTION!!!/\n\nDear friends and Cossacks!!! For those who are not aware, a full-scale war has begun in our country. If you want to know more about the reasons why we have been absent for so long, you can look at these posts on Patreon.\n\nOTHER INFORMATION\n\nThis game will always be distributed on a free basis, but if you support us you will get bonuses and benefits, and you can influence the future content. All investments will be used to improve our project.\n\nAll rights to «My hero academia» belong to Kohei Horikoshi and Bones. ND Ferret Studio has no relation to these legal entities . This game is fiction. Any reference to real people are purely coincidental, or are a parody. All characters, that were shown naked or in sexual scenes were at least 18 years old and exist in an alternative universe, where events started at alternative time.",
+            "observedOn": "2026-12-07"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-2370fc23-fecc-4a95-99c8-6cfaf88425ee",
+    "proposalId": "catalog:648c9682-4e8c-4878-beb4-97b2d8e1c18e",
+    "subject": {
+      "kind": "game",
+      "id": "game-bd99ae9d-a3ed-4b9e-8914-e5950d84d4cd"
+    },
+    "appliedAt": "2026-12-07T15:49:34.533Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "sourceDescriptions",
+        "before": [
+          {
+            "linkId": "link-486ab306-038c-4b50-a6a7-1a68a5bbc625",
+            "language": "en",
+            "text": "Everyone is used to the fact, that Izuku Midoriya is a typical “true hero” that would do a lot for peace and safety of others. But what if the story had turned out to be completely different from the very start? In the reality, where there wouldn’t be a hero №1, that gifted him his powers, but a cold, unscrupulous man, that counts on the fact that the main hero can’t simply deny him… What if we had seen a completely different Izuku – not so “ideal” and “pure”, but, at the same time, not a complete bastard that forgot what it means to be a human.",
+            "observedOn": "2026-12-06"
+          },
+          {
+            "linkId": "link-ef215851-c434-4f71-80b7-7d4ea5176f94",
+            "language": "en",
+            "text": "[Adult Only / NSFW Content]\n\nDESCRIPTION\n\nEveryone is used to the fact, that Izuku Midoriya is a typical “true hero” that would do a lot for peaceand safety of others. But what if the story had turned out to be completely different from the very start? In the reality, where there wouldn’t be a hero №1, that gifted him his powers, but a cold, unscrupulous man, that counts on the fact that the main hero can’t simply deny him… What if we had seen a completely different Izuku – not so “ideal” and “pure”, but, at the same time, not a complete bastard that forgot what it means to be a human. (My Hero Academia PARODY)\n\nPLANNED FEATURES\n\n• Map of the city with multiple locations with the ability to interact.\n\n• Battle system.\n\n• Elements of the rpg system.\n\n• The development of the underlying plot, and the addition of additional events.\n\n• 10+ characters with whom you can create a relationship.\n\n• Animated all h-scenes.\n\nFETISHES\n\n(crossed out, will be in the future)\n\n• Anal\n\n• Big tits\n\n• Bisexuals(Female)\n\n• BlowJob\n\n• Titfuck\n\n• Cunnilingus\n\n• Thigh sex\n\n• Creampies\n\n• Foot Fetish\n\n• GenderBender(not MC)\n\n• Gloryhole\n\n• Light FemDom\n\n• Harem\n\n• Masturbation\n\n• Milf\n\n• Nurse\n\n• Teacher\n\n• Threesome\n\n• Toys\n\n• Virginity\n\n\\!!!ATTENTION!!!/\n\nDear friends and Cossacks!!! For those who are not aware, a full-scale war has begun in our country. If you want to know more about the reasons why we have been absent for so long, you can look at these posts on Patreon.\n\nOTHER INFORMATION\n\nThis game will always be distributed on a free basis, but if you support us you will get bonuses and benefits, and you can influence the future content. All investments will be used to improve our project.\n\nAll rights to «My hero academia» belong to Kohei Horikoshi and Bones. ND Ferret Studio has no relation to these legal entities . This game is fiction. Any reference to real people are purely coincidental, or are a parody. All characters, that were shown naked or in sexual scenes were at least 18 years old and exist in an alternative universe, where events started at alternative time.",
+            "observedOn": "2026-12-07"
+          }
+        ],
+        "after": [
+          {
+            "linkId": "link-ef215851-c434-4f71-80b7-7d4ea5176f94",
+            "language": "en",
+            "text": "Everyone is used to the fact, that Izuku Midoriya is a typical “true hero” that would do a lot for peaceand safety of others. But what if the story had turned out to be completely different from the very start? In the reality, where there wouldn’t be a hero №1, that gifted him his powers, but a cold, unscrupulous man, that counts on the fact that the main hero can’t simply deny him… What if we had seen a completely different Izuku – not so “ideal” and “pure”, but, at the same time, not a complete bastard that forgot what it means to be a human. (My Hero Academia PARODY)",
+            "observedOn": "2026-12-07"
+          },
+          {
+            "linkId": "link-486ab306-038c-4b50-a6a7-1a68a5bbc625",
+            "language": "en",
+            "text": "Everyone is used to the fact, that Izuku Midoriya is a typical “true hero” that would do a lot for peace and safety of others. But what if the story had turned out to be completely different from the very start? In the reality, where there wouldn’t be a hero №1, that gifted him his powers, but a cold, unscrupulous man, that counts on the fact that the main hero can’t simply deny him… What if we had seen a completely different Izuku – not so “ideal” and “pure”, but, at the same time, not a complete bastard that forgot what it means to be a human.",
+            "observedOn": "2026-12-06"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-f623685a-8a76-4149-9cbf-acdb79786101",
+    "proposalId": "itch-description:game-night-adventure-13599ca892f78632",
+    "subject": {
+      "kind": "game",
+      "id": "game-night-adventure-13599ca892f78632"
+    },
+    "appliedAt": "2026-12-07T16:00:13.409Z",
+    "origin": "itch",
+    "action": "updated",
+    "sourceUrl": "https://frazunk.itch.io/night-adventure-uncensored",
+    "changes": [
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-0cdcdf97-5393-4af4-bb6d-25061fea9543",
+            "language": "en",
+            "text": "A story about an uncle who can't restrain his lust due to temptation.\n\nIn this game, you will take on the role of this uncle who can't control his passionate desires and indulges in \"nighttime adventures\". However, be cautious. The game offers interactive gameplay where each of your actions will have different consequences and character reactions.\n\nThis story has two different endings that can only be reached by fulfilling a specific condition.",
+            "observedOn": "2026-12-07"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-041eee49-d7c8-45ce-82ba-94076a2dec03",
+    "proposalId": "itch-description:game-manuscript-another-way-a4e00f485a50622d",
+    "subject": {
+      "kind": "game",
+      "id": "game-manuscript-another-way-a4e00f485a50622d"
+    },
+    "appliedAt": "2026-12-07T16:01:12.914Z",
+    "origin": "itch",
+    "action": "updated",
+    "sourceUrl": "https://greatchikenstudio.itch.io/manuscript-another-way",
+    "changes": [
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-f937d716-32af-4274-8114-0f99114e2248",
+            "language": "en",
+            "text": "Features :\n- A lot of different endings that reveals new aspects of the story and characters.\n- Choices made by the player during the game affect relationship levels and actions with the characters.\n- The greater the intimacy of the protagonist to the girls, the more effectively they fight. And vice versa, any actions of the protagonist will affect the attitude of the girls.\n- Several story arcs, that are depending of the protagonists choices.\n- Development of romantic relationship between characters grows gradually, and future choices are dependent on their personal history and actions.\n- Original graphics.",
+            "observedOn": "2026-12-07"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-6d659c3d-525c-41a1-a404-54bf303acfda",
+    "proposalId": "itch-description:game-st-maria-village-6019b853e56f3191",
+    "subject": {
+      "kind": "game",
+      "id": "game-st-maria-village-6019b853e56f3191"
+    },
+    "appliedAt": "2026-12-07T16:02:10.994Z",
+    "origin": "itch",
+    "action": "updated",
+    "sourceUrl": "https://ecclesia-feriae.itch.io/st-maria-village",
+    "changes": [
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-12cbc217-9db1-4a09-8015-34a5220f6944",
+            "language": "en",
+            "text": "This is a story about Isaac, a catboy sophomore student. This summer he returns to the place of his childhood, where the warm scents of grass and flowers intertwine, where rivers flow fresh from the feet of breathtaking mountains, and the melodies of crickets permeate cozy evenings, to the village charmingly named Saint Mary's Village.",
+            "observedOn": "2026-12-07"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-f7ee1dc6-3ecc-4a93-9381-6e9af005d72f",
+    "proposalId": "itch-description:game-the-ark-sci-fi-adult-game-9a04ec974026090e",
+    "subject": {
+      "kind": "game",
+      "id": "game-the-ark-sci-fi-adult-game-9a04ec974026090e"
+    },
+    "appliedAt": "2026-12-07T16:02:28.943Z",
+    "origin": "itch",
+    "action": "updated",
+    "sourceUrl": "https://theaesthetik.itch.io/the-ark",
+    "changes": [
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-391530a1-17bb-4f36-933c-68ffbff18d68",
+            "language": "en",
+            "text": "The Ark is a game about collecting different races and species to conserve them. Travel to another space-time, fight the dangers and collect a race to avoid its dissapearance joining The Ark. Discover what is the threat that intends to destroy the universe. Explore forgotten planets to recover their history.",
+            "observedOn": "2026-12-07"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-3a8ffecd-2233-4a5e-8ede-26ab88b84833",
+    "proposalId": "itch-description:game-shut-up-and-dance-ed486ae5f9829f55",
+    "subject": {
+      "kind": "game",
+      "id": "game-shut-up-and-dance-ed486ae5f9829f55"
+    },
+    "appliedAt": "2026-12-07T16:02:54.920Z",
+    "origin": "itch",
+    "action": "updated",
+    "sourceUrl": "https://boring-games.itch.io/shut-up-and-dance",
+    "changes": [
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-6e3441f1-f6f6-4124-9a77-44a8039e91db",
+            "language": "en",
+            "text": "It's the story of a young man's life taking a turn for the worse and everything going downhill in an instant. A beloved person dies under suspect circumstances and in the blink of an eye the life you're used to is gone - a cushy home, not having to worry about money or food on the table, paying for your academic studies...\n\nA carefree life - everything gone in a heartbeat...\n\nAs it stands now there seems no way out of this so you leave school and start working to help your folks cope with the situation - financially and emotionally. Until out of the blue our protagonist receives an interesting job offer from an unexpected quarter that promises to make things better.\nBut is it going to be a curse or a blessing?\n\nWell, that will be up to you as it's you calling the shots and making the decisions...",
+            "observedOn": "2026-12-07"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-2f6d73a7-7a6e-4367-b5a8-d65e19ced536",
+    "proposalId": "itch-description:game-wands-and-witches-2dedd44ac029d065",
+    "subject": {
+      "kind": "game",
+      "id": "game-wands-and-witches-2dedd44ac029d065"
+    },
+    "appliedAt": "2026-12-07T16:03:40.199Z",
+    "origin": "itch",
+    "action": "updated",
+    "sourceUrl": "https://greatchikenstudio.itch.io/wands-and-witches",
+    "changes": [
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-ab3a43da-5775-49b5-a492-4bf4466f0b56",
+            "language": "en",
+            "text": "When you turned 18, you received a letter with an invitation to the Hogwarts Univercity of Witchcraft and Wizardry. Because magic is not for children!\n\nMain features:\n\n- Role playing system.\n- Sandbox mode.\n- You can play as either a male or a female student.\n- The player character isn't a canonical character from within the Harry Potter universe. However, the other characters are, although they may be a bit \"out of character\".\n- Hand drawn pictures made in the original style.\n- You can enroll in any of the houses. The Sorting Hat makes its decision depending on what you did in the prologue.\n\n- A campus life full of magic and events.\n\n- Your character will be able to improve his/her skills and spells to acquire new ways of interacting with others, and when I say \"interact\" I mean, basically, different lewd stuff. The main characters are not children, but adult students with their adult needs, especially if they happen to have magic at their disposal.\n\n- The player character will act according to your desires. So, he/she can be perverted, romantic, or both. It's up to you.",
+            "observedOn": "2026-12-07"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-51bcd88c-d1f7-4df0-8f8d-9bb1a9a6ddd7",
+    "proposalId": "itch-description:game-our-red-string-f3ca82a2dc3cdf89",
+    "subject": {
+      "kind": "game",
+      "id": "game-our-red-string-f3ca82a2dc3cdf89"
+    },
+    "appliedAt": "2026-12-07T16:04:00.490Z",
+    "origin": "itch",
+    "action": "updated",
+    "sourceUrl": "https://eva-kiss.itch.io/our-red-string",
+    "changes": [
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-5f1fa13d-9e93-404c-bd3d-378c60e88889",
+            "language": "en",
+            "text": "An erotic visual novel about heartbreak, self-discovery, and curious turns of fate- Lena and Ian are two very different people who find themselves in a very similar moment in their lives. Both are struggling to achieve their dreams and are dealing with the aftermath of a heavy breakup. Their lives will become intertwined, with each other and with several characters that will impact who they are and who they will become.\n\nThey will be able to experience the heights of love or the depths of lust… And your choices will impact how their story plays out. However, even choices made with the best of intentions can lead to an unexpected mess, so be mindful as you weave the thread of their Red String.",
+            "observedOn": "2026-12-07"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-74720b8c-d9f4-4f18-9a13-5ee7c8d1b21f",
+    "proposalId": "itch-description:game-routes-into-the-tomorrow-600fb863329cefe9",
+    "subject": {
+      "kind": "game",
+      "id": "game-routes-into-the-tomorrow-600fb863329cefe9"
+    },
+    "appliedAt": "2026-12-07T16:04:19.809Z",
+    "origin": "itch",
+    "action": "updated",
+    "sourceUrl": "https://voytsik.itch.io/routes-into-the-tomorrow",
+    "changes": [
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-31000d2c-318f-49eb-ae11-d3e190d0d830",
+            "language": "en",
+            "text": "An ordinary morning, an ordinary guy and an ordinary birthday. Nothing seems to change this routine. However, even unlikely events happen that adds something unusual to the life of a person, a city, or the whole world. But if given a second chance, tragedy may turn into a life-changing opportunity. Ready to take the first step?",
+            "observedOn": "2026-12-07"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-d1c29ebb-d389-4399-9a6d-1cde775ed8a3",
+    "proposalId": "itch-description:game-high-pressure-2c6751feaf1331af",
+    "subject": {
+      "kind": "game",
+      "id": "game-high-pressure-2c6751feaf1331af"
+    },
+    "appliedAt": "2026-12-07T16:05:16.058Z",
+    "origin": "itch",
+    "action": "updated",
+    "sourceUrl": "https://peter-snayde.itch.io/high-pressure",
+    "changes": [
+      {
+        "field": "sourceDescriptions",
+        "before": [
+          {
+            "linkId": "link-9c1d07e6-426b-404c-83d2-acfcbc263840",
+            "language": "en",
+            "text": "High Pressure is an adult RPG game built in RPGMaker MV where decisions matter.\nDepending on your choices Adelina will be able to remain pure or fall into lustful wanton. Keep her loyalty to the Empire, side with the Rebels or simply remain impartial as a true journalist. Earn fame and claim her prize in the contest or fade into obscurity.\nThe decisions you take will change what Adelina is willing to do. Such as changing her clothing or being more willing to engage in lewd activities.",
+            "observedOn": "2026-12-07"
+          }
+        ],
+        "after": [
+          {
+            "linkId": "link-9c1d07e6-426b-404c-83d2-acfcbc263840",
+            "language": "en",
+            "text": "High Pressure is an adult RPG game built in RPGMaker MV where decisions matter.\nDepending on your choices Adelina will be able to remain pure or fall into lustful wanton. Keep her loyalty to the Empire, side with the Rebels or simply remain impartial as a true journalist. Earn fame and claim her prize in the contest or fade into obscurity.\nThe decisions you take will change what Adelina is willing to do. Such as changing her clothing or being more willing to engage in lewd activities.",
+            "observedOn": "2026-12-07"
+          },
+          {
+            "linkId": "link-e1eb1956-52c7-4374-9858-3ddefcd2717d",
+            "language": "en",
+            "text": "Adelina Steinmeyer is heir to a small noble house that has fallen on hard times. Working as a journalist for the “Small Times” an independent publishing house in the capital of the Endar Empire.\n\nOpportunity knocks at her door as the head of the office intends to retire, offering her a chance to inherit the newspapers by taking part in a contest.\n\nWith the winds of rebellions and dissatisfaction brewing in the distant colonies of the empire. She must travel to the regions of conflict and write the best stories she can in hopes of earning her prize and restoring her house to its former glory.\n\nHer missions is easier said than done. The pressure to censor the events in favor of the Empire. The potential to use her writing to rally the Rebels. Or remain truly impartial and report the events as they happen. And adding to her troubles a string of robberies in the colony leave her with just the clothes on her back.\n\nWhich road will she walk? What will she be willing to do in order to claim her prize? And what misadventures await her?",
+            "observedOn": "2026-12-07"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-16273415-6d09-414d-909c-3ca0efded53f",
+    "proposalId": "itch-description:game-good-girl-gone-bad-e51e3e9b27aa90eb",
+    "subject": {
+      "kind": "game",
+      "id": "game-good-girl-gone-bad-e51e3e9b27aa90eb"
+    },
+    "appliedAt": "2026-12-07T16:09:20.169Z",
+    "origin": "itch",
+    "action": "updated",
+    "sourceUrl": "https://eva-kiss.itch.io/good-girl-gone-bad",
+    "changes": [
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-34531d04-ef2d-4a76-83f6-596c0662b7cc",
+            "language": "en",
+            "text": "You play as Ashley and make choices that will affect her story in a meaningful way. Are you a good girl or a bad one? Will you stay on the right path or deviate and fall prey to the temptations you'll find in your way? Whatever you choose, it will lead to interesting, exciting, and vastly different outcomes.\n\nThis game aims to present you with a complex and branching storyline, coherent characters, and a lot of freedom, with meaningful choice mechanics and hand-drawn illustrations different from the usual 3D models.\n\nAnd a lot of kinky scenes and situations!",
+            "observedOn": "2026-12-07"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-e39b5d88-1837-4413-97a4-de27b8f9e54f",
+    "proposalId": "itch-description:game-call-of-beyond-14de4fe8ff0f6956",
+    "subject": {
+      "kind": "game",
+      "id": "game-call-of-beyond-14de4fe8ff0f6956"
+    },
+    "appliedAt": "2026-12-07T16:10:03.979Z",
+    "origin": "itch",
+    "action": "updated",
+    "sourceUrl": "https://call-of-beyond-team.itch.io/call-of-beyond-07",
+    "changes": [
+      {
+        "field": "sourceDescriptions",
+        "before": [
+          {
+            "linkId": "link-a7e7ed24-0125-4437-8613-c786fb7f310c",
+            "language": "en",
+            "text": "\"Call of Beyond\" is an upcoming free third-person RPG that immerses you in a dark fantasy world where your wits and keen sense of danger will be keys to your survival.\n\nAs you embark on your journey, you will confront trials that will strip away your humanity, molding you into something altogether new.\n\nIn this immersive adventure, you play as a young acolyte of the All-Mother - a female-only religious order dedicated to uncovering the secrets of a mysterious newly-created area of the world called Ghost Frontier. Your research mission will take you to places where humans dare not tread, and where strange and terrifying creatures roam.\n\nIn \"Call of Beyond,\" you will have to use all your wits and survival skills to stay alive and thrive in this dangerous world. You will encounter a vast array of creatures, both familiar and bizarre, and navigate a landscape that is both beautiful and treacherous. As you progress, you will also have the opportunity to engage in fully animated erotic scenes, adding an extra layer of excitement to your journey.\n\n-Expansive simulated ecosystem, including bizarre flora and fauna that engage in an unending battle for survival and scarce resources.\n\n-During the day, explore the ever-sinister Ghost Frontier, scavenge for materials, craft weapons, and uncover new secrets. As night falls, find shelter, set up traps, and hide or defend yourself from the horrors that lurk in the darkness.\n\n-Unravel dark truths of the Ghost Frontier and humanity itself with the help of beings from beyond that will accompany you.\n\n-On your journey's path you will encounter a diverse cast of characters, each with their own story to tell. \n\n-As the nights go by, the lines between reality and nightmarish fantasies begin to blur. Will you be brave enough to follow the Call of Beyond?",
+            "observedOn": "2026-12-06"
+          }
+        ],
+        "after": [
+          {
+            "linkId": "link-a7e7ed24-0125-4437-8613-c786fb7f310c",
+            "language": "en",
+            "text": "\"Call of Beyond\" is an upcoming free third-person RPG that immerses you in a dark fantasy world where your wits and keen sense of danger will be keys to your survival.\n\nAs you embark on your journey, you will confront trials that will strip away your humanity, molding you into something altogether new.\n\nIn this immersive adventure, you play as a young acolyte of the All-Mother - a female-only religious order dedicated to uncovering the secrets of a mysterious newly-created area of the world called Ghost Frontier. Your research mission will take you to places where humans dare not tread, and where strange and terrifying creatures roam.\n\nIn \"Call of Beyond,\" you will have to use all your wits and survival skills to stay alive and thrive in this dangerous world. You will encounter a vast array of creatures, both familiar and bizarre, and navigate a landscape that is both beautiful and treacherous. As you progress, you will also have the opportunity to engage in fully animated erotic scenes, adding an extra layer of excitement to your journey.\n\n-Expansive simulated ecosystem, including bizarre flora and fauna that engage in an unending battle for survival and scarce resources.\n\n-During the day, explore the ever-sinister Ghost Frontier, scavenge for materials, craft weapons, and uncover new secrets. As night falls, find shelter, set up traps, and hide or defend yourself from the horrors that lurk in the darkness.\n\n-Unravel dark truths of the Ghost Frontier and humanity itself with the help of beings from beyond that will accompany you.\n\n-On your journey's path you will encounter a diverse cast of characters, each with their own story to tell. \n\n-As the nights go by, the lines between reality and nightmarish fantasies begin to blur. Will you be brave enough to follow the Call of Beyond?",
+            "observedOn": "2026-12-06"
+          },
+          {
+            "linkId": "link-167065bc-4b64-4d78-bdc2-39f6e548603d",
+            "language": "en",
+            "text": "\"Call of Beyond\" is an upcoming free third-person RPG that immerses you in a dark fantasy world where your wits and keen sense of danger will be keys to your survival.",
+            "observedOn": "2026-12-07"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-449aeda2-19c6-4ba0-a113-866e9964c14c",
+    "proposalId": "itch-description:game-beauty-and-the-thug-7153058a1a9d9eff",
+    "subject": {
+      "kind": "game",
+      "id": "game-beauty-and-the-thug-7153058a1a9d9eff"
+    },
+    "appliedAt": "2026-12-07T16:11:21.344Z",
+    "origin": "itch",
+    "action": "updated",
+    "sourceUrl": "https://zegamez.itch.io/beauty-and-the-thug",
+    "changes": [
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-06337b87-662f-4d5c-ad0c-8734610be274",
+            "language": "en",
+            "text": "Lisa thought she had her future figured out - top of her class, destined to become a doctor, certain of her path. But at nineteen, her world shattered, forcing her to grow up far too quickly. Seeking a fresh start, she heads to the city, only to stumble into trouble before even reaching her destination. That single moment changes everything.\n\nNow her heart is torn. Should she fall for the man who both fascinates and infuriates her? Or take revenge and push him out of her life forever? And what about her best friend - could the bond they’ve shared for years be hiding a love deeper than either dared to admit?\n\nYour choices will guide Lisa’s destiny - toward passion, heartbreak, or the romance of a lifetime.",
+            "observedOn": "2026-12-07"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-68dddd3b-bb95-4c3c-a7fc-8cc3795ff742",
+    "proposalId": "itch-description:game-ambers-breeding-quest-89fb125954721ad7",
+    "subject": {
+      "kind": "game",
+      "id": "game-ambers-breeding-quest-89fb125954721ad7"
+    },
+    "appliedAt": "2026-12-07T16:11:37.986Z",
+    "origin": "itch",
+    "action": "updated",
+    "sourceUrl": "https://honhonmaid.itch.io/amber-quest",
+    "changes": [
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-eb0291a0-2a49-4983-96ad-83f6d626cc30",
+            "language": "en",
+            "text": "Amber is a beastkin. Like most animals, she mates at a certain time of year when her brain goes haywire and she can't think of anything but obscene things. This year wasn't supposed to be any different, but a massive magical incident ruined all Amber's plans.",
+            "observedOn": "2026-12-07"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-40c862bd-c20d-4d70-a0cc-1ada27cd219e",
+    "proposalId": "itch-description:Be The Girl-003",
+    "subject": {
+      "kind": "game",
+      "id": "Be The Girl-003"
+    },
+    "appliedAt": "2026-12-07T16:12:03.457Z",
+    "origin": "itch",
+    "action": "updated",
+    "sourceUrl": "https://voytsik.itch.io/be-the-girl",
+    "changes": [
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-19006b36-daf3-4edd-af26-43b745b0bf06",
+            "language": "en",
+            "text": "You have been living a quiet and boring life, but one day everything changed. And this change is called the Spirit of Change. The creature that changed the destinies of many people has come to you. Will you use this opportunity to become a better person (perfect girl) or not? Everything depends only on you and only you.",
+            "observedOn": "2026-12-07"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-c5c23694-8884-4a3c-9961-7109a4985eed",
+    "proposalId": "catalog:03e4f26e-be55-4745-9f3f-29d6b9e46e44",
+    "subject": {
+      "kind": "game",
+      "id": "game-new-life-with-aunt-5ebc4be95dd35fa3"
+    },
+    "appliedAt": "2026-12-07T16:13:51.994Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-7aa591a3-0e82-4919-993e-47f9a120747f",
+            "language": "en",
+            "text": "The boy stayed at home alone with his aunt and learned about her secret at night and decided to take advantage of it!",
+            "observedOn": "2026-12-07"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-535222ac-c1f4-47b2-93ad-8671a29d7a9b",
+    "proposalId": "catalog:ced8815e-97fb-4b9a-b350-0cdf03e34d50",
+    "subject": {
+      "kind": "game",
+      "id": "game-bd99ae9d-a3ed-4b9e-8914-e5950d84d4cd"
+    },
+    "appliedAt": "2026-12-07T18:21:15.331Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "dates.lastActivity",
+        "after": {
+          "date": "2026-05-24",
+          "kind": "game_update",
+          "sourceUrl": "https://www.patreon.com/NDFerretStudio/posts/bloodriver-saga-159114006"
+        }
+      },
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-ef215851-c434-4f71-80b7-7d4ea5176f94",
+            "platform": "itch",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Itch",
+            "url": "https://ndferretstudio.itch.io/the-bloodriver-saga-retransmitter",
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-ef215851-c434-4f71-80b7-7d4ea5176f94",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://ndferretstudio.itch.io/the-bloodriver-saga-retransmitter",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-22f09fc9-2e7f-4376-9fd4-78ad026950f4",
+            "platform": "f95zone",
+            "label": "F95Zone",
+            "url": "https://f95zone.to/threads/the-bloodriver-saga-retransmitter-v0-07-hotfix-nd-ferret-studio.55066/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-506927db-11b3-4937-b171-c962cbfe9ac9",
+    "proposalId": "catalog:43ebccb3-d953-40d5-b77c-bbbc7cb404ec",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-ludvig-5e0bccae0e3104a8"
+    },
+    "appliedAt": "2026-12-07T18:44:34.184Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-c7762d7b-d5cb-47d0-b23b-0f7e092009a1",
+            "language": "en",
+            "text": "🐧Penguin\n🎩Hats enthusiast\nI live with an Alien and learn things",
+            "observedOn": "2026-12-07"
+          },
+          {
+            "linkId": "link-8c3c090f-826d-48cb-aa92-3643ef6f485d",
+            "language": "en",
+            "text": "🐧Penguin\n🎩Hats enthusiast\nI live with an Alien and learn things",
+            "observedOn": "2026-12-07"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-a2a5a451-a4bd-4094-9918-6026bfb63340",
+    "proposalId": "catalog:0645516c-4a5f-42af-a0e6-595b23ac7924",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-6e13f46e-0219-4e10-b646-7e6c30ddb2d5"
+    },
+    "appliedAt": "2026-12-07T19:06:53.855Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-4c688639-c77d-40a2-b255-aea4dcd27b39",
+            "platform": "newgrounds",
+            "label": "Newgrounds",
+            "url": "https://sphenodaile.newgrounds.com/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-908998f8-ccd7-45f7-8245-f19bf5de78a0",
+            "platform": "linktree",
+            "label": "LinkTree",
+            "url": "https://linktr.ee/sphenodaile",
+            "roles": [
+              "hub"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-7e583e42-e136-4015-8a07-02e97df4e2c6",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/sphenodaile",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-d9bcd0d1-0e46-4c08-8b9a-f24a0c872dd7",
+            "platform": "telegram",
+            "label": "Telegram",
+            "url": "https://t.me/sphenodaileNSFW",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-ecac9ddf-2942-4da3-84ff-145b91f6aedf",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/sphenodaile_dew",
+            "roles": [],
+            "public": true
+          },
+          {
+            "id": "link-24de5fcb-7359-490b-9208-d94178c6ed1b",
+            "platform": "twitter",
+            "label": "Twitter (NSFW)",
+            "url": "https://x.com/sphenodaile",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-3b8caf4f-ae51-49ff-9833-8e1ff0895651",
+            "platform": "bluesky",
+            "label": "BlueSky",
+            "url": "http://sphenodaile.bsky.social/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-5da3d30d-5707-4e69-b145-74e6b5ad3011",
+            "platform": "instagram",
+            "label": "Instagram",
+            "url": "https://www.instagram.com/sphenodaile_nsfw/",
+            "roles": [],
+            "public": true
+          },
+          {
+            "id": "link-94deb6d3-c334-43e5-b2bf-be22903a4f4b",
+            "platform": "youtube",
+            "label": "YouTube",
+            "url": "https://www.youtube.com/@Sphenodaile",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-e32d2258-e663-4284-ac80-d1ec3e2d22b2",
+            "platform": "pixiv",
+            "label": "Pixiv",
+            "url": "https://www.pixiv.net/en/users/94080299",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-e12d844f-d423-470b-b0cf-a26d9f885645",
+            "platform": "redbubble",
+            "label": "Мерч",
+            "url": "https://www.redbubble.com/people/sphenodaile/shop?asc=u",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-4c688639-c77d-40a2-b255-aea4dcd27b39",
+            "platform": "newgrounds",
+            "label": "Newgrounds",
+            "url": "https://sphenodaile.newgrounds.com/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-908998f8-ccd7-45f7-8245-f19bf5de78a0",
+            "platform": "linktree",
+            "label": "LinkTree",
+            "url": "https://linktr.ee/sphenodaile",
+            "roles": [
+              "hub"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-7e583e42-e136-4015-8a07-02e97df4e2c6",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/sphenodaile",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-d9bcd0d1-0e46-4c08-8b9a-f24a0c872dd7",
+            "platform": "telegram",
+            "label": "Telegram",
+            "url": "https://t.me/sphenodaileNSFW",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-ecac9ddf-2942-4da3-84ff-145b91f6aedf",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/sphenodaile_dew",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-24de5fcb-7359-490b-9208-d94178c6ed1b",
+            "platform": "twitter",
+            "label": "Twitter (NSFW)",
+            "url": "https://x.com/sphenodaile",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-3b8caf4f-ae51-49ff-9833-8e1ff0895651",
+            "platform": "bluesky",
+            "label": "BlueSky",
+            "url": "http://sphenodaile.bsky.social/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-5da3d30d-5707-4e69-b145-74e6b5ad3011",
+            "platform": "instagram",
+            "label": "Instagram",
+            "url": "https://www.instagram.com/sphenodaile_nsfw/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-94deb6d3-c334-43e5-b2bf-be22903a4f4b",
+            "platform": "youtube",
+            "label": "YouTube",
+            "url": "https://www.youtube.com/@Sphenodaile",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-e32d2258-e663-4284-ac80-d1ec3e2d22b2",
+            "platform": "pixiv",
+            "label": "Pixiv",
+            "url": "https://www.pixiv.net/en/users/94080299",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-e12d844f-d423-470b-b0cf-a26d9f885645",
+            "platform": "redbubble",
+            "label": "Мерч",
+            "url": "https://www.redbubble.com/people/sphenodaile/shop?asc=u",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-7e583e42-e136-4015-8a07-02e97df4e2c6",
+            "language": "en",
+            "text": "Hi,dear network traveler!\n\nWho am I ?\nI'm Sphenodaile! But you can call me Sphen, I'm a space merchant so travel with my friend Ludvig (yes, he is a penguin and a cool guy tho).We accidentally crashed on your planet ... I got a full-time job and now I don't have much time to draw, so your support on patreon will be a huge help to us!\nWhat i'm drawing ?\nI am an adult artist\nNow I'm trying to do comics and illustration series with beautiful girls",
+            "observedOn": "2026-12-07"
+          },
+          {
+            "linkId": "link-d9bcd0d1-0e46-4c08-8b9a-f24a0c872dd7",
+            "language": "uk",
+            "text": "Ваш дружній прибулець-торговець по сусідству. Малюю хтиве вечорами✨\nПродаю за дорого, показую від щирого серця💙",
+            "observedOn": "2026-12-07"
+          },
+          {
+            "linkId": "link-24de5fcb-7359-490b-9208-d94178c6ed1b",
+            "language": "en",
+            "text": "I live with a penguin and draw porn.",
+            "observedOn": "2026-12-07"
+          },
+          {
+            "linkId": "link-94deb6d3-c334-43e5-b2bf-be22903a4f4b",
+            "language": "en",
+            "text": "Hi, I'm Sphenodaile! But you can call me Sphen, I'm a space merchant who crashed here with my friend Ludvig :)\nNow, I'm an adult artist, so beware of my other social media\nI'm trying to do comics and illustration series with beautiful girls.",
+            "observedOn": "2026-12-07"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-95f02ab7-a88b-4943-8359-cf1e848ca3d7",
+    "proposalId": "catalog:268c454c-d7d5-4e1b-99fc-791da45c7c8d",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-spacepine-development-215048ab57960974"
+    },
+    "appliedAt": "2026-12-07T20:48:12.099Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-0afab318-8690-4d1c-bc1a-a881334c5f51",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/curator/45981182-SpacePine-Development/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-95070790-e411-4976-9b7a-6515dd53ed24",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/Be78KC4FQE",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-0afab318-8690-4d1c-bc1a-a881334c5f51",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/curator/45981182-SpacePine-Development/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-95070790-e411-4976-9b7a-6515dd53ed24",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/Be78KC4FQE",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-cf13c63c-e938-4819-998a-3adff7a4d3fa",
+            "platform": "discord",
+            "label": "Discord (особистий)",
+            "url": "https://discord.com/users/1339603594219094076",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-6ce663c9-4f68-4ec7-bf8e-583aa62e58c2",
+    "proposalId": "catalog:bc7f1664-4f8e-4164-9e48-1652579f0ba2",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-spacepine-development-215048ab57960974"
+    },
+    "appliedAt": "2026-12-07T20:50:55.836Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-0afab318-8690-4d1c-bc1a-a881334c5f51",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/curator/45981182-SpacePine-Development/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-95070790-e411-4976-9b7a-6515dd53ed24",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/Be78KC4FQE",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-cf13c63c-e938-4819-998a-3adff7a4d3fa",
+            "platform": "discord",
+            "label": "Discord (особистий)",
+            "url": "https://discord.com/users/1339603594219094076",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-0afab318-8690-4d1c-bc1a-a881334c5f51",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/curator/45981182-SpacePine-Development/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-95070790-e411-4976-9b7a-6515dd53ed24",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/Be78KC4FQE",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-cf13c63c-e938-4819-998a-3adff7a4d3fa",
+            "platform": "discord",
+            "label": "Discord (особистий)",
+            "url": "https://discord.com/users/1339603594219094076",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-54f29726-d536-4f69-a2fe-07fd2d678191",
+            "platform": "steam",
+            "label": "Steam (група)",
+            "url": "https://steamcommunity.com/groups/SpacePine",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-cbb38075-4729-4b93-8a4d-87a8b9ee88fe",
+    "proposalId": "catalog:df2490b0-a005-4334-b7b6-a03aa1b3cb2e",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-honhonmaid-8519cfa311ef06e1"
+    },
+    "appliedAt": "2026-12-08T10:25:56.675Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "type",
+        "before": "studio",
+        "after": "person"
+      },
+      {
+        "field": "aliases",
+        "before": [],
+        "after": [
+          {
+            "name": "Hon-Hon Chan",
+            "platform": "youtube",
+            "sourceUrl": "https://www.youtube.com/@hon-honchan1339"
+          },
+          {
+            "name": "Hitsuhon",
+            "platform": "other",
+            "sourceUrl": "https://x.com/hitsuhon"
+          }
+        ]
+      },
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-d5024bf2-c044-4d6e-9d2b-caa695a689d1",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/ambersquest",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-86ce2cc8-737a-42a9-a8a8-bd45bb305b17",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/honmaid",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-d5024bf2-c044-4d6e-9d2b-caa695a689d1",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/ambersquest",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-86ce2cc8-737a-42a9-a8a8-bd45bb305b17",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/honmaid",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-dfdfb18b-17fe-4e84-ac2c-760c68a648d0",
+            "platform": "youtube",
+            "label": "YouTube",
+            "url": "https://www.youtube.com/@hon-honchan1339",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-1fbb5313-dcf1-41ba-98a6-1087b35bc9a8",
+            "platform": "discord",
+            "label": "Discord (особистий)",
+            "url": "https://discord.com/users/165608560682598400",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-9bac6bda-09de-4866-9230-895979c8e892",
+            "platform": "twitter",
+            "label": "Twitter (неактивний)",
+            "url": "https://x.com/hitsuhon",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-4c9be05d-764f-4084-afd9-1dc6261963fb",
+    "proposalId": "catalog:d4261778-3c52-4646-9611-5a6175aa7eee",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-honhonmaid-8519cfa311ef06e1"
+    },
+    "appliedAt": "2026-12-08T10:26:20.807Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "country",
+        "before": "Не встановлено",
+        "after": "Україна"
+      }
+    ]
+  },
+  {
+    "id": "history-bde5ca23-bb8f-467e-b15e-b10666cfe743",
+    "proposalId": "catalog:af893f9f-9583-41d0-b186-df89636ae7c0",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-kitsuneyin-858449a92d5709a5"
+    },
+    "appliedAt": "2026-12-08T10:40:44.141Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "name",
+        "after": "KitsuneYin"
+      },
+      {
+        "field": "country",
+        "after": "Не встановлено"
+      },
+      {
+        "field": "type",
+        "after": "person"
+      },
+      {
+        "field": "aliases",
+        "after": []
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-6464ac25-ac27-4a6d-9ad5-91453964244d",
+            "platform": "discord",
+            "label": "Discord (особистий)",
+            "url": "https://discord.com/users/474357701347115010",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-4e809e51-a6b0-46a5-b9cb-9629ad1078ea",
+            "platform": "deviantart",
+            "label": "DeviantArt",
+            "url": "https://www.deviantart.com/kitsuneyin",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-e19d0ff7-4a49-42a6-abce-09977510351c",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/KitsuneYin",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-1d4a2e57-2902-4070-810e-292c399676e9",
+            "platform": "furaffinity",
+            "label": "Fur Affinity",
+            "url": "https://www.furaffinity.net/user/kitsuneyin/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "avatar",
+        "after": "https://i.postimg.cc/wMkqZdGL/Kitsune-Yin.png"
+      }
+    ]
+  },
+  {
+    "id": "history-155da56a-db6c-41dd-a975-4d2803de7488",
+    "proposalId": "catalog:47193ba9-6fa2-480a-a383-cc0beb08a7be",
+    "subject": {
+      "kind": "game",
+      "id": "game-ambers-breeding-quest-89fb125954721ad7"
+    },
+    "appliedAt": "2026-12-08T10:41:29.621Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "developerIds",
+        "before": [
+          "dev-honhonmaid-8519cfa311ef06e1"
+        ],
+        "after": [
+          "dev-honhonmaid-8519cfa311ef06e1",
+          "dev-kitsuneyin-858449a92d5709a5"
+        ]
+      },
+      {
+        "field": "dates.firstKnown",
+        "after": {
+          "date": "2021-12-07",
+          "kind": "announcement",
+          "sourceUrl": "https://www.patreon.com/ambersquest"
+        }
+      },
+      {
+        "field": "dates.lastActivity",
+        "after": {
+          "date": "2022-02-02",
+          "kind": "game_update",
+          "sourceUrl": "https://honhonmaid.itch.io/amber-quest/devlog/342180/january-update"
+        }
+      },
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-eb0291a0-2a49-4983-96ad-83f6d626cc30",
+            "platform": "itch",
+            "roles": [
+              "distribution",
+              "support"
+            ],
+            "label": "Itch",
+            "url": "https://honhonmaid.itch.io/amber-quest",
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-eb0291a0-2a49-4983-96ad-83f6d626cc30",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://honhonmaid.itch.io/amber-quest",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-6763d851-8f4c-455a-9c95-de4ccb7b56d7",
+    "proposalId": "catalog:b69627a1-d776-4b79-ad29-1674b4abf0d7",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-honhonmaid-8519cfa311ef06e1"
+    },
+    "appliedAt": "2026-12-08T10:57:44.916Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-d5024bf2-c044-4d6e-9d2b-caa695a689d1",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/ambersquest",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-1fbb5313-dcf1-41ba-98a6-1087b35bc9a8",
+            "platform": "discord",
+            "label": "Discord (особистий)",
+            "url": "https://discord.com/users/165608560682598400",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-86ce2cc8-737a-42a9-a8a8-bd45bb305b17",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/honmaid",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-9bac6bda-09de-4866-9230-895979c8e892",
+            "platform": "twitter",
+            "label": "Twitter (неактивний)",
+            "url": "https://x.com/hitsuhon",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-dfdfb18b-17fe-4e84-ac2c-760c68a648d0",
+            "platform": "youtube",
+            "label": "YouTube",
+            "url": "https://www.youtube.com/@hon-honchan1339",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-d5024bf2-c044-4d6e-9d2b-caa695a689d1",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/ambersquest",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-1fbb5313-dcf1-41ba-98a6-1087b35bc9a8",
+            "platform": "discord",
+            "label": "Discord (особистий)",
+            "url": "https://discord.com/users/165608560682598400",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-86ce2cc8-737a-42a9-a8a8-bd45bb305b17",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/honmaid",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-9bac6bda-09de-4866-9230-895979c8e892",
+            "platform": "twitter",
+            "label": "Twitter (неактивний)",
+            "url": "https://x.com/hitsuhon",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-dfdfb18b-17fe-4e84-ac2c-760c68a648d0",
+            "platform": "youtube",
+            "label": "YouTube",
+            "url": "https://www.youtube.com/@hon-honchan1339",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-1744c8a9-0329-4591-82f9-3ea7c171275f",
+            "platform": "other",
+            "label": "Picarto",
+            "url": "https://picarto.tv/hitsuhon/profile",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-c73cea1a-d866-4148-9f27-5a1435058938",
+    "proposalId": "catalog:a2dd527a-bd1d-4836-a18e-e8b80187559a",
+    "subject": {
+      "kind": "game",
+      "id": "game-breeding-hunt-7026d4786a616bc2"
+    },
+    "appliedAt": "2026-12-08T10:59:36.673Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "title",
+        "after": ""
+      },
+      {
+        "field": "originalTitle",
+        "after": "Breeding Hunt"
+      },
+      {
+        "field": "developerIds",
+        "after": [
+          "dev-honhonmaid-8519cfa311ef06e1"
+        ]
+      },
+      {
+        "field": "releaseStatus",
+        "after": "cancelled"
+      },
+      {
+        "field": "engine",
+        "after": null
+      },
+      {
+        "field": "year",
+        "after": null
+      },
+      {
+        "field": "dates.firstKnown",
+        "after": {
+          "date": "2019-06-03",
+          "kind": "first_public_mention",
+          "sourceUrl": "https://www.patreon.com/ambersquest"
+        }
+      },
+      {
+        "field": "dates.lastActivity",
+        "after": {
+          "date": "2019-08-05",
+          "kind": "devlog",
+          "sourceUrl": "https://www.youtube.com/watch?v=t56mey7jxds"
+        }
+      },
+      {
+        "field": "genres",
+        "after": []
+      },
+      {
+        "field": "cover",
+        "after": "/covers/Breeding Hunt.png"
+      },
+      {
+        "field": "localization.uk",
+        "after": "unavailable"
+      },
+      {
+        "field": "localization.ru",
+        "after": "unavailable"
+      },
+      {
+        "field": "links",
+        "after": []
+      },
+      {
+        "field": "regionalAvailability",
+        "after": []
+      },
+      {
+        "field": "steam",
+        "after": {
+          "appId": null,
+          "listingStatus": "not_collected"
+        }
+      }
+    ]
   }
 ]

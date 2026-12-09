@@ -4,29 +4,174 @@
       "id": "mbr-2e9ba9aa-f362-449b-93cb-cdcd40685f99",
       "personId": "dev-6e13f46e-0219-4e10-b646-7e6c30ddb2d5",
       "organizationId": "studio-001",
-      "role": "Арт",
+      "roles": [
+        "art"
+      ],
       "sourceUrl": null
     },
     {
       "id": "mbr-a9e62374-0011-4ba2-a5dd-123d81ed0d01",
       "personId": "dev-ludvig-5e0bccae0e3104a8",
       "organizationId": "studio-001",
-      "role": "Програмна частина?",
+      "roles": [
+        "programming"
+      ],
       "sourceUrl": "https://t.me/sphenodaileNSFW/497"
     },
     {
       "id": "mbr-b43d5809-80ae-4b4a-951c-6267f1d91fd5",
       "personId": "dev-orest-kwitka-c2d350afb7839cae",
       "organizationId": "dev-call-of-beyond-team-8b68683f5eaf2845",
-      "role": "Програмування",
+      "roles": [
+        "programming"
+      ],
       "sourceUrl": "https://discord.com/channels/1104704760327720990/1104714439342706688/1104720379374751774"
     },
     {
       "id": "mbr-7626aec4-886f-4391-b5a1-751fe71aab10",
       "personId": "dev-sirene-facadf166294530b",
       "organizationId": "dev-call-of-beyond-team-8b68683f5eaf2845",
-      "role": "3D-арт",
+      "roles": [
+        "art3d"
+      ],
       "sourceUrl": "https://discord.com/channels/1104704760327720990/1104714439342706688/1104720379374751774"
+    },
+    {
+      "id": "mbr-b4474f3d-202c-4a96-9db5-37bef3c9bac5",
+      "personId": "dev-peter-snayde-ec650269a2e44b1f",
+      "organizationId": "dev-steamup-18067cefc69c5f54",
+      "roles": [
+        "game_design",
+        "project_management",
+        "animation3d",
+        "programming"
+      ],
+      "sourceUrl": "https://patreon.com/SteamUP"
+    },
+    {
+      "id": "mbr-42ea02f9-1be0-4291-85b1-bf67b6a5ed75",
+      "personId": "dev-yoroi-2648517f9d3c389f",
+      "organizationId": "dev-steamup-18067cefc69c5f54",
+      "roles": [
+        "translation"
+      ],
+      "note": "англійська",
+      "sourceUrl": "https://patreon.com/SteamUP"
+    },
+    {
+      "id": "mbr-c37c5c4d-c713-44e2-adc4-dc1317b62235",
+      "person": {
+        "name": "Rita Mertens",
+        "country": "Україна",
+        "url": "https://www.deviantart.com/ritamertens"
+      },
+      "organizationId": "dev-steamup-18067cefc69c5f54",
+      "roles": [
+        "ui_design",
+        "pixel_art"
+      ],
+      "former": true,
+      "sourceUrl": "https://www.patreon.com/cw/SteamUP"
+    },
+    {
+      "id": "mbr-9eeaa13e-91c0-4257-8351-11bcfceb1cc9",
+      "person": {
+        "name": "Alice Cummings",
+        "country": "Велика Британія",
+        "url": "https://x.com/alicewritesx"
+      },
+      "organizationId": "dev-steamup-18067cefc69c5f54",
+      "roles": [
+        "writing"
+      ],
+      "sourceUrl": "https://www.patreon.com/cw/SteamUP"
+    },
+    {
+      "id": "mbr-eb248448-db45-4422-91bb-40869c12707a",
+      "person": {
+        "name": "Sunkeytail",
+        "country": null,
+        "url": "https://x.com/sunkeytail"
+      },
+      "organizationId": "dev-steamup-18067cefc69c5f54",
+      "roles": [
+        "art"
+      ],
+      "sourceUrl": "https://www.patreon.com/cw/SteamUP"
+    },
+    {
+      "id": "mbr-5176a98a-8a4c-4e32-baf2-baf685a17125",
+      "person": {
+        "name": "Fanatisk",
+        "country": null,
+        "url": "https://www.hentai-foundry.com/user/Fanatisk/profile"
+      },
+      "organizationId": "dev-steamup-18067cefc69c5f54",
+      "roles": [
+        "Сценарій сцен"
+      ],
+      "former": true,
+      "sourceUrl": "https://www.patreon.com/cw/SteamUP"
+    },
+    {
+      "id": "mbr-85623bec-0cd4-4b4c-a4da-98e6c5361dab",
+      "person": {
+        "name": "Myrhail",
+        "country": null,
+        "url": "https://x.com/myrhail"
+      },
+      "organizationId": "dev-steamup-18067cefc69c5f54",
+      "roles": [
+        "Сценарій сцен"
+      ],
+      "former": true,
+      "sourceUrl": "https://www.patreon.com/cw/SteamUP"
+    },
+    {
+      "id": "mbr-1c390733-aff5-450b-bfb7-45511911b718",
+      "person": {
+        "name": "Eollyn",
+        "country": null,
+        "url": "https://x.com/EollynArt"
+      },
+      "organizationId": "dev-steamup-18067cefc69c5f54",
+      "roles": [
+        "character_design"
+      ],
+      "note": "Дизайн Аделіни",
+      "former": true,
+      "sourceUrl": "https://www.patreon.com/cw/SteamUP"
+    },
+    {
+      "id": "mbr-0b8b81c8-0c8d-4629-9afb-899efb4f79bd",
+      "person": {
+        "name": "Beyumi (Ms Cloud)",
+        "country": null,
+        "url": "https://x.com/ms_cloud"
+      },
+      "organizationId": "dev-steamup-18067cefc69c5f54",
+      "roles": [
+        "art"
+      ],
+      "note": "Сцена душу та темного провулку",
+      "former": true,
+      "sourceUrl": "https://www.patreon.com/cw/SteamUP"
+    },
+    {
+      "id": "mbr-734169b7-dece-4ea6-afd6-d1c451c454c6",
+      "person": {
+        "name": "Otep Ignacio",
+        "country": "Філіппіни",
+        "url": "https://www.fiverr.com/tepignacio/create-a-pixel-art-and-design-of-your-choice"
+      },
+      "organizationId": "dev-steamup-18067cefc69c5f54",
+      "roles": [
+        "pixel_art",
+        "animation2d"
+      ],
+      "note": "Анімації модуля боїв",
+      "former": true,
+      "sourceUrl": "https://www.patreon.com/cw/SteamUP"
     }
   ],
   "credits": [
@@ -35,7 +180,9 @@
       "gameId": "game-001",
       "personId": "dev-6e13f46e-0219-4e10-b646-7e6c30ddb2d5",
       "organizationId": "studio-001",
-      "role": "Арт",
+      "roles": [
+        "art"
+      ],
       "sourceUrl": null
     },
     {
@@ -43,7 +190,9 @@
       "gameId": "game-001",
       "personId": "dev-ludvig-5e0bccae0e3104a8",
       "organizationId": "studio-001",
-      "role": "Програмна частина?",
+      "roles": [
+        "programming"
+      ],
       "sourceUrl": "https://t.me/sphenodaileNSFW/497"
     },
     {
@@ -51,7 +200,9 @@
       "gameId": "game-call-of-beyond-14de4fe8ff0f6956",
       "personId": "dev-orest-kwitka-c2d350afb7839cae",
       "organizationId": "dev-call-of-beyond-team-8b68683f5eaf2845",
-      "role": "Програмування",
+      "roles": [
+        "programming"
+      ],
       "sourceUrl": "https://discord.com/channels/1104704760327720990/1104714439342706688/1104720379374751774"
     },
     {
@@ -59,8 +210,23 @@
       "gameId": "game-call-of-beyond-14de4fe8ff0f6956",
       "personId": "dev-sirene-facadf166294530b",
       "organizationId": "dev-call-of-beyond-team-8b68683f5eaf2845",
-      "role": "3D-арт",
+      "roles": [
+        "art3d"
+      ],
       "sourceUrl": "https://discord.com/channels/1104704760327720990/1104714439342706688/1104720379374751774"
+    },
+    {
+      "id": "credit-2568b067-f4fb-4857-88ec-ae89a0167e99",
+      "gameId": "game-high-pressure-2c6751feaf1331af",
+      "personId": "dev-peter-snayde-ec650269a2e44b1f",
+      "organizationId": "dev-steamup-18067cefc69c5f54",
+      "roles": [
+        "project_management",
+        "game_design",
+        "programming",
+        "animation3d"
+      ],
+      "sourceUrl": "https://www.patreon.com/cw/SteamUP"
     }
   ]
 }

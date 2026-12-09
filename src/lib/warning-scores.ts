@@ -6,6 +6,8 @@ export type WarningStandard = {
   description: string;
   assessment: string;
   points: number;
+  /** A warning about how the developer works: it reaches the other games of the developers of a game that has it. */
+  spreadsToDeveloperGames?: true;
 };
 
 type ClaimContent = {
@@ -87,7 +89,11 @@ export type WarningRow = {
   sources: ClaimSource[];
 };
 export type Severity = 'warning' | 'critical';
-export type RelatedWarnings = { kind: 'game' | 'developer' | 'member'; id: string; title: string; slug: string; rows: WarningRow[] };
+export type RelatedWarnings = {
+  kind: 'game' | 'developer' | 'member'; id: string; title: string; slug: string; rows: WarningRow[];
+  /** For another game of the same developers: the developers it is shared with. */
+  via?: { id: string; title: string; slug: string }[];
+};
 export type WarningRating = {
   rows: WarningRow[];
   related: RelatedWarnings[];
@@ -100,7 +106,7 @@ export type WarningRating = {
 /** Negative points from which an entity is no longer just informed about, but not recommended. */
 export const criticalPoints = 5;
 export const severityLabels: Record<Severity, string> = {
-  warning: 'Є застереження',
+  warning: 'Застерігаємо',
   critical: 'Не рекомендуємо',
 };
 
@@ -374,6 +380,25 @@ export function scoreWarnings(
         related.push({ kind: 'developer', id, title: developer.name ?? id, slug: developer.slug ?? id, rows });
       }
     }
+    // Warnings about how the developer works, found on its other games (one step: game → developer → its games).
+    const siblings = new Map<string, RelatedWarnings>();
+    for (const id of new Set(game.developerIds)) {
+      const developer = developers.find(item => item.id === id);
+      if (!developer) continue;
+      for (const other of games) {
+        if (other.id === game.id || !other.developerIds.includes(id)) continue;
+        const rows = gameRows.get(other.id)!.filter(row => polarityOf(row.assessment) === 'negative'
+          && standardById.get(row.reason)?.spreadsToDeveloperGames).map(row => ({ ...row }));
+        if (!rows.length) continue;
+        const via = { id, title: developer.name ?? id, slug: developer.slug ?? id };
+        const known = siblings.get(other.id);
+        if (known) known.via!.push(via);
+        else siblings.set(other.id, {
+          kind: 'game', id: other.id, title: other.title || other.originalTitle || other.slug, slug: other.slug, rows, via: [via],
+        });
+      }
+    }
+    related.push(...siblings.values());
     byGame.set(game.id, buildRating(gameRows.get(game.id)!.map(row => ({ ...row })), related));
   }
 

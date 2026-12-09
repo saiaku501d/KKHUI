@@ -73,6 +73,15 @@ test('створення твердження і стандарту не пер�
   await saveWarningStandard(form({...standard,label:'Ще один стандарт'}));
   const standards = await read('warning-standards.json');
   assert.deepEqual(standards.slice(-2).map(item => [item.label,item.points]),[['Позитивний стандарт',1],['Ще один стандарт',1]]);
+
+  // «Стосується розробника»: an unticked box is simply not sent; a positive statement cannot spread.
+  const spreading = {...standard,label:'Російський видавець',assessment:'warning',spreadsToDeveloperGames:'1'};
+  const spreadId = url(await saveWarningStandard(form(spreading))).searchParams.get('standard');
+  const spreadPage = await renderWarningStandards(url(`/warning-standards?standard=${spreadId}`),'token','');
+  assert.match(spreadPage,/name="spreadsToDeveloperGames" value="1" checked/);
+  assert.equal((await read('warning-standards.json')).find(item => item.id === spreadId).spreadsToDeveloperGames,true);
+  await assert.rejects(saveWarningStandard(form({...spreading,label:'Позитивне',assessment:'positive'})),{status:422});
+  assert.ok(!(await read('warning-standards.json')).find(item => item.id === id).spreadsToDeveloperGames);
 });
 
 test('пакетна перевірка мов зберігає лише вибрані записи й джерела', async t => {

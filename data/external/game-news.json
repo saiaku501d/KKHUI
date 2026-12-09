@@ -1,0 +1,1184 @@
+{
+  "schemaVersion": 1,
+  "entries": {
+    "game-001": {
+      "steam": {
+        "checkedAt": "2026-12-07T18:07:26.613Z",
+        "items": []
+      }
+    },
+    "game-002": {
+      "steam": {
+        "checkedAt": "2026-12-07T18:07:26.613Z",
+        "items": [
+          {
+            "title": null,
+            "version": null,
+            "date": "2025-02-12",
+            "url": "https://store.steampowered.com/news/app/3333940/view/512950040394727446",
+            "excerpt": null,
+            "kind": "update",
+            "adult": true
+          }
+        ]
+      }
+    },
+    "game-c7ce2fb0-65bc-417a-b420-453376c7b615": {
+      "steam": {
+        "checkedAt": "2026-12-07T18:07:26.613Z",
+        "items": [
+          {
+            "title": null,
+            "version": null,
+            "date": "2026-11-06",
+            "url": "https://store.steampowered.com/news/app/5200360/view/669507309399965905",
+            "excerpt": null,
+            "kind": "patch",
+            "adult": true
+          },
+          {
+            "title": null,
+            "version": null,
+            "date": "2026-11-04",
+            "url": "https://store.steampowered.com/news/app/5200360/view/669507202639201028",
+            "excerpt": null,
+            "kind": "patch",
+            "adult": true
+          },
+          {
+            "title": null,
+            "version": null,
+            "date": "2026-11-01",
+            "url": "https://store.steampowered.com/news/app/5200360/view/669506565056759977",
+            "excerpt": null,
+            "kind": "patch",
+            "adult": true
+          },
+          {
+            "title": null,
+            "version": null,
+            "date": "2026-10-21",
+            "url": "https://store.steampowered.com/news/app/5200360/view/669505930872752863",
+            "excerpt": null,
+            "kind": "patch",
+            "adult": true
+          }
+        ]
+      }
+    },
+    "game-our-red-string-f3ca82a2dc3cdf89": {
+      "steam": {
+        "checkedAt": "2026-12-07T18:07:26.613Z",
+        "items": [
+          {
+            "title": null,
+            "version": "15.1",
+            "date": "2026-08-14",
+            "url": "https://store.steampowered.com/news/app/3669040/view/461208205952813168",
+            "excerpt": null,
+            "kind": "patch",
+            "adult": true
+          },
+          {
+            "title": null,
+            "version": null,
+            "date": "2026-03-22",
+            "url": "https://store.steampowered.com/news/app/3669040/view/528748782770193636",
+            "excerpt": null,
+            "kind": "patch",
+            "adult": true
+          },
+          {
+            "title": null,
+            "version": null,
+            "date": "2026-03-20",
+            "url": "https://store.steampowered.com/news/app/3669040/view/528748782770193428",
+            "excerpt": null,
+            "kind": "patch",
+            "adult": true
+          }
+        ]
+      },
+      "itch": {
+        "checkedAt": "2026-12-07T18:15:36.293Z",
+        "items": [
+          {
+            "title": "Our Red String - Chapter 15.2.3 is out!",
+            "version": null,
+            "date": "2026-10-10",
+            "url": "https://eva-kiss.itch.io/our-red-string/devlog/1700805/our-red-string-chapter-1523-is-out",
+            "excerpt": "This update focuses on the events of the MMA tournament and their immediate aftermath , with an emphasis on advancing the plot and the conflicts between characters. I’ve also included a scene that h..."
+          },
+          {
+            "title": "Our Red String Chapter 14.2 is out!",
+            "version": null,
+            "date": "2026-03-27",
+            "url": "https://eva-kiss.itch.io/our-red-string/devlog/1470555/our-red-string-chapter-142-is-out",
+            "excerpt": "Our Red String has been updated with its latest installment, the second part of Chapter 14 which completes the Nymph shooting event ! You'll notice the price of the game has increased; this is due to..."
+          },
+          {
+            "title": "Our Red String Chapter 14.1 Release!",
+            "version": null,
+            "date": "2025-10-28",
+            "url": "https://eva-kiss.itch.io/our-red-string/devlog/1096499/our-red-string-chapter-141-release",
+            "excerpt": "This new update contains the entirety of Chapters 1-13 , plus the first half of Chapter 14 ! This new chapter covers the first two days of the three that make up Billy’s event, told from Lena’s PO..."
+          },
+          {
+            "title": "Our Red String Chapter 12 Release!",
+            "version": null,
+            "date": "2024-12-08",
+            "url": "https://eva-kiss.itch.io/our-red-string/devlog/847163/our-red-string-chapter-12-release",
+            "excerpt": "This new update contains the entirety of Chapters 1-12 , plus the prologue to Chapter 13 ! In this update, you'll take Ian through the MMA tournament, and also enjoy the summer vacation at the beach h..."
+          },
+          {
+            "title": "Our Red String Chapters 10 and 11 released!",
+            "version": null,
+            "date": "2023-11-04",
+            "url": "https://eva-kiss.itch.io/our-red-string/devlog/631009/our-red-string-chapters-10-and-11-released",
+            "excerpt": "Hello everyone! Chapters 10 and 11 of Our Red String have finally been added to Itch.io. These 2 new chapters pack a ton of content, choices, consequences, intrigue and lewd scenes, and expand on the..."
+          }
+        ]
+      }
+    },
+    "game-shut-up-and-dance-ed486ae5f9829f55": {
+      "steam": {
+        "checkedAt": "2026-12-07T18:07:26.613Z",
+        "items": [
+          {
+            "title": null,
+            "version": null,
+            "date": "2026-12-02",
+            "url": "https://store.steampowered.com/news/app/2218930/view/704412002724874989",
+            "excerpt": null,
+            "adult": true
+          },
+          {
+            "title": null,
+            "version": null,
+            "date": "2026-11-25",
+            "url": "https://store.steampowered.com/news/app/2218930/view/704411368981267802",
+            "excerpt": null,
+            "adult": true
+          },
+          {
+            "title": null,
+            "version": null,
+            "date": "2026-11-18",
+            "url": "https://store.steampowered.com/news/app/2218930/view/696529526775088094",
+            "excerpt": null,
+            "adult": true
+          },
+          {
+            "title": null,
+            "version": null,
+            "date": "2026-11-11",
+            "url": "https://store.steampowered.com/news/app/2218930/view/704410368784466578",
+            "excerpt": null,
+            "adult": true
+          },
+          {
+            "title": null,
+            "version": null,
+            "date": "2026-11-04",
+            "url": "https://store.steampowered.com/news/app/2218930/view/704409462168882409",
+            "excerpt": null,
+            "adult": true
+          }
+        ]
+      },
+      "itch": {
+        "checkedAt": "2026-12-07T18:15:36.293Z",
+        "items": [
+          {
+            "title": "Episode 11 is Live on Itch!",
+            "version": null,
+            "date": "2026-05-04",
+            "url": "https://boring-games.itch.io/shut-up-and-dance/devlog/1511708/episode-11-is-live-on-itch",
+            "excerpt": "Hey guys! Episode 11 is finally available on Itch! This is the biggest update I’ve ever made for Shut Up and Dance . It took a lot more time, effort, and work than I originally expected, especially..."
+          },
+          {
+            "title": "\"Shut Up and Dance\" Live on Steam Now!",
+            "version": null,
+            "date": "2024-05-30",
+            "url": "https://boring-games.itch.io/shut-up-and-dance/devlog/740420/shut-up-and-dance-live-on-steam-now",
+            "excerpt": "Hey guys! \"Shut Up and Dance: Special Edition is available on Steam now! You can get the game, add it to your library and have access to all the released and future episodes in one place with a nice l..."
+          },
+          {
+            "title": "Fellow Developer: TremmiGames on Itch.io",
+            "version": null,
+            "date": "2024-03-26",
+            "url": "https://boring-games.itch.io/shut-up-and-dance/devlog/703079/fellow-developer-tremmigames-on-itchio",
+            "excerpt": "TWITTER | STEAM | DISCORD | ITCH | SITE | SUBSCRIBER Hey guys! I want to introduce you to my fellow game developer, Tremmi, and his wonderful project My Ex-Future Family! First season is finished! A c..."
+          },
+          {
+            "title": "New Update! Episode 6 Remake Release Date!",
+            "version": null,
+            "date": "2024-03-08",
+            "url": "https://boring-games.itch.io/shut-up-and-dance/devlog/694125/new-update-episode-6-remake-release-date",
+            "excerpt": "Hey guys! The new update will be uploaded on Itch on Monday [2024-03-11 - 18:00 UTC] https://boring-games.itch.io/suad-special ===Changelog=== - 836 still images | 649 in Regular version. - 28 animati..."
+          },
+          {
+            "title": "Demo Is Now Live on Steam!",
+            "version": null,
+            "date": "2023-12-21",
+            "url": "https://boring-games.itch.io/shut-up-and-dance/devlog/653738/demo-is-now-live-on-steam",
+            "excerpt": "Hey guys! Demo version of \"Shut Up and Dance\" is now live on Steam! Feel free to add it to your library before the main release which is not too far away as well! The demo is basically the first episo..."
+          }
+        ]
+      }
+    },
+    "game-lewd-massage-027320f782322637": {
+      "steam": {
+        "checkedAt": "2026-12-07T18:07:26.613Z",
+        "items": []
+      }
+    },
+    "game-parasite-echo-ddebf6ade16924b3": {
+      "steam": {
+        "checkedAt": "2026-12-07T18:07:26.613Z",
+        "items": [
+          {
+            "title": null,
+            "version": "0.0.65",
+            "date": "2026-11-27",
+            "url": "https://store.steampowered.com/news/app/3645530/view/671760905424340648",
+            "excerpt": null,
+            "adult": true
+          },
+          {
+            "title": null,
+            "version": "0.0.60",
+            "date": "2026-09-30",
+            "url": "https://store.steampowered.com/news/app/3645530/view/671755828227735657",
+            "excerpt": null,
+            "adult": true
+          },
+          {
+            "title": null,
+            "version": "0.0.55",
+            "date": "2026-07-24",
+            "url": "https://store.steampowered.com/news/app/3645530/view/672875385849907832",
+            "excerpt": null,
+            "adult": true
+          },
+          {
+            "title": null,
+            "version": "0.0.50",
+            "date": "2026-05-22",
+            "url": "https://store.steampowered.com/news/app/3645530/view/684128677863096917",
+            "excerpt": null,
+            "adult": true
+          },
+          {
+            "title": null,
+            "version": "0.0.45",
+            "date": "2026-03-21",
+            "url": "https://store.steampowered.com/news/app/3645530/view/490468185936495814",
+            "excerpt": null,
+            "adult": true
+          }
+        ]
+      }
+    },
+    "game-the-ark-sci-fi-adult-game-9a04ec974026090e": {
+      "steam": {
+        "checkedAt": "2026-12-07T18:07:26.613Z",
+        "items": [
+          {
+            "title": null,
+            "version": null,
+            "date": "2024-06-28",
+            "url": "https://store.steampowered.com/news/app/2940250/view/4243035499693644672",
+            "excerpt": null,
+            "adult": true
+          }
+        ]
+      },
+      "itch": {
+        "checkedAt": "2026-12-07T18:15:36.293Z",
+        "items": [
+          {
+            "title": "Lewd Massage 💦🔞available on Steam",
+            "version": null,
+            "date": "2026-10-08",
+            "url": "https://theaesthetik.itch.io/the-ark/devlog/1697636/lewd-massage-available-on-steam",
+            "excerpt": null
+          },
+          {
+            "title": "STEAM RELEASE!",
+            "version": null,
+            "date": "2024-06-28",
+            "url": "https://theaesthetik.itch.io/the-ark/devlog/756448/steam-release",
+            "excerpt": "Hello everyone, now you can buy The Ark Adult Game on Steam. Take advantage of the launch discount! BUY IT NOW..."
+          },
+          {
+            "title": "Steam Release!",
+            "version": null,
+            "date": "2024-05-03",
+            "url": "https://theaesthetik.itch.io/the-ark/devlog/725091/steam-release",
+            "excerpt": "Hello again, I have prepared the store page for The Ark Adult Game on Steam. I will be releasing a new version of the game along with the release of the game on Steam, this version will have bug fixes..."
+          },
+          {
+            "title": "The Ark | Echelonis I",
+            "version": null,
+            "date": "2024-03-29",
+            "url": "https://theaesthetik.itch.io/the-ark/devlog/705764/the-ark-echelonis-i",
+            "excerpt": "Finally, it's here! It's been 4 months of hard work. I've decided to save the secondary mission content for the next update. I believe this version already has enough content, and I wanted to get your..."
+          },
+          {
+            "title": "Echelonis I - Devlog",
+            "version": null,
+            "date": "2024-03-29",
+            "url": "https://theaesthetik.itch.io/the-ark/devlog/705763/echelonis-i-devlog",
+            "excerpt": "Many bugs fixes Added filters to the Inventory (weapons, usable items, wardrobes, key items) Added Quest Journal section to Menu Added Map section to Menu Now you can save at any moment (after the tut..."
+          }
+        ]
+      }
+    },
+    "game-velvets-veil-ea02e8bff1225991": {
+      "steam": {
+        "checkedAt": "2026-12-07T18:07:26.613Z",
+        "items": []
+      }
+    },
+    "game-hentai-nazi-girl-c18157d3e2746c65": {
+      "steam": {
+        "checkedAt": "2026-12-07T18:07:26.613Z",
+        "items": [
+          {
+            "title": "Update #1: Added achievements",
+            "version": null,
+            "date": "2022-09-27",
+            "url": "https://store.steampowered.com/news/app/2084520/view/3291591738160918759",
+            "excerpt": "And here is the update And what has changed?: • Added video on TV (No, well, it's cool, rate it) • Added music in the background (yes, yes, I forgot it, what does it start) • Changes made to the location • Fixed visual bugs • Removed part of the vegetation to have more fps •…",
+            "kind": "patch",
+            "language": "en"
+          }
+        ]
+      }
+    },
+    "game-hentai-secrets-82a396856e8a0e0d": {
+      "steam": {
+        "checkedAt": "2026-12-07T18:07:26.613Z",
+        "items": [
+          {
+            "title": "Update #1: Spring came",
+            "version": null,
+            "date": "2023-02-25",
+            "url": "https://store.steampowered.com/news/app/2301040/view/3683418857213706381",
+            "excerpt": "Hello players, We have released a new update that adds even more features to our game! The new update includes the following changes: New Plants: Now even more vegetation has been added to our game, which creates amazing landscapes. Changed location: we have updated our game to…",
+            "kind": "update",
+            "language": "en"
+          }
+        ]
+      }
+    },
+    "game-hentai-angel-smite-the-nazis-3e4511c258dc3ed6": {
+      "steam": {
+        "checkedAt": "2026-12-07T18:07:26.613Z",
+        "items": [
+          {
+            "title": "А ось і реліз",
+            "version": null,
+            "date": "2023-05-25",
+            "url": "https://store.steampowered.com/news/app/2380590/view/3689056597613812653",
+            "excerpt": "Всім привіт, гра вже стала чудово прохідна зі своїми пасхалками та гумором. Дякуємо всім за фідбеки та допомогу в розробці :) Приємної гри всім та доброго дня.",
+            "language": "uk"
+          },
+          {
+            "title": "Оновлення №5: Розкажу я тобі...",
+            "version": null,
+            "date": "2023-05-19",
+            "url": "https://store.steampowered.com/news/app/2380590/view/3722832960595148434",
+            "excerpt": "Привіт, я тут зробив чергове оновлення. Вже ідеї закінчуються, ех... Список змін: • Деякі танцюючі хлопці в Ангарі можуть вам розповісти історію або жарт. Просто підійдіть до них:) • Хлопці в ангарі трохи перемістилися (літали у повітрі) • Виправлені деякі хітбокси Якщо ти це…",
+            "kind": "update",
+            "language": "uk"
+          },
+          {
+            "title": "Оновлення №4: Телекінез?",
+            "version": null,
+            "date": "2023-05-11",
+            "url": "https://store.steampowered.com/news/app/2380590/view/6991319851935108230",
+            "excerpt": "Привіт, спала на думку ідея, ось реалізував для вас. Список змін: • Тепер можна переносити деякі невеликі речі (наприклад: Ракети (не все), ящики); (( Для того, щоб рухати речі, треба стати перед об'єктом і затиснути лівий клік і рухати мишкою )) • Видалено дерево, що стирчало з…",
+            "kind": "update",
+            "language": "uk"
+          },
+          {
+            "title": "Оновлення №3: С...с...с..Соски",
+            "version": null,
+            "date": "2023-05-05",
+            "url": "https://store.steampowered.com/news/app/2380590/view/3695810094441574098",
+            "excerpt": "Привіт, прочитав відгуки на гру, зробив невелике оновлення для вас. Список змін: • Барикада з мішків опустилася. (До цього була трохи в повітрі); • На прохання одного гравця: Соски дівчата стали яскравішими, красивішими і більшими; • Поправлений баг, коли гравець застряг біля…",
+            "kind": "update",
+            "language": "uk"
+          },
+          {
+            "title": "Міні-оновлення №2: Оп, а що тут у нас",
+            "version": null,
+            "date": "2023-04-28",
+            "url": "https://store.steampowered.com/news/app/2380590/view/3695809461618708261",
+            "excerpt": "А я ось тут поїсти приніс, тримайте. Список змін: • Додані нові спавни ворогів, тепер їх ще більше; • Виправлена проблема, через яку неможливо було отримати досягнення Lady H. • Прибрані дрібні кущі з картки",
+            "kind": "patch",
+            "language": "uk"
+          }
+        ]
+      }
+    },
+    "game-st-maria-village-6019b853e56f3191": {
+      "steam": {
+        "checkedAt": "2026-12-07T18:07:26.613Z",
+        "items": []
+      },
+      "itch": {
+        "checkedAt": "2026-12-07T18:15:36.293Z",
+        "items": [
+          {
+            "title": "A Question and Some Appreciation!",
+            "version": null,
+            "date": "2025-03-24",
+            "url": "https://ecclesia-feriae.itch.io/st-maria-village/devlog/911547/a-question-and-some-appreciation",
+            "excerpt": "Hello! I’ve got some news — my game now has two languages ! I’ve translated all the text into English and plan to add Simplified Chinese and Spanish next. As I mentioned before, these will be ma..."
+          },
+          {
+            "title": "🌟❄️Merry Christmas and Happy Holidays!❄️🌟",
+            "version": null,
+            "date": "2024-12-25",
+            "url": "https://ecclesia-feriae.itch.io/st-maria-village/devlog/857067/merry-christmas-and-happy-holidays",
+            "excerpt": "Merry Christmas and Happy Holidays! May your days be filled with love, pleasure, happiness, and plenty of delicious treats to enjoy with those you cherish most! 🎅🏼🎄🎁 Thank you so much for..."
+          },
+          {
+            "title": "The work on the final mini-game is complete!",
+            "version": null,
+            "date": "2024-11-10",
+            "url": "https://ecclesia-feriae.itch.io/st-maria-village/devlog/831589/the-work-on-the-final-mini-game-is-complete",
+            "excerpt": "Finally, the work on the final mini-game is complete! Thank you all so much for your patience; this was a challenging phase in my game development. You can check out the full mini-game gameplay on my..."
+          },
+          {
+            "title": "Oh God!",
+            "version": null,
+            "date": "2024-08-22",
+            "url": "https://ecclesia-feriae.itch.io/st-maria-village/devlog/786239/oh-god",
+            "excerpt": "Hello! Thank you to everyone who is supporting me and eagerly waiting for the release of my game. At this stage, I only have a few bugs left to fix in one of the mini-games and the game overall, finis..."
+          },
+          {
+            "title": "Game Trailer and Confirmed Features!",
+            "version": null,
+            "date": "2024-05-14",
+            "url": "https://ecclesia-feriae.itch.io/st-maria-village/devlog/731360/game-trailer-and-confirmed-features",
+            "excerpt": "Now there's a trailer on the game's Steam page! You can watch it on Steam or Twitter . New Features and Approved Content: Initially, my game didn't include any puzzles at all, but later I decided to a..."
+          }
+        ]
+      }
+    },
+    "game-the-knight-of-the-crimson-tower-064bd31ef2b74d07": {
+      "steam": {
+        "checkedAt": "2026-12-07T18:07:26.613Z",
+        "items": [
+          {
+            "title": "Артбук по світу \"Лицаря багряної вежі\" — таємниці минулого та майбутнього",
+            "version": null,
+            "date": "2023-07-25",
+            "url": "https://store.steampowered.com/news/app/1187190/view/3674425063138772681",
+            "excerpt": "Який же ярмарок — і без подарунків для принцеси? То ж ми зробили цей невеличкий гарненький гайд для Леді Лаури — і для вас! — щоб свято пройшло якнайкраще! Цей (начебто) артбук — можливість зазирнути у те, що відбувається у світі \"Лицаря багряної вежі\", а також у те, що ще тільки…",
+            "kind": "major",
+            "language": "uk"
+          },
+          {
+            "title": "Нове DLC \"Гості на порозі\" нарешті у Steam!",
+            "version": null,
+            "date": "2023-01-16",
+            "url": "https://store.steampowered.com/news/app/1187190/view/5339613904788160782",
+            "excerpt": "Зустрічайте третє DLC для \"Лицаря Багряної вежі\" — \"Гості на порозі\"! Познайомтеся з новими героями та дізнайтеся щось нове про світ, в якому вони живуть та про магію, що його просотує.",
+            "kind": "patch",
+            "language": "uk"
+          },
+          {
+            "title": "Нові речі, ще одна мова та анонс DLC",
+            "version": null,
+            "date": "2022-09-17",
+            "url": "https://store.steampowered.com/news/app/1187190/view/5965603484768483461",
+            "excerpt": "Вітаємо, шановні! Зустрічайте нарешті українську локалізацію! Протягом останніх кількох місяців ми старанно працювали, щоб завершити перше серйозне оновлення для The Knight of the Crimson Tower. До нього входить: • переклад українською (досить важлива річ для нас, як для…",
+            "kind": "patch",
+            "language": "uk"
+          }
+        ]
+      }
+    },
+    "game-raid-496c17c2efdb8f93": {
+      "steam": {
+        "checkedAt": "2026-12-07T18:07:26.613Z",
+        "items": [
+          {
+            "title": "Українська локалізація Рейду!",
+            "version": null,
+            "date": "2023-05-15",
+            "url": "https://store.steampowered.com/news/app/1239470/view/5371149883169762224",
+            "excerpt": "Після кількох місяців інтенсивного кодування та перекладу ми з гордістю представляємо українську мову у Рейді. Зроблено з любов’ю та бажанням якнайкраще передати думку, що нас захоплювала, коли ми вперше писали цю історію. Сподіваємось, вам сподобається. Попередження для гравців…",
+            "kind": "major",
+            "language": "uk"
+          }
+        ]
+      }
+    },
+    "game-lifesigns-576d7de7f319ad8d": {
+      "steam": {
+        "checkedAt": "2026-12-07T18:07:26.613Z",
+        "items": [
+          {
+            "title": null,
+            "version": null,
+            "date": "2024-01-29",
+            "url": "https://store.steampowered.com/news/app/1383620/view/3999827172042436770",
+            "excerpt": null,
+            "kind": "major",
+            "adult": true
+          },
+          {
+            "title": "Lifesigns: \"The Monster\" DLC",
+            "version": null,
+            "date": "2023-09-18",
+            "url": "https://store.steampowered.com/news/app/1383620/view/7132068756344741830",
+            "excerpt": "Ті, хто читав Lifesigns і дивувався: «Гей, а як Майя взагалі про все це дізналася?» — настав час нарешті пролити трохи (красного) світла! \"The Monster\" надасть відповіді, яких ви шукали, та навіть більше. Нові події, нові сумнівні рішення та кілька нових старих друзів. А точніше…",
+            "kind": "major",
+            "language": "uk"
+          },
+          {
+            "title": "Lifesigns of hope",
+            "version": null,
+            "date": "2022-03-24",
+            "url": "https://store.steampowered.com/news/app/1383620/view/3086661466492680993",
+            "excerpt": "Our small developer team was born in Ukraine, as well as like its members. We tell stories about acceptance and about the battles with the darkness within, but we could hardly ever imagine that a day will come when darkness emerges from the outside. On February, 24 russian troops…",
+            "language": "en"
+          }
+        ]
+      }
+    },
+    "game-for-ever-melancholia-a4c792d498b1badd": {
+      "steam": {
+        "checkedAt": "2026-12-07T18:07:26.613Z",
+        "items": []
+      }
+    },
+    "game-phantoms-68a6602cc8feab89": {
+      "steam": {
+        "checkedAt": "2026-12-07T18:07:26.613Z",
+        "items": [
+          {
+            "title": null,
+            "version": null,
+            "date": "2026-05-17",
+            "url": "https://store.steampowered.com/news/app/3393580/view/687505846706373178",
+            "excerpt": null,
+            "kind": "patch",
+            "adult": true
+          }
+        ]
+      }
+    },
+    "game-sand-story-1f4eb384413c81dc": {
+      "steam": {
+        "checkedAt": "2026-12-07T18:07:26.613Z",
+        "items": [
+          {
+            "title": null,
+            "version": null,
+            "date": "2024-02-04",
+            "url": "https://store.steampowered.com/news/app/1749420/view/4030227267356537885",
+            "excerpt": null,
+            "kind": "patch",
+            "adult": true
+          },
+          {
+            "title": null,
+            "version": null,
+            "date": "2024-01-19",
+            "url": "https://store.steampowered.com/news/app/1749420/view/3976182640094940299",
+            "excerpt": null,
+            "kind": "patch",
+            "adult": true
+          }
+        ]
+      }
+    },
+    "game-office-love-affair-c8a163e28d8ae2ca": {
+      "steam": {
+        "checkedAt": "2026-12-07T18:07:26.613Z",
+        "items": [
+          {
+            "title": "03.02.22 Update",
+            "version": null,
+            "date": "2022-02-03",
+            "url": "https://store.steampowered.com/news/app/1597430/view/3109175025004999001",
+            "excerpt": "• Added vSync • Fixed minor bugs • Updated engine version",
+            "kind": "patch",
+            "language": "en"
+          }
+        ]
+      }
+    },
+    "game-milf-city-8b0d57aff86f0893": {
+      "steam": {
+        "checkedAt": "2026-12-07T18:07:26.613Z",
+        "items": [
+          {
+            "title": null,
+            "version": null,
+            "date": "2025-05-21",
+            "url": "https://store.steampowered.com/news/app/1706820/view/524217913946669093",
+            "excerpt": null,
+            "adult": true
+          },
+          {
+            "title": null,
+            "version": null,
+            "date": "2023-07-13",
+            "url": "https://store.steampowered.com/news/app/1706820/view/3682304369524594417",
+            "excerpt": null,
+            "adult": true
+          }
+        ]
+      }
+    },
+    "game-milf-hunter-50663ac809db3081": {
+      "steam": {
+        "checkedAt": "2026-12-07T18:07:26.613Z",
+        "items": []
+      }
+    },
+    "game-animal-wish-d6f71fece5e514bf": {
+      "steam": {
+        "checkedAt": "2026-12-07T18:07:26.613Z",
+        "items": [
+          {
+            "title": "Animal wish available in Steam Store",
+            "version": null,
+            "date": "2022-09-09",
+            "url": "https://store.steampowered.com/news/app/2056970/view/3324241566360780075",
+            "excerpt": "Hey, we very happy, because we already make our game available in STEAM store! https://store.steampowered.com/app/2056970/Animal_Wish/ More details about DLC(patch 18+) in out Telegram channel https://t.me/milkpoison…",
+            "language": "en"
+          },
+          {
+            "title": "We will release Animal Wish very soon!",
+            "version": null,
+            "date": "2022-09-03",
+            "url": "https://store.steampowered.com/news/app/2056970/view/0",
+            "excerpt": "Hey guys we will release Animal Wish very soon! Don`t forget to add Animal Wish to your wishlist! https://store.steampowered.com/app/2056970/Animal_Wish/ Also, follow us in Telegram, Twitter, YouTube https://t.me/milkpoison https://twitter.com/milk1poison…",
+            "language": "en"
+          }
+        ]
+      }
+    },
+    "game-yokais-wish-aa58e89fd4b20a52": {
+      "steam": {
+        "checkedAt": "2026-12-07T18:07:26.613Z",
+        "items": [
+          {
+            "title": "Yokai`s Wish add to your wishlist!",
+            "version": null,
+            "date": "2022-10-27",
+            "url": "https://store.steampowered.com/news/app/2151700/view/0",
+            "excerpt": "https://store.steampowered.com/app/2151700/Yokais_Wish/ Add game to your wishlist! Destroy all the plans to seize the world by these beautiful demons, because if you do not cope with them, they will terrorize our planet for thousands of years, gather all your will into a fist and…",
+            "language": "en"
+          },
+          {
+            "title": "New wish - yokai`s, add to wishlist",
+            "version": null,
+            "date": "2022-09-21",
+            "url": "https://store.steampowered.com/news/app/2151700/view/0",
+            "excerpt": "Hey, add new game to your wishlist! https://store.steampowered.com/app/2151700/Yokais_Wish/",
+            "language": "en"
+          }
+        ]
+      }
+    },
+    "game-sister-wish-cf8a45a619236197": {
+      "steam": {
+        "checkedAt": "2026-12-07T18:07:26.613Z",
+        "items": [
+          {
+            "title": "Sister Wish - Giveaway - 10x5$",
+            "version": null,
+            "date": "2023-01-12",
+            "url": "https://store.steampowered.com/news/app/2251510/view/5974621452897319779",
+            "excerpt": "Hey huys, we want to present the giveaway, we will have 10 winners with steam card 5$. So guys link of giveaway, just make all tasks and wait! Want need to do: 1. Follow us on Steam Curator/Publisher Page. 2. Add Sister wish to wishlist. 3. Subscribe on sister wish. LINK TO…",
+            "language": "en"
+          }
+        ]
+      }
+    },
+    "game-isekai-hero-86790cccaa1fcc71": {
+      "steam": {
+        "checkedAt": "2026-12-07T18:07:26.613Z",
+        "items": [
+          {
+            "title": null,
+            "version": null,
+            "date": "2025-05-19",
+            "url": "https://store.steampowered.com/news/app/2587950/view/562497971311084649",
+            "excerpt": null,
+            "kind": "major",
+            "adult": true
+          },
+          {
+            "title": null,
+            "version": null,
+            "date": "2024-05-05",
+            "url": "https://store.steampowered.com/news/app/2587950/view/4197994429733447944",
+            "excerpt": null,
+            "kind": "patch",
+            "adult": true
+          },
+          {
+            "title": "I`m Isekai Hero - TRY IT NOW!",
+            "version": null,
+            "date": "2024-04-26",
+            "url": "https://store.steampowered.com/news/app/2587950/view/0",
+            "excerpt": "I`m Isekai Hero Welcome to the extraordinary and magical island of your dreams! If you have always wanted to reach the island where the secret desires of every man come true, then this is the very island where it is possible! On the island, you will meet 8 lovely and different…",
+            "language": "en"
+          },
+          {
+            "title": "I`m Isekai Hero",
+            "version": null,
+            "date": "2023-12-16",
+            "url": "https://store.steampowered.com/news/app/2587950/view/0",
+            "excerpt": "About game Welcome to the extraordinary and magical island of your dreams! If you have always wanted to reach the island where the secret desires of every man come true, then this is the very island where it is possible! On the island, you will meet 8 lovely and different girls…",
+            "language": "en"
+          }
+        ]
+      }
+    },
+    "game-hentai-shinobi-d1fdf8c9a37d3166": {
+      "steam": {
+        "checkedAt": "2026-12-07T18:07:26.613Z",
+        "items": []
+      }
+    },
+    "game-hentai-cowgirl-a7906a61e6d0484c": {
+      "steam": {
+        "checkedAt": "2026-12-07T18:07:26.613Z",
+        "items": []
+      }
+    },
+    "game-hentai-barmaid-b028b0b5b4089f62": {
+      "steam": {
+        "checkedAt": "2026-12-07T18:07:26.613Z",
+        "items": []
+      }
+    },
+    "game-hentai-pop-star-966435f5d1dc4ec3": {
+      "steam": {
+        "checkedAt": "2026-12-07T18:07:26.613Z",
+        "items": []
+      }
+    },
+    "game-hentai-spacegirl-ab8f443e0722b3d1": {
+      "steam": {
+        "checkedAt": "2026-12-07T18:07:26.613Z",
+        "items": []
+      }
+    },
+    "game-hentai-archer-be658618ab9256b9": {
+      "steam": {
+        "checkedAt": "2026-12-07T18:07:26.613Z",
+        "items": []
+      }
+    },
+    "game-virtual-girlfriend-25dbb009421347d3": {
+      "steam": {
+        "checkedAt": "2026-12-07T18:07:26.613Z",
+        "items": [
+          {
+            "title": null,
+            "version": null,
+            "date": "2026-05-16",
+            "url": "https://store.steampowered.com/news/app/3710450/view/528753960533623529",
+            "excerpt": null,
+            "kind": "update",
+            "adult": true
+          },
+          {
+            "title": null,
+            "version": null,
+            "date": "2026-03-08",
+            "url": "https://store.steampowered.com/news/app/3710450/view/523118018927004232",
+            "excerpt": null,
+            "kind": "update",
+            "adult": true
+          },
+          {
+            "title": null,
+            "version": null,
+            "date": "2026-02-15",
+            "url": "https://store.steampowered.com/news/app/3710450/view/508479517689381605",
+            "excerpt": null,
+            "kind": "major",
+            "adult": true
+          },
+          {
+            "title": null,
+            "version": null,
+            "date": "2026-01-30",
+            "url": "https://store.steampowered.com/news/app/3710450/view/490463750770394468",
+            "excerpt": null,
+            "adult": true
+          },
+          {
+            "title": null,
+            "version": null,
+            "date": "2026-01-27",
+            "url": "https://store.steampowered.com/news/app/3710450/view/540002712213786324",
+            "excerpt": null,
+            "kind": "patch",
+            "adult": true
+          }
+        ]
+      }
+    },
+    "game-lustful-beauties-forbidden-pleasures-03a50720370b30e3": {
+      "steam": {
+        "checkedAt": "2026-12-07T18:07:26.613Z",
+        "items": [
+          {
+            "title": null,
+            "version": null,
+            "date": "2026-11-12",
+            "url": "https://store.steampowered.com/news/app/4596020/view/716795632988193131",
+            "excerpt": null,
+            "adult": true
+          },
+          {
+            "title": null,
+            "version": null,
+            "date": "2026-10-31",
+            "url": "https://store.steampowered.com/news/app/4596020/view/692024563197806680",
+            "excerpt": null,
+            "adult": true
+          },
+          {
+            "title": null,
+            "version": null,
+            "date": "2026-09-05",
+            "url": "https://store.steampowered.com/news/app/4596020/view/683012290458420551",
+            "excerpt": null,
+            "adult": true
+          },
+          {
+            "title": null,
+            "version": null,
+            "date": "2026-09-04",
+            "url": "https://store.steampowered.com/news/app/4596020/view/683012290458420513",
+            "excerpt": null,
+            "adult": true
+          }
+        ]
+      }
+    },
+    "game-desktop-companion-alt-girl-1753fe7a3fb36f59": {
+      "steam": {
+        "checkedAt": "2026-12-07T18:07:26.613Z",
+        "items": [
+          {
+            "title": null,
+            "version": null,
+            "date": "2026-09-01",
+            "url": "https://store.steampowered.com/news/app/4977520/view/706655554637923451",
+            "excerpt": null,
+            "adult": true
+          },
+          {
+            "title": null,
+            "version": null,
+            "date": "2026-08-31",
+            "url": "https://store.steampowered.com/news/app/4977520/view/706655554637923208",
+            "excerpt": null,
+            "kind": "update",
+            "adult": true
+          }
+        ]
+      }
+    },
+    "game-the-last-barbarian-rebirth-f591746094c76992": {
+      "steam": {
+        "checkedAt": "2026-12-07T18:07:26.613Z",
+        "items": []
+      }
+    },
+    "Be The Girl-003": {
+      "itch": {
+        "checkedAt": "2026-12-07T18:15:36.293Z",
+        "items": [
+          {
+            "title": "Be The Girl 1.0 Release and other plans",
+            "version": null,
+            "date": "2022-10-01",
+            "url": "https://voytsik.itch.io/be-the-girl/devlog/434473/be-the-girl-10-release-and-other-plans",
+            "excerpt": "The “Be The Girl” game is finally released! Thanks to everyone who supported me and the development of this game. More than 10 thousand people viewed the game page and 2600+ downloads of this game..."
+          }
+        ]
+      }
+    },
+    "game-bd99ae9d-a3ed-4b9e-8914-e5950d84d4cd": {
+      "itch": {
+        "checkedAt": "2026-12-07T18:15:36.293Z",
+        "items": [
+          {
+            "title": "OUR COMEBACK IS GETTING CLOSER!!!",
+            "version": null,
+            "date": "2026-10-18",
+            "url": "https://ndferretstudio.itch.io/the-bloodriver-saga-retransmitter/devlog/1715389/our-comeback-is-getting-closer",
+            "excerpt": "Good health, dear Cossacks!!! It’s been three months since our last post. Three long months, full of training, difficulties and challenges (“we’re tired, boss…”). Although we cannot go into..."
+          },
+          {
+            "title": "Night is darkest just before the dawn! / Taking a “break” for half a year!",
+            "version": null,
+            "date": "2026-07-27",
+            "url": "https://ndferretstudio.itch.io/the-bloodriver-saga-retransmitter/devlog/1606442/night-is-darkest-just-before-the-dawn-taking-a-break-for-half-a-year",
+            "excerpt": "Good health, dear Cossacks!!! A whole month has passed since our last post. You know, this time it was a fully conscious decision. This post is very important, so please read it all the way through—..."
+          },
+          {
+            "title": "Back to work after a short break! / What to expect next?",
+            "version": null,
+            "date": "2026-06-08",
+            "url": "https://ndferretstudio.itch.io/the-bloodriver-saga-retransmitter/devlog/1547817/back-to-work-after-a-short-break-what-to-expect-next",
+            "excerpt": "Good health, dear Cossacks!!! We can confirm that the update went more or less smoothly (apart from a soft lock, which was fixed the following day). So, congratulations to everyone! We’d also like t..."
+          },
+          {
+            "title": "The BloodRiver Saga: Retransmitter Update v.0.07 Battle System Up!!!",
+            "version": "0.07",
+            "date": "2026-05-28",
+            "url": "https://ndferretstudio.itch.io/the-bloodriver-saga-retransmitter/devlog/1536942/the-bloodriver-saga-retransmitter-update-v007-battle-system-up",
+            "excerpt": "Good health, dear Cossacks!!! WE CAN'T BELIEVE IT'S HAPPENED!!! Congratulations, truly congratulations to everyone on this occasion! We apologise for missing the deadline again, but we decided to refi..."
+          },
+          {
+            "title": "The BloodRiver Saga: Retransmitter Update v.0.07 Battle System Up!!! [Patreon]",
+            "version": "0.07",
+            "date": "2026-05-24",
+            "url": "https://ndferretstudio.itch.io/the-bloodriver-saga-retransmitter/devlog/1532728/the-bloodriver-saga-retransmitter-update-v007-battle-system-up-patreon",
+            "excerpt": "Good health, dear Cossacks!!! WE CAN'T BELIEVE IT'S HAPPENED!!! Congratulations, truly congratulations to everyone on this occasion! We apologise for missing the deadline again, but we decided to refi..."
+          }
+        ]
+      }
+    },
+    "game-ambers-breeding-quest-89fb125954721ad7": {
+      "itch": {
+        "checkedAt": "2026-12-07T18:15:36.293Z",
+        "items": [
+          {
+            "title": "January update",
+            "version": null,
+            "date": "2022-02-02",
+            "url": "https://honhonmaid.itch.io/amber-quest/devlog/342180/january-update",
+            "excerpt": "Hi everyone. A month passed since the last update, so it seems like it's time to post the new one. I wish I could wait until I have more features ready for this release, but I understand that doing st..."
+          },
+          {
+            "title": "December update",
+            "version": null,
+            "date": "2021-12-31",
+            "url": "https://honhonmaid.itch.io/amber-quest/devlog/330147/december-update",
+            "excerpt": "Hi everyone. The month is ending so I can't postpone the update any longer. I think I bit off more than I could chew when I planned the roadmap for this update. Originally I aimed to make one minigame..."
+          }
+        ]
+      }
+    },
+    "game-beauty-and-the-thug-7153058a1a9d9eff": {
+      "itch": {
+        "checkedAt": "2026-12-07T18:15:36.293Z",
+        "items": [
+          {
+            "title": "Progress Report: Birthday Break, Animation Experiments and New Translations",
+            "version": null,
+            "date": "2026-11-25",
+            "url": "https://zegamez.itch.io/beauty-and-the-thug/devlog/1804857/progress-report-birthday-break-animation-experiments-and-new-translations",
+            "excerpt": "Hello, friends. I've been quiet for a while. But don't worry, I didn't get lost in the vast world of GTA 6. It was just my birthday. As for Beauty and the Thug: I finished two events and sent them to..."
+          },
+          {
+            "title": "Dev Chat Highlights: Behind the Scenes with ze-gam-ez",
+            "version": null,
+            "date": "2026-11-18",
+            "url": "https://zegamez.itch.io/beauty-and-the-thug/devlog/1787974/dev-chat-highlights-behind-the-scenes-with-ze-gam-ez",
+            "excerpt": "Welcome to a special compilation of questions and answers from our recent community Q&A session in Discord #ask-dev-anything! We sat down to talk about game development, character design, creative ins..."
+          },
+          {
+            "title": "Finally! My RTX 5090 Has Arrived!",
+            "version": null,
+            "date": "2026-11-16",
+            "url": "https://zegamez.itch.io/beauty-and-the-thug/devlog/1782754/finally-my-rtx-5090-has-arrived",
+            "excerpt": "Hooray, friends! My long-awaited ASUS ProArt RTX 5090 is finally here! Well, technically, it arrived on Friday. But installing it alongside my good old(!) RTX 4090 turned into quite an adventure. Firs..."
+          },
+          {
+            "title": "Beauty and the Thug is Updated to 0.4.8b",
+            "version": null,
+            "date": "2026-04-14",
+            "url": "https://zegamez.itch.io/beauty-and-the-thug/devlog/1489667/beauty-and-the-thug-is-updated-to-048b",
+            "excerpt": "Hey, friends! I updated Beauty and the Thug to 0.4.8b! This version is essentially a bugfix. I fixed some bugs, corrected some typos, add a choice to see twin's blowjob in case if you're at lesbian ro..."
+          },
+          {
+            "title": "Report 2026-04: Deep in Code and a New Workflow",
+            "version": null,
+            "date": "2026-03-03",
+            "url": "https://zegamez.itch.io/beauty-and-the-thug/devlog/1445209/report-2026-04-deep-in-code-and-a-new-workflow",
+            "excerpt": "Dear friends! It’s time for another progress report. I don’t have any new teasers today, because I haven’t been creating new images or animations – I’ve been busy with other things these wee..."
+          }
+        ]
+      }
+    },
+    "game-call-of-beyond-14de4fe8ff0f6956": {
+      "itch": {
+        "checkedAt": "2026-12-07T18:15:36.293Z",
+        "items": []
+      }
+    },
+    "game-good-girl-gone-bad-e51e3e9b27aa90eb": {
+      "itch": {
+        "checkedAt": "2026-12-07T18:15:36.293Z",
+        "items": []
+      }
+    },
+    "game-high-pressure-2c6751feaf1331af": {
+      "itch": {
+        "checkedAt": "2026-12-07T18:15:36.293Z",
+        "items": [
+          {
+            "title": "v6.1b",
+            "version": "6.1b",
+            "date": "2022-02-12",
+            "url": "https://peter-snayde.itch.io/high-pressure/devlog/346457/v61b",
+            "excerpt": "Hello Everyone! It's Peter. Few words about current release, and how things are going: What's NEW: - 1 new client in Monocle With event on more than 8000 words, and a lot of options (Alice did amazing..."
+          },
+          {
+            "title": "v6a",
+            "version": null,
+            "date": "2021-10-25",
+            "url": "https://peter-snayde.itch.io/high-pressure/devlog/307394/v6a",
+            "excerpt": "Hello everyone! I'd like to announce release of v6a that focused on our new \"Deviant reactions\" system. v6a contain 2 locations with 2 interactable NPC's that can be approached again and again. Our ne..."
+          },
+          {
+            "title": "v5.2c Public release",
+            "version": "5.2c",
+            "date": "2020-11-13",
+            "url": "https://peter-snayde.itch.io/high-pressure/devlog/195623/v52c-public-release",
+            "excerpt": "Hello Everyone! It's Peter! This updated post of previous, but with more details, since I've got more time to write about current release! Change log: Combat system: - Distance and position..."
+          },
+          {
+            "title": "Demo v5 Is out for T3 supporters",
+            "version": null,
+            "date": "2020-11-02",
+            "url": "https://peter-snayde.itch.io/high-pressure/devlog/192482/demo-v5-is-out-for-t3-supporters",
+            "excerpt": "Hello everyone! v5 is out for Big Supporters(T3+). 1 week before it will be available for Active Supporters. https://www.patreon.com/posts/release-of-v5-43384490..."
+          },
+          {
+            "title": "Demo v4 for Patrons T2+ is out!",
+            "version": null,
+            "date": "2020-08-01",
+            "url": "https://peter-snayde.itch.io/high-pressure/devlog/166689/demo-v4-for-patrons-t2-is-out",
+            "excerpt": "https://www.patreon.com/posts/39706511..."
+          }
+        ]
+      }
+    },
+    "game-routes-into-the-tomorrow-600fb863329cefe9": {
+      "itch": {
+        "checkedAt": "2026-12-07T18:15:36.293Z",
+        "items": [
+          {
+            "title": "A few minor updates",
+            "version": null,
+            "date": "2026-09-13",
+            "url": "https://voytsik.itch.io/routes-into-the-tomorrow/devlog/1662799/a-few-minor-updates",
+            "excerpt": "I haven’t seriously and properly gotten back to game development yet, but I had a really cool dream yesterday, so over these past two days I’ve spent quite a lot of time working on some of the gam..."
+          },
+          {
+            "title": "Routes into the Tomorrow 0.1.1",
+            "version": null,
+            "date": "2023-11-06",
+            "url": "https://voytsik.itch.io/routes-into-the-tomorrow/devlog/632047/routes-into-the-tomorrow-011",
+            "excerpt": "Congratulations to everyone interested in this game. I managed to complete another small update without advancing the plot, but improving existing elements. Changelog: new event interface (optimized f..."
+          },
+          {
+            "title": "Routes into the Tomorrow 0.1 — Public Release",
+            "version": null,
+            "date": "2023-10-15",
+            "url": "https://voytsik.itch.io/routes-into-the-tomorrow/devlog/621175/routes-into-the-tomorrow-01-public-release",
+            "excerpt": "Routes into the Tomorrow v0.1 — Public Release! Thanks to everyone who purchased the game when it was in Early Access. Users did not find any critical bugs, but gave some tips to improve the game (I..."
+          },
+          {
+            "title": "Routes into the Tomorrow 0.1",
+            "version": null,
+            "date": "2023-10-01",
+            "url": "https://voytsik.itch.io/routes-into-the-tomorrow/devlog/614382/routes-into-the-tomorrow-01",
+            "excerpt": "The day has finally come… I present to all of you Routes into the Tomorrow v0.1 ! This is a real game, not the prototype that v0.01 was. I think v0.1 has about 30 minutes of game content. But to cre..."
+          },
+          {
+            "title": "Discord server created!",
+            "version": null,
+            "date": "2023-08-11",
+            "url": "https://voytsik.itch.io/routes-into-the-tomorrow/devlog/573737/discord-server-created",
+            "excerpt": "Hello to everyone who is interested in my game. Today, I created a discord server for easier communication with me and other players. I do not promise I’ll write very often, but there will be someth..."
+          }
+        ]
+      }
+    },
+    "game-wands-and-witches-2dedd44ac029d065": {
+      "itch": {
+        "checkedAt": "2026-12-07T18:15:36.293Z",
+        "items": [
+          {
+            "title": "Wands and Witches 1.0 Public is out!",
+            "version": null,
+            "date": "2024-07-24",
+            "url": "https://greatchikenstudio.itch.io/wands-and-witches/devlog/770364/wands-and-witches-10-public-is-out",
+            "excerpt": "So we've finished Wands And Witches. It took us a long seven years. It's fair to say there were big pauses in the game's development. But it was always you - our players - who helped us out. It was yo..."
+          },
+          {
+            "title": "Update to 0.95a",
+            "version": null,
+            "date": "2021-09-01",
+            "url": "https://greatchikenstudio.itch.io/wands-and-witches/devlog/289980/update-to-095a",
+            "excerpt": "Version updated to 0.95a. - Known bugs fixed. - Android version should work normally now. - English localization has been greatly improved..."
+          },
+          {
+            "title": "0.95 Public",
+            "version": null,
+            "date": "2021-08-28",
+            "url": "https://greatchikenstudio.itch.io/wands-and-witches/devlog/288410/095-public",
+            "excerpt": "The public version of our game is ready. It took a very long time, and again we apologize to those players who are waiting for our game to continue every time. As an excuse, we can say that the game i..."
+          },
+          {
+            "title": "0.91 Public",
+            "version": null,
+            "date": "2020-11-07",
+            "url": "https://greatchikenstudio.itch.io/wands-and-witches/devlog/193836/091-public",
+            "excerpt": "It took a lot longer than we expected. However, we have released a new public build of our game. What can we say? You have not waited in vain. This update is very big. The size of the game has grown b..."
+          },
+          {
+            "title": "0.87 Public",
+            "version": null,
+            "date": "2020-04-25",
+            "url": "https://greatchikenstudio.itch.io/wands-and-witches/devlog/140780/087-public",
+            "excerpt": "A new public version is ready. Despite the fact that this version includes only half of the initially planned content, it is already quite large. As I wrote earlier, the new version was too big, so w..."
+          }
+        ]
+      }
+    },
+    "game-manuscript-another-way-a4e00f485a50622d": {
+      "itch": {
+        "checkedAt": "2026-12-07T18:15:36.293Z",
+        "items": [
+          {
+            "title": "Manuscript:Another Way v1.0 final build",
+            "version": "1.0",
+            "date": "2017-09-09",
+            "url": "https://greatchikenstudio.itch.io/manuscript-another-way/devlog/9572/manuscriptanother-way-v10-final-build",
+            "excerpt": "Hi! We are glad to tell you that we have released the final version of the Manuscript. Despite the fact that version 0.5.5 already had finals, we decided to make version 1.0. What's new in this versio..."
+          }
+        ]
+      }
+    },
+    "game-night-adventure-13599ca892f78632": {
+      "itch": {
+        "checkedAt": "2026-12-07T18:15:36.293Z",
+        "items": []
+      }
+    }
+  }
+}

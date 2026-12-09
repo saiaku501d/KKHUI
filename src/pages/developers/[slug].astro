@@ -1,7 +1,9 @@
 ---
 import developers from '../../data/developers.json';
 import games from '../../data/games.json';
-import participationJson from '../../data/participation.json';
+import InlineContributors from '../../components/InlineContributors.astro';
+import { inlineRowsOfDeveloper, pageMemberships, participation, rolesText } from '../../lib/participation';
+import type { Credit } from '../../lib/participation';
 
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DeveloperAvatar from '../../components/DeveloperAvatar.astro';
@@ -25,21 +27,6 @@ export function getStaticPaths() {
 }
 
 interface Props { developer: (typeof developers)[number]; }
-interface Membership {
-  id: string;
-  personId: string;
-  organizationId: string;
-  role: string;
-  sourceUrl: string | null;
-}
-interface Credit {
-  id: string;
-  gameId: string;
-  personId: string;
-  organizationId: string | null;
-  role: string;
-  sourceUrl: string | null;
-}
 interface DeveloperProfile {
   about?: string;
 }
@@ -60,8 +47,6 @@ const aliases = (developer.aliases ?? [])
   .map(alias => alias.name.trim())
   .filter((name, index, all) => name && name !== developer.name && all.indexOf(name) === index);
 
-// JSON з порожніми масивами може породжувати never[] у TypeScript.
-const participation = participationJson as { memberships: Membership[]; credits: Credit[] };
 const developersById = new Map(developers.map(item => [item.id, item]));
 const history = historyRows('developer', developer.id, localReviewQueue());
 const directGames = games.filter(game => (game.developerIds as string[]).includes(developer.id));
@@ -84,7 +69,7 @@ const relatedGames = games
     (a.title || a.originalTitle).localeCompare(b.title || b.originalTitle, 'uk')
   );
 
-const memberships = participation.memberships.filter(item =>
+const memberships = pageMemberships().filter(item =>
   isPerson ? item.personId === developer.id : item.organizationId === developer.id
 );
 const relatedDevelopers = memberships
@@ -92,13 +77,21 @@ const relatedDevelopers = memberships
     membership,
     other: developersById.get(isPerson ? membership.organizationId : membership.personId),
   }))
-  .filter((entry): entry is typeof entry & { other: (typeof developers)[number] } => Boolean(entry.other));
-const affiliationCount = new Set(relatedDevelopers.map(entry => entry.other.id)).size;
+  .filter((entry): entry is typeof entry & { other: (typeof developers)[number] } => Boolean(entry.other))
+  .sort((a, b) => Number(Boolean(a.membership.former)) - Number(Boolean(b.membership.former)));
+// A studio counts its current members, with a page or without; a person counts its teams.
+const affiliationCount = isPerson
+  ? new Set(relatedDevelopers.map(entry => entry.other.id)).size
+  : relatedDevelopers.filter(entry => !entry.membership.former).length
+    + participation.memberships.filter(item => !item.personId && item.organizationId === developer.id && !item.former).length;
 const creditGameCount = creditsByGame.size;
 const organizationCreditGameCount = isPerson ? 0 : new Set(
   participation.credits.filter(item => item.organizationId === developer.id).map(item => item.gameId)
 ).size;
 const visibleLinks = developer.links.filter(link => link.public !== false);
+// People without a page who worked with this developer; always shown below its members.
+const otherContributors = inlineRowsOfDeveloper(developer.id, games as { id: string; developerIds: string[] }[]);
+const gameLinks = new Map(games.map(game => [game.id, { slug: game.slug, title: game.title || game.originalTitle }]));
 // Компактна статистика: перший показник завжди, решта — лише коли додають нову інформацію.
 const creditStat = isPerson ? creditGameCount : organizationCreditGameCount;
 const stats = [
@@ -118,18 +111,17 @@ const country = developer.country?.trim() || 'Не встановлено';
     <div class="layout">
       <div class="main-column">
         <header class="profile-head">
-          <DeveloperAvatar developer={developer} size={104} />
+          {/* The avatar column also holds the counters, so the heading goes straight into the description. */}
+          <div class="profile-side">
+            <DeveloperAvatar developer={developer} size={128} />
+            <ul class="stats" aria-label="Показники розробника">
+              {stats.map(item => <li><span>{item.label}</span> <strong>{item.value}</strong></li>)}
+            </ul>
+          </div>
           <div class="profile-heading">
             <p class="profile-type">{typeLabel}</p>
             <h1>{developer.name}</h1>
-            {aliases.length > 0 && (
-              <p class="aliases" title={aliases.join(' · ')}>
-                <span>Також відомий як: </span>{aliases.join(' · ')}
-              </p>
-            )}
-            <ul class="stats" aria-label="Показники розробника">
-              {stats.map(item => <li><span>{item.label}:</span> <strong>{item.value}</strong></li>)}
-            </ul>
+            {aliases.length > 0 && <p class="aliases" title="Інші імена">{aliases.join(' · ')}</p>}
             <DescriptionTabs subject="developer" catalog={profile?.about} sources={publicSourceDescriptions(developer, 'developer')} />
           </div>
         </header>
@@ -146,8 +138,8 @@ const country = developer.country?.trim() || 'Не встановлено';
                 <div class="game-entry">
                   <GameCard game={game} />
                   {creditsByGame.has(game.id) && (
-                    <p class="credit-label" title={creditsByGame.get(game.id)!.map(item => item.role).join(', ')}>
-                      Внесок: {Array.from(new Set(creditsByGame.get(game.id)!.map(item => item.role))).join(', ')}
+                    <p class="credit-label" title={creditsByGame.get(game.id)!.map(item => rolesText(item)).join('; ')}>
+                      Внесок: {creditsByGame.get(game.id)!.map(item => rolesText(item, { former: false })).join('; ')}
                     </p>
                   )}
                 </div>
@@ -169,13 +161,24 @@ const country = developer.country?.trim() || 'Не встановлено';
             <div class="people-grid">
               {relatedDevelopers.map(({ membership, other }) => (
                 <div class="affiliation-entry">
-                  <DeveloperCard developer={other} context={membership.role} />
+                  <DeveloperCard developer={other} context={rolesText(membership)} />
                   {membership.sourceUrl && (
                     <a class="source-link" href={membership.sourceUrl} target="_blank" rel="noopener noreferrer">Джерело зв'язку</a>
                   )}
                 </div>
               ))}
             </div>
+          </section>
+        )}
+
+        {otherContributors.length > 0 && (
+          <section class="content-panel" id="other-contributors">
+            <div class="section-head">
+              <div>
+                <h2>Інші учасники <span class="section-count">({otherContributors.length})</span></h2>
+              </div>
+            </div>
+            <InlineContributors rows={otherContributors} games={gameLinks} />
           </section>
         )}
 
@@ -218,10 +221,10 @@ const country = developer.country?.trim() || 'Не встановлено';
   .profile-head{display:flex;align-items:flex-start;gap:18px;min-width:0}
   .profile-heading{flex:1;min-width:0}.profile-type{text-transform:uppercase;letter-spacing:.07em;font-size:.7rem;font-weight:750;color:#9caed0;margin:0 0 5px}
   h1{font-size:clamp(1.6rem,2.8vw,2.3rem);line-height:1.15;overflow-wrap:anywhere;margin:0 0 6px;letter-spacing:-.02em}
-  .aliases{margin:2px 0 0;font-size:.8rem;line-height:1.5;color:#aab5ca;overflow-wrap:anywhere}
-  .aliases span{color:#8997ae}
-  .stats{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:10px 0 0;padding:0}
-  .stats li{padding:4px 9px;border:1px solid #303948;border-radius:6px;background:#1b222d;font-size:.78rem;color:#a3afc1}
+  .aliases{margin:2px 0 0;font-size:.86rem;font-style:italic;line-height:1.5;color:#aab5ca;overflow-wrap:anywhere}
+  .profile-side{flex:none;display:flex;flex-direction:column;gap:10px;width:128px}
+  .stats{display:grid;gap:4px;list-style:none;margin:0;padding:0}
+  .stats li{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:3px 8px;border:1px solid #303948;border-radius:6px;background:#1b222d;font-size:.74rem;line-height:1.3;color:#a3afc1}
   .stats strong{color:#edf3ff;font-variant-numeric:tabular-nums}
   /* Основна й бічна колонки починаються з одного рівня і не перетинаються. */
   .layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
@@ -242,5 +245,5 @@ const country = developer.country?.trim() || 'Не встановлено';
   @media(max-width:1120px){.game-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
   @media(max-width:930px){.layout{grid-template-columns:1fr}}
   @media(max-width:760px){.game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-  @media(max-width:600px){.developer-page{padding:12px 14px 32px}.profile-head{gap:14px;align-items:start}.profile-head :global(.developer-avatar){--avatar-size:76px!important}.game-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:12px 10px}}
+  @media(max-width:600px){.developer-page{padding:12px 14px 32px}.profile-head{gap:14px;align-items:start}.profile-head{flex-direction:column}.profile-side{flex-direction:row;align-items:center;width:auto}.profile-head :global(.developer-avatar){--avatar-size:76px!important}.stats{display:flex;flex-wrap:wrap}.game-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:12px 10px}}
 </style>

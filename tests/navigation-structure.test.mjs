@@ -19,12 +19,18 @@ test('game page uses developer cards rather than duplicating developer resources
   assert.match(source, /<GameContributorCards\b/);
   assert.doesNotMatch(source, /item\.developer\.links/);
 });
-test('developer directory supports searching, type filters and sort', () => {
+test('developer directory: search and sort above, type and country filters in a side panel, people without a page below', () => {
   const source = file('src/pages/developers/index.astro');
   assert.match(source, /id="developer-search"/);
-  assert.match(source, /id="developer-type"/);
   assert.match(source, /id="developer-sort"/);
+  assert.match(source, /<aside id="developer-facets" class="facets"/);
+  assert.match(source, /data-filter-group="type"/);
+  assert.match(source, /data-filter-group="country"/);
+  assert.doesNotMatch(source, /id="developer-type"/);
   assert.match(source, /<DeveloperCard\b/);
+  // The people block comes after the grid of developers.
+  assert.ok(source.indexOf('id="developer-results"') < source.indexOf('id="developer-other-people"'));
+  assert.match(source, /allInlineRows\(\)/);
 });
 test('record dates are shown only on entity pages, not on cards', () => {
   for (const path of ['src/components/GameCard.astro', 'src/components/DeveloperCard.astro']) {
@@ -42,4 +48,30 @@ test('header: brand links home, sections on the left, service links on the right
   assert.match(layout, /<nav class="service"[\s\S]*?href="\/warnings\/"/);
   assert.match(layout, /\.site-header \{\s*position: sticky;/);
   assert.match(layout, /<footer class="site-footer">[\s\S]*Зворотний зв'язок/);
+});
+test('home page: game search instead of duplicated buttons, updates, new games, short about', () => {
+  const source = file('src/pages/index.astro');
+  assert.match(source, /<form[^>]*action="\/games\/"[^>]*method="get"/);
+  assert.match(source, /name="q"/);
+  assert.match(file('src/components/GameCatalog.astro'), /params\.get\('q'\)/);
+  for (const heading of ['Оновлення ігор', 'Нове в каталозі', 'Про каталог']) assert.ok(source.includes(`>${heading}</h2>`), heading);
+  assert.match(source, /latestNewsOfGames\(promoted/);
+  // New games first, then the news; games with a balance of −3 or lower get no news on the home page.
+  assert.ok(source.indexOf('id="added-title"') < source.indexOf('id="updates-title"'));
+  assert.match(source, /homeNewsMinBalance = -2;/);
+  assert.match(source, /max-width: 1420px/);
+  assert.match(source, /href="\/warnings\/"/);
+  assert.doesNotMatch(source, /Посилання проєкту|Останні зміни каталогу|catalog-events|primary-button/);
+  // News titles Steam marks adult-only are never shown.
+  assert.match(source, /news\.adult \? "Оголошення з позначкою «лише для дорослих»"/);
+});
+test('«Правовласникам»: сторінка з порядком звернень і посилання на неї в підвалі', () => {
+  const layout = file('src/layouts/BaseLayout.astro');
+  assert.match(layout, /href="\/rights-holders\/"[^>]*>Правовласникам</);
+  const page = file('src/pages/rights-holders.astro');
+  for (const heading of ['Що є в каталозі', 'З чим можна звернутися', 'Що вказати у зверненні', 'Як ми розглядаємо звернення', 'Контакт'])
+    assert.ok(page.includes(`<h2>${heading}</h2>`), heading);
+  // The same contact as «Зворотний зв'язок»: one place decides it.
+  assert.match(page, /projectContact/);
+  assert.match(layout, /projectContact/);
 });

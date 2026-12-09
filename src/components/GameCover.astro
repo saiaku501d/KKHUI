@@ -1,31 +1,43 @@
 ---
+import { siteCoverCandidates } from '../lib/covers';
+import type { Covers } from '../lib/covers';
+
 interface Props {
     title: string;
-    cover?: string | null;
+    covers?: Covers | null;
     priority?: boolean;
 }
-const { title, cover = null, priority = false } = Astro.props;
+const { title, covers = null, priority = false } = Astro.props;
+// The chosen source first; when its image does not load, the next one takes its place, and with none left the
+// title placeholder shows. Each source keeps its own framing.
+const [first, ...fallbacks] = siteCoverCandidates(covers);
+const next = JSON.stringify(fallbacks.map(item => ({ u: item.url, s: item.style })));
+const fallback = "var n=JSON.parse(this.dataset.next||'[]'),c=n.shift();if(c){this.dataset.next=JSON.stringify(n);this.setAttribute('style',c.s);this.src=c.u}else{this.onerror=null;var p=this.previousElementSibling;if(p){p.removeAttribute('aria-hidden');p.setAttribute('role','img')}this.remove()}";
 ---
 
 <div class="game-cover-art">
-    {cover ? (
+    <div class="cover-placeholder" role={first ? undefined : 'img'} aria-hidden={first ? 'true' : undefined}
+        aria-label={`Обкладинку гри «${title}» ще не додано`}>
+        <span>{title}</span>
+    </div>
+    {first && (
         <img
-            src={cover}
+            src={first.url}
+            style={first.style}
             alt={`Обкладинка гри «${title}»`}
             loading={priority ? 'eager' : 'lazy'}
             decoding="async"
             fetchpriority={priority ? 'high' : undefined}
+            data-next={fallbacks.length ? next : undefined}
+            onerror={fallback}
         />
-    ) : (
-        <div class="cover-placeholder" role="img" aria-label={`Обкладинку гри «${title}» ще не додано`}>
-            <span>{title}</span>
-        </div>
     )}
 </div>
 
 <style>
-    .game-cover-art { display:block; width:100%; height:100%; overflow:hidden; background:#282d39; }
-    img { display:block; width:100%; height:100%; object-fit:cover; }
-    .cover-placeholder { width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:linear-gradient(150deg,#30384b,#1a202b); color:#e3e8f2; padding:16px; text-align:center; }
+    .game-cover-art { position:relative; display:block; width:100%; height:100%; overflow:hidden; background:#282d39; }
+    /* The image covers the placeholder; the placeholder shows when there is no image or none loads. */
+    img { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; }
+    .cover-placeholder { width:100%; height:100%; box-sizing:border-box; display:flex; align-items:center; justify-content:center; background:linear-gradient(150deg,#30384b,#1a202b); color:#e3e8f2; padding:16px; text-align:center; }
     .cover-placeholder span { font-size:0.85rem; font-weight:700; line-height:1.5; display:-webkit-box; -webkit-line-clamp:5; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; }
 </style>

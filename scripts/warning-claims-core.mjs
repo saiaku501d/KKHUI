@@ -42,7 +42,7 @@ export const defaultClaimPoints = {positive: 1, neutral: 0, warning: 1, critical
 
 /**
  * Where a statement goes: positive ones add positive points, negative ones (warnings) add negative points and
- * give the «Є застереження» mark. Neutral ones are information only: no points and no mark.
+ * give the «Застерігаємо» mark. Neutral ones are information only: no points and no mark.
  */
 export const claimPolarities = {positive: "Позитивні", neutral: "Нейтральні", negative: "Застереження"};
 export function polarityOf(assessment) {
@@ -58,8 +58,17 @@ export const warningStandardSchema = z.strictObject({
   description: z.string().trim().min(1).max(2000),
   assessment,
   points,
+  /**
+   * A warning about how the developer works rather than about one game (Russian localization, a Russian publisher):
+   * when a game has it, the other games of its developers get it too.
+   */
+  spreadsToDeveloperGames: z.literal(true).optional(),
 }).superRefine((standard, ctx) => {
   const rule = standardRule(standard.id);
+  if (standard.spreadsToDeveloperGames && polarityOf(standard.assessment) !== "negative")
+    ctx.addIssue({code:"custom", path:["spreadsToDeveloperGames"], message:"На інші ігри розробника переходять лише застереження."});
+  if (standard.spreadsToDeveloperGames && rule?.kind === "developer")
+    ctx.addIssue({code:"custom", path:["spreadsToDeveloperGames"], message:"Твердження про розробника й так стосується всіх його ігор."});
   if (standard.id === "other")
     ctx.addIssue({code:"custom", path:["id"], message:"Цей ідентифікатор зарезервовано для власних тверджень."});
   if (rule?.assessment && standard.assessment !== rule.assessment)

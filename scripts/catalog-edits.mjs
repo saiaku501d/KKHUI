@@ -5,8 +5,8 @@ import {dirname, join} from "node:path";
 import {fileURLToPath} from "node:url";
 import {isDeepStrictEqual as equal, promisify} from "node:util";
 import {DATE_TYPES, readGameDatesFromForm, resolveReleaseYear} from "./game-dates.mjs";
-import {validSourceUrl} from "./steam-cover-lib.mjs";
-import {itchLinks, validItchCoverUrl} from "./itch-cover-lib.mjs";
+import {itchLinks} from "./itch-cover-lib.mjs";
+import {coverSourceOf, coversIssues, withCoverSource} from "./covers-core.mjs";
 import {sortLinks} from "../src/lib/platforms.ts";
 import {editableFields} from "./edit-fields.mjs";
 import {appendHistory, historyEntry} from "./edit-history.mjs";
@@ -21,8 +21,8 @@ const files = {
   description: ["src/data/game-descriptions.json"],
   steamDescription: ["data/external/steam-descriptions.json"],
 };
-const textFields = new Set(["text","name","country","type","avatar","title","originalTitle","releaseStatus","engine","cover","localization.uk","localization.ru"]);
-const nullableTextFields = new Set(["engine","cover","avatar"]);
+const textFields = new Set(["text","name","country","type","avatar","title","originalTitle","releaseStatus","engine","localization.uk","localization.ru"]);
+const nullableTextFields = new Set(["engine","avatar"]);
 
 export {editableFields};
 
@@ -110,6 +110,16 @@ function changesFor(edit, form) {
       }
       return {...change,after:readGameDatesFromForm(dateForm)?.[slot]};
     }
+    if (change.field === "sourceDescriptions" && form.has(prefix+".descriptions")) {
+      // One block per description: an emptied text removes it; the source link stays as proposed.
+      const after = (change.after ?? []).flatMap((entry,i) => {
+        const field = key => form.get(`${prefix}.desc.${i}.${key}`);
+        if (field("linkId") !== entry.linkId) throw problem("Опис не відповідає запропонованому джерелу. Онови сторінку.");
+        const text = String(field("text") ?? "").replace(/\r\n?/g,"\n").trim();
+        return text ? [{...entry,language:String(field("language") ?? entry.language),text,observedOn:String(field("observedOn") || entry.observedOn)}] : [];
+      });
+      return {...change,after:after.length ? after : undefined};
+    }
     if (edit.kind === "steamDescription" && form.has(prefix+".text")) {
       const text = form.get(prefix+".text").trim();
       return {...change,after:text ? {appId:Number(edit.appId),language:form.get(prefix+".language"),shortDescription:text} : undefined};
@@ -154,6 +164,26 @@ function withoutLegacyProfileFields(kind, field, value) {
   return record.profile;
 }
 
+// Before covers had three sources, a game had a single «cover»: old queued edits are read as a change of the
+// source that address belongs to.
+function legacyCoverChange(change, record) {
+  const value = change.after ?? change.before;
+  const source = value ? coverSourceOf(value, record?.steam?.appId) : null;
+  if (!source) throw problem("Стара правка обкладинки: адресу не вдалося віднести до локальної, Steam чи itch.io. Відхили правку.");
+  const slot = record?.covers?.[source] ?? null;
+  if (slot !== (change.before ?? null) && slot !== (change.after ?? null))
+    throw problem("«Обкладинка» змінилася після створення правки. Звір актуальні дані.",409);
+  return {field:"covers", before:record?.covers, after:withCoverSource(record?.covers, source, change.after ?? null)};
+}
+function withoutLegacyCover(record) {
+  if (!record || !Object.hasOwn(record,"cover")) return record;
+  const {cover, ...rest} = record;
+  const source = cover ? coverSourceOf(cover, rest.steam?.appId) : null;
+  if (cover && !source) throw problem("Стара правка обкладинки: адресу не вдалося віднести до локальної, Steam чи itch.io. Відхили правку.");
+  const covers = source ? withCoverSource(rest.covers, source, cover) : rest.covers;
+  return covers ? {...rest, covers} : rest;
+}
+
 async function editPlan(edit,changes) {
   const [file,variable,audit] = files[edit.kind];
   const raw = await read(file);
@@ -170,6 +200,10 @@ async function editPlan(edit,changes) {
   if (!edit.create && !current) throw problem("Запис більше не існує.",409);
   if (edit.appId && String(game?.steam?.appId) !== String(edit.appId))
     throw problem("Steam AppID змінився після створення правки.",409);
+  if (edit.kind === "game") {
+    edit = edit.create ? {...edit, create:withoutLegacyCover(edit.create)} : edit;
+    changes = changes.map(change => change.field === "cover" ? legacyCoverChange(change, current ?? edit.create) : change);
+  }
   if (changes.some(({field})=>!Object.hasOwn(editableFields[edit.kind],field)))
     throw problem("Правка містить недоступне поле.");
 
@@ -191,10 +225,11 @@ async function editPlan(edit,changes) {
   if ((edit.kind === "game" || edit.kind === "developer") && Array.isArray(next.links)) next.links = sortLinks(next.links);
 
   if (edit.kind === "game") {
-    if (next.cover && (edit.create || changes.some(({field})=>field === "cover")) &&
-        (typeof next.cover !== "string" || (!next.cover.startsWith("/covers/") &&
-         !validSourceUrl(next.cover,next.steam?.appId) && !(validItchCoverUrl(next.cover) && itchLinks(next).length))))
-      throw problem("Обкладинка має належати грі в Steam чи itch.io або бути локальною.");
+    // Covers are checked against the game as it will be: its Steam AppID and its itch.io links.
+    if (edit.create || changes.some(({field})=>["covers","steam","links"].includes(field))) {
+      const issues = coversIssues(next.covers,next);
+      if (issues.length) throw problem(`Обкладинка: ${issues.join(" ")}`);
+    }
     if (edit.origin === "itch" && !itchLinks(next).includes(edit.sourceUrl))
       throw problem("Посилання на гру в itch.io змінилося.",409);
     if (edit.create || changes.some(({field})=>field === "year" || field === "dates.releaseMilestone")) {
@@ -281,7 +316,11 @@ export async function submitCatalogEdit(kind,before,after,{id,title} = {}) {
   return {id:recordId,proposalId};
 }
 
-export async function queueSteamDescriptions(observations) {
+/**
+ * Puts edits observed by an import (Steam or itch.io descriptions) into the queue: id → edit, or null when the
+ * source has nothing to propose any more. Edits already applied or being applied are not offered again.
+ */
+export async function queueImportedEdits(observations) {
   const {raw,store} = await loadCatalogEdits();
   let pending = 0;
   let changed = false;
@@ -304,6 +343,8 @@ export async function queueSteamDescriptions(observations) {
   if (changed) await saveStore(store,raw);
   return pending;
 }
+
+export const queueSteamDescriptions = queueImportedEdits;
 
 export async function decideCatalogEdit(edit,action,note,form) {
   if (!["accept","reject","reset"].includes(action)) throw problem("Невідоме рішення.");

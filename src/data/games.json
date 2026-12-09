@@ -1,6 +1,8 @@
 [
   {
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4546480/17f522d0c434130ddab193b3d70fac4f8daee8f5/library_capsule_2x.jpg?t=1779820561",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4546480/17f522d0c434130ddab193b3d70fac4f8daee8f5/library_capsule_2x.jpg?t=1779820561"
+    },
     "id": "game-001",
     "slug": "test-game-1",
     "title": "Вздовж самотніх тіней",
@@ -47,7 +49,9 @@
     "engine": "Ren'Py"
   },
   {
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3333940/079ac3dcafcf5be4c52d532d3ca6220a05d6b646/library_600x900_2x.jpg?t=1740172451",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3333940/079ac3dcafcf5be4c52d532d3ca6220a05d6b646/library_600x900_2x.jpg?t=1740172451"
+    },
     "id": "game-002",
     "slug": "test-game-2",
     "title": "",
@@ -111,7 +115,9 @@
     "releaseStatus": "released",
     "year": 2022,
     "genres": [],
-    "cover": "/covers/poster-be-the-girl.webp",
+    "covers": {
+      "local": "/covers/poster-be-the-girl.webp"
+    },
     "localization": {
       "uk": "available",
       "ru": "unavailable"
@@ -133,7 +139,15 @@
         "public": true
       }
     ],
-    "updatedAt": "2026-11-21"
+    "updatedAt": "2026-12-07",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-19006b36-daf3-4edd-af26-43b745b0bf06",
+        "language": "en",
+        "text": "You have been living a quiet and boring life, but one day everything changed. And this change is called the Spirit of Change. The creature that changed the destinies of many people has come to you. Will you use this opportunity to become a better person (perfect girl) or not? Everything depends only on you and only you.",
+        "observedOn": "2026-12-07"
+      }
+    ]
   },
   {
     "id": "game-bd99ae9d-a3ed-4b9e-8914-e5950d84d4cd",
@@ -147,7 +161,9 @@
     "releaseStatus": "in_development",
     "year": null,
     "genres": [],
-    "cover": "https://img.itch.zone/aW1nLzk4MDIxMDAucG5n/original/TTNUfX.png",
+    "covers": {
+      "itch": "https://img.itch.zone/aW1nLzk4MDIxMDAucG5n/original/TTNUfX.png"
+    },
     "localization": {
       "uk": "available",
       "ru": "unavailable"
@@ -161,25 +177,48 @@
       {
         "id": "link-ef215851-c434-4f71-80b7-7d4ea5176f94",
         "platform": "itch",
+        "label": "Itch",
+        "url": "https://ndferretstudio.itch.io/the-bloodriver-saga-retransmitter",
         "roles": [
           "distribution"
         ],
-        "label": "Itch",
-        "url": "https://ndferretstudio.itch.io/the-bloodriver-saga-retransmitter",
+        "public": true
+      },
+      {
+        "id": "link-22f09fc9-2e7f-4376-9fd4-78ad026950f4",
+        "platform": "f95zone",
+        "label": "F95Zone",
+        "url": "https://f95zone.to/threads/the-bloodriver-saga-retransmitter-v0-07-hotfix-nd-ferret-studio.55066/",
+        "roles": [
+          "other"
+        ],
         "public": true
       }
     ],
     "createdAt": "2026-11-21",
-    "updatedAt": "2026-12-06",
+    "updatedAt": "2026-12-07",
     "engine": "Ren'Py",
     "sourceDescriptions": [
+      {
+        "linkId": "link-ef215851-c434-4f71-80b7-7d4ea5176f94",
+        "language": "en",
+        "text": "Everyone is used to the fact, that Izuku Midoriya is a typical “true hero” that would do a lot for peaceand safety of others. But what if the story had turned out to be completely different from the very start? In the reality, where there wouldn’t be a hero №1, that gifted him his powers, but a cold, unscrupulous man, that counts on the fact that the main hero can’t simply deny him… What if we had seen a completely different Izuku – not so “ideal” and “pure”, but, at the same time, not a complete bastard that forgot what it means to be a human. (My Hero Academia PARODY)",
+        "observedOn": "2026-12-07"
+      },
       {
         "linkId": "link-486ab306-038c-4b50-a6a7-1a68a5bbc625",
         "language": "en",
         "text": "Everyone is used to the fact, that Izuku Midoriya is a typical “true hero” that would do a lot for peace and safety of others. But what if the story had turned out to be completely different from the very start? In the reality, where there wouldn’t be a hero №1, that gifted him his powers, but a cold, unscrupulous man, that counts on the fact that the main hero can’t simply deny him… What if we had seen a completely different Izuku – not so “ideal” and “pure”, but, at the same time, not a complete bastard that forgot what it means to be a human.",
         "observedOn": "2026-12-06"
       }
-    ]
+    ],
+    "dates": {
+      "lastActivity": {
+        "date": "2026-05-24",
+        "kind": "game_update",
+        "sourceUrl": "https://www.patreon.com/NDFerretStudio/posts/bloodriver-saga-159114006"
+      }
+    }
   },
   {
     "id": "game-c7ce2fb0-65bc-417a-b420-453376c7b615",
@@ -192,7 +231,9 @@
     "releaseStatus": "released",
     "year": 2026,
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5200360/57dea7df810b6bac531f928c0c0071193596679f/library_capsule_2x.jpg?t=1794861168",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5200360/57dea7df810b6bac531f928c0c0071193596679f/library_capsule_2x.jpg?t=1794861168"
+    },
     "localization": {
       "uk": "available",
       "ru": "available"
@@ -298,12 +339,15 @@
     "title": "",
     "originalTitle": "Amber's Breeding Quest",
     "developerIds": [
-      "dev-honhonmaid-8519cfa311ef06e1"
+      "dev-honhonmaid-8519cfa311ef06e1",
+      "dev-kitsuneyin-858449a92d5709a5"
     ],
     "releaseStatus": "cancelled",
     "year": null,
     "genres": [],
-    "cover": "https://img.itch.zone/aW1nLzc2MTQzMzgucG5n/original/dDOH2i.png",
+    "covers": {
+      "itch": "https://img.itch.zone/aW1nLzc2MTQzMzgucG5n/original/dDOH2i.png"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"
@@ -317,18 +361,37 @@
       {
         "id": "link-eb0291a0-2a49-4983-96ad-83f6d626cc30",
         "platform": "itch",
-        "roles": [
-          "distribution",
-          "support"
-        ],
         "label": "Itch",
         "url": "https://honhonmaid.itch.io/amber-quest",
+        "roles": [
+          "distribution"
+        ],
         "public": true
       }
     ],
     "createdAt": "2026-11-21",
     "engine": "Unity",
-    "updatedAt": "2026-11-22"
+    "updatedAt": "2026-12-08",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-eb0291a0-2a49-4983-96ad-83f6d626cc30",
+        "language": "en",
+        "text": "Amber is a beastkin. Like most animals, she mates at a certain time of year when her brain goes haywire and she can't think of anything but obscene things. This year wasn't supposed to be any different, but a massive magical incident ruined all Amber's plans.",
+        "observedOn": "2026-12-07"
+      }
+    ],
+    "dates": {
+      "firstKnown": {
+        "date": "2021-12-07",
+        "kind": "announcement",
+        "sourceUrl": "https://www.patreon.com/ambersquest"
+      },
+      "lastActivity": {
+        "date": "2022-02-02",
+        "kind": "game_update",
+        "sourceUrl": "https://honhonmaid.itch.io/amber-quest/devlog/342180/january-update"
+      }
+    }
   },
   {
     "id": "game-beauty-and-the-thug-7153058a1a9d9eff",
@@ -341,7 +404,9 @@
     "releaseStatus": "in_development",
     "year": null,
     "genres": [],
-    "cover": "https://img.itch.zone/aW1nLzIzMjcxNTE2LmpwZw==/original/VSnweD.jpg",
+    "covers": {
+      "itch": "https://img.itch.zone/aW1nLzIzMjcxNTE2LmpwZw==/original/VSnweD.jpg"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"
@@ -386,7 +451,15 @@
     ],
     "createdAt": "2026-11-21",
     "engine": "Ren'Py",
-    "updatedAt": "2026-11-22"
+    "updatedAt": "2026-12-07",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-06337b87-662f-4d5c-ad0c-8734610be274",
+        "language": "en",
+        "text": "Lisa thought she had her future figured out - top of her class, destined to become a doctor, certain of her path. But at nineteen, her world shattered, forcing her to grow up far too quickly. Seeking a fresh start, she heads to the city, only to stumble into trouble before even reaching her destination. That single moment changes everything.\n\nNow her heart is torn. Should she fall for the man who both fascinates and infuriates her? Or take revenge and push him out of her life forever? And what about her best friend - could the bond they’ve shared for years be hiding a love deeper than either dared to admit?\n\nYour choices will guide Lisa’s destiny - toward passion, heartbreak, or the romance of a lifetime.",
+        "observedOn": "2026-12-07"
+      }
+    ]
   },
   {
     "id": "game-call-of-beyond-14de4fe8ff0f6956",
@@ -399,7 +472,9 @@
     "releaseStatus": "cancelled",
     "year": null,
     "genres": [],
-    "cover": "https://img.itch.zone/aW1nLzE4NjI1NTUzLmpwZw==/original/B9mJyO.jpg",
+    "covers": {
+      "itch": "https://img.itch.zone/aW1nLzE4NjI1NTUzLmpwZw==/original/B9mJyO.jpg"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"
@@ -443,7 +518,7 @@
       },
       {
         "id": "link-c911fd62-da4a-4ab7-9d46-8fd5fcc4261e",
-        "platform": "other",
+        "platform": "imdb",
         "label": "IMDB",
         "url": "http://imdb.com/title/tt39778389",
         "roles": [
@@ -454,7 +529,7 @@
     ],
     "createdAt": "2026-11-21",
     "engine": "Unreal Engine",
-    "updatedAt": "2026-12-06",
+    "updatedAt": "2026-12-07",
     "dates": {
       "lastActivity": {
         "date": "2025-11-05",
@@ -468,6 +543,12 @@
         "language": "en",
         "text": "\"Call of Beyond\" is an upcoming free third-person RPG that immerses you in a dark fantasy world where your wits and keen sense of danger will be keys to your survival.\n\nAs you embark on your journey, you will confront trials that will strip away your humanity, molding you into something altogether new.\n\nIn this immersive adventure, you play as a young acolyte of the All-Mother - a female-only religious order dedicated to uncovering the secrets of a mysterious newly-created area of the world called Ghost Frontier. Your research mission will take you to places where humans dare not tread, and where strange and terrifying creatures roam.\n\nIn \"Call of Beyond,\" you will have to use all your wits and survival skills to stay alive and thrive in this dangerous world. You will encounter a vast array of creatures, both familiar and bizarre, and navigate a landscape that is both beautiful and treacherous. As you progress, you will also have the opportunity to engage in fully animated erotic scenes, adding an extra layer of excitement to your journey.\n\n-Expansive simulated ecosystem, including bizarre flora and fauna that engage in an unending battle for survival and scarce resources.\n\n-During the day, explore the ever-sinister Ghost Frontier, scavenge for materials, craft weapons, and uncover new secrets. As night falls, find shelter, set up traps, and hide or defend yourself from the horrors that lurk in the darkness.\n\n-Unravel dark truths of the Ghost Frontier and humanity itself with the help of beings from beyond that will accompany you.\n\n-On your journey's path you will encounter a diverse cast of characters, each with their own story to tell. \n\n-As the nights go by, the lines between reality and nightmarish fantasies begin to blur. Will you be brave enough to follow the Call of Beyond?",
         "observedOn": "2026-12-06"
+      },
+      {
+        "linkId": "link-167065bc-4b64-4d78-bdc2-39f6e548603d",
+        "language": "en",
+        "text": "\"Call of Beyond\" is an upcoming free third-person RPG that immerses you in a dark fantasy world where your wits and keen sense of danger will be keys to your survival.",
+        "observedOn": "2026-12-07"
       }
     ]
   },
@@ -482,7 +563,9 @@
     "releaseStatus": "cancelled",
     "year": null,
     "genres": [],
-    "cover": "/covers/Gates Motel.jpg",
+    "covers": {
+      "local": "/covers/Gates Motel.jpg"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"
@@ -525,7 +608,9 @@
     "releaseStatus": "cancelled",
     "year": null,
     "genres": [],
-    "cover": "/covers/Glimpses of the Past.png",
+    "covers": {
+      "local": "/covers/Glimpses of the Past.png"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "available"
@@ -586,7 +671,9 @@
     "releaseStatus": "released",
     "year": 2020,
     "genres": [],
-    "cover": "https://img.itch.zone/aW1nLzUzMDkxMTYucG5n/original/fBqg%2FD.png",
+    "covers": {
+      "itch": "https://img.itch.zone/aW1nLzUzMDkxMTYucG5n/original/fBqg%2FD.png"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"
@@ -610,7 +697,15 @@
     ],
     "createdAt": "2026-11-21",
     "engine": null,
-    "updatedAt": "2026-11-22"
+    "updatedAt": "2026-12-07",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-34531d04-ef2d-4a76-83f6-596c0662b7cc",
+        "language": "en",
+        "text": "You play as Ashley and make choices that will affect her story in a meaningful way. Are you a good girl or a bad one? Will you stay on the right path or deviate and fall prey to the temptations you'll find in your way? Whatever you choose, it will lead to interesting, exciting, and vastly different outcomes.\n\nThis game aims to present you with a complex and branching storyline, coherent characters, and a lot of freedom, with meaningful choice mechanics and hand-drawn illustrations different from the usual 3D models.\n\nAnd a lot of kinky scenes and situations!",
+        "observedOn": "2026-12-07"
+      }
+    ]
   },
   {
     "id": "game-high-pressure-2c6751feaf1331af",
@@ -623,7 +718,9 @@
     "releaseStatus": "cancelled",
     "year": null,
     "genres": [],
-    "cover": "https://img.itch.zone/aW1nLzgyMTY0OTQuanBn/original/YzT%2FQ6.jpg",
+    "covers": {
+      "itch": "https://img.itch.zone/aW1nLzgyMTY0OTQuanBn/original/YzT%2FQ6.jpg"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"
@@ -647,7 +744,21 @@
     ],
     "createdAt": "2026-11-21",
     "engine": "RPGM",
-    "updatedAt": "2026-11-22"
+    "updatedAt": "2026-12-07",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-9c1d07e6-426b-404c-83d2-acfcbc263840",
+        "language": "en",
+        "text": "High Pressure is an adult RPG game built in RPGMaker MV where decisions matter.\nDepending on your choices Adelina will be able to remain pure or fall into lustful wanton. Keep her loyalty to the Empire, side with the Rebels or simply remain impartial as a true journalist. Earn fame and claim her prize in the contest or fade into obscurity.\nThe decisions you take will change what Adelina is willing to do. Such as changing her clothing or being more willing to engage in lewd activities.",
+        "observedOn": "2026-12-07"
+      },
+      {
+        "linkId": "link-e1eb1956-52c7-4374-9858-3ddefcd2717d",
+        "language": "en",
+        "text": "Adelina Steinmeyer is heir to a small noble house that has fallen on hard times. Working as a journalist for the “Small Times” an independent publishing house in the capital of the Endar Empire.\n\nOpportunity knocks at her door as the head of the office intends to retire, offering her a chance to inherit the newspapers by taking part in a contest.\n\nWith the winds of rebellions and dissatisfaction brewing in the distant colonies of the empire. She must travel to the regions of conflict and write the best stories she can in hopes of earning her prize and restoring her house to its former glory.\n\nHer missions is easier said than done. The pressure to censor the events in favor of the Empire. The potential to use her writing to rally the Rebels. Or remain truly impartial and report the events as they happen. And adding to her troubles a string of robberies in the colony leave her with just the clothes on her back.\n\nWhich road will she walk? What will she be willing to do in order to claim her prize? And what misadventures await her?",
+        "observedOn": "2026-12-07"
+      }
+    ]
   },
   {
     "id": "game-routes-into-the-tomorrow-600fb863329cefe9",
@@ -660,7 +771,9 @@
     "releaseStatus": "cancelled",
     "year": null,
     "genres": [],
-    "cover": "https://img.itch.zone/aW1hZ2UvMTg4NDgwOS8xMzU3NzQwNi5qcGc=/original/s3SIUE.jpg",
+    "covers": {
+      "itch": "https://img.itch.zone/aW1hZ2UvMTg4NDgwOS8xMzU3NzQwNi5qcGc=/original/s3SIUE.jpg"
+    },
     "localization": {
       "uk": "available",
       "ru": "unavailable"
@@ -693,7 +806,7 @@
       }
     ],
     "createdAt": "2026-11-21",
-    "updatedAt": "2026-11-22",
+    "updatedAt": "2026-12-07",
     "engine": "HTML",
     "dates": {
       "firstKnown": {
@@ -706,7 +819,15 @@
         "kind": "game_update",
         "sourceUrl": "https://voytsik.itch.io/routes-into-the-tomorrow/devlog/632047/routes-into-the-tomorrow-011"
       }
-    }
+    },
+    "sourceDescriptions": [
+      {
+        "linkId": "link-31000d2c-318f-49eb-ae11-d3e190d0d830",
+        "language": "en",
+        "text": "An ordinary morning, an ordinary guy and an ordinary birthday. Nothing seems to change this routine. However, even unlikely events happen that adds something unusual to the life of a person, a city, or the whole world. But if given a second chance, tragedy may turn into a life-changing opportunity. Ready to take the first step?",
+        "observedOn": "2026-12-07"
+      }
+    ]
   },
   {
     "id": "game-tavern-of-lust-eae2a7cd9469d06e",
@@ -719,7 +840,9 @@
     "releaseStatus": "announced",
     "year": null,
     "genres": [],
-    "cover": "/covers/Tavern Of Lust.webp",
+    "covers": {
+      "local": "/covers/Tavern Of Lust.webp"
+    },
     "localization": {
       "uk": "not_collected",
       "ru": "not_collected"
@@ -761,7 +884,9 @@
     "releaseStatus": "cancelled",
     "year": null,
     "genres": [],
-    "cover": "/covers/The Dungeons of N’ul.jpg",
+    "covers": {
+      "local": "/covers/The Dungeons of N’ul.jpg"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"
@@ -794,7 +919,9 @@
     "releaseStatus": "cancelled",
     "year": null,
     "genres": [],
-    "cover": "/covers/The Last Barbarian.jpg",
+    "covers": {
+      "local": "/covers/The Last Barbarian.jpg"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "available"
@@ -832,7 +959,9 @@
     "releaseStatus": "cancelled",
     "year": null,
     "genres": [],
-    "cover": "/covers/The Silver Lining.png",
+    "covers": {
+      "local": "/covers/The Silver Lining.png"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"
@@ -865,7 +994,9 @@
     "releaseStatus": "in_development",
     "year": null,
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3669040/d2259bd7560f390080d0b66fc881fbeeb817c7ea/library_600x900_2x.jpg?t=1785122012",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3669040/d2259bd7560f390080d0b66fc881fbeeb817c7ea/library_600x900_2x.jpg?t=1785122012"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"
@@ -917,7 +1048,15 @@
         "sourceUrl": "https://eva-kiss.itch.io/our-red-string/devlog/1700805/our-red-string-chapter-1523-is-out"
       }
     },
-    "updatedAt": "2026-12-06"
+    "updatedAt": "2026-12-07",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-5f1fa13d-9e93-404c-bd3d-378c60e88889",
+        "language": "en",
+        "text": "An erotic visual novel about heartbreak, self-discovery, and curious turns of fate- Lena and Ian are two very different people who find themselves in a very similar moment in their lives. Both are struggling to achieve their dreams and are dealing with the aftermath of a heavy breakup. Their lives will become intertwined, with each other and with several characters that will impact who they are and who they will become.\n\nThey will be able to experience the heights of love or the depths of lust… And your choices will impact how their story plays out. However, even choices made with the best of intentions can lead to an unexpected mess, so be mindful as you weave the thread of their Red String.",
+        "observedOn": "2026-12-07"
+      }
+    ]
   },
   {
     "id": "game-wands-and-witches-2dedd44ac029d065",
@@ -930,7 +1069,9 @@
     "releaseStatus": "released",
     "year": 2024,
     "genres": [],
-    "cover": "https://img.itch.zone/aW1hZ2UvMTg4MTU2Lzg4MDAyMy5wbmc=/315x250%23c/A31gGn.png",
+    "covers": {
+      "itch": "https://img.itch.zone/aW1hZ2UvMTg4MTU2Lzg4MDAyMy5wbmc=/315x250%23c/A31gGn.png"
+    },
     "localization": {
       "uk": "available",
       "ru": "available"
@@ -953,7 +1094,7 @@
       }
     ],
     "createdAt": "2026-11-21",
-    "updatedAt": "2026-11-22",
+    "updatedAt": "2026-12-07",
     "engine": "Ren'Py",
     "dates": {
       "firstKnown": {
@@ -966,7 +1107,15 @@
         "kind": "full_release",
         "sourceUrl": "https://greatchikenstudio.itch.io/wands-and-witches/devlog/770364/wands-and-witches-10-public-is-out"
       }
-    }
+    },
+    "sourceDescriptions": [
+      {
+        "linkId": "link-ab3a43da-5775-49b5-a492-4bf4466f0b56",
+        "language": "en",
+        "text": "When you turned 18, you received a letter with an invitation to the Hogwarts Univercity of Witchcraft and Wizardry. Because magic is not for children!\n\nMain features:\n\n- Role playing system.\n- Sandbox mode.\n- You can play as either a male or a female student.\n- The player character isn't a canonical character from within the Harry Potter universe. However, the other characters are, although they may be a bit \"out of character\".\n- Hand drawn pictures made in the original style.\n- You can enroll in any of the houses. The Sorting Hat makes its decision depending on what you did in the prologue.\n\n- A campus life full of magic and events.\n\n- Your character will be able to improve his/her skills and spells to acquire new ways of interacting with others, and when I say \"interact\" I mean, basically, different lewd stuff. The main characters are not children, but adult students with their adult needs, especially if they happen to have magic at their disposal.\n\n- The player character will act according to your desires. So, he/she can be perverted, romantic, or both. It's up to you.",
+        "observedOn": "2026-12-07"
+      }
+    ]
   },
   {
     "id": "game-yuna-reborn-5ac72d2dbf3e096f",
@@ -979,7 +1128,9 @@
     "releaseStatus": "in_development",
     "year": null,
     "genres": [],
-    "cover": "/covers/Yuna Reborn.png",
+    "covers": {
+      "local": "/covers/Yuna Reborn.png"
+    },
     "localization": {
       "uk": "available",
       "ru": "unavailable"
@@ -1031,7 +1182,9 @@
     "releaseStatus": "in_development",
     "year": null,
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2218930/library_600x900.jpg?t=1792156398",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2218930/library_600x900.jpg?t=1792156398"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "available"
@@ -1085,7 +1238,7 @@
       }
     ],
     "createdAt": "2026-11-21",
-    "updatedAt": "2026-12-06",
+    "updatedAt": "2026-12-07",
     "engine": "Ren'Py",
     "dates": {
       "lastActivity": {
@@ -1093,7 +1246,15 @@
         "kind": "devlog",
         "sourceUrl": "https://store.steampowered.com/news/app/2218930/view/696529526775088094"
       }
-    }
+    },
+    "sourceDescriptions": [
+      {
+        "linkId": "link-6e3441f1-f6f6-4124-9a77-44a8039e91db",
+        "language": "en",
+        "text": "It's the story of a young man's life taking a turn for the worse and everything going downhill in an instant. A beloved person dies under suspect circumstances and in the blink of an eye the life you're used to is gone - a cushy home, not having to worry about money or food on the table, paying for your academic studies...\n\nA carefree life - everything gone in a heartbeat...\n\nAs it stands now there seems no way out of this so you leave school and start working to help your folks cope with the situation - financially and emotionally. Until out of the blue our protagonist receives an interesting job offer from an unexpected quarter that promises to make things better.\nBut is it going to be a curse or a blessing?\n\nWell, that will be up to you as it's you calling the shots and making the decisions...",
+        "observedOn": "2026-12-07"
+      }
+    ]
   },
   {
     "id": "game-lewd-massage-027320f782322637",
@@ -1105,7 +1266,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4373950/6a3b04482edbd06374f685b9f316905f5e187ba3/library_capsule_2x.jpg?t=1791477425",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4373950/6a3b04482edbd06374f685b9f316905f5e187ba3/library_capsule_2x.jpg?t=1791477425"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "available"
@@ -1165,7 +1328,9 @@
     "releaseStatus": "in_development",
     "year": null,
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3645530/ea2f47a027f908a9a04592125c384a44e16383e0/library_600x900_2x.jpg?t=1784992833",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3645530/ea2f47a027f908a9a04592125c384a44e16383e0/library_600x900_2x.jpg?t=1784992833"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"
@@ -1220,7 +1385,9 @@
     "releaseStatus": "released",
     "year": null,
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2940250/library_600x900_2x.jpg?t=1719573249",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2940250/library_600x900_2x.jpg?t=1719573249"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"
@@ -1265,7 +1432,7 @@
       }
     ],
     "createdAt": "2026-11-21",
-    "updatedAt": "2026-12-05",
+    "updatedAt": "2026-12-07",
     "engine": "Unity",
     "dates": {
       "lastActivity": {
@@ -1273,7 +1440,15 @@
         "kind": "game_update",
         "sourceUrl": "https://theaesthetik.itch.io/the-ark/devlog/756448/steam-release"
       }
-    }
+    },
+    "sourceDescriptions": [
+      {
+        "linkId": "link-391530a1-17bb-4f36-933c-68ffbff18d68",
+        "language": "en",
+        "text": "The Ark is a game about collecting different races and species to conserve them. Travel to another space-time, fight the dangers and collect a race to avoid its dissapearance joining The Ark. Discover what is the threat that intends to destroy the universe. Explore forgotten planets to recover their history.",
+        "observedOn": "2026-12-07"
+      }
+    ]
   },
   {
     "id": "game-velvets-veil-ea02e8bff1225991",
@@ -1286,7 +1461,9 @@
     "releaseStatus": "cancelled",
     "year": null,
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3350440/e9c2714f25e842bdde01c309519a7b8a07f5c876/library_600x900_2x.jpg?t=1742242829",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3350440/e9c2714f25e842bdde01c309519a7b8a07f5c876/library_600x900_2x.jpg?t=1742242829"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"
@@ -1339,7 +1516,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2084520/library_600x900_2x.jpg?t=1664312601",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2084520/library_600x900_2x.jpg?t=1664312601"
+    },
     "localization": {
       "uk": "not_collected",
       "ru": "not_collected"
@@ -1393,7 +1572,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2301040/library_600x900_2x.jpg?t=1679338794",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2301040/library_600x900_2x.jpg?t=1679338794"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"
@@ -1448,7 +1629,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2380590/library_600x900_2x.jpg?t=1685012839",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2380590/library_600x900_2x.jpg?t=1685012839"
+    },
     "localization": {
       "uk": "available",
       "ru": "available"
@@ -1508,7 +1691,9 @@
     "releaseStatus": "cancelled",
     "year": null,
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2900860/library_600x900_2x.jpg?t=1724268212",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2900860/library_600x900_2x.jpg?t=1724268212"
+    },
     "localization": {
       "uk": "available",
       "ru": "unavailable"
@@ -1552,7 +1737,7 @@
       }
     ],
     "createdAt": "2026-11-21",
-    "updatedAt": "2026-12-05",
+    "updatedAt": "2026-12-07",
     "engine": "Ren'Py",
     "dates": {
       "lastActivity": {
@@ -1560,7 +1745,15 @@
         "kind": "devlog",
         "sourceUrl": "https://ecclesia-feriae.itch.io/st-maria-village/devlog/911547/a-question-and-some-appreciation"
       }
-    }
+    },
+    "sourceDescriptions": [
+      {
+        "linkId": "link-12cbc217-9db1-4a09-8015-34a5220f6944",
+        "language": "en",
+        "text": "This is a story about Isaac, a catboy sophomore student. This summer he returns to the place of his childhood, where the warm scents of grass and flowers intertwine, where rivers flow fresh from the feet of breathtaking mountains, and the melodies of crickets permeate cozy evenings, to the village charmingly named Saint Mary's Village.",
+        "observedOn": "2026-12-07"
+      }
+    ]
   },
   {
     "id": "game-the-knight-of-the-crimson-tower-064bd31ef2b74d07",
@@ -1572,7 +1765,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1187190/library_600x900_2x.jpg?t=1690282894",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1187190/library_600x900_2x.jpg?t=1690282894"
+    },
     "localization": {
       "uk": "available",
       "ru": "not_collected"
@@ -1626,7 +1821,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1239470/library_600x900_2x.jpg?t=1684145291",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1239470/library_600x900_2x.jpg?t=1684145291"
+    },
     "localization": {
       "uk": "available",
       "ru": "not_collected"
@@ -1681,7 +1878,9 @@
     "releaseStatus": "released",
     "year": 2021,
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1383620/library_600x900_2x.jpg?t=1693762536",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1383620/library_600x900_2x.jpg?t=1693762536"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"
@@ -1736,7 +1935,9 @@
     "releaseStatus": "released",
     "year": 2024,
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2812800/library_600x900_2x.jpg?t=1709055485",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2812800/library_600x900_2x.jpg?t=1709055485"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"
@@ -1791,7 +1992,9 @@
     "releaseStatus": "released",
     "year": 2025,
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3393580/56a358245b6a4a7669e19014602e5636e15720df/library_600x900_2x.jpg?t=1744113179",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3393580/56a358245b6a4a7669e19014602e5636e15720df/library_600x900_2x.jpg?t=1744113179"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"
@@ -1844,7 +2047,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1749420/library_600x900_2x.jpg?t=1705672149",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1749420/library_600x900_2x.jpg?t=1705672149"
+    },
     "localization": {
       "uk": "available",
       "ru": "available"
@@ -1898,7 +2103,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1597430/library_600x900_2x.jpg?t=1755566678",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1597430/library_600x900_2x.jpg?t=1755566678"
+    },
     "localization": {
       "uk": "not_collected",
       "ru": "available"
@@ -1952,7 +2159,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1706820/library_600x900_2x.jpg?t=1727857236",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1706820/library_600x900_2x.jpg?t=1727857236"
+    },
     "localization": {
       "uk": "available",
       "ru": "available"
@@ -2006,7 +2215,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1854970/library_600x900_2x.jpg?t=1727857272",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1854970/library_600x900_2x.jpg?t=1727857272"
+    },
     "localization": {
       "uk": "available",
       "ru": "available"
@@ -2060,7 +2271,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2056970/library_600x900_2x.jpg?t=1727857309",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2056970/library_600x900_2x.jpg?t=1727857309"
+    },
     "localization": {
       "uk": "available",
       "ru": "available"
@@ -2115,7 +2328,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2151700/library_600x900_2x.jpg?t=1727857384",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2151700/library_600x900_2x.jpg?t=1727857384"
+    },
     "localization": {
       "uk": "available",
       "ru": "available"
@@ -2169,7 +2384,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2251510/library_600x900_2x.jpg?t=1727857402",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2251510/library_600x900_2x.jpg?t=1727857402"
+    },
     "localization": {
       "uk": "available",
       "ru": "available"
@@ -2223,7 +2440,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2587950/library_600x900_2x.jpg?t=1732868907",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2587950/library_600x900_2x.jpg?t=1732868907"
+    },
     "localization": {
       "uk": "available",
       "ru": "available"
@@ -2277,7 +2496,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4186830/d4a9d5c27d08f58de5a4e96f58e90e9e15ff2e7a/library_capsule_2x.jpg?t=1769191602",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4186830/d4a9d5c27d08f58de5a4e96f58e90e9e15ff2e7a/library_capsule_2x.jpg?t=1769191602"
+    },
     "localization": {
       "uk": "available",
       "ru": "available"
@@ -2331,7 +2552,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4188100/e78dbc15bacdb152abf70717405c7993b1fe0282/library_capsule_2x.jpg?t=1769798015",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4188100/e78dbc15bacdb152abf70717405c7993b1fe0282/library_capsule_2x.jpg?t=1769798015"
+    },
     "localization": {
       "uk": "available",
       "ru": "available"
@@ -2385,7 +2608,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4188460/58082fb03dd2d7f0db33bcb75291c944c8a05b98/library_capsule_2x.jpg?t=1768673924",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4188460/58082fb03dd2d7f0db33bcb75291c944c8a05b98/library_capsule_2x.jpg?t=1768673924"
+    },
     "localization": {
       "uk": "available",
       "ru": "available"
@@ -2439,7 +2664,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4219490/5e65297625aa63279e587afd75ebbb352f9ee3e6/library_capsule_2x.jpg?t=1770473161",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4219490/5e65297625aa63279e587afd75ebbb352f9ee3e6/library_capsule_2x.jpg?t=1770473161"
+    },
     "localization": {
       "uk": "available",
       "ru": "available"
@@ -2493,7 +2720,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4220470/cb3e1bbd4f5a6a05b12094af29ecc51ac9d30241/library_capsule_2x.jpg?t=1771062167",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4220470/cb3e1bbd4f5a6a05b12094af29ecc51ac9d30241/library_capsule_2x.jpg?t=1771062167"
+    },
     "localization": {
       "uk": "available",
       "ru": "available"
@@ -2547,7 +2776,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4220540/f6ffb782a05bb69ce1f2dedf7b5d4c870fe34654/library_capsule_2x.jpg?t=1771691961",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4220540/f6ffb782a05bb69ce1f2dedf7b5d4c870fe34654/library_capsule_2x.jpg?t=1771691961"
+    },
     "localization": {
       "uk": "available",
       "ru": "available"
@@ -2602,7 +2833,9 @@
     "releaseStatus": "released",
     "year": 2025,
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3710450/a051b2598a21daf93a25323fed17d0a018f97c4b/library_capsule_2x.jpg?t=1771268680",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3710450/a051b2598a21daf93a25323fed17d0a018f97c4b/library_capsule_2x.jpg?t=1771268680"
+    },
     "localization": {
       "uk": "available",
       "ru": "unavailable"
@@ -2657,7 +2890,9 @@
     "releaseStatus": "released",
     "year": 2026,
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4596020/21fc67439fd638cfff11cad2971175513c9c8042/library_capsule_2x.jpg?t=1794496740",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4596020/21fc67439fd638cfff11cad2971175513c9c8042/library_capsule_2x.jpg?t=1794496740"
+    },
     "localization": {
       "uk": "available",
       "ru": "available"
@@ -2711,7 +2946,9 @@
     "releaseStatus": "released",
     "year": 2026,
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4977520/b656601e4fd106f9563141b2812066a03b9d2102/library_capsule_2x.jpg?t=1794496778",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4977520/b656601e4fd106f9563141b2812066a03b9d2102/library_capsule_2x.jpg?t=1794496778"
+    },
     "localization": {
       "uk": "available",
       "ru": "available"
@@ -2778,7 +3015,9 @@
       }
     },
     "genres": [],
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1602920/library_600x900_2x.jpg?t=1633012409",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1602920/library_600x900_2x.jpg?t=1633012409"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "available"
@@ -2879,7 +3118,9 @@
       }
     },
     "genres": [],
-    "cover": "/covers/Manuscript Another Way.png",
+    "covers": {
+      "local": "/covers/Manuscript Another Way.png"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "available"
@@ -2901,7 +3142,16 @@
         "public": true
       }
     ],
-    "createdAt": "2026-11-22"
+    "createdAt": "2026-11-22",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-f937d716-32af-4274-8114-0f99114e2248",
+        "language": "en",
+        "text": "Features :\n- A lot of different endings that reveals new aspects of the story and characters.\n- Choices made by the player during the game affect relationship levels and actions with the characters.\n- The greater the intimacy of the protagonist to the girls, the more effectively they fight. And vice versa, any actions of the protagonist will affect the attitude of the girls.\n- Several story arcs, that are depending of the protagonists choices.\n- Development of romantic relationship between characters grows gradually, and future choices are dependent on their personal history and actions.\n- Original graphics.",
+        "observedOn": "2026-12-07"
+      }
+    ],
+    "updatedAt": "2026-12-07"
   },
   {
     "id": "game-night-adventure-13599ca892f78632",
@@ -2921,7 +3171,9 @@
       }
     },
     "genres": [],
-    "cover": "https://img.itch.zone/aW1nLzE1NTQ1NTY5LnBuZw==/original/6122%2Bd.png",
+    "covers": {
+      "itch": "https://img.itch.zone/aW1nLzE1NTQ1NTY5LnBuZw==/original/6122%2Bd.png"
+    },
     "localization": {
       "uk": "available",
       "ru": "unavailable"
@@ -2953,7 +3205,16 @@
         "public": true
       }
     ],
-    "createdAt": "2026-11-24"
+    "createdAt": "2026-11-24",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-0cdcdf97-5393-4af4-bb6d-25061fea9543",
+        "language": "en",
+        "text": "A story about an uncle who can't restrain his lust due to temptation.\n\nIn this game, you will take on the role of this uncle who can't control his passionate desires and indulges in \"nighttime adventures\". However, be cautious. The game offers interactive gameplay where each of your actions will have different consequences and character reactions.\n\nThis story has two different endings that can only be reached by fulfilling a specific condition.",
+        "observedOn": "2026-12-07"
+      }
+    ],
+    "updatedAt": "2026-12-07"
   },
   {
     "id": "game-new-life-with-aunt-5ebc4be95dd35fa3",
@@ -2973,7 +3234,9 @@
       }
     },
     "genres": [],
-    "cover": "/covers/New Life with Aunt.jpg",
+    "covers": {
+      "local": "/covers/New Life with Aunt.jpg"
+    },
     "localization": {
       "uk": "unavailable",
       "ru": "unavailable"
@@ -2996,6 +3259,102 @@
       }
     ],
     "createdAt": "2026-11-24",
-    "updatedAt": "2026-11-25"
+    "updatedAt": "2026-12-07",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-7aa591a3-0e82-4919-993e-47f9a120747f",
+        "language": "en",
+        "text": "The boy stayed at home alone with his aunt and learned about her secret at night and decided to take advantage of it!",
+        "observedOn": "2026-12-07"
+      }
+    ]
+  },
+  {
+    "id": "game-noble-seed-5369cd3c01f33529",
+    "slug": "noble-seed",
+    "title": "",
+    "originalTitle": "Noble Seed",
+    "developerIds": [
+      "dev-steamup-18067cefc69c5f54"
+    ],
+    "releaseStatus": "cancelled",
+    "engine": "Unity",
+    "year": null,
+    "dates": {
+      "firstKnown": {
+        "date": "2022-10-02",
+        "kind": "first_public_mention",
+        "sourceUrl": "https://www.patreon.com/SteamUP/posts/new-project-72786944"
+      },
+      "lastActivity": {
+        "date": "2024-01-04",
+        "kind": "devlog",
+        "sourceUrl": "https://www.patreon.com/SteamUP/posts/noble-seed-poll-99714762"
+      }
+    },
+    "genres": [],
+    "covers": {
+      "local": "/covers/Noble Seed.png"
+    },
+    "localization": {
+      "uk": "unavailable",
+      "ru": "unavailable"
+    },
+    "regionalAvailability": [],
+    "steam": {
+      "appId": null,
+      "listingStatus": "not_collected"
+    },
+    "links": [],
+    "createdAt": "2026-12-07",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-9c1d07e6-426b-404c-83d2-acfcbc263840",
+        "language": "en",
+        "text": "Once upon a time, in a distant kingdom, the King had 2 children - a princess (our MC, Anna Vermilion), and a prince. They were twins. King thinks of passing the throne to the prince since the princess is very arrogant, mean, and vicious by nature, prone to impulsive decisions.\n\nThe King and the prince have left the capital to lead war somewhere near the border. After that major rebellion arisen in the city putting it into a state of anarchy. Central District and palace are yet to be taken by the rebels. Our MC senses, that there is some fishy plot behind this rebellion, and she wants to use this opportunity to prove, that she's capable to become the next ruler by crushing the rebels and fixing her relationship with the capital's population.\n\nSince she's the only representative of the royal family so she has any and all the tools and opportunities to do as she like, and no one would be able to interfere with her decisions. She is a very skillful fencer, and there are rumors, that her skill can become legendary. She has a killing sex appeal and is a buxom, strong-willed, and well-educated, yet somewhat impatient and rough person.",
+        "observedOn": "2026-12-07"
+      }
+    ],
+    "updatedAt": "2026-12-07"
+  },
+  {
+    "id": "game-breeding-hunt-7026d4786a616bc2",
+    "slug": "breeding-hunt",
+    "title": "",
+    "originalTitle": "Breeding Hunt",
+    "developerIds": [
+      "dev-honhonmaid-8519cfa311ef06e1"
+    ],
+    "releaseStatus": "cancelled",
+    "engine": null,
+    "year": null,
+    "dates": {
+      "firstKnown": {
+        "date": "2019-06-03",
+        "kind": "first_public_mention",
+        "sourceUrl": "https://www.patreon.com/ambersquest"
+      },
+      "lastActivity": {
+        "date": "2019-08-05",
+        "kind": "devlog",
+        "sourceUrl": "https://www.youtube.com/watch?v=t56mey7jxds"
+      }
+    },
+    "genres": [],
+    "covers": {
+      "local": "/covers/Breeding Hunt.png"
+    },
+    "localization": {
+      "uk": "unavailable",
+      "ru": "unavailable"
+    },
+    "regionalAvailability": [],
+    "steam": {
+      "appId": null,
+      "listingStatus": "not_collected"
+    },
+    "links": [],
+    "createdAt": "2026-12-08",
+    "updatedAt": "2026-12-08"
   }
 ]

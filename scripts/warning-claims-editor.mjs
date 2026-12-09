@@ -436,6 +436,8 @@ export async function renderWarningStandards(url, token, styles) {
           : `<label>Тип <select name="assessment">${assessmentOptions(selected?.assessment ?? "warning")}</select></label>`}
         <label>Бали <input name="points" type="number" min="0" step="1" value="${selected?.points ?? ""}"></label>
         <small>Порожнє поле дає 1 бал, а для серйозного застереження — 5.</small>
+        ${standardRule(selected?.id)?.kind === "developer" ? "" : `<label class="checkbox"><input type="checkbox" name="spreadsToDeveloperGames" value="1"${selected?.spreadsToDeveloperGames ? " checked" : ""}> Стосується розробника: переходить на інші його ігри</label>
+        <small>Лише для застережень про те, як працює розробник (як-от російська локалізація). Факти про одну гру (регіон, відгук куратора) не позначай. Однакове твердження рахується один раз.</small>`}
         <button type="submit">${selected ? "Зберегти зміни" : "Створити стандартне твердження"}</button>
       </form></div></section>`, styles);
 }
@@ -459,6 +461,8 @@ export async function saveWarningStandard(form) {
     description: formValue(form, "description"),
     assessment,
     points: formPoints(form, assessment),
+    // An unticked checkbox is not sent at all.
+    ...(form.getAll("spreadsToDeveloperGames").includes("1") ? {spreadsToDeveloperGames: true} : {}),
   });
   if (current && fingerprint(current) === fingerprint(standard)) return standardsHref(standard.id);
   if (current) standards[index] = standard;

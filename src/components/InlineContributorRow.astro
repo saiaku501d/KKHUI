@@ -1,0 +1,43 @@
+---
+import type { InlineRow } from '../lib/participation';
+
+/**
+ * One person without a page, always in the same three lines: name (linked to them when known) with a «колишній» tag,
+ * roles (linked to the source), and country with the games.
+ */
+interface Props { row: InlineRow; games?: { slug: string; title: string }[]; teams?: { slug: string; name: string }[] }
+const { row, games = [], teams = [] } = Astro.props;
+const { person } = row;
+---
+<li data-former={row.former ? '' : undefined} data-inline-row data-search={person.name.toLocaleLowerCase('uk-UA')}
+  data-country={person.country ?? ''}>
+  <div class="head">
+    <span class="who">{person.url ? <a href={person.url} target="_blank" rel="noopener noreferrer">{person.name}</a> : person.name}</span>
+    {row.former && <span class="tag">колишній</span>}
+  </div>
+  <div class="role">{row.sourceUrl
+    ? <a class="source" href={row.sourceUrl} target="_blank" rel="noopener noreferrer" title="Джерело">{row.roles}</a>
+    : row.roles}</div>
+  {(person.country || games.length > 0 || teams.length > 0) && (
+    <div class="meta">
+      {[
+        ...(person.country ? [<>{person.country}</>] : []),
+        ...teams.map(team => <a href={`/developers/${team.slug}/`}>{team.name}</a>),
+        ...games.map(game => <a href={`/games/${game.slug}/`}>{game.title}</a>),
+      ].map((part, index) => <>{index > 0 && ' · '}{part}</>)}
+    </div>
+  )}
+</li>
+
+<style>
+  li{display:flex;flex-direction:column;gap:2px;min-width:0;padding:8px 0;border-bottom:1px solid #232a35;font-size:.86rem}
+  .head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0}
+  .who{font-weight:600;color:#eef2f8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .who a{color:inherit;text-decoration:underline;text-decoration-color:#4a5568;text-underline-offset:3px}
+  .tag{flex:none;padding:0 6px;border:1px solid #3a4252;border-radius:5px;font-size:.68rem;color:#8f9db3}
+  [data-former] .who{color:#c4ccda}
+  .role{color:#b8c4d6;line-height:1.4}
+  .source{color:inherit;text-decoration:underline dotted #7f93b8;text-underline-offset:3px}
+  .meta{font-size:.76rem;color:#8f9db3}
+  .meta a{color:#aec4ff}
+</style>

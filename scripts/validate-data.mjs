@@ -7,6 +7,7 @@ import {
 
 import { readFileSync } from "node:fs";
 import { z } from "zod";
+import { manualNewsSchema } from "./telegram-news.mjs";
 
 import {
     releaseLabels,
@@ -20,8 +21,8 @@ import {
     validateParticipation
 } from "./participation-validation.mjs";
 
-import { validItchCoverUrl } from "./itch-cover-lib.mjs";
-import { validSourceUrl, steamAppIdsOfLinks } from "./steam-cover-lib.mjs";
+import { coverSources, coversIssues } from "./covers-core.mjs";
+import { steamAppIdsOfLinks } from "./steam-cover-lib.mjs";
 import { isKnownPlatform } from "../src/lib/platforms.ts";
 import { sourceDescriptionIssues, sourceDescriptionLimit } from "./source-descriptions.mjs";
 import { descriptionLanguages } from "./language-detect.js";
@@ -104,33 +105,14 @@ const developerSchema = z.strictObject({
     sourceDescriptions: z.array(sourceDescriptionSchema).min(1).optional(),
 });
 
-const coverSchema = z.string().trim().refine((value) => {
-    // Локальні обкладинки
-    if (value.startsWith("/covers/")) {
-        return true;
-    }
-
-    // Обкладинки itch.io
-    if (validItchCoverUrl(value)) {
-        return true;
-    }
-
-    // Обкладинки Steam CDN
-    const steamMatch = value.match(
-        /^https:\/\/shared\.akamai\.steamstatic\.com\/store_item_assets\/steam\/apps\/([1-9]\d*)\//
-    );
-
-    if (steamMatch) {
-        return validSourceUrl(value, steamMatch[1]);
-    }
-
-    // Інші зовнішні адреси не дозволяємо
-    return false;
-}, {
-    message:
-        "Обкладинка повинна бути локальною (/covers/) " +
-        "або мати перевірений URL Steam чи itch.io."
-}).nullable();
+// Обкладинки з трьох джерел: локальна, Steam, itch.io; адреси перевіряються разом із грою (coversIssues).
+const coversShapeSchema = z.strictObject({
+    local: z.string().optional(),
+    steam: z.string().optional(),
+    itch: z.string().optional(),
+    use: z.enum(coverSources).optional(),
+    frames: z.record(z.string(), z.strictObject({ x: z.number(), y: z.number(), zoom: z.number() })).optional(),
+});
 
 // Структура гри
 
@@ -169,7 +151,7 @@ const gameSchema = z.strictObject({
     year: z.number().int().nullable(),
     genres: z.array(text),
 
-    cover: coverSchema.optional(),
+    covers: coversShapeSchema.optional(),
 
     localization: z.strictObject({
         uk: availability,
@@ -217,7 +199,9 @@ const gameSchema = z.strictObject({
         message: "Потрібна хоча б одна назва гри",
         path: ["title"],
     }
-);
+).superRefine((game, ctx) => {
+    for (const message of coversIssues(game.covers, game)) ctx.addIssue({ code: "custom", path: ["covers"], message });
+});
 
 
 const catalogEventSchema = z.strictObject({
@@ -500,6 +484,21 @@ const editHistory = loadData("src/data/edit-history.json", z.strictObject({
     changes: z.array(z.strictObject({ field: text, before: z.unknown().optional(), after: z.unknown().optional() })).min(1),
 }));
 if (editHistory) checkUnique(editHistory, "id", "edit history");
+
+// Hand-picked Telegram news: the schema of the panel, and each one about a known game.
+{
+    const file = "src/data/game-news-manual.json";
+    try {
+        const parsed = manualNewsSchema.safeParse(JSON.parse(readFileSync(file, "utf8")));
+        if (!parsed.success) for (const issue of parsed.error.issues) report(`${file} → ${issue.path.join(".")}: ${issue.message}`);
+        else for (const item of parsed.data) {
+            if (games && !games.some(game => game.id === item.gameId)) report(`${file}: гру ${item.gameId} не знайдено`);
+        }
+    } catch (error) {
+        // No file yet means no hand-picked news.
+        if (error.code !== "ENOENT") report(`${file}: ${error.message}`);
+    }
+}
 
 const catalogEvents = loadData(
     "src/data/catalog-events.json",

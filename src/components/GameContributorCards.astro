@@ -1,37 +1,30 @@
 ---
-import participationJson from '../data/participation.json';
 import developers from '../data/developers.json';
 import DeveloperCard from './DeveloperCard.astro';
-interface Credit {
-  id: string;
-  gameId: string;
-  personId: string;
-  organizationId: string | null;
-  role: string;
-  sourceUrl: string | null;
-}
+import InlineContributors from './InlineContributors.astro';
+import { inlineRowsOfGame, participation, rolesText } from '../lib/participation';
 interface Props { gameId: string }
 const { gameId } = Astro.props;
-const participation = participationJson as { credits: Credit[] };
 const developersById = new Map(developers.map(dev => [dev.id, dev]));
+const inlineRows = inlineRowsOfGame(gameId);
 const credits = participation.credits
-  .filter(credit => credit.gameId === gameId)
+  .filter(credit => credit.gameId === gameId && credit.personId)
   .map(credit => ({
     ...credit,
-    person: developersById.get(credit.personId),
+    person: developersById.get(credit.personId!),
     organization: credit.organizationId ? developersById.get(credit.organizationId) : null,
   }));
 ---
-{credits.length > 0 && (
+{(credits.length > 0 || inlineRows.length > 0) && (
   <section class="contributors-panel" id="game-contributors">
     <h2>Учасники розробки</h2>
-    <div class="contributors-grid">
+    {credits.length > 0 && <div class="contributors-grid">
       {credits.map(credit => (
         <div class="credit-entry">
           {credit.person ? (
-            <DeveloperCard developer={credit.person} context={credit.role} />
+            <DeveloperCard developer={credit.person} context={rolesText(credit)} />
           ) : (
-            <div class="unknown-person">Учасник {credit.personId} · {credit.role}</div>
+            <div class="unknown-person">Учасник {credit.personId} · {rolesText(credit)}</div>
           )}
           {(credit.organization || credit.sourceUrl) && (
             <p class="credit-meta">
@@ -42,7 +35,8 @@ const credits = participation.credits
           )}
         </div>
       ))}
-    </div>
+    </div>}
+    <InlineContributors rows={inlineRows} />
   </section>
 )}
 <style>
@@ -50,6 +44,7 @@ const credits = participation.credits
   h2{font-size:1.2rem;margin:0 0 10px;}
   .contributors-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:13px;}
   .credit-entry{min-width:0;}
+  .contributors-grid+:global(.inline-contributors){margin-top:14px}
   .credit-meta{font-size:.74rem;line-height:1.5;color:#a5b5c8;margin:7px 2px 0;overflow-wrap:anywhere;}
   .unknown-person{padding:13px;border:1px solid #354052;border-radius:10px;color:#a6b6c7;}
 </style>
