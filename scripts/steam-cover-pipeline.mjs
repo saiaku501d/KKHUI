@@ -6,7 +6,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import {
   sha256, esc, normalizeAppId, makeSteamRequestUrl, resolveSteamImage,
-  validSourceUrl, limitedImageFetch, explainMissingSteamImage, sameSteamImage
+  validSourceUrl, explainMissingSteamImage, sameSteamImage
 } from './steam-cover-lib.mjs';
 import { withCoverSource } from './covers-core.mjs';
 
@@ -20,7 +20,6 @@ const DECISIONS = p('data','review','steam-cover-decisions.json');
 const AUDIT = p('data','review','steam-covers-applied.jsonl');
 const VALIDATOR = p('scripts','validate-data.mjs');
 const BACKUPS = p('data','backups','manual');
-const COVERS = p('public','covers','steam');
 
 const usage = () => `Steam Cover Pipeline — локальна редакторська перевірка
   node scripts/steam-cover-pipeline.mjs scan [--refresh]
@@ -29,8 +28,7 @@ const usage = () => `Steam Cover Pipeline — локальна редактор�
   node scripts/steam-cover-pipeline.mjs exclude --game GAME_ID
   node scripts/steam-cover-pipeline.mjs list
   node scripts/steam-cover-pipeline.mjs apply --url         (dry-run: Steam CDN URL)
-  node scripts/steam-cover-pipeline.mjs apply --url --write (зберегти URL без завантаження)
-  node scripts/steam-cover-pipeline.mjs apply --write       (старий режим: завантажити файли)
+  node scripts/steam-cover-pipeline.mjs apply --url --write (зберегти URL)
 
 Створення кандидата / схвалення зображення НЕ засвідчує права на нього.
 `;
@@ -200,7 +198,10 @@ async function list() {
   })));
 }
 
+// Covers from Steam are kept as Steam CDN addresses; images are not downloaded (local covers are for games without
+// Steam or itch.io and for covers made by hand).
 async function apply(write, urlOnly = false) {
+  if (!urlOnly) fail('Завантаження файлів прибрано: обкладинка Steam зберігається як посилання. Команда: apply --url [--write]');
   const { report, decisions } = await state();
   const selected = report.entries.filter(e => decisions.approvedGameIds.includes(e.gameId));
   if (!selected.length) fail('Нічого не схвалено. Спочатку approve --game ... або approve --all.');
@@ -218,38 +219,25 @@ async function apply(write, urlOnly = false) {
     }
   }
   if (!write) {
-    console.log(`DRY-RUN: ${selected.length} обкладинок буде ${urlOnly ? "записано як URL Steam CDN" : "завантажено"} після --write. Нічого не змінено.`);
+    console.log(`DRY-RUN: ${selected.length} обкладинок буде записано як URL Steam CDN після --write. Нічого не змінено.`);
     selected.forEach(e=>console.log(`  ${e.title} [${e.gameId}]`));
     return;
   }
   const currentVersion = sha256(gamesRaw);
   const files = [];
   for (const item of selected) {
-    let asset = null;
-    let diskPath = null;
-    let coverValue = item.sourceUrl;
-    if (!urlOnly) {
-      console.log(`Завантаження: ${item.title}`);
-      asset = await limitedImageFetch(item.sourceUrl);
-      const shortHash = sha256(asset.buffer).slice(0,16);
-      const filename = `${item.appId}-${shortHash}.${asset.ext}`;
-      coverValue = `/covers/steam/${filename}`;
-      diskPath = join(COVERS, filename);
-    } else {
-      console.log(`Прив'язка Steam URL: ${item.title}`);
-    }
-    files.push({item, asset, diskPath, coverValue});
+    const coverValue = item.sourceUrl;
+    console.log(`Прив'язка Steam URL: ${item.title}`);
+    files.push({item, coverValue});
     const game = games.find(g=>g.id===item.gameId);
-    // A downloaded file is a local cover; a Steam CDN address fills the Steam source.
-    game.covers = withCoverSource(game.covers, urlOnly ? 'steam' : 'local', coverValue);
+    game.covers = withCoverSource(game.covers, 'steam', coverValue);
     game.updatedAt = new Date().toISOString().slice(0,10);
   }
   const nonce = randomBytes(6).toString('hex');
   const temp = `${GAMES}.${process.pid}-${nonce}.tmp`;
   const now = new Date().toISOString();
   const backup = join(BACKUPS, `games-before-steam-covers-${now.replace(/[:.]/g,'-')}-${nonce}.json`);
-  const created = [];
-  let committed = false;
+
   try {
     await writeFile(temp, JSON.stringify(games,null,2)+'\n', {flag:'wx'});
     try {
@@ -262,43 +250,27 @@ async function apply(write, urlOnly = false) {
       fail(`Перевірка валідатором не пройдена:\n${String(error.stderr || error.stdout || error.message).slice(0,2500)}`);
     }
     if (sha256(await readFile(GAMES,'utf8')) !== currentVersion) fail('games.json змінився під час підготовки. Перезапусти процес.');
-    if (!urlOnly) {
-      await mkdir(COVERS, {recursive:true});
-      for (const f of files) {
-        try {
-          const existing = await readFile(f.diskPath);
-          if (sha256(existing) !== sha256(f.asset.buffer)) fail(`Конфлікт файлу ${f.diskPath}`);
-        } catch (err) {
-          if (err.code !== 'ENOENT') throw err;
-          await writeFile(f.diskPath, f.asset.buffer, {flag:'wx'});
-          created.push(f.diskPath);
-        }
-      }
-    }
     await mkdir(BACKUPS, {recursive:true});
     if (sha256(await readFile(GAMES,'utf8')) !== currentVersion) fail('games.json змінився перед записом.');
     await copyFile(GAMES, backup);
     if (sha256(await readFile(GAMES,'utf8')) !== currentVersion) fail('games.json змінився під час резервного копіювання.');
     await rename(temp, GAMES);
-    committed = true;
   } finally {
     await rm(temp, {force:true});
-    if (!committed) for (const path of created) await rm(path,{force:true});
   }
   try {
     await mkdir(dirname(AUDIT), {recursive:true});
-    await appendFile(AUDIT, files.map(({item,coverValue,asset})=>JSON.stringify({
+    await appendFile(AUDIT, files.map(({item,coverValue})=>JSON.stringify({
       action:'steam_cover_applied', gameId:item.gameId, appId:item.appId,
       sourceUrl:item.sourceUrl, assetKey:item.assetKey,
-      storageMode:urlOnly ? 'steam_url' : 'local_file',
-      coverValue, dimensions:asset ? `${asset.width}x${asset.height}` : null,
+      storageMode:'steam_url', coverValue,
       rightsStatus:'unverified', editorialApprovedAt:decisions.updatedAt,
       appliedAt:now, backup:relative(root,backup).replaceAll('\\','/'),
     })).join('\n')+'\n', 'utf8');
   } catch (err) {
     fail(`Каталог уже оновлено, але журнал не записано: ${err.message}`);
   }
-  console.log(`${urlOnly ? 'Збережено посилання для' : 'Завантажено'} ${files.length} обкладинок, резервна копія: ${relative(root,backup)}`);
+  console.log(`Збережено посилання для ${files.length} обкладинок, резервна копія: ${relative(root,backup)}`);
 
   console.log('Статус прав у журналі: unverified (схвалення не є ліцензією).');
 }

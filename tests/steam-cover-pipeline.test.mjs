@@ -22,7 +22,7 @@ async function makeFixture() {
   ];
   await writeFile(join(root, 'src/data/games.json'), JSON.stringify(games, null, 2) + '\n');
   // Ізольований валідатор для тесту механізму; не замінює реальний Zod валідатор каталогу.
-  await writeFile(join(root, 'scripts/validate-data.mjs'), `import {readFileSync} from 'node:fs';const g=JSON.parse(readFileSync(process.env.GAMES_JSON_PATH,'utf8'));if(!g[0].covers?.local?.startsWith('/covers/steam/'))process.exit(1);`);
+  await writeFile(join(root, 'scripts/validate-data.mjs'), `import {readFileSync} from 'node:fs';const g=JSON.parse(readFileSync(process.env.GAMES_JSON_PATH,'utf8'));if(!g[0].covers?.steam?.startsWith('https://shared.akamai.steamstatic.com/'))process.exit(1);`);
   const image = png(300, 450);
   await writeFile(join(root, 'image.bin'), image);
   const mock = `import {readFileSync} from 'node:fs';\n` +
@@ -61,20 +61,22 @@ test('scan, approve, dry-run, write and reject duplicate application', async () 
     const report = JSON.parse(await readFile(join(root, 'data/review/steam-cover-candidates.json'), 'utf8'));
     assert.equal(report.entries[0].status, 'ready');
     res = cmd(root, ['approve', '--all']); assert.equal(res.status, 0, res.stderr);
-    res = cmd(root, ['apply']); assert.equal(res.status, 0, res.stderr);
+    // Images are not downloaded any more: a Steam cover is kept as its CDN address.
+    res = cmd(root, ['apply', '--write']); assert.notEqual(res.status, 0);
+    assert.match(res.stderr, /Завантаження файлів прибрано/);
+    res = cmd(root, ['apply', '--url']); assert.equal(res.status, 0, res.stderr);
     assert.match(res.stdout, /DRY-RUN/);
     assert.equal(JSON.parse(await readFile(join(root, 'src/data/games.json'), 'utf8'))[0].covers, undefined);
-    res = cmd(root, ['apply', '--write']); assert.equal(res.status, 0, res.stderr);
+    res = cmd(root, ['apply', '--url', '--write']); assert.equal(res.status, 0, res.stderr);
     const next = JSON.parse(await readFile(join(root, 'src/data/games.json'), 'utf8'));
-    // A downloaded Steam image is a local cover.
-    assert.match(next[0].covers.local, /^\/covers\/steam\/730-[a-f0-9]{16}\.png$/);
+    assert.match(next[0].covers.steam, /^https:\/\/shared\.akamai\.steamstatic\.com\/store_item_assets\/steam\/apps\/730\//);
     assert.deepEqual(next[1].covers, games[1].covers);
-    const saved = await readFile(join(root, 'public', next[0].covers.local));
-    assert.ok(saved.length > 100);
+    await assert.rejects(readdir(join(root, 'public/covers/steam')));
     assert.ok((await readdir(join(root, 'data/backups/manual'))).length > 0);
     const audit = await readFile(join(root, 'data/review/steam-covers-applied.jsonl'), 'utf8');
     assert.match(audit, /"rightsStatus":"unverified"/);
-    res = cmd(root, ['apply', '--write']); assert.notEqual(res.status, 0);
+    assert.match(audit, /"storageMode":"steam_url"/);
+    res = cmd(root, ['apply', '--url', '--write']); assert.notEqual(res.status, 0);
   } finally { await rm(root, { recursive: true, force: true }); }
 });
 
