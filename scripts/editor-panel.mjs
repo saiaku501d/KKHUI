@@ -530,7 +530,7 @@ const server = createServer(async (req, res) => {
         return;
       }
       // Mistakes are shown on the same page, with what was entered kept.
-      const kept = Object.fromEntries(["id", "gameId", "url", "title", "kind", "type", "language", "site", "author", "date", "note", "thumbnail"]
+      const kept = Object.fromEntries(["id", "gameId", "url", "title", "kind", "type", "language", "site", "author", "date", "note", "thumbnail", "official"]
         .map(name => [name, form.get(name) ?? ""]).filter(([, value]) => value));
       try {
         if (url.pathname === "/materials-editor/fetch") {

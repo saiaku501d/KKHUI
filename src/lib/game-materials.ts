@@ -4,7 +4,7 @@ import { materialKinds, materialTypes, materialsSchema } from '../../scripts/gam
 
 export type Material = {
   id: string; gameId: string; kind: 'video' | 'article'; type: keyof typeof materialTypes; url: string; title: string;
-  site: string; author?: string; date?: string; language: 'uk' | 'en' | 'other'; note?: string; thumbnail?: string; addedAt: string;
+  site: string; author?: string; date?: string; language: 'uk' | 'en' | 'other'; note?: string; thumbnail?: string; official?: true; addedAt: string;
 };
 export { materialKinds, materialTypes };
 

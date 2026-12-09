@@ -65,6 +65,8 @@ export const materialSchema = z.strictObject({
   note: z.string().trim().min(1).max(materialNoteLimit).optional(),
   /** YouTube's own preview of the video. */
   thumbnail: z.httpUrl().optional(),
+  /** Made by the game's developers themselves (a devlog on their channel, a post on their site). */
+  official: z.literal(true).optional(),
   addedAt: z.iso.datetime(),
 }).superRefine((item, ctx) => {
   const issue = materialUrlIssue(item.url);
@@ -143,8 +145,57 @@ export async function readMaterial(url, fetcher = fetch) {
     const oembed = await readPage(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(url)}`, fetcher).then(response => response.json());
     let date;
     try { date = parseMaterialPage(await (await readPage(url, fetcher)).text()).date; } catch { /* The date is optional. */ }
-    return {kind: "video", title: clean(oembed?.title), author: clean(oembed?.author_name), site: "YouTube", date, thumbnail: youTubeThumbnail(video)};
+    return {kind: "video", title: clean(oembed?.title), author: clean(oembed?.author_name), authorUrl: clean(oembed?.author_url),
+      site: "YouTube", date, thumbnail: youTubeThumbnail(video)};
   }
   const page = parseMaterialPage(await (await readPage(url, fetcher)).text());
   return {kind: "article", ...page, site: page.site ?? siteFromUrl(url)};
+}
+
+/**
+ * The official links a material can be matched against: those of the game, of its developers, of people credited
+ * for it and of members of its developer teams, each with whose it is.
+ */
+export function officialLinks(game, developers, participation = {memberships: [], credits: []}) {
+  const developerIds = new Set(game?.developerIds ?? []);
+  const people = new Set([
+    ...participation.credits.filter(credit => credit.gameId === game?.id && credit.personId).map(credit => credit.personId),
+    ...participation.memberships.filter(membership => developerIds.has(membership.organizationId) && membership.personId).map(membership => membership.personId),
+  ]);
+  const owner = developer => developerIds.has(developer.id) ? `розробника ${developer.name}` : `учасника ${developer.name}`;
+  return [
+    ...(game?.links ?? []).map(link => ({url: link.url, owner: "гри"})),
+    ...developers.filter(item => developerIds.has(item.id) || people.has(item.id))
+      .flatMap(item => (item.links ?? []).map(link => ({url: link.url, owner: owner(item)}))),
+  ].filter(link => URL.parse(link.url));
+}
+
+// Sites many people post on: an address there is someone's only through its path (x.com/<name>), never by the host alone.
+const sharedHosts = new Set(["youtube.com", "m.youtube.com", "youtu.be", "store.steampowered.com", "steamcommunity.com", "itch.io",
+  "patreon.com", "x.com", "twitter.com", "reddit.com", "t.me", "discord.com", "discord.gg", "boosty.to", "subscribestar.adult",
+  "subscribestar.com", "facebook.com", "instagram.com", "tiktok.com", "bsky.app", "linktr.ee", "ko-fi.com", "medium.com", "github.com"]);
+const bareHost = url => url.hostname.toLowerCase().replace(/^www\./, "");
+const trimmedPath = url => decodeURIComponent(url.pathname).replace(/\/+$/, "").toLowerCase();
+
+/** Whether an address belongs to an official link: the same site and, on a shared site, within the link's path. */
+export function withinLink(value, linkValue) {
+  const url = URL.parse(value);
+  const link = URL.parse(linkValue);
+  if (!url || !link || bareHost(url) !== bareHost(link)) return false;
+  const path = trimmedPath(link);
+  if (!path) return !sharedHosts.has(bareHost(link));
+  const own = trimmedPath(url);
+  return own === path || own.startsWith(`${path}/`);
+}
+
+/**
+ * Whether a material comes from the developers: the address itself, or the channel of a YouTube video, is within one
+ * of the official links. Only a hint for the editor: developers also post elsewhere. null when nothing matches.
+ */
+export function officialMatch(material, links) {
+  for (const candidate of [material.url, material.authorUrl].filter(Boolean)) {
+    const link = links.find(item => withinLink(candidate, item.url));
+    if (link) return {link: link.url, owner: link.owner, by: candidate === material.url ? "address" : "channel"};
+  }
+  return null;
 }

@@ -7,7 +7,7 @@ import {fileURLToPath} from "node:url";
 import {detectLanguage} from "./language-detect.js";
 import {
   canonicalMaterialUrl, materialKinds, materialLanguages, materialNoteLimit, materialSchema, materialsPath, materialsSchema,
-  materialTypes, materialUrlIssue, readMaterial, siteFromUrl, youTubeId, youTubeThumbnail,
+  materialTypes, materialUrlIssue, officialLinks, officialMatch, readMaterial, siteFromUrl, youTubeId, youTubeThumbnail,
 } from "./game-materials.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -16,11 +16,12 @@ const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&": "&am
 const problem = (message, status = 422) => Object.assign(new Error(message), {status});
 
 async function loadState() {
-  const [games, materials] = await Promise.all([
-    readFile(at("src/data/games.json"), "utf8").then(JSON.parse),
-    readFile(at(materialsPath), "utf8").then(JSON.parse, error => error.code === "ENOENT" ? [] : Promise.reject(error)),
+  const json = path => readFile(at(path), "utf8").then(JSON.parse);
+  const [games, developers, participation, materials] = await Promise.all([
+    json("src/data/games.json"), json("src/data/developers.json"), json("src/data/participation.json"),
+    json(materialsPath).catch(error => error.code === "ENOENT" ? [] : Promise.reject(error)),
   ]);
-  return {games, materials: materialsSchema.parse(materials)};
+  return {games, developers, participation, materials: materialsSchema.parse(materials)};
 }
 
 const styles = `
@@ -36,7 +37,7 @@ button.delete{background:#793f4c;margin:0}.small{padding:7px 11px;margin:0;font-
 .error{background:#4a2730;border:1px solid #93505f;border-radius:8px;padding:12px;margin-bottom:15px;white-space:pre-line}
 .list{list-style:none;margin:0;padding:0}.list li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #303948}
 .list .actions{display:flex;gap:8px;flex-shrink:0}.preview{width:160px;border-radius:7px;display:block;margin-top:8px}
-small{color:#afbdd0}@media(max-width:700px){.row{grid-template-columns:1fr}}
+small{color:#afbdd0}label.check{display:flex;align-items:center;gap:8px;margin-top:16px}label.check input{width:auto;margin:0}@media(max-width:700px){.row{grid-template-columns:1fr}}
 `;
 
 const gameName = game => game.title || game.originalTitle || game.id;
@@ -87,13 +88,16 @@ export async function renderMaterialsEditor(csrfToken, {notice = "", gameId = ""
         <div><label>Автор (необов'язково)</label><input name="author" maxlength="120" value="${esc(draft.author ?? "")}"></div>
         <div><label>Дата публікації</label><input name="date" type="date" value="${esc(draft.date ?? "")}"></div>
       </div>
+      <label class="check"><input type="checkbox" name="official" value="1"${draft.official ? " checked" : ""}> Від розробника</label>
+      ${draft.officialMatch ? `<small>Позначено автоматично: ${draft.officialMatch.by === "channel" ? "канал" : "адреса"} збігається з посиланням ${esc(draft.officialMatch.owner)} (${esc(draft.officialMatch.link)}). Якщо матеріал не від розробника, зніми позначку.</small>`
+        : `<small>Матеріал самих розробників (девлог на їхньому каналі, допис на їхньому сайті). Збігу з посиланнями гри й розробників не знайдено: розробник міг викласти його деінде, тож перевір сам.</small>`}
       <label>Цитата чи головна думка (необов'язково, до ${materialNoteLimit} символів)</label>
       <textarea name="note" maxlength="${materialNoteLimit}" placeholder="Коротко: про що матеріал або цитата з нього">${esc(draft.note ?? "")}</textarea>
       <button type="submit">${draft.id ? "Зберегти зміни" : "Зберегти матеріал"}</button>
     </form></section>` : ""}
   <section class="card"><h2>Збережені матеріали${selectedGame ? ` гри ${esc(names.get(selectedGame) ?? selectedGame)}` : ""} (${shown.length})</h2>
     <ul class="list">${shown.map(item => `<li><div><strong>${esc(item.title)}</strong><br>
-      <small>${esc(materialKinds[item.kind])} · ${esc(materialTypes[item.type])} · ${esc(item.site)}${item.date ? ` · ${esc(item.date)}` : ""} · ${esc(names.get(item.gameId) ?? item.gameId)} · <a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">відкрити</a></small></div>
+      <small>${item.official ? "Від розробника · " : ""}${esc(materialKinds[item.kind])} · ${esc(materialTypes[item.type])} · ${esc(item.site)}${item.date ? ` · ${esc(item.date)}` : ""} · ${esc(names.get(item.gameId) ?? item.gameId)} · <a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">відкрити</a></small></div>
       <div class="actions"><a class="button small" href="/materials-editor?${new URLSearchParams({edit: item.id})}">Змінити</a>
       <form method="post" action="/materials-editor/save">${token}<input type="hidden" name="delete" value="${esc(item.id)}"><button class="delete small" type="submit">Видалити</button></form></div></li>`).join("") || "<li>Матеріалів ще немає.</li>"}</ul>
   </section></main></body></html>`;
@@ -114,7 +118,7 @@ const languageOf = text => {
 
 /** «Підтягнути»: what the page tells about the material; when it tells nothing, the editor fills the fields. */
 export async function fetchMaterialDraft(form, fetcher = fetch) {
-  const {games, materials} = await loadState();
+  const {games, developers, participation, materials} = await loadState();
   const {game, url} = checkAddress(form, games);
   if (materials.some(item => item.gameId === game.id && item.url === url)) throw problem("Цей матеріал уже збережено для цієї гри.");
   let read = {kind: youTubeId(url) ? "video" : "article", site: youTubeId(url) ? "YouTube" : siteFromUrl(url),
@@ -124,7 +128,11 @@ export async function fetchMaterialDraft(form, fetcher = fetch) {
   catch (cause) { error = `Не вдалося прочитати сторінку: ${cause.message} Заповни поля вручну.`; }
   const language = languageOf(read.title);
   if (language === "ru") error = [error, "Схоже, матеріал російською: такі не додаються."].filter(Boolean).join("\n");
-  return {draft: {gameId: game.id, url, ...read, language: language === "ru" ? "other" : language}, error};
+  // A hint only: the address or the video's channel is within an official link of the game or its people.
+  const match = officialMatch({url, authorUrl: read.authorUrl}, officialLinks(game, developers, participation));
+  const {authorUrl, ...fields} = read;
+  return {draft: {gameId: game.id, url, ...fields, language: language === "ru" ? "other" : language,
+    ...(match ? {official: true, officialMatch: match} : {})}, error};
 }
 
 async function writeMaterials(materials) {
@@ -159,6 +167,7 @@ export async function saveMaterial(form) {
     id: current?.id ?? `material-${randomUUID()}`, gameId: game.id, kind: field(form, "kind"), type: field(form, "type"), url, title,
     site: field(form, "site"), author: optional("author"), date: optional("date"), language: field(form, "language"),
     note: optional("note"), thumbnail: youTubeId(url) ? youTubeThumbnail(youTubeId(url)) : undefined,
+    official: form.getAll("official").includes("1") ? true : undefined,
     addedAt: current?.addedAt ?? new Date().toISOString(),
   };
   for (const key of Object.keys(item)) if (item[key] === undefined) delete item[key];

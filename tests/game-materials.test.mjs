@@ -5,7 +5,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  canonicalMaterialUrl, materialSchema, materialUrlIssue, parseMaterialPage, readMaterial, youTubeId, youTubeThumbnail,
+  canonicalMaterialUrl, materialSchema, materialUrlIssue, officialLinks, officialMatch, parseMaterialPage, readMaterial, withinLink,
+  youTubeId, youTubeThumbnail,
 } from '../scripts/game-materials.mjs';
 
 const video = 'dQw4w9WgXcQ';
@@ -50,18 +51,43 @@ test('підтягування: oEmbed і дата YouTube, метадані с�
   const requested = [];
   const fetcher = async url => {
     requested.push(String(url));
-    if (String(url).startsWith('https://www.youtube.com/oembed')) return Response.json({ title: 'Огляд гри', author_name: 'Ігрові Свати' });
+    if (String(url).startsWith('https://www.youtube.com/oembed')) return Response.json({ title: 'Огляд гри', author_name: 'Ігрові Свати', author_url: 'https://www.youtube.com/@IgroviSvaty' });
     if (String(url).startsWith('https://www.youtube.com/watch')) return new Response('<meta itemprop="uploadDate" content="2026-11-02T08:00:00-07:00">');
     return new Response(article);
   };
   assert.deepEqual(await readMaterial(`https://www.youtube.com/watch?v=${video}`, fetcher),
-    { kind: 'video', title: 'Огляд гри', author: 'Ігрові Свати', site: 'YouTube', date: '2026-11-02', thumbnail: youTubeThumbnail(video) });
+    { kind: 'video', title: 'Огляд гри', author: 'Ігрові Свати', authorUrl: 'https://www.youtube.com/@IgroviSvaty', site: 'YouTube', date: '2026-11-02', thumbnail: youTubeThumbnail(video) });
   assert.match(requested[0], /oembed\?format=json&url=https%3A%2F%2Fwww\.youtube\.com%2Fwatch%3Fv%3DdQw4w9WgXcQ/);
   const read = await readMaterial('https://igromania.example/review', fetcher);
   assert.deepEqual([read.kind, read.title, read.site, read.author, read.date], ['article', 'Огляд гри: варварство з людським обличчям', 'Ігроманія UA', 'Олена Коваль', '2026-10-14']);
   const bare = await readMaterial('https://plain.example/a', async () => new Response('<title>Plain</title>'));
   assert.equal(bare.site, 'plain.example');
   await assert.rejects(readMaterial('https://gone.example/a', async () => new Response('', { status: 404 })), /HTTP 404/);
+});
+
+test('«Від розробника»: збіг адреси чи каналу з посиланнями гри, її розробників і людей; на спільних сайтах — за шляхом', () => {
+  const game = { id: 'g', developerIds: ['studio'], links: [{ url: 'https://devstudio.com/' }, { url: 'https://x.com/devgame' }] };
+  const developers = [
+    { id: 'studio', name: 'Studio', links: [{ url: 'https://www.youtube.com/@StudioDev' }] },
+    { id: 'member', name: 'Ann', links: [{ url: 'https://ann.itch.io/' }] },
+    { id: 'credited', name: 'Bob', links: [{ url: 'https://www.patreon.com/bob' }] },
+    { id: 'stranger', name: 'Eve', links: [{ url: 'https://eve.example/' }] },
+  ];
+  const participation = { memberships: [{ personId: 'member', organizationId: 'studio' }], credits: [{ gameId: 'g', personId: 'credited' }] };
+  const links = officialLinks(game, developers, participation);
+  assert.deepEqual(links.map(link => link.owner), ['гри', 'гри', 'розробника Studio', 'учасника Ann', 'учасника Bob']);
+  const match = (url, authorUrl) => officialMatch({ url, authorUrl }, links);
+  assert.deepEqual(match(`https://www.youtube.com/watch?v=${video}`, 'https://www.youtube.com/@studiodev'),
+    { link: 'https://www.youtube.com/@StudioDev', owner: 'розробника Studio', by: 'channel' });
+  assert.equal(match('https://devstudio.com/blog/devlog-5').owner, 'гри');
+  assert.equal(match('https://ann.itch.io/game/devlog/1-update').owner, 'учасника Ann');
+  assert.equal(match('https://x.com/devgame/status/1').by, 'address');
+  for (const url of ['https://x.com/devgamer/status/1', 'https://www.patreon.com/posts/123', 'https://eve.example/review', 'https://blog.example/a'])
+    assert.equal(match(url), null, url);
+  assert.equal(match(`https://www.youtube.com/watch?v=${video}`, 'https://www.youtube.com/@Reviewer'), null);
+  // A shared site by its host alone is nobody's.
+  assert.equal(withinLink('https://www.patreon.com/posts/1', 'https://www.patreon.com/'), false);
+  assert.equal(withinLink('https://devstudio.com/a', 'https://www.devstudio.com'), true);
 });
 
 test('схема: прев\'ю лише YouTube, відео YouTube — відео, адреса в канонічному вигляді', () => {
@@ -86,27 +112,37 @@ test('панель: підтягнути, зберегти, змінити, ви
   const stored = async () => JSON.parse(await readFile(join(root, 'src/data/game-materials.json'), 'utf8'));
   const editor = await import(join(root, 'scripts/materials-editor.mjs'));
   const form = fields => new URLSearchParams(fields);
-  const fetcher = async url => String(url).includes('oembed') ? Response.json({ title: 'Відеоогляд гри', author_name: 'Канал' }) : new Response('');
+  // The channel of the video is one of the game's own links: the material is marked as the developers'.
+  const games = JSON.parse(await readFile(join(root, 'src/data/games.json'), 'utf8'));
+  games.find(item => item.id === 'game-001').links.push({ id: 'link-yt', platform: 'youtube', roles: ['community'], label: 'YouTube', url: 'https://www.youtube.com/@GameDev', public: true });
+  await writeFile(join(root, 'src/data/games.json'), JSON.stringify(games, null, 2) + '\n');
+  const fetcher = async url => String(url).includes('oembed') ? Response.json({ title: 'Відеоогляд гри', author_name: 'Канал', author_url: 'https://www.youtube.com/@gamedev' }) : new Response('');
 
   await assert.rejects(editor.fetchMaterialDraft(form({ gameId: 'game-001', url: 'https://f95zone.to/threads/x' }), fetcher), /не додаються/);
   const { draft, error } = await editor.fetchMaterialDraft(form({ gameId: 'game-001', url: `https://youtu.be/${video}` }), fetcher);
   assert.equal(error, '');
   assert.deepEqual([draft.url, draft.kind, draft.title, draft.site, draft.author, draft.language],
     [`https://www.youtube.com/watch?v=${video}`, 'video', 'Відеоогляд гри', 'YouTube', 'Канал', 'uk']);
+  assert.equal(draft.official, true);
+  assert.equal(draft.authorUrl, undefined, 'адреса каналу не зберігається');
+  assert.match(await editor.renderMaterialsEditor('token', { draft }), /name="official" value="1" checked> Від розробника[\s\S]*Позначено автоматично: канал збігається з посиланням гри/);
   // A page that tells nothing still gives a draft to fill in by hand.
   const empty = await editor.fetchMaterialDraft(form({ gameId: 'game-001', url: 'https://blog.example/post' }), async () => { throw new Error('мережа недоступна.'); });
   assert.deepEqual([empty.draft.kind, empty.draft.site], ['article', 'blog.example']);
   assert.match(empty.error, /Заповни поля вручну/);
 
-  const fields = { gameId: 'game-001', url: draft.url, title: draft.title, kind: 'video', type: 'review', language: 'uk', site: 'YouTube', author: 'Канал', date: '2026-11-02', note: '' };
+  const fields = { gameId: 'game-001', url: draft.url, title: draft.title, kind: 'video', type: 'review', language: 'uk', site: 'YouTube', author: 'Канал', date: '2026-11-02', note: '', official: '1' };
   assert.equal((await editor.saveMaterial(form(fields))).notice, 'saved');
   let [item] = await stored();
-  assert.deepEqual([item.kind, item.type, item.thumbnail, item.note], ['video', 'review', youTubeThumbnail(video), undefined]);
+  assert.deepEqual([item.kind, item.type, item.thumbnail, item.note, item.official], ['video', 'review', youTubeThumbnail(video), undefined, true]);
   await assert.rejects(editor.saveMaterial(form(fields)), /уже збережено/);
   await assert.rejects(editor.saveMaterial(form({ ...fields, url: 'https://blog.example/ru', kind: 'article', title: 'Обзор игры, это лучшая новелла' })), /Російськомовні/);
 
-  await editor.saveMaterial(form({ ...fields, id: item.id, type: 'interview', note: 'Про роботу над грою' }));
+  // Unticking «Від розробника» on a change removes the mark.
+  const { official, ...unofficial } = fields;
+  await editor.saveMaterial(form({ ...unofficial, id: item.id, type: 'interview', note: 'Про роботу над грою' }));
   const changed = await stored();
+  assert.equal(changed[0].official, undefined);
   assert.equal(changed.length, 1);
   assert.deepEqual([changed[0].id, changed[0].type, changed[0].note, changed[0].addedAt], [item.id, 'interview', 'Про роботу над грою', item.addedAt]);
   assert.match(await editor.renderMaterialsEditor('token', { editId: item.id }), /Зміна матеріалу[\s\S]*value="interview" selected/);
@@ -124,5 +160,7 @@ test('сторінка гри: вітрина відео, список стат�
   assert.match(source, /target="_blank" rel="noopener noreferrer"/);
   // Videos are not embedded: a click opens them on YouTube.
   assert.doesNotMatch(source, /<iframe/);
+  // The developers' own materials are marked in both the showcase and the list.
+  assert.equal(source.match(/item\.official && <span class="official">Від розробника<\/span>/g).length, 2);
   assert.match(await readFile(new URL('../src/pages/games/[slug].astro', import.meta.url), 'utf8'), /<GameNews [^>]*\/>\s*<GameMaterials gameId=\{game\.id\} \/>/);
 });
