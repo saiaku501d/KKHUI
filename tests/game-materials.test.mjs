@@ -154,6 +154,10 @@ test('панель: підтягнути, зберегти, змінити, ви
 test('сторінка гри: вітрина відео, список статей, одна кнопка «Показати всі» без JavaScript', async () => {
   const source = await readFile(new URL('../src/components/GameMaterials.astro', import.meta.url), 'utf8');
   assert.match(source, /<ul class="videos">/);
+  assert.match(source, />Матеріали про гру <span class="count">/);
+  // The note about others' content lives in the footer and on «Правовласникам», not under the heading.
+  assert.doesNotMatch(source, /class="lead"/);
+  assert.match(await readFile(new URL('../src/layouts/BaseLayout.astro', import.meta.url), 'utf8'), /За зміст сторонніх матеріалів каталог не відповідає/);
   assert.match(source, /<ul class="articles">/);
   assert.equal(source.match(/<label class="more"/g).length, 1);
   assert.match(source, /class="more-toggle"[^>]*type="checkbox"/);

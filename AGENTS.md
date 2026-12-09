@@ -28,7 +28,7 @@
 # Link policy
 
 - Public links point only to the developer's own resources: stores, official site, Patreon and similar, social networks, the developer's own profile or posts on forums. Never add links to user-made threads with downloads, file hosts, leaks or cracks.
-- Materials about a game by other people (reviews, videos, interviews, guides) are the one exception: they live in `src/data/game-materials.json`, are shown in their own block «Про гру пишуть» on the game page, and are added in the local panel (`/materials-editor`). The developers' own materials may be there too, marked «Від розробника». Never file hosts, forum threads with downloads, torrents, cracks or leaks, Russian resources or Russian-language materials.
+- Materials about a game by other people (reviews, videos, interviews, guides) are the one exception: they live in `src/data/game-materials.json`, are shown in their own block «Матеріали про гру» on the game page, and are added in the local panel (`/materials-editor`). The developers' own materials may be there too, marked «Від розробника». Never file hosts, forum threads with downloads, torrents, cracks or leaks, Russian resources or Russian-language materials.
 - The GitHub repository is public: everything committed is public, including links with `public: false`, and stays in git history. Do not commit links that must not be published.
 - Rights-holder complaints are handled case by case. The «Правовласникам» page (`/rights-holders/`, linked in the footer) explains how to reach us and how requests are handled.
 
