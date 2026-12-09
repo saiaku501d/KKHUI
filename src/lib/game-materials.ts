@@ -1,0 +1,29 @@
+// Materials about a game by other people (videos, articles), added in the local panel («Матеріали про гру»).
+import data from '../data/game-materials.json' with { type: 'json' };
+import { materialKinds, materialTypes, materialsSchema } from '../../scripts/game-materials.mjs';
+
+export type Material = {
+  id: string; gameId: string; kind: 'video' | 'article'; type: keyof typeof materialTypes; url: string; title: string;
+  site: string; author?: string; date?: string; language: 'uk' | 'en' | 'other'; note?: string; thumbnail?: string; addedAt: string;
+};
+export { materialKinds, materialTypes };
+
+const materials = materialsSchema.parse(data) as Material[];
+
+/** How many of each are shown before «Показати всі»: one row of videos, three articles. */
+export const materialsShown = 3;
+
+/** A game's materials, newest first (undated ones after the dated, by when they were added): videos and articles apart. */
+export function materialsOfGame(gameId: string) {
+  const own = materials.filter(item => item.gameId === gameId)
+    .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '') || b.addedAt.localeCompare(a.addedAt));
+  return { videos: own.filter(item => item.kind === 'video'), articles: own.filter(item => item.kind === 'article') };
+}
+
+/** A steady tone for a site's badge, so that one site always looks the same. */
+export function siteTone(site: string) {
+  const tones = ['#27406b', '#4a2f5c', '#1d4a33', '#5a4512', '#5c2a36', '#1f4a55', '#3f3a6b', '#4d3a24'];
+  let hash = 0;
+  for (const char of site.toLowerCase()) hash = (hash * 31 + char.codePointAt(0)!) >>> 0;
+  return tones[hash % tones.length];
+}

@@ -8,6 +8,7 @@ import {
 import { readFileSync } from "node:fs";
 import { z } from "zod";
 import { manualNewsSchema } from "./telegram-news.mjs";
+import { materialsSchema } from "./game-materials.mjs";
 
 import {
     releaseLabels,
@@ -496,6 +497,29 @@ if (editHistory) checkUnique(editHistory, "id", "edit history");
         }
     } catch (error) {
         // No file yet means no hand-picked news.
+        if (error.code !== "ENOENT") report(`${file}: ${error.message}`);
+    }
+}
+
+// Materials about games by other people (local panel, «Матеріали про гру»): the panel's schema, a known game,
+// one material per address for a game.
+{
+    const file = "src/data/game-materials.json";
+    try {
+        const parsed = materialsSchema.safeParse(JSON.parse(readFileSync(file, "utf8")));
+        if (!parsed.success) for (const issue of parsed.error.issues) report(`${file} → ${issue.path.join(".")}: ${issue.message}`);
+        else {
+            checkUnique(parsed.data, "id", "game materials");
+            const seen = new Set();
+            for (const item of parsed.data) {
+                if (games && !games.some(game => game.id === item.gameId)) report(`${file}: гру ${item.gameId} не знайдено`);
+                const key = `${item.gameId} ${item.url}`;
+                if (seen.has(key)) report(`${file}: матеріал ${item.url} повторюється для гри ${item.gameId}`);
+                seen.add(key);
+            }
+        }
+    } catch (error) {
+        // No file yet means no materials.
         if (error.code !== "ENOENT") report(`${file}: ${error.message}`);
     }
 }

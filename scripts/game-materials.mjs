@@ -1,0 +1,150 @@
+// Materials about a game by other people: videos (YouTube with a preview) and articles. Not the developers' own
+// resources (those are the game's links) and not their news. Added by hand in the local panel: the address is
+// pasted, its title, author and date are read from the page, the editor checks them and picks the type.
+// Kept in src/data/game-materials.json.
+import {parse} from "parse5";
+import {z} from "zod";
+
+export const materialsPath = "src/data/game-materials.json";
+export const materialKinds = {video: "Відео", article: "Стаття"};
+export const materialTypes = {review: "Огляд", interview: "Інтерв'ю", guide: "Гайд", letsplay: "Проходження", news: "Новина", other: "Інше"};
+export const materialLanguages = {uk: "Українська", en: "Англійська", other: "Інша"};
+export const materialNoteLimit = 240;
+
+const youTubeHosts = new Set(["youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be"]);
+/** The video id of a YouTube address (watch, youtu.be, shorts, live, embed); null for anything else. */
+export function youTubeId(value) {
+  const url = URL.parse(String(value ?? "").trim());
+  if (!url || !["https:", "http:"].includes(url.protocol) || !youTubeHosts.has(url.hostname)) return null;
+  const id = url.hostname === "youtu.be" ? url.pathname.slice(1)
+    : url.pathname === "/watch" ? url.searchParams.get("v")
+    : /^\/(?:shorts|live|embed)\/([^/]+)/.exec(url.pathname)?.[1];
+  return /^[\w-]{11}$/.test(id ?? "") ? id : null;
+}
+export const youTubeThumbnail = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+
+/** Hosts a material may not come from: file hosts, piracy and forum threads with downloads, Russian domains. */
+const blockedHosts = ["mega.nz", "mega.io", "mediafire.com", "drive.google.com", "docs.google.com", "dropbox.com", "1fichier.com",
+  "gofile.io", "pixeldrain.com", "workupload.com", "uploadhaven.com", "anonfiles.com", "krakenfiles.com", "nopy.to", "f95zone.to",
+  "lewdzone.com", "rutracker.org", "thepiratebay.org", "1337x.to", "nyaa.si"];
+/** Why an address cannot be a material; null when it can. */
+export function materialUrlIssue(value) {
+  const url = URL.parse(String(value ?? "").trim());
+  if (!url || url.protocol !== "https:" || url.username || url.password) return "Потрібна адреса https без облікових даних.";
+  const host = url.hostname.toLowerCase();
+  if (/\.(?:ru|su|xn--p1ai)$/.test(host)) return "Російські ресурси не додаються.";
+  if (/torrent|crack|leak/.test(host) || blockedHosts.some(blocked => host === blocked || host.endsWith(`.${blocked}`)))
+    return "Файлообмінники, теми із завантаженнями, торенти й зламані версії не додаються.";
+  return null;
+}
+
+const tracking = /^(?:utm_\w+|fbclid|gclid|yclid|mc_\w+|ref|ref_src|si|feature)$/i;
+/** One address per material: YouTube as its watch address, others without tracking parameters and anchors. */
+export function canonicalMaterialUrl(value) {
+  const id = youTubeId(value);
+  if (id) return `https://www.youtube.com/watch?v=${id}`;
+  const url = URL.parse(String(value ?? "").trim());
+  if (!url) return null;
+  url.hash = "";
+  for (const key of [...url.searchParams.keys()]) if (tracking.test(key)) url.searchParams.delete(key);
+  return url.href;
+}
+
+export const materialSchema = z.strictObject({
+  id: z.string().regex(/^material-[0-9a-f-]{36}$/),
+  gameId: z.string().min(1),
+  kind: z.enum(Object.keys(materialKinds)),
+  type: z.enum(Object.keys(materialTypes)),
+  url: z.httpUrl(),
+  title: z.string().trim().min(1).max(300),
+  site: z.string().trim().min(1).max(120),
+  author: z.string().trim().min(1).max(120).optional(),
+  date: z.iso.date().optional(),
+  language: z.enum(Object.keys(materialLanguages)),
+  /** A short quote or point of the material, written by the editor. */
+  note: z.string().trim().min(1).max(materialNoteLimit).optional(),
+  /** YouTube's own preview of the video. */
+  thumbnail: z.httpUrl().optional(),
+  addedAt: z.iso.datetime(),
+}).superRefine((item, ctx) => {
+  const issue = materialUrlIssue(item.url);
+  if (issue) ctx.addIssue({code: "custom", path: ["url"], message: issue});
+  if (canonicalMaterialUrl(item.url) !== item.url) ctx.addIssue({code: "custom", path: ["url"], message: "Адреса має бути у звичайному вигляді, без параметрів відстеження."});
+  const video = youTubeId(item.url);
+  if (item.thumbnail !== undefined && (!video || item.thumbnail !== youTubeThumbnail(video)))
+    ctx.addIssue({code: "custom", path: ["thumbnail"], message: "Прев'ю — лише власне прев'ю відео YouTube."});
+  if (video && item.kind !== "video") ctx.addIssue({code: "custom", path: ["kind"], message: "Відео YouTube має бути відео."});
+});
+export const materialsSchema = z.array(materialSchema);
+
+const attr = (node, name) => node.attrs?.find(item => item.name === name)?.value;
+function* nodes(node) {
+  yield node;
+  for (const child of node.childNodes ?? []) yield* nodes(child);
+  if (node.content) yield* nodes(node.content);
+}
+const text = node => (node.childNodes ?? []).map(child => child.nodeName === "#text" ? child.value : text(child)).join("");
+const clean = value => String(value ?? "").replace(/\s+/g, " ").trim() || undefined;
+const isoDay = value => {
+  const day = /^\d{4}-\d{2}-\d{2}/.exec(String(value ?? "").trim())?.[0];
+  return day && !Number.isNaN(Date.parse(day)) ? day : undefined;
+};
+const nameOf = value => typeof value === "string" ? value : Array.isArray(value) ? nameOf(value[0]) : value?.name;
+
+/** Title, site, author and date of a page from its metadata (Open Graph, meta tags, JSON-LD); missing ones undefined. */
+export function parseMaterialPage(html) {
+  const root = parse(String(html ?? "").slice(0, 2_000_000));
+  const meta = new Map();
+  let title;
+  let lang;
+  const linked = [];
+  for (const node of nodes(root)) {
+    if (node.nodeName === "meta") {
+      const key = (attr(node, "property") ?? attr(node, "name") ?? attr(node, "itemprop"))?.toLowerCase();
+      const content = attr(node, "content");
+      if (key && content && !meta.has(key)) meta.set(key, content);
+    } else if (node.nodeName === "title" && !title) title = text(node);
+    else if (node.nodeName === "html") lang = attr(node, "lang");
+    else if (node.nodeName === "script" && attr(node, "type") === "application/ld+json") {
+      try {
+        const data = JSON.parse(text(node));
+        const items = [data, ...(Array.isArray(data) ? data : []), ...(Array.isArray(data?.["@graph"]) ? data["@graph"] : [])];
+        linked.push(...items.filter(item => item && typeof item === "object" && !Array.isArray(item)));
+      } catch { /* A broken block of metadata is skipped. */ }
+    }
+  }
+  const article = linked.find(item => /Article|BlogPosting|NewsArticle|Review|VideoObject/i.test(String(item["@type"]))) ?? {};
+  return {
+    title: clean(meta.get("og:title") ?? meta.get("twitter:title") ?? article.headline ?? title),
+    site: clean(meta.get("og:site_name") ?? nameOf(article.publisher)),
+    author: clean(meta.get("author") ?? meta.get("article:author") ?? nameOf(article.author)),
+    date: isoDay(meta.get("article:published_time") ?? meta.get("datepublished") ?? meta.get("uploaddate") ?? article.datePublished ?? meta.get("date")),
+    language: clean(meta.get("og:locale") ?? lang),
+  };
+}
+
+/** A site name from the address when the page gives none: «igromania.ua» → «igromania.ua». */
+export const siteFromUrl = value => URL.parse(value)?.hostname.replace(/^www\./, "") ?? "";
+
+async function readPage(url, fetcher) {
+  const response = await fetcher(url, {headers: {Accept: "text/html,application/json", "Accept-Language": "uk,en;q=0.8"},
+    redirect: "follow", signal: AbortSignal.timeout(15000)});
+  if (!response.ok) throw Object.assign(new Error(`сайт відповів HTTP ${response.status}.`), {status: response.status});
+  return response;
+}
+
+/**
+ * What can be read about a material: YouTube's oEmbed (title, channel) and its page (upload date) for a video,
+ * the page's metadata for an article. Fields that could not be read stay empty for the editor to fill in.
+ */
+export async function readMaterial(url, fetcher = fetch) {
+  const video = youTubeId(url);
+  if (video) {
+    const oembed = await readPage(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(url)}`, fetcher).then(response => response.json());
+    let date;
+    try { date = parseMaterialPage(await (await readPage(url, fetcher)).text()).date; } catch { /* The date is optional. */ }
+    return {kind: "video", title: clean(oembed?.title), author: clean(oembed?.author_name), site: "YouTube", date, thumbnail: youTubeThumbnail(video)};
+  }
+  const page = parseMaterialPage(await (await readPage(url, fetcher)).text());
+  return {kind: "article", ...page, site: page.site ?? siteFromUrl(url)};
+}

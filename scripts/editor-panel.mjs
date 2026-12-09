@@ -17,6 +17,7 @@ import {
 } from "./developer-editor.mjs";
 import { renderParticipationEditor, saveParticipationFromForm } from "./participation-editor.mjs";
 import { fetchNewsDraft, renderNewsEditor, saveNews } from "./news-editor.mjs";
+import { fetchMaterialDraft, renderMaterialsEditor, saveMaterial } from "./materials-editor.mjs";
 import { decideCatalogEdit, editableFields, proposalInput } from "./catalog-edits.mjs";
 import { historyFieldName } from "./edit-fields.mjs";
 import { textDiff } from "./text-diff.mjs";
@@ -213,7 +214,7 @@ function respond(res, code, body, type = "text/html; charset=utf-8") {
     "X-Frame-Options": "DENY",
     "Referrer-Policy": "no-referrer",
     // Зображення: локальні аватари панелі та дозволені зовнішні аватари розробників.
-    "Content-Security-Policy": `default-src 'none'; img-src 'self' https://i.postimg.cc ${coverPreviewOrigins.join(" ")}; style-src 'unsafe-inline'; script-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`,
+    "Content-Security-Policy": `default-src 'none'; img-src 'self' https://i.postimg.cc ${coverPreviewOrigins.join(" ")} https://i.ytimg.com; style-src 'unsafe-inline'; script-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`,
   });
   res.end(body);
 }
@@ -408,7 +409,7 @@ function page(items, url) {
     ? `data-submitted-draft="/${edit.kind}-editor/${edit.create ? "create" : "save"}:${escapeHtml(edit.create ? "new" : edit.recordId)}"` : "";
   return `<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Редакторська панель · Локальний каталог</title><style>${styles}</style></head><body>
-    <header><h1>Редакторська черга</h1><p>Локальна панель · тільки цей комп'ютер · жодної автоматичної публікації · <a href="/game-editor">Ігри</a> · <a href="/game-editor/new">+ Нова гра</a> · <a href="/developer-editor">Розробники</a> · <a href="/developer-editor/new">+ Новий розробник</a> · <a href="/participation">Учасники та команди</a> · <a href="/news-editor">Новини з Telegram</a> · <a href="/warning-claims">Твердження</a> · <a href="/localization-review">Перевірка мов</a> · <a href="/?source=steam_history">Історія Steam</a></p></header>
+    <header><h1>Редакторська черга</h1><p>Локальна панель · тільки цей комп'ютер · жодної автоматичної публікації · <a href="/game-editor">Ігри</a> · <a href="/game-editor/new">+ Нова гра</a> · <a href="/developer-editor">Розробники</a> · <a href="/developer-editor/new">+ Новий розробник</a> · <a href="/participation">Учасники та команди</a> · <a href="/news-editor">Новини з Telegram</a> · <a href="/materials-editor">Матеріали про гру</a> · <a href="/warning-claims">Твердження</a> · <a href="/localization-review">Перевірка мов</a> · <a href="/?source=steam_history">Історія Steam</a></p></header>
     ${id ? `<main class="single"><nav class="item-nav"><a href="${escapeHtml(listUrl)}">← До списку</a>
       ${next && next.id !== selected?.id ? `<a class="next" href="${escapeHtml(urlFor(next.id, url.searchParams))}">Наступна правка: ${escapeHtml(next.title)} →</a>` : ""}</nav>
       <section class="panel"><h2 class="panel-title">${selected?.status === "observed" ? "Історія Steam" : "Перегляд і рішення"}</h2>
@@ -514,6 +515,36 @@ const server = createServer(async (req, res) => {
         if (!error.status || error.status >= 500) throw error;
         const draft = url.pathname === "/news-editor/save" && !form.get("delete") ? kept : null;
         respond(res, error.status, await renderNewsEditor(csrfToken, {draft, gameId: kept.gameId, error: error.message}));
+      }
+    } else if (req.method === "GET" && url.pathname === "/materials-editor") {
+      respond(res, 200, await renderMaterialsEditor(csrfToken, {notice: url.searchParams.get("notice") ?? "",
+        gameId: url.searchParams.get("game") ?? "", editId: url.searchParams.get("edit") ?? ""}));
+    } else if (req.method === "POST" && ["/materials-editor/fetch", "/materials-editor/save"].includes(url.pathname)) {
+      if (!isAllowedFormRequest(req)) {
+        respond(res, 403, "Неприпустимий запит", "text/plain; charset=utf-8");
+        return;
+      }
+      const form = new URLSearchParams(await bodyText(req, 64 * 1024));
+      if (form.getAll("token").length !== 1 || form.get("token") !== csrfToken) {
+        respond(res, 403, "Невірний захисний токен", "text/plain; charset=utf-8");
+        return;
+      }
+      // Mistakes are shown on the same page, with what was entered kept.
+      const kept = Object.fromEntries(["id", "gameId", "url", "title", "kind", "type", "language", "site", "author", "date", "note", "thumbnail"]
+        .map(name => [name, form.get(name) ?? ""]).filter(([, value]) => value));
+      try {
+        if (url.pathname === "/materials-editor/fetch") {
+          const {draft, error} = await serialize(() => fetchMaterialDraft(form));
+          respond(res, 200, await renderMaterialsEditor(csrfToken, {draft, error}));
+        } else {
+          const outcome = await serialize(() => saveMaterial(form));
+          res.writeHead(303, {Location: `/materials-editor?${new URLSearchParams({notice: outcome.notice, game: outcome.gameId ?? ""})}`, "Cache-Control": "no-store"});
+          res.end();
+        }
+      } catch (error) {
+        if (!error.status || error.status >= 500) throw error;
+        const draft = url.pathname === "/materials-editor/save" && !form.get("delete") ? kept : null;
+        respond(res, error.status, await renderMaterialsEditor(csrfToken, {draft, gameId: kept.gameId ?? "", error: error.message}));
       }
     } else if (req.method === "GET" && url.pathname === "/participation") {
       const html = await serialize(() => renderParticipationEditor(
