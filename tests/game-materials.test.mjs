@@ -132,6 +132,15 @@ test('розробник: матеріал стосується або гри, �
   assert.equal(officialMatch({ url: 'https://eve.example/a' }, ann), null);
 });
 
+test('тип «Трейлер» для відео й статей (тизери, показ ігрового процесу)', async () => {
+  const { materialTypes } = await import('../scripts/game-materials.mjs');
+  assert.equal(materialTypes.trailer, 'Трейлер');
+  const item = { id: 'material-00000000-0000-4000-8000-000000000003', gameId: 'g', kind: 'video', type: 'trailer',
+    url: `https://www.youtube.com/watch?v=${video}`, title: 'Official Trailer', site: 'YouTube', language: 'en', official: true, addedAt: '2026-12-09T10:00:00.000Z' };
+  assert.ok(materialSchema.safeParse(item).success);
+  assert.ok(!materialSchema.safeParse({ ...item, kind: 'resource' }).success, 'не для ресурсу');
+});
+
 test('схема: прев\'ю лише YouTube, відео YouTube — відео, адреса в канонічному вигляді', () => {
   const base = { id: 'material-00000000-0000-4000-8000-000000000000', gameId: 'g', kind: 'video', type: 'review',
     url: `https://www.youtube.com/watch?v=${video}`, title: 'Огляд', site: 'YouTube', language: 'uk', thumbnail: youTubeThumbnail(video), addedAt: '2026-12-09T10:00:00.000Z' };

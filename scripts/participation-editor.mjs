@@ -67,6 +67,8 @@ fieldset.roles{border:1px solid #303948;border-radius:8px;margin:12px 0 0;paddin
 details.edit{margin-top:6px}details.edit summary{cursor:pointer;color:#aabcf8;font-size:.85rem}details.edit form{margin-top:6px}
 .list li.actions{align-items:flex-start}.list li>div{flex:1;min-width:0}
 @media(max-width:800px){.grid{grid-template-columns:1fr}main{padding:0 12px}.card{padding:15px}}
+details.group{border:1px solid #303948;border-radius:8px;margin:0 0 8px;padding:0 12px}details.group>summary{cursor:pointer;padding:10px 0}
+details.group>summary span{color:#afbdd0;font-weight:400}details.group[open]>summary{border-bottom:1px solid #303948}
 `;
 
 /** Typical roles as grouped check boxes, a field for roles outside the list, a note and, optionally, «former». */
@@ -124,6 +126,20 @@ function hidden(csrfToken, version, id = "") {
   return `<input type="hidden" name="token" value="${esc(csrfToken)}">
   <input type="hidden" name="version" value="${esc(version)}">
   ${id ? `<input type="hidden" name="id" value="${esc(id)}">` : ""}`;
+}
+
+/**
+ * Records grouped by team (memberships) or by game (credits): a folded group per team or game, by name, with how many
+ * it holds; inside, current people first, then former ones, each by name.
+ */
+function groups(records, keyOf, nameOf, personOf, formerOf, row) {
+  if (!records.length) return '<ul class="list"><li>Записів немає.</li></ul>';
+  const byKey = new Map();
+  for (const record of records) byKey.set(keyOf(record), [...(byKey.get(keyOf(record)) ?? []), record]);
+  return [...byKey].sort(([a], [b]) => nameOf(a).localeCompare(nameOf(b), "uk")).map(([key, items]) => {
+    const sorted = items.toSorted((a, b) => Number(Boolean(formerOf(a))) - Number(Boolean(formerOf(b))) || personOf(a).localeCompare(personOf(b), "uk"));
+    return `<details class="group"><summary><strong>${esc(nameOf(key))}</strong> <span>(${items.length})</span></summary><ul class="list">${sorted.map(row).join("")}</ul></details>`;
+  }).join("");
 }
 
 export async function renderParticipationEditor(csrfToken, notice = "") {
@@ -186,14 +202,16 @@ export async function renderParticipationEditor(csrfToken, notice = "") {
     <datalist id="participation-countries">${countries.map(country => `<option value="${esc(country)}">`).join("")}</datalist>
     <button type="submit">Додати учасника</button></form>
   </section>
-  <div class="grid"><section class="card"><h2>Членства (${data.memberships.length})</h2><ul class="list">
-  ${data.memberships.map(m => `<li class="actions"><div><strong>${esc(personName(m))}</strong> → ${esc(names.get(m.organizationId) ?? m.organizationId)}<br><small>${esc(rolesText(m))} ${m.sourceUrl ? `· <a href="${esc(m.sourceUrl)}" target="_blank" rel="noopener noreferrer">Джерело</a>` : ""}</small>${editForm(csrfToken, version, m, "memberships")}</div>
-    <form method="post" action="/participation/save">${hidden(csrfToken, version, m.id)}<input type="hidden" name="action" value="deleteMembership"><button class="delete" type="submit">Видалити</button></form></li>`).join("") || "<li>Записів немає.</li>"}
-  </ul></section><section class="card"><h2>Внески в ігри (${data.credits.length})</h2><ul class="list">
-  ${data.credits.map(c => `<li class="actions"><div><strong>${esc(creditName(c))}</strong> — ${esc(gameNames.get(c.gameId) ?? c.gameId)}<br>
+  <div class="grid"><section class="card"><h2>Членства за командами (${data.memberships.length})</h2>
+  ${groups(data.memberships, m => m.organizationId, id => names.get(id) ?? id, m => personName(m), m => m.former,
+    m => `<li class="actions"><div><strong>${esc(personName(m))}</strong><br><small>${esc(rolesText(m))} ${m.sourceUrl ? `· <a href="${esc(m.sourceUrl)}" target="_blank" rel="noopener noreferrer">Джерело</a>` : ""}</small>${editForm(csrfToken, version, m, "memberships")}</div>
+    <form method="post" action="/participation/save">${hidden(csrfToken, version, m.id)}<input type="hidden" name="action" value="deleteMembership"><button class="delete" type="submit">Видалити</button></form></li>`)}
+  </section><section class="card"><h2>Внески за іграми (${data.credits.length})</h2>
+  ${groups(data.credits, c => c.gameId, id => gameNames.get(id) ?? id, c => creditName(c), c => c.former,
+    c => `<li class="actions"><div><strong>${esc(creditName(c))}</strong><br>
     <small>${esc(rolesText(c))}${c.organizationId ? ` · у складі ${esc(names.get(c.organizationId) ?? c.organizationId)}` : ""} ${c.sourceUrl ? `· <a href="${esc(c.sourceUrl)}" target="_blank" rel="noopener noreferrer">Джерело</a>` : ""}</small>${editForm(csrfToken, version, c, "credits")}</div>
-    <form method="post" action="/participation/save">${hidden(csrfToken, version, c.id)}<input type="hidden" name="action" value="deleteCredit"><button class="delete" type="submit">Видалити</button></form></li>`).join("") || "<li>Записів немає.</li>"}
-  </ul></section></div>
+    <form method="post" action="/participation/save">${hidden(csrfToken, version, c.id)}<input type="hidden" name="action" value="deleteCredit"><button class="delete" type="submit">Видалити</button></form></li>`)}
+  </section></div>
   </main></body></html>`;
 }
 

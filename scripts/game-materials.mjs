@@ -7,7 +7,8 @@ import {z} from "zod";
 
 export const materialsPath = "src/data/game-materials.json";
 export const materialKinds = {video: "Відео", article: "Стаття", resource: "Ресурс"};
-export const materialTypes = {review: "Огляд", interview: "Інтерв'ю", guide: "Гайд", letsplay: "Проходження", news: "Новина", other: "Інше"};
+// «Трейлер» also covers teasers and gameplay showcases: promotional videos of the game.
+export const materialTypes = {review: "Огляд", trailer: "Трейлер", interview: "Інтерв'ю", guide: "Гайд", letsplay: "Проходження", news: "Новина", other: "Інше"};
 /**
  * Unofficial resources of a game: places that gather what is known about it or its community (a fan wiki, a fan
  * community, a fan-art thread). Not publications: no date is needed, and they are never the developers' own (those
