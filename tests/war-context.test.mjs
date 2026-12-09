@@ -1,0 +1,50 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { formatHistoryValue } from '../src/lib/edit-history.ts';
+import { warStatusLabels } from '../src/lib/labels.ts';
+
+const file = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+
+test('воєнний контекст розробника: військовий, загиблий, постраждалий; з джерелом і позначкою «не підтверджено»', () => {
+  assert.deepEqual(Object.keys(warStatusLabels), ['military', 'fallen', 'affected']);
+  const developers = JSON.parse(file('src/data/developers.json'));
+  const dir = mkdtempSync(join(tmpdir(), 'war-context-'));
+  try {
+    const run = list => {
+      const path = join(dir, 'developers.json');
+      writeFileSync(path, JSON.stringify(list));
+      return spawnSync(process.execPath, ['scripts/validate-data.mjs'], { encoding: 'utf8', env: { ...process.env, DEVELOPERS_JSON_PATH: path } });
+    };
+    const good = structuredClone(developers);
+    good[0].war = { status: 'fallen', unconfirmed: true, sourceUrl: 'https://example.org/memory', note: '2022' };
+    assert.equal(run(good).status, 0, run(good).stdout);
+    const bad = structuredClone(developers);
+    bad[0].war = { status: 'hero' };
+    bad[1].war = { status: 'military', unconfirmed: false };
+    const result = run(bad);
+    assert.notEqual(result.status, 0);
+    for (const index of [0, 1]) assert.match(result.stdout + result.stderr, new RegExp(`→ ${index}\\.war`), String(index));
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('редактор розробника, історія змін і сторінка розробника', () => {
+  const editor = file('scripts/developer-editor.mjs');
+  assert.equal(editor.match(/\$\{warField\(/g).length, 2, 'у формі розробника й у формі нового');
+  assert.match(editor, /name="warUnconfirmed" value="1"/);
+  assert.match(file('scripts/edit-fields.mjs'), /war:"Воєнний контекст"/);
+  assert.equal(formatHistoryValue('war', { status: 'fallen', unconfirmed: true, note: '2022' }, { developers: new Map(), links: [] }),
+    'Загиблий / загибла · не підтверджено · 2022');
+  assert.match(file('src/pages/developers/[slug].astro'), /\.\.\.warFacts\]/);
+});
+
+test('панель історії: спершу створення правки, окремо — список змін', () => {
+  const drawer = file('src/components/EditHistory.astro');
+  const create = drawer.indexOf('<section class="create"');
+  const list = drawer.indexOf('<h3 class="list-title">Історія змін');
+  assert.ok(create > 0 && list > create && drawer.indexOf('<ol>') > list, 'кнопки над списком');
+  assert.doesNotMatch(drawer, /<footer>/);
+});

@@ -16,9 +16,17 @@ const claimHref = `${panel}/warning-claims?target=${encodeURIComponent(`${kind}:
 ---
 <dialog class="history-drawer" id="edit-history" aria-labelledby="edit-history-title">
     <header>
-      <h2 id="edit-history-title">Історія змін {rows.length > 0 && <span>{rows.length}</span>}</h2>
+      <h2 id="edit-history-title">{import.meta.env.DEV ? 'Редагування й історія змін' : 'Історія змін'}</h2>
       <button type="button" class="close" data-history-close aria-label="Закрити історію змін">×</button>
     </header>
+    {/* Creating comes first: the local editors of this record, above the list, set apart from it. */}
+    {import.meta.env.DEV && (
+      <section class="create" aria-label="Редагування">
+        <a href={editHref} target="_blank" rel="noopener noreferrer">✎ Створити правку</a>
+        <a href={claimHref} target="_blank" rel="noopener noreferrer">+ Додати твердження</a>
+      </section>
+    )}
+    <h3 class="list-title">Історія змін <span>({rows.length})</span></h3>
     {rows.length === 0 && <p class="empty">Правок ще немає.</p>}
     <ol>
       {rows.map(row => (
@@ -35,12 +43,6 @@ const claimHref = `${panel}/warning-claims?target=${encodeURIComponent(`${kind}:
         </li>
       ))}
     </ol>
-    {import.meta.env.DEV && (
-      <footer>
-        <a href={editHref} target="_blank" rel="noopener noreferrer">✎ Створити правку</a>
-        <a href={claimHref} target="_blank" rel="noopener noreferrer">+ Додати твердження</a>
-      </footer>
-    )}
   </dialog>
 
 <script>
@@ -64,14 +66,15 @@ const claimHref = `${panel}/warning-claims?target=${encodeURIComponent(`${kind}:
   .history-drawer::backdrop{background:#05070bb3}
   header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:#14181f;border-bottom:1px solid #2a313d}
   h2{margin:0;font-size:1.05rem}
-  h2 span{font-size:.78rem;font-weight:500;color:#9fb0c6;margin-left:6px}
   .close{border:0;background:transparent;color:#cfd9ea;font-size:1.6rem;line-height:1;cursor:pointer;padding:0 4px}
   ol{list-style:none;margin:0;padding:6px 8px;flex:1}
   .empty{margin:16px 18px;color:#9fb0c6;font-size:.86rem}
-  /* Local editors of this record, pinned to the bottom of the panel. */
-  footer{position:sticky;bottom:0;display:flex;gap:8px;padding:12px 18px;background:#14181f;border-top:1px solid #2a313d}
-  footer a{flex:1;text-align:center;padding:7px 10px;border:1px solid #465c85;border-radius:6px;background:#263753;color:#dce7ff;font-size:.82rem;text-decoration:none}
-  footer a:hover{background:#354d76}
+  /* Local editors of this record: a block of their own under the header, before the list. */
+  .create{display:flex;gap:8px;margin:12px 14px 4px;padding:10px;border-radius:9px;background:#1b2333;border:1px solid #2c3a55}
+  .create a{flex:1;text-align:center;padding:8px 10px;border:1px solid #465c85;border-radius:6px;background:#263753;color:#dce7ff;font-size:.82rem;text-decoration:none}
+  .create a:hover{background:#354d76}
+  .list-title{margin:14px 18px 0;padding-bottom:6px;border-bottom:1px solid #2a313d;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#9fb0c6}
+  .list-title span{font-weight:500;letter-spacing:0}
   li+li{border-top:1px solid #222935}
   li>a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;padding:9px 10px;border-radius:7px;color:inherit;text-decoration:none}
   li>a:hover,li>a:focus-visible{background:#1c232e}

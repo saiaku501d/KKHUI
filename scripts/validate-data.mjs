@@ -99,6 +99,14 @@ const developerSchema = z.strictObject({
 
     country: text,
 
+    // Воєнний контекст: служба у війську, загибель чи інша шкода; unconfirmed — відомості не підтверджено.
+    war: z.strictObject({
+        status: z.enum(["military", "fallen", "affected"]),
+        unconfirmed: z.literal(true).optional(),
+        sourceUrl: z.httpUrl().optional(),
+        note: z.string().trim().min(1).max(300).optional(),
+    }).optional(),
+
     aliases: z.array(developerAliasSchema),
 
     links: z.array(linkSchema),

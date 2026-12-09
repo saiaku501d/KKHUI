@@ -10,6 +10,7 @@ import DeveloperAvatar from '../../components/DeveloperAvatar.astro';
 import DeveloperCard from '../../components/DeveloperCard.astro';
 import GameCard from '../../components/GameCard.astro';
 import PageSidebar from '../../components/PageSidebar.astro';
+import { warStatusLabels } from '../../lib/labels';
 import GameMaterials from '../../components/GameMaterials.astro';
 import GameResources from '../../components/GameResources.astro';
 import PageToolbar from '../../components/PageToolbar.astro';
@@ -103,6 +104,9 @@ const stats = [
   { label: isPerson ? 'Команд і студій' : 'Учасників', value: affiliationCount, show: affiliationCount > 0 },
 ].filter(item => item.show);
 const country = developer.country?.trim() || 'Не встановлено';
+// War context: serving, fallen or harmed; shown with its note, and as unconfirmed when it is.
+const war = (developer as { war?: { status: string; unconfirmed?: true; note?: string } }).war;
+const warFacts = war ? [{ label: 'Війна', value: [warStatusLabels[war.status] ?? war.status, war.unconfirmed ? 'не підтверджено' : '', war.note].filter(Boolean).join(' · ') }] : [];
 ---
 
 <BaseLayout title={`${developer.name} — Каталог українських ігор`}>
@@ -189,7 +193,7 @@ const country = developer.country?.trim() || 'Не встановлено';
       </div>
 
       <PageSidebar
-        facts={[{ label: 'Тип', value: typeLabel }, { label: 'Країна', value: country }]}
+        facts={[{ label: 'Тип', value: typeLabel }, { label: 'Країна', value: country }, ...warFacts]}
         links={visibleLinks}
         linksTitle="Ресурси розробника"
       >

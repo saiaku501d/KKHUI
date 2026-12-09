@@ -60,3 +60,13 @@ export const adultContentDescriptions: Record<string, string> = {
   erotic: 'Оголеність, сексуальні теми й натяки або завуальовані сцени (кадр, затемнення, цензура); гра зосереджена на іншому — сюжеті чи ґеймплеї.',
 };
 export const adultUnconfirmedDescription = 'Джерела (часто описи в крамницях) не кажуть однозначно, наскільки відвертий вміст гри: позначку може бути змінено.';
+
+/**
+ * A developer in the context of the war (field war.status): serving in the military, fallen, or otherwise harmed
+ * (wounded, in captivity, lost home). The home page will honour them in a block of its own.
+ */
+export const warStatusLabels: Record<string, string> = {
+  military: 'Військовий / військова',
+  fallen: 'Загиблий / загибла',
+  affected: 'Постраждалий / постраждала',
+};

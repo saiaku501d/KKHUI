@@ -1,7 +1,7 @@
 // Edit history of a game or developer for its public page: entries newest first and readable field values.
 import history from '../data/edit-history.json' with { type: 'json' };
 import { historyFieldLabels, historyFieldName, historySubject } from '../../scripts/edit-fields.mjs';
-import { adultContentLabels, adultUnconfirmedLabel, availabilityLabels, regionalStatusLabels, releaseLabels } from './labels.ts';
+import { adultContentLabels, adultUnconfirmedLabel, availabilityLabels, regionalStatusLabels, releaseLabels, warStatusLabels } from './labels.ts';
 import { dateKindLabels } from './game-dates.ts';
 import { platformName } from './platforms.ts';
 
@@ -64,6 +64,9 @@ export function formatHistoryValue(field: string, value: unknown, context: Histo
   }
   if (field === 'sourceDescriptions' && Array.isArray(value)) {
     return value.map(entry => `${linkName(context.links.find(item => item.id === entry?.linkId), entry?.linkId)} (${languageNames[entry?.language] ?? entry?.language}): ${entry?.text ?? ''}`).join('\n\n');
+  }
+  if (field === 'war' && isObject(value)) {
+    return [warStatusLabels[value.status] ?? value.status, value.unconfirmed ? 'не підтверджено' : '', value.note, value.sourceUrl].filter(Boolean).join(' · ');
   }
   if (field === 'adultContent' && isObject(value)) {
     return `${adultContentLabels[value.level] ?? value.level}${value.unconfirmed ? ` (${adultUnconfirmedLabel.toLocaleLowerCase('uk')})` : ''}`;
