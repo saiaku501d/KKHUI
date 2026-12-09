@@ -5,6 +5,7 @@ import developers from "../data/developers.json";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import GameCard from "../components/GameCard.astro";
 import GameCover from "../components/GameCover.astro";
+import WarMemorial from "../components/WarMemorial.astro";
 import PlatformLabel from "../components/PlatformLabel.astro";
 import { getGameTitles } from "../lib/game-titles";
 import { latestNewsOfGames, newsKindLabels } from "../lib/game-news";
@@ -101,6 +102,9 @@ const added = games
       </section>
     )}
 
+
+    <!-- At the very bottom: it matters, but it should not stand in the way of everyday use. -->
+    <WarMemorial />
   </main>
 </BaseLayout>
 
@@ -219,8 +223,12 @@ const added = games
     color: #9daff5;
   }
 
+  /* Each block of the home page stands apart: a clear gap above every section heading. */
   .updates,
   .added,
+  :global(.memorial) {
+    margin-top: 56px;
+  }
 
   .lead {
     margin: -6px 0 12px;
@@ -382,6 +390,12 @@ const added = games
   }
 
   @media (max-width: 700px) {
+    .updates,
+    .added,
+    :global(.memorial) {
+      margin-top: 44px;
+    }
+
     main {
       padding: 20px 14px 40px;
     }

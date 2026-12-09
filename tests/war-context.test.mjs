@@ -48,3 +48,15 @@ test('панель історії: спершу створення правки,
   assert.ok(create > 0 && list > create && drawer.indexOf('<ol>') > list, 'кнопки над списком');
   assert.doesNotMatch(drawer, /<footer>/);
 });
+
+test('блок «Пам\'ять і вдячність» — у самому низу головної, рівні плитки, спершу загиблі', () => {
+  const home = file('src/pages/index.astro');
+  assert.match(home, /<WarMemorial \/>\s*<\/main>/);
+  // The blocks of the home page stand apart (the rule must not merge with another one).
+  assert.match(home, /\.updates,\s*\.added,\s*:global\(\.memorial\) \{\s*margin-top: 56px;/);
+  const memorial = file('src/components/WarMemorial.astro');
+  assert.match(memorial, /const order = \['fallen', 'military', 'affected'\];/);
+  assert.match(memorial, /\{people\.length > 0 && \(/, 'без розробників блоку немає');
+  assert.match(memorial, /-webkit-line-clamp: 3/, 'примітка обрізається, повністю — на сторінці розробника');
+  assert.match(memorial, /href=\{`\/developers\/\$\{person\.slug\}\/`\}/);
+});
