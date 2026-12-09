@@ -10,7 +10,7 @@ import DeveloperAvatar from '../../components/DeveloperAvatar.astro';
 import DeveloperCard from '../../components/DeveloperCard.astro';
 import GameCard from '../../components/GameCard.astro';
 import PageSidebar from '../../components/PageSidebar.astro';
-import { warStatusLabels } from '../../lib/labels';
+import WarBadge from '../../components/WarBadge.astro';
 import GameMaterials from '../../components/GameMaterials.astro';
 import GameResources from '../../components/GameResources.astro';
 import PageToolbar from '../../components/PageToolbar.astro';
@@ -106,7 +106,8 @@ const stats = [
 const country = developer.country?.trim() || 'Не встановлено';
 // War context: serving, fallen or harmed; shown with its note, and as unconfirmed when it is.
 const war = (developer as { war?: { status: string; unconfirmed?: true; note?: string } }).war;
-const warFacts = war ? [{ label: 'Війна', value: [warStatusLabels[war.status] ?? war.status, war.unconfirmed ? 'не підтверджено' : '', war.note].filter(Boolean).join(' · ') }] : [];
+// The state shows as a badge under the name; the note, which can be long, among the facts.
+const warFacts = war?.note ? [{ label: 'Війна', value: war.note }] : [];
 ---
 
 <BaseLayout title={`${developer.name} — Каталог українських ігор`}>
@@ -128,6 +129,7 @@ const warFacts = war ? [{ label: 'Війна', value: [warStatusLabels[war.statu
             <p class="profile-type">{typeLabel}</p>
             <h1>{developer.name}</h1>
             {aliases.length > 0 && <p class="aliases" title="Інші імена">{aliases.join(' · ')}</p>}
+            {war && <p class="war"><WarBadge war={war} /></p>}
             <DescriptionTabs subject="developer" catalog={profile?.about} sources={publicSourceDescriptions(developer, 'developer')} />
           </div>
         </header>
@@ -224,6 +226,7 @@ const warFacts = war ? [{ label: 'Війна', value: [warStatusLabels[war.statu
 </script>
 
 <style>
+  .war{margin:6px 0 10px}
   :global(body){margin:0;background:#111318;color:#f1f3f8;font-family:system-ui,sans-serif}
   :global(a){color:#aabfff}
   .developer-page{box-sizing:border-box;max-width:1420px;min-width:0;margin:auto;padding:14px 24px 40px}

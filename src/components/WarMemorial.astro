@@ -1,9 +1,7 @@
 ---
 import developers from '../data/developers.json';
-import games from '../data/games.json';
-import participation from '../data/participation.json';
 import DeveloperAvatar from './DeveloperAvatar.astro';
-import { warStatusLabels } from '../lib/labels';
+import WarBadge from './WarBadge.astro';
 
 /**
  * «Пам'ять і вдячність» at the bottom of the home page: developers who serve in the military, who fell, or who were
@@ -16,34 +14,21 @@ type Developer = { id: string; slug: string; name: string; avatar?: string | nul
 const order = ['fallen', 'military', 'affected'];
 const people = (developers as Developer[]).filter(item => item.war && order.includes(item.war.status))
   .sort((a, b) => order.indexOf(a.war!.status) - order.indexOf(b.war!.status) || a.name.localeCompare(b.name, 'uk'));
-type Game = { id: string; title?: string; originalTitle?: string; developerIds: string[] };
-const catalog = games as Game[];
-const gameTitle = (game?: Game) => game?.title || game?.originalTitle || '';
-// The games a person made: as a developer of the game, or credited for it.
-const gamesOf = (id: string) => [...new Set([
-  ...catalog.filter(game => game.developerIds.includes(id)).map(game => gameTitle(game)),
-  ...(participation.credits as { gameId: string; personId?: string }[]).filter(credit => credit.personId === id)
-    .map(credit => gameTitle(catalog.find(game => game.id === credit.gameId))),
-].filter(Boolean))];
+
 ---
 {people.length > 0 && (
   <section class="memorial" aria-labelledby="memorial-title">
     <h2 id="memorial-title">Пам'ять і вдячність</h2>
-    <p class="memorial-lead">Розробники, які захищають Україну, загинули чи постраждали через війну.</p>
+    <p class="memorial-lead">Військові, загиблі та постраждалі через війну.</p>
     <ul>
       {people.map(person => {
-        const made = gamesOf(person.id);
         return (
           <li data-status={person.war!.status}>
             <DeveloperAvatar developer={person} size={48} />
             <div class="body">
               <a class="name" href={`/developers/${person.slug}/`}>{person.name}</a>
-              <p class="status">
-                {warStatusLabels[person.war!.status]}
-                {person.war!.unconfirmed && <span class="unconfirmed">не підтверджено</span>}
-              </p>
+              <p class="status"><WarBadge war={person.war!} size="small" /></p>
               {person.war!.note && <p class="note" title={person.war!.note}>{person.war!.note}</p>}
-              {made.length > 0 && <p class="games" title={made.join(', ')}>Ігри: {made.join(', ')}</p>}
             </div>
           </li>
         );
@@ -57,18 +42,16 @@ const gamesOf = (id: string) => [...new Set([
   .memorial-lead { margin: -6px 0 14px; color: #8f9bb0; font-size: 0.85rem; }
   ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; }
   /* Quiet tiles: a thin stripe on the left tells the state apart, nothing louder. */
-  li { --tone: #8a93a3; display: flex; gap: 12px; align-items: flex-start; min-width: 0; padding: 12px 14px;
+  li { --tone: #d9b25c; display: flex; gap: 12px; align-items: flex-start; min-width: 0; padding: 12px 14px;
     background: #161a22; border: 1px solid #2a303b; border-left: 3px solid var(--tone); border-radius: 9px; }
-  li[data-status='military'] { --tone: #6f8a5a; }
-  li[data-status='affected'] { --tone: #a88a4f; }
+  li[data-status='military'] { --tone: #7fa1d8; }
+  li[data-status='affected'] { --tone: #d98a8a; }
   li :global(.developer-avatar) { flex: none; }
   .body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
   .name { font-weight: 700; color: #eef2f8; text-decoration: none; overflow-wrap: anywhere; }
   .name:hover { text-decoration: underline; }
   .body p { margin: 0; }
   .status { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; font-size: 0.78rem; color: #c4ccda; }
-  .unconfirmed { font-style: italic; color: #8f9bb0; }
   /* A note of any length keeps the tiles even: three lines here, all of it on the developer's page. */
   .note { font-size: 0.82rem; line-height: 1.5; color: #b8c4d6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
-  .games { font-size: 0.76rem; color: #8f9bb0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 </style>

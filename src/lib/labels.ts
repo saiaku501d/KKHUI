@@ -63,10 +63,11 @@ export const adultUnconfirmedDescription = 'Джерела (часто опис�
 
 /**
  * A developer in the context of the war (field war.status): serving in the military, fallen, or otherwise harmed
- * (wounded, in captivity, lost home). The home page will honour them in a block of its own.
+ * (wounded, in captivity, lost home or loved ones). Named by the state, not the person, so that the words have no
+ * gender. Shown on the developer's page and in «Пам'ять і вдячність» on the home page.
  */
 export const warStatusLabels: Record<string, string> = {
-  military: 'Військовий / військова',
-  fallen: 'Загиблий / загибла',
-  affected: 'Постраждалий / постраждала',
+  military: 'У лавах Сил оборони',
+  fallen: 'Вічна пам\'ять',
+  affected: 'Поранення чи втрати',
 };

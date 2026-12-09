@@ -11,6 +11,9 @@ const file = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'
 
 test('воєнний контекст розробника: військовий, загиблий, постраждалий; з джерелом і позначкою «не підтверджено»', () => {
   assert.deepEqual(Object.keys(warStatusLabels), ['military', 'fallen', 'affected']);
+  // Named by the state, not the person: no gendered word forms.
+  assert.deepEqual(Object.values(warStatusLabels), ['У лавах Сил оборони', "Вічна пам'ять", 'Поранення чи втрати']);
+  assert.ok(Object.values(warStatusLabels).every(label => !label.includes('/')));
   const developers = JSON.parse(file('src/data/developers.json'));
   const dir = mkdtempSync(join(tmpdir(), 'war-context-'));
   try {
@@ -37,8 +40,13 @@ test('редактор розробника, історія змін і стор
   assert.match(editor, /name="warUnconfirmed" value="1"/);
   assert.match(file('scripts/edit-fields.mjs'), /war:"Воєнний контекст"/);
   assert.equal(formatHistoryValue('war', { status: 'fallen', unconfirmed: true, note: '2022' }, { developers: new Map(), links: [] }),
-    'Загиблий / загибла · не підтверджено · 2022');
-  assert.match(file('src/pages/developers/[slug].astro'), /\.\.\.warFacts\]/);
+    "Вічна пам'ять · не підтверджено · 2022");
+  const page = file('src/pages/developers/[slug].astro');
+  assert.match(page, /\{war && <p class="war"><WarBadge war=\{war\} \/><\/p>\}/);
+  assert.match(page, /const warFacts = war\?\.note \? \[\{ label: 'Війна', value: war\.note \}\] : \[\];/);
+  // Each state has its icon: a shield, a flame, a heart.
+  const badge = file('src/components/WarBadge.astro');
+  for (const status of ['military', 'fallen', 'affected']) assert.match(badge, new RegExp(`${status}: 'M`), status);
 });
 
 test('панель історії: спершу створення правки, окремо — список змін', () => {
@@ -59,4 +67,7 @@ test('блок «Пам\'ять і вдячність» — у самому ни
   assert.match(memorial, /\{people\.length > 0 && \(/, 'без розробників блоку немає');
   assert.match(memorial, /-webkit-line-clamp: 3/, 'примітка обрізається, повністю — на сторінці розробника');
   assert.match(memorial, /href=\{`\/developers\/\$\{person\.slug\}\/`\}/);
+  assert.match(memorial, /Військові, загиблі та постраждалі через війну\./);
+  assert.doesNotMatch(memorial, /gamesOf|Ігри:/, 'без рядка з іграми');
+  assert.match(memorial, /<WarBadge war=\{person\.war!\} size="small" \/>/);
 });
