@@ -6,8 +6,16 @@ import {parse} from "parse5";
 import {z} from "zod";
 
 export const materialsPath = "src/data/game-materials.json";
-export const materialKinds = {video: "Відео", article: "Стаття"};
+export const materialKinds = {video: "Відео", article: "Стаття", resource: "Ресурс"};
 export const materialTypes = {review: "Огляд", interview: "Інтерв'ю", guide: "Гайд", letsplay: "Проходження", news: "Новина", other: "Інше"};
+/**
+ * Unofficial resources of a game: places that gather what is known about it or its community (a fan wiki, a fan
+ * community, a fan-art thread). Not publications: no date is needed, and they are never the developers' own (those
+ * are the game's links).
+ */
+export const resourceTypes = {wiki: "Вікі", community: "Спільнота", fanart: "Фанарт", mods: "Моди", database: "База даних", other: "Інше"};
+/** The types a kind may have. */
+export const typesOfKind = kind => kind === "resource" ? resourceTypes : materialTypes;
 export const materialLanguages = {uk: "Українська", en: "Англійська", other: "Інша"};
 export const materialNoteLimit = 240;
 
@@ -25,17 +33,33 @@ export const youTubeThumbnail = id => `https://i.ytimg.com/vi/${id}/hqdefault.jp
 
 /** Hosts a material may not come from: file hosts, piracy and forum threads with downloads, Russian domains. */
 const blockedHosts = ["mega.nz", "mega.io", "mediafire.com", "drive.google.com", "docs.google.com", "dropbox.com", "1fichier.com",
-  "gofile.io", "pixeldrain.com", "workupload.com", "uploadhaven.com", "anonfiles.com", "krakenfiles.com", "nopy.to", "f95zone.to",
+  "gofile.io", "pixeldrain.com", "workupload.com", "uploadhaven.com", "anonfiles.com", "krakenfiles.com", "nopy.to",
   "lewdzone.com", "rutracker.org", "thepiratebay.org", "1337x.to", "nyaa.si"];
-/** Why an address cannot be a material; null when it can. */
-export function materialUrlIssue(value) {
+// Game threads there carry downloads. An unofficial resource may be a thread without them (fan art, discussion):
+// the editor checks that.
+const forumWithDownloads = "f95zone.to";
+/** Why an address cannot be a material of the kind; null when it can. */
+export function materialUrlIssue(value, kind = "article") {
   const url = URL.parse(String(value ?? "").trim());
   if (!url || url.protocol !== "https:" || url.username || url.password) return "Потрібна адреса https без облікових даних.";
   const host = url.hostname.toLowerCase();
   if (/\.(?:ru|su|xn--p1ai)$/.test(host)) return "Російські ресурси не додаються.";
-  if (/torrent|crack|leak/.test(host) || blockedHosts.some(blocked => host === blocked || host.endsWith(`.${blocked}`)))
+  const blocked = [...blockedHosts, ...(kind === "resource" ? [] : [forumWithDownloads])];
+  if (/torrent|crack|leak/.test(host) || blocked.some(item => host === item || host.endsWith(`.${item}`)))
     return "Файлообмінники, теми із завантаженнями, торенти й зламані версії не додаються.";
   return null;
+}
+
+/** What an address most likely is: a YouTube video, an unofficial resource (wiki, community, forum thread) or an article. */
+export function guessKind(value) {
+  if (youTubeId(value)) return "video";
+  const url = URL.parse(String(value ?? ""));
+  if (!url) return "article";
+  const host = url.hostname.toLowerCase().replace(/^www\./, "");
+  const resource = /(^|\.)(fandom\.com|wikia\.com|wiki\.gg|miraheze\.org|fextralife\.com|discord\.gg|f95zone\.to)$/.test(host)
+    || /(^|\.)wiki\./.test(host) || /^\/wiki(\/|$)/.test(url.pathname)
+    || (host === "reddit.com" && /^\/r\/[^/]+\/?$/.test(url.pathname)) || (host === "discord.com" && url.pathname.startsWith("/invite/"));
+  return resource ? "resource" : "article";
 }
 
 const tracking = /^(?:utm_\w+|fbclid|gclid|yclid|mc_\w+|ref|ref_src|si|feature)$/i;
@@ -54,7 +78,7 @@ export const materialSchema = z.strictObject({
   id: z.string().regex(/^material-[0-9a-f-]{36}$/),
   gameId: z.string().min(1),
   kind: z.enum(Object.keys(materialKinds)),
-  type: z.enum(Object.keys(materialTypes)),
+  type: z.enum([...new Set([...Object.keys(materialTypes), ...Object.keys(resourceTypes)])]),
   url: z.httpUrl(),
   title: z.string().trim().min(1).max(300),
   site: z.string().trim().min(1).max(120),
@@ -69,7 +93,11 @@ export const materialSchema = z.strictObject({
   official: z.literal(true).optional(),
   addedAt: z.iso.datetime(),
 }).superRefine((item, ctx) => {
-  const issue = materialUrlIssue(item.url);
+  const issue = materialUrlIssue(item.url, item.kind);
+  if (!Object.hasOwn(typesOfKind(item.kind), item.type))
+    ctx.addIssue({code: "custom", path: ["type"], message: `Тип «${item.type}» не підходить для «${materialKinds[item.kind]}».`});
+  if (item.kind === "resource" && item.official)
+    ctx.addIssue({code: "custom", path: ["official"], message: "Неофіційний ресурс не може бути від розробника: ресурс розробника — це посилання гри."});
   if (issue) ctx.addIssue({code: "custom", path: ["url"], message: issue});
   if (canonicalMaterialUrl(item.url) !== item.url) ctx.addIssue({code: "custom", path: ["url"], message: "Адреса має бути у звичайному вигляді, без параметрів відстеження."});
   const video = youTubeId(item.url);
@@ -149,7 +177,7 @@ export async function readMaterial(url, fetcher = fetch) {
       site: "YouTube", date, thumbnail: youTubeThumbnail(video)};
   }
   const page = parseMaterialPage(await (await readPage(url, fetcher)).text());
-  return {kind: "article", ...page, site: page.site ?? siteFromUrl(url)};
+  return {kind: guessKind(url), ...page, site: page.site ?? siteFromUrl(url)};
 }
 
 /**

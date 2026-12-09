@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  canonicalMaterialUrl, materialSchema, materialUrlIssue, officialLinks, officialMatch, parseMaterialPage, readMaterial, withinLink,
+  canonicalMaterialUrl, guessKind, materialSchema, materialUrlIssue, officialLinks, officialMatch, parseMaterialPage, readMaterial, withinLink,
   youTubeId, youTubeThumbnail,
 } from '../scripts/game-materials.mjs';
 
@@ -90,6 +90,27 @@ test('«Від розробника»: збіг адреси чи каналу �
   assert.equal(withinLink('https://devstudio.com/a', 'https://www.devstudio.com'), true);
 });
 
+test('неофіційні ресурси: вікі, спільноти, теми з фанартами; тема на F95 — лише як ресурс', () => {
+  for (const url of ['https://barbarian.fandom.com/wiki/Main_Page', 'https://wiki.example.org/Game', 'https://example.org/wiki/Game',
+    'https://www.reddit.com/r/lastbarbarian/', 'https://discord.gg/abc', 'https://f95zone.to/threads/fan-art.123/'])
+    assert.equal(guessKind(url), 'resource', url);
+  assert.equal(guessKind('https://www.reddit.com/r/games/comments/1/review'), 'article');
+  assert.equal(guessKind('https://site.ua/review'), 'article');
+  assert.equal(guessKind(`https://youtu.be/${video}`), 'video');
+  assert.ok(materialUrlIssue('https://f95zone.to/threads/fan-art.123/', 'article'));
+  assert.equal(materialUrlIssue('https://f95zone.to/threads/fan-art.123/', 'resource'), null);
+  // File hosts and Russian resources stay closed to resources too.
+  assert.ok(materialUrlIssue('https://mega.nz/folder/x', 'resource'));
+  assert.ok(materialUrlIssue('https://game.fandom.ru/wiki/x', 'resource'));
+
+  const base = { id: 'material-00000000-0000-4000-8000-000000000001', gameId: 'g', kind: 'resource', type: 'wiki',
+    url: 'https://barbarian.fandom.com/wiki/Main_Page', title: 'Barbarian Wiki', site: 'Fandom', language: 'en', addedAt: '2026-12-09T10:00:00.000Z' };
+  assert.ok(materialSchema.safeParse(base).success);
+  assert.ok(!materialSchema.safeParse({ ...base, type: 'review' }).success, 'тип статті не підходить ресурсу');
+  assert.ok(!materialSchema.safeParse({ ...base, kind: 'article' }).success, 'тип ресурсу не підходить статті');
+  assert.ok(!materialSchema.safeParse({ ...base, official: true }).success, 'ресурс розробника — це посилання гри');
+});
+
 test('схема: прев\'ю лише YouTube, відео YouTube — відео, адреса в канонічному вигляді', () => {
   const base = { id: 'material-00000000-0000-4000-8000-000000000000', gameId: 'g', kind: 'video', type: 'review',
     url: `https://www.youtube.com/watch?v=${video}`, title: 'Огляд', site: 'YouTube', language: 'uk', thumbnail: youTubeThumbnail(video), addedAt: '2026-12-09T10:00:00.000Z' };
@@ -118,7 +139,9 @@ test('панель: підтягнути, зберегти, змінити, ви
   await writeFile(join(root, 'src/data/games.json'), JSON.stringify(games, null, 2) + '\n');
   const fetcher = async url => String(url).includes('oembed') ? Response.json({ title: 'Відеоогляд гри', author_name: 'Канал', author_url: 'https://www.youtube.com/@gamedev' }) : new Response('');
 
-  await assert.rejects(editor.fetchMaterialDraft(form({ gameId: 'game-001', url: 'https://f95zone.to/threads/x' }), fetcher), /не додаються/);
+  await assert.rejects(editor.fetchMaterialDraft(form({ gameId: 'game-001', url: 'https://mega.nz/file/x' }), fetcher), /не додаються/);
+  // A thread on F95 is taken as an unofficial resource (a thread without downloads, checked by the editor).
+  assert.equal((await editor.fetchMaterialDraft(form({ gameId: 'game-001', url: 'https://f95zone.to/threads/x' }), fetcher)).draft.kind, 'resource');
   const { draft, error } = await editor.fetchMaterialDraft(form({ gameId: 'game-001', url: `https://youtu.be/${video}` }), fetcher);
   assert.equal(error, '');
   assert.deepEqual([draft.url, draft.kind, draft.title, draft.site, draft.author, draft.language],
@@ -147,6 +170,19 @@ test('панель: підтягнути, зберегти, змінити, ви
   assert.deepEqual([changed[0].id, changed[0].type, changed[0].note, changed[0].addedAt], [item.id, 'interview', 'Про роботу над грою', item.addedAt]);
   assert.match(await editor.renderMaterialsEditor('token', { editId: item.id }), /Зміна матеріалу[\s\S]*value="interview" selected/);
 
+  // A fan wiki: recognised as a resource, saved without a date; its type must be a resource type.
+  const wiki = await editor.fetchMaterialDraft(form({ gameId: 'game-001', url: 'https://barbarian.fandom.com/wiki/Main_Page' }),
+    async () => new Response('<html><head><meta property="og:title" content="Barbarian Wiki"><meta property="og:site_name" content="Fandom"></head></html>'));
+  assert.deepEqual([wiki.draft.kind, wiki.draft.type, wiki.draft.title, wiki.draft.site], ['resource', 'wiki', 'Barbarian Wiki', 'Fandom']);
+  const wikiFields = { gameId: 'game-001', url: wiki.draft.url, title: 'Barbarian Wiki', kind: 'resource', type: 'wiki', language: 'en', site: 'Fandom' };
+  await assert.rejects(editor.saveMaterial(form({ ...wikiFields, type: 'review' })), /не підходить/);
+  await assert.rejects(editor.saveMaterial(form({ ...wikiFields, official: '1' })), /ресурс розробника/);
+  await editor.saveMaterial(form(wikiFields));
+  assert.ok((await stored()).some(entry => entry.kind === 'resource' && entry.type === 'wiki' && !entry.date));
+  // A thread on F95 is accepted only as a resource.
+  await assert.rejects(editor.saveMaterial(form({ ...wikiFields, url: 'https://f95zone.to/threads/game.1/', kind: 'article', type: 'review' })), /не додаються/);
+  await editor.saveMaterial(form({ ...wikiFields, url: 'https://f95zone.to/threads/fan-art.2/', title: 'Fan art thread', type: 'fanart', site: 'F95zone' }));
+  for (const entry of (await stored()).filter(entry => entry.kind === 'resource')) await editor.saveMaterial(form({ delete: entry.id }));
   assert.equal((await editor.saveMaterial(form({ delete: item.id }))).notice, 'deleted');
   assert.deepEqual(await stored(), []);
 });
@@ -167,4 +203,7 @@ test('сторінка гри: вітрина відео, список стат�
   // The developers' own materials are marked in both the showcase and the list.
   assert.equal(source.match(/item\.official && <span class="official">Від розробника<\/span>/g).length, 2);
   assert.match(await readFile(new URL('../src/pages/games/[slug].astro', import.meta.url), 'utf8'), /<GameNews [^>]*\/>\s*<GameMaterials gameId=\{game\.id\} \/>/);
+  // Unofficial resources sit in the sidebar under the game's own resources, not in the materials block.
+  assert.match(await readFile(new URL('../src/pages/games/[slug].astro', import.meta.url), 'utf8'), /<GameResources slot="after" gameId=\{game\.id\} \/>\s*<\/PageSidebar>/);
+  assert.match(await readFile(new URL('../src/components/GameResources.astro', import.meta.url), 'utf8'), /Неофіційні ресурси/);
 });

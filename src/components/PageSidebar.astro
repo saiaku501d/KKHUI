@@ -37,6 +37,7 @@ const visibleLinks = links.filter(item => item.public !== false);
       <p class="muted">Публічних посилань ще не додано.</p>
     )}
   </section>
+  {Astro.slots.has('after') && <slot name="after" />}
   {Astro.slots.has('extra') && (
     <section class="side-panel">
       <div class="side-box"><slot name="extra" /></div>

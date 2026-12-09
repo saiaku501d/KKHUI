@@ -1,0 +1,38 @@
+---
+import PlatformLabel from './PlatformLabel.astro';
+import { platformFromUrl } from '../lib/platforms';
+import { resourceTypes, resourcesOfGame } from '../lib/game-materials';
+
+/**
+ * Unofficial resources of a game (a fan wiki, a community, a fan-art thread): apart from the developers' own
+ * resources, in the sidebar under them. Added in the local panel «Матеріали про гру» as the kind «Ресурс».
+ */
+interface Props { gameId: string }
+const items = resourcesOfGame(Astro.props.gameId);
+---
+{items.length > 0 && (
+  <section class="side-panel game-resources" aria-labelledby="game-resources-title">
+    <h2 class="side-title" id="game-resources-title">Неофіційні ресурси</h2>
+    <ul>
+      {items.map(item => (
+        <li>
+          <PlatformLabel platform={platformFromUrl(item.url) ?? 'website'} label={item.title} href={item.url} />
+          <span class="meta">{resourceTypes[item.type as keyof typeof resourceTypes]} · {item.site}</span>
+          {item.note && <span class="note">{item.note}</span>}
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<style>
+  .game-resources{min-width:0}
+  ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  li{display:flex;flex-direction:column;gap:3px;min-width:0}
+  li :global(.platform-label){display:flex;align-items:center;gap:8px;box-sizing:border-box;width:100%;padding:6px 9px;border:1px dashed #3a4456;
+    border-radius:7px;background:#161b24;color:#dbe3f1;text-decoration:none;font-size:.86rem;transition:border-color .15s}
+  li :global(.platform-label:hover),li :global(.platform-label:focus-visible){border-color:var(--brand)}
+  li :global(.platform-name){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .meta{font-size:.72rem;color:#9fb0c6;padding-left:2px}
+  .note{font-size:.75rem;color:#b8c4d6;padding-left:2px}
+</style>

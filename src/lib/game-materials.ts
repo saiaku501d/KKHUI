@@ -1,12 +1,12 @@
 // Materials about a game by other people (videos, articles), added in the local panel («Матеріали про гру»).
 import data from '../data/game-materials.json' with { type: 'json' };
-import { materialKinds, materialTypes, materialsSchema } from '../../scripts/game-materials.mjs';
+import { materialKinds, materialTypes, materialsSchema, resourceTypes } from '../../scripts/game-materials.mjs';
 
 export type Material = {
-  id: string; gameId: string; kind: 'video' | 'article'; type: keyof typeof materialTypes; url: string; title: string;
+  id: string; gameId: string; kind: 'video' | 'article' | 'resource'; type: string; url: string; title: string;
   site: string; author?: string; date?: string; language: 'uk' | 'en' | 'other'; note?: string; thumbnail?: string; official?: true; addedAt: string;
 };
-export { materialKinds, materialTypes };
+export { materialKinds, materialTypes, resourceTypes };
 
 const materials = materialsSchema.parse(data) as Material[];
 
@@ -26,4 +26,9 @@ export function siteTone(site: string) {
   let hash = 0;
   for (const char of site.toLowerCase()) hash = (hash * 31 + char.codePointAt(0)!) >>> 0;
   return tones[hash % tones.length];
+}
+
+/** A game's unofficial resources (fan wiki, community, fan-art thread), in the order they were added. */
+export function resourcesOfGame(gameId: string) {
+  return materials.filter(item => item.gameId === gameId && item.kind === 'resource').sort((a, b) => a.addedAt.localeCompare(b.addedAt));
 }

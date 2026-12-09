@@ -34,7 +34,7 @@ const toggleId = `materials-more-${gameId}`;
                 <span class="body">
                   <span class="meta">
                     {item.official && <span class="official">Від розробника</span>}
-                    <span class="type" data-type={item.type}>{materialTypes[item.type]}</span>
+                    <span class="type" data-type={item.type}>{materialTypes[item.type as keyof typeof materialTypes]}</span>
                     {item.date && <time datetime={item.date}>{item.date}</time>}
                     {item.language !== 'other' && <img class="flag" width="16" height="12" src={`/description-flags/${flags[item.language].country}.svg`}
                       alt={flags[item.language].name} title={flags[item.language].name} />}
@@ -60,7 +60,7 @@ const toggleId = `materials-more-${gameId}`;
               <span class="article-body">
                 <span class="meta">
                   {item.official && <span class="official">Від розробника</span>}
-                    <span class="type" data-type={item.type}>{materialTypes[item.type]}</span>
+                    <span class="type" data-type={item.type}>{materialTypes[item.type as keyof typeof materialTypes]}</span>
                   <span class="site">{item.site}</span>
                   {item.date && <time datetime={item.date}>{item.date}</time>}
                   {item.language !== 'other' && <img class="flag" width="16" height="12" src={`/description-flags/${flags[item.language].country}.svg`}
