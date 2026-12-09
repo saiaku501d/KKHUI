@@ -8540,5 +8540,2295 @@
         }
       }
     ]
+  },
+  {
+    "id": "history-db969393-d374-4fc7-9f9c-5dd80bc76d61",
+    "proposalId": "catalog:4cee71a6-f072-4ce9-b6b5-a117d2829013",
+    "subject": {
+      "kind": "game",
+      "id": "game-charming-blood-cf137ae76cfcdd78"
+    },
+    "appliedAt": "2026-12-09T13:46:46.058Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "title",
+        "after": "Чаруюча кров"
+      },
+      {
+        "field": "originalTitle",
+        "after": "Charming Blood"
+      },
+      {
+        "field": "developerIds",
+        "after": [
+          "dev-meowgical-games-ff821124bfd610f5"
+        ]
+      },
+      {
+        "field": "releaseStatus",
+        "after": "not_collected"
+      },
+      {
+        "field": "engine",
+        "after": "Ren'Py"
+      },
+      {
+        "field": "year",
+        "after": null
+      },
+      {
+        "field": "genres",
+        "after": []
+      },
+      {
+        "field": "adultContent",
+        "after": {
+          "level": "erotic"
+        }
+      },
+      {
+        "field": "localization.uk",
+        "after": "available"
+      },
+      {
+        "field": "localization.ru",
+        "after": "available"
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-bfced245-719d-43f1-b4fc-42117ae0d823",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/2055060/Charming_Blood",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "regionalAvailability",
+        "after": []
+      },
+      {
+        "field": "steam",
+        "after": {
+          "appId": "2055060",
+          "listingStatus": "unknown"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-e21f9803-0249-45c0-82f1-98c6a829a156",
+    "proposalId": "catalog:efaf0d94-370f-41f3-851a-fe3809b52f37",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-flying-cafe-for-semianimals-27b067cd4e093c32"
+    },
+    "appliedAt": "2026-12-09T13:54:29.112Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "name",
+        "after": "Flying Cafe for Semianimals"
+      },
+      {
+        "field": "country",
+        "after": "Україна"
+      },
+      {
+        "field": "type",
+        "after": "studio"
+      },
+      {
+        "field": "aliases",
+        "after": []
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-d653ace1-2cfd-47e9-a423-e5e1511d7f19",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/search/?hwtype=0&developer=Flying+Cafe+for+Semianimals",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "avatar",
+        "after": null
+      }
+    ]
+  },
+  {
+    "id": "history-38e9bb6d-820f-46a9-b001-7ddfebd38e8d",
+    "proposalId": "catalog:f413b859-4a17-43ce-b23b-6fea80e6ebac",
+    "subject": {
+      "kind": "game",
+      "id": "game-cradle-c9d5ff1d35711dea"
+    },
+    "appliedAt": "2026-12-09T13:56:41.302Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "title",
+        "after": ""
+      },
+      {
+        "field": "originalTitle",
+        "after": "Cradle"
+      },
+      {
+        "field": "developerIds",
+        "after": [
+          "dev-flying-cafe-for-semianimals-27b067cd4e093c32"
+        ]
+      },
+      {
+        "field": "releaseStatus",
+        "after": "not_collected"
+      },
+      {
+        "field": "engine",
+        "after": null
+      },
+      {
+        "field": "year",
+        "after": null
+      },
+      {
+        "field": "genres",
+        "after": []
+      },
+      {
+        "field": "adultContent",
+        "after": {
+          "level": "erotic",
+          "unconfirmed": true
+        }
+      },
+      {
+        "field": "localization.uk",
+        "after": "available"
+      },
+      {
+        "field": "localization.ru",
+        "after": "available"
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-c15a7141-87cd-4f52-9c46-5cc8e518ac3a",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/361550/Cradle/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "regionalAvailability",
+        "after": []
+      },
+      {
+        "field": "steam",
+        "after": {
+          "appId": "361550",
+          "listingStatus": "unknown"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-3a94e13b-62e5-4e22-945c-04d790e65f93",
+    "proposalId": "catalog:5cfa6bca-3f9c-4fe3-b4bf-1fa02e67de96",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-flying-cafe-for-semianimals-27b067cd4e093c32"
+    },
+    "appliedAt": "2026-12-09T13:58:09.853Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-d653ace1-2cfd-47e9-a423-e5e1511d7f19",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/search/?hwtype=0&developer=Flying+Cafe+for+Semianimals",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-d653ace1-2cfd-47e9-a423-e5e1511d7f19",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/search/?hwtype=0&developer=Flying+Cafe+for+Semianimals",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-957bec98-bf15-4c29-a8f3-da433fc3e788",
+            "platform": "website",
+            "label": "Офіційний сайт",
+            "url": "http://flying-cafe.com/",
+            "roles": [
+              "official"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-3ca5543a-da2d-41ef-9c43-17bea836d5fc",
+    "proposalId": "catalog:e3f5bf6e-c2b5-44b5-ac98-2cc284d30982",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-not-a-cat-studios-aaad811fd1be1130"
+    },
+    "appliedAt": "2026-12-09T17:55:09.642Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "name",
+        "after": "NOT A CAT STUDIOS"
+      },
+      {
+        "field": "country",
+        "after": "Не встановлено"
+      },
+      {
+        "field": "type",
+        "after": "studio"
+      },
+      {
+        "field": "aliases",
+        "after": [
+          {
+            "name": "NotACats",
+            "platform": "steam",
+            "sourceUrl": "https://store.steampowered.com/curator/46151286-NotACats/"
+          }
+        ]
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-e762d7e2-4bb7-4273-ad55-38af3942b3d6",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/curator/46151286-NotACats/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-d8b2ea43-01d7-4e23-97eb-a4f4c56a9bf4",
+            "platform": "website",
+            "label": "Офіційний сайт",
+            "url": "https://www.notacatstudios.com/",
+            "roles": [
+              "official"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "avatar",
+        "after": "https://i.postimg.cc/htSnyNrG/NOT-A-CAT-STUDIOS.png"
+      }
+    ]
+  },
+  {
+    "id": "history-52bb6fd2-3456-4d94-afcc-dd3e5b0d583b",
+    "proposalId": "catalog:74442bb3-2f40-466e-b053-db4d223fa17b",
+    "subject": {
+      "kind": "game",
+      "id": "game-starcult-night-twisted-age-6b138103c4862235"
+    },
+    "appliedAt": "2026-12-09T17:55:47.638Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "title",
+        "after": ""
+      },
+      {
+        "field": "originalTitle",
+        "after": "STARCULT Night Twisted Age"
+      },
+      {
+        "field": "developerIds",
+        "after": [
+          "dev-not-a-cat-studios-aaad811fd1be1130"
+        ]
+      },
+      {
+        "field": "releaseStatus",
+        "after": "not_collected"
+      },
+      {
+        "field": "engine",
+        "after": null
+      },
+      {
+        "field": "year",
+        "after": null
+      },
+      {
+        "field": "genres",
+        "after": []
+      },
+      {
+        "field": "adultContent",
+        "after": {
+          "level": "erotic"
+        }
+      },
+      {
+        "field": "localization.uk",
+        "after": "not_collected"
+      },
+      {
+        "field": "localization.ru",
+        "after": "unavailable"
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-a1525857-3c53-4fa6-9f6d-8b7088191451",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/4517570/STARCULT_Night_Twisted_Age/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "regionalAvailability",
+        "after": []
+      },
+      {
+        "field": "steam",
+        "after": {
+          "appId": "4517570",
+          "listingStatus": "unknown"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-1a06affb-2371-4c83-bdd8-5e341b8146da",
+    "proposalId": "catalog:0025881c-7dbd-448a-ae55-c80621381edf",
+    "subject": {
+      "kind": "game",
+      "id": "game-cradle-c9d5ff1d35711dea"
+    },
+    "appliedAt": "2026-12-09T18:00:07.779Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "catalogDescription",
+        "before": "",
+        "after": "«Cradle» — науково-фантастичний квест з видом від першої особи, орієнтований на дослідження навколишнього світу. В основі сюжету — стосунки головного героя з механічною дівчиною, які опинилися посеред пустки волею загадкових обставин. Завдання гравця — відремонтувати механічне тіло своєї супутниці і разом з нею розкрити таємницю покинутого парку розваг, що неподалік юрти."
+      }
+    ]
+  },
+  {
+    "id": "history-fa75ada6-d850-4e97-8198-3f606fd61bb4",
+    "proposalId": "catalog:3dfaecf7-4702-449c-912c-eb2df74820fd",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-maze-team-cbe840ad29564ba7"
+    },
+    "appliedAt": "2026-12-09T18:19:07.889Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "name",
+        "after": "Maze Team"
+      },
+      {
+        "field": "country",
+        "after": "Не встановлено"
+      },
+      {
+        "field": "type",
+        "after": "studio"
+      },
+      {
+        "field": "aliases",
+        "after": []
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-9bfabd66-c6c8-41ef-9e2e-03d7c7fcc2ad",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/search/?developer=Maze%20Team",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "avatar",
+        "after": null
+      }
+    ]
+  },
+  {
+    "id": "history-dca0a933-5f18-4b9a-8a3a-cb6ddf62b976",
+    "proposalId": "catalog:9ece987b-d2d9-4660-a508-24cdfeda8416",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-tinaynox-ad6e01f63d2c0c37"
+    },
+    "appliedAt": "2026-12-09T18:23:48.510Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "name",
+        "after": "Tinaynox"
+      },
+      {
+        "field": "country",
+        "after": "Україна"
+      },
+      {
+        "field": "type",
+        "after": "person"
+      },
+      {
+        "field": "aliases",
+        "after": [
+          {
+            "name": "Dmytro Nosov",
+            "platform": "youtube",
+            "sourceUrl": "https://www.youtube.com/channel/UCbRFC47udtQTsCVfX35q9UA"
+          }
+        ]
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-72cc720a-b8fe-4eac-aa6b-bacbe87d71fa",
+            "platform": "youtube",
+            "label": "YouTube",
+            "url": "https://www.youtube.com/channel/UCbRFC47udtQTsCVfX35q9UA",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-cee42205-f932-4ae0-87a4-4ec316264c14",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/Tinaynox",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-3dd27091-4bf3-4798-bd5f-4e8d908d1da6",
+            "platform": "itch",
+            "label": "itch.io",
+            "url": "https://tinaynox.itch.io/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-eb32ff0a-950c-452e-b5c2-69a199c33d09",
+            "platform": "website",
+            "label": "Офіційний сайт",
+            "url": "https://tinaynox.com/",
+            "roles": [
+              "official"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-5a3b0734-742d-4973-b6ef-886ed7ecae3d",
+            "platform": "bluesky",
+            "label": "Bluesky",
+            "url": "https://bsky.app/profile/tinaynox.bsky.social",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "avatar",
+        "after": "https://i.postimg.cc/j5GvBBnQ/Tinaynox.png"
+      },
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-72cc720a-b8fe-4eac-aa6b-bacbe87d71fa",
+            "language": "en",
+            "text": "Hello there! My name is Dmytro Nosov aka Tinaynox, and I am a professional game developer from Ukraine. This is my channel dedicated to my indie game dev projects. And also to some other interesting stuff about developing my own game engine.",
+            "observedOn": "2026-12-09"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-864c9cf0-fcb6-45d4-a623-846522c3830d",
+    "proposalId": "catalog:a1e1a96b-19b4-447c-ac5f-7b3928a933df",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-tinaynox-ad6e01f63d2c0c37"
+    },
+    "appliedAt": "2026-12-09T18:28:44.450Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-3dd27091-4bf3-4798-bd5f-4e8d908d1da6",
+            "platform": "itch",
+            "label": "itch.io",
+            "url": "https://tinaynox.itch.io/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-eb32ff0a-950c-452e-b5c2-69a199c33d09",
+            "platform": "website",
+            "label": "Офіційний сайт",
+            "url": "https://tinaynox.com/",
+            "roles": [
+              "official"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-cee42205-f932-4ae0-87a4-4ec316264c14",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/Tinaynox",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-5a3b0734-742d-4973-b6ef-886ed7ecae3d",
+            "platform": "bluesky",
+            "label": "Bluesky",
+            "url": "https://bsky.app/profile/tinaynox.bsky.social",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-72cc720a-b8fe-4eac-aa6b-bacbe87d71fa",
+            "platform": "youtube",
+            "label": "YouTube",
+            "url": "https://www.youtube.com/channel/UCbRFC47udtQTsCVfX35q9UA",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-3dd27091-4bf3-4798-bd5f-4e8d908d1da6",
+            "platform": "itch",
+            "label": "itch.io",
+            "url": "https://tinaynox.itch.io/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-eb32ff0a-950c-452e-b5c2-69a199c33d09",
+            "platform": "website",
+            "label": "Офіційний сайт",
+            "url": "https://tinaynox.com/",
+            "roles": [
+              "official"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-cee42205-f932-4ae0-87a4-4ec316264c14",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/Tinaynox",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-5a3b0734-742d-4973-b6ef-886ed7ecae3d",
+            "platform": "bluesky",
+            "label": "Bluesky",
+            "url": "https://bsky.app/profile/tinaynox.bsky.social",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-72cc720a-b8fe-4eac-aa6b-bacbe87d71fa",
+            "platform": "youtube",
+            "label": "YouTube",
+            "url": "https://www.youtube.com/channel/UCbRFC47udtQTsCVfX35q9UA",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-10516f54-77b5-4208-9843-031d70bbc575",
+            "platform": "reddit",
+            "label": "Reddit (особистий)",
+            "url": "https://www.reddit.com/user/Tinaynox/",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-49f4b855-f7ba-40b5-abb2-19ba0d5b3c34",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/tinaynox",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "sourceDescriptions",
+        "before": [
+          {
+            "linkId": "link-72cc720a-b8fe-4eac-aa6b-bacbe87d71fa",
+            "language": "en",
+            "text": "Hello there! My name is Dmytro Nosov aka Tinaynox, and I am a professional game developer from Ukraine. This is my channel dedicated to my indie game dev projects. And also to some other interesting stuff about developing my own game engine.",
+            "observedOn": "2026-12-09"
+          }
+        ],
+        "after": [
+          {
+            "linkId": "link-3dd27091-4bf3-4798-bd5f-4e8d908d1da6",
+            "language": "en",
+            "text": "Legendary Mad Superior Indie Chief Tech Lead Senior ♥++ Game Developer",
+            "observedOn": "2026-12-09"
+          },
+          {
+            "linkId": "link-eb32ff0a-950c-452e-b5c2-69a199c33d09",
+            "language": "en",
+            "text": "Hello there! My name is Dmytro Nosov aka Tinaynox, and I am a professional game developer from Ukraine. This is my website dedicated to my various hobby projects.",
+            "observedOn": "2026-12-09"
+          },
+          {
+            "linkId": "link-49f4b855-f7ba-40b5-abb2-19ba0d5b3c34",
+            "language": "en",
+            "text": "Hi! My name is Dmytro Nosov aka Tinaynox, and I’m a professional game developer from Ukraine. This Patreon page is dedicated to my indie game development projects. Thank you for being here and for helping bring these projects to life.",
+            "observedOn": "2026-12-09"
+          },
+          {
+            "linkId": "link-cee42205-f932-4ae0-87a4-4ec316264c14",
+            "language": "en",
+            "text": "I create my own small #gameengine - #mazeengine\nAnd the first project on it - #SpacePressure3D\nSecond project - #MeltedKingdoms",
+            "observedOn": "2026-12-09"
+          },
+          {
+            "linkId": "link-72cc720a-b8fe-4eac-aa6b-bacbe87d71fa",
+            "language": "en",
+            "text": "Hello there! My name is Dmytro Nosov aka Tinaynox, and I am a professional game developer from Ukraine. This is my channel dedicated to my indie game dev projects. And also to some other interesting stuff about developing my own game engine.",
+            "observedOn": "2026-12-09"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-404e28c0-37fe-4718-9d08-59e3a24c116f",
+    "proposalId": "catalog:77d4c728-b912-44a9-a073-fe0e22402d75",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-maze-team-cbe840ad29564ba7"
+    },
+    "appliedAt": "2026-12-09T18:28:58.038Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-9bfabd66-c6c8-41ef-9e2e-03d7c7fcc2ad",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/search/?developer=Maze%20Team",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-9bfabd66-c6c8-41ef-9e2e-03d7c7fcc2ad",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/search/?developer=Maze%20Team",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-34d72197-1763-401b-85fa-954d2666f37c",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/FsvGV588XY",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-f2e5261b-aada-4f5a-bf58-3023b4a69032",
+    "proposalId": "catalog:58dbdbe0-0dd9-4103-8217-f40bf1dbe7d8",
+    "subject": {
+      "kind": "game",
+      "id": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d"
+    },
+    "appliedAt": "2026-12-09T18:33:07.552Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "title",
+        "after": "Космічний Тиск 3D: Прелюдія"
+      },
+      {
+        "field": "originalTitle",
+        "after": "Space Pressure 3D: Prelude"
+      },
+      {
+        "field": "developerIds",
+        "after": [
+          "dev-maze-team-cbe840ad29564ba7",
+          "dev-tinaynox-ad6e01f63d2c0c37"
+        ]
+      },
+      {
+        "field": "releaseStatus",
+        "after": "not_collected"
+      },
+      {
+        "field": "engine",
+        "after": null
+      },
+      {
+        "field": "year",
+        "after": null
+      },
+      {
+        "field": "genres",
+        "after": []
+      },
+      {
+        "field": "adultContent",
+        "after": {
+          "level": "explicit"
+        }
+      },
+      {
+        "field": "localization.uk",
+        "after": "available"
+      },
+      {
+        "field": "localization.ru",
+        "after": "available"
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-0aeb2b05-ec9d-45bc-a6fc-b99e3ebee20e",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/1864190/Space_Pressure_3D_Prelude/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-0a6f5ec0-9566-4ebc-893a-e1a5f8d53903",
+            "platform": "itch",
+            "label": "itch.io",
+            "url": "https://tinaynox.itch.io/space-pressure-3d-prelude",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-03069bf9-e767-49dd-be61-ff7b1127fc6a",
+            "platform": "website",
+            "label": "Офіційний сайт",
+            "url": "https://tinaynox.com/ua/projects/space-pressure-3d/",
+            "roles": [
+              "official"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-5cd38b5f-1a36-47e7-bd27-02f0ee9dc29d",
+            "platform": "other",
+            "label": "OnStove",
+            "url": "https://store.onstove.com/ko/games/3363",
+            "roles": [
+              "distribution",
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-41b7e08f-3c88-49d8-aa34-75b53f6bf521",
+            "platform": "website",
+            "label": "Веббілд",
+            "url": "https://tinaynox.com/ua/projects/space-pressure-3d/build/",
+            "roles": [
+              "distribution",
+              "official"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "regionalAvailability",
+        "after": []
+      },
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-03069bf9-e767-49dd-be61-ff7b1127fc6a",
+            "language": "uk",
+            "text": "Space Pressure 3D: Prelude - це класичний \"shoot 'em up\"-шутер з великим арсеналом різної зброї та бонусів. Пориньте в історію двох відважних космічних амазонок, які наважилися кинути виклик безвідповідальній аристократичній системі. Подолайте всі перешкоди, які виникнуть на вашому шляху - полчища космічних сміттярів, армію Генерала Адмірала та дістаньтеся до фінального боса - Космічного Буржуя.",
+            "observedOn": "2026-12-09"
+          },
+          {
+            "linkId": "link-5cd38b5f-1a36-47e7-bd27-02f0ee9dc29d",
+            "language": "other",
+            "text": "스페이스 프레셔 3D: 서막은 다양한 종류의 무기와 보너스가 있는 고전  횡스크롤 슈팅 게임입니다.\n무책임한 귀족 체제에 도전하는 두 용감한 우주 아마존의 이야기에 빠져보세요.\n우주 스케빈저 , 제독 장군의 군대 등 도중에 나타나는 모든 장애물을 극복하고 주요 악당 인 이블 머니백에 도달하세요.",
+            "observedOn": "2026-12-09"
+          }
+        ]
+      },
+      {
+        "field": "steam",
+        "after": {
+          "appId": "1864190",
+          "listingStatus": "unknown"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-aaeddc08-7c20-4050-ac21-2e5725234bcf",
+    "proposalId": "catalog:43e10570-0596-402b-b9fa-7578fac8a076",
+    "subject": {
+      "kind": "game",
+      "id": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d"
+    },
+    "appliedAt": "2026-12-09T19:05:13.758Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "dates.firstKnown",
+        "after": {
+          "date": "2020-09-19",
+          "kind": "development_started",
+          "sourceUrl": "https://tinaynox.com/ua/articles/space-pressure-3d-prelude-facts-and-materials/"
+        }
+      },
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-0aeb2b05-ec9d-45bc-a6fc-b99e3ebee20e",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/1864190/Space_Pressure_3D_Prelude/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-0a6f5ec0-9566-4ebc-893a-e1a5f8d53903",
+            "platform": "itch",
+            "label": "itch.io",
+            "url": "https://tinaynox.itch.io/space-pressure-3d-prelude",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-41b7e08f-3c88-49d8-aa34-75b53f6bf521",
+            "platform": "website",
+            "label": "Веббілд",
+            "url": "https://tinaynox.com/ua/projects/space-pressure-3d/build/",
+            "roles": [
+              "distribution",
+              "official"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-03069bf9-e767-49dd-be61-ff7b1127fc6a",
+            "platform": "website",
+            "label": "Офіційний сайт",
+            "url": "https://tinaynox.com/ua/projects/space-pressure-3d/",
+            "roles": [
+              "official"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-5cd38b5f-1a36-47e7-bd27-02f0ee9dc29d",
+            "platform": "other",
+            "label": "OnStove",
+            "url": "https://store.onstove.com/ko/games/3363",
+            "roles": [
+              "distribution",
+              "other"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-0aeb2b05-ec9d-45bc-a6fc-b99e3ebee20e",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/1864190/Space_Pressure_3D_Prelude/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-0a6f5ec0-9566-4ebc-893a-e1a5f8d53903",
+            "platform": "itch",
+            "label": "itch.io",
+            "url": "https://tinaynox.itch.io/space-pressure-3d-prelude",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-41b7e08f-3c88-49d8-aa34-75b53f6bf521",
+            "platform": "website",
+            "label": "Веббілд",
+            "url": "https://tinaynox.com/ua/projects/space-pressure-3d/build/",
+            "roles": [
+              "distribution",
+              "official"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-03069bf9-e767-49dd-be61-ff7b1127fc6a",
+            "platform": "website",
+            "label": "Офіційний сайт",
+            "url": "https://tinaynox.com/ua/projects/space-pressure-3d/",
+            "roles": [
+              "official"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-5cd38b5f-1a36-47e7-bd27-02f0ee9dc29d",
+            "platform": "other",
+            "label": "OnStove",
+            "url": "https://store.onstove.com/ko/games/3363",
+            "roles": [
+              "distribution",
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-48b248cf-410a-442e-82b5-8e6be33a77d9",
+            "platform": "other",
+            "label": "Google Disk",
+            "url": "https://drive.google.com/file/d/1VDfs4B-JHhaexvB3y2MXZpNzeMrpwbOj/view",
+            "roles": [
+              "distribution",
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-f63551aa-4850-4e38-81a9-50059fb62f02",
+    "proposalId": "catalog:2e099150-6db8-4c26-84f0-f55fc306b969",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-oleksandr-vyshnevskyy-c6dc93c48040f501"
+    },
+    "appliedAt": "2026-12-09T19:24:35.739Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "name",
+        "after": "Олександр Вишневський"
+      },
+      {
+        "field": "country",
+        "after": "Україна"
+      },
+      {
+        "field": "type",
+        "after": "person"
+      },
+      {
+        "field": "aliases",
+        "after": [
+          {
+            "name": "Sasha Vishnevsky",
+            "platform": "artstation",
+            "sourceUrl": "https://www.artstation.com/sashavishnevsky/profile"
+          }
+        ]
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-2eff5b58-c29d-4287-9ff2-191603545f41",
+            "platform": "artstation",
+            "label": "ArtStation",
+            "url": "https://www.artstation.com/sashavishnevsky/followers",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-3842d1e3-4996-4186-85b9-640ef62188be",
+            "platform": "deviantart",
+            "label": "DeviantArt",
+            "url": "https://web.archive.org/web/20151029204133/http://sashavishnevsky.deviantart.com/gallery/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "avatar",
+        "after": null
+      },
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-2eff5b58-c29d-4287-9ff2-191603545f41",
+            "language": "en",
+            "text": "My primary work experience lies in 2D designs for mobile games but now I'm more into making 3D assets",
+            "observedOn": "2026-12-09"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-0554811c-89e0-4be3-a11f-6b8c57e876cd",
+    "proposalId": "catalog:d213e9bb-b726-4d13-a3c7-a66e3b78a757",
+    "subject": {
+      "kind": "game",
+      "id": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d"
+    },
+    "appliedAt": "2026-12-09T19:28:04.894Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "developerIds",
+        "before": [
+          "dev-maze-team-cbe840ad29564ba7",
+          "dev-tinaynox-ad6e01f63d2c0c37"
+        ],
+        "after": [
+          "dev-maze-team-cbe840ad29564ba7"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-ae0e8ec9-35fc-4fda-a2ae-e41be214642f",
+    "proposalId": "catalog:6a4fd29b-aff4-4405-aa25-48b7657c7931",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-maze-team-cbe840ad29564ba7"
+    },
+    "appliedAt": "2026-12-09T20:26:49.500Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-9bfabd66-c6c8-41ef-9e2e-03d7c7fcc2ad",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/search/?developer=Maze%20Team",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-34d72197-1763-401b-85fa-954d2666f37c",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/FsvGV588XY",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-9bfabd66-c6c8-41ef-9e2e-03d7c7fcc2ad",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/search/?developer=Maze%20Team",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-34d72197-1763-401b-85fa-954d2666f37c",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/FsvGV588XY",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-74480f28-9504-4c67-921f-ede81fb199f3",
+            "platform": "vk",
+            "label": "VK",
+            "url": "https://vk.ru/tinaynoxdev",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-ce19f8c9-8934-4779-8d6d-94ead7f5e312",
+    "proposalId": "catalog:adee119e-42ac-4490-8581-3b9aa2242884",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-tinaynox-ad6e01f63d2c0c37"
+    },
+    "appliedAt": "2026-12-09T21:00:44.214Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-3dd27091-4bf3-4798-bd5f-4e8d908d1da6",
+            "platform": "itch",
+            "label": "itch.io",
+            "url": "https://tinaynox.itch.io/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-eb32ff0a-950c-452e-b5c2-69a199c33d09",
+            "platform": "website",
+            "label": "Офіційний сайт",
+            "url": "https://tinaynox.com/",
+            "roles": [
+              "official"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-49f4b855-f7ba-40b5-abb2-19ba0d5b3c34",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/tinaynox",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-10516f54-77b5-4208-9843-031d70bbc575",
+            "platform": "reddit",
+            "label": "Reddit (особистий)",
+            "url": "https://www.reddit.com/user/Tinaynox/",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-cee42205-f932-4ae0-87a4-4ec316264c14",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/Tinaynox",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-5a3b0734-742d-4973-b6ef-886ed7ecae3d",
+            "platform": "bluesky",
+            "label": "Bluesky",
+            "url": "https://bsky.app/profile/tinaynox.bsky.social",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-72cc720a-b8fe-4eac-aa6b-bacbe87d71fa",
+            "platform": "youtube",
+            "label": "YouTube",
+            "url": "https://www.youtube.com/channel/UCbRFC47udtQTsCVfX35q9UA",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-3dd27091-4bf3-4798-bd5f-4e8d908d1da6",
+            "platform": "itch",
+            "label": "itch.io",
+            "url": "https://tinaynox.itch.io/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-eb32ff0a-950c-452e-b5c2-69a199c33d09",
+            "platform": "website",
+            "label": "Офіційний сайт",
+            "url": "https://tinaynox.com/",
+            "roles": [
+              "official"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-49f4b855-f7ba-40b5-abb2-19ba0d5b3c34",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/tinaynox",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-10516f54-77b5-4208-9843-031d70bbc575",
+            "platform": "reddit",
+            "label": "Reddit (особистий)",
+            "url": "https://www.reddit.com/user/Tinaynox/",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-cee42205-f932-4ae0-87a4-4ec316264c14",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/Tinaynox",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-5a3b0734-742d-4973-b6ef-886ed7ecae3d",
+            "platform": "bluesky",
+            "label": "Bluesky",
+            "url": "https://bsky.app/profile/tinaynox.bsky.social",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-72cc720a-b8fe-4eac-aa6b-bacbe87d71fa",
+            "platform": "youtube",
+            "label": "YouTube",
+            "url": "https://www.youtube.com/channel/UCbRFC47udtQTsCVfX35q9UA",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-eac29cd9-74d6-442f-a1c4-e8dad1aaaf5c",
+            "platform": "vk",
+            "label": "VK",
+            "url": "https://vk.ru/tinaynox",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-d9812df6-fded-4179-bf49-1127a683e37a",
+    "proposalId": "catalog:7042f4a4-3cdf-4ed4-a4cc-d74960c617a0",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-oleksandr-vyshnevskyy-c6dc93c48040f501"
+    },
+    "appliedAt": "2026-12-09T21:06:10.721Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "avatar",
+        "before": null,
+        "after": "https://i.postimg.cc/Dyddcxns/Oleksandr-Visnevs'kij.png"
+      }
+    ]
+  },
+  {
+    "id": "history-bd417db8-395a-475a-ae4a-97f96787564f",
+    "proposalId": "catalog:f2ac7236-9abd-4f58-8111-3a23e5a00b53",
+    "subject": {
+      "kind": "game",
+      "id": "game-the-soul-box-fb62739e0db674f8"
+    },
+    "appliedAt": "2026-12-09T21:06:36.090Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "title",
+        "after": ""
+      },
+      {
+        "field": "originalTitle",
+        "after": "The Soul Box"
+      },
+      {
+        "field": "developerIds",
+        "after": [
+          "dev-ikuku-1fdfdd76d3d39c15"
+        ]
+      },
+      {
+        "field": "releaseStatus",
+        "after": "not_collected"
+      },
+      {
+        "field": "engine",
+        "after": null
+      },
+      {
+        "field": "year",
+        "after": null
+      },
+      {
+        "field": "genres",
+        "after": []
+      },
+      {
+        "field": "adultContent",
+        "after": {
+          "level": "erotic"
+        }
+      },
+      {
+        "field": "localization.uk",
+        "after": "unavailable"
+      },
+      {
+        "field": "localization.ru",
+        "after": "unavailable"
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-1e9f99ac-1804-4aa4-a6dc-6c335daa2f47",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/1854910/The_Soul_Box/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "regionalAvailability",
+        "after": []
+      },
+      {
+        "field": "steam",
+        "after": {
+          "appId": "1854910",
+          "listingStatus": "unknown"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-cf003b1b-3c32-42c2-9d72-bebefcfcff81",
+    "proposalId": "catalog:547d4d9c-fef0-47f3-8217-b593c27bc644",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-tinaynox-ad6e01f63d2c0c37"
+    },
+    "appliedAt": "2026-12-09T21:08:16.222Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-3dd27091-4bf3-4798-bd5f-4e8d908d1da6",
+            "platform": "itch",
+            "label": "itch.io",
+            "url": "https://tinaynox.itch.io/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-eb32ff0a-950c-452e-b5c2-69a199c33d09",
+            "platform": "website",
+            "label": "Офіційний сайт",
+            "url": "https://tinaynox.com/",
+            "roles": [
+              "official"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-49f4b855-f7ba-40b5-abb2-19ba0d5b3c34",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/tinaynox",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-10516f54-77b5-4208-9843-031d70bbc575",
+            "platform": "reddit",
+            "label": "Reddit (особистий)",
+            "url": "https://www.reddit.com/user/Tinaynox/",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-cee42205-f932-4ae0-87a4-4ec316264c14",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/Tinaynox",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-5a3b0734-742d-4973-b6ef-886ed7ecae3d",
+            "platform": "bluesky",
+            "label": "Bluesky",
+            "url": "https://bsky.app/profile/tinaynox.bsky.social",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-72cc720a-b8fe-4eac-aa6b-bacbe87d71fa",
+            "platform": "youtube",
+            "label": "YouTube",
+            "url": "https://www.youtube.com/channel/UCbRFC47udtQTsCVfX35q9UA",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-eac29cd9-74d6-442f-a1c4-e8dad1aaaf5c",
+            "platform": "vk",
+            "label": "VK",
+            "url": "https://vk.ru/tinaynox",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-3dd27091-4bf3-4798-bd5f-4e8d908d1da6",
+            "platform": "itch",
+            "label": "itch.io",
+            "url": "https://tinaynox.itch.io/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-eb32ff0a-950c-452e-b5c2-69a199c33d09",
+            "platform": "website",
+            "label": "Офіційний сайт",
+            "url": "https://tinaynox.com/",
+            "roles": [
+              "official"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-49f4b855-f7ba-40b5-abb2-19ba0d5b3c34",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/tinaynox",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-10516f54-77b5-4208-9843-031d70bbc575",
+            "platform": "reddit",
+            "label": "Reddit (особистий)",
+            "url": "https://www.reddit.com/user/Tinaynox/",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-cee42205-f932-4ae0-87a4-4ec316264c14",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/Tinaynox",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-5a3b0734-742d-4973-b6ef-886ed7ecae3d",
+            "platform": "bluesky",
+            "label": "Bluesky",
+            "url": "https://bsky.app/profile/tinaynox.bsky.social",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-72cc720a-b8fe-4eac-aa6b-bacbe87d71fa",
+            "platform": "youtube",
+            "label": "YouTube",
+            "url": "https://www.youtube.com/channel/UCbRFC47udtQTsCVfX35q9UA",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-eac29cd9-74d6-442f-a1c4-e8dad1aaaf5c",
+            "platform": "vk",
+            "label": "VK",
+            "url": "https://vk.ru/tinaynox",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-cd8cda07-8da1-4c33-8915-45a87c4c4564",
+            "platform": "discord",
+            "label": "Discord (особистий)",
+            "url": "https://discord.com/users/326678052048470017",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-b2066227-dfd1-4b10-9a3e-d3416ac5f7c5",
+    "proposalId": "catalog:c71e413b-4585-412d-87d1-4c35904e6fce",
+    "subject": {
+      "kind": "game",
+      "id": "game-shadow-of-the-moonlight-c63d836e462cdf8b"
+    },
+    "appliedAt": "2026-12-09T21:11:28.066Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "title",
+        "after": ""
+      },
+      {
+        "field": "originalTitle",
+        "after": "Shadow of the Moonlight"
+      },
+      {
+        "field": "developerIds",
+        "after": []
+      },
+      {
+        "field": "releaseStatus",
+        "after": "not_collected"
+      },
+      {
+        "field": "engine",
+        "after": null
+      },
+      {
+        "field": "year",
+        "after": null
+      },
+      {
+        "field": "genres",
+        "after": []
+      },
+      {
+        "field": "adultContent",
+        "after": {
+          "level": "erotic",
+          "unconfirmed": true
+        }
+      },
+      {
+        "field": "localization.uk",
+        "after": "available"
+      },
+      {
+        "field": "localization.ru",
+        "after": "unavailable"
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-fb1a5f64-20d8-4199-8c9a-b5f9d7acf8de",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/3967330/Shadow_of_the_Moonlight/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "regionalAvailability",
+        "after": []
+      },
+      {
+        "field": "steam",
+        "after": {
+          "appId": "3967330",
+          "listingStatus": "unknown"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-123d3410-077a-49b4-9b6a-8d0280fc130a",
+    "proposalId": "catalog:3edca6ae-b240-4462-8776-ef4df352395b",
+    "subject": {
+      "kind": "game",
+      "id": "game-conflux-prologue-3bca40aa2f64d449"
+    },
+    "appliedAt": "2026-12-09T21:14:01.512Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "title",
+        "after": ""
+      },
+      {
+        "field": "originalTitle",
+        "after": "Conflux: Prologue"
+      },
+      {
+        "field": "developerIds",
+        "after": []
+      },
+      {
+        "field": "releaseStatus",
+        "after": "not_collected"
+      },
+      {
+        "field": "engine",
+        "after": null
+      },
+      {
+        "field": "year",
+        "after": null
+      },
+      {
+        "field": "genres",
+        "after": []
+      },
+      {
+        "field": "adultContent",
+        "after": {
+          "level": "erotic"
+        }
+      },
+      {
+        "field": "localization.uk",
+        "after": "available"
+      },
+      {
+        "field": "localization.ru",
+        "after": "unavailable"
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-d0d570ab-deb0-4b60-846f-3406f0debf71",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/2849430/Conflux_Prologue/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "regionalAvailability",
+        "after": []
+      },
+      {
+        "field": "steam",
+        "after": {
+          "appId": "2849430",
+          "listingStatus": "unknown"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-333da1db-0d95-4d05-a9a7-3d90b7271f5a",
+    "proposalId": "catalog:1ec47dc1-7275-4631-9be2-2c158ee7f9a0",
+    "subject": {
+      "kind": "game",
+      "id": "game-conflux-09b42390568dbb98"
+    },
+    "appliedAt": "2026-12-09T21:15:01.263Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "title",
+        "after": ""
+      },
+      {
+        "field": "originalTitle",
+        "after": "Conflux"
+      },
+      {
+        "field": "developerIds",
+        "after": []
+      },
+      {
+        "field": "releaseStatus",
+        "after": "not_collected"
+      },
+      {
+        "field": "engine",
+        "after": null
+      },
+      {
+        "field": "year",
+        "after": null
+      },
+      {
+        "field": "genres",
+        "after": []
+      },
+      {
+        "field": "adultContent",
+        "after": {
+          "level": "erotic",
+          "unconfirmed": true
+        }
+      },
+      {
+        "field": "localization.uk",
+        "after": "available"
+      },
+      {
+        "field": "localization.ru",
+        "after": "unavailable"
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-f83e1ae9-7af1-46d2-8d49-9f0224fa7441",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/2179610/Conflux/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "regionalAvailability",
+        "after": []
+      },
+      {
+        "field": "steam",
+        "after": {
+          "appId": "2179610",
+          "listingStatus": "unknown"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-64d7a301-e793-4032-b5b7-592cd8d5660e",
+    "proposalId": "catalog:11c780c5-d08a-4853-8b85-c9a1939ce30b",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-tinaynox-ad6e01f63d2c0c37"
+    },
+    "appliedAt": "2026-12-09T21:17:41.811Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-3dd27091-4bf3-4798-bd5f-4e8d908d1da6",
+            "platform": "itch",
+            "label": "itch.io",
+            "url": "https://tinaynox.itch.io/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-eb32ff0a-950c-452e-b5c2-69a199c33d09",
+            "platform": "website",
+            "label": "Офіційний сайт",
+            "url": "https://tinaynox.com/",
+            "roles": [
+              "official"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-49f4b855-f7ba-40b5-abb2-19ba0d5b3c34",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/tinaynox",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-cd8cda07-8da1-4c33-8915-45a87c4c4564",
+            "platform": "discord",
+            "label": "Discord (особистий)",
+            "url": "https://discord.com/users/326678052048470017",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-10516f54-77b5-4208-9843-031d70bbc575",
+            "platform": "reddit",
+            "label": "Reddit (особистий)",
+            "url": "https://www.reddit.com/user/Tinaynox/",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-cee42205-f932-4ae0-87a4-4ec316264c14",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/Tinaynox",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-5a3b0734-742d-4973-b6ef-886ed7ecae3d",
+            "platform": "bluesky",
+            "label": "Bluesky",
+            "url": "https://bsky.app/profile/tinaynox.bsky.social",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-72cc720a-b8fe-4eac-aa6b-bacbe87d71fa",
+            "platform": "youtube",
+            "label": "YouTube",
+            "url": "https://www.youtube.com/channel/UCbRFC47udtQTsCVfX35q9UA",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-eac29cd9-74d6-442f-a1c4-e8dad1aaaf5c",
+            "platform": "vk",
+            "label": "VK",
+            "url": "https://vk.ru/tinaynox",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-3dd27091-4bf3-4798-bd5f-4e8d908d1da6",
+            "platform": "itch",
+            "label": "itch.io",
+            "url": "https://tinaynox.itch.io/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-eb32ff0a-950c-452e-b5c2-69a199c33d09",
+            "platform": "website",
+            "label": "Офіційний сайт",
+            "url": "https://tinaynox.com/",
+            "roles": [
+              "official"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-49f4b855-f7ba-40b5-abb2-19ba0d5b3c34",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/tinaynox",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-cd8cda07-8da1-4c33-8915-45a87c4c4564",
+            "platform": "discord",
+            "label": "Discord (особистий)",
+            "url": "https://discord.com/users/326678052048470017",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-10516f54-77b5-4208-9843-031d70bbc575",
+            "platform": "reddit",
+            "label": "Reddit (особистий)",
+            "url": "https://www.reddit.com/user/Tinaynox/",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-cee42205-f932-4ae0-87a4-4ec316264c14",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/Tinaynox",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-5a3b0734-742d-4973-b6ef-886ed7ecae3d",
+            "platform": "bluesky",
+            "label": "Bluesky",
+            "url": "https://bsky.app/profile/tinaynox.bsky.social",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-72cc720a-b8fe-4eac-aa6b-bacbe87d71fa",
+            "platform": "youtube",
+            "label": "YouTube",
+            "url": "https://www.youtube.com/channel/UCbRFC47udtQTsCVfX35q9UA",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-eac29cd9-74d6-442f-a1c4-e8dad1aaaf5c",
+            "platform": "vk",
+            "label": "VK",
+            "url": "https://vk.ru/tinaynox",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-84addf7f-6f46-4b55-af84-f826217e5e3e",
+            "platform": "artstation",
+            "label": "ArtStation",
+            "url": "https://www.artstation.com/tinaynox",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-22cbe38d-0c4e-4c86-8b21-58b4896b48ce",
+    "proposalId": "catalog:c80dc0c6-5030-471c-83e2-add389f1b1a3",
+    "subject": {
+      "kind": "game",
+      "id": "game-rose-in-the-mist-c718886029ffdcf1"
+    },
+    "appliedAt": "2026-12-09T21:22:45.521Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "title",
+        "after": "Троянда в Тумані"
+      },
+      {
+        "field": "originalTitle",
+        "after": "Rose in the Mist"
+      },
+      {
+        "field": "developerIds",
+        "after": []
+      },
+      {
+        "field": "releaseStatus",
+        "after": "not_collected"
+      },
+      {
+        "field": "engine",
+        "after": "Ren'Py"
+      },
+      {
+        "field": "year",
+        "after": null
+      },
+      {
+        "field": "genres",
+        "after": []
+      },
+      {
+        "field": "adultContent",
+        "after": {
+          "level": "explicit"
+        }
+      },
+      {
+        "field": "localization.uk",
+        "after": "available"
+      },
+      {
+        "field": "localization.ru",
+        "after": "unavailable"
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-6e6d1017-d587-4c2e-a26e-62a60ca47918",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/3395180/Rose_in_the_Mist/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "regionalAvailability",
+        "after": []
+      },
+      {
+        "field": "steam",
+        "after": {
+          "appId": "3395180",
+          "listingStatus": "unknown"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-bbecba52-0647-4056-a08d-57bec055dee9",
+    "proposalId": "catalog:b86da9ba-c657-4e92-ba2d-d44080a5ab04",
+    "subject": {
+      "kind": "game",
+      "id": "game-rose-in-the-mist-c718886029ffdcf1"
+    },
+    "appliedAt": "2026-12-09T21:23:07.693Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "adultContent",
+        "before": {
+          "level": "explicit"
+        },
+        "after": {
+          "level": "erotic",
+          "unconfirmed": true
+        }
+      }
+    ]
   }
 ]

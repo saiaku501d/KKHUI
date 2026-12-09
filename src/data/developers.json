@@ -1843,5 +1843,318 @@
     "avatar": "https://i.postimg.cc/wMkqZdGL/Kitsune-Yin.png",
     "createdAt": "2026-12-08",
     "updatedAt": "2026-12-08"
+  },
+  {
+    "id": "dev-flying-cafe-for-semianimals-27b067cd4e093c32",
+    "slug": "flying-cafe-for-semianimals",
+    "name": "Flying Cafe for Semianimals",
+    "country": "Україна",
+    "type": "studio",
+    "aliases": [],
+    "links": [
+      {
+        "id": "link-d653ace1-2cfd-47e9-a423-e5e1511d7f19",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/search/?hwtype=0&developer=Flying+Cafe+for+Semianimals",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-957bec98-bf15-4c29-a8f3-da433fc3e788",
+        "platform": "website",
+        "label": "Офіційний сайт",
+        "url": "http://flying-cafe.com/",
+        "roles": [
+          "official"
+        ],
+        "public": true
+      }
+    ],
+    "avatar": null,
+    "createdAt": "2026-12-09",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "dev-not-a-cat-studios-aaad811fd1be1130",
+    "slug": "not-a-cat-studios",
+    "name": "NOT A CAT STUDIOS",
+    "country": "Не встановлено",
+    "type": "studio",
+    "aliases": [
+      {
+        "name": "NotACats",
+        "platform": "steam",
+        "sourceUrl": "https://store.steampowered.com/curator/46151286-NotACats/"
+      }
+    ],
+    "links": [
+      {
+        "id": "link-e762d7e2-4bb7-4273-ad55-38af3942b3d6",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/curator/46151286-NotACats/",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-d8b2ea43-01d7-4e23-97eb-a4f4c56a9bf4",
+        "platform": "website",
+        "label": "Офіційний сайт",
+        "url": "https://www.notacatstudios.com/",
+        "roles": [
+          "official"
+        ],
+        "public": true
+      }
+    ],
+    "avatar": "https://i.postimg.cc/htSnyNrG/NOT-A-CAT-STUDIOS.png",
+    "createdAt": "2026-12-09",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "dev-maze-team-cbe840ad29564ba7",
+    "slug": "maze-team",
+    "name": "Maze Team",
+    "country": "Не встановлено",
+    "type": "studio",
+    "aliases": [],
+    "links": [
+      {
+        "id": "link-9bfabd66-c6c8-41ef-9e2e-03d7c7fcc2ad",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/search/?developer=Maze%20Team",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-34d72197-1763-401b-85fa-954d2666f37c",
+        "platform": "discord",
+        "label": "Discord",
+        "url": "https://discord.com/invite/FsvGV588XY",
+        "roles": [
+          "community"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-74480f28-9504-4c67-921f-ede81fb199f3",
+        "platform": "vk",
+        "label": "VK",
+        "url": "https://vk.ru/tinaynoxdev",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      }
+    ],
+    "avatar": null,
+    "createdAt": "2026-12-09",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "dev-tinaynox-ad6e01f63d2c0c37",
+    "slug": "tinaynox",
+    "name": "Tinaynox",
+    "country": "Україна",
+    "type": "person",
+    "aliases": [
+      {
+        "name": "Dmytro Nosov",
+        "platform": "youtube",
+        "sourceUrl": "https://www.youtube.com/channel/UCbRFC47udtQTsCVfX35q9UA"
+      }
+    ],
+    "links": [
+      {
+        "id": "link-3dd27091-4bf3-4798-bd5f-4e8d908d1da6",
+        "platform": "itch",
+        "label": "itch.io",
+        "url": "https://tinaynox.itch.io/",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-eb32ff0a-950c-452e-b5c2-69a199c33d09",
+        "platform": "website",
+        "label": "Офіційний сайт",
+        "url": "https://tinaynox.com/",
+        "roles": [
+          "official"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-49f4b855-f7ba-40b5-abb2-19ba0d5b3c34",
+        "platform": "patreon",
+        "label": "Patreon",
+        "url": "https://www.patreon.com/cw/tinaynox",
+        "roles": [
+          "support"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-cd8cda07-8da1-4c33-8915-45a87c4c4564",
+        "platform": "discord",
+        "label": "Discord (особистий)",
+        "url": "https://discord.com/users/326678052048470017",
+        "roles": [
+          "community"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-10516f54-77b5-4208-9843-031d70bbc575",
+        "platform": "reddit",
+        "label": "Reddit (особистий)",
+        "url": "https://www.reddit.com/user/Tinaynox/",
+        "roles": [
+          "community"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-cee42205-f932-4ae0-87a4-4ec316264c14",
+        "platform": "twitter",
+        "label": "Twitter",
+        "url": "https://x.com/Tinaynox",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-5a3b0734-742d-4973-b6ef-886ed7ecae3d",
+        "platform": "bluesky",
+        "label": "Bluesky",
+        "url": "https://bsky.app/profile/tinaynox.bsky.social",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-72cc720a-b8fe-4eac-aa6b-bacbe87d71fa",
+        "platform": "youtube",
+        "label": "YouTube",
+        "url": "https://www.youtube.com/channel/UCbRFC47udtQTsCVfX35q9UA",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-84addf7f-6f46-4b55-af84-f826217e5e3e",
+        "platform": "artstation",
+        "label": "ArtStation",
+        "url": "https://www.artstation.com/tinaynox",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-eac29cd9-74d6-442f-a1c4-e8dad1aaaf5c",
+        "platform": "vk",
+        "label": "VK",
+        "url": "https://vk.ru/tinaynox",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      }
+    ],
+    "avatar": "https://i.postimg.cc/j5GvBBnQ/Tinaynox.png",
+    "createdAt": "2026-12-09",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-3dd27091-4bf3-4798-bd5f-4e8d908d1da6",
+        "language": "en",
+        "text": "Legendary Mad Superior Indie Chief Tech Lead Senior ♥++ Game Developer",
+        "observedOn": "2026-12-09"
+      },
+      {
+        "linkId": "link-eb32ff0a-950c-452e-b5c2-69a199c33d09",
+        "language": "en",
+        "text": "Hello there! My name is Dmytro Nosov aka Tinaynox, and I am a professional game developer from Ukraine. This is my website dedicated to my various hobby projects.",
+        "observedOn": "2026-12-09"
+      },
+      {
+        "linkId": "link-49f4b855-f7ba-40b5-abb2-19ba0d5b3c34",
+        "language": "en",
+        "text": "Hi! My name is Dmytro Nosov aka Tinaynox, and I’m a professional game developer from Ukraine. This Patreon page is dedicated to my indie game development projects. Thank you for being here and for helping bring these projects to life.",
+        "observedOn": "2026-12-09"
+      },
+      {
+        "linkId": "link-cee42205-f932-4ae0-87a4-4ec316264c14",
+        "language": "en",
+        "text": "I create my own small #gameengine - #mazeengine\nAnd the first project on it - #SpacePressure3D\nSecond project - #MeltedKingdoms",
+        "observedOn": "2026-12-09"
+      },
+      {
+        "linkId": "link-72cc720a-b8fe-4eac-aa6b-bacbe87d71fa",
+        "language": "en",
+        "text": "Hello there! My name is Dmytro Nosov aka Tinaynox, and I am a professional game developer from Ukraine. This is my channel dedicated to my indie game dev projects. And also to some other interesting stuff about developing my own game engine.",
+        "observedOn": "2026-12-09"
+      }
+    ],
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "dev-oleksandr-vyshnevskyy-c6dc93c48040f501",
+    "slug": "oleksandr-vyshnevskyy",
+    "name": "Олександр Вишневський",
+    "country": "Україна",
+    "type": "person",
+    "aliases": [
+      {
+        "name": "Sasha Vishnevsky",
+        "platform": "artstation",
+        "sourceUrl": "https://www.artstation.com/sashavishnevsky/profile"
+      }
+    ],
+    "links": [
+      {
+        "id": "link-3842d1e3-4996-4186-85b9-640ef62188be",
+        "platform": "deviantart",
+        "label": "DeviantArt",
+        "url": "https://web.archive.org/web/20151029204133/http://sashavishnevsky.deviantart.com/gallery/",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-2eff5b58-c29d-4287-9ff2-191603545f41",
+        "platform": "artstation",
+        "label": "ArtStation",
+        "url": "https://www.artstation.com/sashavishnevsky/followers",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      }
+    ],
+    "avatar": "https://i.postimg.cc/Dyddcxns/Oleksandr-Visnevs'kij.png",
+    "createdAt": "2026-12-09",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-2eff5b58-c29d-4287-9ff2-191603545f41",
+        "language": "en",
+        "text": "My primary work experience lies in 2D designs for mobile games but now I'm more into making 3D assets",
+        "observedOn": "2026-12-09"
+      }
+    ],
+    "updatedAt": "2026-12-09"
   }
 ]

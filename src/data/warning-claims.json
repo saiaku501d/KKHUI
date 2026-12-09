@@ -704,5 +704,126 @@
       "at": "2026-12-07T19:02:20.602Z",
       "note": ""
     }
+  },
+  {
+    "id": "d68bbaaf-79f5-4e54-ac17-a467c48ffd6d",
+    "kind": "developer",
+    "subjectId": "dev-maze-team-cbe840ad29564ba7",
+    "reason": "ru_social_language",
+    "assessment": "warning",
+    "description": "Ведення соцмереж (VK) російською",
+    "sourceUrl": "https://vk.ru/tinaynoxdev",
+    "observedOn": "2026-12-09",
+    "origin": "manual",
+    "status": "confirmed",
+    "review": {
+      "by": "editor",
+      "at": "2026-12-09T20:57:47.460Z",
+      "note": ""
+    }
+  },
+  {
+    "id": "89d41383-4b65-4a05-895b-457d7efaa031",
+    "kind": "developer",
+    "subjectId": "dev-maze-team-cbe840ad29564ba7",
+    "reason": "ru_social_platform",
+    "assessment": "warning",
+    "description": "Активне ведення VK",
+    "sourceUrl": "https://vk.ru/tinaynoxdev",
+    "observedOn": "2026-12-09",
+    "origin": "manual",
+    "status": "confirmed",
+    "review": {
+      "by": "editor",
+      "at": "2026-12-09T20:58:14.188Z",
+      "note": ""
+    }
+  },
+  {
+    "id": "88c6003d-e8a2-4a78-a458-1bd6ff8e6516",
+    "kind": "developer",
+    "subjectId": "dev-oleksandr-vyshnevskyy-c6dc93c48040f501",
+    "reason": "standard-6339669f-0bca-4b3d-aea4-c30dc10bdff8",
+    "assessment": "positive",
+    "description": "Зазначено в соцмережах",
+    "sourceUrl": "https://www.artstation.com/sashavishnevsky",
+    "observedOn": "2026-12-09",
+    "origin": "manual",
+    "status": "confirmed",
+    "review": {
+      "by": "editor",
+      "at": "2026-12-09T21:06:25.262Z",
+      "note": ""
+    }
+  },
+  {
+    "id": "d3b3920a-ba50-4d85-b1c7-7879e22eaf63",
+    "kind": "developer",
+    "subjectId": "dev-tinaynox-ad6e01f63d2c0c37",
+    "reason": "standard-6339669f-0bca-4b3d-aea4-c30dc10bdff8",
+    "assessment": "positive",
+    "description": "Зазначено в соцмережах",
+    "sourceUrl": "https://www.patreon.com/cw/tinaynox",
+    "observedOn": "2026-12-09",
+    "origin": "manual",
+    "status": "confirmed",
+    "review": {
+      "by": "editor",
+      "at": "2026-12-09T21:00:01.541Z",
+      "note": ""
+    }
+  },
+  {
+    "id": "073b75e8-c0ff-431d-871a-e362aa7c6917",
+    "kind": "developer",
+    "subjectId": "dev-tinaynox-ad6e01f63d2c0c37",
+    "reason": "ru_social_language",
+    "assessment": "warning",
+    "description": "Ведення соцмереж (VK) російською",
+    "sourceUrl": "https://vk.ru/wall-199906538_531",
+    "observedOn": "2026-12-09",
+    "origin": "manual",
+    "status": "confirmed",
+    "review": {
+      "by": "editor",
+      "at": "2026-12-09T21:01:27.403Z",
+      "note": ""
+    }
+  },
+  {
+    "id": "a4ae32a2-62e2-440b-bcbb-a5bd2ff15171",
+    "kind": "developer",
+    "subjectId": "dev-tinaynox-ad6e01f63d2c0c37",
+    "reason": "ru_social_platform",
+    "assessment": "warning",
+    "description": "Активне ведення VK",
+    "sourceUrl": "https://vk.ru/wall-199906538_531",
+    "observedOn": "2026-12-09",
+    "origin": "manual",
+    "status": "confirmed",
+    "review": {
+      "by": "editor",
+      "at": "2026-12-09T21:01:56.407Z",
+      "note": ""
+    }
+  },
+  {
+    "id": "ffda089b-4da2-4ecb-bc8b-9bfc5d7a7863",
+    "kind": "developer",
+    "subjectId": "dev-maze-team-cbe840ad29564ba7",
+    "reason": "other",
+    "assessment": "warning",
+    "points": 1,
+    "summary": "Співпраця з росіянами після 24.02.2022",
+    "description": "Значна частина команди розробки - фрілансери з росії",
+    "sourceUrl": "https://tinaynox.com/ua/articles/space-pressure-3d-prelude-facts-and-materials/",
+    "observedOn": "2026-12-09",
+    "origin": "manual",
+    "status": "confirmed",
+    "review": {
+      "by": "editor",
+      "at": "2026-12-09T21:04:33.348Z",
+      "note": ""
+    }
   }
 ]

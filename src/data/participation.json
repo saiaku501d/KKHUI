@@ -172,6 +172,26 @@
       "note": "Анімації модуля боїв",
       "former": true,
       "sourceUrl": "https://www.patreon.com/cw/SteamUP"
+    },
+    {
+      "id": "mbr-54e6220c-16dc-496b-ab16-b1a3f78daf74",
+      "personId": "dev-tinaynox-ad6e01f63d2c0c37",
+      "organizationId": "dev-maze-team-cbe840ad29564ba7",
+      "roles": [
+        "Не встановлено"
+      ],
+      "sourceUrl": null
+    },
+    {
+      "id": "mbr-7fb5d60a-bdba-4f12-b78e-952c177e3652",
+      "personId": "dev-oleksandr-vyshnevskyy-c6dc93c48040f501",
+      "organizationId": "dev-maze-team-cbe840ad29564ba7",
+      "roles": [
+        "level_design",
+        "backgrounds"
+      ],
+      "former": true,
+      "sourceUrl": "https://tinaynox.com/ua/articles/space-pressure-3d-prelude-facts-and-materials/"
     }
   ],
   "credits": [
@@ -227,6 +247,183 @@
         "animation3d"
       ],
       "sourceUrl": "https://www.patreon.com/cw/SteamUP"
+    },
+    {
+      "id": "credit-0a40ef6a-2c20-4dae-9bb6-57be3e8c4131",
+      "gameId": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d",
+      "personId": "dev-oleksandr-vyshnevskyy-c6dc93c48040f501",
+      "organizationId": "dev-maze-team-cbe840ad29564ba7",
+      "roles": [
+        "level_design",
+        "backgrounds"
+      ],
+      "former": true,
+      "sourceUrl": "https://tinaynox.com/ua/articles/space-pressure-3d-prelude-facts-and-materials/"
+    },
+    {
+      "id": "credit-d530b258-4882-456e-b7ff-1a2d1426a790",
+      "gameId": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d",
+      "personId": "dev-tinaynox-ad6e01f63d2c0c37",
+      "organizationId": "dev-maze-team-cbe840ad29564ba7",
+      "roles": [
+        "project_management"
+      ],
+      "sourceUrl": null
+    },
+    {
+      "id": "credit-09a6587e-6f24-42e8-a53f-d7bdeb6c723e",
+      "gameId": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d",
+      "person": {
+        "name": "Neon Droid",
+        "country": "Угорщина",
+        "url": "https://neondroid.bandcamp.com/music"
+      },
+      "organizationId": null,
+      "roles": [
+        "music"
+      ],
+      "former": true,
+      "sourceUrl": "https://tinaynox.com/ua/articles/space-pressure-3d-prelude-facts-and-materials/"
+    },
+    {
+      "id": "credit-840f32d2-15c5-4da5-884e-4e6f32069ade",
+      "gameId": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d",
+      "person": {
+        "name": "Ars Krisan",
+        "country": "росія",
+        "url": "https://steamcommunity.com/id/arskrisan"
+      },
+      "organizationId": null,
+      "roles": [
+        "Лор"
+      ],
+      "note": "Детальна біографія босів на вікі",
+      "former": true,
+      "sourceUrl": "https://tinaynox.com/ua/articles/space-pressure-3d-prelude-facts-and-materials/"
+    },
+    {
+      "id": "credit-8999a2d3-523f-4532-8dcb-d4f0c3c41381",
+      "gameId": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d",
+      "person": {
+        "name": "Анна Кулікова",
+        "country": "росія",
+        "url": "https://www.artstation.com/artwork/EayVKN"
+      },
+      "organizationId": null,
+      "roles": [
+        "ui_art"
+      ],
+      "former": true,
+      "sourceUrl": "https://tinaynox.com/ua/articles/space-pressure-3d-prelude-facts-and-materials/"
+    },
+    {
+      "id": "credit-aa874da2-6a23-4e2b-b712-eb2d4e0b2ae1",
+      "gameId": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d",
+      "person": {
+        "name": "Ілля Миронов",
+        "country": null,
+        "url": null
+      },
+      "organizationId": null,
+      "roles": [
+        "art3d"
+      ],
+      "former": true,
+      "sourceUrl": "https://tinaynox.com/ua/articles/space-pressure-3d-prelude-facts-and-materials/"
+    },
+    {
+      "id": "credit-5e2ebee9-145a-4829-8b30-adf9e19da538",
+      "gameId": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d",
+      "person": {
+        "name": "Антон Саводєров",
+        "country": "росія",
+        "url": "https://savvader.artstation.com/"
+      },
+      "organizationId": null,
+      "roles": [
+        "art3d"
+      ],
+      "former": true,
+      "sourceUrl": "https://tinaynox.com/ua/articles/space-pressure-3d-prelude-facts-and-materials/"
+    },
+    {
+      "id": "credit-3d1d325b-609e-4e57-992f-94811bf28202",
+      "gameId": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d",
+      "person": {
+        "name": "Ліза Масленкова",
+        "country": "білоросія",
+        "url": "https://www.artstation.com/sirisa"
+      },
+      "organizationId": null,
+      "roles": [
+        "art"
+      ],
+      "note": "Іконки досягнень",
+      "former": true,
+      "sourceUrl": "https://tinaynox.com/ua/articles/space-pressure-3d-prelude-facts-and-materials/"
+    },
+    {
+      "id": "credit-4d5e3a48-5faa-4a1e-88f8-4466fb119e2d",
+      "gameId": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d",
+      "person": {
+        "name": "Євґеній Хє",
+        "country": "росія",
+        "url": "https://www.artstation.com/evgenykhe"
+      },
+      "organizationId": null,
+      "roles": [
+        "backgrounds"
+      ],
+      "note": "Фон 3-го рівня",
+      "former": true,
+      "sourceUrl": "https://tinaynox.com/ua/articles/space-pressure-3d-prelude-facts-and-materials/"
+    },
+    {
+      "id": "credit-f20af312-cc9b-49ed-a5f0-5b2378208789",
+      "gameId": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d",
+      "person": {
+        "name": "Risza Perdhana",
+        "country": "Індонезія",
+        "url": "https://riszaperdhana.artstation.com/"
+      },
+      "organizationId": null,
+      "roles": [
+        "character_design"
+      ],
+      "note": "Дизайни героїнь на основі концептів Олександра Вишневського",
+      "former": true,
+      "sourceUrl": "https://tinaynox.com/ua/articles/space-pressure-3d-prelude-facts-and-materials/"
+    },
+    {
+      "id": "credit-fee64463-3500-47d7-a58d-baf0bb3a62c6",
+      "gameId": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d",
+      "person": {
+        "name": "John Nino",
+        "country": "Філіппіни",
+        "url": null
+      },
+      "organizationId": null,
+      "roles": [
+        "art"
+      ],
+      "note": "Аватарки для усіх внутрішньоігрових діалогів",
+      "former": true,
+      "sourceUrl": "https://tinaynox.com/ua/articles/space-pressure-3d-prelude-facts-and-materials/"
+    },
+    {
+      "id": "credit-afc26cf4-3d62-4d24-b90f-44353eed9441",
+      "gameId": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d",
+      "person": {
+        "name": "Pro_Sti (Алєксандр Алєксєєвіч)",
+        "country": "росія",
+        "url": "https://vk.ru/id175519008"
+      },
+      "organizationId": null,
+      "roles": [
+        "testing"
+      ],
+      "former": true,
+      "sourceUrl": "https://tinaynox.com/ua/articles/space-pressure-3d-prelude-facts-and-materials/"
     }
   ]
 }

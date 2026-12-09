@@ -3548,5 +3548,426 @@
     "links": [],
     "createdAt": "2026-12-08",
     "updatedAt": "2026-12-08"
+  },
+  {
+    "id": "game-charming-blood-cf137ae76cfcdd78",
+    "slug": "charming-blood",
+    "title": "Чаруюча кров",
+    "originalTitle": "Charming Blood",
+    "developerIds": [
+      "dev-meowgical-games-ff821124bfd610f5"
+    ],
+    "releaseStatus": "not_collected",
+    "engine": "Ren'Py",
+    "year": null,
+    "genres": [],
+    "localization": {
+      "uk": "available",
+      "ru": "available"
+    },
+    "adultContent": {
+      "level": "erotic"
+    },
+    "regionalAvailability": [],
+    "steam": {
+      "appId": "2055060",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-bfced245-719d-43f1-b4fc-42117ae0d823",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/2055060/Charming_Blood",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      }
+    ],
+    "createdAt": "2026-12-09",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "game-cradle-c9d5ff1d35711dea",
+    "slug": "cradle",
+    "title": "",
+    "originalTitle": "Cradle",
+    "developerIds": [
+      "dev-flying-cafe-for-semianimals-27b067cd4e093c32"
+    ],
+    "releaseStatus": "not_collected",
+    "engine": null,
+    "year": null,
+    "genres": [],
+    "localization": {
+      "uk": "available",
+      "ru": "available"
+    },
+    "adultContent": {
+      "level": "erotic",
+      "unconfirmed": true
+    },
+    "regionalAvailability": [],
+    "steam": {
+      "appId": "361550",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-c15a7141-87cd-4f52-9c46-5cc8e518ac3a",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/361550/Cradle/",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      }
+    ],
+    "createdAt": "2026-12-09",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "game-starcult-night-twisted-age-6b138103c4862235",
+    "slug": "starcult-night-twisted-age",
+    "title": "",
+    "originalTitle": "STARCULT Night Twisted Age",
+    "developerIds": [
+      "dev-not-a-cat-studios-aaad811fd1be1130"
+    ],
+    "releaseStatus": "not_collected",
+    "engine": null,
+    "year": null,
+    "genres": [],
+    "localization": {
+      "uk": "not_collected",
+      "ru": "unavailable"
+    },
+    "adultContent": {
+      "level": "erotic"
+    },
+    "regionalAvailability": [],
+    "steam": {
+      "appId": "4517570",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-a1525857-3c53-4fa6-9f6d-8b7088191451",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/4517570/STARCULT_Night_Twisted_Age/",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      }
+    ],
+    "createdAt": "2026-12-09",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d",
+    "slug": "space-pressure-3d-prelude",
+    "title": "Космічний Тиск 3D: Прелюдія",
+    "originalTitle": "Space Pressure 3D: Prelude",
+    "developerIds": [
+      "dev-maze-team-cbe840ad29564ba7"
+    ],
+    "releaseStatus": "not_collected",
+    "engine": null,
+    "year": null,
+    "genres": [],
+    "localization": {
+      "uk": "available",
+      "ru": "available"
+    },
+    "adultContent": {
+      "level": "explicit"
+    },
+    "regionalAvailability": [],
+    "steam": {
+      "appId": "1864190",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-0aeb2b05-ec9d-45bc-a6fc-b99e3ebee20e",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/1864190/Space_Pressure_3D_Prelude/",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-0a6f5ec0-9566-4ebc-893a-e1a5f8d53903",
+        "platform": "itch",
+        "label": "itch.io",
+        "url": "https://tinaynox.itch.io/space-pressure-3d-prelude",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-41b7e08f-3c88-49d8-aa34-75b53f6bf521",
+        "platform": "website",
+        "label": "Веббілд",
+        "url": "https://tinaynox.com/ua/projects/space-pressure-3d/build/",
+        "roles": [
+          "distribution",
+          "official"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-03069bf9-e767-49dd-be61-ff7b1127fc6a",
+        "platform": "website",
+        "label": "Офіційний сайт",
+        "url": "https://tinaynox.com/ua/projects/space-pressure-3d/",
+        "roles": [
+          "official"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-48b248cf-410a-442e-82b5-8e6be33a77d9",
+        "platform": "other",
+        "label": "Google Disk",
+        "url": "https://drive.google.com/file/d/1VDfs4B-JHhaexvB3y2MXZpNzeMrpwbOj/view",
+        "roles": [
+          "distribution",
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-5cd38b5f-1a36-47e7-bd27-02f0ee9dc29d",
+        "platform": "other",
+        "label": "OnStove",
+        "url": "https://store.onstove.com/ko/games/3363",
+        "roles": [
+          "distribution",
+          "other"
+        ],
+        "public": true
+      }
+    ],
+    "createdAt": "2026-12-09",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-03069bf9-e767-49dd-be61-ff7b1127fc6a",
+        "language": "uk",
+        "text": "Space Pressure 3D: Prelude - це класичний \"shoot 'em up\"-шутер з великим арсеналом різної зброї та бонусів. Пориньте в історію двох відважних космічних амазонок, які наважилися кинути виклик безвідповідальній аристократичній системі. Подолайте всі перешкоди, які виникнуть на вашому шляху - полчища космічних сміттярів, армію Генерала Адмірала та дістаньтеся до фінального боса - Космічного Буржуя.",
+        "observedOn": "2026-12-09"
+      },
+      {
+        "linkId": "link-5cd38b5f-1a36-47e7-bd27-02f0ee9dc29d",
+        "language": "other",
+        "text": "스페이스 프레셔 3D: 서막은 다양한 종류의 무기와 보너스가 있는 고전  횡스크롤 슈팅 게임입니다.\n무책임한 귀족 체제에 도전하는 두 용감한 우주 아마존의 이야기에 빠져보세요.\n우주 스케빈저 , 제독 장군의 군대 등 도중에 나타나는 모든 장애물을 극복하고 주요 악당 인 이블 머니백에 도달하세요.",
+        "observedOn": "2026-12-09"
+      }
+    ],
+    "updatedAt": "2026-12-09",
+    "dates": {
+      "firstKnown": {
+        "date": "2020-09-19",
+        "kind": "development_started",
+        "sourceUrl": "https://tinaynox.com/ua/articles/space-pressure-3d-prelude-facts-and-materials/"
+      }
+    }
+  },
+  {
+    "id": "game-the-soul-box-fb62739e0db674f8",
+    "slug": "the-soul-box",
+    "title": "",
+    "originalTitle": "The Soul Box",
+    "developerIds": [
+      "dev-ikuku-1fdfdd76d3d39c15"
+    ],
+    "releaseStatus": "not_collected",
+    "engine": null,
+    "year": null,
+    "genres": [],
+    "localization": {
+      "uk": "unavailable",
+      "ru": "unavailable"
+    },
+    "adultContent": {
+      "level": "erotic"
+    },
+    "regionalAvailability": [],
+    "steam": {
+      "appId": "1854910",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-1e9f99ac-1804-4aa4-a6dc-6c335daa2f47",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/1854910/The_Soul_Box/",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      }
+    ],
+    "createdAt": "2026-12-09",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "game-shadow-of-the-moonlight-c63d836e462cdf8b",
+    "slug": "shadow-of-the-moonlight",
+    "title": "",
+    "originalTitle": "Shadow of the Moonlight",
+    "developerIds": [],
+    "releaseStatus": "not_collected",
+    "engine": null,
+    "year": null,
+    "genres": [],
+    "localization": {
+      "uk": "available",
+      "ru": "unavailable"
+    },
+    "adultContent": {
+      "level": "erotic",
+      "unconfirmed": true
+    },
+    "regionalAvailability": [],
+    "steam": {
+      "appId": "3967330",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-fb1a5f64-20d8-4199-8c9a-b5f9d7acf8de",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/3967330/Shadow_of_the_Moonlight/",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      }
+    ],
+    "createdAt": "2026-12-09",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "game-conflux-prologue-3bca40aa2f64d449",
+    "slug": "conflux-prologue",
+    "title": "",
+    "originalTitle": "Conflux: Prologue",
+    "developerIds": [],
+    "releaseStatus": "not_collected",
+    "engine": null,
+    "year": null,
+    "genres": [],
+    "localization": {
+      "uk": "available",
+      "ru": "unavailable"
+    },
+    "adultContent": {
+      "level": "erotic"
+    },
+    "regionalAvailability": [],
+    "steam": {
+      "appId": "2849430",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-d0d570ab-deb0-4b60-846f-3406f0debf71",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/2849430/Conflux_Prologue/",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      }
+    ],
+    "createdAt": "2026-12-09",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "game-conflux-09b42390568dbb98",
+    "slug": "conflux",
+    "title": "",
+    "originalTitle": "Conflux",
+    "developerIds": [],
+    "releaseStatus": "not_collected",
+    "engine": null,
+    "year": null,
+    "genres": [],
+    "localization": {
+      "uk": "available",
+      "ru": "unavailable"
+    },
+    "adultContent": {
+      "level": "erotic",
+      "unconfirmed": true
+    },
+    "regionalAvailability": [],
+    "steam": {
+      "appId": "2179610",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-f83e1ae9-7af1-46d2-8d49-9f0224fa7441",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/2179610/Conflux/",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      }
+    ],
+    "createdAt": "2026-12-09",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "game-rose-in-the-mist-c718886029ffdcf1",
+    "slug": "rose-in-the-mist",
+    "title": "Троянда в Тумані",
+    "originalTitle": "Rose in the Mist",
+    "developerIds": [],
+    "releaseStatus": "not_collected",
+    "engine": "Ren'Py",
+    "year": null,
+    "genres": [],
+    "localization": {
+      "uk": "available",
+      "ru": "unavailable"
+    },
+    "adultContent": {
+      "level": "erotic",
+      "unconfirmed": true
+    },
+    "regionalAvailability": [],
+    "steam": {
+      "appId": "3395180",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-6e6d1017-d587-4c2e-a26e-62a60ca47918",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/3395180/Rose_in_the_Mist/",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      }
+    ],
+    "createdAt": "2026-12-09",
+    "updatedAt": "2026-12-09"
   }
 ]
