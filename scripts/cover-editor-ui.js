@@ -47,6 +47,9 @@
         full.prepend(empty);
       }
     }
+    card.querySelector("[data-cover-x-out]").textContent = `${x}%`;
+    card.querySelector("[data-cover-y-out]").textContent = `${y}%`;
+    card.querySelector("[data-cover-zoom-out]").textContent = `×${zoom}`;
     const dot = card.querySelector("[data-cover-dot]");
     dot.hidden = !url;
     dot.style.left = `${x}%`;

@@ -32,9 +32,11 @@ export const coverEditorStyles = `
 .cover-result{position:relative;aspect-ratio:${coverAspect.width}/${coverAspect.height};overflow:hidden;border-radius:6px;background:#282d39;border:1px solid #364052}
 .cover-result img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cover-empty{display:flex;align-items:center;justify-content:center;color:#7f8ba0;font-size:.78rem;padding:12px;text-align:center}
-.cover-numbers{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;align-items:end}
-.cover-numbers label{font-size:.78rem;font-weight:400;color:#c4ccda;display:flex;flex-direction:column;gap:4px}
-.cover-numbers input{padding:6px}
+/* Sliders: point in the frame (0–100 % of the image) and zoom, each with its value. */
+.cover-sliders{display:grid;grid-template-columns:auto minmax(0,1fr) 3.6em;gap:6px 8px;align-items:center}
+.cover-sliders label{font-size:.78rem;font-weight:400;color:#c4ccda}
+.cover-sliders input{padding:0;margin:0;accent-color:#819bea}
+.cover-sliders output{font-size:.78rem;color:#dfe6f2;font-variant-numeric:tabular-nums;text-align:right}
 .cover-source .reset{background:#2f3747;padding:7px 10px;font-size:.8rem;margin-top:8px}
 @media(max-width:900px){.cover-sources{grid-template-columns:1fr}}
 `;
@@ -60,16 +62,16 @@ export function coverEditorFields(covers = undefined) {
           ${url ? `<img src="${esc(url)}" alt="" referrerpolicy="no-referrer" style="${esc(frameStyle(frame))}" data-cover-result>` : ""}
         </div>
       </div>
-      <div class="cover-numbers">
-        <label>X, %<input type="number" name="cover.${source}.x" min="0" max="100" step="0.1" value="${frame.x}" data-cover-x></label>
-        <label>Y, %<input type="number" name="cover.${source}.y" min="0" max="100" step="0.1" value="${frame.y}" data-cover-y></label>
-        <label>Масштаб <input type="range" name="cover.${source}.zoom" min="${frameLimits.zoomMin}" max="${frameLimits.zoomMax}" step="0.05" value="${frame.zoom}" data-cover-zoom></label>
+      <div class="cover-sliders">
+        <label for="${id}-x">По горизонталі</label><input id="${id}-x" type="range" name="cover.${source}.x" min="0" max="100" step="0.1" value="${frame.x}" data-cover-x><output for="${id}-x" data-cover-x-out>${frame.x}%</output>
+        <label for="${id}-y">По вертикалі</label><input id="${id}-y" type="range" name="cover.${source}.y" min="0" max="100" step="0.1" value="${frame.y}" data-cover-y><output for="${id}-y" data-cover-y-out>${frame.y}%</output>
+        <label for="${id}-zoom">Масштаб</label><input id="${id}-zoom" type="range" name="cover.${source}.zoom" min="${frameLimits.zoomMin}" max="${frameLimits.zoomMax}" step="0.05" value="${frame.zoom}" data-cover-zoom><output for="${id}-zoom" data-cover-zoom-out>×${frame.zoom}</output>
       </div>
       <button type="button" class="reset" data-cover-reset>Скинути кадр</button>
     </div>`;
   }).join("");
   return `<section class="card" id="covers" data-cover-editor><h3>Обкладинка</h3>
-    <p class="note">Рамка на сайті — ${coverAspect.width}:${coverAspect.height}. Показується обране джерело; якщо його зображення не завантажилося, — наступне заповнене. Клік по зображенню (або стрілки) задає точку, яка лишається в кадрі; повзунок — масштаб навколо неї. Праворуч — як буде на сайті.</p>
+    <p class="note">Рамка на сайті — ${coverAspect.width}:${coverAspect.height}. Показується обране джерело; якщо його зображення не завантажилося, — наступне заповнене. Клік по зображенню (або стрілки) задає точку, яка лишається в кадрі; смуги уточнюють її і масштаб навколо неї. Праворуч — як буде на сайті.</p>
     <div class="field"><label for="cover-use">Яке джерело показувати</label><select id="cover-use" name="cover.use" data-cover-use>${
       Object.entries(useLabels).map(([value, label]) => `<option value="${value}"${(covers?.use ?? "") === value ? " selected" : ""}>${esc(label)}</option>`).join("")
     }</select></div>
