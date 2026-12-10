@@ -110,7 +110,7 @@ const war = (developer as { war?: { status: string; unconfirmed?: true; note?: s
 const warFacts = war?.note ? [{ label: 'Війна', value: war.note }] : [];
 ---
 
-<BaseLayout title={`${developer.name} — Каталог українських ігор`}>
+<BaseLayout title={`${developer.name} — Каталог українських ігор`} description={`${developer.name} — ${typeLabel.toLocaleLowerCase('uk')}: ігри в каталозі (${relatedGames.length}), учасники, офіційні ресурси й матеріали.`}>
   <main class="developer-page">
     <PageToolbar kind="developer" id={developer.id} updatedAt={recordTimestamp.updatedAt} createdAt={recordTimestamp.createdAt} />
     <EditHistory rows={history} kind="developer" id={developer.id} />

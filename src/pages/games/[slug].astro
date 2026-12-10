@@ -74,6 +74,10 @@ const developerLinks = gameDevelopers.flatMap(item => (item.developer?.links ?? 
   .filter(link => link.public !== false && developerPlatformsForGames.has(platformKey(link.platform)) && !ownPlatforms.has(platformKey(link.platform)))
   .map(link => ({ ...link, id: `developer-${item.developer!.id}-${link.id}`, label: `${link.label || platformName(link.platform)} · ${item.developer!.name}` })));
 
+// The page's description for search engines: the game, who made it, what the page tells.
+const developerNames = gameDevelopers.map(item => item.developer?.name).filter(Boolean).join(', ');
+const pageDescription = `${titles.primary}${titles.secondary ? ` (${titles.secondary})` : ''} — українська гра для дорослих`
+  + `${developerNames ? ` від ${developerNames}` : ''}: статус, українська локалізація, дати, новини й офіційні ресурси.`;
 // Рік поруч із назвою — лише для повного релізу, а не для анонсу / версії 1.0.
 const fullMilestone = extended.dates?.releaseMilestone;
 const releaseYear = fullMilestone?.kind === 'full_release'
@@ -81,7 +85,7 @@ const releaseYear = fullMilestone?.kind === 'full_release'
   : (game.releaseStatus === 'released' && game.year != null ? String(game.year) : null);
 ---
 
-<BaseLayout title={`${titles.primary} — Каталог українських ігор`}>
+<BaseLayout title={`${titles.primary} — Каталог українських ігор`} description={pageDescription}>
   <main class="game-page">
     <PageToolbar kind="game" id={game.id} updatedAt={extended.updatedAt} createdAt={extended.createdAt} />
     <EditHistory rows={history} kind="game" id={game.id} />

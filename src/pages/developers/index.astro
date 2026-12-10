@@ -45,7 +45,7 @@ const countries = [...countryCounts.keys()].sort((a, b) => a === 'Не вста�
 const teamLinks = new Map(developers.map(developer => [developer.id, { slug: developer.slug, name: developer.name }]));
 const gameLinks = new Map(games.map(game => [game.id, { slug: game.slug, title: game.title || game.originalTitle }]));
 ---
-<BaseLayout title="Розробники — Каталог українських ігор">
+<BaseLayout title="Розробники — Каталог українських ігор" description="Українські розробники ігор для дорослих: студії, команди й окремі автори, їхні ігри та офіційні ресурси.">
   <main class="developer-directory">
     <header class="directory-header">
       <h1>Розробники <span class="title-count">({cards.length})</span></h1>
