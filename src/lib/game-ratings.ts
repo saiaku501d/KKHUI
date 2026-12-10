@@ -43,3 +43,19 @@ export function ratingOfGame(gameId: string, steamAppId?: string | number | null
   }
   return { overall: overallRating(entry), sources };
 }
+
+/** Where a game's overall figure falls: the badge colour on its page and the catalog's rating filter. */
+export const ratingGroups = {
+  good: 'Позитивні (від 70%)',
+  mixed: 'Змішані (40–69%)',
+  poor: 'Негативні (нижче 40%)',
+  few: 'Мало оцінок',
+  none: 'Без оцінок',
+} as const;
+export type RatingGroup = keyof typeof ratingGroups;
+
+export function ratingGroupOf(rating: GameRating | null): RatingGroup {
+  if (!rating?.overall) return 'none';
+  if (rating.overall.count < ratingMinimum) return 'few';
+  return rating.overall.percent >= 70 ? 'good' : rating.overall.percent >= 40 ? 'mixed' : 'poor';
+}

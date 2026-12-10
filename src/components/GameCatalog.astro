@@ -7,6 +7,8 @@ import { getAvailableTagDefinitions, getGameTagIds, getGameDisplayTags } from '.
 import { catalogWarnings } from '../lib/catalog-warnings';
 import { getUkrainianLocalization } from '../lib/warning-scores';
 import { compareCatalogCards, defaultCatalogSort } from '../lib/catalog-sort';
+import { ratingGroupOf, ratingGroups, ratingOfGame } from '../lib/game-ratings';
+import type { RatingGroup } from '../lib/game-ratings';
 import { platformKey, platformName, sortLinks } from '../lib/platforms';
 
 type CatalogGame = {
@@ -56,6 +58,9 @@ const adultLevels = Object.keys(adultContentLabels).filter(level => catalogGames
 const adultChecks = { confirmed: 'Підтверджено', unconfirmed: 'Не підтверджено' } as const;
 const adultCheckOf = (game: CatalogGame) => game.adultContent?.unconfirmed ? 'unconfirmed' : 'confirmed';
 const allAdultChecks = (Object.keys(adultChecks) as (keyof typeof adultChecks)[]).filter(check => catalogGames.some(game => adultCheckOf(game) === check));
+// Rating groups that occur in the catalog, in the order of ratingGroups.
+const ratingGroupByGame = new Map(catalogGames.map(game => [game.id, ratingGroupOf(ratingOfGame(game.id))]));
+const allRatingGroups = (Object.keys(ratingGroups) as RatingGroup[]).filter(group => [...ratingGroupByGame.values()].includes(group));
 const allGenres = [...new Set(catalogGames.flatMap(g => g.genres))].sort((a,b) => a.localeCompare(b,'uk'));
 const allStatuses = [...new Set(catalogGames.map(g => g.releaseStatus))]
   .sort((a,b) => (releaseLabels[a] ?? a).localeCompare(releaseLabels[b] ?? b, 'uk'));
@@ -89,6 +94,7 @@ const displayCards = catalogGames.map(game => {
     uk: JSON.stringify([ukByGame.get(game.id) ?? 'not_collected']),
     adult: JSON.stringify(game.adultContent ? [game.adultContent.level] : []),
     adultCheck: JSON.stringify([adultCheckOf(game)]),
+    rating: JSON.stringify([ratingGroupByGame.get(game.id) ?? 'none']),
   };
 }).sort((a,b) => compareCatalogCards(a, b, defaultCatalogSort));
 ---
@@ -139,6 +145,7 @@ const displayCards = catalogGames.map(game => {
             data-uk={card.uk}
             data-adult={card.adult}
             data-adult-check={card.adultCheck}
+            data-rating={card.rating}
           >
             <GameCard game={card.game as any} showBalance />
           </div>
@@ -180,6 +187,12 @@ const displayCards = catalogGames.map(game => {
           {allAdultChecks.map(check => <label class="option"><input type="checkbox" name="adultCheck" value={check}/><span>{adultChecks[check]}</span></label>)}
         </fieldset>
       </details>}
+      {allRatingGroups.length > 1 && <details open>
+        <summary>Оцінки <span>{allRatingGroups.length}</span></summary>
+        <fieldset data-filter-group="rating"><legend class="sr-only">Оцінки гравців у Steam та itch.io</legend>
+          {allRatingGroups.map(group => <label class="option"><input type="checkbox" name="rating" value={group}/><span>{ratingGroups[group]}</span></label>)}
+        </fieldset>
+      </details>}
       {allEngines.length > 0 && <details open>
         <summary>Рушій <span>{allEngines.length}</span></summary>
         <fieldset data-filter-group="engine"><legend class="sr-only">Рушій</legend>
@@ -214,7 +227,7 @@ const displayCards = catalogGames.map(game => {
   const root = document.getElementById('game-catalog');
   if (root) {
     const catalogState = root.dataset;
-    const filterNames = ['genre','tag','status','adult','adultCheck','engine','store','uk','developer'] as const;
+    const filterNames = ['genre','tag','status','adult','adultCheck','rating','engine','store','uk','developer'] as const;
     type FilterName = typeof filterNames[number];
     const facets = root.querySelector<HTMLElement>('#catalog-facets');
     const inputs = [...root.querySelectorAll<HTMLInputElement>('input[type="checkbox"][name]')];

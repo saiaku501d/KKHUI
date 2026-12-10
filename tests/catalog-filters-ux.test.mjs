@@ -60,3 +60,20 @@ test('На вузьких екранах картки заповнюють ко�
   assert.match(card, /\.game-card\{[^}]*width:100%;max-width:100%;height:auto;/);
   assert.match(card, /\.cover-link\{[^}]*width:100%;height:auto;aspect-ratio:2\/3;/);
 });
+
+test('Оцінки: фільтр за групами загальної оцінки, як колір бейджа на сторінці гри', async () => {
+  assert.match(catalog, /const filterNames = \[[^\]]*'rating'/);
+  assert.match(catalog, /data-rating=\{card\.rating\}/);
+  assert.match(catalog, /name="rating" value=\{group\}/);
+  const { ratingGroupOf, ratingGroups } = await import('../src/lib/game-ratings.ts');
+  const of = (percent, count) => ratingGroupOf({ overall: { percent, count }, sources: [] });
+  assert.equal(of(70, 10), 'good');
+  assert.equal(of(69, 10), 'mixed');
+  assert.equal(of(40, 10), 'mixed');
+  assert.equal(of(39, 10), 'poor');
+  assert.equal(of(95, 4), 'few');
+  assert.equal(ratingGroupOf(null), 'none');
+  assert.deepEqual(Object.keys(ratingGroups), ['good', 'mixed', 'poor', 'few', 'none']);
+  // The page's badge colour comes from the same groups.
+  assert.match(readFileSync(new URL('../src/components/GameInfoSidebar.astro', import.meta.url), 'utf8'), /ratingGroupOf\(/);
+});

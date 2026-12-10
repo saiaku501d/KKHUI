@@ -4,7 +4,7 @@ import { dateRowLabels } from '../lib/game-dates';
 import { adultContentDescriptions, adultContentLabels, adultUnconfirmedDescription, adultUnconfirmedLabel, availabilityLabels } from '../lib/labels';
 
 import PlatformLabel from './PlatformLabel.astro';
-import { ratingMinimum } from '../lib/game-ratings';
+import { ratingGroupOf, ratingMinimum } from '../lib/game-ratings';
 import type { GameRating } from '../lib/game-ratings';
 
 interface Props {
@@ -19,7 +19,7 @@ interface Props {
 const { dates, releaseStatus, year, ukStatus, adultContent, rating } = Astro.props;
 // Enough reviews and ratings for one figure to mean something; otherwise only what each source says.
 const overall = rating?.overall && rating.overall.count >= ratingMinimum ? rating.overall : null;
-const tone = overall ? (overall.percent >= 70 ? 'good' : overall.percent >= 40 ? 'mixed' : 'poor') : 'none';
+const tone = overall ? ratingGroupOf(rating ?? null) : 'none';
 const ukLabel = availabilityLabels[ukStatus] ?? 'Невідомо';
 const ukTone = ukStatus === 'available' ? 'available' : 'neutral';
 
