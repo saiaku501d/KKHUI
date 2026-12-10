@@ -45,3 +45,6 @@ public/avatars/
 *.bak
 *.bak.json
 src/data/*.before-*.json
+
+# Cloudflare wrangler cache
+.wrangler/

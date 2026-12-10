@@ -7,7 +7,7 @@ import { coverAspect, coverCandidates, frameStyle } from '../../scripts/covers-c
 
 /**
  * Where the bucket's images are served from, without a trailing slash; empty when they are served locally.
- * Either a path of the site itself (`/images`: the Pages Function functions/images/ reads the bucket) or the bucket's
+ * Either a path of the site itself (`/images`: the site's Worker, worker/index.js, reads the bucket) or the bucket's
  * own https address (a custom domain).
  */
 export function coversBase(value: string | undefined | null): string {
@@ -34,14 +34,15 @@ export function coverUrl(cover: string | null | undefined, base: string): string
 
 const configured = coversBase(import.meta.env?.PUBLIC_COVERS_BASE);
 const buildEnv = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env ?? {};
-// Cloudflare Pages builds without public/covers/: local covers come from the bucket. Until it is set up,
-// COVERS_WITHOUT_R2=1 leaves them out on purpose (those games show another source or the title placeholder);
-// with neither, the build stops rather than publish empty covers unnoticed.
-const withoutBucket = !configured && (Boolean(buildEnv.CF_PAGES) || buildEnv.COVERS_WITHOUT_R2 === '1');
+// Cloudflare builds (Workers Builds: WORKERS_CI, or Pages: CF_PAGES) have no public/covers/ or public/avatars/: these
+// images come from the bucket. Until it is set up, COVERS_WITHOUT_R2=1 leaves them out on purpose (those games show
+// another source or the title placeholder); with neither, the build stops rather than publish empty images unnoticed.
+const onCloudflare = Boolean(buildEnv.WORKERS_CI || buildEnv.CF_PAGES);
+const withoutBucket = !configured && (onCloudflare || buildEnv.COVERS_WITHOUT_R2 === '1');
 if (withoutBucket && buildEnv.COVERS_WITHOUT_R2 !== '1')
-  throw new Error('Збірка на Cloudflare Pages: задай PUBLIC_COVERS_BASE=/images (зображення з бакета R2 через функцію сайту, прив\'язка IMAGES) ' +
+  throw new Error('Збірка на Cloudflare: задай змінну збірки PUBLIC_COVERS_BASE=/images (зображення з бакета R2 через Worker сайту, прив\'язка IMAGES) ' +
     'або, поки R2 не налаштовано, COVERS_WITHOUT_R2=1 — тоді локальних обкладинок на сайті не буде.');
-/** Whether local covers are shown on this build: not on Cloudflare Pages without the bucket. */
+/** Whether local covers and avatars are shown on this build: not on Cloudflare without the bucket. */
 export const localCoversShown = !withoutBucket;
 
 /** A cover's address on this build of the site. */

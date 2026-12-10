@@ -97,20 +97,24 @@
 
 ## Публікація
 
-Сайт збирає Cloudflare Pages з гілки `main` при кожному злитті. Створення проєкту (один раз):
+Сайт публікує Cloudflare **Workers** зі статичними файлами: Cloudflare збирає його з гілки `main` при кожному злитті й сам віддає сторінки з `dist/`; код Worker'а (`worker/index.js`) працює лише для `/images/…` — власних зображень каталогу з бакета R2. Налаштування — у `wrangler.jsonc` (назва Worker'а, папка сайту, бакет `IMAGES`). Нових проєктів Pages із Git Cloudflare більше не пропонує.
 
-1. Панель Cloudflare → Workers & Pages → Create → вкладка **Pages** → **Connect to Git** (не Workers). Дозволь Cloudflare доступ до GitHub — лише до репозиторію `KKHUI` — і обери його.
-2. **Project name** — нейтральна назва: з неї буде адреса `https://<назва>.pages.dev`, і змінити її потім не можна (лише створивши новий проєкт).
-3. **Production branch** — `main`.
-4. **Build settings:** Framework preset — Astro; Build command — `npm run build` (перед збіркою перевіряє дані); Build output directory — `dist`; Root directory — порожньо. Версію Node Cloudflare бере з `.node-version`.
-5. **Environment variables** (тут же, до першої збірки):
-   - `SITE_URL` = `https://<назва>.pages.dev` — канонічні адреси, `robots.txt`, `sitemap.xml`;
-   - `PUBLIC_COVERS_BASE` = `/images` — власні зображення каталогу з R2 (або `COVERS_WITHOUT_R2=1`, якщо R2 ще немає).
-6. **Save and Deploy.** Перша збірка займає кілька хвилин; зображення з R2 ще не працюватимуть — бракує прив'язки.
-7. Проєкт → Settings → **Bindings** → Add → R2 bucket: змінна `IMAGES`, бакет — твій. Потім Deployments → остання збірка → **Retry deployment** (прив'язка діє з нової збірки). Функцію `functions/images/` Pages знаходить сам.
-8. **Перевірка:** головна й каталог, сторінка гри з обкладинкою Steam і з локальною (Noble Seed), сторінка розробника з аватаром (адреса зображення — `/images/avatars/…`), `/news/`, `/robots.txt`, `/sitemap.xml`, неіснуюча адреса — сторінка 404, екран 18+.
+Створення (один раз):
 
-Гілки, крім `main`, Pages за замовчуванням збирає як попередні версії на адресах `<гілка>.<назва>.pages.dev` — зручно, щоб подивитися PR до злиття. Їм потрібні ті самі змінні й прив'язка для середовища Preview; або вимкни їх: Settings → Builds → Branch control. Безкоштовно — 500 збірок на місяць.
+1. **Адреса.** Сайт буде на `https://<назва-worker'а>.<субдомен-акаунта>.workers.dev`. Субдомен акаунта видно на сторінці Workers & Pages праворуч (Account details → Subdomain), його можна змінити (Change) до першого розгортання — він спільний для всіх Worker'ів акаунта.
+2. Workers & Pages → **Create application** → From Git repository → **Continue with GitHub**: дозволь доступ лише до репозиторію `KKHUI` і обери його.
+3. **Project name** — `khtyva-ihroteka`: має збігатися з `name` у `wrangler.jsonc`, інакше збірка зупиниться.
+4. **Build command** — `npm run build` (перед збіркою перевіряє дані). **Deploy command** — `npx wrangler deploy` (як запропоновано). **Path** — `/`.
+5. **Enable Preview builds** — на твій розсуд: гілки, крім `main`, отримують окремі тимчасові адреси для перегляду PR до злиття. **Protect with Cloudflare Access** — вимкнено (сайт публічний).
+6. **API token** — лиши «Create new token»: Cloudflare сам створить ключ, яким система збірки розгортає Worker.
+7. **Variables** (змінні збірки, без Encrypt — вони не секретні):
+   - `SITE_URL` = повна адреса з кроку 1, наприклад `https://khtyva-ihroteka.<субдомен>.workers.dev` — канонічні адреси, `robots.txt`, `sitemap.xml`;
+   - `PUBLIC_COVERS_BASE` = `/images`;
+   - якщо збірка поскаржиться на версію Node — `NODE_VERSION` = `22`.
+8. **Deploy.** Бакет R2 прив'язується з `wrangler.jsonc` (`bucket_name` — назва бакета, як у `R2_BUCKET`); окремо в панелі нічого прив'язувати не треба.
+9. **Перевірка:** головна й каталог, екран 18+, гра з обкладинкою Steam і з локальною (Noble Seed), сторінка розробника з аватаром (адреса зображення — `/images/avatars/…`), `/news/`, `/robots.txt`, `/sitemap.xml`, неіснуюча адреса — сторінка 404.
+
+Сторінки віддаються як статичні файли без ліміту запитів; Worker викликається лише для зображень — безкоштовно до 100 тис. запитів на день. Перевірити налаштування без публікації: `npm run build`, потім `npx wrangler deploy --dry-run`.
 
 ## Обкладинки
 
@@ -126,7 +130,7 @@
 
 Порядок: `npm run avatars:download` → перевір сайт локально (`npm run dev`) → закомить `developers.json` → `npm run covers:upload -- --dry-run` → `npm run covers:upload`. Файли з `public/covers/` і `public/avatars/` збережи окремо (вони не в git): це єдина копія поза R2.
 
-На сайті ці зображення йдуть за адресою самого сайту, `/images/covers/…` і `/images/avatars/…`: їх віддає функція Cloudflare Pages (`functions/images/[[path]].js`) з бакета, прив'язаного до проєкту як `IMAGES`. Власний домен і адреса `r2.dev` не потрібні. Функція віддає лише ці дві папки й лише для читання; безкоштовно — до 100 тис. запитів на день.
+На сайті ці зображення йдуть за адресою самого сайту, `/images/covers/…` і `/images/avatars/…`: їх віддає Worker сайту (`worker/index.js`) з бакета, прив'язаного як `IMAGES` у `wrangler.jsonc`. Власний домен і адреса `r2.dev` не потрібні. Worker віддає лише ці дві папки й лише для читання.
 
 Налаштування (один раз):
 
@@ -135,10 +139,10 @@
 3. **Ключ.** R2 → Manage R2 API Tokens → Create API token: права «Object Read & Write», лише цей бакет. Збережи Access Key ID і Secret Access Key (Secret показують один раз). Account ID — на головній сторінці R2.
 4. **`.env`.** Скопіюй `.env.example` у `.env` і заповни `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` (назва бакета, не адреса). `PUBLIC_COVERS_BASE` у `.env` лиши порожнім: локально зображення йдуть з `public/`. Ключі — лише в `.env`, нікому не пересилай.
 5. **Вивантаження.** `npm run avatars:download` (аватари з i.postimg.cc → `public/avatars/`), закомить `developers.json`, далі `npm run covers:upload -- --dry-run` і `npm run covers:upload`.
-6. **Pages: прив'язка.** Проєкт Cloudflare Pages → Settings → Bindings → Add → R2 bucket: ім'я змінної `IMAGES`, бакет — твій. Для Production (і Preview, якщо користуєшся).
-7. **Pages: змінні.** Settings → Environment variables: `PUBLIC_COVERS_BASE` = `/images`; `COVERS_WITHOUT_R2` прибери. Без жодної з них збірка на Pages зупиниться з поясненням.
-8. **Перевірка.** Після нового розгортання відкрий сторінку розробника з аватаром і гру з локальною обкладинкою (наприклад, Noble Seed); адреса зображення — `https://<проєкт>.pages.dev/images/…`. 404 — файлу немає в бакеті (виклади), 500 з «binding IMAGES is missing» — немає прив'язки (крок 6).
+6. **Назва бакета в `wrangler.jsonc`:** `r2_buckets[0].bucket_name` має бути назвою твого бакета (як `R2_BUCKET`).
+7. **Змінна збірки** `PUBLIC_COVERS_BASE` = `/images` — під час створення Worker'а (README, «Публікація»).
+8. **Перевірка.** Після розгортання відкрий сторінку розробника з аватаром і гру з локальною обкладинкою (наприклад, Noble Seed); адреса зображення — `…/images/…`. 404 — файлу немає в бакеті (виклади), 500 з «binding IMAGES is missing» — бакет не прив'язано (крок 6).
 
-Якщо колись з'явиться власний домен: бакет → Settings → Custom Domains, і `PUBLIC_COVERS_BASE` = `https://<піддомен>` — функція тоді не знадобиться.
+Якщо колись з'явиться власний домен: бакет → Settings → Custom Domains, і `PUBLIC_COVERS_BASE` = `https://<піддомен>`.
 
 Після кожної нової чи зміненої локальної обкладинки чи аватара: `npm run covers:upload -- --dry-run` покаже, що буде викладено, `npm run covers:upload` — викладе. Незмінені файли пропускаються. Обкладинку краще замінювати новим файлом з іншою назвою: браузери й Cloudflare можуть добу показувати стару за тією самою адресою.
