@@ -61,7 +61,7 @@ test('блок «Пам\'ять і вдячність» — у самому ни
   const home = file('src/pages/index.astro');
   assert.match(home, /<WarMemorial \/>\s*<\/main>/);
   // The blocks of the home page stand apart (the rule must not merge with another one).
-  assert.match(home, /\.updates,\s*\.added,\s*:global\(\.memorial\) \{\s*margin-top: 56px;/);
+  assert.match(home, /\.updates,\s*\.added,\s*\.catalog-news,\s*:global\(\.memorial\) \{\s*margin-top: 56px;/);
   const memorial = file('src/components/WarMemorial.astro');
   assert.match(memorial, /const order = \['fallen', 'military', 'affected'\];/);
   assert.match(memorial, /\{people\.length > 0 && \(/, 'без розробників блоку немає');

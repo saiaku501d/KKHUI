@@ -10,6 +10,7 @@ import PlatformLabel from "../components/PlatformLabel.astro";
 import { getGameTitles } from "../lib/game-titles";
 import { latestNewsOfGames, newsKindLabels } from "../lib/game-news";
 import { catalogWarnings } from "../lib/catalog-warnings";
+import { catalogNews, newsDate, newsExcerpt } from "../lib/catalog-news";
 
 /** «56 ігор», «33 розробники», «21 розробник». */
 const plural = (count: number, [one, few, many]: [string, string, string]) => {
@@ -26,6 +27,8 @@ const promoted = games.filter((game) => (catalogWarnings.byGame.get(game.id)?.ba
 const updates = latestNewsOfGames(promoted, 8).map(({ game, news }) => ({
   game, news, title: getGameTitles(game).primary,
 }));
+// The latest news of the catalog itself.
+const homeNews = catalogNews.slice(0, 3);
 // Games most recently added to the catalog.
 const added = games
   .filter((game) => game.createdAt)
@@ -69,6 +72,24 @@ const added = games
         <div class="added-grid">
           {added.map((game) => <GameCard game={game as any} />)}
         </div>
+      </section>
+    )}
+
+    {homeNews.length > 0 && (
+      <section class="catalog-news" aria-labelledby="catalog-news-title">
+        <div class="section-head">
+          <h2 id="catalog-news-title">Новини каталогу</h2>
+          <a href="/news/">Усі новини →</a>
+        </div>
+        <ol class="catalog-news-list">
+          {homeNews.map((item) => (
+            <li>
+              <time datetime={item.date}>{newsDate(item.date)}</time>
+              <a class="catalog-news-title" href={`/news/${item.slug}/`}>{item.title}</a>
+              <p>{newsExcerpt(item.body, 170)}</p>
+            </li>
+          ))}
+        </ol>
       </section>
     )}
 
@@ -226,8 +247,54 @@ const added = games
   /* Each block of the home page stands apart: a clear gap above every section heading. */
   .updates,
   .added,
+  .catalog-news,
   :global(.memorial) {
     margin-top: 56px;
+  }
+
+  /* News of the catalog: up to three in a row, a date, a title and the beginning of the text. */
+  .catalog-news-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .catalog-news-list li {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid #2c3442;
+    border-radius: 10px;
+    background: #161b24;
+  }
+
+  .catalog-news-list time {
+    color: #8f9bb0;
+    font-size: 0.78rem;
+  }
+
+  .catalog-news-title {
+    color: #eef2fb;
+    font-weight: 700;
+    line-height: 1.35;
+    text-decoration: none;
+  }
+
+  .catalog-news-title:hover {
+    color: #aec4ff;
+    text-decoration: underline;
+  }
+
+  .catalog-news-list p {
+    margin: 0;
+    color: #aab4c5;
+    font-size: 0.88rem;
+    line-height: 1.55;
   }
 
   .lead {
@@ -389,9 +456,16 @@ const added = games
     }
   }
 
+  @media (max-width: 900px) {
+    .catalog-news-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
   @media (max-width: 700px) {
     .updates,
     .added,
+    .catalog-news,
     :global(.memorial) {
       margin-top: 44px;
     }

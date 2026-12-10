@@ -35,7 +35,9 @@ test('robots.txt і карта сайту: усе, крім сторінок п�
   const xml = await sitemap({ site }).text();
   const games = JSON.parse(file('src/data/games.json'));
   const developers = JSON.parse(file('src/data/developers.json'));
-  assert.equal(xml.match(/<url>/g).length, 6 + games.length + developers.length);
+  const news = JSON.parse(file('src/data/catalog-news.json')).filter(item => !item.draft);
+  assert.equal(xml.match(/<url>/g).length, 7 + games.length + developers.length + news.length);
+  assert.match(xml, /<loc>https:\/\/catalog\.pages\.dev\/news\/<\/loc>/);
   assert.match(xml, new RegExp(`<loc>https://catalog\\.pages\\.dev/games/${games[0].slug}/</loc>`));
   assert.doesNotMatch(xml, /\/edits\//);
   assert.doesNotMatch(await sitemap({ site: undefined }).text(), /<url>/);

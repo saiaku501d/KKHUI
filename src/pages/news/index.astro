@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { catalogNews, newsDate, newsExcerpt } from '../../lib/catalog-news';
+---
+
+<BaseLayout title="Новини каталогу · Каталог українських ігор" description="Новини каталогу українських ігор для дорослих: оголошення, підсумки й цікаві факти про ігри та розробників у каталозі.">
+  <main class="news-page">
+    <h1>Новини каталогу</h1>
+    <p class="lead">Оголошення, підсумки й цікаві факти про те, що є в каталозі. Новини самих ігор — на їхніх сторінках.</p>
+    {catalogNews.length > 0 ? (
+      <ol class="news-list">
+        {catalogNews.map(item => (
+          <li>
+            <time datetime={item.date}>{newsDate(item.date)}</time>
+            <h2><a href={`/news/${item.slug}/`}>{item.title}</a></h2>
+            <p>{newsExcerpt(item.body, 260)}</p>
+          </li>
+        ))}
+      </ol>
+    ) : (
+      <p class="empty">Новин поки немає.</p>
+    )}
+  </main>
+</BaseLayout>
+
+<style>
+  .news-page{width:min(100% - 32px, 760px);margin:36px auto 54px}
+  h1{margin:0 0 14px;line-height:1.2}
+  .lead{margin:0 0 26px;padding:2px 0 2px 16px;border-left:3px solid #4a6aa8;color:#dbe3f1;line-height:1.6}
+  .news-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+  .news-list li{padding:18px 0;border-top:1px solid #ffffff18}
+  .news-list li:first-child{border-top:0;padding-top:0}
+  time{font-size:.8rem;color:#9fadc3}
+  h2{margin:4px 0 8px;font-size:1.2rem;line-height:1.35}
+  h2 a{color:#eef2fb;text-decoration:none}
+  h2 a:hover{color:#aec4ff;text-decoration:underline}
+  .news-list p{margin:0;color:#b9c3d4;line-height:1.6}
+  .empty{color:#9fadc3}
+</style>

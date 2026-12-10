@@ -9,6 +9,7 @@ import { readFileSync } from "node:fs";
 import { z } from "zod";
 import { manualNewsSchema } from "./telegram-news.mjs";
 import { materialsSchema } from "./game-materials.mjs";
+import { catalogNewsIssues, catalogNewsPath, catalogNewsSchema } from "./catalog-news-core.mjs";
 
 import {
     releaseLabels,
@@ -547,6 +548,17 @@ if (editHistory) checkUnique(editHistory, "id", "edit history");
     } catch (error) {
         // No file yet means no materials.
         if (error.code !== "ENOENT") report(`${file}: ${error.message}`);
+    }
+}
+
+// News of the catalog itself (local panel «Новини каталогу»): the panel's schema, unique IDs and addresses, allowed links.
+{
+    try {
+        const parsed = catalogNewsSchema.safeParse(JSON.parse(readFileSync(catalogNewsPath, "utf8")));
+        if (!parsed.success) for (const issue of parsed.error.issues) report(`${catalogNewsPath} → ${issue.path.join(".")}: ${issue.message}`);
+        else for (const issue of catalogNewsIssues(parsed.data)) report(`${catalogNewsPath}: ${issue}`);
+    } catch (error) {
+        if (error.code !== "ENOENT") report(`${catalogNewsPath}: ${error.message}`);
     }
 }
 

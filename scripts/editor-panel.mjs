@@ -18,6 +18,7 @@ import {
 import { renderParticipationEditor, saveParticipationFromForm } from "./participation-editor.mjs";
 import { fetchNewsDraft, renderNewsEditor, saveNews } from "./news-editor.mjs";
 import { fetchMaterialDraft, renderMaterialsEditor, saveMaterial } from "./materials-editor.mjs";
+import { renderCatalogNewsEditor, saveCatalogNews } from "./catalog-news-editor.mjs";
 import { decideCatalogEdit, editableFields, proposalInput } from "./catalog-edits.mjs";
 import { historyFieldName } from "./edit-fields.mjs";
 import { textDiff } from "./text-diff.mjs";
@@ -33,6 +34,11 @@ const run = promisify(execFile);
 const root = fileURLToPath(new URL("../", import.meta.url));
 const queueScript = join(root, "scripts", "review-queue.mjs");
 const gameEditorUiScript = join(root, "scripts", "game-editor-ui.js");
+// «Новини каталогу»: the page's script and the markup it shares with the site (for the preview).
+const catalogNewsScripts = {
+  "/catalog-news-editor/ui.js": join(root, "scripts", "catalog-news-editor-ui.js"),
+  "/catalog-news-editor/markup.js": join(root, "scripts", "news-markup.js"),
+};
 const developerEditorUiScript = join(root, "scripts", "developer-editor-ui.js");
 const formDraftScript = join(root, "scripts", "form-drafts.js");
 const linkEditorScript = join(root, "scripts", "link-editor-ui.js");
@@ -416,7 +422,7 @@ function page(items, url) {
     ? `data-submitted-draft="/${edit.kind}-editor/${edit.create ? "create" : "save"}:${escapeHtml(edit.create ? "new" : edit.recordId)}"` : "";
   return `<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Редакторська панель · Локальний каталог</title><style>${styles}</style></head><body>
-    <header><h1>Редакторська черга</h1><p>Локальна панель · тільки цей комп'ютер · жодної автоматичної публікації · <a href="/game-editor">Ігри</a> · <a href="/game-editor/new">+ Нова гра</a> · <a href="/developer-editor">Розробники</a> · <a href="/developer-editor/new">+ Новий розробник</a> · <a href="/participation">Учасники та команди</a> · <a href="/news-editor">Новини з Telegram</a> · <a href="/materials-editor">Матеріали</a> · <a href="/warning-claims">Твердження</a> · <a href="/localization-review">Перевірка мов</a> · <a href="/?source=steam_history">Історія Steam</a></p></header>
+    <header><h1>Редакторська черга</h1><p>Локальна панель · тільки цей комп'ютер · жодної автоматичної публікації · <a href="/game-editor">Ігри</a> · <a href="/game-editor/new">+ Нова гра</a> · <a href="/developer-editor">Розробники</a> · <a href="/developer-editor/new">+ Новий розробник</a> · <a href="/participation">Учасники та команди</a> · <a href="/news-editor">Новини з Telegram</a> · <a href="/materials-editor">Матеріали</a> · <a href="/catalog-news-editor">Новини каталогу</a> · <a href="/warning-claims">Твердження</a> · <a href="/localization-review">Перевірка мов</a> · <a href="/?source=steam_history">Історія Steam</a></p></header>
     ${id ? `<main class="single"><nav class="item-nav"><a href="${escapeHtml(listUrl)}">← До списку</a>
       ${next && next.id !== selected?.id ? `<a class="next" href="${escapeHtml(urlFor(next.id, url.searchParams))}">Наступна правка: ${escapeHtml(next.title)} →</a>` : ""}</nav>
       <section class="panel"><h2 class="panel-title">${selected?.status === "observed" ? "Історія Steam" : "Перегляд і рішення"}</h2>
@@ -522,6 +528,32 @@ const server = createServer(async (req, res) => {
         if (!error.status || error.status >= 500) throw error;
         const draft = url.pathname === "/news-editor/save" && !form.get("delete") ? kept : null;
         respond(res, error.status, await renderNewsEditor(csrfToken, {draft, gameId: kept.gameId, error: error.message}));
+      }
+    } else if (req.method === "GET" && Object.hasOwn(catalogNewsScripts, url.pathname)) {
+      respond(res, 200, await readFile(catalogNewsScripts[url.pathname], "utf8"), "application/javascript; charset=utf-8");
+    } else if (req.method === "GET" && url.pathname === "/catalog-news-editor") {
+      respond(res, 200, await renderCatalogNewsEditor(csrfToken, {notice: url.searchParams.get("notice") ?? "",
+        editId: url.searchParams.get("edit") ?? ""}));
+    } else if (req.method === "POST" && url.pathname === "/catalog-news-editor/save") {
+      if (!isAllowedFormRequest(req)) {
+        respond(res, 403, "Неприпустимий запит", "text/plain; charset=utf-8");
+        return;
+      }
+      const form = new URLSearchParams(await bodyText(req, 128 * 1024));
+      if (form.getAll("token").length !== 1 || form.get("token") !== csrfToken) {
+        respond(res, 403, "Невірний захисний токен", "text/plain; charset=utf-8");
+        return;
+      }
+      try {
+        const outcome = await serialize(() => saveCatalogNews(form));
+        res.writeHead(303, {Location: `/catalog-news-editor?${new URLSearchParams({notice: outcome.notice})}`, "Cache-Control": "no-store"});
+        res.end();
+      } catch (error) {
+        if (!error.status || error.status >= 500) throw error;
+        // Mistakes are shown on the same page, with what was entered kept.
+        const draft = form.get("delete") ? null : {id: form.get("id") || undefined, title: form.get("title") ?? "", date: form.get("date") ?? "",
+          body: form.get("body") ?? "", draft: form.get("draft") === "1" || undefined};
+        respond(res, error.status, await renderCatalogNewsEditor(csrfToken, {draft, error: error.message}));
       }
     } else if (req.method === "GET" && url.pathname === "/materials-editor") {
       respond(res, 200, await renderMaterialsEditor(csrfToken, {notice: url.searchParams.get("notice") ?? "",

@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewsText from '../../components/NewsText.astro';
+import { catalogNews, newsDate, newsExcerpt } from '../../lib/catalog-news';
+import type { CatalogNews } from '../../lib/catalog-news';
+
+export function getStaticPaths() {
+  return catalogNews.map(item => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+const { item } = Astro.props as { item: CatalogNews };
+---
+
+<BaseLayout title={`${item.title} · Новини каталогу`} description={newsExcerpt(item.body, 160)}>
+  <main class="news-item">
+    <p class="crumbs"><a href="/news/">← Новини каталогу</a></p>
+    <article>
+      <h1>{item.title}</h1>
+      <p class="date"><time datetime={item.date}>{newsDate(item.date)}</time></p>
+      <NewsText body={item.body} />
+    </article>
+  </main>
+</BaseLayout>
+
+<style>
+  .news-item{width:min(100% - 32px, 760px);margin:30px auto 54px}
+  .crumbs{margin:0 0 18px;font-size:.88rem}
+  .crumbs a{color:#aec4ff;text-decoration:none}
+  .crumbs a:hover{text-decoration:underline}
+  h1{margin:0 0 6px;line-height:1.25}
+  .date{margin:0 0 22px;color:#9fadc3;font-size:.88rem}
+</style>
