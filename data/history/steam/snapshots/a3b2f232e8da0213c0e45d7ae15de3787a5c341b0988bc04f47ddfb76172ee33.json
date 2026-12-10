@@ -1,0 +1,27 @@
+{
+  "sha256": "a3b2f232e8da0213c0e45d7ae15de3787a5c341b0988bc04f47ddfb76172ee33",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-001",
+    "appId": "4546480",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "Along the Lonely Shadows",
+      "developers": [
+        "S and L Interplanetary Trading Company"
+      ],
+      "publishers": [
+        " S and L Interplanetary Trading Company"
+      ],
+      "supportedLanguagesRaw": "English, Ukrainian",
+      "isFree": false,
+      "releaseDate": "2027",
+      "comingSoon": true,
+      "isEarlyAccess": false
+    }
+  }
+}

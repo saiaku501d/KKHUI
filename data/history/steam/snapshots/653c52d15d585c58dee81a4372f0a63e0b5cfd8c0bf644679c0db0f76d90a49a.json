@@ -1,0 +1,27 @@
+{
+  "sha256": "653c52d15d585c58dee81a4372f0a63e0b5cfd8c0bf644679c0db0f76d90a49a",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-charming-blood-cf137ae76cfcdd78",
+    "appId": "2055060",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "Charming Blood",
+      "developers": [
+        "Meowgical Games"
+      ],
+      "publishers": [
+        "Meowgical Games"
+      ],
+      "supportedLanguagesRaw": "English, Ukrainian, Russian",
+      "isFree": false,
+      "releaseDate": "Nov 27, 2024",
+      "comingSoon": false,
+      "isEarlyAccess": false
+    }
+  }
+}

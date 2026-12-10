@@ -723,6 +723,16 @@
           "other"
         ],
         "public": true
+      },
+      {
+        "id": "link-53fe6401-3b75-4a19-851b-da622ed87b0d",
+        "platform": "other",
+        "label": "Куток",
+        "url": "https://kutok.io/meowgical-games",
+        "roles": [
+          "other"
+        ],
+        "public": true
       }
     ],
     "avatar": "https://i.postimg.cc/kgyyCQfx/Meowgical-Games.png",
@@ -738,9 +748,15 @@
         "language": "en",
         "text": "MEOWGICAL GAMES: love, comedy, dating and excitement. Do you ready to start?",
         "observedOn": "2026-12-06"
+      },
+      {
+        "linkId": "link-53fe6401-3b75-4a19-851b-da622ed87b0d",
+        "language": "uk",
+        "text": "Cтудія розробки візуальних новел 🌟😻",
+        "observedOn": "2026-12-10"
       }
     ],
-    "updatedAt": "2026-12-06"
+    "updatedAt": "2026-12-10"
   },
   {
     "id": "dev-milk-poison-b25b7bc1175abf8f",
@@ -2166,5 +2182,99 @@
       "unconfirmed": true,
       "note": "Харків'янин. Втрачено зв'язок із перших днів повномасштабного вторгнення"
     }
+  },
+  {
+    "id": "dev-tinelis-3b5829f66902964b",
+    "slug": "tinelis",
+    "name": "Tinelis",
+    "country": "Україна",
+    "type": "unknown",
+    "aliases": [],
+    "links": [
+      {
+        "id": "link-7503bd30-99a8-456d-87eb-668bd5f1719a",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/developer/tinelis",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-9262dbd0-3cdb-4b5e-a360-fe65bc24d6bd",
+        "platform": "itch",
+        "label": "itch.io",
+        "url": "https://tinelis.itch.io/",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-fbebaa6a-0c33-4843-ae31-1511f243c84a",
+        "platform": "patreon",
+        "label": "Patreon",
+        "url": "https://www.patreon.com/cw/Tinelis",
+        "roles": [
+          "support"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-35ee2827-f6b7-474f-a919-79572d78de2a",
+        "platform": "discord",
+        "label": "Discord",
+        "url": "https://discord.com/channels/1403352716100767814/1403354935126659206",
+        "roles": [
+          "community"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-ce69f7ff-a56a-4caa-9c6e-6a7db1d07964",
+        "platform": "youtube",
+        "label": "YouTube",
+        "url": "https://www.youtube.com/@Tinelis",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      }
+    ],
+    "avatar": "https://i.postimg.cc/263v8gG6/Tinelis.png",
+    "createdAt": "2026-12-10",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-fbebaa6a-0c33-4843-ae31-1511f243c84a",
+        "language": "en",
+        "text": "We're a two-person team from Ukraine making dark fantasy games.",
+        "observedOn": "2026-12-10"
+      }
+    ],
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "dev-berry-games-3d5b4834c500a53f",
+    "slug": "berry-games",
+    "name": "BERRY games",
+    "country": "Не встановлено",
+    "type": "studio",
+    "aliases": [],
+    "links": [
+      {
+        "id": "link-9fb2dd2c-87d2-4ab5-beb0-455e0bf9acd5",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/search/?developer=BERRY%20games",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      }
+    ],
+    "avatar": null,
+    "createdAt": "2026-12-10",
+    "updatedAt": "2026-12-10"
   }
 ]

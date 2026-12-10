@@ -1,401 +1,641 @@
 {
-  "checkedAt": "2026-12-09T21:36:24.365Z",
+  "checkedAt": "2026-12-10T11:50:27.368Z",
   "successful": 45,
   "targets": 45,
   "changes": [
     {
-      "gameId": "game-charming-blood-cf137ae76cfcdd78",
-      "title": "Чаруюча кров",
-      "kind": "first_snapshot",
+      "gameId": "game-001",
+      "title": "Вздовж самотніх тіней",
+      "kind": "changed",
       "fields": [
         {
-          "field": "name",
+          "field": "publishers",
           "before": null,
-          "after": "Charming Blood"
-        },
+          "after": [
+            " S and L Interplanetary Trading Company"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "game-002",
+      "title": "Virtual Girlfriend Lia",
+      "kind": "changed",
+      "fields": [
         {
-          "field": "developers",
+          "field": "publishers",
+          "before": null,
+          "after": [
+            "Soer Game Sudio"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "game-c7ce2fb0-65bc-417a-b420-453376c7b615",
+      "title": "Краща угода",
+      "kind": "changed",
+      "fields": [
+        {
+          "field": "publishers",
+          "before": null,
+          "after": [
+            "zegamez"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "game-our-red-string-f3ca82a2dc3cdf89",
+      "title": "Our Red String",
+      "kind": "changed",
+      "fields": [
+        {
+          "field": "publishers",
+          "before": null,
+          "after": [
+            "TinyHat Studios"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "game-shut-up-and-dance-ed486ae5f9829f55",
+      "title": "Shut Up and Dance",
+      "kind": "changed",
+      "fields": [
+        {
+          "field": "publishers",
+          "before": null,
+          "after": [
+            "Boring Games"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "game-lewd-massage-027320f782322637",
+      "title": "Lewd Massage",
+      "kind": "changed",
+      "fields": [
+        {
+          "field": "publishers",
+          "before": null,
+          "after": [
+            "TheAesthetik"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "game-parasite-echo-ddebf6ade16924b3",
+      "title": "Parasite Echo",
+      "kind": "changed",
+      "fields": [
+        {
+          "field": "publishers",
+          "before": null,
+          "after": [
+            "TheAesthetik"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "game-the-ark-sci-fi-adult-game-9a04ec974026090e",
+      "title": "The Ark: Sci-Fi Adult Game",
+      "kind": "changed",
+      "fields": [
+        {
+          "field": "publishers",
+          "before": null,
+          "after": [
+            "TheAesthetik"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "game-velvets-veil-ea02e8bff1225991",
+      "title": "Velvet's Veil",
+      "kind": "changed",
+      "fields": [
+        {
+          "field": "publishers",
+          "before": null,
+          "after": [
+            "TheAesthetik"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "game-hentai-nazi-girl-c18157d3e2746c65",
+      "title": "HENTAI: NAZI GIRL",
+      "kind": "changed",
+      "fields": [
+        {
+          "field": "publishers",
+          "before": null,
+          "after": [
+            "DarkLight Studio"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "game-hentai-secrets-82a396856e8a0e0d",
+      "title": "Hentai Secrets",
+      "kind": "changed",
+      "fields": [
+        {
+          "field": "publishers",
+          "before": null,
+          "after": [
+            "DarkLight Studio"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "game-hentai-angel-smite-the-nazis-3e4511c258dc3ed6",
+      "title": "Hentai Angel: Smite the Nazis",
+      "kind": "changed",
+      "fields": [
+        {
+          "field": "publishers",
+          "before": null,
+          "after": [
+            "DarkLight Studio"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "game-st-maria-village-6019b853e56f3191",
+      "title": "St. Maria Village",
+      "kind": "changed",
+      "fields": [
+        {
+          "field": "publishers",
+          "before": null,
+          "after": [
+            "Ecclesia Feriae"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "game-the-knight-of-the-crimson-tower-064bd31ef2b74d07",
+      "title": "The Knight of the Crimson Tower",
+      "kind": "changed",
+      "fields": [
+        {
+          "field": "publishers",
+          "before": null,
+          "after": [
+            "Ikuku",
+            "VISUAL FLOSS"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "game-raid-496c17c2efdb8f93",
+      "title": "Raid",
+      "kind": "changed",
+      "fields": [
+        {
+          "field": "publishers",
+          "before": null,
+          "after": [
+            "Ikuku",
+            "VISUAL FLOSS"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "game-lifesigns-576d7de7f319ad8d",
+      "title": "Lifesigns",
+      "kind": "changed",
+      "fields": [
+        {
+          "field": "publishers",
+          "before": null,
+          "after": [
+            "Ikuku",
+            "VISUAL FLOSS"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "game-for-ever-melancholia-a4c792d498b1badd",
+      "title": "For Ever Melancholia",
+      "kind": "changed",
+      "fields": [
+        {
+          "field": "publishers",
+          "before": null,
+          "after": [
+            "Ikuku",
+            "VISUAL FLOSS"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "game-phantoms-68a6602cc8feab89",
+      "title": "Phantoms",
+      "kind": "changed",
+      "fields": [
+        {
+          "field": "publishers",
+          "before": null,
+          "after": [
+            "Ikuku",
+            "VISUAL FLOSS"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "game-sand-story-1f4eb384413c81dc",
+      "title": "Пляжна історія",
+      "kind": "changed",
+      "fields": [
+        {
+          "field": "publishers",
           "before": null,
           "after": [
             "Meowgical Games"
           ]
-        },
+        }
+      ]
+    },
+    {
+      "gameId": "game-office-love-affair-c8a163e28d8ae2ca",
+      "title": "Office Love Affair",
+      "kind": "changed",
+      "fields": [
         {
-          "field": "supportedLanguagesRaw",
+          "field": "publishers",
           "before": null,
-          "after": "English, Ukrainian, Russian"
-        },
+          "after": [
+            "Milk Poison"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "game-milf-city-8b0d57aff86f0893",
+      "title": "Milf City",
+      "kind": "changed",
+      "fields": [
         {
-          "field": "isFree",
+          "field": "publishers",
           "before": null,
-          "after": false
-        },
+          "after": [
+            "Milk Poison"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "game-milf-hunter-50663ac809db3081",
+      "title": "MILF HUNTER",
+      "kind": "changed",
+      "fields": [
         {
-          "field": "releaseDate",
+          "field": "publishers",
           "before": null,
-          "after": "Nov 27, 2024"
-        },
+          "after": [
+            "Milk Poison"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "game-animal-wish-d6f71fece5e514bf",
+      "title": "Animal Wish",
+      "kind": "changed",
+      "fields": [
         {
-          "field": "comingSoon",
+          "field": "publishers",
           "before": null,
-          "after": false
-        },
+          "after": [
+            "Milk Poison"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "game-yokais-wish-aa58e89fd4b20a52",
+      "title": "Yokai's Wish",
+      "kind": "changed",
+      "fields": [
         {
-          "field": "isEarlyAccess",
+          "field": "publishers",
           "before": null,
-          "after": false
+          "after": [
+            "Milk Poison"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "game-sister-wish-cf8a45a619236197",
+      "title": "Sister Wish",
+      "kind": "changed",
+      "fields": [
+        {
+          "field": "publishers",
+          "before": null,
+          "after": [
+            "Milk Poison"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "game-isekai-hero-86790cccaa1fcc71",
+      "title": "Isekai Hero",
+      "kind": "changed",
+      "fields": [
+        {
+          "field": "publishers",
+          "before": null,
+          "after": [
+            "Milk Poison"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "game-hentai-shinobi-d1fdf8c9a37d3166",
+      "title": "Hentai Shinobi",
+      "kind": "changed",
+      "fields": [
+        {
+          "field": "publishers",
+          "before": null,
+          "after": [
+            "Milk Poison"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "game-hentai-cowgirl-a7906a61e6d0484c",
+      "title": "Hentai Cowgirl",
+      "kind": "changed",
+      "fields": [
+        {
+          "field": "publishers",
+          "before": null,
+          "after": [
+            "Milk Poison"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "game-hentai-barmaid-b028b0b5b4089f62",
+      "title": "Hentai Barmaid",
+      "kind": "changed",
+      "fields": [
+        {
+          "field": "publishers",
+          "before": null,
+          "after": [
+            "Milk Poison"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "game-hentai-pop-star-966435f5d1dc4ec3",
+      "title": "Hentai Pop Star",
+      "kind": "changed",
+      "fields": [
+        {
+          "field": "publishers",
+          "before": null,
+          "after": [
+            "Milk Poison"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "game-hentai-spacegirl-ab8f443e0722b3d1",
+      "title": "Hentai Spacegirl",
+      "kind": "changed",
+      "fields": [
+        {
+          "field": "publishers",
+          "before": null,
+          "after": [
+            "Milk Poison"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "game-hentai-archer-be658618ab9256b9",
+      "title": "Hentai Archer",
+      "kind": "changed",
+      "fields": [
+        {
+          "field": "publishers",
+          "before": null,
+          "after": [
+            "Milk Poison"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "game-virtual-girlfriend-25dbb009421347d3",
+      "title": "Virtual Girlfriend",
+      "kind": "changed",
+      "fields": [
+        {
+          "field": "publishers",
+          "before": null,
+          "after": [
+            "SoerGameStudio"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "game-lustful-beauties-forbidden-pleasures-03a50720370b30e3",
+      "title": "Lustful Beauties: Forbidden Pleasures",
+      "kind": "changed",
+      "fields": [
+        {
+          "field": "publishers",
+          "before": null,
+          "after": [
+            "SpacePine Development"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "game-desktop-companion-alt-girl-1753fe7a3fb36f59",
+      "title": "Desktop Companion: Alt Girl",
+      "kind": "changed",
+      "fields": [
+        {
+          "field": "publishers",
+          "before": null,
+          "after": [
+            "SpacePine Development"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "game-the-last-barbarian-rebirth-f591746094c76992",
+      "title": "The Last Barbarian Rebirth",
+      "kind": "changed",
+      "fields": [
+        {
+          "field": "publishers",
+          "before": null,
+          "after": [
+            "Viktor Black"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "game-charming-blood-cf137ae76cfcdd78",
+      "title": "Чаруюча кров",
+      "kind": "changed",
+      "fields": [
+        {
+          "field": "publishers",
+          "before": null,
+          "after": [
+            "Meowgical Games"
+          ]
         }
       ]
     },
     {
       "gameId": "game-cradle-c9d5ff1d35711dea",
       "title": "Cradle",
-      "kind": "first_snapshot",
+      "kind": "changed",
       "fields": [
         {
-          "field": "name",
-          "before": null,
-          "after": "Cradle"
-        },
-        {
-          "field": "developers",
+          "field": "publishers",
           "before": null,
           "after": [
             "Flying Cafe for Semianimals"
           ]
-        },
-        {
-          "field": "supportedLanguagesRaw",
-          "before": null,
-          "after": "English<strong>*</strong>, Russian<strong>*</strong>, Ukrainian<strong>*</strong>, German, Polish, Spanish - Spain, French, Turkish<br><strong>*</strong>languages with full audio support"
-        },
-        {
-          "field": "isFree",
-          "before": null,
-          "after": false
-        },
-        {
-          "field": "releaseDate",
-          "before": null,
-          "after": "Jul 24, 2015"
-        },
-        {
-          "field": "comingSoon",
-          "before": null,
-          "after": false
-        },
-        {
-          "field": "isEarlyAccess",
-          "before": null,
-          "after": false
         }
       ]
     },
     {
       "gameId": "game-starcult-night-twisted-age-6b138103c4862235",
       "title": "STARCULT Night Twisted Age",
-      "kind": "first_snapshot",
+      "kind": "changed",
       "fields": [
         {
-          "field": "name",
-          "before": null,
-          "after": "STARCULT Night Twisted Age"
-        },
-        {
-          "field": "developers",
+          "field": "publishers",
           "before": null,
           "after": [
             "NOT A CAT STUDIOS"
           ]
-        },
-        {
-          "field": "supportedLanguagesRaw",
-          "before": null,
-          "after": "English<strong>*</strong><br><strong>*</strong>languages with full audio support"
-        },
-        {
-          "field": "isFree",
-          "before": null,
-          "after": false
-        },
-        {
-          "field": "releaseDate",
-          "before": null,
-          "after": "Dec 4, 2026"
-        },
-        {
-          "field": "comingSoon",
-          "before": null,
-          "after": false
-        },
-        {
-          "field": "isEarlyAccess",
-          "before": null,
-          "after": true
         }
       ]
     },
     {
       "gameId": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d",
       "title": "Космічний Тиск 3D: Прелюдія",
-      "kind": "first_snapshot",
+      "kind": "changed",
       "fields": [
         {
-          "field": "name",
-          "before": null,
-          "after": "Space Pressure 3D: Prelude"
-        },
-        {
-          "field": "developers",
+          "field": "publishers",
           "before": null,
           "after": [
-            "Maze Team"
+            "Tinaynox"
           ]
-        },
-        {
-          "field": "supportedLanguagesRaw",
-          "before": null,
-          "after": "English, Russian, Ukrainian"
-        },
-        {
-          "field": "isFree",
-          "before": null,
-          "after": true
-        },
-        {
-          "field": "releaseDate",
-          "before": null,
-          "after": "Sep 12, 2023"
-        },
-        {
-          "field": "comingSoon",
-          "before": null,
-          "after": false
-        },
-        {
-          "field": "isEarlyAccess",
-          "before": null,
-          "after": false
         }
       ]
     },
     {
       "gameId": "game-the-soul-box-fb62739e0db674f8",
       "title": "The Soul Box",
-      "kind": "first_snapshot",
+      "kind": "changed",
       "fields": [
         {
-          "field": "name",
-          "before": null,
-          "after": "The Soul Box"
-        },
-        {
-          "field": "developers",
+          "field": "publishers",
           "before": null,
           "after": [
-            "Ikuku"
+            "Ikuku",
+            "VISUAL FLOSS"
           ]
-        },
-        {
-          "field": "supportedLanguagesRaw",
-          "before": null,
-          "after": "English"
-        },
-        {
-          "field": "isFree",
-          "before": null,
-          "after": false
-        },
-        {
-          "field": "releaseDate",
-          "before": null,
-          "after": "May 23, 2022"
-        },
-        {
-          "field": "comingSoon",
-          "before": null,
-          "after": false
-        },
-        {
-          "field": "isEarlyAccess",
-          "before": null,
-          "after": false
         }
       ]
     },
     {
       "gameId": "game-shadow-of-the-moonlight-c63d836e462cdf8b",
       "title": "Shadow of the Moonlight",
-      "kind": "first_snapshot",
+      "kind": "changed",
       "fields": [
         {
-          "field": "name",
-          "before": null,
-          "after": "Shadow of the Moonlight"
-        },
-        {
-          "field": "developers",
+          "field": "publishers",
           "before": null,
           "after": [
             "Tinelis"
           ]
-        },
-        {
-          "field": "supportedLanguagesRaw",
-          "before": null,
-          "after": "English, Simplified Chinese, Korean, Ukrainian, Japanese, Spanish - Latin America, Spanish - Spain, French, Polish"
-        },
-        {
-          "field": "isFree",
-          "before": null,
-          "after": false
-        },
-        {
-          "field": "releaseDate",
-          "before": null,
-          "after": "Coming soon"
-        },
-        {
-          "field": "comingSoon",
-          "before": null,
-          "after": true
-        },
-        {
-          "field": "isEarlyAccess",
-          "before": null,
-          "after": false
         }
       ]
     },
     {
       "gameId": "game-conflux-prologue-3bca40aa2f64d449",
       "title": "Conflux: Prologue",
-      "kind": "first_snapshot",
+      "kind": "changed",
       "fields": [
         {
-          "field": "name",
-          "before": null,
-          "after": "Conflux: Prologue"
-        },
-        {
-          "field": "developers",
+          "field": "publishers",
           "before": null,
           "after": [
             "BERRY games"
           ]
-        },
-        {
-          "field": "supportedLanguagesRaw",
-          "before": null,
-          "after": "English<strong>*</strong>, Ukrainian<br><strong>*</strong>languages with full audio support"
-        },
-        {
-          "field": "isFree",
-          "before": null,
-          "after": true
-        },
-        {
-          "field": "releaseDate",
-          "before": null,
-          "after": "May 20, 2024"
-        },
-        {
-          "field": "comingSoon",
-          "before": null,
-          "after": false
-        },
-        {
-          "field": "isEarlyAccess",
-          "before": null,
-          "after": false
         }
       ]
     },
     {
       "gameId": "game-conflux-09b42390568dbb98",
       "title": "Conflux",
-      "kind": "first_snapshot",
+      "kind": "changed",
       "fields": [
         {
-          "field": "name",
-          "before": null,
-          "after": "Conflux"
-        },
-        {
-          "field": "developers",
+          "field": "publishers",
           "before": null,
           "after": [
             "BERRY games"
           ]
-        },
-        {
-          "field": "supportedLanguagesRaw",
-          "before": null,
-          "after": "English<strong>*</strong>, French, Italian, German, Spanish - Spain, Ukrainian<br><strong>*</strong>languages with full audio support"
-        },
-        {
-          "field": "isFree",
-          "before": null,
-          "after": false
-        },
-        {
-          "field": "releaseDate",
-          "before": null,
-          "after": "Coming soon"
-        },
-        {
-          "field": "comingSoon",
-          "before": null,
-          "after": true
-        },
-        {
-          "field": "isEarlyAccess",
-          "before": null,
-          "after": false
         }
       ]
     },
     {
       "gameId": "game-rose-in-the-mist-c718886029ffdcf1",
       "title": "Троянда в Тумані",
-      "kind": "first_snapshot",
+      "kind": "changed",
       "fields": [
         {
-          "field": "name",
-          "before": null,
-          "after": "Rose in the Mist"
-        },
-        {
-          "field": "developers",
+          "field": "publishers",
           "before": null,
           "after": [
             "KOSTIANTYN L"
           ]
-        },
-        {
-          "field": "supportedLanguagesRaw",
-          "before": null,
-          "after": "Ukrainian"
-        },
-        {
-          "field": "isFree",
-          "before": null,
-          "after": false
-        },
-        {
-          "field": "releaseDate",
-          "before": null,
-          "after": "Dec 30, 2026"
-        },
-        {
-          "field": "comingSoon",
-          "before": null,
-          "after": true
-        },
-        {
-          "field": "isEarlyAccess",
-          "before": null,
-          "after": false
         }
       ]
     }

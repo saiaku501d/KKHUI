@@ -1,0 +1,28 @@
+{
+  "sha256": "957fe90173b70f7aab6f173971678865e3588a5afbb458512c80e4807d7f46e9",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-the-knight-of-the-crimson-tower-064bd31ef2b74d07",
+    "appId": "1187190",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "The Knight of the Crimson Tower",
+      "developers": [
+        "Ikuku"
+      ],
+      "publishers": [
+        "Ikuku",
+        "VISUAL FLOSS"
+      ],
+      "supportedLanguagesRaw": "English, Ukrainian",
+      "isFree": false,
+      "releaseDate": "Nov 20, 2019",
+      "comingSoon": false,
+      "isEarlyAccess": false
+    }
+  }
+}

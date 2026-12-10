@@ -1,0 +1,27 @@
+{
+  "sha256": "4764cb3bd7be4d452b2fd173bb2dc5d68b6c10b0db6ce8dfb4d621c459cd610c",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-shadow-of-the-moonlight-c63d836e462cdf8b",
+    "appId": "3967330",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "Shadow of the Moonlight",
+      "developers": [
+        "Tinelis"
+      ],
+      "publishers": [
+        "Tinelis"
+      ],
+      "supportedLanguagesRaw": "English, Simplified Chinese, Korean, Ukrainian, Japanese, Spanish - Latin America, Spanish - Spain, French, Polish",
+      "isFree": false,
+      "releaseDate": "Coming soon",
+      "comingSoon": true,
+      "isEarlyAccess": false
+    }
+  }
+}

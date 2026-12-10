@@ -3,7 +3,7 @@
   "entries": {
     "game-002": {
       "steam": {
-        "checkedAt": "2026-12-10T12:06:35.969Z",
+        "checkedAt": "2026-12-10T12:08:45.594Z",
         "count": 11,
         "percent": 18,
         "score": 3
@@ -11,7 +11,7 @@
     },
     "game-c7ce2fb0-65bc-417a-b420-453376c7b615": {
       "steam": {
-        "checkedAt": "2026-12-10T12:06:35.969Z",
+        "checkedAt": "2026-12-10T12:08:45.594Z",
         "count": 52,
         "percent": 88,
         "score": 8
@@ -19,38 +19,56 @@
     },
     "game-our-red-string-f3ca82a2dc3cdf89": {
       "steam": {
-        "checkedAt": "2026-12-10T12:06:35.969Z",
+        "checkedAt": "2026-12-10T12:08:45.594Z",
         "count": 157,
         "percent": 97,
         "score": 8
+      },
+      "itch": {
+        "checkedAt": "2026-12-10T12:08:45.594Z",
+        "average": 4.6,
+        "count": 394,
+        "url": "https://eva-kiss.itch.io/our-red-string"
       }
     },
     "game-shut-up-and-dance-ed486ae5f9829f55": {
       "steam": {
-        "checkedAt": "2026-12-10T12:06:35.969Z",
+        "checkedAt": "2026-12-10T12:08:45.594Z",
         "count": 358,
         "percent": 83,
         "score": 8
+      },
+      "itch": {
+        "checkedAt": "2026-12-10T12:08:45.594Z",
+        "average": 4.4,
+        "count": 77,
+        "url": "https://boring-games.itch.io/shut-up-and-dance"
       }
     },
     "game-lewd-massage-027320f782322637": {
       "steam": {
-        "checkedAt": "2026-12-10T12:06:35.969Z",
+        "checkedAt": "2026-12-10T12:08:45.594Z",
         "count": 4,
         "percent": 25
       }
     },
     "game-the-ark-sci-fi-adult-game-9a04ec974026090e": {
       "steam": {
-        "checkedAt": "2026-12-10T12:06:35.969Z",
+        "checkedAt": "2026-12-10T12:08:45.594Z",
         "count": 17,
         "percent": 64,
         "score": 5
+      },
+      "itch": {
+        "checkedAt": "2026-12-10T12:08:45.594Z",
+        "average": 3,
+        "count": 27,
+        "url": "https://theaesthetik.itch.io/the-ark"
       }
     },
     "game-velvets-veil-ea02e8bff1225991": {
       "steam": {
-        "checkedAt": "2026-12-10T12:06:35.969Z",
+        "checkedAt": "2026-12-10T12:08:45.594Z",
         "count": 19,
         "percent": 68,
         "score": 5
@@ -58,7 +76,7 @@
     },
     "game-hentai-nazi-girl-c18157d3e2746c65": {
       "steam": {
-        "checkedAt": "2026-12-10T12:06:35.969Z",
+        "checkedAt": "2026-12-10T12:08:45.594Z",
         "count": 84,
         "percent": 84,
         "score": 8
@@ -66,7 +84,7 @@
     },
     "game-hentai-secrets-82a396856e8a0e0d": {
       "steam": {
-        "checkedAt": "2026-12-10T12:06:35.969Z",
+        "checkedAt": "2026-12-10T12:08:45.594Z",
         "count": 16,
         "percent": 18,
         "score": 3
@@ -74,7 +92,7 @@
     },
     "game-hentai-angel-smite-the-nazis-3e4511c258dc3ed6": {
       "steam": {
-        "checkedAt": "2026-12-10T12:06:35.969Z",
+        "checkedAt": "2026-12-10T12:08:45.594Z",
         "count": 43,
         "percent": 79,
         "score": 6
@@ -82,42 +100,42 @@
     },
     "game-the-knight-of-the-crimson-tower-064bd31ef2b74d07": {
       "steam": {
-        "checkedAt": "2026-12-10T12:06:35.969Z",
+        "checkedAt": "2026-12-10T12:08:45.594Z",
         "count": 6,
         "percent": 83
       }
     },
     "game-raid-496c17c2efdb8f93": {
       "steam": {
-        "checkedAt": "2026-12-10T12:06:35.969Z",
+        "checkedAt": "2026-12-10T12:08:45.594Z",
         "count": 6,
         "percent": 100
       }
     },
     "game-lifesigns-576d7de7f319ad8d": {
       "steam": {
-        "checkedAt": "2026-12-10T12:06:35.969Z",
+        "checkedAt": "2026-12-10T12:08:45.594Z",
         "count": 2,
         "percent": 50
       }
     },
     "game-for-ever-melancholia-a4c792d498b1badd": {
       "steam": {
-        "checkedAt": "2026-12-10T12:06:35.969Z",
+        "checkedAt": "2026-12-10T12:08:45.594Z",
         "count": 1,
         "percent": 100
       }
     },
     "game-phantoms-68a6602cc8feab89": {
       "steam": {
-        "checkedAt": "2026-12-10T12:06:35.969Z",
+        "checkedAt": "2026-12-10T12:08:45.594Z",
         "count": 1,
         "percent": 0
       }
     },
     "game-sand-story-1f4eb384413c81dc": {
       "steam": {
-        "checkedAt": "2026-12-10T12:06:35.969Z",
+        "checkedAt": "2026-12-10T12:08:45.594Z",
         "count": 12,
         "percent": 91,
         "score": 7
@@ -125,7 +143,7 @@
     },
     "game-office-love-affair-c8a163e28d8ae2ca": {
       "steam": {
-        "checkedAt": "2026-12-10T12:06:35.969Z",
+        "checkedAt": "2026-12-10T12:08:45.594Z",
         "count": 108,
         "percent": 62,
         "score": 5
@@ -133,7 +151,7 @@
     },
     "game-milf-city-8b0d57aff86f0893": {
       "steam": {
-        "checkedAt": "2026-12-10T12:06:35.969Z",
+        "checkedAt": "2026-12-10T12:08:45.594Z",
         "count": 320,
         "percent": 86,
         "score": 8
@@ -141,7 +159,7 @@
     },
     "game-milf-hunter-50663ac809db3081": {
       "steam": {
-        "checkedAt": "2026-12-10T12:06:35.969Z",
+        "checkedAt": "2026-12-10T12:08:45.594Z",
         "count": 101,
         "percent": 91,
         "score": 8
@@ -149,7 +167,7 @@
     },
     "game-animal-wish-d6f71fece5e514bf": {
       "steam": {
-        "checkedAt": "2026-12-10T12:06:35.969Z",
+        "checkedAt": "2026-12-10T12:08:45.594Z",
         "count": 84,
         "percent": 79,
         "score": 6
@@ -157,7 +175,7 @@
     },
     "game-yokais-wish-aa58e89fd4b20a52": {
       "steam": {
-        "checkedAt": "2026-12-10T12:06:35.969Z",
+        "checkedAt": "2026-12-10T12:08:45.594Z",
         "count": 64,
         "percent": 82,
         "score": 8
@@ -165,7 +183,7 @@
     },
     "game-sister-wish-cf8a45a619236197": {
       "steam": {
-        "checkedAt": "2026-12-10T12:06:35.969Z",
+        "checkedAt": "2026-12-10T12:08:45.594Z",
         "count": 75,
         "percent": 76,
         "score": 6
@@ -173,7 +191,7 @@
     },
     "game-isekai-hero-86790cccaa1fcc71": {
       "steam": {
-        "checkedAt": "2026-12-10T12:06:35.969Z",
+        "checkedAt": "2026-12-10T12:08:45.594Z",
         "count": 42,
         "percent": 78,
         "score": 6
@@ -181,49 +199,49 @@
     },
     "game-hentai-shinobi-d1fdf8c9a37d3166": {
       "steam": {
-        "checkedAt": "2026-12-10T12:06:35.969Z",
+        "checkedAt": "2026-12-10T12:08:45.594Z",
         "count": 4,
         "percent": 100
       }
     },
     "game-hentai-cowgirl-a7906a61e6d0484c": {
       "steam": {
-        "checkedAt": "2026-12-10T12:06:35.969Z",
+        "checkedAt": "2026-12-10T12:08:45.594Z",
         "count": 8,
         "percent": 100
       }
     },
     "game-hentai-barmaid-b028b0b5b4089f62": {
       "steam": {
-        "checkedAt": "2026-12-10T12:06:35.969Z",
+        "checkedAt": "2026-12-10T12:08:45.594Z",
         "count": 7,
         "percent": 85
       }
     },
     "game-hentai-pop-star-966435f5d1dc4ec3": {
       "steam": {
-        "checkedAt": "2026-12-10T12:06:35.969Z",
+        "checkedAt": "2026-12-10T12:08:45.594Z",
         "count": 4,
         "percent": 75
       }
     },
     "game-hentai-spacegirl-ab8f443e0722b3d1": {
       "steam": {
-        "checkedAt": "2026-12-10T12:06:35.969Z",
+        "checkedAt": "2026-12-10T12:08:45.594Z",
         "count": 5,
         "percent": 80
       }
     },
     "game-hentai-archer-be658618ab9256b9": {
       "steam": {
-        "checkedAt": "2026-12-10T12:06:35.969Z",
+        "checkedAt": "2026-12-10T12:08:45.594Z",
         "count": 7,
         "percent": 42
       }
     },
     "game-virtual-girlfriend-25dbb009421347d3": {
       "steam": {
-        "checkedAt": "2026-12-10T12:06:35.969Z",
+        "checkedAt": "2026-12-10T12:08:45.594Z",
         "count": 54,
         "percent": 29,
         "score": 4
@@ -231,21 +249,21 @@
     },
     "game-desktop-companion-alt-girl-1753fe7a3fb36f59": {
       "steam": {
-        "checkedAt": "2026-12-10T12:06:35.969Z",
+        "checkedAt": "2026-12-10T12:08:45.594Z",
         "count": 1,
         "percent": 0
       }
     },
     "game-charming-blood-cf137ae76cfcdd78": {
       "steam": {
-        "checkedAt": "2026-12-10T12:06:35.969Z",
+        "checkedAt": "2026-12-10T12:08:45.594Z",
         "count": 4,
         "percent": 50
       }
     },
     "game-cradle-c9d5ff1d35711dea": {
       "steam": {
-        "checkedAt": "2026-12-10T12:06:35.969Z",
+        "checkedAt": "2026-12-10T12:08:45.594Z",
         "count": 1868,
         "percent": 70,
         "score": 6
@@ -253,7 +271,7 @@
     },
     "game-starcult-night-twisted-age-6b138103c4862235": {
       "steam": {
-        "checkedAt": "2026-12-10T12:06:35.969Z",
+        "checkedAt": "2026-12-10T12:08:45.594Z",
         "count": 10,
         "percent": 100,
         "score": 7
@@ -261,25 +279,138 @@
     },
     "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d": {
       "steam": {
-        "checkedAt": "2026-12-10T12:06:35.969Z",
+        "checkedAt": "2026-12-10T12:08:45.594Z",
         "count": 127,
         "percent": 85,
         "score": 8
+      },
+      "itch": {
+        "checkedAt": "2026-12-10T12:08:45.594Z",
+        "average": 4.5,
+        "count": 4,
+        "url": "https://tinaynox.itch.io/space-pressure-3d-prelude"
       }
     },
     "game-the-soul-box-fb62739e0db674f8": {
       "steam": {
-        "checkedAt": "2026-12-10T12:06:35.969Z",
+        "checkedAt": "2026-12-10T12:08:45.594Z",
         "count": 2,
         "percent": 100
       }
     },
     "game-conflux-prologue-3bca40aa2f64d449": {
       "steam": {
-        "checkedAt": "2026-12-10T12:06:35.969Z",
+        "checkedAt": "2026-12-10T12:08:45.594Z",
         "count": 41,
         "percent": 85,
         "score": 7
+      }
+    },
+    "game-st-maria-village-6019b853e56f3191": {
+      "itch": {
+        "checkedAt": "2026-12-10T12:08:45.594Z",
+        "average": 4,
+        "count": 7,
+        "url": "https://ecclesia-feriae.itch.io/st-maria-village"
+      }
+    },
+    "Be The Girl-003": {
+      "itch": {
+        "checkedAt": "2026-12-10T12:08:45.594Z",
+        "average": 4,
+        "count": 107,
+        "url": "https://voytsik.itch.io/be-the-girl"
+      }
+    },
+    "game-bd99ae9d-a3ed-4b9e-8914-e5950d84d4cd": {
+      "itch": {
+        "checkedAt": "2026-12-10T12:08:45.594Z",
+        "average": 4.1,
+        "count": 263,
+        "url": "https://ndferretstudio.itch.io/the-bloodriver-saga-retransmitter"
+      },
+      "f95zone": {
+        "checkedAt": "2026-12-10T12:53:22.207Z",
+        "average": 3.2,
+        "count": 11
+      }
+    },
+    "game-ambers-breeding-quest-89fb125954721ad7": {
+      "itch": {
+        "checkedAt": "2026-12-10T12:08:45.594Z",
+        "average": 4.5,
+        "count": 899,
+        "url": "https://honhonmaid.itch.io/amber-quest"
+      }
+    },
+    "game-beauty-and-the-thug-7153058a1a9d9eff": {
+      "itch": {
+        "checkedAt": "2026-12-10T12:08:45.594Z",
+        "average": 4,
+        "count": 184,
+        "url": "https://zegamez.itch.io/beauty-and-the-thug"
+      }
+    },
+    "game-call-of-beyond-14de4fe8ff0f6956": {
+      "itch": {
+        "checkedAt": "2026-12-10T12:08:45.594Z",
+        "average": 4.1,
+        "count": 61,
+        "url": "https://call-of-beyond-team.itch.io/call-of-beyond-07"
+      }
+    },
+    "game-good-girl-gone-bad-e51e3e9b27aa90eb": {
+      "itch": {
+        "checkedAt": "2026-12-10T12:08:45.594Z",
+        "average": 4.6,
+        "count": 411,
+        "url": "https://eva-kiss.itch.io/good-girl-gone-bad"
+      }
+    },
+    "game-high-pressure-2c6751feaf1331af": {
+      "itch": {
+        "checkedAt": "2026-12-10T12:08:45.594Z",
+        "average": 3.8,
+        "count": 59,
+        "url": "https://peter-snayde.itch.io/high-pressure"
+      }
+    },
+    "game-routes-into-the-tomorrow-600fb863329cefe9": {
+      "itch": {
+        "checkedAt": "2026-12-10T12:08:45.594Z",
+        "average": 3.3,
+        "count": 9,
+        "url": "https://voytsik.itch.io/routes-into-the-tomorrow"
+      }
+    },
+    "game-wands-and-witches-2dedd44ac029d065": {
+      "itch": {
+        "checkedAt": "2026-12-10T12:08:45.594Z",
+        "average": 4.2,
+        "count": 188,
+        "url": "https://greatchikenstudio.itch.io/wands-and-witches"
+      }
+    },
+    "game-manuscript-another-way-a4e00f485a50622d": {
+      "itch": {
+        "checkedAt": "2026-12-10T12:08:45.594Z",
+        "average": 4,
+        "count": 5,
+        "url": "https://greatchikenstudio.itch.io/manuscript-another-way"
+      }
+    },
+    "game-night-adventure-13599ca892f78632": {
+      "itch": {
+        "checkedAt": "2026-12-10T12:08:45.594Z",
+        "average": 4.7,
+        "count": 222,
+        "url": "https://frazunk.itch.io/night-adventure-uncensored"
+      },
+      "dlsite": {
+        "checkedAt": "2026-12-10T12:51:33.460Z",
+        "average": 4.47,
+        "count": 954,
+        "url": "https://www.dlsite.com/maniax/work/=/product_id/RJ01065643.html"
       }
     }
   }

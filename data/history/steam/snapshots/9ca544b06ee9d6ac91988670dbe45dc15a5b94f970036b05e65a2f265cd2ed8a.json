@@ -1,0 +1,27 @@
+{
+  "sha256": "9ca544b06ee9d6ac91988670dbe45dc15a5b94f970036b05e65a2f265cd2ed8a",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-conflux-prologue-3bca40aa2f64d449",
+    "appId": "2849430",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "Conflux: Prologue",
+      "developers": [
+        "BERRY games"
+      ],
+      "publishers": [
+        "BERRY games"
+      ],
+      "supportedLanguagesRaw": "English<strong>*</strong>, Ukrainian<br><strong>*</strong>languages with full audio support",
+      "isFree": true,
+      "releaseDate": "May 20, 2024",
+      "comingSoon": false,
+      "isEarlyAccess": false
+    }
+  }
+}
