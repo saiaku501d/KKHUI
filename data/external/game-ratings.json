@@ -330,7 +330,7 @@
         "url": "https://ndferretstudio.itch.io/the-bloodriver-saga-retransmitter"
       },
       "f95zone": {
-        "checkedAt": "2026-12-10T12:53:22.207Z",
+        "checkedAt": "2026-12-10T13:03:44.669Z",
         "average": 3.2,
         "count": 11
       }
@@ -407,10 +407,39 @@
         "url": "https://frazunk.itch.io/night-adventure-uncensored"
       },
       "dlsite": {
-        "checkedAt": "2026-12-10T12:51:33.460Z",
+        "checkedAt": "2026-12-10T13:03:34.964Z",
         "average": 4.47,
         "count": 954,
         "url": "https://www.dlsite.com/maniax/work/=/product_id/RJ01065643.html"
+      }
+    },
+    "game-new-life-with-aunt-5ebc4be95dd35fa3": {
+      "dlsite": {
+        "checkedAt": "2026-12-10T13:03:34.964Z",
+        "average": 4.06,
+        "count": 130,
+        "url": "https://www.dlsite.com/maniax/work/=/product_id/RJ01011132.html"
+      }
+    },
+    "game-glimpses-of-the-past-619fc079d297087f": {
+      "f95zone": {
+        "checkedAt": "2026-12-10T13:03:44.669Z",
+        "average": 4.1,
+        "count": 38
+      }
+    },
+    "game-yuna-reborn-5ac72d2dbf3e096f": {
+      "f95zone": {
+        "checkedAt": "2026-12-10T13:03:44.669Z",
+        "average": 3.9,
+        "count": 72
+      }
+    },
+    "game-the-last-barbarian-rebirth-f591746094c76992": {
+      "f95zone": {
+        "checkedAt": "2026-12-10T13:03:44.669Z",
+        "average": 3.7,
+        "count": 68
       }
     }
   }
