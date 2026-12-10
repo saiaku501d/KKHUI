@@ -107,22 +107,51 @@ export const dlsiteRatingUrl = ({site, id}) =>
   `https://www.dlsite.com/${site}/product/info/ajax?product_id=${encodeURIComponent(id)}&cdn_cache_min=1`;
 
 /** The average (1–5 stars) and how many rated a DLsite product; null when nobody rated it yet. */
-export function parseDlsiteRating(data, id) {
-  const item = data?.[id];
-  const count = Number(item?.rate_count);
-  const precise = Number(item?.rate_average_2dp);
-  const average = Number.isFinite(precise) && precise > 0 ? precise : Number(item?.rate_average_star) / 10;
-  if (!Number.isInteger(count) || count <= 0 || !(average >= 1 && average <= 5)) return null;
-  return {average, count};
+const wholeNumber = value => Number(String(value ?? "").replace(/[,\s]/g, ""));
+
+/** The product's entry in DLsite's answer: by its ID, or the only one when the answer names it otherwise. */
+function dlsiteItem(data, id) {
+  if (!data || typeof data !== "object") return undefined;
+  if (data[id]) return data[id];
+  const key = Object.keys(data).find(item => item.toUpperCase() === id.toUpperCase());
+  if (key) return data[key];
+  const values = Object.values(data);
+  return values.length === 1 ? values[0] : undefined;
 }
 
-export async function fetchDlsiteRating(product, {fetcher = fetch} = {}) {
+/**
+ * The average (1–5 stars) and how many rated a DLsite product; null when nobody rated it yet. An answer without
+ * the product is an error, not «no rating»: the previous rating stays.
+ */
+export function parseDlsiteRating(data, id) {
+  const item = dlsiteItem(data, id);
+  if (!item || typeof item !== "object") {
+    throw new Error(`DLsite не повернув даних товару ${id} (ключі відповіді: ${Object.keys(data ?? {}).join(", ") || "немає"}).`);
+  }
+  const count = wholeNumber(item.rate_count);
+  const precise = Number(item.rate_average_2dp);
+  const plain = Number(item.rate_average);
+  const average = precise >= 1 ? precise : plain >= 1 && plain <= 5 ? plain : Number(item.rate_average_star) / 10;
+  if (!Number.isInteger(count) || count <= 0 || !(average >= 1 && average <= 5)) return null;
+  return {average: Math.round(average * 100) / 100, count};
+}
+
+/** What DLsite's answer says about the rating, for --debug. */
+export function dlsiteRatingDebug(data, id) {
+  const item = dlsiteItem(data, id);
+  if (!item || typeof item !== "object") return `ключі відповіді: ${Object.keys(data ?? {}).join(", ") || "немає"}`;
+  return JSON.stringify(Object.fromEntries(Object.entries(item).filter(([key]) => /rat|review/i.test(key))));
+}
+
+export async function fetchDlsiteRating(product, {fetcher = fetch, onAnswer} = {}) {
   const response = await fetcher(dlsiteRatingUrl(product), {
     headers: {Accept: "application/json", "User-Agent": "Mozilla/5.0 (catalog of Ukrainian games; ratings)"},
     redirect: "manual", signal: AbortSignal.timeout(20000),
   });
   if (!response.ok) throw Object.assign(new Error(`HTTP ${response.status}`), {status: response.status});
-  return parseDlsiteRating(await response.json(), product.id);
+  const data = await response.json();
+  onAnswer?.(dlsiteRatingDebug(data, product.id));
+  return parseDlsiteRating(data, product.id);
 }
 
 /** An F95zone game thread (not a forum or member page). */
@@ -130,27 +159,47 @@ export const isF95Thread = url => /^https:\/\/f95zone\.to\/threads\/[^/?#]+\.\d+
 
 /**
  * The rating of an F95zone thread: its metadata if it has it, otherwise the stars under the title («4.50 star(s)»
- * with «26 Votes»). null when the page shows none.
+ * with «26 Votes»). null when the thread shows none. A page that is not a thread (a protection check, a login
+ * page) is an error, not «no rating»: the previous rating stays.
  */
 export function parseF95Rating(html) {
-  const fromMetadata = jsonLdRating(html);
-  if (fromMetadata) return fromMetadata;
   const page = String(html ?? "");
-  const stars = /title="([\d.]+) star\(s\)"/i.exec(page);
-  const votes = /([\d][\d,. ]*)\s*Votes?\b/i.exec(page.slice(stars?.index ?? 0));
-  const average = Number(stars?.[1]);
-  const count = Number(votes?.[1]?.replace(/[,. ]/g, ""));
+  if (!/class="[^"]*\bp-title-value\b/.test(page)) {
+    throw new Error("F95zone віддав не сторінку теми (можливо, перевірку захисту чи вхід): оцінку не змінено.");
+  }
+  const fromMetadata = jsonLdRating(page);
+  if (fromMetadata) return fromMetadata;
+  const stars = /([\d]+(?:[.,]\d+)?)\s*star\(s\)/i.exec(page);
+  const votes = /(\d[\d,]*)\s*Votes?\b/i.exec(page.slice(stars?.index ?? 0));
+  const average = Number(stars?.[1]?.replace(",", "."));
+  const count = wholeNumber(votes?.[1]);
   if (!(average >= 1 && average <= 5) || !Number.isInteger(count) || count <= 0) return null;
   return {average, count};
 }
 
-export async function fetchF95Rating(url, {fetcher = fetch} = {}) {
+/** Where an F95zone page speaks of stars, votes or ratings, as short plain text, for --debug. */
+export function f95RatingDebug(html) {
+  const page = String(html ?? "");
+  const plain = page.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  const around = (text, pattern) => [...text.matchAll(pattern)].slice(0, 3)
+    .map(match => text.slice(Math.max(0, match.index - 60), match.index + 80).trim());
+  return JSON.stringify({
+    thread: /class="[^"]*\bp-title-value\b/.test(page), length: page.length,
+    title: /<title>([^<]*)<\/title>/i.exec(page)?.[1]?.trim().slice(0, 120),
+    attributes: around(page, /star\(s\)|ratingValue|bratr|data-rating/gi).map(item => item.replace(/\s+/g, " ")),
+    text: around(plain, /star\(s\)|\bvotes?\b|rating/gi),
+  }, null, 1);
+}
+
+export async function fetchF95Rating(url, {fetcher = fetch, onAnswer} = {}) {
   const response = await fetcher(url, {
     headers: {Accept: "text/html", "User-Agent": "Mozilla/5.0 (catalog of Ukrainian games; ratings)"},
     redirect: "follow", signal: AbortSignal.timeout(20000),
   });
   if (!response.ok) throw Object.assign(new Error(`HTTP ${response.status}`), {status: response.status});
-  return parseF95Rating(await response.text());
+  const html = await response.text();
+  onAnswer?.(f95RatingDebug(html));
+  return parseF95Rating(html);
 }
 
 const source = z.strictObject({checkedAt: z.iso.datetime()});

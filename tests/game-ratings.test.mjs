@@ -104,8 +104,12 @@ test('DLsite і F95zone: товар з посилання, оцінка з ві�
   assert.deepEqual(rating, { average: 3.5, count: 2 });
   assert.ok(isF95Thread('https://f95zone.to/threads/game-v0-4-dev.39395/'));
   assert.ok(!isF95Thread('https://f95zone.to/members/dev.123/'));
-  assert.deepEqual(parseF95Rating('<h1>Game</h1><span class="ratingStars bratr-rating" title="4.50 star(s)"></span> <span class="ratingStarsRow-text">26 Votes</span>'), { average: 4.5, count: 26 });
-  assert.equal(parseF95Rating('<h1>No rating</h1>'), null);
+  assert.deepEqual(parseF95Rating('<h1 class="p-title-value">Game</h1><span class="ratingStars bratr-rating" title="4.50 star(s)"></span> <span class="ratingStarsRow-text">1,026 Votes</span>'), { average: 4.5, count: 1026 });
+  assert.equal(parseF95Rating('<h1 class="p-title-value">No rating</h1>'), null);
+  // A protection check or a login page is not «no rating»: the previous rating stays.
+  assert.throws(() => parseF95Rating('<title>Checking your browser</title>'), /не сторінку теми/);
+  assert.throws(() => parseDlsiteRating({ RJ2: { rate_count: 3 } , RJ3: {} }, 'RJ1'), /не повернув даних товару RJ1/);
+  assert.deepEqual(parseDlsiteRating({ rj1: { rate_average_star: 45, rate_count: '1,204' } }, 'RJ1'), { average: 4.5, count: 1204 });
 });
 
 test('рядок ручної оцінки на сторінці: підпис, відсоток і кількість; своя оцінка й дата — при наведенні', async () => {
@@ -119,4 +123,14 @@ test('рядок ручної оцінки на сторінці: підпис, 
     ['other', 'Малий магазин', '50% · 2 голоси', '1 за · 1 проти · станом на 02.11.2026', 'https://shop.example/game'],
   ]);
   assert.deepEqual(rating.overall, { percent: 85, count: 32 });
+});
+
+test('--debug: короткий опис того, що сайт сказав про оцінку', async () => {
+  const { dlsiteRatingDebug, f95RatingDebug } = await import('../scripts/game-ratings-core.mjs');
+  assert.equal(dlsiteRatingDebug({ RJ1: { rate_count: 3, rate_average_star: 40, price: 100 } }, 'RJ1'), '{"rate_count":3,"rate_average_star":40}');
+  assert.equal(dlsiteRatingDebug({}, 'RJ1'), 'ключі відповіді: немає');
+  const info = JSON.parse(f95RatingDebug('<title>Game | F95zone</title><h1 class="p-title-value">Game</h1><span title="4.20 star(s)"></span> 12 Votes'));
+  assert.equal(info.thread, true);
+  assert.equal(info.title, 'Game | F95zone');
+  assert.match(info.text.join(' '), /12 Votes/);
 });

@@ -14,9 +14,12 @@ import {retrying} from "./steam-curator-core.mjs";
 
 const args = process.argv.slice(2);
 const sources = ["steam", "itch", "dlsite", "f95zone"];
-const source = args[0] === "--source" ? args[1] : "all";
-if (args.length && !(args.length === 2 && sources.includes(source))) {
-  console.error(`Команда: npm run sync:ratings [-- --source ${sources.join("|")}]`);
+// --debug prints what DLsite and F95zone answered about the rating of each page.
+const debug = args.includes("--debug");
+const rest = args.filter(arg => arg !== "--debug");
+const source = rest[0] === "--source" ? rest[1] : "all";
+if (rest.length && !(rest.length === 2 && sources.includes(source))) {
+  console.error(`Команда: npm run sync:ratings [-- --source ${sources.join("|")}] [--debug]`);
   process.exit(1);
 }
 const wanted = name => source === "all" || source === name;
@@ -91,10 +94,14 @@ async function readPages(platform, label, pagesOf, read1, wait) {
     if (!page) continue;
     if (requests++) await pause(wait);
     try {
-      const rating = await read1(page);
+      const rating = await read1(page, debug ? answer => console.log(`${name(game)} (${label}), що відповів сайт: ${answer}`) : undefined);
       const entry = snapshot.entries[game.id] ??= {};
       if (rating) entry[platform] = {checkedAt: now, ...rating, ...(page.keepUrl ? {url: page.url} : {})};
-      else delete entry[platform];
+      else {
+        if (entry[platform]) console.log(`${name(game)} (${label}): оцінки більше немає — прибрано.`);
+        else console.log(`${name(game)} (${label}): оцінки не знайдено.`);
+        delete entry[platform];
+      }
       read++;
     } catch (error) {
       failed++;
@@ -108,14 +115,14 @@ const linksOf = (game, platform) => (game.links ?? []).filter(link => link.platf
 if (wanted("dlsite")) {
   await readPages("dlsite", "DLsite",
     game => linksOf(game, "dlsite").map(link => ({url: link.url, product: dlsiteProductOf(link.url), keepUrl: true})).filter(page => page.product),
-    page => fetchDlsiteRating(page.product), 1500);
+    (page, onAnswer) => fetchDlsiteRating(page.product, {onAnswer}), 1500);
 }
 
 if (wanted("f95zone")) {
   // F95zone threads of games carry downloads: the rating is kept without the address, and the page shows none.
   await readPages("f95zone", "F95zone",
     game => linksOf(game, "f95zone").filter(link => isF95Thread(link.url)).map(link => ({url: link.url, keepUrl: false})),
-    page => fetchF95Rating(page.url), 4000);
+    (page, onAnswer) => fetchF95Rating(page.url, {onAnswer}), 4000);
 }
 
 for (const [id, entry] of Object.entries(snapshot.entries)) if (!entry.steam && !entry.itch) delete snapshot.entries[id];
