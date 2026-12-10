@@ -9,7 +9,7 @@ export const ratingMinimum = 5;
 
 export type GameRating = {
   overall: { percent: number; count: number } | null;
-  /** text: «97% · 157 відгуків»; hint: the source's own figure and words, shown on hover. */
+  /** text: «97% · 157 відгуків»; hint: the source's own figure and words, shown on hover («Дуже позитивні: 97% позитивних», «★ 4,6 з 5»). */
   sources: { source: 'steam' | 'itch'; text: string; hint: string; count: number; url?: string }[];
 };
 
@@ -32,14 +32,14 @@ export function ratingOfGame(gameId: string, steamAppId?: string | number | null
     sources.push({ source: 'steam', count,
       ...(steamAppId != null ? { url: `https://store.steampowered.com/app/${steamAppId}/#app_reviews_hash` } : {}),
       text: `${percent}% · ${reviews}`,
-      hint: `${label ? `${label}: ` : ''}${percent}% позитивних із ${reviews} у Steam` });
+      hint: `${label ? `${label}: ` : ''}${percent}% позитивних` });
   }
   if (entry.itch) {
     const { average, count } = entry.itch;
     const ratings = `${number(count)} ${plural(count, ['оцінка', 'оцінки', 'оцінок'])}`;
     sources.push({ source: 'itch', count, url: entry.itch.url,
       text: `${itchPercent(average)}% · ${ratings}`,
-      hint: `★ ${average.toFixed(1).replace('.', ',')} з 5 на itch.io (${ratings}); у відсотках: 1★ = 0 %, 5★ = 100 %` });
+      hint: `★ ${average.toFixed(1).replace('.', ',')} з 5` });
   }
   return { overall: overallRating(entry), sources };
 }

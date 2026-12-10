@@ -107,7 +107,9 @@ const showLegacyYear = !dates?.releaseMilestone && releaseStatus === 'released' 
 
 <style>
   .info-panel{min-width:0}
-  .info-group{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;min-width:0;padding-bottom:12px;border-bottom:1px solid #ffffff18}
+  .info-group{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;min-width:0;padding:11px 0;border-bottom:1px solid #ffffff18}
+  /* Room above as well as below, so a badge never touches the line between rows. */
+  .info-group:first-of-type{padding-top:0}
   .info-group small{flex-basis:100%;color:#aeb9ca;font-size:.74rem}
   .info-value{display:flex;align-items:center;gap:7px}
   .info-label{font-size:.78rem;color:#acb8cb}

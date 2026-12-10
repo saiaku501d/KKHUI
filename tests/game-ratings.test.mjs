@@ -64,7 +64,7 @@ test('рядки джерел короткі: відсоток і кількіс
   const [steam] = ratingOfGame(id, 1).sources;
   assert.match(steam.text, new RegExp(`^${entry.steam.percent}% · `));
   assert.doesNotMatch(steam.text, /позитивн/);
-  assert.match(steam.hint, /позитивних із/);
+  assert.match(steam.hint, /^.+: \d+% позитивних$/);
   const sidebar = readFileSync(new URL('../src/components/GameInfoSidebar.astro', import.meta.url), 'utf8');
   assert.match(sidebar, /class="rating-text" title=\{item\.hint\}/);
 });
