@@ -23,6 +23,7 @@ import {
 } from "./participation-validation.mjs";
 
 import { coverSources, coversIssues } from "./covers-core.mjs";
+import { manualRatingIssues, manualRatingSchema } from "./game-ratings-core.mjs";
 import { steamAppIdsOfLinks } from "./steam-cover-lib.mjs";
 import { isKnownPlatform } from "../src/lib/platforms.ts";
 import { sourceDescriptionIssues, sourceDescriptionLimit } from "./source-descriptions.mjs";
@@ -204,6 +205,9 @@ const gameSchema = z.strictObject({
 
     sourceDescriptions: z.array(sourceDescriptionSchema).min(1).optional(),
 
+    // Ratings added by hand (F95zone, small stores); Steam, itch.io, DLsite and F95zone threads are also read automatically.
+    ratings: z.array(manualRatingSchema).min(1).max(20).optional(),
+
     createdAt: z.iso.date().optional(),
 
     updatedAt: z.iso.date().optional(),
@@ -215,6 +219,12 @@ const gameSchema = z.strictObject({
     }
 ).superRefine((game, ctx) => {
     for (const message of coversIssues(game.covers, game)) ctx.addIssue({ code: "custom", path: ["covers"], message });
+    for (const message of manualRatingIssues(game.ratings)) ctx.addIssue({ code: "custom", path: ["ratings"], message });
+    for (const [index, rating] of (game.ratings ?? []).entries()) {
+        if (rating.platform && !isKnownPlatform(rating.platform)) {
+            ctx.addIssue({ code: "custom", path: ["ratings", index, "platform"], message: `Невідома платформа оцінки: ${rating.platform}` });
+        }
+    }
 });
 
 

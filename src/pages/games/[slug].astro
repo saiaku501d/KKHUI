@@ -155,7 +155,7 @@ const releaseYear = fullMilestone?.kind === 'full_release'
           year={game.year}
           ukStatus={ukrainian.status}
           adultContent={(game as any).adultContent}
-          rating={ratingOfGame(game.id, game.steam?.appId)}
+          rating={ratingOfGame(game)}
         />
         <GameResources slot="after" gameId={game.id} />
       </PageSidebar>

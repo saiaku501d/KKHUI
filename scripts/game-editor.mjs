@@ -9,6 +9,7 @@ import { coverEditorFields, coverEditorStyles, readCoversFromForm } from "./cove
 import { linkEditorStyles, linkRowHtml, platformsAttribute, readLinkRows } from "./link-editor.mjs";
 import { descriptionsSectionHtml, readSourceDescriptions } from "./source-descriptions.mjs";
 import { developerCandidates, matchDeveloper, newDeveloperHref } from "./developer-detection.mjs";
+import { ratingEditorStyles, ratingsSectionHtml, readRatingRows } from "./rating-editor.mjs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -217,7 +218,7 @@ function regionRow(entry, i, links) {
   </div>`;
 }
 
-const styles = `${linkEditorStyles}${coverEditorStyles}
+const styles = `${linkEditorStyles}${coverEditorStyles}${ratingEditorStyles}
 :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark;background:#0e1119;color:#eff2f8}
 *{box-sizing:border-box}body{margin:0}a{color:#aabcf8;text-decoration:none}a:hover{text-decoration:underline}
 header{background:#151a24;border-bottom:1px solid #303948;padding:22px max(20px,calc((100vw - 1100px)/2))}
@@ -346,6 +347,7 @@ export async function renderGameEditor(id, csrfToken, notice = "") {
       <template id="region-template">${regionRow({ linkId: "", accessModel: "unknown", regions: { ru: { access: "not_collected", purchase: "not_collected" }}}, "__INDEX__", game.links)}</template>
       <noscript><p class="nojs">Для додавання і видалення рядків потрібно увімкнути JavaScript у браузері.</p></noscript>
     </section>
+    ${ratingsSectionHtml(game.ratings ?? [])}
     <section class="card"><h3>Збереження</h3>
       <p class="muted">Після перевірки форма створить правку з попередніми й новими значеннями.</p>
       <button type="submit">Подати правку на перевірку</button>
@@ -488,8 +490,10 @@ export async function saveGameFromForm(form) {
     regionalAvailability,
     steam,
     sourceDescriptions: readSourceDescriptions(form, { ...original, steam, links, developerIds }, "game", developers),
+    ratings: readRatingRows(form),
   };
   if (!nextGame.sourceDescriptions.length) delete nextGame.sourceDescriptions;
+  if (!nextGame.ratings.length) delete nextGame.ratings;
 
   const gameOutcome = await submitCatalogEdit("game", original, nextGame);
   if (description.text === description.current) return gameOutcome;

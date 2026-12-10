@@ -50,7 +50,7 @@ test('сторінка гри: рядок «Оцінки» з загальною
   const sidebar = readFileSync(new URL('../src/components/GameInfoSidebar.astro', import.meta.url), 'utf8');
   assert.match(sidebar, /<span class="info-label">Оцінки<\/span>/);
   assert.match(sidebar, /rating\.overall\.count >= ratingMinimum/);
-  assert.match(readFileSync(new URL('../src/pages/games/[slug].astro', import.meta.url), 'utf8'), /rating=\{ratingOfGame\(game\.id, game\.steam\?\.appId\)\}/);
+  assert.match(readFileSync(new URL('../src/pages/games/[slug].astro', import.meta.url), 'utf8'), /rating=\{ratingOfGame\(game\)\}/);
 });
 
 test('рядки джерел короткі: відсоток і кількість; власна оцінка джерела — при наведенні', async () => {
@@ -61,10 +61,62 @@ test('рядки джерел короткі: відсоток і кількіс
   const { ratingOfGame } = await import('../src/lib/game-ratings.ts');
   const snapshot = JSON.parse(readFileSync(new URL('../data/external/game-ratings.json', import.meta.url), 'utf8'));
   const [id, entry] = Object.entries(snapshot.entries).find(([, item]) => item.steam?.score);
-  const [steam] = ratingOfGame(id, 1).sources;
+  const [steam] = ratingOfGame({ id, steam: { appId: 1 } }).sources;
   assert.match(steam.text, new RegExp(`^${entry.steam.percent}% · `));
   assert.doesNotMatch(steam.text, /позитивн/);
   assert.match(steam.hint, /^.+: \d+% позитивних$/);
   const sidebar = readFileSync(new URL('../src/components/GameInfoSidebar.astro', import.meta.url), 'utf8');
   assert.match(sidebar, /class="rating-text" title=\{item\.hint\}/);
+});
+
+const ratingId = n => `rating-0000000${n}-0000-4000-8000-000000000000`;
+
+test('ручні оцінки: три шкали в одних відсотках; F95zone без адреси; прочитана платформа замінює ручну', async () => {
+  const { ratingParts, overallRating, manualRatingSchema, manualRatingIssues, manualRatingOwnFigure } = await import('../scripts/game-ratings-core.mjs');
+  const stars = { id: ratingId(1), label: 'F95zone', platform: 'f95zone', observedOn: '2026-12-10', scale: 'range', value: 4.5, min: 1, max: 5, count: 30, url: 'https://f95zone.to/threads/x.1/' };
+  const points = { id: ratingId(2), label: 'Магазин', observedOn: '2026-12-10', scale: 'range', value: 8, min: 0, max: 10, count: 10 };
+  const votes = { id: ratingId(3), label: 'Голосування', observedOn: '2026-12-10', scale: 'votes', positive: 30, negative: 10 };
+  const percent = { id: ratingId(4), label: 'Інше', observedOn: '2026-12-10', scale: 'percent', value: 50, count: 20 };
+  for (const item of [stars, points, votes, percent]) assert.ok(manualRatingSchema.safeParse(item).success, item.label);
+  const parts = ratingParts(undefined, [stars, points, votes, percent]);
+  assert.deepEqual(parts.map(part => [Math.round(part.percent), part.count]), [[88, 30], [80, 10], [75, 40], [50, 20]]);
+  assert.equal(parts[0].url, undefined, 'F95zone — без посилання');
+  assert.deepEqual([stars, points, votes, percent].map(manualRatingOwnFigure), ['★ 4,5 з 5', '8 з 10', '30 за · 10 проти', '50%']);
+  // (88×30 + 80×10 + 75×40 + 50×20) / 100
+  assert.deepEqual(overallRating(undefined, [stars, points, votes, percent]), { percent: 74, count: 100 });
+  const read = { f95zone: { checkedAt: '2026-12-10T10:00:00.000Z', average: 3, count: 7 } };
+  assert.deepEqual(ratingParts(read, [stars]).map(part => [part.platform, part.count]), [['f95zone', 7]]);
+  assert.match(manualRatingIssues([stars])[0], /F95zone/);
+  assert.match(manualRatingIssues([{ ...points, value: 11 }])[0], /поза шкалою/);
+  assert.match(manualRatingIssues([votes, { ...votes, positive: 0, negative: 0 }]).join('\n'), /повторюється ID[\s\S]*жодного голосу/);
+});
+
+test('DLsite і F95zone: товар з посилання, оцінка з відповіді; без оцінок — нічого', async () => {
+  const { dlsiteProductOf, dlsiteRatingUrl, parseDlsiteRating, fetchDlsiteRating, isF95Thread, parseF95Rating } = await import('../scripts/game-ratings-core.mjs');
+  const product = dlsiteProductOf('https://www.dlsite.com/maniax/work/=/product_id/RJ01065643.html');
+  assert.deepEqual(product, { site: 'maniax', id: 'RJ01065643' });
+  assert.equal(dlsiteProductOf('https://www.dlsite.com/maniax/circle/profile/=/maker_id/RG1.html'), null);
+  assert.match(dlsiteRatingUrl(product), /^https:\/\/www\.dlsite\.com\/maniax\/product\/info\/ajax\?product_id=RJ01065643/);
+  assert.deepEqual(parseDlsiteRating({ RJ01065643: { rate_average_star: 45, rate_average_2dp: 4.52, rate_count: 31 } }, 'RJ01065643'), { average: 4.52, count: 31 });
+  assert.deepEqual(parseDlsiteRating({ RJ1: { rate_average_star: 40, rate_count: 3 } }, 'RJ1'), { average: 4, count: 3 });
+  assert.equal(parseDlsiteRating({ RJ1: { rate_average_star: null, rate_count: null } }, 'RJ1'), null);
+  const rating = await fetchDlsiteRating(product, { fetcher: async () => Response.json({ RJ01065643: { rate_average_2dp: 3.5, rate_count: 2 } }) });
+  assert.deepEqual(rating, { average: 3.5, count: 2 });
+  assert.ok(isF95Thread('https://f95zone.to/threads/game-v0-4-dev.39395/'));
+  assert.ok(!isF95Thread('https://f95zone.to/members/dev.123/'));
+  assert.deepEqual(parseF95Rating('<h1>Game</h1><span class="ratingStars bratr-rating" title="4.50 star(s)"></span> <span class="ratingStarsRow-text">26 Votes</span>'), { average: 4.5, count: 26 });
+  assert.equal(parseF95Rating('<h1>No rating</h1>'), null);
+});
+
+test('рядок ручної оцінки на сторінці: підпис, відсоток і кількість; своя оцінка й дата — при наведенні', async () => {
+  const { ratingOfGame } = await import('../src/lib/game-ratings.ts');
+  const rating = ratingOfGame({ id: 'no-such-game', ratings: [
+    { id: ratingId(1), label: 'F95zone', platform: 'f95zone', observedOn: '2026-12-10', scale: 'range', value: 4.5, min: 1, max: 5, count: 30 },
+    { id: ratingId(2), label: 'Малий магазин', observedOn: '2026-11-02', scale: 'votes', positive: 1, negative: 1, url: 'https://shop.example/game' },
+  ] });
+  assert.deepEqual(rating.sources.map(item => [item.source, item.label, item.text, item.hint, item.url]), [
+    ['f95zone', 'F95zone', '88% · 30 оцінок', '★ 4,5 з 5 · станом на 10.12.2026', undefined],
+    ['other', 'Малий магазин', '50% · 2 голоси', '1 за · 1 проти · станом на 02.11.2026', 'https://shop.example/game'],
+  ]);
+  assert.deepEqual(rating.overall, { percent: 85, count: 32 });
 });

@@ -1,6 +1,7 @@
 // Edit history of a game or developer for its public page: entries newest first and readable field values.
 import history from '../data/edit-history.json' with { type: 'json' };
 import { historyFieldLabels, historyFieldName, historySubject } from '../../scripts/edit-fields.mjs';
+import { manualRatingOwnFigure } from '../../scripts/game-ratings-core.mjs';
 import { adultContentLabels, adultUnconfirmedLabel, availabilityLabels, regionalStatusLabels, releaseLabels, warStatusLabels } from './labels.ts';
 import { dateKindLabels } from './game-dates.ts';
 import { platformName } from './platforms.ts';
@@ -79,6 +80,11 @@ export function formatHistoryValue(field: string, value: unknown, context: Histo
       return `${sources[source]}: ${value[source]}${framing}`;
     });
     return [...lines, `Показується: ${value.use ? sources[value.use as keyof typeof sources] : 'авто'}`].join('\n');
+  }
+  if (field === 'ratings' && Array.isArray(value)) {
+    return value.map(rating => isObject(rating)
+      ? `${rating.label}: ${manualRatingOwnFigure(rating)}${rating.count ? ` · ${rating.count}` : ''} · ${rating.observedOn}${rating.url ? ` · ${rating.url}` : ''}`
+      : '').filter(Boolean).join('\n');
   }
   if (field === 'steam' && isObject(value)) return value.appId ? `AppID ${value.appId}` : '—';
   if (field === 'profile' && isObject(value)) return value.about || '—';

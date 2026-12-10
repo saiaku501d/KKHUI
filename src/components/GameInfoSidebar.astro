@@ -50,7 +50,7 @@ const showLegacyYear = !dates?.releaseMilestone && releaseStatus === 'released' 
       </div>
       <ul class="rating-sources">
         {rating.sources.map(item => (
-          <li><PlatformLabel platform={item.source} href={item.url} /> <span class="rating-text" title={item.hint}>{item.text}</span></li>
+          <li><PlatformLabel platform={item.source} label={item.label} href={item.url} /> <span class="rating-text" title={item.hint}>{item.text}</span></li>
         ))}
       </ul>
     </div>
