@@ -100,7 +100,7 @@
 Сайт збирає Cloudflare Pages з гілки `main`: команда збірки `npm run build`, папка результату `dist`, версію Node бере з `.node-version`. У налаштуваннях проєкту Pages (Settings → Environment variables) задай:
 
 - `SITE_URL` — публічна адреса сайту, наприклад `https://<назва-проєкту>.pages.dev`. З неї будуються канонічні адреси, `robots.txt` і карта сайту `sitemap.xml`.
-- `COVERS_WITHOUT_R2=1` — поки не налаштовано R2 (див. «Локальні обкладинки в Cloudflare R2»); потім заміни на `PUBLIC_COVERS_BASE`.
+- `COVERS_WITHOUT_R2=1` — поки не налаштовано R2 (див. «Локальні обкладинки в Cloudflare R2»); потім заміни на `PUBLIC_COVERS_BASE=/images` і прив'язку бакета `IMAGES`.
 
 ## Обкладинки
 
@@ -116,12 +116,19 @@
 
 Порядок: `npm run avatars:download` → перевір сайт локально (`npm run dev`) → закомить `developers.json` → `npm run covers:upload -- --dry-run` → `npm run covers:upload`. Файли з `public/covers/` і `public/avatars/` збережи окремо (вони не в git): це єдина копія поза R2.
 
+На сайті ці зображення йдуть за адресою самого сайту, `/images/covers/…` і `/images/avatars/…`: їх віддає функція Cloudflare Pages (`functions/images/[[path]].js`) з бакета, прив'язаного до проєкту як `IMAGES`. Власний домен і адреса `r2.dev` не потрібні. Функція віддає лише ці дві папки й лише для читання; безкоштовно — до 100 тис. запитів на день.
+
 Налаштування (один раз):
 
-1. У панелі Cloudflare: R2 → Create bucket (наприклад, `kkhui-covers`). Cloudflare може попросити додати спосіб оплати навіть для безкоштовного обсягу.
-2. Публічний доступ до бакета: Settings → Custom Domains — підключи піддомен свого домену (для опублікованого сайту). Адреса `r2.dev` (Public Development URL) підходить лише для перевірки: Cloudflare обмежує її швидкість.
-3. R2 → Manage API tokens → Create API token: права «Object Read & Write», лише для цього бакета. Скопіюй Access Key ID і Secret Access Key; Account ID видно на сторінці R2.
-4. Скопіюй `.env.example` у `.env` (якщо ще не зроблено) і заповни `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` і `PUBLIC_COVERS_BASE` (публічна адреса бакета, без `/` у кінці). Ключі R2 — лише в `.env`, нікому не пересилай.
-5. У налаштуваннях проєкту Cloudflare Pages → Environment variables додай лише `PUBLIC_COVERS_BASE` з тим самим значенням. Без неї збірка на Pages зупиниться з поясненням. Поки R2 не налаштовано, замість неї задай `COVERS_WITHOUT_R2=1`: сайт збереться без локальних обкладинок (у цих ігор буде інша обкладинка або заглушка з назвою).
+1. **R2.** У панелі Cloudflare: R2 Object Storage. Перший раз Cloudflare попросить оформити план R2 і додати спосіб оплати, навіть для безкоштовного обсягу (10 ГБ, вихідний трафік без оплати).
+2. **Бакет.** R2 → Create bucket: нейтральна назва (наприклад, `kkhui-images`), розташування Automatic, клас Standard. Публічний доступ (r2.dev, Custom Domains) не вмикай.
+3. **Ключ.** R2 → Manage R2 API Tokens → Create API token: права «Object Read & Write», лише цей бакет. Збережи Access Key ID і Secret Access Key (Secret показують один раз). Account ID — на головній сторінці R2.
+4. **`.env`.** Скопіюй `.env.example` у `.env` і заповни `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` (назва бакета, не адреса). `PUBLIC_COVERS_BASE` у `.env` лиши порожнім: локально зображення йдуть з `public/`. Ключі — лише в `.env`, нікому не пересилай.
+5. **Вивантаження.** `npm run avatars:download` (аватари з i.postimg.cc → `public/avatars/`), закомить `developers.json`, далі `npm run covers:upload -- --dry-run` і `npm run covers:upload`.
+6. **Pages: прив'язка.** Проєкт Cloudflare Pages → Settings → Bindings → Add → R2 bucket: ім'я змінної `IMAGES`, бакет — твій. Для Production (і Preview, якщо користуєшся).
+7. **Pages: змінні.** Settings → Environment variables: `PUBLIC_COVERS_BASE` = `/images`; `COVERS_WITHOUT_R2` прибери. Без жодної з них збірка на Pages зупиниться з поясненням.
+8. **Перевірка.** Після нового розгортання відкрий сторінку розробника з аватаром і гру з локальною обкладинкою (наприклад, Noble Seed); адреса зображення — `https://<проєкт>.pages.dev/images/…`. 404 — файлу немає в бакеті (виклади), 500 з «binding IMAGES is missing» — немає прив'язки (крок 6).
+
+Якщо колись з'явиться власний домен: бакет → Settings → Custom Domains, і `PUBLIC_COVERS_BASE` = `https://<піддомен>` — функція тоді не знадобиться.
 
 Після кожної нової чи зміненої локальної обкладинки чи аватара: `npm run covers:upload -- --dry-run` покаже, що буде викладено, `npm run covers:upload` — викладе. Незмінені файли пропускаються. Обкладинку краще замінювати новим файлом з іншою назвою: браузери й Cloudflare можуть добу показувати стару за тією самою адресою.

@@ -5,13 +5,21 @@
 import { encodeKey } from '../../scripts/r2-core.mjs';
 import { coverAspect, coverCandidates, frameStyle } from '../../scripts/covers-core.mjs';
 
-/** The bucket's public address without a trailing slash; empty when covers are served locally. */
+/**
+ * Where the bucket's images are served from, without a trailing slash; empty when they are served locally.
+ * Either a path of the site itself (`/images`: the Pages Function functions/images/ reads the bucket) or the bucket's
+ * own https address (a custom domain).
+ */
 export function coversBase(value: string | undefined | null): string {
   const base = String(value ?? '').trim().replace(/\/+$/, '');
   if (!base) return '';
+  if (base.startsWith('/')) {
+    if (!/^(\/[a-z0-9_-]+)+$/i.test(base)) throw new Error(`PUBLIC_COVERS_BASE як шлях сайту — на кшталт /images. Зараз: ${base}`);
+    return base;
+  }
   const url = URL.parse(base);
   if (!url || url.protocol !== 'https:' || url.search || url.hash || url.username || url.password)
-    throw new Error(`PUBLIC_COVERS_BASE має бути адресою https без параметрів, як-от https://covers.example.com. Зараз: ${base}`);
+    throw new Error(`PUBLIC_COVERS_BASE має бути шляхом сайту (/images) або адресою https без параметрів, як-от https://images.example.com. Зараз: ${base}`);
   return base;
 }
 
@@ -31,7 +39,7 @@ const buildEnv = (globalThis as { process?: { env: Record<string, string | undef
 // with neither, the build stops rather than publish empty covers unnoticed.
 const withoutBucket = !configured && (Boolean(buildEnv.CF_PAGES) || buildEnv.COVERS_WITHOUT_R2 === '1');
 if (withoutBucket && buildEnv.COVERS_WITHOUT_R2 !== '1')
-  throw new Error('Збірка на Cloudflare Pages: задай PUBLIC_COVERS_BASE (публічна адреса бакета R2 з обкладинками) ' +
+  throw new Error('Збірка на Cloudflare Pages: задай PUBLIC_COVERS_BASE=/images (зображення з бакета R2 через функцію сайту, прив\'язка IMAGES) ' +
     'або, поки R2 не налаштовано, COVERS_WITHOUT_R2=1 — тоді локальних обкладинок на сайті не буде.');
 /** Whether local covers are shown on this build: not on Cloudflare Pages without the bucket. */
 export const localCoversShown = !withoutBucket;
