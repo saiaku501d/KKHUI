@@ -1,5 +1,6 @@
-// npm run covers:upload [-- --dry-run]: puts the local covers of catalog games (public/covers/, not in git) into the
-// Cloudflare R2 bucket the published site shows them from. Unchanged covers are skipped. Keys come from .env.
+// npm run covers:upload [-- --dry-run]: puts the catalog's own images — local covers (public/covers/) and developer
+// avatars (public/avatars/), not in git — into the Cloudflare R2 bucket the published site shows them from.
+// Unchanged images are skipped. Keys come from .env.
 import {readFile} from "node:fs/promises";
 import {fileURLToPath} from "node:url";
 import {r2Client, r2Settings, uploadCovers} from "./r2-core.mjs";
@@ -17,9 +18,10 @@ if (settings.missing.length) {
   process.exit(1);
 }
 const games = JSON.parse(await readFile(new URL("../src/data/games.json", import.meta.url), "utf8"));
+const developers = JSON.parse(await readFile(new URL("../src/data/developers.json", import.meta.url), "utf8"));
 const dryRun = args.includes("--dry-run");
 const result = await uploadCovers({
-  games, publicDir: fileURLToPath(new URL("../public/", import.meta.url)), client: r2Client(settings), dryRun, log: console.log,
+  games, developers, publicDir: fileURLToPath(new URL("../public/", import.meta.url)), client: r2Client(settings), dryRun, log: console.log,
 });
 for (const key of result.missing) console.error(`Немає файлу: public/${key}`);
 for (const key of result.unsupported) console.error(`Невідомий формат зображення: ${key}`);

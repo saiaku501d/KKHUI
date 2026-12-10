@@ -1,6 +1,7 @@
-// Where a cover is shown from. Covers on Steam's or itch.io's CDN keep their address. Local ones (`/covers/…`, kept
-// in public/covers/ and not in git) are served from public/ locally, and from the Cloudflare R2 bucket on the
-// published site: PUBLIC_COVERS_BASE is the bucket's public address (npm run covers:upload puts them there).
+// Where a cover or an avatar is shown from. Covers on Steam's or itch.io's CDN keep their address. The catalog's own
+// images — local covers (`/covers/…`, public/covers/) and avatars (`/avatars/…`, public/avatars/), not in git — are
+// served from public/ locally, and from the Cloudflare R2 bucket on the published site: PUBLIC_COVERS_BASE is the
+// bucket's public address (npm run covers:upload puts both there).
 import { encodeKey } from '../../scripts/r2-core.mjs';
 import { coverAspect, coverCandidates, frameStyle } from '../../scripts/covers-core.mjs';
 
@@ -14,9 +15,12 @@ export function coversBase(value: string | undefined | null): string {
   return base;
 }
 
+/** Whether an image is one of the catalog's own files (local covers and avatars), served from the bucket when published. */
+export const isLocalImage = (path: string) => path.startsWith('/covers/') || path.startsWith('/avatars/');
+
 export function coverUrl(cover: string | null | undefined, base: string): string | null {
   if (!cover) return null;
-  if (!base || !cover.startsWith('/covers/')) return cover;
+  if (!base || !isLocalImage(cover)) return cover;
   return `${base}/${encodeKey(cover.slice(1))}`;
 }
 
@@ -34,6 +38,16 @@ export const localCoversShown = !withoutBucket;
 
 /** A cover's address on this build of the site. */
 export const siteCoverUrl = (cover: string | null | undefined) => coverUrl(cover, configured);
+
+/**
+ * A developer's avatar on this build: a local one (`/avatars/…`) from the bucket, or nothing on a build without the
+ * bucket (the page shows the initial instead); an avatar elsewhere keeps its address.
+ */
+export function siteAvatarUrl(avatar: string | null | undefined, base = configured, showLocal = localCoversShown): string | null {
+  if (!avatar) return null;
+  if (avatar.startsWith('/avatars/') && !showLocal) return null;
+  return coverUrl(avatar, base);
+}
 
 export type Covers = {
   local?: string; steam?: string; itch?: string; use?: 'local' | 'steam' | 'itch';
