@@ -216,6 +216,12 @@ export const ratingsSnapshotSchema = z.strictObject({
 });
 export const emptyRatingsSnapshot = () => ({schemaVersion: 1, entries: {}});
 
+/** Removes the games left without a rating from any source (whatever the source: Steam, itch.io, DLsite, F95zone). */
+export function dropEmptyEntries(snapshot) {
+  for (const [id, entry] of Object.entries(snapshot.entries)) if (!Object.keys(entry).length) delete snapshot.entries[id];
+  return snapshot;
+}
+
 /** A value on a scale from min to max as the share of the way from its lowest to its highest: 1★ of 5 = 0, 5★ = 100. */
 export const scalePercent = (value, min, max) => (value - min) / (max - min) * 100;
 

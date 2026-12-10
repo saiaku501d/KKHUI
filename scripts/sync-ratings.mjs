@@ -6,7 +6,7 @@ import {readFile, rename, rm, writeFile} from "node:fs/promises";
 import {setTimeout as pause} from "node:timers/promises";
 import {fileURLToPath} from "node:url";
 import {
-  dlsiteProductOf, emptyRatingsSnapshot, fetchDlsiteRating, fetchF95Rating, fetchSteamRatings, isF95Thread, parseItchRating,
+  dlsiteProductOf, dropEmptyEntries, emptyRatingsSnapshot, fetchDlsiteRating, fetchF95Rating, fetchSteamRatings, isF95Thread, parseItchRating,
   ratingsSnapshotSchema, steamRatingsBatch,
 } from "./game-ratings-core.mjs";
 import {ItchRateLimit, fetchItchPage, itchPageLinks} from "./itch-descriptions-core.mjs";
@@ -125,7 +125,7 @@ if (wanted("f95zone")) {
     (page, onAnswer) => fetchF95Rating(page.url, {onAnswer}), 4000);
 }
 
-for (const [id, entry] of Object.entries(snapshot.entries)) if (!entry.steam && !entry.itch) delete snapshot.entries[id];
+dropEmptyEntries(snapshot);
 const tmp = `${snapshotPath}.${process.pid}.tmp`;
 try {
   await writeFile(tmp, JSON.stringify(ratingsSnapshotSchema.parse(snapshot), null, 2) + "\n", {flag: "wx"});

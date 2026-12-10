@@ -134,3 +134,17 @@ test('--debug: короткий опис того, що сайт сказав п
   assert.equal(info.title, 'Game | F95zone');
   assert.match(info.text.join(' '), /12 Votes/);
 });
+
+test('знімок: гра лише з оцінкою DLsite чи F95zone лишається, порожня — прибирається', async () => {
+  const { dropEmptyEntries } = await import('../scripts/game-ratings-core.mjs');
+  const at = '2026-12-10T10:00:00.000Z';
+  const snapshot = { schemaVersion: 1, entries: {
+    dlsite: { dlsite: { checkedAt: at, average: 4.06, count: 130, url: 'https://www.dlsite.com/maniax/work/=/product_id/RJ1.html' } },
+    f95: { f95zone: { checkedAt: at, average: 4.1, count: 57 } },
+    empty: {},
+  } };
+  assert.deepEqual(Object.keys(dropEmptyEntries(snapshot).entries), ['dlsite', 'f95']);
+  const sync = (await import('node:fs')).readFileSync(new URL('../scripts/sync-ratings.mjs', import.meta.url), 'utf8');
+  assert.match(sync, /dropEmptyEntries\(snapshot\)/);
+  assert.doesNotMatch(sync, /!entry\.steam && !entry\.itch/);
+});
