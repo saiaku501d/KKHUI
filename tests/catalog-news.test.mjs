@@ -21,6 +21,12 @@ test('розмітка: абзаци, підзаголовок, списки, в
   assert.match(renderNewsMarkup('[Steam](https://store.steampowered.com/)'), /<a href="https:\/\/store\.steampowered\.com\/" target="_blank" rel="noopener noreferrer">Steam<\/a>/);
 });
 
+test('розмітка: « -- » між пробілами — довге тире; у словах і адресах — ні', () => {
+  assert.equal(renderNewsMarkup('Каталог -- довідник.\n-- репліка\n[гра](/games/a--b/) слово--слово'),
+    '<p>Каталог — довідник.<br>— репліка<br><a href="/games/a--b/">гра</a> слово--слово</p>');
+  assert.equal(newsPlainText('А -- Б'), 'А — Б');
+});
+
 test('розмітка: власний HTML і небезпечні посилання — лише текст', () => {
   const html = renderNewsMarkup('<script>alert(1)</script> <b onclick="x">b</b> [зле](javascript:alert(1)) [дані](data:text/html,x) [http](http://a.b/) 2*3*4');
   assert.doesNotMatch(html, /<script|<b |href="javascript|href="data|href="http:/);
@@ -87,6 +93,15 @@ test('панель: створити, змінити, чернетка, вида
   assert.match(page, /Змінити новину[\s\S]*value="Нова назва"[\s\S]*name="draft" value="1" checked/);
   assert.match(page, /<span class="draft-mark">чернетка<\/span>/);
   assert.match(page, /<script type="module" src="\/catalog-news-editor\/ui\.js"><\/script>/);
+  // «Гра чи розробник»: every game and developer with its page, as a data block that cannot close the script early.
+  assert.match(page, /data-pick title="Посилання на сторінку гри чи розробника з пошуком">Гра чи розробник<\/button>/);
+  const targets = JSON.parse(/<script type="application\/json" id="news-link-targets">([\s\S]*?)<\/script>/.exec(page)[1]);
+  const games = JSON.parse(await readFile(join(root, 'src/data/games.json'), 'utf8'));
+  const developers = JSON.parse(await readFile(join(root, 'src/data/developers.json'), 'utf8'));
+  assert.equal(targets.length, games.length + developers.length);
+  assert.ok(targets.some(target => target.kind === 'game' && target.path === `/games/${games[0].slug}/`));
+  assert.ok(targets.some(target => target.kind === 'developer' && target.path === `/developers/${developers[0].slug}/`));
+  assert.doesNotMatch(/id="news-link-targets">([\s\S]*?)<\/script>/.exec(page)[1], /</);
 
   await editor.saveCatalogNews(form({ delete: item.id }));
   assert.deepEqual(await stored(), []);

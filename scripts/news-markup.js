@@ -5,6 +5,7 @@
 //   - пункт                  — a bulleted list (also «* пункт»)
 //   1. пункт                 — a numbered list
 //   **жирний**, *курсив*, ==виділення==, [текст](https://… або /games/…)
+//   « -- » між пробілами (або на початку рядка) — довге тире «—»
 //   an empty line            — a new paragraph; a single line break stays a line break
 //
 // Everything is escaped first, so the text can never carry its own HTML.
@@ -20,8 +21,11 @@ export function isNewsLink(target) {
   return Boolean(url && url.protocol === "https:" && !url.username && !url.password);
 }
 
+/** « -- » with spaces around it (or at the start of a line) as a long dash; a «--» inside a word or an address stays. */
+const dashes = text => text.replace(/(^|\s)--(?=\s|$)/g, "$1—");
+
 function inline(text) {
-  let html = escapeHtml(text);
+  let html = escapeHtml(dashes(text));
   html = html.replace(/\[([^\]\n]+)\]\(([^)\s]+)\)/g, (whole, label, target) => {
     const raw = target.replace(/&amp;/g, "&");
     if (!isNewsLink(raw)) return whole;
@@ -81,6 +85,7 @@ export function newsPlainText(text) {
     .join(" ")
     .replace(/\[([^\]\n]+)\]\([^)\s]+\)/g, "$1")
     .replace(/\*\*|==|(?<!\w)\*(?=\S)|(?<=\S)\*(?!\w)/g, "")
+    .replace(/(^|\s)--(?=\s|$)/g, "$1—")
     .replace(/\s+/g, " ").trim();
 }
 

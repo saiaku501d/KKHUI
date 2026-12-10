@@ -36,9 +36,65 @@ function link() {
   body.setRangeText(`[${text}](${address.trim()})`, start, end, "end");
 }
 
+// «Гра чи розробник»: a search over the catalog; the chosen page becomes a link, its text the selection or the name.
+const picker = document.querySelector("[data-picker]");
+const pickerSearch = document.querySelector("[data-picker-search]");
+const pickerList = document.querySelector("[data-picker-list]");
+const targets = JSON.parse(document.getElementById("news-link-targets")?.textContent ?? "[]");
+const kindLabels = {game: "гра", developer: "розробник"};
+const normalize = text => String(text ?? "").toLocaleLowerCase("uk").replace(/[’'`ʼ]/g, "'").replace(/\s+/g, " ").trim();
+let pickRange = [0, 0];
+
+function matches(query) {
+  const words = normalize(query).split(" ").filter(Boolean);
+  return targets.filter(target => {
+    const haystack = normalize([target.name, ...target.other].join(" "));
+    return words.every(word => haystack.includes(word));
+  }).slice(0, 40);
+}
+
+function insertLink(target) {
+  const [start, end] = pickRange;
+  const text = body.value.slice(start, end).trim() || target.name;
+  // «]» would end the link text early: it is left out of the name.
+  body.focus();
+  body.setRangeText(`[${text.replace(/[\[\]]/g, "")}](${target.path})`, start, end, "end");
+  picker.close();
+  refresh();
+}
+
+function showMatches() {
+  pickerList.replaceChildren(...matches(pickerSearch.value).map(target => {
+    const item = document.createElement("li");
+    const button = Object.assign(document.createElement("button"), {type: "button"});
+    button.append(Object.assign(document.createElement("span"), {textContent: target.name}),
+      Object.assign(document.createElement("small"), {textContent: kindLabels[target.kind]}));
+    button.addEventListener("click", () => insertLink(target));
+    item.append(button);
+    return item;
+  }));
+}
+
+function openPicker() {
+  pickRange = [body.selectionStart, body.selectionEnd];
+  pickerSearch.value = body.value.slice(...pickRange).trim();
+  showMatches();
+  picker.showModal();
+  pickerSearch.select();
+}
+
+pickerSearch?.addEventListener("input", showMatches);
+pickerSearch?.addEventListener("keydown", event => {
+  if (event.key !== "Enter") return;
+  event.preventDefault();
+  const [first] = matches(pickerSearch.value);
+  if (first) insertLink(first);
+});
+
 document.querySelector(".toolbar")?.addEventListener("click", event => {
   const button = event.target.closest("button");
   if (!button) return;
+  if ("pick" in button.dataset) { openPicker(); return; }
   body.focus();
   if (button.dataset.wrap) wrap(button.dataset.wrap);
   else if (button.dataset.line) prefixLines(button.dataset.line);
