@@ -3,12 +3,15 @@
 import type { APIRoute } from 'astro';
 import games from '../data/games.json' with { type: 'json' };
 import developers from '../data/developers.json' with { type: 'json' };
+import news from '../data/catalog-news.json' with { type: 'json' };
 
 const escape = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 export const GET: APIRoute = ({ site }) => {
   const pages: { path: string; lastmod?: string }[] = [
-    { path: '/' }, { path: '/games/' }, { path: '/developers/' }, { path: '/about/' }, { path: '/warnings/' }, { path: '/rights-holders/' },
+    { path: '/' }, { path: '/games/' }, { path: '/developers/' }, { path: '/news/' }, { path: '/about/' }, { path: '/warnings/' }, { path: '/rights-holders/' },
+    ...(news as { slug: string; date: string; updatedAt?: string; draft?: boolean }[]).filter(item => !item.draft)
+      .map(item => ({ path: `/news/${item.slug}/`, lastmod: item.updatedAt?.slice(0, 10) ?? item.date })),
     ...(games as { slug: string; updatedAt?: string; createdAt?: string }[]).map(game => ({ path: `/games/${game.slug}/`, lastmod: game.updatedAt ?? game.createdAt })),
     ...(developers as { slug: string; updatedAt?: string; createdAt?: string }[]).map(developer => ({ path: `/developers/${developer.slug}/`, lastmod: developer.updatedAt ?? developer.createdAt })),
   ];
