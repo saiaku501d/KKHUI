@@ -10830,5 +10830,1373 @@
         }
       }
     ]
+  },
+  {
+    "id": "history-823e6f48-c744-4c5b-9852-bcda083266be",
+    "proposalId": "itch-description:game-space-pressure-3d-prelude-2fb0c9d6a2697e3d",
+    "subject": {
+      "kind": "game",
+      "id": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d"
+    },
+    "appliedAt": "2026-12-09T22:06:38.305Z",
+    "origin": "itch",
+    "action": "updated",
+    "sourceUrl": "https://tinaynox.itch.io/space-pressure-3d-prelude",
+    "changes": [
+      {
+        "field": "sourceDescriptions",
+        "before": [
+          {
+            "linkId": "link-03069bf9-e767-49dd-be61-ff7b1127fc6a",
+            "language": "uk",
+            "text": "Space Pressure 3D: Prelude - це класичний \"shoot 'em up\"-шутер з великим арсеналом різної зброї та бонусів. Пориньте в історію двох відважних космічних амазонок, які наважилися кинути виклик безвідповідальній аристократичній системі. Подолайте всі перешкоди, які виникнуть на вашому шляху - полчища космічних сміттярів, армію Генерала Адмірала та дістаньтеся до фінального боса - Космічного Буржуя.",
+            "observedOn": "2026-12-09"
+          },
+          {
+            "linkId": "link-5cd38b5f-1a36-47e7-bd27-02f0ee9dc29d",
+            "language": "other",
+            "text": "스페이스 프레셔 3D: 서막은 다양한 종류의 무기와 보너스가 있는 고전  횡스크롤 슈팅 게임입니다.\n무책임한 귀족 체제에 도전하는 두 용감한 우주 아마존의 이야기에 빠져보세요.\n우주 스케빈저 , 제독 장군의 군대 등 도중에 나타나는 모든 장애물을 극복하고 주요 악당 인 이블 머니백에 도달하세요.",
+            "observedOn": "2026-12-09"
+          }
+        ],
+        "after": [
+          {
+            "linkId": "link-03069bf9-e767-49dd-be61-ff7b1127fc6a",
+            "language": "uk",
+            "text": "Space Pressure 3D: Prelude - це класичний \"shoot 'em up\"-шутер з великим арсеналом різної зброї та бонусів. Пориньте в історію двох відважних космічних амазонок, які наважилися кинути виклик безвідповідальній аристократичній системі. Подолайте всі перешкоди, які виникнуть на вашому шляху - полчища космічних сміттярів, армію Генерала Адмірала та дістаньтеся до фінального боса - Космічного Буржуя.",
+            "observedOn": "2026-12-09"
+          },
+          {
+            "linkId": "link-5cd38b5f-1a36-47e7-bd27-02f0ee9dc29d",
+            "language": "other",
+            "text": "스페이스 프레셔 3D: 서막은 다양한 종류의 무기와 보너스가 있는 고전  횡스크롤 슈팅 게임입니다.\n무책임한 귀족 체제에 도전하는 두 용감한 우주 아마존의 이야기에 빠져보세요.\n우주 스케빈저 , 제독 장군의 군대 등 도중에 나타나는 모든 장애물을 극복하고 주요 악당 인 이블 머니백에 도달하세요.",
+            "observedOn": "2026-12-09"
+          },
+          {
+            "linkId": "link-0a6f5ec0-9566-4ebc-893a-e1a5f8d53903",
+            "language": "en",
+            "text": "Space Pressure 3D - is a classic “shoot 'em up” horizontal shooting game with a large arsenal of all kinds of weapons and bonuses. Immerse yourself in the story of two brave space amazons who dare to challenge the irresponsible aristocratic system. Overcome all the obstacles that appear on your way - hordes of space scavengers, armies of General Admiral and get to the main villain - Evil Moneybag.",
+            "observedOn": "2026-12-09"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-03bbe022-750a-471e-adb9-46d4b24142ff",
+    "proposalId": "steam-description:game-rose-in-the-mist-c718886029ffdcf1",
+    "subject": {
+      "kind": "game",
+      "id": "game-rose-in-the-mist-c718886029ffdcf1"
+    },
+    "appliedAt": "2026-12-09T22:07:08.435Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/3395180/",
+    "changes": [
+      {
+        "field": "steamDescription",
+        "after": {
+          "appId": 3395180,
+          "language": "uk",
+          "shortDescription": "Фентезійно-пригодницька візуальна новела з виборами, що впливають на характер героїні та фінал, до якого вона прийде. Познайомтеся з мешканцями маєтку Туманної Відьми та зблизьтеся з її таємничими гостями. Любов, дружба і ненависть у захопливій історії."
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-89b70fd0-18a8-4869-93d2-6d40c3c03bb9",
+    "proposalId": "steam-description:game-conflux-09b42390568dbb98",
+    "subject": {
+      "kind": "game",
+      "id": "game-conflux-09b42390568dbb98"
+    },
+    "appliedAt": "2026-12-09T22:07:15.634Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/2179610/",
+    "changes": [
+      {
+        "field": "steamDescription",
+        "after": {
+          "appId": 2179610,
+          "language": "en",
+          "shortDescription": "Date! Fight! Collect! Conflux is a collectible visual novel card game featuring a medieval fantasy setting with unique card battle mechanics and character hangout events. Lead the efforts to stop dark magician Eloise from brining ruin to the peaceful lands and uncover the power of Conflux."
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-936e2b27-b0a3-40cf-8449-20c1b39e46ad",
+    "proposalId": "steam-description:game-conflux-prologue-3bca40aa2f64d449",
+    "subject": {
+      "kind": "game",
+      "id": "game-conflux-prologue-3bca40aa2f64d449"
+    },
+    "appliedAt": "2026-12-09T22:07:23.170Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/2849430/",
+    "changes": [
+      {
+        "field": "steamDescription",
+        "after": {
+          "appId": 2849430,
+          "language": "en",
+          "shortDescription": "Date! Fight! Collect! Conflux: Prologue is a collectible visual novel card game featuring a medieval fantasy setting with unique card battle mechanics and character hangout events. This is a prologue to the full version of the game – Conflux."
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-79c083ad-ad55-4855-b5b2-50a8205ffcd3",
+    "proposalId": "steam-description:game-shadow-of-the-moonlight-c63d836e462cdf8b",
+    "subject": {
+      "kind": "game",
+      "id": "game-shadow-of-the-moonlight-c63d836e462cdf8b"
+    },
+    "appliedAt": "2026-12-09T22:07:29.833Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/3967330/",
+    "changes": [
+      {
+        "field": "steamDescription",
+        "after": {
+          "appId": 3967330,
+          "language": "uk",
+          "shortDescription": "Емоційно напружена, коротка візуальна новела у жанрі темного фентезі, події якої розгортаються в середньовіччі. Ви син заможної родини, що прагне помсти, навіть якщо це означає стати злочинцем. Як далеко ви зайдете, щоб знайти свого справжнього ворога? Виживіть… якщо зможете."
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-80f0e893-1b34-4ab6-8121-20d472425a6f",
+    "proposalId": "steam-description:game-the-soul-box-fb62739e0db674f8",
+    "subject": {
+      "kind": "game",
+      "id": "game-the-soul-box-fb62739e0db674f8"
+    },
+    "appliedAt": "2026-12-09T22:07:40.357Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/1854910/",
+    "changes": [
+      {
+        "field": "steamDescription",
+        "after": {
+          "appId": 1854910,
+          "language": "uk",
+          "shortDescription": "The Soul Box — це кінетична візуальна новела про загадку скриньки з секретом. Історія однієї спадщини, захованої за текстом. Альтернативний погляд на майбутнє, тривожний погляд на минуле."
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-aba5689c-484e-4393-9b76-8cead2ca69aa",
+    "proposalId": "steam-description:game-space-pressure-3d-prelude-2fb0c9d6a2697e3d",
+    "subject": {
+      "kind": "game",
+      "id": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d"
+    },
+    "appliedAt": "2026-12-09T22:07:48.325Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/1864190/",
+    "changes": [
+      {
+        "field": "steamDescription",
+        "after": {
+          "appId": 1864190,
+          "language": "uk",
+          "shortDescription": "Пориньте в історію двох відважних космічних амазонок, які наважилися кинути виклик безвідповідальній аристократичній системі. Подолайте всі перешкоди на вашому шляху - полчища космічних сміттярів, армію Генерала Адмірала та дістаньтеся до фінального боса - Космічного Буржуя!"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-9117e39f-e381-4e84-b2fa-6294f2ea9a4f",
+    "proposalId": "steam-description:game-starcult-night-twisted-age-6b138103c4862235",
+    "subject": {
+      "kind": "game",
+      "id": "game-starcult-night-twisted-age-6b138103c4862235"
+    },
+    "appliedAt": "2026-12-09T22:07:52.347Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/4517570/",
+    "changes": [
+      {
+        "field": "steamDescription",
+        "after": {
+          "appId": 4517570,
+          "language": "uk",
+          "shortDescription": "Візуальна новела у темному фентезі з елементами романтики та жахів, де палітра емоцій розкриває приховані наміри та змінює майбутнє. Розкрий таємницю смерті чоловіка Сільвії після того, як їх весільна ніч закінчилася трагедією."
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-89090535-7946-400d-a9f6-c76577f7da10",
+    "proposalId": "steam-description:game-cradle-c9d5ff1d35711dea",
+    "subject": {
+      "kind": "game",
+      "id": "game-cradle-c9d5ff1d35711dea"
+    },
+    "appliedAt": "2026-12-09T22:08:00.000Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/361550/",
+    "changes": [
+      {
+        "field": "steamDescription",
+        "after": {
+          "appId": 361550,
+          "language": "uk",
+          "shortDescription": "«Cradle» — науково-фантастичний квест з видом від першої особи, орієнтований на дослідження навколишнього світу. В основі сюжету — стосунки головного героя з механічною дівчиною, які опинилися посеред пустки волею загадкових обставин."
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-058160bf-f769-4c5c-943b-0ecce2286f34",
+    "proposalId": "steam-description:game-charming-blood-cf137ae76cfcdd78",
+    "subject": {
+      "kind": "game",
+      "id": "game-charming-blood-cf137ae76cfcdd78"
+    },
+    "appliedAt": "2026-12-09T22:08:02.380Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/2055060/",
+    "changes": [
+      {
+        "field": "steamDescription",
+        "after": {
+          "appId": 2055060,
+          "language": "uk",
+          "shortDescription": "Візуальна новела, що має безліч виборів, які впливають не тільки на стосунки з дівчатами, а й на долю героя. Як складеться доля молодого вампіра? Чи зможе він захистити своє право на існування або вдасться до крайнощів, потрапивши у пастку спокуси?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-f905e38f-9ab1-4d79-842a-10502f175206",
+    "proposalId": "steam-description:game-shut-up-and-dance-ed486ae5f9829f55",
+    "subject": {
+      "kind": "game",
+      "id": "game-shut-up-and-dance-ed486ae5f9829f55"
+    },
+    "appliedAt": "2026-12-09T22:08:06.810Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/2218930/",
+    "changes": [
+      {
+        "field": "steamDescription",
+        "after": {
+          "appId": 2218930,
+          "language": "en",
+          "shortDescription": "Shut Up and Dance - is a stunning high-quality and heavily animated adult visual novel which will introduce you to the world of gorgeous ladies, unusual situations, mysterious and entertaining story where you can make lots of decisions and choose your own path!"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-901e11a0-e9f7-4d7a-82da-45087964edbb",
+    "proposalId": "steam-description:game-our-red-string-f3ca82a2dc3cdf89",
+    "subject": {
+      "kind": "game",
+      "id": "game-our-red-string-f3ca82a2dc3cdf89"
+    },
+    "appliedAt": "2026-12-09T22:08:14.012Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/3669040/",
+    "changes": [
+      {
+        "field": "steamDescription",
+        "after": {
+          "appId": 3669040,
+          "language": "en",
+          "shortDescription": "An erotic visual novel about heartbreak, self-discovery, and curious turns of fate- Lena and Ian are two very different people who find themselves in a very similar moment in their lives."
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-63540ea8-798f-4d53-9b5b-bf1c78393ea7",
+    "proposalId": "steam-description:game-002",
+    "subject": {
+      "kind": "game",
+      "id": "game-002"
+    },
+    "appliedAt": "2026-12-09T22:08:17.175Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/3333940/",
+    "changes": [
+      {
+        "field": "steamDescription",
+        "after": {
+          "appId": 3333940,
+          "language": "uk",
+          "shortDescription": "Virtual Girlfriemd Lia — це захоплююча інтерактивна гра, у якій у вас є віртуальна дівчина, з якою ви можете спілкуватися в різних сферах. Ви можете одягати її в різні стилі, вибирати прикраси, віддавати команди на виконання різноманітних дій, таких як приготування їжі, йога та багато іншого."
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-afc59c3a-19f3-4568-97f5-dad3cb95fbc6",
+    "proposalId": "steam-cover:game-charming-blood-cf137ae76cfcdd78",
+    "subject": {
+      "kind": "game",
+      "id": "game-charming-blood-cf137ae76cfcdd78"
+    },
+    "appliedAt": "2026-12-09T22:08:20.780Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/2055060/",
+    "changes": [
+      {
+        "field": "covers",
+        "after": {
+          "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2055060/33162997c2abdef72aa85e545502f57aca975b93/library_600x900_2x.jpg?t=1754738166"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-209a9701-4816-49d3-a901-e993b327dcdc",
+    "proposalId": "steam-cover:game-conflux-09b42390568dbb98",
+    "subject": {
+      "kind": "game",
+      "id": "game-conflux-09b42390568dbb98"
+    },
+    "appliedAt": "2026-12-09T22:08:26.932Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/2179610/",
+    "changes": [
+      {
+        "field": "covers",
+        "after": {
+          "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2179610/library_600x900_2x.jpg?t=1716152285"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-f5d95f7e-3a53-4926-9165-e93dafa93f9e",
+    "proposalId": "steam-cover:game-conflux-prologue-3bca40aa2f64d449",
+    "subject": {
+      "kind": "game",
+      "id": "game-conflux-prologue-3bca40aa2f64d449"
+    },
+    "appliedAt": "2026-12-09T22:08:28.315Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/2849430/",
+    "changes": [
+      {
+        "field": "covers",
+        "after": {
+          "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2849430/library_600x900_2x.jpg?t=1725461474"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-76a41f01-2350-4593-8950-5f265ebfbd58",
+    "proposalId": "steam-cover:game-cradle-c9d5ff1d35711dea",
+    "subject": {
+      "kind": "game",
+      "id": "game-cradle-c9d5ff1d35711dea"
+    },
+    "appliedAt": "2026-12-09T22:08:30.267Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/361550/",
+    "changes": [
+      {
+        "field": "covers",
+        "after": {
+          "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/361550/library_600x900_2x.jpg?t=1748364096"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-a3a15d9f-bc91-45eb-a262-e24cae2e547d",
+    "proposalId": "steam-cover:game-rose-in-the-mist-c718886029ffdcf1",
+    "subject": {
+      "kind": "game",
+      "id": "game-rose-in-the-mist-c718886029ffdcf1"
+    },
+    "appliedAt": "2026-12-09T22:08:35.746Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/3395180/",
+    "changes": [
+      {
+        "field": "covers",
+        "after": {
+          "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3395180/baf5159b5f4a39d53933ed05e19e732403ef3109/library_600x900_2x.jpg?t=1791825734"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-616e202a-3ca6-462c-b7ee-3ff3551284d9",
+    "proposalId": "steam-cover:game-shadow-of-the-moonlight-c63d836e462cdf8b",
+    "subject": {
+      "kind": "game",
+      "id": "game-shadow-of-the-moonlight-c63d836e462cdf8b"
+    },
+    "appliedAt": "2026-12-09T22:08:43.825Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/3967330/",
+    "changes": [
+      {
+        "field": "covers",
+        "after": {
+          "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3967330/cc8206ee499264fc5c979b3023a0fa30a617b020/library_capsule_2x.jpg?t=1795456476"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-22a07d9e-2025-4f38-84d6-fe61624b5ffc",
+    "proposalId": "steam-cover:game-space-pressure-3d-prelude-2fb0c9d6a2697e3d",
+    "subject": {
+      "kind": "game",
+      "id": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d"
+    },
+    "appliedAt": "2026-12-09T22:08:46.674Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/1864190/",
+    "changes": [
+      {
+        "field": "covers",
+        "after": {
+          "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1864190/library_600x900_2x.jpg?t=1762512628"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-dfcfa1d1-e1c1-4f45-a4dd-d7e306e3c73a",
+    "proposalId": "steam-cover:game-starcult-night-twisted-age-6b138103c4862235",
+    "subject": {
+      "kind": "game",
+      "id": "game-starcult-night-twisted-age-6b138103c4862235"
+    },
+    "appliedAt": "2026-12-09T22:08:49.062Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/4517570/",
+    "changes": [
+      {
+        "field": "covers",
+        "after": {
+          "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4517570/399f1f8ca029009ef03ecac16c774d8ed950e7a1/library_capsule_2x.jpg?t=1796808283"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-21e7fd33-8340-4059-9f9c-83b63f8f75d7",
+    "proposalId": "steam-cover:game-the-soul-box-fb62739e0db674f8",
+    "subject": {
+      "kind": "game",
+      "id": "game-the-soul-box-fb62739e0db674f8"
+    },
+    "appliedAt": "2026-12-09T22:08:55.297Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/1854910/",
+    "changes": [
+      {
+        "field": "covers",
+        "after": {
+          "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1854910/library_600x900_2x.jpg?t=1796427301"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-b7b8767e-fb95-4a91-b246-39416ca1ef62",
+    "proposalId": "steam-region:game-conflux-09b42390568dbb98",
+    "subject": {
+      "kind": "game",
+      "id": "game-conflux-09b42390568dbb98"
+    },
+    "appliedAt": "2026-12-09T22:09:00.076Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/2179610/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-f83e1ae9-7af1-46d2-8d49-9f0224fa7441",
+            "accessModel": "unknown",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "not_collected"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-7dfeea99-0414-482a-ac63-bd43f02d3aea",
+    "proposalId": "steam-region:game-conflux-prologue-3bca40aa2f64d449",
+    "subject": {
+      "kind": "game",
+      "id": "game-conflux-prologue-3bca40aa2f64d449"
+    },
+    "appliedAt": "2026-12-09T22:09:03.580Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/2849430/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-d0d570ab-deb0-4b60-846f-3406f0debf71",
+            "accessModel": "free",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "not_applicable"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-55dddfc0-3d87-4b3b-9dab-283f17e3f8f7",
+    "proposalId": "steam-region:game-rose-in-the-mist-c718886029ffdcf1",
+    "subject": {
+      "kind": "game",
+      "id": "game-rose-in-the-mist-c718886029ffdcf1"
+    },
+    "appliedAt": "2026-12-09T22:09:06.250Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/3395180/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-6e6d1017-d587-4c2e-a26e-62a60ca47918",
+            "accessModel": "unknown",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "not_collected"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-2fc26e4d-cad7-4554-89cb-e7608590ca95",
+    "proposalId": "steam-region:game-shadow-of-the-moonlight-c63d836e462cdf8b",
+    "subject": {
+      "kind": "game",
+      "id": "game-shadow-of-the-moonlight-c63d836e462cdf8b"
+    },
+    "appliedAt": "2026-12-09T22:09:12.916Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/3967330/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-fb1a5f64-20d8-4199-8c9a-b5f9d7acf8de",
+            "accessModel": "unknown",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "not_collected"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-1403bc4c-b13e-4efb-ae78-82483bae937c",
+    "proposalId": "steam-region:game-the-soul-box-fb62739e0db674f8",
+    "subject": {
+      "kind": "game",
+      "id": "game-the-soul-box-fb62739e0db674f8"
+    },
+    "appliedAt": "2026-12-09T22:09:14.195Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/1854910/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-1e9f99ac-1804-4aa4-a6dc-6c335daa2f47",
+            "accessModel": "purchase",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "available"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-286f1ce6-6c26-4116-a1a6-4bc4f9e2e87c",
+    "proposalId": "steam-region:game-charming-blood-cf137ae76cfcdd78",
+    "subject": {
+      "kind": "game",
+      "id": "game-charming-blood-cf137ae76cfcdd78"
+    },
+    "appliedAt": "2026-12-09T22:09:16.777Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/2055060/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-bfced245-719d-43f1-b4fc-42117ae0d823",
+            "accessModel": "unknown",
+            "regions": {
+              "ru": {
+                "access": "unavailable",
+                "purchase": "unavailable"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-bdd1ab87-2643-46d3-8132-5af1955cf0ce",
+    "proposalId": "steam-region:game-cradle-c9d5ff1d35711dea",
+    "subject": {
+      "kind": "game",
+      "id": "game-cradle-c9d5ff1d35711dea"
+    },
+    "appliedAt": "2026-12-09T22:09:26.302Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/361550/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-c15a7141-87cd-4f52-9c46-5cc8e518ac3a",
+            "accessModel": "unknown",
+            "regions": {
+              "ru": {
+                "access": "unavailable",
+                "purchase": "unavailable"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-70a1b963-d5cb-4bef-a118-b92b377abf72",
+    "proposalId": "steam-region:game-space-pressure-3d-prelude-2fb0c9d6a2697e3d",
+    "subject": {
+      "kind": "game",
+      "id": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d"
+    },
+    "appliedAt": "2026-12-09T22:09:34.868Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/1864190/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-0aeb2b05-ec9d-45bc-a6fc-b99e3ebee20e",
+            "accessModel": "free",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "not_applicable"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-9debc7f3-970e-4983-ada5-eac2cc3e84a8",
+    "proposalId": "steam-region:game-starcult-night-twisted-age-6b138103c4862235",
+    "subject": {
+      "kind": "game",
+      "id": "game-starcult-night-twisted-age-6b138103c4862235"
+    },
+    "appliedAt": "2026-12-09T22:09:36.769Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/4517570/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-a1525857-3c53-4fa6-9f6d-8b7088191451",
+            "accessModel": "purchase",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "available"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-ad38dd07-df2b-45cb-98f7-0f1143902160",
+    "proposalId": "steam-release:game-conflux-prologue-3bca40aa2f64d449",
+    "subject": {
+      "kind": "game",
+      "id": "game-conflux-prologue-3bca40aa2f64d449"
+    },
+    "appliedAt": "2026-12-09T22:09:46.277Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/2849430/",
+    "changes": [
+      {
+        "field": "releaseStatus",
+        "before": "not_collected",
+        "after": "released"
+      },
+      {
+        "field": "year",
+        "before": null,
+        "after": 2024
+      },
+      {
+        "field": "dates.releaseMilestone",
+        "after": {
+          "date": "2024-05-20",
+          "kind": "full_release",
+          "sourceUrl": "https://store.steampowered.com/app/2849430/"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-9bb665fb-145d-4f7b-8d7b-b97ffef6d56e",
+    "proposalId": "steam-release:game-the-soul-box-fb62739e0db674f8",
+    "subject": {
+      "kind": "game",
+      "id": "game-the-soul-box-fb62739e0db674f8"
+    },
+    "appliedAt": "2026-12-09T22:09:55.864Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/1854910/",
+    "changes": [
+      {
+        "field": "releaseStatus",
+        "before": "not_collected",
+        "after": "released"
+      },
+      {
+        "field": "year",
+        "before": null,
+        "after": 2022
+      },
+      {
+        "field": "dates.releaseMilestone",
+        "after": {
+          "date": "2022-05-23",
+          "kind": "full_release",
+          "sourceUrl": "https://store.steampowered.com/app/1854910/"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-3f07976d-cf69-4bbe-9a71-66502d29ec2c",
+    "proposalId": "steam-release:game-space-pressure-3d-prelude-2fb0c9d6a2697e3d",
+    "subject": {
+      "kind": "game",
+      "id": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d"
+    },
+    "appliedAt": "2026-12-09T22:09:58.049Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/1864190/",
+    "changes": [
+      {
+        "field": "releaseStatus",
+        "before": "not_collected",
+        "after": "released"
+      },
+      {
+        "field": "year",
+        "before": null,
+        "after": 2023
+      },
+      {
+        "field": "dates.releaseMilestone",
+        "after": {
+          "date": "2023-09-12",
+          "kind": "full_release",
+          "sourceUrl": "https://store.steampowered.com/app/1864190/"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-0722470c-dfde-4040-bbd2-569dae0bb419",
+    "proposalId": "steam-release:game-cradle-c9d5ff1d35711dea",
+    "subject": {
+      "kind": "game",
+      "id": "game-cradle-c9d5ff1d35711dea"
+    },
+    "appliedAt": "2026-12-09T22:10:00.250Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/361550/",
+    "changes": [
+      {
+        "field": "releaseStatus",
+        "before": "not_collected",
+        "after": "released"
+      },
+      {
+        "field": "year",
+        "before": null,
+        "after": 2015
+      },
+      {
+        "field": "dates.releaseMilestone",
+        "after": {
+          "date": "2015-07-24",
+          "kind": "full_release",
+          "sourceUrl": "https://store.steampowered.com/app/361550/"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-89e13541-7d93-44c0-af7f-d1b5cfaad82b",
+    "proposalId": "steam-release:game-charming-blood-cf137ae76cfcdd78",
+    "subject": {
+      "kind": "game",
+      "id": "game-charming-blood-cf137ae76cfcdd78"
+    },
+    "appliedAt": "2026-12-09T22:10:04.142Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/2055060/",
+    "changes": [
+      {
+        "field": "releaseStatus",
+        "before": "not_collected",
+        "after": "released"
+      },
+      {
+        "field": "year",
+        "before": null,
+        "after": 2024
+      },
+      {
+        "field": "dates.releaseMilestone",
+        "after": {
+          "date": "2024-11-27",
+          "kind": "full_release",
+          "sourceUrl": "https://store.steampowered.com/app/2055060/"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-a0d6ffa1-a57d-4f00-82d9-f693152636f4",
+    "proposalId": "catalog:eb3aace3-b275-4655-836c-b15b5ac252b2",
+    "subject": {
+      "kind": "game",
+      "id": "game-charming-blood-cf137ae76cfcdd78"
+    },
+    "appliedAt": "2026-12-09T22:52:00.952Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "releaseStatus",
+        "before": "released",
+        "after": "in_development"
+      }
+    ]
+  },
+  {
+    "id": "history-a31ef79d-93f3-48fd-961b-c3539e4136f0",
+    "proposalId": "catalog:597ccd32-ae36-4203-9b8c-cdaa616fb44c",
+    "subject": {
+      "kind": "game",
+      "id": "game-starcult-night-twisted-age-6b138103c4862235"
+    },
+    "appliedAt": "2026-12-09T22:53:07.822Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "releaseStatus",
+        "before": "not_collected",
+        "after": "in_development"
+      }
+    ]
+  },
+  {
+    "id": "history-a5dd6d25-5cf9-4fdc-853f-61f2248dda81",
+    "proposalId": "catalog:c7cac021-5572-42da-a521-29b84aec57ca",
+    "subject": {
+      "kind": "game",
+      "id": "game-shadow-of-the-moonlight-c63d836e462cdf8b"
+    },
+    "appliedAt": "2026-12-09T22:53:38.269Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "releaseStatus",
+        "before": "not_collected",
+        "after": "in_development"
+      }
+    ]
+  },
+  {
+    "id": "history-ef24edf7-a9fe-4183-b17d-d626fc0e9c7f",
+    "proposalId": "catalog:dcbd8fa9-3c2e-433e-be80-3cea85dd6cee",
+    "subject": {
+      "kind": "game",
+      "id": "game-call-of-beyond-14de4fe8ff0f6956"
+    },
+    "appliedAt": "2026-12-09T22:54:33.846Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "covers",
+        "before": {
+          "itch": "https://img.itch.zone/aW1nLzE4NjI1NTUzLmpwZw==/original/B9mJyO.jpg"
+        },
+        "after": {
+          "itch": "https://img.itch.zone/aW1nLzE4NjI1NTUzLmpwZw==/original/B9mJyO.jpg",
+          "frames": {
+            "itch": {
+              "x": 67,
+              "y": 50,
+              "zoom": 1
+            }
+          }
+        }
+      },
+      {
+        "field": "sourceDescriptions",
+        "before": [
+          {
+            "linkId": "link-a7e7ed24-0125-4437-8613-c786fb7f310c",
+            "language": "en",
+            "text": "\"Call of Beyond\" is an upcoming free third-person RPG that immerses you in a dark fantasy world where your wits and keen sense of danger will be keys to your survival.\n\nAs you embark on your journey, you will confront trials that will strip away your humanity, molding you into something altogether new.\n\nIn this immersive adventure, you play as a young acolyte of the All-Mother - a female-only religious order dedicated to uncovering the secrets of a mysterious newly-created area of the world called Ghost Frontier. Your research mission will take you to places where humans dare not tread, and where strange and terrifying creatures roam.\n\nIn \"Call of Beyond,\" you will have to use all your wits and survival skills to stay alive and thrive in this dangerous world. You will encounter a vast array of creatures, both familiar and bizarre, and navigate a landscape that is both beautiful and treacherous. As you progress, you will also have the opportunity to engage in fully animated erotic scenes, adding an extra layer of excitement to your journey.\n\n-Expansive simulated ecosystem, including bizarre flora and fauna that engage in an unending battle for survival and scarce resources.\n\n-During the day, explore the ever-sinister Ghost Frontier, scavenge for materials, craft weapons, and uncover new secrets. As night falls, find shelter, set up traps, and hide or defend yourself from the horrors that lurk in the darkness.\n\n-Unravel dark truths of the Ghost Frontier and humanity itself with the help of beings from beyond that will accompany you.\n\n-On your journey's path you will encounter a diverse cast of characters, each with their own story to tell. \n\n-As the nights go by, the lines between reality and nightmarish fantasies begin to blur. Will you be brave enough to follow the Call of Beyond?",
+            "observedOn": "2026-12-06"
+          },
+          {
+            "linkId": "link-167065bc-4b64-4d78-bdc2-39f6e548603d",
+            "language": "en",
+            "text": "\"Call of Beyond\" is an upcoming free third-person RPG that immerses you in a dark fantasy world where your wits and keen sense of danger will be keys to your survival.",
+            "observedOn": "2026-12-07"
+          }
+        ],
+        "after": [
+          {
+            "linkId": "link-167065bc-4b64-4d78-bdc2-39f6e548603d",
+            "language": "en",
+            "text": "\"Call of Beyond\" is an upcoming free third-person RPG that immerses you in a dark fantasy world where your wits and keen sense of danger will be keys to your survival.",
+            "observedOn": "2026-12-07"
+          },
+          {
+            "linkId": "link-a7e7ed24-0125-4437-8613-c786fb7f310c",
+            "language": "en",
+            "text": "\"Call of Beyond\" is an upcoming free third-person RPG that immerses you in a dark fantasy world where your wits and keen sense of danger will be keys to your survival.\n\nAs you embark on your journey, you will confront trials that will strip away your humanity, molding you into something altogether new.\n\nIn this immersive adventure, you play as a young acolyte of the All-Mother - a female-only religious order dedicated to uncovering the secrets of a mysterious newly-created area of the world called Ghost Frontier. Your research mission will take you to places where humans dare not tread, and where strange and terrifying creatures roam.\n\nIn \"Call of Beyond,\" you will have to use all your wits and survival skills to stay alive and thrive in this dangerous world. You will encounter a vast array of creatures, both familiar and bizarre, and navigate a landscape that is both beautiful and treacherous. As you progress, you will also have the opportunity to engage in fully animated erotic scenes, adding an extra layer of excitement to your journey.\n\n-Expansive simulated ecosystem, including bizarre flora and fauna that engage in an unending battle for survival and scarce resources.\n\n-During the day, explore the ever-sinister Ghost Frontier, scavenge for materials, craft weapons, and uncover new secrets. As night falls, find shelter, set up traps, and hide or defend yourself from the horrors that lurk in the darkness.\n\n-Unravel dark truths of the Ghost Frontier and humanity itself with the help of beings from beyond that will accompany you.\n\n-On your journey's path you will encounter a diverse cast of characters, each with their own story to tell. \n\n-As the nights go by, the lines between reality and nightmarish fantasies begin to blur. Will you be brave enough to follow the Call of Beyond?",
+            "observedOn": "2026-12-06"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-59fe6861-7bc3-4fea-bcde-188e55caafac",
+    "proposalId": "catalog:8cc30bf7-c9c0-4ee7-80cd-15ec3941a1fe",
+    "subject": {
+      "kind": "game",
+      "id": "game-call-of-beyond-14de4fe8ff0f6956"
+    },
+    "appliedAt": "2026-12-09T22:55:03.040Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "releaseStatus",
+        "before": "cancelled",
+        "after": "in_development"
+      }
+    ]
+  },
+  {
+    "id": "history-f887658e-991e-4857-9ca4-bf33946e30d0",
+    "proposalId": "catalog:76cf4ee3-cc43-413b-bdc0-2542f5caca46",
+    "subject": {
+      "kind": "game",
+      "id": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d"
+    },
+    "appliedAt": "2026-12-09T22:59:32.604Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "engine",
+        "before": null,
+        "after": "MAZE"
+      },
+      {
+        "field": "sourceDescriptions",
+        "before": [
+          {
+            "linkId": "link-03069bf9-e767-49dd-be61-ff7b1127fc6a",
+            "language": "uk",
+            "text": "Space Pressure 3D: Prelude - це класичний \"shoot 'em up\"-шутер з великим арсеналом різної зброї та бонусів. Пориньте в історію двох відважних космічних амазонок, які наважилися кинути виклик безвідповідальній аристократичній системі. Подолайте всі перешкоди, які виникнуть на вашому шляху - полчища космічних сміттярів, армію Генерала Адмірала та дістаньтеся до фінального боса - Космічного Буржуя.",
+            "observedOn": "2026-12-09"
+          },
+          {
+            "linkId": "link-5cd38b5f-1a36-47e7-bd27-02f0ee9dc29d",
+            "language": "other",
+            "text": "스페이스 프레셔 3D: 서막은 다양한 종류의 무기와 보너스가 있는 고전  횡스크롤 슈팅 게임입니다.\n무책임한 귀족 체제에 도전하는 두 용감한 우주 아마존의 이야기에 빠져보세요.\n우주 스케빈저 , 제독 장군의 군대 등 도중에 나타나는 모든 장애물을 극복하고 주요 악당 인 이블 머니백에 도달하세요.",
+            "observedOn": "2026-12-09"
+          },
+          {
+            "linkId": "link-0a6f5ec0-9566-4ebc-893a-e1a5f8d53903",
+            "language": "en",
+            "text": "Space Pressure 3D - is a classic “shoot 'em up” horizontal shooting game with a large arsenal of all kinds of weapons and bonuses. Immerse yourself in the story of two brave space amazons who dare to challenge the irresponsible aristocratic system. Overcome all the obstacles that appear on your way - hordes of space scavengers, armies of General Admiral and get to the main villain - Evil Moneybag.",
+            "observedOn": "2026-12-09"
+          }
+        ],
+        "after": [
+          {
+            "linkId": "link-0a6f5ec0-9566-4ebc-893a-e1a5f8d53903",
+            "language": "en",
+            "text": "Space Pressure 3D - is a classic “shoot 'em up” horizontal shooting game with a large arsenal of all kinds of weapons and bonuses. Immerse yourself in the story of two brave space amazons who dare to challenge the irresponsible aristocratic system. Overcome all the obstacles that appear on your way - hordes of space scavengers, armies of General Admiral and get to the main villain - Evil Moneybag.",
+            "observedOn": "2026-12-09"
+          },
+          {
+            "linkId": "link-03069bf9-e767-49dd-be61-ff7b1127fc6a",
+            "language": "uk",
+            "text": "Space Pressure 3D: Prelude - це класичний \"shoot 'em up\"-шутер з великим арсеналом різної зброї та бонусів. Пориньте в історію двох відважних космічних амазонок, які наважилися кинути виклик безвідповідальній аристократичній системі. Подолайте всі перешкоди, які виникнуть на вашому шляху - полчища космічних сміттярів, армію Генерала Адмірала та дістаньтеся до фінального боса - Космічного Буржуя.",
+            "observedOn": "2026-12-09"
+          },
+          {
+            "linkId": "link-5cd38b5f-1a36-47e7-bd27-02f0ee9dc29d",
+            "language": "other",
+            "text": "스페이스 프레셔 3D: 서막은 다양한 종류의 무기와 보너스가 있는 고전  횡스크롤 슈팅 게임입니다.\n무책임한 귀족 체제에 도전하는 두 용감한 우주 아마존의 이야기에 빠져보세요.\n우주 스케빈저 , 제독 장군의 군대 등 도중에 나타나는 모든 장애물을 극복하고 주요 악당 인 이블 머니백에 도달하세요.",
+            "observedOn": "2026-12-09"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-ec525d4a-0758-4ce9-8542-5cee2534f91a",
+    "proposalId": "catalog:21bfb56d-ca0e-490c-9c56-1ca3cd20a045",
+    "subject": {
+      "kind": "game",
+      "id": "game-yuna-reborn-5ac72d2dbf3e096f"
+    },
+    "appliedAt": "2026-12-09T23:04:47.808Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-8c165894-8707-4e30-8a89-6b41cc7c49f7",
+            "platform": "discord",
+            "roles": [
+              "community"
+            ],
+            "label": "Discord",
+            "url": "https://discord.com/invite/b9jAJAGdEu",
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-8c165894-8707-4e30-8a89-6b41cc7c49f7",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/b9jAJAGdEu",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-ace734a2-0125-48bc-a040-8c0e72910fdb",
+            "platform": "f95zone",
+            "label": "F95Zone",
+            "url": "https://f95zone.to/threads/yuna-reborn-v0-4-70731a-horn.84356/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-e24d349e-4be3-4750-896c-b44fcf408121",
+    "proposalId": "catalog:90e4c975-90a7-4786-bc85-7db4773547f3",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-ludvig-5e0bccae0e3104a8"
+    },
+    "appliedAt": "2026-12-09T23:07:55.276Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "war",
+        "after": {
+          "status": "military",
+          "sourceUrl": "https://t.me/sphenodaileNSFW/497",
+          "note": "Мобілізовано 10.2026"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-8c26cb99-0d24-43c3-9b58-74e3cf9c5871",
+    "proposalId": "catalog:a32371f1-0893-4b0f-b586-702adb261c8f",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-oleksandr-vyshnevskyy-c6dc93c48040f501"
+    },
+    "appliedAt": "2026-12-09T23:09:50.797Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "war",
+        "after": {
+          "status": "fallen",
+          "unconfirmed": true,
+          "note": "Харків'янин. Втрачено зв'язок із перших днів повномасштабного вторгнення"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-d9f8d6b4-f127-4736-9784-c5851e405374",
+    "proposalId": "catalog:ecba693e-163e-404a-8015-1d3607cd1a98",
+    "subject": {
+      "kind": "game",
+      "id": "game-cradle-c9d5ff1d35711dea"
+    },
+    "appliedAt": "2026-12-09T23:22:06.676Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "engine",
+        "before": null,
+        "after": "UNIGINE Engine"
+      }
+    ]
+  },
+  {
+    "id": "history-b9aa4f52-09b6-4882-ad74-2733c9fe520e",
+    "proposalId": "catalog:c1b3376a-942a-44a5-816c-8f5aab752c58",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-ludvig-5e0bccae0e3104a8"
+    },
+    "appliedAt": "2026-12-10T00:00:47.890Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "name",
+        "before": "Ludvig",
+        "after": "Людвіг"
+      },
+      {
+        "field": "aliases",
+        "before": [
+          {
+            "name": "Людвіг",
+            "platform": "other",
+            "sourceUrl": "https://t.me/sphenodaileNSFW/497"
+          }
+        ],
+        "after": [
+          {
+            "name": "Ludvig",
+            "platform": "соцмережі",
+            "sourceUrl": "https://itch.io/profile/penguinludvig"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-5b9fab65-8472-4aad-9482-6f603a9dd760",
+    "proposalId": "catalog:ff5c2aa2-1ade-4f75-b2ea-f49c5219b710",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-6e13f46e-0219-4e10-b646-7e6c30ddb2d5"
+    },
+    "appliedAt": "2026-12-10T00:01:22.840Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "name",
+        "before": "Sphenodaile",
+        "after": "Сфен"
+      },
+      {
+        "field": "aliases",
+        "before": [
+          {
+            "name": "Сфен",
+            "platform": "other",
+            "sourceUrl": "https://t.me/sphenodaileNSFW"
+          }
+        ],
+        "after": [
+          {
+            "name": "Sphenodaile",
+            "platform": "соцмережі",
+            "sourceUrl": "https://t.me/sphenodaileNSFW"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-15c9ce6d-74ed-4043-886d-84cad658ecd8",
+    "proposalId": "catalog:432cc799-6a8a-41ff-b5da-6eb3703a7b44",
+    "subject": {
+      "kind": "game",
+      "id": "game-routes-into-the-tomorrow-600fb863329cefe9"
+    },
+    "appliedAt": "2026-12-10T00:06:01.277Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-31000d2c-318f-49eb-ae11-d3e190d0d830",
+            "platform": "itch",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Itch",
+            "url": "https://voytsik.itch.io/routes-into-the-tomorrow",
+            "public": true
+          },
+          {
+            "id": "link-c175bbed-5c56-4959-a3cb-6d0ff66043fc",
+            "platform": "discord",
+            "roles": [
+              "community"
+            ],
+            "label": "Discord",
+            "url": "https://discord.gg/m8bmnEZUWh",
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-31000d2c-318f-49eb-ae11-d3e190d0d830",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://voytsik.itch.io/routes-into-the-tomorrow",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-c175bbed-5c56-4959-a3cb-6d0ff66043fc",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.gg/m8bmnEZUWh",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-8517979c-3b32-41c9-be72-8913b964501f",
+            "platform": "f95zone",
+            "label": "F95Zone",
+            "url": "https://f95zone.to/threads/routes-into-the-tomorrow-v0-1-1-voytsik.158336/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
   }
 ]

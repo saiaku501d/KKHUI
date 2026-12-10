@@ -1,29 +1,29 @@
 {
-  "checkedAt": "2026-12-06T13:22:20.390Z",
-  "successful": 36,
-  "targets": 36,
+  "checkedAt": "2026-12-09T21:36:24.365Z",
+  "successful": 45,
+  "targets": 45,
   "changes": [
     {
-      "gameId": "game-002",
-      "title": "Virtual Girlfriend Lia",
+      "gameId": "game-charming-blood-cf137ae76cfcdd78",
+      "title": "Чаруюча кров",
       "kind": "first_snapshot",
       "fields": [
         {
           "field": "name",
           "before": null,
-          "after": "Virtual Girlfriend Lia"
+          "after": "Charming Blood"
         },
         {
           "field": "developers",
           "before": null,
           "after": [
-            "Soer Game Sudio"
+            "Meowgical Games"
           ]
         },
         {
           "field": "supportedLanguagesRaw",
           "before": null,
-          "after": "English<strong>*</strong>, French, Italian, German, Spanish - Spain, Simplified Chinese, Ukrainian, Japanese<br><strong>*</strong>languages with full audio support"
+          "after": "English, Ukrainian, Russian"
         },
         {
           "field": "isFree",
@@ -33,7 +33,7 @@
         {
           "field": "releaseDate",
           "before": null,
-          "after": "Jan 30, 2025"
+          "after": "Nov 27, 2024"
         },
         {
           "field": "comingSoon",
@@ -48,20 +48,152 @@
       ]
     },
     {
-      "gameId": "game-our-red-string-f3ca82a2dc3cdf89",
-      "title": "Our Red String",
+      "gameId": "game-cradle-c9d5ff1d35711dea",
+      "title": "Cradle",
       "kind": "first_snapshot",
       "fields": [
         {
           "field": "name",
           "before": null,
-          "after": "Our Red String"
+          "after": "Cradle"
         },
         {
           "field": "developers",
           "before": null,
           "after": [
-            "Eva Kiss"
+            "Flying Cafe for Semianimals"
+          ]
+        },
+        {
+          "field": "supportedLanguagesRaw",
+          "before": null,
+          "after": "English<strong>*</strong>, Russian<strong>*</strong>, Ukrainian<strong>*</strong>, German, Polish, Spanish - Spain, French, Turkish<br><strong>*</strong>languages with full audio support"
+        },
+        {
+          "field": "isFree",
+          "before": null,
+          "after": false
+        },
+        {
+          "field": "releaseDate",
+          "before": null,
+          "after": "Jul 24, 2015"
+        },
+        {
+          "field": "comingSoon",
+          "before": null,
+          "after": false
+        },
+        {
+          "field": "isEarlyAccess",
+          "before": null,
+          "after": false
+        }
+      ]
+    },
+    {
+      "gameId": "game-starcult-night-twisted-age-6b138103c4862235",
+      "title": "STARCULT Night Twisted Age",
+      "kind": "first_snapshot",
+      "fields": [
+        {
+          "field": "name",
+          "before": null,
+          "after": "STARCULT Night Twisted Age"
+        },
+        {
+          "field": "developers",
+          "before": null,
+          "after": [
+            "NOT A CAT STUDIOS"
+          ]
+        },
+        {
+          "field": "supportedLanguagesRaw",
+          "before": null,
+          "after": "English<strong>*</strong><br><strong>*</strong>languages with full audio support"
+        },
+        {
+          "field": "isFree",
+          "before": null,
+          "after": false
+        },
+        {
+          "field": "releaseDate",
+          "before": null,
+          "after": "Dec 4, 2026"
+        },
+        {
+          "field": "comingSoon",
+          "before": null,
+          "after": false
+        },
+        {
+          "field": "isEarlyAccess",
+          "before": null,
+          "after": true
+        }
+      ]
+    },
+    {
+      "gameId": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d",
+      "title": "Космічний Тиск 3D: Прелюдія",
+      "kind": "first_snapshot",
+      "fields": [
+        {
+          "field": "name",
+          "before": null,
+          "after": "Space Pressure 3D: Prelude"
+        },
+        {
+          "field": "developers",
+          "before": null,
+          "after": [
+            "Maze Team"
+          ]
+        },
+        {
+          "field": "supportedLanguagesRaw",
+          "before": null,
+          "after": "English, Russian, Ukrainian"
+        },
+        {
+          "field": "isFree",
+          "before": null,
+          "after": true
+        },
+        {
+          "field": "releaseDate",
+          "before": null,
+          "after": "Sep 12, 2023"
+        },
+        {
+          "field": "comingSoon",
+          "before": null,
+          "after": false
+        },
+        {
+          "field": "isEarlyAccess",
+          "before": null,
+          "after": false
+        }
+      ]
+    },
+    {
+      "gameId": "game-the-soul-box-fb62739e0db674f8",
+      "title": "The Soul Box",
+      "kind": "first_snapshot",
+      "fields": [
+        {
+          "field": "name",
+          "before": null,
+          "after": "The Soul Box"
+        },
+        {
+          "field": "developers",
+          "before": null,
+          "after": [
+            "Ikuku"
           ]
         },
         {
@@ -77,7 +209,7 @@
         {
           "field": "releaseDate",
           "before": null,
-          "after": "Mar 19, 2026"
+          "after": "May 23, 2022"
         },
         {
           "field": "comingSoon",
@@ -87,31 +219,31 @@
         {
           "field": "isEarlyAccess",
           "before": null,
-          "after": true
+          "after": false
         }
       ]
     },
     {
-      "gameId": "game-shut-up-and-dance-ed486ae5f9829f55",
-      "title": "Shut Up and Dance",
+      "gameId": "game-shadow-of-the-moonlight-c63d836e462cdf8b",
+      "title": "Shadow of the Moonlight",
       "kind": "first_snapshot",
       "fields": [
         {
           "field": "name",
           "before": null,
-          "after": "Shut Up and Dance: Special Edition"
+          "after": "Shadow of the Moonlight"
         },
         {
           "field": "developers",
           "before": null,
           "after": [
-            "Boring Games"
+            "Tinelis"
           ]
         },
         {
           "field": "supportedLanguagesRaw",
           "before": null,
-          "after": "English, Simplified Chinese, Traditional Chinese, Russian, Turkish"
+          "after": "English, Simplified Chinese, Korean, Ukrainian, Japanese, Spanish - Latin America, Spanish - Spain, French, Polish"
         },
         {
           "field": "isFree",
@@ -121,7 +253,51 @@
         {
           "field": "releaseDate",
           "before": null,
-          "after": "May 30, 2024"
+          "after": "Coming soon"
+        },
+        {
+          "field": "comingSoon",
+          "before": null,
+          "after": true
+        },
+        {
+          "field": "isEarlyAccess",
+          "before": null,
+          "after": false
+        }
+      ]
+    },
+    {
+      "gameId": "game-conflux-prologue-3bca40aa2f64d449",
+      "title": "Conflux: Prologue",
+      "kind": "first_snapshot",
+      "fields": [
+        {
+          "field": "name",
+          "before": null,
+          "after": "Conflux: Prologue"
+        },
+        {
+          "field": "developers",
+          "before": null,
+          "after": [
+            "BERRY games"
+          ]
+        },
+        {
+          "field": "supportedLanguagesRaw",
+          "before": null,
+          "after": "English<strong>*</strong>, Ukrainian<br><strong>*</strong>languages with full audio support"
+        },
+        {
+          "field": "isFree",
+          "before": null,
+          "after": true
+        },
+        {
+          "field": "releaseDate",
+          "before": null,
+          "after": "May 20, 2024"
         },
         {
           "field": "comingSoon",
@@ -131,7 +307,95 @@
         {
           "field": "isEarlyAccess",
           "before": null,
+          "after": false
+        }
+      ]
+    },
+    {
+      "gameId": "game-conflux-09b42390568dbb98",
+      "title": "Conflux",
+      "kind": "first_snapshot",
+      "fields": [
+        {
+          "field": "name",
+          "before": null,
+          "after": "Conflux"
+        },
+        {
+          "field": "developers",
+          "before": null,
+          "after": [
+            "BERRY games"
+          ]
+        },
+        {
+          "field": "supportedLanguagesRaw",
+          "before": null,
+          "after": "English<strong>*</strong>, French, Italian, German, Spanish - Spain, Ukrainian<br><strong>*</strong>languages with full audio support"
+        },
+        {
+          "field": "isFree",
+          "before": null,
+          "after": false
+        },
+        {
+          "field": "releaseDate",
+          "before": null,
+          "after": "Coming soon"
+        },
+        {
+          "field": "comingSoon",
+          "before": null,
           "after": true
+        },
+        {
+          "field": "isEarlyAccess",
+          "before": null,
+          "after": false
+        }
+      ]
+    },
+    {
+      "gameId": "game-rose-in-the-mist-c718886029ffdcf1",
+      "title": "Троянда в Тумані",
+      "kind": "first_snapshot",
+      "fields": [
+        {
+          "field": "name",
+          "before": null,
+          "after": "Rose in the Mist"
+        },
+        {
+          "field": "developers",
+          "before": null,
+          "after": [
+            "KOSTIANTYN L"
+          ]
+        },
+        {
+          "field": "supportedLanguagesRaw",
+          "before": null,
+          "after": "Ukrainian"
+        },
+        {
+          "field": "isFree",
+          "before": null,
+          "after": false
+        },
+        {
+          "field": "releaseDate",
+          "before": null,
+          "after": "Dec 30, 2026"
+        },
+        {
+          "field": "comingSoon",
+          "before": null,
+          "after": true
+        },
+        {
+          "field": "isEarlyAccess",
+          "before": null,
+          "after": false
         }
       ]
     }

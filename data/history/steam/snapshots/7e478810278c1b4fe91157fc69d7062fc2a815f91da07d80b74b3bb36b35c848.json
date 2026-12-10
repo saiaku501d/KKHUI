@@ -1,0 +1,24 @@
+{
+  "sha256": "7e478810278c1b4fe91157fc69d7062fc2a815f91da07d80b74b3bb36b35c848",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-rose-in-the-mist-c718886029ffdcf1",
+    "appId": "3395180",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "Rose in the Mist",
+      "developers": [
+        "KOSTIANTYN L"
+      ],
+      "supportedLanguagesRaw": "Ukrainian",
+      "isFree": false,
+      "releaseDate": "Dec 30, 2026",
+      "comingSoon": true,
+      "isEarlyAccess": false
+    }
+  }
+}

@@ -497,14 +497,21 @@
     "developerIds": [
       "dev-call-of-beyond-team-8b68683f5eaf2845"
     ],
-    "releaseStatus": "cancelled",
+    "releaseStatus": "in_development",
     "year": null,
     "genres": [],
     "adultContent": {
       "level": "explicit"
     },
     "covers": {
-      "itch": "https://img.itch.zone/aW1nLzE4NjI1NTUzLmpwZw==/original/B9mJyO.jpg"
+      "itch": "https://img.itch.zone/aW1nLzE4NjI1NTUzLmpwZw==/original/B9mJyO.jpg",
+      "frames": {
+        "itch": {
+          "x": 67,
+          "y": 50,
+          "zoom": 1
+        }
+      }
     },
     "localization": {
       "uk": "unavailable",
@@ -560,7 +567,7 @@
     ],
     "createdAt": "2026-11-21",
     "engine": "Unreal Engine",
-    "updatedAt": "2026-12-07",
+    "updatedAt": "2026-12-09",
     "dates": {
       "lastActivity": {
         "date": "2025-11-05",
@@ -570,16 +577,16 @@
     },
     "sourceDescriptions": [
       {
-        "linkId": "link-a7e7ed24-0125-4437-8613-c786fb7f310c",
-        "language": "en",
-        "text": "\"Call of Beyond\" is an upcoming free third-person RPG that immerses you in a dark fantasy world where your wits and keen sense of danger will be keys to your survival.\n\nAs you embark on your journey, you will confront trials that will strip away your humanity, molding you into something altogether new.\n\nIn this immersive adventure, you play as a young acolyte of the All-Mother - a female-only religious order dedicated to uncovering the secrets of a mysterious newly-created area of the world called Ghost Frontier. Your research mission will take you to places where humans dare not tread, and where strange and terrifying creatures roam.\n\nIn \"Call of Beyond,\" you will have to use all your wits and survival skills to stay alive and thrive in this dangerous world. You will encounter a vast array of creatures, both familiar and bizarre, and navigate a landscape that is both beautiful and treacherous. As you progress, you will also have the opportunity to engage in fully animated erotic scenes, adding an extra layer of excitement to your journey.\n\n-Expansive simulated ecosystem, including bizarre flora and fauna that engage in an unending battle for survival and scarce resources.\n\n-During the day, explore the ever-sinister Ghost Frontier, scavenge for materials, craft weapons, and uncover new secrets. As night falls, find shelter, set up traps, and hide or defend yourself from the horrors that lurk in the darkness.\n\n-Unravel dark truths of the Ghost Frontier and humanity itself with the help of beings from beyond that will accompany you.\n\n-On your journey's path you will encounter a diverse cast of characters, each with their own story to tell. \n\n-As the nights go by, the lines between reality and nightmarish fantasies begin to blur. Will you be brave enough to follow the Call of Beyond?",
-        "observedOn": "2026-12-06"
-      },
-      {
         "linkId": "link-167065bc-4b64-4d78-bdc2-39f6e548603d",
         "language": "en",
         "text": "\"Call of Beyond\" is an upcoming free third-person RPG that immerses you in a dark fantasy world where your wits and keen sense of danger will be keys to your survival.",
         "observedOn": "2026-12-07"
+      },
+      {
+        "linkId": "link-a7e7ed24-0125-4437-8613-c786fb7f310c",
+        "language": "en",
+        "text": "\"Call of Beyond\" is an upcoming free third-person RPG that immerses you in a dark fantasy world where your wits and keen sense of danger will be keys to your survival.\n\nAs you embark on your journey, you will confront trials that will strip away your humanity, molding you into something altogether new.\n\nIn this immersive adventure, you play as a young acolyte of the All-Mother - a female-only religious order dedicated to uncovering the secrets of a mysterious newly-created area of the world called Ghost Frontier. Your research mission will take you to places where humans dare not tread, and where strange and terrifying creatures roam.\n\nIn \"Call of Beyond,\" you will have to use all your wits and survival skills to stay alive and thrive in this dangerous world. You will encounter a vast array of creatures, both familiar and bizarre, and navigate a landscape that is both beautiful and treacherous. As you progress, you will also have the opportunity to engage in fully animated erotic scenes, adding an extra layer of excitement to your journey.\n\n-Expansive simulated ecosystem, including bizarre flora and fauna that engage in an unending battle for survival and scarce resources.\n\n-During the day, explore the ever-sinister Ghost Frontier, scavenge for materials, craft weapons, and uncover new secrets. As night falls, find shelter, set up traps, and hide or defend yourself from the horrors that lurk in the darkness.\n\n-Unravel dark truths of the Ghost Frontier and humanity itself with the help of beings from beyond that will accompany you.\n\n-On your journey's path you will encounter a diverse cast of characters, each with their own story to tell. \n\n-As the nights go by, the lines between reality and nightmarish fantasies begin to blur. Will you be brave enough to follow the Call of Beyond?",
+        "observedOn": "2026-12-06"
       }
     ]
   },
@@ -833,26 +840,36 @@
       {
         "id": "link-31000d2c-318f-49eb-ae11-d3e190d0d830",
         "platform": "itch",
+        "label": "Itch",
+        "url": "https://voytsik.itch.io/routes-into-the-tomorrow",
         "roles": [
           "distribution"
         ],
-        "label": "Itch",
-        "url": "https://voytsik.itch.io/routes-into-the-tomorrow",
         "public": true
       },
       {
         "id": "link-c175bbed-5c56-4959-a3cb-6d0ff66043fc",
         "platform": "discord",
+        "label": "Discord",
+        "url": "https://discord.gg/m8bmnEZUWh",
         "roles": [
           "community"
         ],
-        "label": "Discord",
-        "url": "https://discord.gg/m8bmnEZUWh",
+        "public": true
+      },
+      {
+        "id": "link-8517979c-3b32-41c9-be72-8913b964501f",
+        "platform": "f95zone",
+        "label": "F95Zone",
+        "url": "https://f95zone.to/threads/routes-into-the-tomorrow-v0-1-1-voytsik.158336/",
+        "roles": [
+          "other"
+        ],
         "public": true
       }
     ],
     "createdAt": "2026-11-21",
-    "updatedAt": "2026-12-07",
+    "updatedAt": "2026-12-10",
     "engine": "HTML",
     "dates": {
       "firstKnown": {
@@ -1218,11 +1235,21 @@
       {
         "id": "link-8c165894-8707-4e30-8a89-6b41cc7c49f7",
         "platform": "discord",
+        "label": "Discord",
+        "url": "https://discord.com/invite/b9jAJAGdEu",
         "roles": [
           "community"
         ],
-        "label": "Discord",
-        "url": "https://discord.com/invite/b9jAJAGdEu",
+        "public": true
+      },
+      {
+        "id": "link-ace734a2-0125-48bc-a040-8c0e72910fdb",
+        "platform": "f95zone",
+        "label": "F95Zone",
+        "url": "https://f95zone.to/threads/yuna-reborn-v0-4-70731a-horn.84356/",
+        "roles": [
+          "other"
+        ],
         "public": true
       }
     ],
@@ -1235,7 +1262,7 @@
         "sourceUrl": "https://www.patreon.com/AlexHorner/posts/public-game-171515822"
       }
     },
-    "updatedAt": "2026-12-06",
+    "updatedAt": "2026-12-09",
     "sourceDescriptions": [
       {
         "linkId": "link-0f3d6b60-0386-44ed-9392-00f88b23cc12",
@@ -3557,9 +3584,9 @@
     "developerIds": [
       "dev-meowgical-games-ff821124bfd610f5"
     ],
-    "releaseStatus": "not_collected",
+    "releaseStatus": "in_development",
     "engine": "Ren'Py",
-    "year": null,
+    "year": 2024,
     "genres": [],
     "localization": {
       "uk": "available",
@@ -3568,7 +3595,18 @@
     "adultContent": {
       "level": "erotic"
     },
-    "regionalAvailability": [],
+    "regionalAvailability": [
+      {
+        "linkId": "link-bfced245-719d-43f1-b4fc-42117ae0d823",
+        "accessModel": "unknown",
+        "regions": {
+          "ru": {
+            "access": "unavailable",
+            "purchase": "unavailable"
+          }
+        }
+      }
+    ],
     "steam": {
       "appId": "2055060",
       "listingStatus": "unknown"
@@ -3586,7 +3624,17 @@
       }
     ],
     "createdAt": "2026-12-09",
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2055060/33162997c2abdef72aa85e545502f57aca975b93/library_600x900_2x.jpg?t=1754738166"
+    },
+    "dates": {
+      "releaseMilestone": {
+        "date": "2024-11-27",
+        "kind": "full_release",
+        "sourceUrl": "https://store.steampowered.com/app/2055060/"
+      }
+    }
   },
   {
     "id": "game-cradle-c9d5ff1d35711dea",
@@ -3596,9 +3644,9 @@
     "developerIds": [
       "dev-flying-cafe-for-semianimals-27b067cd4e093c32"
     ],
-    "releaseStatus": "not_collected",
-    "engine": null,
-    "year": null,
+    "releaseStatus": "released",
+    "engine": "UNIGINE Engine",
+    "year": 2015,
     "genres": [],
     "localization": {
       "uk": "available",
@@ -3608,7 +3656,18 @@
       "level": "erotic",
       "unconfirmed": true
     },
-    "regionalAvailability": [],
+    "regionalAvailability": [
+      {
+        "linkId": "link-c15a7141-87cd-4f52-9c46-5cc8e518ac3a",
+        "accessModel": "unknown",
+        "regions": {
+          "ru": {
+            "access": "unavailable",
+            "purchase": "unavailable"
+          }
+        }
+      }
+    ],
     "steam": {
       "appId": "361550",
       "listingStatus": "unknown"
@@ -3626,7 +3685,17 @@
       }
     ],
     "createdAt": "2026-12-09",
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/361550/library_600x900_2x.jpg?t=1748364096"
+    },
+    "dates": {
+      "releaseMilestone": {
+        "date": "2015-07-24",
+        "kind": "full_release",
+        "sourceUrl": "https://store.steampowered.com/app/361550/"
+      }
+    }
   },
   {
     "id": "game-starcult-night-twisted-age-6b138103c4862235",
@@ -3636,7 +3705,7 @@
     "developerIds": [
       "dev-not-a-cat-studios-aaad811fd1be1130"
     ],
-    "releaseStatus": "not_collected",
+    "releaseStatus": "in_development",
     "engine": null,
     "year": null,
     "genres": [],
@@ -3647,7 +3716,18 @@
     "adultContent": {
       "level": "erotic"
     },
-    "regionalAvailability": [],
+    "regionalAvailability": [
+      {
+        "linkId": "link-a1525857-3c53-4fa6-9f6d-8b7088191451",
+        "accessModel": "purchase",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "available"
+          }
+        }
+      }
+    ],
     "steam": {
       "appId": "4517570",
       "listingStatus": "unknown"
@@ -3665,7 +3745,10 @@
       }
     ],
     "createdAt": "2026-12-09",
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4517570/399f1f8ca029009ef03ecac16c774d8ed950e7a1/library_capsule_2x.jpg?t=1796808283"
+    }
   },
   {
     "id": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d",
@@ -3675,9 +3758,9 @@
     "developerIds": [
       "dev-maze-team-cbe840ad29564ba7"
     ],
-    "releaseStatus": "not_collected",
-    "engine": null,
-    "year": null,
+    "releaseStatus": "released",
+    "engine": "MAZE",
+    "year": 2023,
     "genres": [],
     "localization": {
       "uk": "available",
@@ -3686,7 +3769,18 @@
     "adultContent": {
       "level": "explicit"
     },
-    "regionalAvailability": [],
+    "regionalAvailability": [
+      {
+        "linkId": "link-0aeb2b05-ec9d-45bc-a6fc-b99e3ebee20e",
+        "accessModel": "free",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "not_applicable"
+          }
+        }
+      }
+    ],
     "steam": {
       "appId": "1864190",
       "listingStatus": "unknown"
@@ -3759,6 +3853,12 @@
     "createdAt": "2026-12-09",
     "sourceDescriptions": [
       {
+        "linkId": "link-0a6f5ec0-9566-4ebc-893a-e1a5f8d53903",
+        "language": "en",
+        "text": "Space Pressure 3D - is a classic “shoot 'em up” horizontal shooting game with a large arsenal of all kinds of weapons and bonuses. Immerse yourself in the story of two brave space amazons who dare to challenge the irresponsible aristocratic system. Overcome all the obstacles that appear on your way - hordes of space scavengers, armies of General Admiral and get to the main villain - Evil Moneybag.",
+        "observedOn": "2026-12-09"
+      },
+      {
         "linkId": "link-03069bf9-e767-49dd-be61-ff7b1127fc6a",
         "language": "uk",
         "text": "Space Pressure 3D: Prelude - це класичний \"shoot 'em up\"-шутер з великим арсеналом різної зброї та бонусів. Пориньте в історію двох відважних космічних амазонок, які наважилися кинути виклик безвідповідальній аристократичній системі. Подолайте всі перешкоди, які виникнуть на вашому шляху - полчища космічних сміттярів, армію Генерала Адмірала та дістаньтеся до фінального боса - Космічного Буржуя.",
@@ -3777,7 +3877,15 @@
         "date": "2020-09-19",
         "kind": "development_started",
         "sourceUrl": "https://tinaynox.com/ua/articles/space-pressure-3d-prelude-facts-and-materials/"
+      },
+      "releaseMilestone": {
+        "date": "2023-09-12",
+        "kind": "full_release",
+        "sourceUrl": "https://store.steampowered.com/app/1864190/"
       }
+    },
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1864190/library_600x900_2x.jpg?t=1762512628"
     }
   },
   {
@@ -3788,9 +3896,9 @@
     "developerIds": [
       "dev-ikuku-1fdfdd76d3d39c15"
     ],
-    "releaseStatus": "not_collected",
+    "releaseStatus": "released",
     "engine": null,
-    "year": null,
+    "year": 2022,
     "genres": [],
     "localization": {
       "uk": "unavailable",
@@ -3799,7 +3907,18 @@
     "adultContent": {
       "level": "erotic"
     },
-    "regionalAvailability": [],
+    "regionalAvailability": [
+      {
+        "linkId": "link-1e9f99ac-1804-4aa4-a6dc-6c335daa2f47",
+        "accessModel": "purchase",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "available"
+          }
+        }
+      }
+    ],
     "steam": {
       "appId": "1854910",
       "listingStatus": "unknown"
@@ -3817,7 +3936,17 @@
       }
     ],
     "createdAt": "2026-12-09",
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1854910/library_600x900_2x.jpg?t=1796427301"
+    },
+    "dates": {
+      "releaseMilestone": {
+        "date": "2022-05-23",
+        "kind": "full_release",
+        "sourceUrl": "https://store.steampowered.com/app/1854910/"
+      }
+    }
   },
   {
     "id": "game-shadow-of-the-moonlight-c63d836e462cdf8b",
@@ -3825,7 +3954,7 @@
     "title": "",
     "originalTitle": "Shadow of the Moonlight",
     "developerIds": [],
-    "releaseStatus": "not_collected",
+    "releaseStatus": "in_development",
     "engine": null,
     "year": null,
     "genres": [],
@@ -3837,7 +3966,18 @@
       "level": "erotic",
       "unconfirmed": true
     },
-    "regionalAvailability": [],
+    "regionalAvailability": [
+      {
+        "linkId": "link-fb1a5f64-20d8-4199-8c9a-b5f9d7acf8de",
+        "accessModel": "unknown",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "not_collected"
+          }
+        }
+      }
+    ],
     "steam": {
       "appId": "3967330",
       "listingStatus": "unknown"
@@ -3855,7 +3995,10 @@
       }
     ],
     "createdAt": "2026-12-09",
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3967330/cc8206ee499264fc5c979b3023a0fa30a617b020/library_capsule_2x.jpg?t=1795456476"
+    }
   },
   {
     "id": "game-conflux-prologue-3bca40aa2f64d449",
@@ -3863,9 +4006,9 @@
     "title": "",
     "originalTitle": "Conflux: Prologue",
     "developerIds": [],
-    "releaseStatus": "not_collected",
+    "releaseStatus": "released",
     "engine": null,
-    "year": null,
+    "year": 2024,
     "genres": [],
     "localization": {
       "uk": "available",
@@ -3874,7 +4017,18 @@
     "adultContent": {
       "level": "erotic"
     },
-    "regionalAvailability": [],
+    "regionalAvailability": [
+      {
+        "linkId": "link-d0d570ab-deb0-4b60-846f-3406f0debf71",
+        "accessModel": "free",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "not_applicable"
+          }
+        }
+      }
+    ],
     "steam": {
       "appId": "2849430",
       "listingStatus": "unknown"
@@ -3892,7 +4046,17 @@
       }
     ],
     "createdAt": "2026-12-09",
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2849430/library_600x900_2x.jpg?t=1725461474"
+    },
+    "dates": {
+      "releaseMilestone": {
+        "date": "2024-05-20",
+        "kind": "full_release",
+        "sourceUrl": "https://store.steampowered.com/app/2849430/"
+      }
+    }
   },
   {
     "id": "game-conflux-09b42390568dbb98",
@@ -3912,7 +4076,18 @@
       "level": "erotic",
       "unconfirmed": true
     },
-    "regionalAvailability": [],
+    "regionalAvailability": [
+      {
+        "linkId": "link-f83e1ae9-7af1-46d2-8d49-9f0224fa7441",
+        "accessModel": "unknown",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "not_collected"
+          }
+        }
+      }
+    ],
     "steam": {
       "appId": "2179610",
       "listingStatus": "unknown"
@@ -3930,7 +4105,10 @@
       }
     ],
     "createdAt": "2026-12-09",
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2179610/library_600x900_2x.jpg?t=1716152285"
+    }
   },
   {
     "id": "game-rose-in-the-mist-c718886029ffdcf1",
@@ -3950,7 +4128,18 @@
       "level": "erotic",
       "unconfirmed": true
     },
-    "regionalAvailability": [],
+    "regionalAvailability": [
+      {
+        "linkId": "link-6e6d1017-d587-4c2e-a26e-62a60ca47918",
+        "accessModel": "unknown",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "not_collected"
+          }
+        }
+      }
+    ],
     "steam": {
       "appId": "3395180",
       "listingStatus": "unknown"
@@ -3968,6 +4157,9 @@
       }
     ],
     "createdAt": "2026-12-09",
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3395180/baf5159b5f4a39d53933ed05e19e732403ef3109/library_600x900_2x.jpg?t=1791825734"
+    }
   }
 ]

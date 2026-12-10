@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T20:42:09.749Z",
+  "generatedAt": "2026-12-09T21:36:28.534Z",
   "entries": [
     {
       "gameId": "game-001",
       "title": "Вздовж самотніх тіней",
       "appId": 4546480,
       "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4546480/17f522d0c434130ddab193b3d70fac4f8daee8f5/library_capsule_2x.jpg?t=1779820561",
-      "recordFingerprint": "cea1ccf67a3d48504194b9ff7fe9a23435fe21d802f5a4e1dd13ad2d4df08a93",
+      "recordFingerprint": "ea6b6ff6a43249493c8ce2854e7c1f55123a926de13f7d0f1fb4d2f81503ca30",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4546480/17f522d0c434130ddab193b3d70fac4f8daee8f5/library_capsule_2x.jpg?t=1779820561",
       "assetKey": "library_capsule_2x",
       "status": "unchanged"
@@ -16,18 +16,18 @@
       "gameId": "game-002",
       "title": "Virtual Girlfriend Lia",
       "appId": 3333940,
-      "currentCover": null,
-      "recordFingerprint": "c9d2820e7d96036149e8a2eea567bfda474c6fac837515de4ed184e36c063f8b",
+      "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3333940/079ac3dcafcf5be4c52d532d3ca6220a05d6b646/library_600x900_2x.jpg?t=1740172451",
+      "recordFingerprint": "4108184b1e172fd1dd8ddf583ef9e18bc4a312a44891d4466d2edcf55569ed24",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3333940/079ac3dcafcf5be4c52d532d3ca6220a05d6b646/library_600x900_2x.jpg?t=1740172451",
       "assetKey": "library_capsule_2x",
-      "status": "ready"
+      "status": "unchanged"
     },
     {
       "gameId": "game-c7ce2fb0-65bc-417a-b420-453376c7b615",
       "title": "Краща угода",
       "appId": 5200360,
       "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5200360/57dea7df810b6bac531f928c0c0071193596679f/library_capsule_2x.jpg?t=1794861168",
-      "recordFingerprint": "1c844ff01bc314c296054a75118eb16b06207067a7eb456282cfadf73b35fbf7",
+      "recordFingerprint": "d13f7174985e2557f49ee00fba17b3a39de3d48ee3c288a9b87add4a45a6a846",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5200360/57dea7df810b6bac531f928c0c0071193596679f/library_capsule_2x.jpg?t=1794861168",
       "assetKey": "library_capsule_2x",
       "status": "unchanged"
@@ -36,28 +36,28 @@
       "gameId": "game-our-red-string-f3ca82a2dc3cdf89",
       "title": "Our Red String",
       "appId": 3669040,
-      "currentCover": null,
-      "recordFingerprint": "aec7f6dd6c831bc5c991a243fa400af28cdb4382c4f1f29df25108401c1afb7e",
+      "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3669040/d2259bd7560f390080d0b66fc881fbeeb817c7ea/library_600x900_2x.jpg?t=1785122012",
+      "recordFingerprint": "2f5069770aaabcbc8e30296cc88b38172f6fc8de9af208d585a7ca203b83fe77",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3669040/d2259bd7560f390080d0b66fc881fbeeb817c7ea/library_600x900_2x.jpg?t=1785122012",
       "assetKey": "library_capsule_2x",
-      "status": "ready"
+      "status": "unchanged"
     },
     {
       "gameId": "game-shut-up-and-dance-ed486ae5f9829f55",
       "title": "Shut Up and Dance",
       "appId": 2218930,
-      "currentCover": null,
-      "recordFingerprint": "68894202a3b1cbb23153e61b308ebbb83fd0761da80fafb08360c479222dfdf5",
+      "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2218930/library_600x900.jpg?t=1792156398",
+      "recordFingerprint": "018c52785b2f46c4ac7fcfe087b403e1f7e8d8df4d4b7bac6989091724fec28e",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2218930/library_600x900.jpg?t=1792156398",
       "assetKey": "library_capsule",
-      "status": "ready"
+      "status": "unchanged"
     },
     {
       "gameId": "game-lewd-massage-027320f782322637",
       "title": "Lewd Massage",
       "appId": 4373950,
       "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4373950/6a3b04482edbd06374f685b9f316905f5e187ba3/library_capsule_2x.jpg?t=1791477425",
-      "recordFingerprint": "d143e00ddcd1ddccc63b3aeb68ee15eaa02e0936cb622cfe95b59362dc31df14",
+      "recordFingerprint": "06825aa2e8deb1266257889b932dacf835fb1129b9c4168f717ec330cf942d1b",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4373950/6a3b04482edbd06374f685b9f316905f5e187ba3/library_capsule_2x.jpg?t=1791477425",
       "assetKey": "library_capsule_2x",
       "status": "unchanged"
@@ -67,7 +67,7 @@
       "title": "Parasite Echo",
       "appId": 3645530,
       "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3645530/ea2f47a027f908a9a04592125c384a44e16383e0/library_600x900_2x.jpg?t=1784992833",
-      "recordFingerprint": "7a083cb59480769241f8f0a38f1a260964d9b5f073051ca7379add6311c4c2d1",
+      "recordFingerprint": "e8cd31db2c0bb0d6264f5988919ea7787cc9a5f5b132e31f8dc37c77f46f0820",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3645530/ea2f47a027f908a9a04592125c384a44e16383e0/library_600x900_2x.jpg?t=1784992833",
       "assetKey": "library_capsule_2x",
       "status": "unchanged"
@@ -77,7 +77,7 @@
       "title": "The Ark: Sci-Fi Adult Game",
       "appId": 2940250,
       "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2940250/library_600x900_2x.jpg?t=1719573249",
-      "recordFingerprint": "bd6d2bbc2f1a77abb55d4266590751ab50a3e2d85ea7a6535e4d772a828d2749",
+      "recordFingerprint": "bf510bd07739ca4ff0f34f9075b146a1f49d359a1b4b9e72240351fe27b6bf35",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2940250/library_600x900_2x.jpg?t=1719573249",
       "assetKey": "library_capsule_2x",
       "status": "unchanged"
@@ -87,7 +87,7 @@
       "title": "Velvet's Veil",
       "appId": 3350440,
       "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3350440/e9c2714f25e842bdde01c309519a7b8a07f5c876/library_600x900_2x.jpg?t=1742242829",
-      "recordFingerprint": "eb16c37cb8cca84cafe24aa6df36de3082f4953ecbff7c8025956aa9b8dc2f0c",
+      "recordFingerprint": "d5e0d29495a8dbc806488b049c7b34e3cfb037c749e5636fb93a42dae1c47a9e",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3350440/e9c2714f25e842bdde01c309519a7b8a07f5c876/library_600x900_2x.jpg?t=1742242829",
       "assetKey": "library_capsule_2x",
       "status": "unchanged"
@@ -97,7 +97,7 @@
       "title": "HENTAI: NAZI GIRL",
       "appId": 2084520,
       "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2084520/library_600x900_2x.jpg?t=1664312601",
-      "recordFingerprint": "645adf605a5b53a59d19000a9547f3988006d7cdf4de05bbd870b29292ce6b53",
+      "recordFingerprint": "e65153b705842e75fd161534d6ca7c4742f1307b178421c2fb5e1eeab47c5415",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2084520/library_600x900_2x.jpg?t=1664312601",
       "assetKey": "library_capsule_2x",
       "status": "unchanged"
@@ -107,7 +107,7 @@
       "title": "Hentai Secrets",
       "appId": 2301040,
       "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2301040/library_600x900_2x.jpg?t=1679338794",
-      "recordFingerprint": "28668b58b0c0c4b250f14f5bdd1b6383b164371256cbbcc6ed69b789b1aed2da",
+      "recordFingerprint": "a5ca3cc11cd2a0410ac89d369c15fe3891533f8db9118deee1275c42549b776f",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2301040/library_600x900_2x.jpg?t=1679338794",
       "assetKey": "library_capsule_2x",
       "status": "unchanged"
@@ -117,7 +117,7 @@
       "title": "Hentai Angel: Smite the Nazis",
       "appId": 2380590,
       "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2380590/library_600x900_2x.jpg?t=1685012839",
-      "recordFingerprint": "ec7040341f3f93dc5e84dc5dbfd80b93e33e98cd96f650a520c029006f3d3f2b",
+      "recordFingerprint": "4de6bb770a3e1f67624344ce62881f13b3226038d9cef74f21a9c0de5ac7d6d5",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2380590/library_600x900_2x.jpg?t=1685012839",
       "assetKey": "library_capsule_2x",
       "status": "unchanged"
@@ -127,7 +127,7 @@
       "title": "St. Maria Village",
       "appId": 2900860,
       "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2900860/library_600x900_2x.jpg?t=1724268212",
-      "recordFingerprint": "c1b358d1ff1e2e3a0511f6d7745f879c8c146623ef5535a0012db64654f05939",
+      "recordFingerprint": "bc0b3d490bcffe14956cf18510d099f5b37bc1e9478b16267debaae573e8b2b1",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2900860/library_600x900_2x.jpg?t=1724268212",
       "assetKey": "library_capsule_2x",
       "status": "unchanged"
@@ -137,7 +137,7 @@
       "title": "The Knight of the Crimson Tower",
       "appId": 1187190,
       "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1187190/library_600x900_2x.jpg?t=1690282894",
-      "recordFingerprint": "26e3834fdcfb9fc287244ba377e7e50b67d29dd30125be5633408e16461d2e33",
+      "recordFingerprint": "22295b5eb4bb4bac6ce2fa6ca79895eed3da41938ccdecf79d25a5029a3e911a",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1187190/library_600x900_2x.jpg?t=1796427753",
       "assetKey": "library_capsule_2x",
       "status": "unchanged"
@@ -147,7 +147,7 @@
       "title": "Raid",
       "appId": 1239470,
       "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1239470/library_600x900_2x.jpg?t=1684145291",
-      "recordFingerprint": "1ab39daa2d1fbb156636ad73665417b615246eacd9ca06d8ec4c69bd8d203de9",
+      "recordFingerprint": "63f0bab005936a0874f0dd384d8423e717bce1be49a5a6901e2b400d2395ca91",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1239470/library_600x900_2x.jpg?t=1796427515",
       "assetKey": "library_capsule_2x",
       "status": "unchanged"
@@ -157,7 +157,7 @@
       "title": "Lifesigns",
       "appId": 1383620,
       "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1383620/library_600x900_2x.jpg?t=1693762536",
-      "recordFingerprint": "71aabb9516b88b7beb018c7ae32ce5d8837b0631e182511641774ee6e9eca7cf",
+      "recordFingerprint": "58213306d1f705fc9ce9ff060db4dcf0b6158d9b4f9e83d90b731f731f7fc0d2",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1383620/library_600x900_2x.jpg?t=1796427552",
       "assetKey": "library_capsule_2x",
       "status": "unchanged"
@@ -167,7 +167,7 @@
       "title": "For Ever Melancholia",
       "appId": 2812800,
       "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2812800/library_600x900_2x.jpg?t=1709055485",
-      "recordFingerprint": "481ff30cff06d600caba68e5303d7aecdb2ee8674b14d91fdf11d66d9ea7f8fa",
+      "recordFingerprint": "b89923c28acc6b6312b7abb54367d0f14364d806fa31ad02f83252dbce9c5cce",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2812800/library_600x900_2x.jpg?t=1796427265",
       "assetKey": "library_capsule_2x",
       "status": "unchanged"
@@ -177,7 +177,7 @@
       "title": "Phantoms",
       "appId": 3393580,
       "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3393580/56a358245b6a4a7669e19014602e5636e15720df/library_600x900_2x.jpg?t=1744113179",
-      "recordFingerprint": "8fd035c1583d50b82b8f3ada1757f7d63e487bf4abe0e6908a832dea550072ef",
+      "recordFingerprint": "0bd357b9f3d1e9e525ff22a4399b547e5153bed02ee833eac0d52b1bb8bd4499",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3393580/56a358245b6a4a7669e19014602e5636e15720df/library_600x900_2x.jpg?t=1796427441",
       "assetKey": "library_capsule_2x",
       "status": "unchanged"
@@ -187,7 +187,7 @@
       "title": "Sand Story",
       "appId": 1749420,
       "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1749420/library_600x900_2x.jpg?t=1705672149",
-      "recordFingerprint": "154c968bfd416af5f781e8b9e1d827be2d667ff7d7d0b352db4367695c4cda75",
+      "recordFingerprint": "6b1a4f00429b8e9dc0cd67ed1f22150173de845e378aa8c408a23a758cb86196",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1749420/library_600x900_2x.jpg?t=1705672149",
       "assetKey": "library_capsule_2x",
       "status": "unchanged"
@@ -197,7 +197,7 @@
       "title": "Office Love Affair",
       "appId": 1597430,
       "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1597430/library_600x900_2x.jpg?t=1755566678",
-      "recordFingerprint": "8ee4a18ff325b0df94d42942d093119175e30032b46356e24e29fc1a0e386abf",
+      "recordFingerprint": "5b2dc3ab31ff16db3a93cef9bbfc432cad88895aa4f4cdc13af6cd162629126d",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1597430/library_600x900_2x.jpg?t=1755566678",
       "assetKey": "library_capsule_2x",
       "status": "unchanged"
@@ -207,7 +207,7 @@
       "title": "Milf City",
       "appId": 1706820,
       "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1706820/library_600x900_2x.jpg?t=1727857236",
-      "recordFingerprint": "762bae2e02854f34f619c7752a4359731fa27f5dbd2aa2c5843a087beaa4af2a",
+      "recordFingerprint": "3394e1a5ca1fdbdade5129ed0668307997872349b9b393595fdc24eeb64248d9",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1706820/library_600x900_2x.jpg?t=1727857236",
       "assetKey": "library_capsule_2x",
       "status": "unchanged"
@@ -217,7 +217,7 @@
       "title": "MILF HUNTER",
       "appId": 1854970,
       "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1854970/library_600x900_2x.jpg?t=1727857272",
-      "recordFingerprint": "b1277b35074e5d2f841237b9a228f788103c4dd43e0045b1fee222e39f57c15a",
+      "recordFingerprint": "8024585dd172b98ec6488f98aefa1483b00be41d0a4f37eb46e1a0de06697c64",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1854970/library_600x900_2x.jpg?t=1727857272",
       "assetKey": "library_capsule_2x",
       "status": "unchanged"
@@ -227,7 +227,7 @@
       "title": "Animal Wish",
       "appId": 2056970,
       "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2056970/library_600x900_2x.jpg?t=1727857309",
-      "recordFingerprint": "cb4411a6937e5741ff16b968220fe13534b2d9a6bff42969c01e3da5d76b5960",
+      "recordFingerprint": "e5dc42e9e7f4bb1a5a7617fdf71ccc7713d0d9ad265bd0732ac657e5804405fe",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2056970/library_600x900_2x.jpg?t=1727857309",
       "assetKey": "library_capsule_2x",
       "status": "unchanged"
@@ -237,7 +237,7 @@
       "title": "Yokai's Wish",
       "appId": 2151700,
       "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2151700/library_600x900_2x.jpg?t=1727857384",
-      "recordFingerprint": "937800c481f3091e7b181dd0cb99bf2638bc9b1a88678c6cfbf52a00847c8b94",
+      "recordFingerprint": "24fe90eb714937d95cf6d90c131de8a3d6c2337480e723ce9ae2672a467d6797",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2151700/library_600x900_2x.jpg?t=1727857384",
       "assetKey": "library_capsule_2x",
       "status": "unchanged"
@@ -247,7 +247,7 @@
       "title": "Sister Wish",
       "appId": 2251510,
       "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2251510/library_600x900_2x.jpg?t=1727857402",
-      "recordFingerprint": "1d93ea273e6d95b743978f66104b5edf4d6770f6ed6aeb1dff5925c915ca31e9",
+      "recordFingerprint": "fedc20f70a05c43477b0de86293d67e724d1469192015d582709df9b110ad41d",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2251510/library_600x900_2x.jpg?t=1727857402",
       "assetKey": "library_capsule_2x",
       "status": "unchanged"
@@ -257,7 +257,7 @@
       "title": "Isekai Hero",
       "appId": 2587950,
       "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2587950/library_600x900_2x.jpg?t=1732868907",
-      "recordFingerprint": "855534821bae61a37bfa0c65ac344b7fcdaeda3a3e25014f52760090f801455e",
+      "recordFingerprint": "13e4bf21f89d7e84c59b06f8b79ddc671874970d267e40f3bcaa2249664f6b84",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2587950/library_600x900_2x.jpg?t=1732868907",
       "assetKey": "library_capsule_2x",
       "status": "unchanged"
@@ -267,7 +267,7 @@
       "title": "Hentai Shinobi",
       "appId": 4186830,
       "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4186830/d4a9d5c27d08f58de5a4e96f58e90e9e15ff2e7a/library_capsule_2x.jpg?t=1769191602",
-      "recordFingerprint": "8910aaa3cb27d547a1d092c97a4ca2cff6b265c9d4ddfe982088b019804ac9e1",
+      "recordFingerprint": "269b5ade7d9dd93df7c038ddfb23a30646f10e1412d52b97b2046de5cc2ac1a9",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4186830/d4a9d5c27d08f58de5a4e96f58e90e9e15ff2e7a/library_capsule_2x.jpg?t=1769191602",
       "assetKey": "library_capsule_2x",
       "status": "unchanged"
@@ -277,7 +277,7 @@
       "title": "Hentai Cowgirl",
       "appId": 4188100,
       "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4188100/e78dbc15bacdb152abf70717405c7993b1fe0282/library_capsule_2x.jpg?t=1769798015",
-      "recordFingerprint": "e68bb41e73f7cb0348d85023fc2e8735c94b3e0cf1d27986f1a2d5381e2bc801",
+      "recordFingerprint": "1ec599093d05f988e8bd9bde6f8c9a1c5fc28269cfd4e5fd57d97fb56701f1c1",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4188100/e78dbc15bacdb152abf70717405c7993b1fe0282/library_capsule_2x.jpg?t=1769798015",
       "assetKey": "library_capsule_2x",
       "status": "unchanged"
@@ -287,7 +287,7 @@
       "title": "Hentai Barmaid",
       "appId": 4188460,
       "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4188460/58082fb03dd2d7f0db33bcb75291c944c8a05b98/library_capsule_2x.jpg?t=1768673924",
-      "recordFingerprint": "f6b32acca2a3bb60f2dd7f94327310e60dcef001d0fc5bcb2df71860bc7dc8f7",
+      "recordFingerprint": "3e0afa48b4241760c3c4323c8e11bf31148d4d422420089902e47934fdd7995c",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4188460/58082fb03dd2d7f0db33bcb75291c944c8a05b98/library_capsule_2x.jpg?t=1768673924",
       "assetKey": "library_capsule_2x",
       "status": "unchanged"
@@ -297,7 +297,7 @@
       "title": "Hentai Pop Star",
       "appId": 4219490,
       "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4219490/5e65297625aa63279e587afd75ebbb352f9ee3e6/library_capsule_2x.jpg?t=1770473161",
-      "recordFingerprint": "fc01fb3c2747b7b2be24a20d30400af75d49e9997ac6375aee0bf7b9f6f6af95",
+      "recordFingerprint": "159ae5fd05c382e5c90dc8d5f337b234b449441d154810da2006637dbbe8b403",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4219490/5e65297625aa63279e587afd75ebbb352f9ee3e6/library_capsule_2x.jpg?t=1770473161",
       "assetKey": "library_capsule_2x",
       "status": "unchanged"
@@ -307,7 +307,7 @@
       "title": "Hentai Spacegirl",
       "appId": 4220470,
       "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4220470/cb3e1bbd4f5a6a05b12094af29ecc51ac9d30241/library_capsule_2x.jpg?t=1771062167",
-      "recordFingerprint": "3bf908e233cd9c5e5b23874e2082d7d1d18a267084f3150f43d7142299e5ca9b",
+      "recordFingerprint": "76b8816278b8abecc355e67c1791fd1fcc87f8e72eb4e22ef36de6f862809797",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4220470/cb3e1bbd4f5a6a05b12094af29ecc51ac9d30241/library_capsule_2x.jpg?t=1771062167",
       "assetKey": "library_capsule_2x",
       "status": "unchanged"
@@ -317,7 +317,7 @@
       "title": "Hentai Archer",
       "appId": 4220540,
       "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4220540/f6ffb782a05bb69ce1f2dedf7b5d4c870fe34654/library_capsule_2x.jpg?t=1771691961",
-      "recordFingerprint": "7f09caa4d13e33200158e2e634cdf0c143199c1d5647574a64695f4729c4ff33",
+      "recordFingerprint": "3a89e0bd0969a795fc606ef733591abdfcf53b1710a9f1c373a7e50e63c7298e",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4220540/f6ffb782a05bb69ce1f2dedf7b5d4c870fe34654/library_capsule_2x.jpg?t=1771691961",
       "assetKey": "library_capsule_2x",
       "status": "unchanged"
@@ -327,7 +327,7 @@
       "title": "Virtual Girlfriend",
       "appId": 3710450,
       "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3710450/a051b2598a21daf93a25323fed17d0a018f97c4b/library_capsule_2x.jpg?t=1771268680",
-      "recordFingerprint": "4dc46882210da39bc96eeb5323d2d0f9ed5c59b2bc4dd57e3bd39e7f46ce95e7",
+      "recordFingerprint": "51859748cebca255df731f25fb2a9e7f379c6a6bfda994766211dee8d0b196d6",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3710450/a051b2598a21daf93a25323fed17d0a018f97c4b/library_capsule_2x.jpg?t=1771268680",
       "assetKey": "library_capsule_2x",
       "status": "unchanged"
@@ -337,7 +337,7 @@
       "title": "Lustful Beauties: Forbidden Pleasures",
       "appId": 4596020,
       "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4596020/21fc67439fd638cfff11cad2971175513c9c8042/library_capsule_2x.jpg?t=1794496740",
-      "recordFingerprint": "dc5068483fec10f436a515bbfb18953432b3840352a535c0d616b83253c8465f",
+      "recordFingerprint": "6a6cf1fdb0a06ea9e4e502ce6f5ac5cd54a1c1997220ca96b9be5d8cc06607d0",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4596020/21fc67439fd638cfff11cad2971175513c9c8042/library_capsule_2x.jpg?t=1796410162",
       "assetKey": "library_capsule_2x",
       "status": "unchanged"
@@ -347,7 +347,7 @@
       "title": "Desktop Companion: Alt Girl",
       "appId": 4977520,
       "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4977520/b656601e4fd106f9563141b2812066a03b9d2102/library_capsule_2x.jpg?t=1794496778",
-      "recordFingerprint": "8e79c65d7c84acc59a7d01aa23aa3b599047112c6ccfbe235104ccd4dbb4e53e",
+      "recordFingerprint": "877a8795a8ceb907c4060774f9e4f1c292e4e3249aff55024af3a36469b3fa8b",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4977520/b656601e4fd106f9563141b2812066a03b9d2102/library_capsule_2x.jpg?t=1794496778",
       "assetKey": "library_capsule_2x",
       "status": "unchanged"
@@ -357,10 +357,100 @@
       "title": "The Last Barbarian Rebirth",
       "appId": 1602920,
       "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1602920/library_600x900_2x.jpg?t=1633012409",
-      "recordFingerprint": "0d94eacc2b87beb3612c5c4260d8eb678ffbff5d28d1618d84ee596596e95b16",
+      "recordFingerprint": "86c44ea3ecd5e111d49a96661ed1944d01c12150ac7e47fdb39b9517a6de4352",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1602920/library_600x900_2x.jpg?t=1633012409",
       "assetKey": "library_capsule_2x",
       "status": "unchanged"
+    },
+    {
+      "gameId": "game-charming-blood-cf137ae76cfcdd78",
+      "title": "Чаруюча кров",
+      "appId": 2055060,
+      "currentCover": null,
+      "recordFingerprint": "5251e3c7add9e35e137fdb29d4b36842f6bd9b5419e5194854ad8e03e938fc0e",
+      "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2055060/33162997c2abdef72aa85e545502f57aca975b93/library_600x900_2x.jpg?t=1754738166",
+      "assetKey": "library_capsule_2x",
+      "status": "ready"
+    },
+    {
+      "gameId": "game-cradle-c9d5ff1d35711dea",
+      "title": "Cradle",
+      "appId": 361550,
+      "currentCover": null,
+      "recordFingerprint": "bea62a40e243c1b4939a627e2fd9d7cdcfe00e7626a1f705271466f29638e476",
+      "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/361550/library_600x900_2x.jpg?t=1748364096",
+      "assetKey": "library_capsule_2x",
+      "status": "ready"
+    },
+    {
+      "gameId": "game-starcult-night-twisted-age-6b138103c4862235",
+      "title": "STARCULT Night Twisted Age",
+      "appId": 4517570,
+      "currentCover": null,
+      "recordFingerprint": "cf5f8c2e05a3466ab84d1ebc1636e2b756bc1c05c0d75276af1392e95dee70a0",
+      "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4517570/399f1f8ca029009ef03ecac16c774d8ed950e7a1/library_capsule_2x.jpg?t=1796808283",
+      "assetKey": "library_capsule_2x",
+      "status": "ready"
+    },
+    {
+      "gameId": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d",
+      "title": "Космічний Тиск 3D: Прелюдія",
+      "appId": 1864190,
+      "currentCover": null,
+      "recordFingerprint": "2a07329076380b1e6fbd3a443016abb62bab89028809b38f49b6fbe218bf1cee",
+      "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1864190/library_600x900_2x.jpg?t=1762512628",
+      "assetKey": "library_capsule_2x",
+      "status": "ready"
+    },
+    {
+      "gameId": "game-the-soul-box-fb62739e0db674f8",
+      "title": "The Soul Box",
+      "appId": 1854910,
+      "currentCover": null,
+      "recordFingerprint": "d86e851da13da73a4a2ce5302a8d5618e6703e605b09e497191307b9ff571dbf",
+      "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1854910/library_600x900_2x.jpg?t=1796427301",
+      "assetKey": "library_capsule_2x",
+      "status": "ready"
+    },
+    {
+      "gameId": "game-shadow-of-the-moonlight-c63d836e462cdf8b",
+      "title": "Shadow of the Moonlight",
+      "appId": 3967330,
+      "currentCover": null,
+      "recordFingerprint": "ce6676a54ffa57183c6e8b52b8fc8a1baa0e74a32c061b9a1bb1d6f719fbd3ab",
+      "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3967330/cc8206ee499264fc5c979b3023a0fa30a617b020/library_capsule_2x.jpg?t=1795456476",
+      "assetKey": "library_capsule_2x",
+      "status": "ready"
+    },
+    {
+      "gameId": "game-conflux-prologue-3bca40aa2f64d449",
+      "title": "Conflux: Prologue",
+      "appId": 2849430,
+      "currentCover": null,
+      "recordFingerprint": "54bbb8a6d095155528fa0beefd626f273951d88928389e7b2d110d12e29583e6",
+      "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2849430/library_600x900_2x.jpg?t=1725461474",
+      "assetKey": "library_capsule_2x",
+      "status": "ready"
+    },
+    {
+      "gameId": "game-conflux-09b42390568dbb98",
+      "title": "Conflux",
+      "appId": 2179610,
+      "currentCover": null,
+      "recordFingerprint": "81932d891f75cbac900d075ec6f66a2686dd9635747e98c01bd2d2dc77a01fa3",
+      "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2179610/library_600x900_2x.jpg?t=1716152285",
+      "assetKey": "library_capsule_2x",
+      "status": "ready"
+    },
+    {
+      "gameId": "game-rose-in-the-mist-c718886029ffdcf1",
+      "title": "Троянда в Тумані",
+      "appId": 3395180,
+      "currentCover": null,
+      "recordFingerprint": "e7dff006a09fc97dcd57090acb0b5029ae1ee55f7f377ea7a5e950e495ee2231",
+      "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3395180/baf5159b5f4a39d53933ed05e19e732403ef3109/library_600x900_2x.jpg?t=1791825734",
+      "assetKey": "library_capsule_2x",
+      "status": "ready"
     }
   ]
 }

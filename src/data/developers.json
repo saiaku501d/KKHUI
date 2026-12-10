@@ -113,13 +113,13 @@
   {
     "id": "dev-6e13f46e-0219-4e10-b646-7e6c30ddb2d5",
     "slug": "sphenodaile",
-    "name": "Sphenodaile",
+    "name": "Сфен",
     "country": "Україна",
     "type": "person",
     "aliases": [
       {
-        "name": "Сфен",
-        "platform": "other",
+        "name": "Sphenodaile",
+        "platform": "соцмережі",
         "sourceUrl": "https://t.me/sphenodaileNSFW"
       }
     ],
@@ -236,7 +236,7 @@
       }
     ],
     "avatar": "https://i.postimg.cc/Y2YNvmvs/Kramnicka-Sfen.jpg",
-    "updatedAt": "2026-12-07",
+    "updatedAt": "2026-12-10",
     "sourceDescriptions": [
       {
         "linkId": "link-7e583e42-e136-4015-8a07-02e97df4e2c6",
@@ -267,14 +267,14 @@
   {
     "id": "dev-ludvig-5e0bccae0e3104a8",
     "slug": "ludvig",
-    "name": "Ludvig",
+    "name": "Людвіг",
     "country": "Україна",
     "type": "person",
     "aliases": [
       {
-        "name": "Людвіг",
-        "platform": "other",
-        "sourceUrl": "https://t.me/sphenodaileNSFW/497"
+        "name": "Ludvig",
+        "platform": "соцмережі",
+        "sourceUrl": "https://itch.io/profile/penguinludvig"
       }
     ],
     "links": [
@@ -320,7 +320,7 @@
       }
     ],
     "avatar": "https://i.postimg.cc/5tpsWShV/Ludvig.png",
-    "updatedAt": "2026-12-07",
+    "updatedAt": "2026-12-10",
     "sourceDescriptions": [
       {
         "linkId": "link-c7762d7b-d5cb-47d0-b23b-0f7e092009a1",
@@ -334,7 +334,12 @@
         "text": "🐧Penguin\n🎩Hats enthusiast\nI live with an Alien and learn things",
         "observedOn": "2026-12-07"
       }
-    ]
+    ],
+    "war": {
+      "status": "military",
+      "sourceUrl": "https://t.me/sphenodaileNSFW/497",
+      "note": "Мобілізовано 10.2026"
+    }
   },
   {
     "id": "dev-sweetdosya-51334e216199ef2d",
@@ -2155,6 +2160,11 @@
         "observedOn": "2026-12-09"
       }
     ],
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "war": {
+      "status": "fallen",
+      "unconfirmed": true,
+      "note": "Харків'янин. Втрачено зв'язок із перших днів повномасштабного вторгнення"
+    }
   }
 ]

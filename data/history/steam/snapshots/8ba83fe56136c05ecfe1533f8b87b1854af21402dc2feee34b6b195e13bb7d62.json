@@ -1,0 +1,24 @@
+{
+  "sha256": "8ba83fe56136c05ecfe1533f8b87b1854af21402dc2feee34b6b195e13bb7d62",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d",
+    "appId": "1864190",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "Space Pressure 3D: Prelude",
+      "developers": [
+        "Maze Team"
+      ],
+      "supportedLanguagesRaw": "English, Russian, Ukrainian",
+      "isFree": true,
+      "releaseDate": "Sep 12, 2023",
+      "comingSoon": false,
+      "isEarlyAccess": false
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "sha256": "e85ca9330dc49769d84b3ec4ff8f035277081445c3aa24f29a01167446243595",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-starcult-night-twisted-age-6b138103c4862235",
+    "appId": "4517570",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "STARCULT Night Twisted Age",
+      "developers": [
+        "NOT A CAT STUDIOS"
+      ],
+      "supportedLanguagesRaw": "English<strong>*</strong><br><strong>*</strong>languages with full audio support",
+      "isFree": false,
+      "releaseDate": "Dec 4, 2026",
+      "comingSoon": false,
+      "isEarlyAccess": true
+    }
+  }
+}
