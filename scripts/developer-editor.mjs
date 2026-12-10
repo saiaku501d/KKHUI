@@ -116,11 +116,11 @@ function readProfile(form) {
 function warField(war) {
   const statuses = { "": "— Немає —", ...warStatusLabels };
   return `<section class="card" id="war"><h3>Воєнний контекст</h3>
-    <p class="hint">Для людей, які служать чи служили у війську, загинули або постраждали через війну. На головній сторінці буде окремий блок пам'яті й подяки. Додавай з джерелом; якщо відомості не підтверджено, познач це.</p>
+    <p class="hint">Для людей, які служать чи служили у війську, загинули або постраждали через війну; показується на сторінці розробника й у блоці «Пам'ять і вдячність» на головній. Лише те, що людина чи її близькі оприлюднили самі, з джерелом. Без подробиць служби (підрозділ, місце); якщо вони потрібні — посилання на публічне джерело. Якщо відомості не підтверджено, познач це.</p>
     <div class="field"><label for="war-status">Стан</label><select id="war-status" name="warStatus">${Object.entries(statuses).map(([key, label]) => `<option value="${esc(key)}"${(war?.status ?? "") === key ? " selected" : ""}>${esc(label)}</option>`).join("")}</select></div>
     <label class="check-label"><input type="checkbox" name="warUnconfirmed" value="1"${war?.unconfirmed ? " checked" : ""}> Не підтверджено (наприклад, «скоріше за все»)</label>
     <div class="field"><label for="war-source">Джерело (необов'язково)</label><input id="war-source" name="warSourceUrl" type="url" maxlength="1800" value="${esc(war?.sourceUrl ?? "")}" placeholder="https://…"></div>
-    <div class="field"><label for="war-note">Примітка (необов'язково, до 300 символів)</label><input id="war-note" name="warNote" maxlength="300" value="${esc(war?.note ?? "")}" placeholder="Наприклад, рік або підрозділ, якщо це публічно"></div>
+    <div class="field"><label for="war-note">Примітка (необов'язково, до 300 символів)</label><input id="war-note" name="warNote" maxlength="300" value="${esc(war?.note ?? "")}" placeholder="Наприклад, рік; без подробиць служби"></div>
   </section>`;
 }
 function readWar(form) {

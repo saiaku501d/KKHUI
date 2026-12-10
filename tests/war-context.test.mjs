@@ -71,3 +71,9 @@ test('блок «Пам\'ять і вдячність» — у самому ни
   assert.doesNotMatch(memorial, /gamesOf|Ігри:/, 'без рядка з іграми');
   assert.match(memorial, /<WarBadge war=\{person\.war!\} size="small" \/>/);
 });
+
+test('підказка воєнного контексту: без подробиць служби', () => {
+  const editor = file('scripts/developer-editor.mjs');
+  assert.match(editor, /Без подробиць служби \(підрозділ, місце\)/);
+  assert.doesNotMatch(editor, /рік або підрозділ/);
+});
