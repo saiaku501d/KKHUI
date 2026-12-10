@@ -50,7 +50,7 @@ const showLegacyYear = !dates?.releaseMilestone && releaseStatus === 'released' 
       </div>
       <ul class="rating-sources">
         {rating.sources.map(item => (
-          <li><PlatformLabel platform={item.source} href={item.url} /> <span>{item.text}</span></li>
+          <li><PlatformLabel platform={item.source} href={item.url} /> <span class="rating-text" title={item.hint}>{item.text}</span></li>
         ))}
       </ul>
     </div>
@@ -111,19 +111,22 @@ const showLegacyYear = !dates?.releaseMilestone && releaseStatus === 'released' 
   .info-group small{flex-basis:100%;color:#aeb9ca;font-size:.74rem}
   .info-value{display:flex;align-items:center;gap:7px}
   .info-label{font-size:.78rem;color:#acb8cb}
-  .rating-badge{display:inline-flex;align-items:center;border-radius:6px;padding:5px 9px;font-size:.85rem;font-weight:800;background:#343d4d;color:#e6eaf2}
+  /* One size for every badge of the panel, so they line up in a column. */
+  .rating-badge,.content-badge,.localization-badge{box-sizing:border-box;min-width:78px;height:27px;justify-content:center;line-height:1;white-space:nowrap}
+  .rating-badge{display:inline-flex;align-items:center;border-radius:6px;padding:0 9px;font-size:.85rem;font-weight:800;background:#343d4d;color:#e6eaf2}
   .rating-badge[data-tone='good']{background:#1d4a33;color:#c9f5dc}
   .rating-badge[data-tone='mixed']{background:#4a3a1e;color:#ffe2b0}
   .rating-badge[data-tone='poor']{background:#4a2a35;color:#ffd5dd}
   .rating-badge[data-tone='none']{font-size:.75rem;font-weight:600}
   .rating-sources{flex-basis:100%;list-style:none;margin:0;padding:0;display:grid;gap:3px;font-size:.76rem;color:#aeb9ca}
-  .rating-sources li{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:baseline}
+  .rating-sources li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;align-items:baseline}
+  .rating-text{cursor:help;font-variant-numeric:tabular-nums}
   .rating-sources :global(.platform-label){color:#dbe3f1;text-decoration:none;font-weight:600}
   .rating-sources :global(a.platform-label:hover){text-decoration:underline}
-  .content-badge{display:inline-flex;align-items:center;border-radius:6px;padding:5px 8px;font-size:.75rem;font-weight:700;background:#4a2a35;color:#ffd5dd}
+  .content-badge{display:inline-flex;align-items:center;border-radius:6px;padding:0 8px;font-size:.75rem;font-weight:700;background:#4a2a35;color:#ffd5dd}
   .content-badge[data-level='erotic']{background:#4a3a1e;color:#ffe2b0}
   .content-badge[data-unconfirmed]{background:transparent;border:1px dashed #8a96aa;color:#c8d1df;font-weight:600}
-  .localization-badge{display:inline-flex;align-items:center;min-width:0;border-radius:6px;padding:5px 8px;background:#343d4d;color:#e6eaf2;font-size:.75rem;font-weight:700;overflow-wrap:anywhere}
+  .localization-badge{display:inline-flex;align-items:center;border-radius:6px;padding:0 8px;background:#343d4d;color:#e6eaf2;font-size:.75rem;font-weight:700;overflow-wrap:anywhere}
   .localization-badge[data-tone='available']{background:#205a42;color:#d8ffe8}
   .dates-group{padding-top:12px}
   h3{font-size:.86rem;margin:0 0 10px;color:#e5ebf7}

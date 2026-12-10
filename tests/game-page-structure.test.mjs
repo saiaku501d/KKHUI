@@ -42,7 +42,8 @@ test('tags row, ratings slot, summary and detail warnings retained', () => {
   assert.match(tags, /tags\.filter\(tag => !normalizedGenres\.has/);
   assert.match(tags, /genres\.map\(genre => \(\s*<a[^>]*href=\{genreFilterHref\(genre\)\}/);
   assert.match(tags, /visibleTags\.map\(tag => \(\s*<a[^>]*href=\{tagFilterHref\(tag\.id\)\}/);
-  assert.match(page, /rating-placeholder/);
+  // Ratings live in «Відомості»; the old placeholder next to the title is gone.
+  assert.doesNotMatch(page, /rating-placeholder/);
   assert.doesNotMatch(page, /mode="summary"/);
   assert.match(page, /mode="details"/);
   assert.match(page, /EvidenceList/);

@@ -114,10 +114,6 @@ const releaseYear = fullMilestone?.kind === 'full_release'
                 </h1>
                 {titles.secondary && <p class="original-title">{titles.secondary}</p>}
               </div>
-              <div class="rating-placeholder" aria-label="Оцінки ще не зібрано">
-                <span class="rating-symbol" aria-hidden="true">☆</span>
-                <span><strong>Оцінки</strong><small>Ще не зібрано</small></span>
-              </div>
             </div>
 
 
@@ -187,10 +183,6 @@ const releaseYear = fullMilestone?.kind === 'full_release'
   h1{font-size:clamp(1.55rem,2.8vw,2.5rem);line-height:1.15;letter-spacing:-.025em;overflow-wrap:anywhere;margin:0}
   .release-year{font-size:.72em;font-weight:500;color:#aebbd0;white-space:nowrap;letter-spacing:normal}
   .original-title{margin:8px 0 0;color:#a7b4c8;font-size:.92rem;overflow-wrap:anywhere}
-  .rating-placeholder{display:flex;align-items:center;gap:8px;flex:0 0 122px;padding:8px;background:#1b202a;border:1px solid #354052;border-radius:9px;min-width:0}
-  .rating-placeholder strong,.rating-placeholder small{display:block;font-size:.71rem}
-  .rating-placeholder small{margin-top:3px;color:#a2aec2;font-size:.65rem}
-  .rating-symbol{font-size:1.4rem;line-height:1;color:#ccb26a}
   .tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:15px;min-width:0}
   .tag-row span{font-size:.72rem;line-height:1.3;border:1px solid #384559;border-radius:6px;padding:5px 9px;min-width:0;max-width:100%;overflow-wrap:anywhere}
   .genre-chip{background:#2d394b;color:#e0e8f5}
@@ -202,7 +194,7 @@ const releaseYear = fullMilestone?.kind === 'full_release'
   .count{font-weight:400;color:#9fb0c6}
   .developer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:11px;min-width:0}
   .missing-developer{padding:15px;border:1px solid #384455;border-radius:9px;color:#b5bfd0;overflow-wrap:anywhere}
-  @media(max-width:1120px){.page-columns{grid-template-columns:minmax(0,1fr) 292px;gap:20px}.hero{grid-template-columns:185px minmax(0,1fr);gap:20px}.rating-placeholder{flex-basis:100px}}
-  @media(max-width:930px){.page-columns{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:220px minmax(0,1fr)}.rating-placeholder{flex-basis:122px}}
-  @media(max-width:670px){.game-page{padding:12px 14px 32px}.hero{grid-template-columns:1fr;gap:18px}.poster-column{width:min(100%,260px)}.title-row{flex-wrap:wrap}.rating-placeholder{flex-basis:auto}.developer-grid{grid-template-columns:minmax(0,1fr)}}
+  @media(max-width:1120px){.page-columns{grid-template-columns:minmax(0,1fr) 292px;gap:20px}.hero{grid-template-columns:185px minmax(0,1fr);gap:20px}}
+  @media(max-width:930px){.page-columns{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:220px minmax(0,1fr)}}
+  @media(max-width:670px){.game-page{padding:12px 14px 32px}.hero{grid-template-columns:1fr;gap:18px}.poster-column{width:min(100%,260px)}.title-row{flex-wrap:wrap}.developer-grid{grid-template-columns:minmax(0,1fr)}}
 </style>

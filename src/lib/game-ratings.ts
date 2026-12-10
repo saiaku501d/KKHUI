@@ -1,6 +1,6 @@
 // Ratings of a game from Steam and itch.io (npm run sync:ratings → data/external/game-ratings.json).
 import snapshot from '../../data/external/game-ratings.json' with { type: 'json' };
-import { overallRating, ratingsSnapshotSchema, steamScoreLabels } from '../../scripts/game-ratings-core.mjs';
+import { itchPercent, overallRating, ratingsSnapshotSchema, steamScoreLabels } from '../../scripts/game-ratings-core.mjs';
 
 const ratings = ratingsSnapshotSchema.parse(snapshot);
 
@@ -9,7 +9,8 @@ export const ratingMinimum = 5;
 
 export type GameRating = {
   overall: { percent: number; count: number } | null;
-  sources: { source: 'steam' | 'itch'; text: string; count: number; url?: string }[];
+  /** text: «97% · 157 відгуків»; hint: the source's own figure and words, shown on hover. */
+  sources: { source: 'steam' | 'itch'; text: string; hint: string; count: number; url?: string }[];
 };
 
 const plural = (count: number, [one, few, many]: [string, string, string]) => {
@@ -25,15 +26,20 @@ export function ratingOfGame(gameId: string, steamAppId?: string | number | null
   if (!entry) return null;
   const sources: GameRating['sources'] = [];
   if (entry.steam) {
-    const total = entry.steam.count;
+    const { count, percent } = entry.steam;
     const label = entry.steam.score ? (steamScoreLabels as Record<number, string>)[entry.steam.score] : null;
-    sources.push({ source: 'steam', count: total,
+    const reviews = `${number(count)} ${plural(count, ['відгук', 'відгуки', 'відгуків'])}`;
+    sources.push({ source: 'steam', count,
       ...(steamAppId != null ? { url: `https://store.steampowered.com/app/${steamAppId}/#app_reviews_hash` } : {}),
-      text: `${entry.steam.percent}% позитивних${label ? ` (${label.toLocaleLowerCase('uk')})` : ''} · ${number(total)} ${plural(total, ['відгук', 'відгуки', 'відгуків'])}` });
+      text: `${percent}% · ${reviews}`,
+      hint: `${label ? `${label}: ` : ''}${percent}% позитивних із ${reviews} у Steam` });
   }
   if (entry.itch) {
-    sources.push({ source: 'itch', count: entry.itch.count, url: entry.itch.url,
-      text: `★ ${entry.itch.average.toFixed(1).replace('.', ',')} з 5 · ${number(entry.itch.count)} ${plural(entry.itch.count, ['оцінка', 'оцінки', 'оцінок'])}` });
+    const { average, count } = entry.itch;
+    const ratings = `${number(count)} ${plural(count, ['оцінка', 'оцінки', 'оцінок'])}`;
+    sources.push({ source: 'itch', count, url: entry.itch.url,
+      text: `${itchPercent(average)}% · ${ratings}`,
+      hint: `★ ${average.toFixed(1).replace('.', ',')} з 5 на itch.io (${ratings}); у відсотках: 1★ = 0 %, 5★ = 100 %` });
   }
   return { overall: overallRating(entry), sources };
 }

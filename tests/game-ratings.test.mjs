@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { fetchSteamRatings, overallRating, parseItchRating, parseSteamRating, ratingsSnapshotSchema, steamRatingsUrl } from '../scripts/game-ratings-core.mjs';
 
 const steamItem = (appid, summary) => ({ item_type: 0, id: appid, success: 1, visible: true, appid, reviews: { summary_filtered: summary } });
@@ -50,4 +51,20 @@ test('сторінка гри: рядок «Оцінки» з загальною
   assert.match(sidebar, /<span class="info-label">Оцінки<\/span>/);
   assert.match(sidebar, /rating\.overall\.count >= ratingMinimum/);
   assert.match(readFileSync(new URL('../src/pages/games/[slug].astro', import.meta.url), 'utf8'), /rating=\{ratingOfGame\(game\.id, game\.steam\?\.appId\)\}/);
+});
+
+test('рядки джерел короткі: відсоток і кількість; власна оцінка джерела — при наведенні', async () => {
+  const { itchPercent } = await import('../scripts/game-ratings-core.mjs');
+  assert.equal(itchPercent(5), 100);
+  assert.equal(itchPercent(1), 0);
+  assert.equal(itchPercent(4.6), 90);
+  const { ratingOfGame } = await import('../src/lib/game-ratings.ts');
+  const snapshot = JSON.parse(readFileSync(new URL('../data/external/game-ratings.json', import.meta.url), 'utf8'));
+  const [id, entry] = Object.entries(snapshot.entries).find(([, item]) => item.steam?.score);
+  const [steam] = ratingOfGame(id, 1).sources;
+  assert.match(steam.text, new RegExp(`^${entry.steam.percent}% · `));
+  assert.doesNotMatch(steam.text, /позитивн/);
+  assert.match(steam.hint, /позитивних із/);
+  const sidebar = readFileSync(new URL('../src/components/GameInfoSidebar.astro', import.meta.url), 'utf8');
+  assert.match(sidebar, /class="rating-text" title=\{item\.hint\}/);
 });

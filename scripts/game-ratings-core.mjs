@@ -95,6 +95,9 @@ export const ratingsSnapshotSchema = z.strictObject({
 });
 export const emptyRatingsSnapshot = () => ({schemaVersion: 1, entries: {}});
 
+/** An itch.io average (1–5 stars) on the scale of Steam's share of positive reviews: 1★ = 0, 5★ = 100. */
+export const itchPercent = average => Math.round((average - 1) / 4 * 100);
+
 /**
  * One figure for a game, 0–100: the share of positive Steam reviews and the itch.io average turned into the same
  * scale (1★ = 0, 5★ = 100), weighed by how many reviewed or rated. null without any.
