@@ -1,22 +1,34 @@
-// Where a cover is shown from. Covers on Steam's or itch.io's CDN keep their address. Local ones (`/covers/…`, kept
-// in public/covers/ and not in git) are served from public/ locally, and from the Cloudflare R2 bucket on the
-// published site: PUBLIC_COVERS_BASE is the bucket's public address (npm run covers:upload puts them there).
+// Where a cover or an avatar is shown from. Covers on Steam's or itch.io's CDN keep their address. The catalog's own
+// images — local covers (`/covers/…`, public/covers/) and avatars (`/avatars/…`, public/avatars/), not in git — are
+// served from public/ locally, and from the Cloudflare R2 bucket on the published site: PUBLIC_COVERS_BASE is the
+// bucket's public address (npm run covers:upload puts both there).
 import { encodeKey } from '../../scripts/r2-core.mjs';
 import { coverAspect, coverCandidates, frameStyle } from '../../scripts/covers-core.mjs';
 
-/** The bucket's public address without a trailing slash; empty when covers are served locally. */
+/**
+ * Where the bucket's images are served from, without a trailing slash; empty when they are served locally.
+ * Either a path of the site itself (`/images`: the Pages Function functions/images/ reads the bucket) or the bucket's
+ * own https address (a custom domain).
+ */
 export function coversBase(value: string | undefined | null): string {
   const base = String(value ?? '').trim().replace(/\/+$/, '');
   if (!base) return '';
+  if (base.startsWith('/')) {
+    if (!/^(\/[a-z0-9_-]+)+$/i.test(base)) throw new Error(`PUBLIC_COVERS_BASE як шлях сайту — на кшталт /images. Зараз: ${base}`);
+    return base;
+  }
   const url = URL.parse(base);
   if (!url || url.protocol !== 'https:' || url.search || url.hash || url.username || url.password)
-    throw new Error(`PUBLIC_COVERS_BASE має бути адресою https без параметрів, як-от https://covers.example.com. Зараз: ${base}`);
+    throw new Error(`PUBLIC_COVERS_BASE має бути шляхом сайту (/images) або адресою https без параметрів, як-от https://images.example.com. Зараз: ${base}`);
   return base;
 }
 
+/** Whether an image is one of the catalog's own files (local covers and avatars), served from the bucket when published. */
+export const isLocalImage = (path: string) => path.startsWith('/covers/') || path.startsWith('/avatars/');
+
 export function coverUrl(cover: string | null | undefined, base: string): string | null {
   if (!cover) return null;
-  if (!base || !cover.startsWith('/covers/')) return cover;
+  if (!base || !isLocalImage(cover)) return cover;
   return `${base}/${encodeKey(cover.slice(1))}`;
 }
 
@@ -27,13 +39,23 @@ const buildEnv = (globalThis as { process?: { env: Record<string, string | undef
 // with neither, the build stops rather than publish empty covers unnoticed.
 const withoutBucket = !configured && (Boolean(buildEnv.CF_PAGES) || buildEnv.COVERS_WITHOUT_R2 === '1');
 if (withoutBucket && buildEnv.COVERS_WITHOUT_R2 !== '1')
-  throw new Error('Збірка на Cloudflare Pages: задай PUBLIC_COVERS_BASE (публічна адреса бакета R2 з обкладинками) ' +
+  throw new Error('Збірка на Cloudflare Pages: задай PUBLIC_COVERS_BASE=/images (зображення з бакета R2 через функцію сайту, прив\'язка IMAGES) ' +
     'або, поки R2 не налаштовано, COVERS_WITHOUT_R2=1 — тоді локальних обкладинок на сайті не буде.');
 /** Whether local covers are shown on this build: not on Cloudflare Pages without the bucket. */
 export const localCoversShown = !withoutBucket;
 
 /** A cover's address on this build of the site. */
 export const siteCoverUrl = (cover: string | null | undefined) => coverUrl(cover, configured);
+
+/**
+ * A developer's avatar on this build: a local one (`/avatars/…`) from the bucket, or nothing on a build without the
+ * bucket (the page shows the initial instead); an avatar elsewhere keeps its address.
+ */
+export function siteAvatarUrl(avatar: string | null | undefined, base = configured, showLocal = localCoversShown): string | null {
+  if (!avatar) return null;
+  if (avatar.startsWith('/avatars/') && !showLocal) return null;
+  return coverUrl(avatar, base);
+}
 
 export type Covers = {
   local?: string; steam?: string; itch?: string; use?: 'local' | 'steam' | 'itch';

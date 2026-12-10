@@ -1,5 +1,5 @@
 // Cloudflare R2 through its S3-compatible API, without an SDK: a request is signed with AWS Signature Version 4.
-// Used to put the catalog's local covers (public/covers/, not in git) into an R2 bucket.
+// Used to put the catalog's own images (public/covers/ and public/avatars/, not in git) into an R2 bucket.
 import {createHash, createHmac} from "node:crypto";
 import {readFile} from "node:fs/promises";
 import {join} from "node:path";
@@ -80,13 +80,20 @@ export function localCoverKeys(games) {
     .map(cover => cover.slice(1)).sort();
 }
 
+/** Local avatars the catalog uses (`avatar`, `/avatars/…`), each once, as their object keys (`avatars/…`). */
+export function localAvatarKeys(developers = []) {
+  return [...new Set(developers.map(developer => developer.avatar).filter(avatar => typeof avatar === "string" && avatar.startsWith("/avatars/")))]
+    .map(avatar => avatar.slice(1)).sort();
+}
+
 /**
- * Puts the local covers into the bucket: a cover whose object already has the same content (S3's ETag of a simple
- * upload is the MD5 of the file) is skipped. With `dryRun` nothing is put. Covers missing on disk are listed.
+ * Puts the catalog's own images — local covers and avatars — into the bucket: an image whose object already has the
+ * same content (S3's ETag of a simple upload is the MD5 of the file) is skipped. With `dryRun` nothing is put.
+ * Images missing on disk are listed.
  */
-export async function uploadCovers({games, publicDir, client, dryRun = false, log = () => {}}) {
+export async function uploadCovers({games, developers = [], publicDir, client, dryRun = false, log = () => {}}) {
   const result = {uploaded: [], unchanged: [], missing: [], unsupported: []};
-  for (const key of localCoverKeys(games)) {
+  for (const key of [...localCoverKeys(games), ...localAvatarKeys(developers)]) {
     const type = coverContentType(key);
     if (!type) { result.unsupported.push(key); continue; }
     let body;

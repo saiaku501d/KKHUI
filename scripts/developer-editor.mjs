@@ -82,8 +82,8 @@ function aliasesSection(aliases) {
 function avatarField(value = null) {
   const safe = value && isAllowedDeveloperAvatar(value) ? value : "";
   return `<div class="field"><label for="dev-avatar">Аватар розробника (необов'язково)</label>
-    <input id="dev-avatar" name="avatar" type="url" maxlength="1800" value="${esc(value ?? "")}" placeholder="https://i.postimg.cc/xxxx/avatar.png">
-    <small class="hint">Використовуй прямий URL зображення i.postimg.cc (не сторінку postimg.cc) або /avatars/. Формат JPG, PNG, WebP чи GIF. Квадрат не обов'язковий: зображення обрізається до квадрата.</small>
+    <input id="dev-avatar" name="avatar" type="text" inputmode="url" maxlength="1800" value="${esc(value ?? "")}" placeholder="/avatars/nazva-rozrobnyka.png">
+    <small class="hint">Файл поклади в <code>public/avatars/</code> і вкажи шлях <code>/avatars/…</code> (на сайті він піде з R2 після <code>npm run covers:upload</code>). Ще приймається прямий URL i.postimg.cc, але такі аватари краще забрати командою <code>npm run avatars:download</code>. Формат JPG, PNG, WebP чи GIF; зображення обрізається до квадрата. Новий аватар — під новою назвою файлу, щоб кеш не показував старий.</small>
     <img class="dev-avatar-preview" data-avatar-preview src="${esc(safe)}" alt="Превʼю аватара" width="104" height="104"${safe ? "" : " hidden"}>
   </div>`;
 }

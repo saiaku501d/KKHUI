@@ -39,6 +39,7 @@ data/backups/
 data/review/manual-edits.jsonl
 
 public/covers/
+public/avatars/
 
 # backups created by install/migration scripts
 *.bak
