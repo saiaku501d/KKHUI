@@ -1,6 +1,6 @@
 ---
 import type { GameDates, DateSlot } from '../lib/game-dates';
-import { dateKindLabels } from '../lib/game-dates';
+import { dateRowLabels } from '../lib/game-dates';
 import { adultContentDescriptions, adultContentLabels, adultUnconfirmedDescription, adultUnconfirmedLabel, availabilityLabels } from '../lib/labels';
 
 interface Props {
@@ -56,7 +56,7 @@ const showLegacyYear = !dates?.releaseMilestone && releaseStatus === 'released' 
       <dl class="dates-list">
         {rows.map(({ title, data }) => (
           <div class="date-row">
-            <dt>{title}</dt>
+            <dt>{dateRowLabels[data.kind] ?? title}</dt>
             <dd>
               {/* The date itself links to its source, so the row needs no separate «Джерело». */}
               {data.sourceUrl ? (
@@ -64,7 +64,6 @@ const showLegacyYear = !dates?.releaseMilestone && releaseStatus === 'released' 
                   <time datetime={data.date}>{data.date}</time>
                 </a>
               ) : <time datetime={data.date}>{data.date}</time>}
-              <span class="event-kind">{dateKindLabels[data.kind] ?? data.kind}</span>
             </dd>
           </div>
         ))}
