@@ -1,0 +1,27 @@
+{
+  "sha256": "71172115dc9de5e8e8a50d9ff8f226a91ab1171fda72f47997a44fb3122f4a48",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-shut-up-and-dance-ed486ae5f9829f55",
+    "appId": "2218930",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "Shut Up and Dance: Special Edition",
+      "developers": [
+        "Boring Games"
+      ],
+      "publishers": [
+        "Boring Games"
+      ],
+      "supportedLanguagesRaw": "English, Simplified Chinese, Traditional Chinese, Russian, Turkish",
+      "isFree": false,
+      "releaseDate": "May 30, 2024",
+      "comingSoon": false,
+      "isEarlyAccess": true
+    }
+  }
+}

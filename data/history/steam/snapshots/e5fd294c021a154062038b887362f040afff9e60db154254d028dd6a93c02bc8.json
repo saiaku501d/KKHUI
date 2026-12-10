@@ -1,0 +1,27 @@
+{
+  "sha256": "e5fd294c021a154062038b887362f040afff9e60db154254d028dd6a93c02bc8",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-conflux-09b42390568dbb98",
+    "appId": "2179610",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "Conflux",
+      "developers": [
+        "BERRY games"
+      ],
+      "publishers": [
+        "BERRY games"
+      ],
+      "supportedLanguagesRaw": "English<strong>*</strong>, French, Italian, German, Spanish - Spain, Ukrainian<br><strong>*</strong>languages with full audio support",
+      "isFree": false,
+      "releaseDate": "Coming soon",
+      "comingSoon": true,
+      "isEarlyAccess": false
+    }
+  }
+}

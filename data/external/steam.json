@@ -7,11 +7,14 @@
   "entries": {
     "game-001": {
       "appId": "4546480",
-      "checkedAt": "2026-12-09T21:35:18.883Z",
+      "checkedAt": "2026-12-10T11:49:22.521Z",
       "data": {
         "name": "Along the Lonely Shadows",
         "developers": [
           "S and L Interplanetary Trading Company"
+        ],
+        "publishers": [
+          " S and L Interplanetary Trading Company"
         ],
         "supportedLanguagesRaw": "English, Ukrainian",
         "isFree": false,
@@ -22,10 +25,13 @@
     },
     "game-c7ce2fb0-65bc-417a-b420-453376c7b615": {
       "appId": "5200360",
-      "checkedAt": "2026-12-09T21:35:21.928Z",
+      "checkedAt": "2026-12-10T11:49:25.380Z",
       "data": {
         "name": "The Better Deal: Complete Story",
         "developers": [
+          "zegamez"
+        ],
+        "publishers": [
           "zegamez"
         ],
         "supportedLanguagesRaw": "English, French, Italian, German, Spanish - Spain, Japanese, Korean, Portuguese - Brazil, Russian, Simplified Chinese, Ukrainian, Polish, Traditional Chinese, Turkish",
@@ -37,10 +43,13 @@
     },
     "game-lewd-massage-027320f782322637": {
       "appId": "4373950",
-      "checkedAt": "2026-12-09T21:35:26.345Z",
+      "checkedAt": "2026-12-10T11:49:29.902Z",
       "data": {
         "name": "Lewd Massage 💦🔞",
         "developers": [
+          "TheAesthetik"
+        ],
+        "publishers": [
           "TheAesthetik"
         ],
         "supportedLanguagesRaw": "English<strong>*</strong>, French, Italian, German, Spanish - Spain, Simplified Chinese, Japanese, Portuguese - Brazil, Russian<br><strong>*</strong>languages with full audio support",
@@ -52,10 +61,13 @@
     },
     "game-parasite-echo-ddebf6ade16924b3": {
       "appId": "3645530",
-      "checkedAt": "2026-12-09T21:35:27.781Z",
+      "checkedAt": "2026-12-10T11:49:31.325Z",
       "data": {
         "name": "Parasite Echo",
         "developers": [
+          "TheAesthetik"
+        ],
+        "publishers": [
           "TheAesthetik"
         ],
         "supportedLanguagesRaw": "English<strong>*</strong><br><strong>*</strong>languages with full audio support",
@@ -67,10 +79,13 @@
     },
     "game-the-ark-sci-fi-adult-game-9a04ec974026090e": {
       "appId": "2940250",
-      "checkedAt": "2026-12-09T21:35:29.229Z",
+      "checkedAt": "2026-12-10T11:49:32.769Z",
       "data": {
         "name": "The Ark Adult Game",
         "developers": [
+          "TheAesthetik"
+        ],
+        "publishers": [
           "TheAesthetik"
         ],
         "supportedLanguagesRaw": "English<strong>*</strong><br><strong>*</strong>languages with full audio support",
@@ -82,10 +97,13 @@
     },
     "game-velvets-veil-ea02e8bff1225991": {
       "appId": "3350440",
-      "checkedAt": "2026-12-09T21:35:30.679Z",
+      "checkedAt": "2026-12-10T11:49:34.218Z",
       "data": {
         "name": "Velvet's Veil",
         "developers": [
+          "TheAesthetik"
+        ],
+        "publishers": [
           "TheAesthetik"
         ],
         "supportedLanguagesRaw": "English<strong>*</strong>, French, Italian, German, Spanish - Spain, Simplified Chinese, Portuguese - Portugal<br><strong>*</strong>languages with full audio support",
@@ -97,10 +115,13 @@
     },
     "game-hentai-nazi-girl-c18157d3e2746c65": {
       "appId": "2084520",
-      "checkedAt": "2026-12-09T21:35:32.118Z",
+      "checkedAt": "2026-12-10T11:49:35.646Z",
       "data": {
         "name": "HENTAI: NAZI GIRL",
         "developers": [
+          "DarkLight Studio"
+        ],
+        "publishers": [
           "DarkLight Studio"
         ],
         "supportedLanguagesRaw": "English<strong>*</strong><br><strong>*</strong>languages with full audio support",
@@ -112,10 +133,13 @@
     },
     "game-hentai-secrets-82a396856e8a0e0d": {
       "appId": "2301040",
-      "checkedAt": "2026-12-09T21:35:33.558Z",
+      "checkedAt": "2026-12-10T11:49:37.109Z",
       "data": {
         "name": "Hentai Secrets",
         "developers": [
+          "DarkLight Studio"
+        ],
+        "publishers": [
           "DarkLight Studio"
         ],
         "supportedLanguagesRaw": "English<strong>*</strong><br><strong>*</strong>languages with full audio support",
@@ -127,10 +151,13 @@
     },
     "game-hentai-angel-smite-the-nazis-3e4511c258dc3ed6": {
       "appId": "2380590",
-      "checkedAt": "2026-12-09T21:35:35.032Z",
+      "checkedAt": "2026-12-10T11:49:38.550Z",
       "data": {
         "name": "Hentai Angel: Smite the Nazis",
         "developers": [
+          "DarkLight Studio"
+        ],
+        "publishers": [
           "DarkLight Studio"
         ],
         "supportedLanguagesRaw": "English<strong>*</strong>, Russian, Ukrainian<br><strong>*</strong>languages with full audio support",
@@ -142,10 +169,13 @@
     },
     "game-st-maria-village-6019b853e56f3191": {
       "appId": "2900860",
-      "checkedAt": "2026-12-09T21:35:36.456Z",
+      "checkedAt": "2026-12-10T11:49:39.991Z",
       "data": {
         "name": "St. Maria Village",
         "developers": [
+          "Ecclesia Feriae"
+        ],
+        "publishers": [
           "Ecclesia Feriae"
         ],
         "supportedLanguagesRaw": "English, Ukrainian",
@@ -157,11 +187,15 @@
     },
     "game-the-knight-of-the-crimson-tower-064bd31ef2b74d07": {
       "appId": "1187190",
-      "checkedAt": "2026-12-09T21:35:37.915Z",
+      "checkedAt": "2026-12-10T11:49:41.449Z",
       "data": {
         "name": "The Knight of the Crimson Tower",
         "developers": [
           "Ikuku"
+        ],
+        "publishers": [
+          "Ikuku",
+          "VISUAL FLOSS"
         ],
         "supportedLanguagesRaw": "English, Ukrainian",
         "isFree": false,
@@ -172,11 +206,15 @@
     },
     "game-raid-496c17c2efdb8f93": {
       "appId": "1239470",
-      "checkedAt": "2026-12-09T21:35:39.367Z",
+      "checkedAt": "2026-12-10T11:49:42.889Z",
       "data": {
         "name": "Raid",
         "developers": [
           "Ikuku"
+        ],
+        "publishers": [
+          "Ikuku",
+          "VISUAL FLOSS"
         ],
         "supportedLanguagesRaw": "English, Ukrainian",
         "isFree": false,
@@ -187,11 +225,15 @@
     },
     "game-lifesigns-576d7de7f319ad8d": {
       "appId": "1383620",
-      "checkedAt": "2026-12-09T21:35:40.843Z",
+      "checkedAt": "2026-12-10T11:49:44.355Z",
       "data": {
         "name": "Lifesigns",
         "developers": [
           "Ikuku"
+        ],
+        "publishers": [
+          "Ikuku",
+          "VISUAL FLOSS"
         ],
         "supportedLanguagesRaw": "English",
         "isFree": false,
@@ -202,11 +244,15 @@
     },
     "game-for-ever-melancholia-a4c792d498b1badd": {
       "appId": "2812800",
-      "checkedAt": "2026-12-09T21:35:42.297Z",
+      "checkedAt": "2026-12-10T11:49:45.776Z",
       "data": {
         "name": "For Ever Melancholia",
         "developers": [
           "Ikuku"
+        ],
+        "publishers": [
+          "Ikuku",
+          "VISUAL FLOSS"
         ],
         "supportedLanguagesRaw": "English",
         "isFree": false,
@@ -217,11 +263,15 @@
     },
     "game-phantoms-68a6602cc8feab89": {
       "appId": "3393580",
-      "checkedAt": "2026-12-09T21:35:43.733Z",
+      "checkedAt": "2026-12-10T11:49:47.197Z",
       "data": {
         "name": "Phantoms",
         "developers": [
           "Ikuku"
+        ],
+        "publishers": [
+          "Ikuku",
+          "VISUAL FLOSS"
         ],
         "supportedLanguagesRaw": "English",
         "isFree": false,
@@ -232,10 +282,13 @@
     },
     "game-sand-story-1f4eb384413c81dc": {
       "appId": "1749420",
-      "checkedAt": "2026-12-09T21:35:45.171Z",
+      "checkedAt": "2026-12-10T11:49:48.643Z",
       "data": {
         "name": "Sand Story",
         "developers": [
+          "Meowgical Games"
+        ],
+        "publishers": [
           "Meowgical Games"
         ],
         "supportedLanguagesRaw": "English, Russian, Ukrainian",
@@ -247,10 +300,13 @@
     },
     "game-office-love-affair-c8a163e28d8ae2ca": {
       "appId": "1597430",
-      "checkedAt": "2026-12-09T21:35:46.635Z",
+      "checkedAt": "2026-12-10T11:49:50.079Z",
       "data": {
         "name": "Office Love Affair",
         "developers": [
+          "Milk Poison"
+        ],
+        "publishers": [
           "Milk Poison"
         ],
         "supportedLanguagesRaw": "Russian, English",
@@ -262,10 +318,13 @@
     },
     "game-milf-city-8b0d57aff86f0893": {
       "appId": "1706820",
-      "checkedAt": "2026-12-09T21:35:48.086Z",
+      "checkedAt": "2026-12-10T11:49:51.521Z",
       "data": {
         "name": "Milf City",
         "developers": [
+          "Milk Poison"
+        ],
+        "publishers": [
           "Milk Poison"
         ],
         "supportedLanguagesRaw": "English, Russian, Ukrainian, Simplified Chinese",
@@ -277,10 +336,13 @@
     },
     "game-milf-hunter-50663ac809db3081": {
       "appId": "1854970",
-      "checkedAt": "2026-12-09T21:35:49.532Z",
+      "checkedAt": "2026-12-10T11:49:52.973Z",
       "data": {
         "name": "MILF HUNTER",
         "developers": [
+          "Milk Poison"
+        ],
+        "publishers": [
           "Milk Poison"
         ],
         "supportedLanguagesRaw": "English, Russian, Ukrainian, Simplified Chinese, Japanese<strong>*</strong>, French, German, Korean<br><strong>*</strong>languages with full audio support",
@@ -292,10 +354,13 @@
     },
     "game-animal-wish-d6f71fece5e514bf": {
       "appId": "2056970",
-      "checkedAt": "2026-12-09T21:35:50.968Z",
+      "checkedAt": "2026-12-10T11:49:54.393Z",
       "data": {
         "name": "Animal Wish",
         "developers": [
+          "Milk Poison"
+        ],
+        "publishers": [
           "Milk Poison"
         ],
         "supportedLanguagesRaw": "English, French, Simplified Chinese, Korean, Russian, Ukrainian, Japanese",
@@ -307,10 +372,13 @@
     },
     "game-yokais-wish-aa58e89fd4b20a52": {
       "appId": "2151700",
-      "checkedAt": "2026-12-09T21:35:52.407Z",
+      "checkedAt": "2026-12-10T11:49:55.832Z",
       "data": {
         "name": "Yokai's Wish",
         "developers": [
+          "Milk Poison"
+        ],
+        "publishers": [
           "Milk Poison"
         ],
         "supportedLanguagesRaw": "English, French, German, Simplified Chinese, Russian, Ukrainian, Japanese, Korean",
@@ -322,10 +390,13 @@
     },
     "game-sister-wish-cf8a45a619236197": {
       "appId": "2251510",
-      "checkedAt": "2026-12-09T21:35:53.860Z",
+      "checkedAt": "2026-12-10T11:49:57.268Z",
       "data": {
         "name": "Sister Wish",
         "developers": [
+          "Milk Poison"
+        ],
+        "publishers": [
           "Milk Poison"
         ],
         "supportedLanguagesRaw": "English, French, German, Simplified Chinese, Korean, Russian, Ukrainian, Japanese",
@@ -337,10 +408,13 @@
     },
     "game-isekai-hero-86790cccaa1fcc71": {
       "appId": "2587950",
-      "checkedAt": "2026-12-09T21:35:55.335Z",
+      "checkedAt": "2026-12-10T11:49:58.714Z",
       "data": {
         "name": "Isekai Hero",
         "developers": [
+          "Milk Poison"
+        ],
+        "publishers": [
           "Milk Poison"
         ],
         "supportedLanguagesRaw": "English, Spanish - Spain, Korean, Russian, Ukrainian, Japanese<strong>*</strong>, Simplified Chinese, Traditional Chinese<br><strong>*</strong>languages with full audio support",
@@ -352,10 +426,13 @@
     },
     "game-hentai-shinobi-d1fdf8c9a37d3166": {
       "appId": "4186830",
-      "checkedAt": "2026-12-09T21:35:56.816Z",
+      "checkedAt": "2026-12-10T11:50:00.156Z",
       "data": {
         "name": "Hentai Shinobi",
         "developers": [
+          "Milk Poison"
+        ],
+        "publishers": [
           "Milk Poison"
         ],
         "supportedLanguagesRaw": "English<strong>*</strong>, French, Italian, German, Spanish - Spain, Arabic, Bulgarian, Czech, Danish, Dutch, Finnish, Greek, Hungarian, Indonesian, Japanese, Korean, Norwegian, Polish, Portuguese - Brazil, Portuguese - Portugal, Romanian, Russian, Simplified Chinese, Spanish - Latin America, Swedish, Thai, Traditional Chinese, Turkish, Ukrainian, Vietnamese, Afrikaans, Albanian, Amharic, Armenian, Assamese, Azerbaijani, Bangla, Basque, Belarusian, Bosnian, Catalan, Cherokee, Croatian, Dari, Estonian, Filipino, Galician, Georgian, Gujarati, Hausa, Hebrew, Hindi, Icelandic, Igbo, Irish, K'iche', Kannada, Kazakh, Khmer, Kinyarwanda, Konkani, Kyrgyz, Latvian, Lithuanian, Luxembourgish, Macedonian, Malay, Malayalam, Maltese, Maori, Marathi, Mongolian, Nepali, Odia, Persian, Punjabi (Gurmukhi), Punjabi (Shahmukhi), Quechua, Scots, Serbian, Sindhi, Sinhala, Slovak, Slovenian, Sorani, Sotho, Swahili, Tajik, Tamil, Tatar, Telugu, Tigrinya, Tswana, Turkmen, Urdu, Uyghur, Uzbek, Valencian, Welsh, Wolof, Xhosa, Yoruba, Zulu<br><strong>*</strong>languages with full audio support",
@@ -367,10 +444,13 @@
     },
     "game-hentai-cowgirl-a7906a61e6d0484c": {
       "appId": "4188100",
-      "checkedAt": "2026-12-09T21:35:58.278Z",
+      "checkedAt": "2026-12-10T11:50:01.639Z",
       "data": {
         "name": "Hentai Cowgirl",
         "developers": [
+          "Milk Poison"
+        ],
+        "publishers": [
           "Milk Poison"
         ],
         "supportedLanguagesRaw": "English<strong>*</strong>, French, Italian, German, Spanish - Spain, Arabic, Bulgarian, Czech, Danish, Dutch, Finnish, Greek, Hungarian, Indonesian, Japanese, Korean, Norwegian, Polish, Portuguese - Brazil, Portuguese - Portugal, Romanian, Russian, Simplified Chinese, Spanish - Latin America, Swedish, Thai, Traditional Chinese, Turkish, Ukrainian, Vietnamese, Afrikaans, Albanian, Amharic, Armenian, Assamese, Azerbaijani, Bangla, Basque, Belarusian, Bosnian, Catalan, Cherokee, Croatian, Dari, Estonian, Filipino, Galician, Georgian, Gujarati, Hausa, Hebrew, Hindi, Icelandic, Igbo, Irish, K'iche', Kannada, Kazakh, Khmer, Kinyarwanda, Konkani, Kyrgyz, Latvian, Lithuanian, Luxembourgish, Macedonian, Malay, Malayalam, Maltese, Maori, Marathi, Mongolian, Nepali, Odia, Persian, Punjabi (Gurmukhi), Punjabi (Shahmukhi), Quechua, Scots, Serbian, Sindhi, Sinhala, Slovak, Slovenian, Sorani, Sotho, Swahili, Tajik, Tamil, Tatar, Telugu, Tigrinya, Tswana, Turkmen, Urdu, Uyghur, Uzbek, Valencian, Welsh, Wolof, Xhosa, Yoruba, Zulu<br><strong>*</strong>languages with full audio support",
@@ -382,10 +462,13 @@
     },
     "game-hentai-barmaid-b028b0b5b4089f62": {
       "appId": "4188460",
-      "checkedAt": "2026-12-09T21:35:59.727Z",
+      "checkedAt": "2026-12-10T11:50:03.065Z",
       "data": {
         "name": "Hentai Barmaid",
         "developers": [
+          "Milk Poison"
+        ],
+        "publishers": [
           "Milk Poison"
         ],
         "supportedLanguagesRaw": "English<strong>*</strong>, French<strong>*</strong>, Italian<strong>*</strong>, German<strong>*</strong>, Spanish - Spain<strong>*</strong>, Arabic<strong>*</strong>, Bulgarian<strong>*</strong>, Czech<strong>*</strong>, Danish<strong>*</strong>, Dutch<strong>*</strong>, Finnish<strong>*</strong>, Greek<strong>*</strong>, Hungarian<strong>*</strong>, Indonesian<strong>*</strong>, Japanese<strong>*</strong>, Korean<strong>*</strong>, Norwegian<strong>*</strong>, Polish<strong>*</strong>, Portuguese - Brazil<strong>*</strong>, Portuguese - Portugal<strong>*</strong>, Romanian<strong>*</strong>, Russian<strong>*</strong>, Simplified Chinese<strong>*</strong>, Spanish - Latin America<strong>*</strong>, Swedish<strong>*</strong>, Thai<strong>*</strong>, Traditional Chinese<strong>*</strong>, Turkish<strong>*</strong>, Ukrainian<strong>*</strong>, Vietnamese<strong>*</strong>, Afrikaans, Albanian, Amharic, Armenian, Assamese, Azerbaijani, Bangla, Basque, Belarusian, Bosnian, Catalan, Cherokee, Croatian, Dari, Estonian, Filipino, Galician, Georgian, Gujarati, Hausa, Hebrew, Hindi, Icelandic, Igbo, Irish, K'iche', Kannada, Kazakh, Khmer, Kinyarwanda, Konkani, Kyrgyz, Latvian, Lithuanian, Luxembourgish, Macedonian, Malay, Malayalam, Maltese, Maori, Marathi, Mongolian, Nepali, Odia, Persian, Punjabi (Gurmukhi), Punjabi (Shahmukhi), Quechua, Scots, Serbian, Sindhi, Sinhala, Slovak, Slovenian, Sorani, Sotho, Swahili, Tajik, Tamil, Tatar, Telugu, Tigrinya, Tswana, Turkmen, Urdu, Uyghur, Uzbek, Valencian, Welsh, Wolof, Xhosa, Yoruba, Zulu<br><strong>*</strong>languages with full audio support",
@@ -397,10 +480,13 @@
     },
     "game-hentai-pop-star-966435f5d1dc4ec3": {
       "appId": "4219490",
-      "checkedAt": "2026-12-09T21:36:01.159Z",
+      "checkedAt": "2026-12-10T11:50:04.485Z",
       "data": {
         "name": "Hentai Pop Star",
         "developers": [
+          "Milk Poison"
+        ],
+        "publishers": [
           "Milk Poison"
         ],
         "supportedLanguagesRaw": "English<strong>*</strong>, French, Italian, German, Spanish - Spain, Arabic, Bulgarian, Czech, Danish, Dutch, Finnish, Greek, Hungarian, Indonesian, Japanese, Korean, Norwegian, Polish, Portuguese - Brazil, Portuguese - Portugal, Romanian, Russian, Simplified Chinese, Spanish - Latin America, Swedish, Thai, Traditional Chinese, Turkish, Ukrainian, Vietnamese, Afrikaans, Albanian, Amharic, Armenian, Assamese, Azerbaijani, Bangla, Basque, Belarusian, Bosnian, Catalan, Cherokee, Croatian, Dari, Estonian, Filipino, Galician, Georgian, Gujarati, Hausa, Hebrew, Hindi, Icelandic, Igbo, Irish, K'iche', Kannada, Kazakh, Khmer, Kinyarwanda, Konkani, Kyrgyz, Latvian, Lithuanian, Luxembourgish, Macedonian, Malay, Malayalam, Maltese, Maori, Marathi, Mongolian, Nepali, Odia, Persian, Punjabi (Gurmukhi), Punjabi (Shahmukhi), Quechua, Scots, Serbian, Sindhi, Sinhala, Slovak, Slovenian, Sorani, Sotho, Swahili, Tajik, Tamil, Tatar, Telugu, Tigrinya, Tswana, Turkmen, Urdu, Uyghur, Uzbek, Valencian, Welsh, Wolof, Xhosa, Yoruba, Zulu<br><strong>*</strong>languages with full audio support",
@@ -412,10 +498,13 @@
     },
     "game-hentai-spacegirl-ab8f443e0722b3d1": {
       "appId": "4220470",
-      "checkedAt": "2026-12-09T21:36:02.604Z",
+      "checkedAt": "2026-12-10T11:50:05.937Z",
       "data": {
         "name": "Hentai Spacegirl",
         "developers": [
+          "Milk Poison"
+        ],
+        "publishers": [
           "Milk Poison"
         ],
         "supportedLanguagesRaw": "English<strong>*</strong>, French, Italian, German, Spanish - Spain, Arabic, Bulgarian, Czech, Danish, Dutch, Finnish, Greek, Hungarian, Indonesian, Japanese, Korean, Norwegian, Polish, Portuguese - Brazil, Portuguese - Portugal, Romanian, Russian, Simplified Chinese, Spanish - Latin America, Swedish, Thai, Traditional Chinese, Turkish, Ukrainian, Vietnamese, Afrikaans, Albanian, Amharic, Armenian, Assamese, Azerbaijani, Bangla, Basque, Belarusian, Bosnian, Catalan, Cherokee, Croatian, Dari, Estonian, Filipino, Galician, Georgian, Gujarati, Hausa, Hebrew, Hindi, Icelandic, Igbo, Irish, K'iche', Kannada, Kazakh, Khmer, Kinyarwanda, Konkani, Kyrgyz, Latvian, Lithuanian, Luxembourgish, Macedonian, Malay, Malayalam, Maltese, Maori, Marathi, Mongolian, Nepali, Odia, Persian, Punjabi (Gurmukhi), Punjabi (Shahmukhi), Quechua, Scots, Serbian, Sindhi, Sinhala, Slovak, Slovenian, Sorani, Sotho, Swahili, Tajik, Tamil, Tatar, Telugu, Tigrinya, Tswana, Turkmen, Urdu, Uyghur, Uzbek, Valencian, Welsh, Wolof, Xhosa, Yoruba, Zulu<br><strong>*</strong>languages with full audio support",
@@ -427,10 +516,13 @@
     },
     "game-hentai-archer-be658618ab9256b9": {
       "appId": "4220540",
-      "checkedAt": "2026-12-09T21:36:04.060Z",
+      "checkedAt": "2026-12-10T11:50:07.375Z",
       "data": {
         "name": "Hentai Archer",
         "developers": [
+          "Milk Poison"
+        ],
+        "publishers": [
           "Milk Poison"
         ],
         "supportedLanguagesRaw": "English<strong>*</strong>, French, Italian, German, Spanish - Spain, Arabic, Bulgarian, Czech, Danish, Dutch, Finnish, Greek, Hungarian, Indonesian, Japanese, Korean, Norwegian, Polish, Portuguese - Brazil, Portuguese - Portugal, Romanian, Russian, Simplified Chinese, Spanish - Latin America, Swedish, Thai, Traditional Chinese, Turkish, Ukrainian, Vietnamese, Afrikaans, Albanian, Amharic, Armenian, Assamese, Azerbaijani, Bangla, Basque, Belarusian, Bosnian, Catalan, Cherokee, Croatian, Dari, Estonian, Filipino, Galician, Georgian, Gujarati, Hausa, Hebrew, Hindi, Icelandic, Igbo, Irish, K'iche', Kannada, Kazakh, Khmer, Kinyarwanda, Konkani, Kyrgyz, Latvian, Lithuanian, Luxembourgish, Macedonian, Malay, Malayalam, Maltese, Maori, Marathi, Mongolian, Nepali, Odia, Persian, Punjabi (Gurmukhi), Punjabi (Shahmukhi), Quechua, Scots, Serbian, Sindhi, Sinhala, Slovak, Slovenian, Sorani, Sotho, Swahili, Tajik, Tamil, Tatar, Telugu, Tigrinya, Tswana, Turkmen, Urdu, Uyghur, Uzbek, Valencian, Welsh, Wolof, Xhosa, Yoruba, Zulu<br><strong>*</strong>languages with full audio support",
@@ -442,10 +534,13 @@
     },
     "game-virtual-girlfriend-25dbb009421347d3": {
       "appId": "3710450",
-      "checkedAt": "2026-12-09T21:36:05.516Z",
+      "checkedAt": "2026-12-10T11:50:08.818Z",
       "data": {
         "name": "Virtual Girlfriend",
         "developers": [
+          "SoerGameStudio"
+        ],
+        "publishers": [
           "SoerGameStudio"
         ],
         "supportedLanguagesRaw": "English<strong>*</strong>, French, German, Spanish - Spain, Simplified Chinese, Ukrainian, Japanese<br><strong>*</strong>languages with full audio support",
@@ -457,10 +552,13 @@
     },
     "game-lustful-beauties-forbidden-pleasures-03a50720370b30e3": {
       "appId": "4596020",
-      "checkedAt": "2026-12-09T21:36:06.986Z",
+      "checkedAt": "2026-12-10T11:50:10.259Z",
       "data": {
         "name": "Lustful Beauties: Forbidden Pleasures",
         "developers": [
+          "SpacePine Development"
+        ],
+        "publishers": [
           "SpacePine Development"
         ],
         "supportedLanguagesRaw": "English, Russian, Ukrainian, Spanish - Spain, Japanese, Polish, Korean, Simplified Chinese",
@@ -472,10 +570,13 @@
     },
     "game-desktop-companion-alt-girl-1753fe7a3fb36f59": {
       "appId": "4977520",
-      "checkedAt": "2026-12-09T21:36:08.488Z",
+      "checkedAt": "2026-12-10T11:50:11.683Z",
       "data": {
         "name": "Desktop Companion: Alt Girl",
         "developers": [
+          "SpacePine Development"
+        ],
+        "publishers": [
           "SpacePine Development"
         ],
         "supportedLanguagesRaw": "English, German, Polish, Russian, Ukrainian",
@@ -487,10 +588,13 @@
     },
     "game-the-last-barbarian-rebirth-f591746094c76992": {
       "appId": "1602920",
-      "checkedAt": "2026-12-09T21:36:09.953Z",
+      "checkedAt": "2026-12-10T11:50:13.100Z",
       "data": {
         "name": "The Last Barbarian",
         "developers": [
+          "Viktor Black"
+        ],
+        "publishers": [
           "Viktor Black"
         ],
         "supportedLanguagesRaw": "English",
@@ -502,10 +606,13 @@
     },
     "game-002": {
       "appId": "3333940",
-      "checkedAt": "2026-12-09T21:35:20.458Z",
+      "checkedAt": "2026-12-10T11:49:23.947Z",
       "data": {
         "name": "Virtual Girlfriend Lia",
         "developers": [
+          "Soer Game Sudio"
+        ],
+        "publishers": [
           "Soer Game Sudio"
         ],
         "supportedLanguagesRaw": "English<strong>*</strong>, French, Italian, German, Spanish - Spain, Simplified Chinese, Ukrainian, Japanese<br><strong>*</strong>languages with full audio support",
@@ -517,11 +624,14 @@
     },
     "game-our-red-string-f3ca82a2dc3cdf89": {
       "appId": "3669040",
-      "checkedAt": "2026-12-09T21:35:23.358Z",
+      "checkedAt": "2026-12-10T11:49:26.812Z",
       "data": {
         "name": "Our Red String",
         "developers": [
           "Eva Kiss"
+        ],
+        "publishers": [
+          "TinyHat Studios"
         ],
         "supportedLanguagesRaw": "English",
         "isFree": false,
@@ -532,10 +642,13 @@
     },
     "game-shut-up-and-dance-ed486ae5f9829f55": {
       "appId": "2218930",
-      "checkedAt": "2026-12-09T21:35:24.889Z",
+      "checkedAt": "2026-12-10T11:49:28.462Z",
       "data": {
         "name": "Shut Up and Dance: Special Edition",
         "developers": [
+          "Boring Games"
+        ],
+        "publishers": [
           "Boring Games"
         ],
         "supportedLanguagesRaw": "English, Simplified Chinese, Traditional Chinese, Russian, Turkish",
@@ -547,10 +660,13 @@
     },
     "game-charming-blood-cf137ae76cfcdd78": {
       "appId": "2055060",
-      "checkedAt": "2026-12-09T21:36:11.401Z",
+      "checkedAt": "2026-12-10T11:50:14.601Z",
       "data": {
         "name": "Charming Blood",
         "developers": [
+          "Meowgical Games"
+        ],
+        "publishers": [
           "Meowgical Games"
         ],
         "supportedLanguagesRaw": "English, Ukrainian, Russian",
@@ -562,10 +678,13 @@
     },
     "game-cradle-c9d5ff1d35711dea": {
       "appId": "361550",
-      "checkedAt": "2026-12-09T21:36:12.870Z",
+      "checkedAt": "2026-12-10T11:50:16.112Z",
       "data": {
         "name": "Cradle",
         "developers": [
+          "Flying Cafe for Semianimals"
+        ],
+        "publishers": [
           "Flying Cafe for Semianimals"
         ],
         "supportedLanguagesRaw": "English<strong>*</strong>, Russian<strong>*</strong>, Ukrainian<strong>*</strong>, German, Polish, Spanish - Spain, French, Turkish<br><strong>*</strong>languages with full audio support",
@@ -577,10 +696,13 @@
     },
     "game-starcult-night-twisted-age-6b138103c4862235": {
       "appId": "4517570",
-      "checkedAt": "2026-12-09T21:36:14.319Z",
+      "checkedAt": "2026-12-10T11:50:17.543Z",
       "data": {
         "name": "STARCULT Night Twisted Age",
         "developers": [
+          "NOT A CAT STUDIOS"
+        ],
+        "publishers": [
           "NOT A CAT STUDIOS"
         ],
         "supportedLanguagesRaw": "English<strong>*</strong><br><strong>*</strong>languages with full audio support",
@@ -592,11 +714,14 @@
     },
     "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d": {
       "appId": "1864190",
-      "checkedAt": "2026-12-09T21:36:15.768Z",
+      "checkedAt": "2026-12-10T11:50:18.963Z",
       "data": {
         "name": "Space Pressure 3D: Prelude",
         "developers": [
           "Maze Team"
+        ],
+        "publishers": [
+          "Tinaynox"
         ],
         "supportedLanguagesRaw": "English, Russian, Ukrainian",
         "isFree": true,
@@ -607,11 +732,15 @@
     },
     "game-the-soul-box-fb62739e0db674f8": {
       "appId": "1854910",
-      "checkedAt": "2026-12-09T21:36:17.208Z",
+      "checkedAt": "2026-12-10T11:50:20.392Z",
       "data": {
         "name": "The Soul Box",
         "developers": [
           "Ikuku"
+        ],
+        "publishers": [
+          "Ikuku",
+          "VISUAL FLOSS"
         ],
         "supportedLanguagesRaw": "English",
         "isFree": false,
@@ -622,10 +751,13 @@
     },
     "game-shadow-of-the-moonlight-c63d836e462cdf8b": {
       "appId": "3967330",
-      "checkedAt": "2026-12-09T21:36:18.643Z",
+      "checkedAt": "2026-12-10T11:50:21.802Z",
       "data": {
         "name": "Shadow of the Moonlight",
         "developers": [
+          "Tinelis"
+        ],
+        "publishers": [
           "Tinelis"
         ],
         "supportedLanguagesRaw": "English, Simplified Chinese, Korean, Ukrainian, Japanese, Spanish - Latin America, Spanish - Spain, French, Polish",
@@ -637,10 +769,13 @@
     },
     "game-conflux-prologue-3bca40aa2f64d449": {
       "appId": "2849430",
-      "checkedAt": "2026-12-09T21:36:20.148Z",
+      "checkedAt": "2026-12-10T11:50:23.233Z",
       "data": {
         "name": "Conflux: Prologue",
         "developers": [
+          "BERRY games"
+        ],
+        "publishers": [
           "BERRY games"
         ],
         "supportedLanguagesRaw": "English<strong>*</strong>, Ukrainian<br><strong>*</strong>languages with full audio support",
@@ -652,10 +787,13 @@
     },
     "game-conflux-09b42390568dbb98": {
       "appId": "2179610",
-      "checkedAt": "2026-12-09T21:36:21.671Z",
+      "checkedAt": "2026-12-10T11:50:24.662Z",
       "data": {
         "name": "Conflux",
         "developers": [
+          "BERRY games"
+        ],
+        "publishers": [
           "BERRY games"
         ],
         "supportedLanguagesRaw": "English<strong>*</strong>, French, Italian, German, Spanish - Spain, Ukrainian<br><strong>*</strong>languages with full audio support",
@@ -667,10 +805,13 @@
     },
     "game-rose-in-the-mist-c718886029ffdcf1": {
       "appId": "3395180",
-      "checkedAt": "2026-12-09T21:36:23.111Z",
+      "checkedAt": "2026-12-10T11:50:26.097Z",
       "data": {
         "name": "Rose in the Mist",
         "developers": [
+          "KOSTIANTYN L"
+        ],
+        "publishers": [
           "KOSTIANTYN L"
         ],
         "supportedLanguagesRaw": "Ukrainian",

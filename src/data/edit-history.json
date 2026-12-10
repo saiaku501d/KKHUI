@@ -12198,5 +12198,510 @@
         ]
       }
     ]
+  },
+  {
+    "id": "history-55c77a8d-a4bb-4ca3-9418-1afe63960a8f",
+    "proposalId": "catalog:7600f1ba-0023-4bc4-9dcd-ba4ba3941dad",
+    "subject": {
+      "kind": "game",
+      "id": "game-charming-blood-cf137ae76cfcdd78"
+    },
+    "appliedAt": "2026-12-10T00:48:09.990Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-bfced245-719d-43f1-b4fc-42117ae0d823",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/2055060/Charming_Blood",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-bfced245-719d-43f1-b4fc-42117ae0d823",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/2055060/Charming_Blood",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-d2457943-82e7-4b30-8a51-6019d05d6a6f",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/CharmingBlood",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-054761b1-149c-4cac-b595-037698bd579a",
+    "proposalId": "catalog:c5110bc6-f12f-4ed0-a3f7-13b973804117",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-meowgical-games-ff821124bfd610f5"
+    },
+    "appliedAt": "2026-12-10T01:21:01.435Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-a3195a92-e593-45a2-9129-f9724998b9c2",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/curator/41161771",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-89f03f0d-e6ab-4275-82a7-8a037676756a",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/mgwDaqaCWT",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-58338436-070c-416d-8b66-55dbf8a893ae",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/MeowgicalGames",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-119fe73f-7fb2-4c14-99fc-99f7fa79bff9",
+            "platform": "facebook",
+            "label": "Facebook",
+            "url": "https://www.facebook.com/MeowgicalGames",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-a3195a92-e593-45a2-9129-f9724998b9c2",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/curator/41161771",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-89f03f0d-e6ab-4275-82a7-8a037676756a",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/mgwDaqaCWT",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-58338436-070c-416d-8b66-55dbf8a893ae",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/MeowgicalGames",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-119fe73f-7fb2-4c14-99fc-99f7fa79bff9",
+            "platform": "facebook",
+            "label": "Facebook",
+            "url": "https://www.facebook.com/MeowgicalGames",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-53fe6401-3b75-4a19-851b-da622ed87b0d",
+            "platform": "other",
+            "label": "Куток",
+            "url": "https://kutok.io/meowgical-games",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "sourceDescriptions",
+        "before": [
+          {
+            "linkId": "link-58338436-070c-416d-8b66-55dbf8a893ae",
+            "language": "en",
+            "text": "Indie duo crafting Charming Blood, a dark romance visual novel about vampires and the things we hunger for 🩸",
+            "observedOn": "2026-12-06"
+          },
+          {
+            "linkId": "link-119fe73f-7fb2-4c14-99fc-99f7fa79bff9",
+            "language": "en",
+            "text": "MEOWGICAL GAMES: love, comedy, dating and excitement. Do you ready to start?",
+            "observedOn": "2026-12-06"
+          }
+        ],
+        "after": [
+          {
+            "linkId": "link-58338436-070c-416d-8b66-55dbf8a893ae",
+            "language": "en",
+            "text": "Indie duo crafting Charming Blood, a dark romance visual novel about vampires and the things we hunger for 🩸",
+            "observedOn": "2026-12-06"
+          },
+          {
+            "linkId": "link-119fe73f-7fb2-4c14-99fc-99f7fa79bff9",
+            "language": "en",
+            "text": "MEOWGICAL GAMES: love, comedy, dating and excitement. Do you ready to start?",
+            "observedOn": "2026-12-06"
+          },
+          {
+            "linkId": "link-53fe6401-3b75-4a19-851b-da622ed87b0d",
+            "language": "uk",
+            "text": "Cтудія розробки візуальних новел 🌟😻",
+            "observedOn": "2026-12-10"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-8e4ed49b-02d3-4418-b160-731743a5facf",
+    "proposalId": "catalog:d28e413b-97c3-4699-8958-a9f526e319ec",
+    "subject": {
+      "kind": "game",
+      "id": "game-sand-story-1f4eb384413c81dc"
+    },
+    "appliedAt": "2026-12-10T01:24:47.176Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "title",
+        "before": "",
+        "after": "Пляжна історія"
+      },
+      {
+        "field": "engine",
+        "after": null
+      }
+    ]
+  },
+  {
+    "id": "history-4d86ebe9-e29a-4b02-8f38-a5062070e888",
+    "proposalId": "catalog:f9c5dc98-d612-4e89-ad24-ccc687f5e7a3",
+    "subject": {
+      "kind": "game",
+      "id": "Be The Girl-003"
+    },
+    "appliedAt": "2026-12-10T11:29:49.742Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "engine",
+        "after": null
+      },
+      {
+        "field": "dates.releaseMilestone",
+        "after": {
+          "date": "2022-10-01",
+          "kind": "full_release",
+          "sourceUrl": "https://voytsik.itch.io/be-the-girl/devlog/434473/be-the-girl-10-release-and-other-plans"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-30f7ae48-7e49-4903-a653-bbed98b92008",
+    "proposalId": "catalog:89476c97-9092-448b-a30f-91bd8a649bd6",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-tinelis-3b5829f66902964b"
+    },
+    "appliedAt": "2026-12-10T11:58:49.009Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "name",
+        "after": "Tinelis"
+      },
+      {
+        "field": "country",
+        "after": "Україна"
+      },
+      {
+        "field": "type",
+        "after": "unknown"
+      },
+      {
+        "field": "aliases",
+        "after": []
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-35ee2827-f6b7-474f-a919-79572d78de2a",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/channels/1403352716100767814/1403354935126659206",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-7503bd30-99a8-456d-87eb-668bd5f1719a",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/developer/tinelis",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-ce69f7ff-a56a-4caa-9c6e-6a7db1d07964",
+            "platform": "youtube",
+            "label": "YouTube",
+            "url": "https://www.youtube.com/@Tinelis",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-9262dbd0-3cdb-4b5e-a360-fe65bc24d6bd",
+            "platform": "itch",
+            "label": "itch.io",
+            "url": "https://tinelis.itch.io/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-fbebaa6a-0c33-4843-ae31-1511f243c84a",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/Tinelis",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "avatar",
+        "after": "https://i.postimg.cc/263v8gG6/Tinelis.png"
+      },
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-fbebaa6a-0c33-4843-ae31-1511f243c84a",
+            "language": "en",
+            "text": "We're a two-person team from Ukraine making dark fantasy games.",
+            "observedOn": "2026-12-10"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-eadb375e-5bb7-4371-a23e-7c6be897503d",
+    "proposalId": "catalog:c63da2e1-e40a-4139-9d8c-691a8806dc10",
+    "subject": {
+      "kind": "game",
+      "id": "game-shadow-of-the-moonlight-c63d836e462cdf8b"
+    },
+    "appliedAt": "2026-12-10T11:59:44.714Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "developerIds",
+        "before": [],
+        "after": [
+          "dev-tinelis-3b5829f66902964b"
+        ]
+      },
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-fb1a5f64-20d8-4199-8c9a-b5f9d7acf8de",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/3967330/Shadow_of_the_Moonlight/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-fb1a5f64-20d8-4199-8c9a-b5f9d7acf8de",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/3967330/Shadow_of_the_Moonlight/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-1705609d-c9f9-4420-8de6-de527fe52984",
+            "platform": "itch",
+            "label": "itch.io",
+            "url": "https://tinelis.itch.io/shadow-of-the-moonlight",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-d247e0fe-44f9-4a0b-9ae3-a1ed7c8d3d03",
+    "proposalId": "catalog:9b994ceb-b78a-471e-9ba8-e541da6aaf55",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-berry-games-3d5b4834c500a53f"
+    },
+    "appliedAt": "2026-12-10T12:13:31.984Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "name",
+        "after": "BERRY games"
+      },
+      {
+        "field": "country",
+        "after": "Не встановлено"
+      },
+      {
+        "field": "type",
+        "after": "studio"
+      },
+      {
+        "field": "aliases",
+        "after": []
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-9fb2dd2c-87d2-4ab5-beb0-455e0bf9acd5",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/search/?developer=BERRY%20games",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "avatar",
+        "after": null
+      }
+    ]
+  },
+  {
+    "id": "history-c2590997-c778-4b5a-8a46-b621139325a3",
+    "proposalId": "catalog:13a5741d-0eed-4e08-8cf1-67e7830aae4e",
+    "subject": {
+      "kind": "game",
+      "id": "game-conflux-prologue-3bca40aa2f64d449"
+    },
+    "appliedAt": "2026-12-10T12:13:51.410Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "developerIds",
+        "before": [],
+        "after": [
+          "dev-berry-games-3d5b4834c500a53f"
+        ]
+      },
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-d0d570ab-deb0-4b60-846f-3406f0debf71",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/2849430/Conflux_Prologue/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-d0d570ab-deb0-4b60-846f-3406f0debf71",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/2849430/Conflux_Prologue/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-0b89fb5f-ef13-4dba-8dcb-33853d1937b7",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/Conflux_CCG",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
   }
 ]
