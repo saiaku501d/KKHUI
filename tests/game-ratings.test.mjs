@@ -1,22 +1,29 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fetchSteamRating, overallRating, parseItchRating, parseSteamRating, ratingsSnapshotSchema, steamRatingUrl } from '../scripts/game-ratings-core.mjs';
+import { fetchSteamRatings, overallRating, parseItchRating, parseSteamRating, ratingsSnapshotSchema, steamRatingsUrl } from '../scripts/game-ratings-core.mjs';
 
-test('Steam: частка позитивних відгуків і оцінка з підсумку; без відгуків — нічого', () => {
-  assert.deepEqual(parseSteamRating({ success: 1, query_summary: { num_reviews: 0, review_score: 8, review_score_desc: 'Very Positive', total_positive: 172, total_negative: 18, total_reviews: 190 } }),
-    { positive: 172, negative: 18, score: 8 });
-  assert.deepEqual(parseSteamRating({ success: 1, query_summary: { review_score: 0, total_positive: 3, total_negative: 1 } }), { positive: 3, negative: 1 });
-  assert.equal(parseSteamRating({ success: 1, query_summary: { total_positive: 0, total_negative: 0 } }), null);
-  assert.equal(parseSteamRating({ success: 2 }), null);
-  assert.match(steamRatingUrl(730), /appreviews\/730\?json=1&language=all&purchase_type=all&num_per_page=0/);
+const steamItem = (appid, summary) => ({ item_type: 0, id: appid, success: 1, visible: true, appid, reviews: { summary_filtered: summary } });
+
+test('Steam: частка позитивних відгуків, їх кількість і оцінка; без відгуків — нічого', () => {
+  assert.deepEqual(parseSteamRating(steamItem(1, { review_count: 190, percent_positive: 91, review_score: 8, review_score_label: 'Very Positive' })),
+    { count: 190, percent: 91, score: 8 });
+  assert.deepEqual(parseSteamRating(steamItem(1, { review_count: 4, percent_positive: 75, review_score: 0, review_score_label: '4 user reviews' })), { count: 4, percent: 75 });
+  assert.equal(parseSteamRating(steamItem(1, { review_count: 0, percent_positive: 0, review_score: 0 })), null);
+  assert.equal(parseSteamRating({ id: 1, success: 2 }), null);
+  const input = JSON.parse(decodeURIComponent(steamRatingsUrl(['730', 4546480]).split('input_json=')[1]));
+  assert.deepEqual(input.ids, [{ appid: 730 }, { appid: 4546480 }]);
+  assert.equal(input.data_request.include_reviews, true);
+  assert.match(steamRatingsUrl([1]), /^https:\/\/api\.steampowered\.com\/IStoreBrowseService\/GetItems\/v1\?/);
 });
 
-test('Steam: запит з підтвердженням віку; перенаправлення — помилка, а не порожня оцінка', async () => {
-  let headers;
-  const ok = await fetchSteamRating('1', { fetcher: async (url, options) => { headers = options.headers; return Response.json({ success: 1, query_summary: { total_positive: 9, total_negative: 1, review_score: 6 } }); } });
-  assert.deepEqual(ok, { positive: 9, negative: 1, score: 6 });
-  assert.match(headers.Cookie, /wants_mature_content=1/);
-  await assert.rejects(fetchSteamRating('1', { fetcher: async () => new Response('', { status: 302, headers: { location: 'https://store.steampowered.com/' } }) }), /перенаправив/);
+test('Steam: один запит на кілька ігор; гра без відповіді не потрапляє в результат; перенаправлення — помилка', async () => {
+  const answer = { response: { store_items: [steamItem(10, { review_count: 10, percent_positive: 90, review_score: 6 }), steamItem(20, { review_count: 0, percent_positive: 0, review_score: 0 })] } };
+  let requests = 0;
+  const ratings = await fetchSteamRatings(['10', '20', '30'], { fetcher: async () => { requests++; return Response.json(answer); } });
+  assert.equal(requests, 1);
+  assert.deepEqual([...ratings], [['10', { count: 10, percent: 90, score: 6 }], ['20', null]]);
+  await assert.rejects(fetchSteamRatings(['1'], { fetcher: async () => new Response('', { status: 302, headers: { location: 'https://store.steampowered.com/' } }) }), /перенаправив/);
+  await assert.rejects(fetchSteamRatings(['1'], { fetcher: async () => Response.json({ response: {} }) }), /не повернув/);
 });
 
 test('itch.io: середня оцінка з метаданих сторінки або з блоку оцінки', () => {
@@ -28,12 +35,12 @@ test('itch.io: середня оцінка з метаданих сторінк�
 
 test('загальна оцінка: середнє за кількістю оцінок; зірки itch.io — у відсотки (1★ = 0, 5★ = 100)', () => {
   const at = '2026-12-10T10:00:00.000Z';
-  assert.deepEqual(overallRating({ steam: { checkedAt: at, positive: 90, negative: 10 } }), { percent: 90, count: 100 });
+  assert.deepEqual(overallRating({ steam: { checkedAt: at, count: 100, percent: 90 } }), { percent: 90, count: 100 });
   assert.deepEqual(overallRating({ itch: { checkedAt: at, average: 4, count: 10, url: 'https://a.itch.io/g' } }), { percent: 75, count: 10 });
   // (90 × 100 + 75 × 100) / 200
-  assert.deepEqual(overallRating({ steam: { checkedAt: at, positive: 90, negative: 10 }, itch: { checkedAt: at, average: 4, count: 100, url: 'https://a.itch.io/g' } }), { percent: 83, count: 200 });
+  assert.deepEqual(overallRating({ steam: { checkedAt: at, count: 100, percent: 90 }, itch: { checkedAt: at, average: 4, count: 100, url: 'https://a.itch.io/g' } }), { percent: 83, count: 200 });
   assert.equal(overallRating({}), null);
-  assert.ok(ratingsSnapshotSchema.safeParse({ schemaVersion: 1, entries: { g: { steam: { checkedAt: at, positive: 1, negative: 0, score: 9 } } } }).success);
+  assert.ok(ratingsSnapshotSchema.safeParse({ schemaVersion: 1, entries: { g: { steam: { checkedAt: at, count: 1, percent: 100, score: 9 } } } }).success);
   assert.ok(!ratingsSnapshotSchema.safeParse({ schemaVersion: 1, entries: { g: { itch: { checkedAt: at, average: 7, count: 1, url: 'https://a.itch.io/g' } } } }).success);
 });
 

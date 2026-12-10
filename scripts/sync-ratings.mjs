@@ -1,11 +1,11 @@
 // npm run sync:ratings [-- --source steam|itch]: ratings of catalog games — the share of positive Steam reviews and
 // the average itch.io rating — kept in data/external/game-ratings.json for their pages. Each source of each game is
-// replaced only when it was read, so a failed or skipped one keeps what it had. Run it on your own computer:
-// Steam does not answer this request from some networks, and itch.io limits frequent requests.
+// replaced only when it was read, so a failed or skipped one keeps what it had. Steam answers for all games in a few
+// requests; itch.io limits frequent requests, so its pages are read slowly.
 import {readFile, rename, rm, writeFile} from "node:fs/promises";
 import {setTimeout as pause} from "node:timers/promises";
 import {fileURLToPath} from "node:url";
-import {emptyRatingsSnapshot, fetchSteamRating, parseItchRating, ratingsSnapshotSchema} from "./game-ratings-core.mjs";
+import {emptyRatingsSnapshot, fetchSteamRatings, parseItchRating, ratingsSnapshotSchema, steamRatingsBatch} from "./game-ratings-core.mjs";
 import {ItchRateLimit, fetchItchPage, itchPageLinks} from "./itch-descriptions-core.mjs";
 import {retrying} from "./steam-curator-core.mjs";
 
@@ -27,21 +27,29 @@ let read = 0;
 let failed = 0;
 
 if (source !== "itch") {
-  let requests = 0;
-  const fetcher = retrying(async (url, options) => {
-    if (requests++) await pause(1200);
-    return fetch(url, options);
-  }, {onRetry: (url, reason, wait, attempt) => console.log(`Steam: ${reason}, повтор ${attempt} за ${wait / 1000} с…`)});
-  for (const game of games.filter(item => item.steam?.appId != null)) {
+  const fetcher = retrying(fetch, {onRetry: (url, reason, wait, attempt) => console.log(`Steam: ${reason}, повтор ${attempt} за ${wait / 1000} с…`)});
+  const withSteam = games.filter(item => item.steam?.appId != null);
+  for (let start = 0; start < withSteam.length; start += steamRatingsBatch) {
+    const batch = withSteam.slice(start, start + steamRatingsBatch);
+    if (start) await pause(1500);
     try {
-      const rating = await fetchSteamRating(String(game.steam.appId), {fetcher});
-      const entry = snapshot.entries[game.id] ??= {};
-      if (rating) entry.steam = {checkedAt: now, ...rating};
-      else delete entry.steam;
-      read++;
+      const ratings = await fetchSteamRatings(batch.map(game => String(game.steam.appId)), {fetcher});
+      for (const game of batch) {
+        const appId = String(game.steam.appId);
+        if (!ratings.has(appId)) {
+          failed++;
+          console.error(`${name(game)} (Steam): Steam не повернув відомостей про гру ${appId}.`);
+          continue;
+        }
+        const rating = ratings.get(appId);
+        const entry = snapshot.entries[game.id] ??= {};
+        if (rating) entry.steam = {checkedAt: now, ...rating};
+        else delete entry.steam;
+        read++;
+      }
     } catch (error) {
-      failed++;
-      console.error(`${name(game)} (Steam): ${error.message}`);
+      failed += batch.length;
+      console.error(`Steam (${batch.length} ігор): ${error.message}`);
     }
   }
 }

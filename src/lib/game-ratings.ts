@@ -25,11 +25,11 @@ export function ratingOfGame(gameId: string, steamAppId?: string | number | null
   if (!entry) return null;
   const sources: GameRating['sources'] = [];
   if (entry.steam) {
-    const total = entry.steam.positive + entry.steam.negative;
+    const total = entry.steam.count;
     const label = entry.steam.score ? (steamScoreLabels as Record<number, string>)[entry.steam.score] : null;
     sources.push({ source: 'steam', count: total,
       ...(steamAppId != null ? { url: `https://store.steampowered.com/app/${steamAppId}/#app_reviews_hash` } : {}),
-      text: `${Math.round(entry.steam.positive / total * 100)}% позитивних${label ? ` (${label.toLocaleLowerCase('uk')})` : ''} · ${number(total)} ${plural(total, ['відгук', 'відгуки', 'відгуків'])}` });
+      text: `${entry.steam.percent}% позитивних${label ? ` (${label.toLocaleLowerCase('uk')})` : ''} · ${number(total)} ${plural(total, ['відгук', 'відгуки', 'відгуків'])}` });
   }
   if (entry.itch) {
     sources.push({ source: 'itch', count: entry.itch.count, url: entry.itch.url,
