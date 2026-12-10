@@ -5,8 +5,8 @@
     "name": "Кривавий GameDev",
     "url": "https://store.steampowered.com/curator/45100494/"
   },
-  "checkedAt": "2026-12-06T18:40:39.349Z",
-  "totalReviews": 654,
+  "checkedAt": "2026-12-09T22:01:41.968Z",
+  "totalReviews": 655,
   "entries": {
     "game-hentai-nazi-girl-c18157d3e2746c65": {
       "appId": "2084520",
@@ -74,6 +74,30 @@
       "text": "❗️Sand Story, за даними SteamDB, продається на росії ціною в 61 рубль",
       "via": "page",
       "sourceUrl": "https://store.steampowered.com/app/1749420/?curator_clanid=45100494"
+    },
+    "game-charming-blood-cf137ae76cfcdd78": {
+      "appId": "2055060",
+      "rating": "recommended",
+      "reviewedOn": null,
+      "text": "✅ Згідно з даними SteamDB, гра більше не продається на теренах рф.\n❔ Гра має українську локалізацію та, на жаль, й російську.",
+      "via": "list",
+      "sourceUrl": "https://store.steampowered.com/app/2055060/?curator_clanid=45100494"
+    },
+    "game-cradle-c9d5ff1d35711dea": {
+      "appId": "361550",
+      "rating": "recommended",
+      "reviewedOn": null,
+      "text": "✅ Розробники Cradle, за даними SteamDB, більше не продаються на росії, прийнявши рішення покинути російський ринок.\n❕ Має підтримку повної російської локалізації.",
+      "via": "list",
+      "sourceUrl": "https://store.steampowered.com/app/361550/?curator_clanid=45100494"
+    },
+    "game-the-soul-box-fb62739e0db674f8": {
+      "appId": "1854910",
+      "rating": "informational",
+      "reviewedOn": null,
+      "text": "❗️The Soul Box, згідно SteamDB, продається на росії ціною в 240 рублів.\n❌ Не підтримує українську локалізацію\n🔴 Гра вийшла після 24.02.2022\n❇️ Гра не підтримує російську локалізацію",
+      "via": "list",
+      "sourceUrl": "https://store.steampowered.com/app/1854910/?curator_clanid=45100494"
     }
   }
 }

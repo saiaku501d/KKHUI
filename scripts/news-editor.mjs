@@ -50,7 +50,7 @@ export async function renderNewsEditor(csrfToken, {notice = "", gameId = "", dra
   const token = `<input type="hidden" name="token" value="${esc(csrfToken)}">`;
   return `<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Новини з Telegram · Локальна панель</title><style>${styles}</style></head><body>
-  <header><h1>Новини з Telegram</h1><nav><a href="/">Черга</a><a href="/game-editor">Ігри</a><a href="/developer-editor">Розробники</a><a href="/news-editor">Новини</a></nav></header>
+  <header><h1>Новини з Telegram</h1><nav><a href="/">Черга</a><a href="/game-editor">Ігри</a><a href="/developer-editor">Розробники</a><a href="/news-editor">Новини</a><a href="/materials-editor">Матеріали</a></nav></header>
   <main>
   ${notice ? `<div class="notice">${esc({saved: "Новину збережено.", deleted: "Новину видалено."}[notice] ?? notice)}</div>` : ""}
   ${error ? `<div class="error">${esc(error)}</div>` : ""}

@@ -8,6 +8,7 @@ import {
 import { readFileSync } from "node:fs";
 import { z } from "zod";
 import { manualNewsSchema } from "./telegram-news.mjs";
+import { materialsSchema } from "./game-materials.mjs";
 
 import {
     releaseLabels,
@@ -98,6 +99,14 @@ const developerSchema = z.strictObject({
 
     country: text,
 
+    // Воєнний контекст: служба у війську, загибель чи інша шкода; unconfirmed — відомості не підтверджено.
+    war: z.strictObject({
+        status: z.enum(["military", "fallen", "affected"]),
+        unconfirmed: z.literal(true).optional(),
+        sourceUrl: z.httpUrl().optional(),
+        note: z.string().trim().min(1).max(300).optional(),
+    }).optional(),
+
     aliases: z.array(developerAliasSchema),
 
     links: z.array(linkSchema),
@@ -152,6 +161,11 @@ const gameSchema = z.strictObject({
     genres: z.array(text),
 
     covers: coversShapeSchema.optional(),
+    // Відверта чи еротична гра; unconfirmed — джерела не кажуть цього однозначно.
+    adultContent: z.strictObject({
+        level: z.enum(["explicit", "erotic"]),
+        unconfirmed: z.literal(true).optional(),
+    }),
 
     localization: z.strictObject({
         uk: availability,
@@ -496,6 +510,32 @@ if (editHistory) checkUnique(editHistory, "id", "edit history");
         }
     } catch (error) {
         // No file yet means no hand-picked news.
+        if (error.code !== "ENOENT") report(`${file}: ${error.message}`);
+    }
+}
+
+// Materials about games and developers (local panel «Матеріали»): the panel's schema, a known game or developer,
+// one material per address for each.
+{
+    const file = "src/data/game-materials.json";
+    try {
+        const parsed = materialsSchema.safeParse(JSON.parse(readFileSync(file, "utf8")));
+        if (!parsed.success) for (const issue of parsed.error.issues) report(`${file} → ${issue.path.join(".")}: ${issue.message}`);
+        else {
+            checkUnique(parsed.data, "id", "game materials");
+            const seen = new Set();
+            for (const item of parsed.data) {
+                if (item.gameId && games && !games.some(game => game.id === item.gameId)) report(`${file}: гру ${item.gameId} не знайдено`);
+                if (item.developerId && developers && !developers.some(developer => developer.id === item.developerId))
+                    report(`${file}: розробника ${item.developerId} не знайдено`);
+                const subject = item.gameId ? `гри ${item.gameId}` : `розробника ${item.developerId}`;
+                const key = `${subject} ${item.url}`;
+                if (seen.has(key)) report(`${file}: матеріал ${item.url} повторюється для ${subject}`);
+                seen.add(key);
+            }
+        }
+    } catch (error) {
+        // No file yet means no materials.
         if (error.code !== "ENOENT") report(`${file}: ${error.message}`);
     }
 }

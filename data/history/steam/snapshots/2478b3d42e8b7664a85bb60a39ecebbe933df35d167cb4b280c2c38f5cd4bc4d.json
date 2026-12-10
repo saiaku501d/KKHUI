@@ -1,0 +1,24 @@
+{
+  "sha256": "2478b3d42e8b7664a85bb60a39ecebbe933df35d167cb4b280c2c38f5cd4bc4d",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-cradle-c9d5ff1d35711dea",
+    "appId": "361550",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "Cradle",
+      "developers": [
+        "Flying Cafe for Semianimals"
+      ],
+      "supportedLanguagesRaw": "English<strong>*</strong>, Russian<strong>*</strong>, Ukrainian<strong>*</strong>, German, Polish, Spanish - Spain, French, Turkish<br><strong>*</strong>languages with full audio support",
+      "isFree": false,
+      "releaseDate": "Jul 24, 2015",
+      "comingSoon": false,
+      "isEarlyAccess": false
+    }
+  }
+}

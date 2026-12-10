@@ -1,16 +1,17 @@
 ---
 import type { GameDates, DateSlot } from '../lib/game-dates';
 import { dateKindLabels } from '../lib/game-dates';
-import { availabilityLabels } from '../lib/labels';
+import { adultContentDescriptions, adultContentLabels, adultUnconfirmedDescription, adultUnconfirmedLabel, availabilityLabels } from '../lib/labels';
 
 interface Props {
   dates?: GameDates | null;
   releaseStatus?: string;
   year?: number | null;
   ukStatus: string;
+  adultContent?: { level: string; unconfirmed?: true } | null;
 }
 
-const { dates, releaseStatus, year, ukStatus } = Astro.props;
+const { dates, releaseStatus, year, ukStatus, adultContent } = Astro.props;
 const ukLabel = availabilityLabels[ukStatus] ?? 'Невідомо';
 const ukTone = ukStatus === 'available' ? 'available' : 'neutral';
 
@@ -30,6 +31,17 @@ const showLegacyYear = !dates?.releaseMilestone && releaseStatus === 'released' 
 <section class="info-panel" aria-label="Відомості про гру">
   <h2 class="side-title">Відомості</h2>
   <div class="side-box">
+
+  {adultContent && (
+    <div class="info-group">
+      <span class="info-label">Вміст</span>
+      <div class="info-value">
+        <span class="content-badge" data-level={adultContent.level} title={adultContentDescriptions[adultContent.level]}>{adultContentLabels[adultContent.level] ?? adultContent.level}</span>
+        {adultContent.unconfirmed && <span class="content-badge" data-unconfirmed title={adultUnconfirmedDescription}>{adultUnconfirmedLabel}</span>}
+      </div>
+      {adultContent.unconfirmed && <small>{adultUnconfirmedDescription}</small>}
+    </div>
+  )}
 
   <div class="info-group">
     <span class="info-label">Українська локалізація</span>
@@ -77,6 +89,9 @@ const showLegacyYear = !dates?.releaseMilestone && releaseStatus === 'released' 
   .info-group small{flex-basis:100%;color:#aeb9ca;font-size:.74rem}
   .info-value{display:flex;align-items:center;gap:7px}
   .info-label{font-size:.78rem;color:#acb8cb}
+  .content-badge{display:inline-flex;align-items:center;border-radius:6px;padding:5px 8px;font-size:.75rem;font-weight:700;background:#4a2a35;color:#ffd5dd}
+  .content-badge[data-level='erotic']{background:#4a3a1e;color:#ffe2b0}
+  .content-badge[data-unconfirmed]{background:transparent;border:1px dashed #8a96aa;color:#c8d1df;font-weight:600}
   .localization-badge{display:inline-flex;align-items:center;min-width:0;border-radius:6px;padding:5px 8px;background:#343d4d;color:#e6eaf2;font-size:.75rem;font-weight:700;overflow-wrap:anywhere}
   .localization-badge[data-tone='available']{background:#205a42;color:#d8ffe8}
   .dates-group{padding-top:12px}

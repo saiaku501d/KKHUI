@@ -17,7 +17,7 @@ test('редактор зберігає незмінені старі URL і п�
   const write = (name, data) => writeFile(join(root, name), JSON.stringify(data));
   const game = {
     id: 'game-demo', slug: 'demo', title: 'Гра', originalTitle: 'Demo', developerIds: ['developer-demo'],
-    releaseStatus: 'announced', year: null, genres: [],
+    releaseStatus: 'announced', year: null, genres: [], adultContent: {level: 'explicit'},
     localization: {uk: 'unknown', ru: 'unknown'}, regionalAvailability: [],
     steam: {appId: null, listingStatus: 'unknown'}, links: [],
     dates: {firstKnown: {date: '2025', kind: 'announcement', sourceUrl: 'https://gamesite/thread'}},

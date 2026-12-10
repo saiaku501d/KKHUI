@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-11-23T07:39:08.956Z",
+  "checkedAt": "2026-12-09T21:46:16.288Z",
   "rows": [
     {
       "gameId": "game-001",
@@ -89,7 +89,62 @@
           "name": null
         }
       ],
-      "reason": ""
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
+    },
+    {
+      "gameId": "game-002",
+      "appId": 3333940,
+      "title": "Virtual Girlfriend Lia",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 597,
+          "name": null
+        },
+        {
+          "steamTagId": 599,
+          "name": null
+        },
+        {
+          "steamTagId": 9551,
+          "name": null
+        },
+        {
+          "steamTagId": 1738,
+          "name": null
+        },
+        {
+          "steamTagId": 4191,
+          "name": null
+        },
+        {
+          "steamTagId": 6650,
+          "name": null
+        },
+        {
+          "steamTagId": 1654,
+          "name": null
+        },
+        {
+          "steamTagId": 42152,
+          "name": null
+        },
+        {
+          "steamTagId": 492,
+          "name": null
+        },
+        {
+          "steamTagId": 4182,
+          "name": null
+        },
+        {
+          "steamTagId": 12095,
+          "name": null
+        }
+      ],
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
     },
     {
       "gameId": "game-c7ce2fb0-65bc-417a-b420-453376c7b615",
@@ -178,7 +233,188 @@
           "name": null
         }
       ],
-      "reason": ""
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
+    },
+    {
+      "gameId": "game-our-red-string-f3ca82a2dc3cdf89",
+      "appId": 3669040,
+      "title": "Our Red String",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 12095,
+          "name": null
+        },
+        {
+          "steamTagId": 4486,
+          "name": null
+        },
+        {
+          "steamTagId": 3799,
+          "name": null
+        },
+        {
+          "steamTagId": 11014,
+          "name": null
+        },
+        {
+          "steamTagId": 7208,
+          "name": null
+        },
+        {
+          "steamTagId": 9551,
+          "name": null
+        },
+        {
+          "steamTagId": 6650,
+          "name": null
+        },
+        {
+          "steamTagId": 3871,
+          "name": null
+        },
+        {
+          "steamTagId": 44868,
+          "name": null
+        },
+        {
+          "steamTagId": 4947,
+          "name": null
+        },
+        {
+          "steamTagId": 31579,
+          "name": null
+        },
+        {
+          "steamTagId": 6426,
+          "name": null
+        },
+        {
+          "steamTagId": 6971,
+          "name": null
+        },
+        {
+          "steamTagId": 597,
+          "name": null
+        },
+        {
+          "steamTagId": 1742,
+          "name": null
+        },
+        {
+          "steamTagId": 6815,
+          "name": null
+        },
+        {
+          "steamTagId": 5673,
+          "name": null
+        },
+        {
+          "steamTagId": 4182,
+          "name": null
+        },
+        {
+          "steamTagId": 493,
+          "name": null
+        },
+        {
+          "steamTagId": 4175,
+          "name": null
+        }
+      ],
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
+    },
+    {
+      "gameId": "game-shut-up-and-dance-ed486ae5f9829f55",
+      "appId": 2218930,
+      "title": "Shut Up and Dance",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 6650,
+          "name": null
+        },
+        {
+          "steamTagId": 9130,
+          "name": null
+        },
+        {
+          "steamTagId": 9204,
+          "name": null
+        },
+        {
+          "steamTagId": 9551,
+          "name": null
+        },
+        {
+          "steamTagId": 4726,
+          "name": null
+        },
+        {
+          "steamTagId": 6426,
+          "name": null
+        },
+        {
+          "steamTagId": 6378,
+          "name": null
+        },
+        {
+          "steamTagId": 4175,
+          "name": null
+        },
+        {
+          "steamTagId": 6971,
+          "name": null
+        },
+        {
+          "steamTagId": 4191,
+          "name": null
+        },
+        {
+          "steamTagId": 4182,
+          "name": null
+        },
+        {
+          "steamTagId": 493,
+          "name": null
+        },
+        {
+          "steamTagId": 492,
+          "name": null
+        },
+        {
+          "steamTagId": 21,
+          "name": null
+        },
+        {
+          "steamTagId": 122,
+          "name": null
+        },
+        {
+          "steamTagId": 597,
+          "name": null
+        },
+        {
+          "steamTagId": 12095,
+          "name": null
+        },
+        {
+          "steamTagId": 872,
+          "name": null
+        },
+        {
+          "steamTagId": 3810,
+          "name": null
+        },
+        {
+          "steamTagId": 3871,
+          "name": null
+        }
+      ],
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
     },
     {
       "gameId": "game-lewd-massage-027320f782322637",
@@ -251,7 +487,8 @@
           "name": null
         }
       ],
-      "reason": ""
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
     },
     {
       "gameId": "game-parasite-echo-ddebf6ade16924b3",
@@ -340,7 +577,8 @@
           "name": null
         }
       ],
-      "reason": ""
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
     },
     {
       "gameId": "game-the-ark-sci-fi-adult-game-9a04ec974026090e",
@@ -429,7 +667,8 @@
           "name": null
         }
       ],
-      "reason": ""
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
     },
     {
       "gameId": "game-velvets-veil-ea02e8bff1225991",
@@ -518,7 +757,8 @@
           "name": null
         }
       ],
-      "reason": ""
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
     },
     {
       "gameId": "game-hentai-nazi-girl-c18157d3e2746c65",
@@ -607,7 +847,8 @@
           "name": null
         }
       ],
-      "reason": ""
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
     },
     {
       "gameId": "game-hentai-secrets-82a396856e8a0e0d",
@@ -696,7 +937,8 @@
           "name": null
         }
       ],
-      "reason": ""
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
     },
     {
       "gameId": "game-hentai-angel-smite-the-nazis-3e4511c258dc3ed6",
@@ -785,7 +1027,8 @@
           "name": null
         }
       ],
-      "reason": ""
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
     },
     {
       "gameId": "game-st-maria-village-6019b853e56f3191",
@@ -862,7 +1105,8 @@
           "name": null
         }
       ],
-      "reason": ""
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
     },
     {
       "gameId": "game-the-knight-of-the-crimson-tower-064bd31ef2b74d07",
@@ -895,7 +1139,8 @@
           "name": null
         }
       ],
-      "reason": ""
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
     },
     {
       "gameId": "game-raid-496c17c2efdb8f93",
@@ -940,7 +1185,8 @@
           "name": null
         }
       ],
-      "reason": ""
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
     },
     {
       "gameId": "game-lifesigns-576d7de7f319ad8d",
@@ -993,7 +1239,8 @@
           "name": null
         }
       ],
-      "reason": ""
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
     },
     {
       "gameId": "game-for-ever-melancholia-a4c792d498b1badd",
@@ -1070,7 +1317,8 @@
           "name": null
         }
       ],
-      "reason": ""
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
     },
     {
       "gameId": "game-phantoms-68a6602cc8feab89",
@@ -1139,7 +1387,8 @@
           "name": null
         }
       ],
-      "reason": ""
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
     },
     {
       "gameId": "game-sand-story-1f4eb384413c81dc",
@@ -1200,7 +1449,8 @@
           "name": null
         }
       ],
-      "reason": ""
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
     },
     {
       "gameId": "game-office-love-affair-c8a163e28d8ae2ca",
@@ -1289,7 +1539,8 @@
           "name": null
         }
       ],
-      "reason": ""
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
     },
     {
       "gameId": "game-milf-city-8b0d57aff86f0893",
@@ -1378,7 +1629,8 @@
           "name": null
         }
       ],
-      "reason": ""
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
     },
     {
       "gameId": "game-milf-hunter-50663ac809db3081",
@@ -1467,7 +1719,8 @@
           "name": null
         }
       ],
-      "reason": ""
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
     },
     {
       "gameId": "game-animal-wish-d6f71fece5e514bf",
@@ -1556,7 +1809,8 @@
           "name": null
         }
       ],
-      "reason": ""
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
     },
     {
       "gameId": "game-yokais-wish-aa58e89fd4b20a52",
@@ -1645,7 +1899,8 @@
           "name": null
         }
       ],
-      "reason": ""
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
     },
     {
       "gameId": "game-sister-wish-cf8a45a619236197",
@@ -1710,7 +1965,8 @@
           "name": null
         }
       ],
-      "reason": ""
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
     },
     {
       "gameId": "game-isekai-hero-86790cccaa1fcc71",
@@ -1799,7 +2055,8 @@
           "name": null
         }
       ],
-      "reason": ""
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
     },
     {
       "gameId": "game-hentai-shinobi-d1fdf8c9a37d3166",
@@ -1880,7 +2137,8 @@
           "name": null
         }
       ],
-      "reason": ""
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
     },
     {
       "gameId": "game-hentai-cowgirl-a7906a61e6d0484c",
@@ -1929,7 +2187,8 @@
           "name": null
         }
       ],
-      "reason": ""
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
     },
     {
       "gameId": "game-hentai-barmaid-b028b0b5b4089f62",
@@ -1978,7 +2237,8 @@
           "name": null
         }
       ],
-      "reason": ""
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
     },
     {
       "gameId": "game-hentai-pop-star-966435f5d1dc4ec3",
@@ -2047,7 +2307,8 @@
           "name": null
         }
       ],
-      "reason": ""
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
     },
     {
       "gameId": "game-hentai-spacegirl-ab8f443e0722b3d1",
@@ -2100,7 +2361,8 @@
           "name": null
         }
       ],
-      "reason": ""
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
     },
     {
       "gameId": "game-hentai-archer-be658618ab9256b9",
@@ -2161,7 +2423,8 @@
           "name": null
         }
       ],
-      "reason": ""
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
     },
     {
       "gameId": "game-virtual-girlfriend-25dbb009421347d3",
@@ -2230,7 +2493,8 @@
           "name": null
         }
       ],
-      "reason": ""
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
     },
     {
       "gameId": "game-lustful-beauties-forbidden-pleasures-03a50720370b30e3",
@@ -2311,7 +2575,8 @@
           "name": null
         }
       ],
-      "reason": ""
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
     },
     {
       "gameId": "game-desktop-companion-alt-girl-1753fe7a3fb36f59",
@@ -2380,7 +2645,8 @@
           "name": null
         }
       ],
-      "reason": ""
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
     },
     {
       "gameId": "game-the-last-barbarian-rebirth-f591746094c76992",
@@ -2469,7 +2735,770 @@
           "name": null
         }
       ],
-      "reason": ""
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
+    },
+    {
+      "gameId": "game-charming-blood-cf137ae76cfcdd78",
+      "appId": 2055060,
+      "title": "Charming Blood",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 3799,
+          "name": null
+        },
+        {
+          "steamTagId": 4085,
+          "name": null
+        },
+        {
+          "steamTagId": 6971,
+          "name": null
+        },
+        {
+          "steamTagId": 9551,
+          "name": null
+        },
+        {
+          "steamTagId": 6426,
+          "name": null
+        },
+        {
+          "steamTagId": 4166,
+          "name": null
+        },
+        {
+          "steamTagId": 12686,
+          "name": null
+        },
+        {
+          "steamTagId": 1684,
+          "name": null
+        },
+        {
+          "steamTagId": 5716,
+          "name": null
+        },
+        {
+          "steamTagId": 1742,
+          "name": null
+        },
+        {
+          "steamTagId": 597,
+          "name": null
+        },
+        {
+          "steamTagId": 11014,
+          "name": null
+        },
+        {
+          "steamTagId": 3854,
+          "name": null
+        },
+        {
+          "steamTagId": 4726,
+          "name": null
+        },
+        {
+          "steamTagId": 4947,
+          "name": null
+        },
+        {
+          "steamTagId": 4136,
+          "name": null
+        },
+        {
+          "steamTagId": 4182,
+          "name": null
+        },
+        {
+          "steamTagId": 12095,
+          "name": null
+        },
+        {
+          "steamTagId": 492,
+          "name": null
+        },
+        {
+          "steamTagId": 3871,
+          "name": null
+        }
+      ],
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
+    },
+    {
+      "gameId": "game-cradle-c9d5ff1d35711dea",
+      "appId": 361550,
+      "title": "Cradle",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 21,
+          "name": null
+        },
+        {
+          "steamTagId": 492,
+          "name": null
+        },
+        {
+          "steamTagId": 3942,
+          "name": null
+        },
+        {
+          "steamTagId": 4166,
+          "name": null
+        },
+        {
+          "steamTagId": 3839,
+          "name": null
+        },
+        {
+          "steamTagId": 3834,
+          "name": null
+        },
+        {
+          "steamTagId": 1664,
+          "name": null
+        },
+        {
+          "steamTagId": 1742,
+          "name": null
+        },
+        {
+          "steamTagId": 1695,
+          "name": null
+        },
+        {
+          "steamTagId": 4115,
+          "name": null
+        },
+        {
+          "steamTagId": 4182,
+          "name": null
+        },
+        {
+          "steamTagId": 5900,
+          "name": null
+        },
+        {
+          "steamTagId": 6650,
+          "name": null
+        },
+        {
+          "steamTagId": 4234,
+          "name": null
+        },
+        {
+          "steamTagId": 1756,
+          "name": null
+        },
+        {
+          "steamTagId": 3835,
+          "name": null
+        },
+        {
+          "steamTagId": 1698,
+          "name": null
+        }
+      ],
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
+    },
+    {
+      "gameId": "game-starcult-night-twisted-age-6b138103c4862235",
+      "appId": 4517570,
+      "title": "STARCULT Night Twisted Age",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 1721,
+          "name": null
+        },
+        {
+          "steamTagId": 6426,
+          "name": null
+        },
+        {
+          "steamTagId": 4947,
+          "name": null
+        },
+        {
+          "steamTagId": 5716,
+          "name": null
+        },
+        {
+          "steamTagId": 1742,
+          "name": null
+        },
+        {
+          "steamTagId": 4604,
+          "name": null
+        },
+        {
+          "steamTagId": 6971,
+          "name": null
+        },
+        {
+          "steamTagId": 9551,
+          "name": null
+        },
+        {
+          "steamTagId": 7432,
+          "name": null
+        },
+        {
+          "steamTagId": 11333,
+          "name": null
+        },
+        {
+          "steamTagId": 3799,
+          "name": null
+        },
+        {
+          "steamTagId": 31579,
+          "name": null
+        },
+        {
+          "steamTagId": 7208,
+          "name": null
+        },
+        {
+          "steamTagId": 1667,
+          "name": null
+        },
+        {
+          "steamTagId": 4182,
+          "name": null
+        },
+        {
+          "steamTagId": 44868,
+          "name": null
+        },
+        {
+          "steamTagId": 3871,
+          "name": null
+        },
+        {
+          "steamTagId": 1684,
+          "name": null
+        },
+        {
+          "steamTagId": 492,
+          "name": null
+        },
+        {
+          "steamTagId": 122,
+          "name": null
+        }
+      ],
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
+    },
+    {
+      "gameId": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d",
+      "appId": 1864190,
+      "title": "Space Pressure 3D: Prelude",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 19,
+          "name": null
+        },
+        {
+          "steamTagId": 4255,
+          "name": null
+        },
+        {
+          "steamTagId": 4885,
+          "name": null
+        },
+        {
+          "steamTagId": 4026,
+          "name": null
+        },
+        {
+          "steamTagId": 492,
+          "name": null
+        },
+        {
+          "steamTagId": 1773,
+          "name": null
+        },
+        {
+          "steamTagId": 3871,
+          "name": null
+        },
+        {
+          "steamTagId": 3798,
+          "name": null
+        },
+        {
+          "steamTagId": 4191,
+          "name": null
+        },
+        {
+          "steamTagId": 4004,
+          "name": null
+        },
+        {
+          "steamTagId": 6691,
+          "name": null
+        },
+        {
+          "steamTagId": 7948,
+          "name": null
+        },
+        {
+          "steamTagId": 1774,
+          "name": null
+        },
+        {
+          "steamTagId": 61357,
+          "name": null
+        },
+        {
+          "steamTagId": 1755,
+          "name": null
+        },
+        {
+          "steamTagId": 4115,
+          "name": null
+        },
+        {
+          "steamTagId": 1719,
+          "name": null
+        },
+        {
+          "steamTagId": 7481,
+          "name": null
+        },
+        {
+          "steamTagId": 4182,
+          "name": null
+        },
+        {
+          "steamTagId": 113,
+          "name": null
+        }
+      ],
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
+    },
+    {
+      "gameId": "game-the-soul-box-fb62739e0db674f8",
+      "appId": 1854910,
+      "title": "The Soul Box",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 597,
+          "name": null
+        },
+        {
+          "steamTagId": 3799,
+          "name": null
+        },
+        {
+          "steamTagId": 1742,
+          "name": null
+        },
+        {
+          "steamTagId": 4115,
+          "name": null
+        },
+        {
+          "steamTagId": 5186,
+          "name": null
+        },
+        {
+          "steamTagId": 11014,
+          "name": null
+        },
+        {
+          "steamTagId": 3871,
+          "name": null
+        },
+        {
+          "steamTagId": 4295,
+          "name": null
+        },
+        {
+          "steamTagId": 1651,
+          "name": null
+        },
+        {
+          "steamTagId": 492,
+          "name": null
+        },
+        {
+          "steamTagId": 42152,
+          "name": null
+        },
+        {
+          "steamTagId": 7250,
+          "name": null
+        },
+        {
+          "steamTagId": 4175,
+          "name": null
+        },
+        {
+          "steamTagId": 4182,
+          "name": null
+        },
+        {
+          "steamTagId": 5030,
+          "name": null
+        }
+      ],
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
+    },
+    {
+      "gameId": "game-shadow-of-the-moonlight-c63d836e462cdf8b",
+      "appId": 3967330,
+      "title": "Shadow of the Moonlight",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 3799,
+          "name": null
+        },
+        {
+          "steamTagId": 1742,
+          "name": null
+        },
+        {
+          "steamTagId": 4604,
+          "name": null
+        },
+        {
+          "steamTagId": 4085,
+          "name": null
+        },
+        {
+          "steamTagId": 1721,
+          "name": null
+        },
+        {
+          "steamTagId": 4172,
+          "name": null
+        },
+        {
+          "steamTagId": 8369,
+          "name": null
+        },
+        {
+          "steamTagId": 5716,
+          "name": null
+        },
+        {
+          "steamTagId": 4667,
+          "name": null
+        },
+        {
+          "steamTagId": 6426,
+          "name": null
+        },
+        {
+          "steamTagId": 4166,
+          "name": null
+        },
+        {
+          "steamTagId": 4345,
+          "name": null
+        },
+        {
+          "steamTagId": 6378,
+          "name": null
+        },
+        {
+          "steamTagId": 21,
+          "name": null
+        },
+        {
+          "steamTagId": 4234,
+          "name": null
+        },
+        {
+          "steamTagId": 492,
+          "name": null
+        }
+      ],
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
+    },
+    {
+      "gameId": "game-conflux-prologue-3bca40aa2f64d449",
+      "appId": 2849430,
+      "title": "Conflux: Prologue",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 21,
+          "name": null
+        },
+        {
+          "steamTagId": 9,
+          "name": null
+        },
+        {
+          "steamTagId": 1666,
+          "name": null
+        },
+        {
+          "steamTagId": 17389,
+          "name": null
+        },
+        {
+          "steamTagId": 3799,
+          "name": null
+        },
+        {
+          "steamTagId": 791774,
+          "name": null
+        },
+        {
+          "steamTagId": 3871,
+          "name": null
+        },
+        {
+          "steamTagId": 4085,
+          "name": null
+        },
+        {
+          "steamTagId": 4726,
+          "name": null
+        },
+        {
+          "steamTagId": 4166,
+          "name": null
+        },
+        {
+          "steamTagId": 4604,
+          "name": null
+        },
+        {
+          "steamTagId": 5608,
+          "name": null
+        },
+        {
+          "steamTagId": 1684,
+          "name": null
+        },
+        {
+          "steamTagId": 4057,
+          "name": null
+        },
+        {
+          "steamTagId": 5716,
+          "name": null
+        },
+        {
+          "steamTagId": 3993,
+          "name": null
+        },
+        {
+          "steamTagId": 7208,
+          "name": null
+        },
+        {
+          "steamTagId": 9551,
+          "name": null
+        },
+        {
+          "steamTagId": 4947,
+          "name": null
+        },
+        {
+          "steamTagId": 4325,
+          "name": null
+        }
+      ],
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
+    },
+    {
+      "gameId": "game-conflux-09b42390568dbb98",
+      "appId": 2179610,
+      "title": "Conflux",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 9,
+          "name": null
+        },
+        {
+          "steamTagId": 21,
+          "name": null
+        },
+        {
+          "steamTagId": 1666,
+          "name": null
+        },
+        {
+          "steamTagId": 3799,
+          "name": null
+        },
+        {
+          "steamTagId": 791774,
+          "name": null
+        },
+        {
+          "steamTagId": 3871,
+          "name": null
+        },
+        {
+          "steamTagId": 4085,
+          "name": null
+        },
+        {
+          "steamTagId": 4726,
+          "name": null
+        },
+        {
+          "steamTagId": 4166,
+          "name": null
+        },
+        {
+          "steamTagId": 1684,
+          "name": null
+        },
+        {
+          "steamTagId": 17389,
+          "name": null
+        },
+        {
+          "steamTagId": 9551,
+          "name": null
+        },
+        {
+          "steamTagId": 4604,
+          "name": null
+        },
+        {
+          "steamTagId": 5608,
+          "name": null
+        },
+        {
+          "steamTagId": 4057,
+          "name": null
+        },
+        {
+          "steamTagId": 4172,
+          "name": null
+        },
+        {
+          "steamTagId": 3993,
+          "name": null
+        },
+        {
+          "steamTagId": 5716,
+          "name": null
+        },
+        {
+          "steamTagId": 1721,
+          "name": null
+        },
+        {
+          "steamTagId": 7208,
+          "name": null
+        }
+      ],
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
+    },
+    {
+      "gameId": "game-rose-in-the-mist-c718886029ffdcf1",
+      "appId": 3395180,
+      "title": "Rose in the Mist",
+      "status": "ready",
+      "tags": [
+        {
+          "steamTagId": 4486,
+          "name": null
+        },
+        {
+          "steamTagId": 7208,
+          "name": null
+        },
+        {
+          "steamTagId": 4947,
+          "name": null
+        },
+        {
+          "steamTagId": 1719,
+          "name": null
+        },
+        {
+          "steamTagId": 1684,
+          "name": null
+        },
+        {
+          "steamTagId": 4057,
+          "name": null
+        },
+        {
+          "steamTagId": 6426,
+          "name": null
+        },
+        {
+          "steamTagId": 3839,
+          "name": null
+        },
+        {
+          "steamTagId": 3871,
+          "name": null
+        },
+        {
+          "steamTagId": 30358,
+          "name": null
+        },
+        {
+          "steamTagId": 4726,
+          "name": null
+        },
+        {
+          "steamTagId": 4136,
+          "name": null
+        },
+        {
+          "steamTagId": 21,
+          "name": null
+        },
+        {
+          "steamTagId": 4305,
+          "name": null
+        },
+        {
+          "steamTagId": 1742,
+          "name": null
+        },
+        {
+          "steamTagId": 122,
+          "name": null
+        },
+        {
+          "steamTagId": 6971,
+          "name": null
+        },
+        {
+          "steamTagId": 31275,
+          "name": null
+        },
+        {
+          "steamTagId": 3959,
+          "name": null
+        },
+        {
+          "steamTagId": 31579,
+          "name": null
+        }
+      ],
+      "reason": "",
+      "observedAt": "2026-12-09T21:46:16.288Z"
     }
   ]
 }

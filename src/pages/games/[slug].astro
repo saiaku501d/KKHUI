@@ -10,6 +10,8 @@ import GameCover from '../../components/GameCover.astro';
 import DeveloperCard from '../../components/DeveloperCard.astro';
 import GameContributorCards from '../../components/GameContributorCards.astro';
 import GameNews from '../../components/GameNews.astro';
+import GameMaterials from '../../components/GameMaterials.astro';
+import GameResources from '../../components/GameResources.astro';
 import WarningStatements from '../../components/WarningStatements.astro';
 import EvidenceList from '../../components/EvidenceList.astro';
 import GameInfoSidebar from '../../components/GameInfoSidebar.astro';
@@ -139,6 +141,7 @@ const releaseYear = fullMilestone?.kind === 'full_release'
 
         <GameContributorCards gameId={game.id} />
         <GameNews game={game as any} steamAppId={game.steam?.appId} />
+        <GameMaterials gameId={game.id} />
         <WarningStatements mode="details" rating={rating} />
         <EvidenceList gameId={game.id} />
       </article>
@@ -150,7 +153,9 @@ const releaseYear = fullMilestone?.kind === 'full_release'
           releaseStatus={game.releaseStatus}
           year={game.year}
           ukStatus={ukrainian.status}
+          adultContent={(game as any).adultContent}
         />
+        <GameResources slot="after" gameId={game.id} />
       </PageSidebar>
     </div>
   </main>

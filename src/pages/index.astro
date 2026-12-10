@@ -5,6 +5,7 @@ import developers from "../data/developers.json";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import GameCard from "../components/GameCard.astro";
 import GameCover from "../components/GameCover.astro";
+import WarMemorial from "../components/WarMemorial.astro";
 import PlatformLabel from "../components/PlatformLabel.astro";
 import { getGameTitles } from "../lib/game-titles";
 import { latestNewsOfGames, newsKindLabels } from "../lib/game-news";
@@ -54,6 +55,8 @@ const added = games
         <a href="/games/">{plural(games.length, ["гра", "гри", "ігор"])}</a>
         <span aria-hidden="true">·</span>
         <a href="/developers/">{plural(developers.length, ["розробник", "розробники", "розробників"])}</a>
+        <span aria-hidden="true">·</span>
+        <a class="about-link" href="/about/">Про каталог</a>
       </p>
     </section>
 
@@ -99,17 +102,9 @@ const added = games
       </section>
     )}
 
-    <section class="about" aria-labelledby="about-title">
-      <h2 id="about-title">Про каталог</h2>
-      <p>
-        Незалежний довідник: ми збираємо відомості про українські ігри для дорослих з відкритих джерел — сторінок у
-        крамницях, сайтів і дописів самих розробників. Посилання ведуть лише на офіційні ресурси.
-      </p>
-      <p>
-        Біля деяких ігор і розробників є <a href="/warnings/">застереження</a> — зібрані твердження з джерелами,
-        які допомагають скласти власну думку. Частина відомостей може бути неповною; кожна зміна видна в історії змін.
-      </p>
-    </section>
+
+    <!-- At the very bottom: it matters, but it should not stand in the way of everyday use. -->
+    <WarMemorial />
   </main>
 </BaseLayout>
 
@@ -222,10 +217,17 @@ const added = games
     text-decoration: underline;
   }
 
+  /* A quieter link beside the counts: what the catalog is, on its own page. */
+  .stats .about-link {
+    font-weight: 500;
+    color: #9daff5;
+  }
+
+  /* Each block of the home page stands apart: a clear gap above every section heading. */
   .updates,
   .added,
-  .about {
-    margin-top: 34px;
+  :global(.memorial) {
+    margin-top: 56px;
   }
 
   .lead {
@@ -364,20 +366,8 @@ const added = games
     gap: 16px 14px;
   }
 
-  .about {
-    max-width: 760px;
-  }
 
-  .about p {
-    color: #aab4c5;
-    line-height: 1.6;
-    font-size: 0.9rem;
-    margin: 0 0 10px;
-  }
 
-  .about a {
-    color: #aec4ff;
-  }
 
   @media (max-width: 1120px) {
     .added-grid {
@@ -400,6 +390,12 @@ const added = games
   }
 
   @media (max-width: 700px) {
+    .updates,
+    .added,
+    :global(.memorial) {
+      margin-top: 44px;
+    }
+
     main {
       padding: 20px 14px 40px;
     }

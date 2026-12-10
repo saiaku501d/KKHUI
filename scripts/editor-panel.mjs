@@ -17,6 +17,7 @@ import {
 } from "./developer-editor.mjs";
 import { renderParticipationEditor, saveParticipationFromForm } from "./participation-editor.mjs";
 import { fetchNewsDraft, renderNewsEditor, saveNews } from "./news-editor.mjs";
+import { fetchMaterialDraft, renderMaterialsEditor, saveMaterial } from "./materials-editor.mjs";
 import { decideCatalogEdit, editableFields, proposalInput } from "./catalog-edits.mjs";
 import { historyFieldName } from "./edit-fields.mjs";
 import { textDiff } from "./text-diff.mjs";
@@ -213,7 +214,7 @@ function respond(res, code, body, type = "text/html; charset=utf-8") {
     "X-Frame-Options": "DENY",
     "Referrer-Policy": "no-referrer",
     // Зображення: локальні аватари панелі та дозволені зовнішні аватари розробників.
-    "Content-Security-Policy": `default-src 'none'; img-src 'self' https://i.postimg.cc ${coverPreviewOrigins.join(" ")}; style-src 'unsafe-inline'; script-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`,
+    "Content-Security-Policy": `default-src 'none'; img-src 'self' https://i.postimg.cc ${coverPreviewOrigins.join(" ")} https://i.ytimg.com; style-src 'unsafe-inline'; script-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`,
   });
   res.end(body);
 }
@@ -237,7 +238,7 @@ const styles = `
 header{padding:23px max(20px,calc((100vw - 1360px)/2));border-bottom:1px solid #2e3542;background:#151a24}
 header h1{font-size:1.55rem;margin:0 0 5px}header p{margin:0;color:#aab4c5;font-size:.9rem}
 main{max-width:1400px;margin:auto;padding:20px;display:grid;grid-template-columns:minmax(330px, 0.94fr) minmax(400px,1.15fr);gap:18px;align-items:start}
-main.single{display:block;max-width:1100px}.item-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+main.single{display:block;max-width:1320px}.item-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px}
 .item-nav .next{margin-left:auto}main.single .list{max-height:none}
 .panel{border:1px solid #303948;border-radius:12px;background:#1b202b;min-width:0;overflow:hidden}
 .panel-title{padding:17px 18px;border-bottom:1px solid #303948;font-size:1.12rem;font-weight:650;margin:0}
@@ -256,6 +257,10 @@ button:hover{filter:brightness(1.12)}.secondary{background:#384253}.danger{backg
 .meta{display:flex;flex-wrap:wrap;gap:8px 12px;color:#a8b3c5;font-size:.82rem;margin:12px 0}
 .summary{line-height:1.6;color:#d5dcea;overflow-wrap:anywhere}.actions{border-top:1px solid #354050;margin-top:22px;padding-top:19px}
 .actions .buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.decision-layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:18px;align-items:start}
+.decision-layout .proposal-values{margin-top:0}
+.decision-panel{position:sticky;top:14px;border:1px solid #38465a;border-radius:9px;padding:12px;background:#161c27}
+.decision-panel textarea{min-height:70px}.decision-panel .buttons{flex-direction:column}.decision-panel .buttons button{width:100%}
 .compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}.compare div{padding:12px;background:#131925;border:1px solid #333e4e;border-radius:8px;min-width:0}
 .compare strong{display:block;color:#adbad0;font-size:.78rem;margin-bottom:8px}.compare pre,.raw pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:inherit;font-size:.9rem}
 .changes{width:100%;border-collapse:collapse;font-size:.88rem}.changes th,.changes td{padding:10px;border-bottom:1px solid #354050;text-align:left;vertical-align:top}
@@ -270,7 +275,7 @@ button:hover{filter:brightness(1.12)}.secondary{background:#384253}.danger{backg
 .proposal-values .compare label{display:block;margin-bottom:7px}.proposal-values pre{max-height:260px;overflow:auto}
 .notice{margin:14px 0;padding:11px;border:1px solid #566e9c;border-radius:8px;background:#28364c}.empty{padding:20px;color:#aab4c5}
 .status-counts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 15px}.status-counts span{color:#b7c3d6;font-size:.85rem}
-@media(max-width:880px){main{grid-template-columns:1fr}.list{max-height:350px}.compare{grid-template-columns:1fr}}
+@media(max-width:880px){.decision-layout{grid-template-columns:1fr}.decision-panel{position:sticky;top:auto;bottom:0;z-index:2}main{grid-template-columns:1fr}.list{max-height:350px}.compare{grid-template-columns:1fr}}
 `;
 
 function urlFor(itemId, search) {
@@ -361,13 +366,16 @@ function proposalDetail(item, link, editLink) {
   return `<div class="details"><span class="tag ${escapeHtml(item.status)}">${escapeHtml(itemStatus(item))}</span>${details}
     ${sourceChanges ? `<div class="proposal-values source-changes">${sourceChanges}</div>` : ""}
     ${applied ? `<div class="proposal-values">${values}</div>` :
-    `<form class="actions" method="post" action="/decision"><div class="proposal-values">${values}</div>
+    `<form class="actions decision-layout" method="post" action="/decision"><div class="proposal-values">${values}</div>
+      <!-- The decision stays in view beside long edits: a column of its own that follows the scroll. -->
+      <aside class="decision-panel" aria-label="Редакторське рішення">
       <input type="hidden" name="token" value="${csrfToken}">
       <input type="hidden" name="id" value="${escapeHtml(item.id)}">
       <input type="hidden" name="fingerprint" value="${escapeHtml(item.fingerprint)}">
       <label for="note">Примітка (необов’язково)</label><textarea id="note" name="note" maxlength="500"></textarea>
       <div class="buttons"><button type="submit" name="action" value="accept">${item.applying ? "Завершити застосування" : "Прийняти й застосувати"}</button>
       ${item.applying ? "" : '<button class="danger" type="submit" name="action" value="reject">Відхилити</button><button class="secondary" type="submit" name="action" value="reset">Скинути рішення</button>'}</div>
+      </aside>
     </form>`}</div>`;
 }
 
@@ -408,7 +416,7 @@ function page(items, url) {
     ? `data-submitted-draft="/${edit.kind}-editor/${edit.create ? "create" : "save"}:${escapeHtml(edit.create ? "new" : edit.recordId)}"` : "";
   return `<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Редакторська панель · Локальний каталог</title><style>${styles}</style></head><body>
-    <header><h1>Редакторська черга</h1><p>Локальна панель · тільки цей комп'ютер · жодної автоматичної публікації · <a href="/game-editor">Ігри</a> · <a href="/game-editor/new">+ Нова гра</a> · <a href="/developer-editor">Розробники</a> · <a href="/developer-editor/new">+ Новий розробник</a> · <a href="/participation">Учасники та команди</a> · <a href="/news-editor">Новини з Telegram</a> · <a href="/warning-claims">Твердження</a> · <a href="/localization-review">Перевірка мов</a> · <a href="/?source=steam_history">Історія Steam</a></p></header>
+    <header><h1>Редакторська черга</h1><p>Локальна панель · тільки цей комп'ютер · жодної автоматичної публікації · <a href="/game-editor">Ігри</a> · <a href="/game-editor/new">+ Нова гра</a> · <a href="/developer-editor">Розробники</a> · <a href="/developer-editor/new">+ Новий розробник</a> · <a href="/participation">Учасники та команди</a> · <a href="/news-editor">Новини з Telegram</a> · <a href="/materials-editor">Матеріали</a> · <a href="/warning-claims">Твердження</a> · <a href="/localization-review">Перевірка мов</a> · <a href="/?source=steam_history">Історія Steam</a></p></header>
     ${id ? `<main class="single"><nav class="item-nav"><a href="${escapeHtml(listUrl)}">← До списку</a>
       ${next && next.id !== selected?.id ? `<a class="next" href="${escapeHtml(urlFor(next.id, url.searchParams))}">Наступна правка: ${escapeHtml(next.title)} →</a>` : ""}</nav>
       <section class="panel"><h2 class="panel-title">${selected?.status === "observed" ? "Історія Steam" : "Перегляд і рішення"}</h2>
@@ -514,6 +522,40 @@ const server = createServer(async (req, res) => {
         if (!error.status || error.status >= 500) throw error;
         const draft = url.pathname === "/news-editor/save" && !form.get("delete") ? kept : null;
         respond(res, error.status, await renderNewsEditor(csrfToken, {draft, gameId: kept.gameId, error: error.message}));
+      }
+    } else if (req.method === "GET" && url.pathname === "/materials-editor") {
+      respond(res, 200, await renderMaterialsEditor(csrfToken, {notice: url.searchParams.get("notice") ?? "",
+        subject: url.searchParams.get("subject") ?? "", gameId: url.searchParams.get("game") ?? "", editId: url.searchParams.get("edit") ?? ""}));
+    } else if (req.method === "POST" && ["/materials-editor/fetch", "/materials-editor/save"].includes(url.pathname)) {
+      if (!isAllowedFormRequest(req)) {
+        respond(res, 403, "Неприпустимий запит", "text/plain; charset=utf-8");
+        return;
+      }
+      const form = new URLSearchParams(await bodyText(req, 64 * 1024));
+      if (form.getAll("token").length !== 1 || form.get("token") !== csrfToken) {
+        respond(res, 403, "Невірний захисний токен", "text/plain; charset=utf-8");
+        return;
+      }
+      // Mistakes are shown on the same page, with what was entered kept.
+      const kept = Object.fromEntries(["id", "gameId", "developerId", "url", "title", "kind", "type", "language", "site", "author", "date", "note", "thumbnail", "official"]
+        .map(name => [name, form.get(name) ?? ""]).filter(([, value]) => value));
+      // The form names its game or developer as «game:<id>» / «developer:<id>».
+      const [subjectType, subjectId] = String(form.get("subject") ?? "").split(/:(.*)/s);
+      if (subjectId && subjectType === "game") kept.gameId = subjectId;
+      if (subjectId && subjectType === "developer") kept.developerId = subjectId;
+      try {
+        if (url.pathname === "/materials-editor/fetch") {
+          const {draft, error} = await serialize(() => fetchMaterialDraft(form));
+          respond(res, 200, await renderMaterialsEditor(csrfToken, {draft, error}));
+        } else {
+          const outcome = await serialize(() => saveMaterial(form));
+          res.writeHead(303, {Location: `/materials-editor?${new URLSearchParams({notice: outcome.notice, subject: outcome.subject ?? ""})}`, "Cache-Control": "no-store"});
+          res.end();
+        }
+      } catch (error) {
+        if (!error.status || error.status >= 500) throw error;
+        const draft = url.pathname === "/materials-editor/save" && !form.get("delete") ? kept : null;
+        respond(res, error.status, await renderMaterialsEditor(csrfToken, {draft, subject: form.get("subject") ?? "", gameId: kept.gameId ?? "", error: error.message}));
       }
     } else if (req.method === "GET" && url.pathname === "/participation") {
       const html = await serialize(() => renderParticipationEditor(

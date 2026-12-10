@@ -135,6 +135,32 @@ function keepSetCookies(jar, response) {
   }
 }
 
+/** Answers of Steam that mean «try again later»: too many requests, or a server or gateway that failed. */
+const transientStatuses = new Set([429, 500, 502, 503, 504]);
+
+/**
+ * A fetcher that tries again when Steam fails for a while (a status above, a dropped connection or a timeout):
+ * up to `delays.length` more times, waiting longer each time. Each try gets a fresh timeout.
+ */
+export function retrying(fetcher, {delays = [5000, 15000, 45000], timeout = 20000, sleep = ms => new Promise(done => setTimeout(done, ms)), onRetry = () => {}} = {}) {
+  return async (url, options = {}) => {
+    for (let attempt = 0; ; attempt++) {
+      const tryOptions = attempt ? {...options, signal: AbortSignal.timeout(timeout)} : options;
+      let reason;
+      try {
+        const response = await fetcher(url, tryOptions);
+        if (!transientStatuses.has(response.status) || attempt >= delays.length) return response;
+        reason = `HTTP ${response.status}`;
+      } catch (error) {
+        if (attempt >= delays.length) throw error;
+        reason = error.name === "TimeoutError" ? "немає відповіді" : error.message;
+      }
+      onRetry(url, reason, delays[attempt], attempt + 1);
+      await sleep(delays[attempt]);
+    }
+  };
+}
+
 export async function fetchStorePageReview(appId, {session, fetcher = fetch}) {
   if (!validSteamSession(session)) throw new Error("STEAM_LOGIN_SECURE має неправильний формат.");
   const sessionProblem = message => Object.assign(new Error(message), {session: true});

@@ -1,3 +1,4 @@
+import { warStatusLabels } from "../src/lib/labels.ts";
 import { readFile } from "node:fs/promises";
 import { submitCatalogEdit } from "./catalog-edits.mjs";
 import { createHash } from "node:crypto";
@@ -111,6 +112,29 @@ function readProfile(form) {
   return about ? { about } : undefined;
 }
 
+// Воєнний контекст: служба у війську, загибель чи інша шкода через війну (див. src/lib/labels.ts).
+function warField(war) {
+  const statuses = { "": "— Немає —", ...warStatusLabels };
+  return `<section class="card" id="war"><h3>Воєнний контекст</h3>
+    <p class="hint">Для людей, які служать чи служили у війську, загинули або постраждали через війну. На головній сторінці буде окремий блок пам'яті й подяки. Додавай з джерелом; якщо відомості не підтверджено, познач це.</p>
+    <div class="field"><label for="war-status">Стан</label><select id="war-status" name="warStatus">${Object.entries(statuses).map(([key, label]) => `<option value="${esc(key)}"${(war?.status ?? "") === key ? " selected" : ""}>${esc(label)}</option>`).join("")}</select></div>
+    <label class="check-label"><input type="checkbox" name="warUnconfirmed" value="1"${war?.unconfirmed ? " checked" : ""}> Не підтверджено (наприклад, «скоріше за все»)</label>
+    <div class="field"><label for="war-source">Джерело (необов'язково)</label><input id="war-source" name="warSourceUrl" type="url" maxlength="1800" value="${esc(war?.sourceUrl ?? "")}" placeholder="https://…"></div>
+    <div class="field"><label for="war-note">Примітка (необов'язково, до 300 символів)</label><input id="war-note" name="warNote" maxlength="300" value="${esc(war?.note ?? "")}" placeholder="Наприклад, рік або підрозділ, якщо це публічно"></div>
+  </section>`;
+}
+function readWar(form) {
+  const status = String(form.get("warStatus") ?? "");
+  if (!status) return undefined;
+  if (!Object.hasOwn(warStatusLabels, status)) throw problem("Невідомий стан у воєнному контексті.");
+  const sourceUrl = String(form.get("warSourceUrl") ?? "").trim();
+  if (sourceUrl && !/^https?:\/\//i.test(sourceUrl)) throw problem("Джерело воєнного контексту має бути адресою http(s).");
+  const note = String(form.get("warNote") ?? "").trim();
+  if (note.length > 300) throw problem("Примітка воєнного контексту — до 300 символів.");
+  return { status, ...(form.getAll("warUnconfirmed").includes("1") ? { unconfirmed: true } : {}),
+    ...(sourceUrl ? { sourceUrl } : {}), ...(note ? { note } : {}) };
+}
+
 function typeField(selected = "unknown") {
   return `<div class="field"><label for="dev-type">Тип розробника</label>
     <select id="dev-type" name="type" required>
@@ -144,6 +168,7 @@ button.delete{background:#6c3543;padding:8px 12px;font-size:.83rem}
 .note{padding:10px 12px;border-left:3px solid #6279bd;background:#232d40;color:#c2d0e7;font-size:.84rem;line-height:1.55}
 .dev-avatar-preview{width:104px;height:104px;object-fit:cover;display:block;border-radius:12px;border:1px solid #49546b;background:#263344;margin:8px 0}
 textarea{min-height:85px;resize:vertical}details{border:1px solid #394457;border-radius:9px;padding:13px}summary{cursor:pointer;font-weight:700}
+.check-label{display:flex;align-items:center;gap:8px;margin:4px 0 14px;font-weight:400}.check-label input{width:auto;margin:0}
 @media(max-width:700px){.grid,.dev-list{grid-template-columns:1fr}main{padding:0 13px 25px}.card{padding:17px}}
 `;
 
@@ -200,7 +225,7 @@ export async function renderDeveloperEditor(id, csrfToken, notice = "") {
       <section class="card"><h3>Основні відомості</h3><div class="grid">
         <div class="field"><label for="name">Назва розробника</label><input id="name" name="name" required maxlength="300" value="${esc(dev.name)}"></div>
         <div class="field"><label for="country">Країна / позначка невизначеності</label><input id="country" name="country" required maxlength="150" value="${esc(dev.country)}"><small class="hint">Якщо країну не встановлено, вкажи «Не встановлено», а не здогад.</small></div>
-      </div>${avatarField(dev.avatar ?? null)}${typeField(dev.type ?? "unknown")}</section>${profileFields(dev.profile)}${aliasesSection(dev.aliases ?? [])}${linksSection(dev.links)}${descriptionsSectionHtml(dev, "developer")}
+      </div>${avatarField(dev.avatar ?? null)}${typeField(dev.type ?? "unknown")}</section>${warField(dev.war)}${profileFields(dev.profile)}${aliasesSection(dev.aliases ?? [])}${linksSection(dev.links)}${descriptionsSectionHtml(dev, "developer")}
       <section class="card"><h3>Збереження</h3><p class="hint">Перед записом — перевірка всього каталогу, резервна копія та журнал.</p>
       <button type="submit">Подати правку на перевірку</button></section></form>`);
 }
@@ -215,7 +240,7 @@ export async function renderNewDeveloper(csrfToken) {
       <section class="card"><h3>Основна інформація</h3><div class="grid">
         <div class="field"><label for="name">Назва розробника</label><input id="name" name="name" required maxlength="300" autofocus></div>
         <div class="field"><label for="country">Країна</label><input id="country" name="country" required maxlength="150" placeholder="Україна / Не встановлено"><small class="hint">Не підставляємо країну автоматично.</small></div>
-      </div>${avatarField()}${typeField()}</section>${profileFields()}${aliasesSection([])}${linksSection([])}${descriptionsSectionHtml(null, "developer")}
+      </div>${avatarField()}${typeField()}</section>${warField()}${profileFields()}${aliasesSection([])}${linksSection([])}${descriptionsSectionHtml(null, "developer")}
       <section class="card"><button type="submit">Подати нового розробника на перевірку</button></section>
     </form>`);
 }
@@ -286,8 +311,10 @@ export async function saveDeveloperFromForm(form) {
   const profile = readProfile(form);
   const avatar = readAvatar(form);
   const sourceDescriptions = readSourceDescriptions(form, { links }, "developer");
-  const next = { ...original, name, country, type, aliases, links, avatar, profile, sourceDescriptions, updatedAt: new Date().toISOString().slice(0, 10) };
+  const war = readWar(form);
+  const next = { ...original, name, country, type, war, aliases, links, avatar, profile, sourceDescriptions, updatedAt: new Date().toISOString().slice(0, 10) };
   if (!sourceDescriptions.length) delete next.sourceDescriptions;
+  if (!war) delete next.war;
   return submitCatalogEdit("developer", original, next);
 }
 
@@ -312,7 +339,8 @@ export async function createDeveloperFromForm(form) {
   const avatar = readAvatar(form);
   const { id, slug } = generateIdentifiers("developer", name, current.developers);
   const sourceDescriptions = readSourceDescriptions(form, { links }, "developer");
-  const developer = { id, slug, name, country, type, aliases, links, avatar, profile, createdAt: new Date().toISOString().slice(0, 10) };
+  const war = readWar(form);
+  const developer = { id, slug, name, country, type, ...(war ? { war } : {}), aliases, links, avatar, profile, createdAt: new Date().toISOString().slice(0, 10) };
   if (sourceDescriptions.length) developer.sourceDescriptions = sourceDescriptions;
   return submitCatalogEdit("developer", undefined, developer);
 }

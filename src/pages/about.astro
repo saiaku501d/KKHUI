@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { adultContentDescriptions, adultContentLabels, adultUnconfirmedDescription, adultUnconfirmedLabel } from '../lib/labels';
+import { projectContact } from '../lib/project-contact';
+---
+
+<BaseLayout
+  title="Про каталог · Каталог українських ігор"
+  description="Що таке каталог українських ігор для дорослих, звідки відомості, куди ведуть посилання й як класифікуємо вміст."
+>
+  <main class="about-page">
+    <h1>Про каталог</h1>
+    <p class="lead">
+      Незалежний довідник українських ігор для дорослих (18+) та їхніх розробників: що це за ігри, хто їх робить, чи є
+      українська локалізація, де їх шукати й що про них пишуть.
+    </p>
+
+    <h2>Звідки відомості</h2>
+    <ul>
+      <li>З відкритих джерел: сторінок ігор у крамницях (Steam, itch.io та інших), сайтів і дописів самих розробників.</li>
+      <li>Частина даних оновлюється автоматично зі Steam та itch.io; решту вносить і перевіряє редакція.</li>
+      <li>Відомості можуть бути неповними. Кожна зміна видна в історії змін на сторінці гри чи розробника.</li>
+    </ul>
+
+    <h2>Посилання</h2>
+    <ul>
+      <li>Каталог не продає, не поширює й не зберігає ігри чи їхні файли.</li>
+      <li>Посилання ведуть на офіційні ресурси розробників — крамниці, сайти, сторінки підтримки, соцмережі — і на публікації про ігри: огляди, відео, інтерв'ю, неофіційні вікі й спільноти.</li>
+      <li>Не додаємо завантажень, файлообмінників, зламаних версій, російських ресурсів і російськомовних матеріалів.</li>
+      <li>Посилання на форуми й спільноти ведуть лише на профілі та дописи самих розробників або на теми без завантажень.</li>
+      <li>За зміст сторонніх матеріалів каталог не відповідає: вони належать своїм авторам.</li>
+    </ul>
+
+    <h2>Вміст ігор</h2>
+    <p>Кожна гра позначена за тим, що вона показує, і за тим, наскільки це в центрі гри:</p>
+    <dl class="levels">
+      {Object.entries(adultContentDescriptions).map(([level, text]) => (
+        <div><dt>{adultContentLabels[level]}</dt><dd>{text}</dd></div>
+      ))}
+      <div><dt>{adultUnconfirmedLabel}</dt><dd>{adultUnconfirmedDescription}</dd></div>
+    </dl>
+
+    <h2>Застереження</h2>
+    <p>
+      Біля деяких ігор і розробників є застереження — зібрані твердження з джерелами, які допомагають скласти власну
+      думку. Як вони працюють і як рахуються бали — на сторінці <a href="/warnings/">«Як працюють застереження»</a>.
+    </p>
+
+    <h2>Зв'язок</h2>
+    <p>
+      {projectContact ? (
+        <>Помилки, доповнення й пропозиції — у <a href={projectContact.url} target="_blank" rel="noopener noreferrer">{projectContact.label}</a>. </>
+      ) : null}
+      Розробникам і правовласникам — сторінка <a href="/rights-holders/">«Правовласникам»</a>.
+    </p>
+  </main>
+</BaseLayout>
+
+<style>
+  .about-page{width:min(100% - 32px, 760px);margin:36px auto 54px}
+  h1{margin:0 0 14px;line-height:1.2}
+  h2{margin:30px 0 10px;font-size:1.28rem}
+  p,li,dd{line-height:1.6}
+  .lead{margin:0 0 22px;padding:2px 0 2px 16px;border-left:3px solid #4a6aa8;color:#dbe3f1}
+  ul{padding-left:23px}
+  li+li{margin-top:8px}
+  a{color:#aec4ff}
+  .levels{display:grid;gap:10px;margin:0}
+  .levels div{padding:10px 14px;border:1px solid #303948;border-radius:9px;background:#181c25}
+  .levels dt{font-weight:700}
+  .levels dd{margin:3px 0 0;color:#c4ccda}
+</style>

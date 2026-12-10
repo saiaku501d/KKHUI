@@ -13,6 +13,9 @@
     "releaseStatus": "announced",
     "year": null,
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "localization": {
       "uk": "available",
       "ru": "unavailable"
@@ -62,6 +65,9 @@
     "releaseStatus": "released",
     "year": 2025,
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "localization": {
       "uk": "available",
       "ru": "unavailable"
@@ -115,6 +121,9 @@
     "releaseStatus": "released",
     "year": 2022,
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "local": "/covers/poster-be-the-girl.webp"
     },
@@ -161,6 +170,9 @@
     "releaseStatus": "in_development",
     "year": null,
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "itch": "https://img.itch.zone/aW1nLzk4MDIxMDAucG5n/original/TTNUfX.png"
     },
@@ -231,6 +243,9 @@
     "releaseStatus": "released",
     "year": 2026,
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5200360/57dea7df810b6bac531f928c0c0071193596679f/library_capsule_2x.jpg?t=1794861168"
     },
@@ -345,8 +360,18 @@
     "releaseStatus": "cancelled",
     "year": null,
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
-      "itch": "https://img.itch.zone/aW1nLzc2MTQzMzgucG5n/original/dDOH2i.png"
+      "itch": "https://img.itch.zone/aW1nLzc2MTQzMzgucG5n/original/dDOH2i.png",
+      "frames": {
+        "itch": {
+          "x": 1,
+          "y": 50,
+          "zoom": 1
+        }
+      }
     },
     "localization": {
       "uk": "unavailable",
@@ -371,7 +396,7 @@
     ],
     "createdAt": "2026-11-21",
     "engine": "Unity",
-    "updatedAt": "2026-12-08",
+    "updatedAt": "2026-12-09",
     "sourceDescriptions": [
       {
         "linkId": "link-eb0291a0-2a49-4983-96ad-83f6d626cc30",
@@ -404,6 +429,9 @@
     "releaseStatus": "in_development",
     "year": null,
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "itch": "https://img.itch.zone/aW1nLzIzMjcxNTE2LmpwZw==/original/VSnweD.jpg"
     },
@@ -469,11 +497,21 @@
     "developerIds": [
       "dev-call-of-beyond-team-8b68683f5eaf2845"
     ],
-    "releaseStatus": "cancelled",
+    "releaseStatus": "in_development",
     "year": null,
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
-      "itch": "https://img.itch.zone/aW1nLzE4NjI1NTUzLmpwZw==/original/B9mJyO.jpg"
+      "itch": "https://img.itch.zone/aW1nLzE4NjI1NTUzLmpwZw==/original/B9mJyO.jpg",
+      "frames": {
+        "itch": {
+          "x": 67,
+          "y": 50,
+          "zoom": 1
+        }
+      }
     },
     "localization": {
       "uk": "unavailable",
@@ -529,7 +567,7 @@
     ],
     "createdAt": "2026-11-21",
     "engine": "Unreal Engine",
-    "updatedAt": "2026-12-07",
+    "updatedAt": "2026-12-09",
     "dates": {
       "lastActivity": {
         "date": "2025-11-05",
@@ -539,16 +577,16 @@
     },
     "sourceDescriptions": [
       {
-        "linkId": "link-a7e7ed24-0125-4437-8613-c786fb7f310c",
-        "language": "en",
-        "text": "\"Call of Beyond\" is an upcoming free third-person RPG that immerses you in a dark fantasy world where your wits and keen sense of danger will be keys to your survival.\n\nAs you embark on your journey, you will confront trials that will strip away your humanity, molding you into something altogether new.\n\nIn this immersive adventure, you play as a young acolyte of the All-Mother - a female-only religious order dedicated to uncovering the secrets of a mysterious newly-created area of the world called Ghost Frontier. Your research mission will take you to places where humans dare not tread, and where strange and terrifying creatures roam.\n\nIn \"Call of Beyond,\" you will have to use all your wits and survival skills to stay alive and thrive in this dangerous world. You will encounter a vast array of creatures, both familiar and bizarre, and navigate a landscape that is both beautiful and treacherous. As you progress, you will also have the opportunity to engage in fully animated erotic scenes, adding an extra layer of excitement to your journey.\n\n-Expansive simulated ecosystem, including bizarre flora and fauna that engage in an unending battle for survival and scarce resources.\n\n-During the day, explore the ever-sinister Ghost Frontier, scavenge for materials, craft weapons, and uncover new secrets. As night falls, find shelter, set up traps, and hide or defend yourself from the horrors that lurk in the darkness.\n\n-Unravel dark truths of the Ghost Frontier and humanity itself with the help of beings from beyond that will accompany you.\n\n-On your journey's path you will encounter a diverse cast of characters, each with their own story to tell. \n\n-As the nights go by, the lines between reality and nightmarish fantasies begin to blur. Will you be brave enough to follow the Call of Beyond?",
-        "observedOn": "2026-12-06"
-      },
-      {
         "linkId": "link-167065bc-4b64-4d78-bdc2-39f6e548603d",
         "language": "en",
         "text": "\"Call of Beyond\" is an upcoming free third-person RPG that immerses you in a dark fantasy world where your wits and keen sense of danger will be keys to your survival.",
         "observedOn": "2026-12-07"
+      },
+      {
+        "linkId": "link-a7e7ed24-0125-4437-8613-c786fb7f310c",
+        "language": "en",
+        "text": "\"Call of Beyond\" is an upcoming free third-person RPG that immerses you in a dark fantasy world where your wits and keen sense of danger will be keys to your survival.\n\nAs you embark on your journey, you will confront trials that will strip away your humanity, molding you into something altogether new.\n\nIn this immersive adventure, you play as a young acolyte of the All-Mother - a female-only religious order dedicated to uncovering the secrets of a mysterious newly-created area of the world called Ghost Frontier. Your research mission will take you to places where humans dare not tread, and where strange and terrifying creatures roam.\n\nIn \"Call of Beyond,\" you will have to use all your wits and survival skills to stay alive and thrive in this dangerous world. You will encounter a vast array of creatures, both familiar and bizarre, and navigate a landscape that is both beautiful and treacherous. As you progress, you will also have the opportunity to engage in fully animated erotic scenes, adding an extra layer of excitement to your journey.\n\n-Expansive simulated ecosystem, including bizarre flora and fauna that engage in an unending battle for survival and scarce resources.\n\n-During the day, explore the ever-sinister Ghost Frontier, scavenge for materials, craft weapons, and uncover new secrets. As night falls, find shelter, set up traps, and hide or defend yourself from the horrors that lurk in the darkness.\n\n-Unravel dark truths of the Ghost Frontier and humanity itself with the help of beings from beyond that will accompany you.\n\n-On your journey's path you will encounter a diverse cast of characters, each with their own story to tell. \n\n-As the nights go by, the lines between reality and nightmarish fantasies begin to blur. Will you be brave enough to follow the Call of Beyond?",
+        "observedOn": "2026-12-06"
       }
     ]
   },
@@ -563,6 +601,9 @@
     "releaseStatus": "cancelled",
     "year": null,
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "local": "/covers/Gates Motel.jpg"
     },
@@ -608,6 +649,9 @@
     "releaseStatus": "cancelled",
     "year": null,
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "local": "/covers/Glimpses of the Past.png"
     },
@@ -671,6 +715,9 @@
     "releaseStatus": "released",
     "year": 2020,
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "itch": "https://img.itch.zone/aW1nLzUzMDkxMTYucG5n/original/fBqg%2FD.png"
     },
@@ -718,6 +765,9 @@
     "releaseStatus": "cancelled",
     "year": null,
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "itch": "https://img.itch.zone/aW1nLzgyMTY0OTQuanBn/original/YzT%2FQ6.jpg"
     },
@@ -771,6 +821,9 @@
     "releaseStatus": "cancelled",
     "year": null,
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "itch": "https://img.itch.zone/aW1hZ2UvMTg4NDgwOS8xMzU3NzQwNi5qcGc=/original/s3SIUE.jpg"
     },
@@ -787,26 +840,36 @@
       {
         "id": "link-31000d2c-318f-49eb-ae11-d3e190d0d830",
         "platform": "itch",
+        "label": "Itch",
+        "url": "https://voytsik.itch.io/routes-into-the-tomorrow",
         "roles": [
           "distribution"
         ],
-        "label": "Itch",
-        "url": "https://voytsik.itch.io/routes-into-the-tomorrow",
         "public": true
       },
       {
         "id": "link-c175bbed-5c56-4959-a3cb-6d0ff66043fc",
         "platform": "discord",
+        "label": "Discord",
+        "url": "https://discord.gg/m8bmnEZUWh",
         "roles": [
           "community"
         ],
-        "label": "Discord",
-        "url": "https://discord.gg/m8bmnEZUWh",
+        "public": true
+      },
+      {
+        "id": "link-8517979c-3b32-41c9-be72-8913b964501f",
+        "platform": "f95zone",
+        "label": "F95Zone",
+        "url": "https://f95zone.to/threads/routes-into-the-tomorrow-v0-1-1-voytsik.158336/",
+        "roles": [
+          "other"
+        ],
         "public": true
       }
     ],
     "createdAt": "2026-11-21",
-    "updatedAt": "2026-12-07",
+    "updatedAt": "2026-12-10",
     "engine": "HTML",
     "dates": {
       "firstKnown": {
@@ -840,6 +903,9 @@
     "releaseStatus": "announced",
     "year": null,
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "local": "/covers/Tavern Of Lust.webp"
     },
@@ -884,8 +950,18 @@
     "releaseStatus": "cancelled",
     "year": null,
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
-      "local": "/covers/The Dungeons of N’ul.jpg"
+      "local": "/covers/The Dungeons of N’ul.jpg",
+      "frames": {
+        "local": {
+          "x": 50.5,
+          "y": 43.9,
+          "zoom": 1.85
+        }
+      }
     },
     "localization": {
       "uk": "unavailable",
@@ -898,7 +974,7 @@
     },
     "links": [],
     "createdAt": "2026-11-21",
-    "updatedAt": "2026-11-22",
+    "updatedAt": "2026-12-09",
     "engine": "Unreal Engine",
     "dates": {
       "lastActivity": {
@@ -919,6 +995,9 @@
     "releaseStatus": "cancelled",
     "year": null,
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "local": "/covers/The Last Barbarian.jpg"
     },
@@ -959,6 +1038,9 @@
     "releaseStatus": "cancelled",
     "year": null,
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "local": "/covers/The Silver Lining.png"
     },
@@ -994,6 +1076,9 @@
     "releaseStatus": "in_development",
     "year": null,
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3669040/d2259bd7560f390080d0b66fc881fbeeb817c7ea/library_600x900_2x.jpg?t=1785122012"
     },
@@ -1069,6 +1154,9 @@
     "releaseStatus": "released",
     "year": 2024,
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "itch": "https://img.itch.zone/aW1hZ2UvMTg4MTU2Lzg4MDAyMy5wbmc=/315x250%23c/A31gGn.png"
     },
@@ -1128,6 +1216,9 @@
     "releaseStatus": "in_development",
     "year": null,
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "local": "/covers/Yuna Reborn.png"
     },
@@ -1144,11 +1235,21 @@
       {
         "id": "link-8c165894-8707-4e30-8a89-6b41cc7c49f7",
         "platform": "discord",
+        "label": "Discord",
+        "url": "https://discord.com/invite/b9jAJAGdEu",
         "roles": [
           "community"
         ],
-        "label": "Discord",
-        "url": "https://discord.com/invite/b9jAJAGdEu",
+        "public": true
+      },
+      {
+        "id": "link-ace734a2-0125-48bc-a040-8c0e72910fdb",
+        "platform": "f95zone",
+        "label": "F95Zone",
+        "url": "https://f95zone.to/threads/yuna-reborn-v0-4-70731a-horn.84356/",
+        "roles": [
+          "other"
+        ],
         "public": true
       }
     ],
@@ -1161,7 +1262,7 @@
         "sourceUrl": "https://www.patreon.com/AlexHorner/posts/public-game-171515822"
       }
     },
-    "updatedAt": "2026-12-06",
+    "updatedAt": "2026-12-09",
     "sourceDescriptions": [
       {
         "linkId": "link-0f3d6b60-0386-44ed-9392-00f88b23cc12",
@@ -1182,6 +1283,9 @@
     "releaseStatus": "in_development",
     "year": null,
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2218930/library_600x900.jpg?t=1792156398"
     },
@@ -1266,6 +1370,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4373950/6a3b04482edbd06374f685b9f316905f5e187ba3/library_capsule_2x.jpg?t=1791477425"
     },
@@ -1328,6 +1435,9 @@
     "releaseStatus": "in_development",
     "year": null,
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3645530/ea2f47a027f908a9a04592125c384a44e16383e0/library_600x900_2x.jpg?t=1784992833"
     },
@@ -1385,6 +1495,9 @@
     "releaseStatus": "released",
     "year": null,
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2940250/library_600x900_2x.jpg?t=1719573249"
     },
@@ -1461,6 +1574,9 @@
     "releaseStatus": "cancelled",
     "year": null,
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3350440/e9c2714f25e842bdde01c309519a7b8a07f5c876/library_600x900_2x.jpg?t=1742242829"
     },
@@ -1516,6 +1632,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2084520/library_600x900_2x.jpg?t=1664312601"
     },
@@ -1572,6 +1691,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2301040/library_600x900_2x.jpg?t=1679338794"
     },
@@ -1629,6 +1751,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2380590/library_600x900_2x.jpg?t=1685012839"
     },
@@ -1691,6 +1816,9 @@
     "releaseStatus": "cancelled",
     "year": null,
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2900860/library_600x900_2x.jpg?t=1724268212"
     },
@@ -1765,6 +1893,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1187190/library_600x900_2x.jpg?t=1690282894"
     },
@@ -1821,6 +1952,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1239470/library_600x900_2x.jpg?t=1684145291"
     },
@@ -1878,6 +2012,9 @@
     "releaseStatus": "released",
     "year": 2021,
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1383620/library_600x900_2x.jpg?t=1693762536"
     },
@@ -1935,6 +2072,9 @@
     "releaseStatus": "released",
     "year": 2024,
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2812800/library_600x900_2x.jpg?t=1709055485"
     },
@@ -1992,6 +2132,9 @@
     "releaseStatus": "released",
     "year": 2025,
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3393580/56a358245b6a4a7669e19014602e5636e15720df/library_600x900_2x.jpg?t=1744113179"
     },
@@ -2047,6 +2190,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1749420/library_600x900_2x.jpg?t=1705672149"
     },
@@ -2103,6 +2249,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1597430/library_600x900_2x.jpg?t=1755566678"
     },
@@ -2159,6 +2308,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1706820/library_600x900_2x.jpg?t=1727857236"
     },
@@ -2215,6 +2367,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1854970/library_600x900_2x.jpg?t=1727857272"
     },
@@ -2271,6 +2426,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2056970/library_600x900_2x.jpg?t=1727857309"
     },
@@ -2328,6 +2486,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2151700/library_600x900_2x.jpg?t=1727857384"
     },
@@ -2384,6 +2545,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2251510/library_600x900_2x.jpg?t=1727857402"
     },
@@ -2440,6 +2604,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2587950/library_600x900_2x.jpg?t=1732868907"
     },
@@ -2496,6 +2663,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4186830/d4a9d5c27d08f58de5a4e96f58e90e9e15ff2e7a/library_capsule_2x.jpg?t=1769191602"
     },
@@ -2552,6 +2722,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4188100/e78dbc15bacdb152abf70717405c7993b1fe0282/library_capsule_2x.jpg?t=1769798015"
     },
@@ -2608,6 +2781,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4188460/58082fb03dd2d7f0db33bcb75291c944c8a05b98/library_capsule_2x.jpg?t=1768673924"
     },
@@ -2664,6 +2840,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4219490/5e65297625aa63279e587afd75ebbb352f9ee3e6/library_capsule_2x.jpg?t=1770473161"
     },
@@ -2720,6 +2899,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4220470/cb3e1bbd4f5a6a05b12094af29ecc51ac9d30241/library_capsule_2x.jpg?t=1771062167"
     },
@@ -2776,6 +2958,9 @@
     ],
     "releaseStatus": "released",
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4220540/f6ffb782a05bb69ce1f2dedf7b5d4c870fe34654/library_capsule_2x.jpg?t=1771691961"
     },
@@ -2833,6 +3018,9 @@
     "releaseStatus": "released",
     "year": 2025,
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3710450/a051b2598a21daf93a25323fed17d0a018f97c4b/library_capsule_2x.jpg?t=1771268680"
     },
@@ -2890,6 +3078,9 @@
     "releaseStatus": "released",
     "year": 2026,
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4596020/21fc67439fd638cfff11cad2971175513c9c8042/library_capsule_2x.jpg?t=1794496740"
     },
@@ -2946,6 +3137,9 @@
     "releaseStatus": "released",
     "year": 2026,
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4977520/b656601e4fd106f9563141b2812066a03b9d2102/library_capsule_2x.jpg?t=1794496778"
     },
@@ -3015,6 +3209,9 @@
       }
     },
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1602920/library_600x900_2x.jpg?t=1633012409"
     },
@@ -3118,6 +3315,9 @@
       }
     },
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "local": "/covers/Manuscript Another Way.png"
     },
@@ -3171,6 +3371,9 @@
       }
     },
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "itch": "https://img.itch.zone/aW1nLzE1NTQ1NTY5LnBuZw==/original/6122%2Bd.png"
     },
@@ -3234,8 +3437,18 @@
       }
     },
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
-      "local": "/covers/New Life with Aunt.jpg"
+      "local": "/covers/New Life with Aunt.jpg",
+      "frames": {
+        "local": {
+          "x": 60.4,
+          "y": 0,
+          "zoom": 1.15
+        }
+      }
     },
     "localization": {
       "uk": "unavailable",
@@ -3259,7 +3472,7 @@
       }
     ],
     "createdAt": "2026-11-24",
-    "updatedAt": "2026-12-07",
+    "updatedAt": "2026-12-09",
     "sourceDescriptions": [
       {
         "linkId": "link-7aa591a3-0e82-4919-993e-47f9a120747f",
@@ -3293,6 +3506,9 @@
       }
     },
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "local": "/covers/Noble Seed.png"
     },
@@ -3341,6 +3557,9 @@
       }
     },
     "genres": [],
+    "adultContent": {
+      "level": "explicit"
+    },
     "covers": {
       "local": "/covers/Breeding Hunt.png"
     },
@@ -3356,5 +3575,591 @@
     "links": [],
     "createdAt": "2026-12-08",
     "updatedAt": "2026-12-08"
+  },
+  {
+    "id": "game-charming-blood-cf137ae76cfcdd78",
+    "slug": "charming-blood",
+    "title": "Чаруюча кров",
+    "originalTitle": "Charming Blood",
+    "developerIds": [
+      "dev-meowgical-games-ff821124bfd610f5"
+    ],
+    "releaseStatus": "in_development",
+    "engine": "Ren'Py",
+    "year": 2024,
+    "genres": [],
+    "localization": {
+      "uk": "available",
+      "ru": "available"
+    },
+    "adultContent": {
+      "level": "erotic"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-bfced245-719d-43f1-b4fc-42117ae0d823",
+        "accessModel": "unknown",
+        "regions": {
+          "ru": {
+            "access": "unavailable",
+            "purchase": "unavailable"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "2055060",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-bfced245-719d-43f1-b4fc-42117ae0d823",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/2055060/Charming_Blood",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      }
+    ],
+    "createdAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2055060/33162997c2abdef72aa85e545502f57aca975b93/library_600x900_2x.jpg?t=1754738166"
+    },
+    "dates": {
+      "releaseMilestone": {
+        "date": "2024-11-27",
+        "kind": "full_release",
+        "sourceUrl": "https://store.steampowered.com/app/2055060/"
+      }
+    }
+  },
+  {
+    "id": "game-cradle-c9d5ff1d35711dea",
+    "slug": "cradle",
+    "title": "",
+    "originalTitle": "Cradle",
+    "developerIds": [
+      "dev-flying-cafe-for-semianimals-27b067cd4e093c32"
+    ],
+    "releaseStatus": "released",
+    "engine": "UNIGINE Engine",
+    "year": 2015,
+    "genres": [],
+    "localization": {
+      "uk": "available",
+      "ru": "available"
+    },
+    "adultContent": {
+      "level": "erotic",
+      "unconfirmed": true
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-c15a7141-87cd-4f52-9c46-5cc8e518ac3a",
+        "accessModel": "unknown",
+        "regions": {
+          "ru": {
+            "access": "unavailable",
+            "purchase": "unavailable"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "361550",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-c15a7141-87cd-4f52-9c46-5cc8e518ac3a",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/361550/Cradle/",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      }
+    ],
+    "createdAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/361550/library_600x900_2x.jpg?t=1748364096"
+    },
+    "dates": {
+      "releaseMilestone": {
+        "date": "2015-07-24",
+        "kind": "full_release",
+        "sourceUrl": "https://store.steampowered.com/app/361550/"
+      }
+    }
+  },
+  {
+    "id": "game-starcult-night-twisted-age-6b138103c4862235",
+    "slug": "starcult-night-twisted-age",
+    "title": "",
+    "originalTitle": "STARCULT Night Twisted Age",
+    "developerIds": [
+      "dev-not-a-cat-studios-aaad811fd1be1130"
+    ],
+    "releaseStatus": "in_development",
+    "engine": null,
+    "year": null,
+    "genres": [],
+    "localization": {
+      "uk": "not_collected",
+      "ru": "unavailable"
+    },
+    "adultContent": {
+      "level": "erotic"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-a1525857-3c53-4fa6-9f6d-8b7088191451",
+        "accessModel": "purchase",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "available"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "4517570",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-a1525857-3c53-4fa6-9f6d-8b7088191451",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/4517570/STARCULT_Night_Twisted_Age/",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      }
+    ],
+    "createdAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4517570/399f1f8ca029009ef03ecac16c774d8ed950e7a1/library_capsule_2x.jpg?t=1796808283"
+    }
+  },
+  {
+    "id": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d",
+    "slug": "space-pressure-3d-prelude",
+    "title": "Космічний Тиск 3D: Прелюдія",
+    "originalTitle": "Space Pressure 3D: Prelude",
+    "developerIds": [
+      "dev-maze-team-cbe840ad29564ba7"
+    ],
+    "releaseStatus": "released",
+    "engine": "MAZE",
+    "year": 2023,
+    "genres": [],
+    "localization": {
+      "uk": "available",
+      "ru": "available"
+    },
+    "adultContent": {
+      "level": "explicit"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-0aeb2b05-ec9d-45bc-a6fc-b99e3ebee20e",
+        "accessModel": "free",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "not_applicable"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "1864190",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-0aeb2b05-ec9d-45bc-a6fc-b99e3ebee20e",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/1864190/Space_Pressure_3D_Prelude/",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-0a6f5ec0-9566-4ebc-893a-e1a5f8d53903",
+        "platform": "itch",
+        "label": "itch.io",
+        "url": "https://tinaynox.itch.io/space-pressure-3d-prelude",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-41b7e08f-3c88-49d8-aa34-75b53f6bf521",
+        "platform": "website",
+        "label": "Веббілд",
+        "url": "https://tinaynox.com/ua/projects/space-pressure-3d/build/",
+        "roles": [
+          "distribution",
+          "official"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-03069bf9-e767-49dd-be61-ff7b1127fc6a",
+        "platform": "website",
+        "label": "Офіційний сайт",
+        "url": "https://tinaynox.com/ua/projects/space-pressure-3d/",
+        "roles": [
+          "official"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-48b248cf-410a-442e-82b5-8e6be33a77d9",
+        "platform": "other",
+        "label": "Google Disk",
+        "url": "https://drive.google.com/file/d/1VDfs4B-JHhaexvB3y2MXZpNzeMrpwbOj/view",
+        "roles": [
+          "distribution",
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-5cd38b5f-1a36-47e7-bd27-02f0ee9dc29d",
+        "platform": "other",
+        "label": "OnStove",
+        "url": "https://store.onstove.com/ko/games/3363",
+        "roles": [
+          "distribution",
+          "other"
+        ],
+        "public": true
+      }
+    ],
+    "createdAt": "2026-12-09",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-0a6f5ec0-9566-4ebc-893a-e1a5f8d53903",
+        "language": "en",
+        "text": "Space Pressure 3D - is a classic “shoot 'em up” horizontal shooting game with a large arsenal of all kinds of weapons and bonuses. Immerse yourself in the story of two brave space amazons who dare to challenge the irresponsible aristocratic system. Overcome all the obstacles that appear on your way - hordes of space scavengers, armies of General Admiral and get to the main villain - Evil Moneybag.",
+        "observedOn": "2026-12-09"
+      },
+      {
+        "linkId": "link-03069bf9-e767-49dd-be61-ff7b1127fc6a",
+        "language": "uk",
+        "text": "Space Pressure 3D: Prelude - це класичний \"shoot 'em up\"-шутер з великим арсеналом різної зброї та бонусів. Пориньте в історію двох відважних космічних амазонок, які наважилися кинути виклик безвідповідальній аристократичній системі. Подолайте всі перешкоди, які виникнуть на вашому шляху - полчища космічних сміттярів, армію Генерала Адмірала та дістаньтеся до фінального боса - Космічного Буржуя.",
+        "observedOn": "2026-12-09"
+      },
+      {
+        "linkId": "link-5cd38b5f-1a36-47e7-bd27-02f0ee9dc29d",
+        "language": "other",
+        "text": "스페이스 프레셔 3D: 서막은 다양한 종류의 무기와 보너스가 있는 고전  횡스크롤 슈팅 게임입니다.\n무책임한 귀족 체제에 도전하는 두 용감한 우주 아마존의 이야기에 빠져보세요.\n우주 스케빈저 , 제독 장군의 군대 등 도중에 나타나는 모든 장애물을 극복하고 주요 악당 인 이블 머니백에 도달하세요.",
+        "observedOn": "2026-12-09"
+      }
+    ],
+    "updatedAt": "2026-12-09",
+    "dates": {
+      "firstKnown": {
+        "date": "2020-09-19",
+        "kind": "development_started",
+        "sourceUrl": "https://tinaynox.com/ua/articles/space-pressure-3d-prelude-facts-and-materials/"
+      },
+      "releaseMilestone": {
+        "date": "2023-09-12",
+        "kind": "full_release",
+        "sourceUrl": "https://store.steampowered.com/app/1864190/"
+      }
+    },
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1864190/library_600x900_2x.jpg?t=1762512628"
+    }
+  },
+  {
+    "id": "game-the-soul-box-fb62739e0db674f8",
+    "slug": "the-soul-box",
+    "title": "",
+    "originalTitle": "The Soul Box",
+    "developerIds": [
+      "dev-ikuku-1fdfdd76d3d39c15"
+    ],
+    "releaseStatus": "released",
+    "engine": null,
+    "year": 2022,
+    "genres": [],
+    "localization": {
+      "uk": "unavailable",
+      "ru": "unavailable"
+    },
+    "adultContent": {
+      "level": "erotic"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-1e9f99ac-1804-4aa4-a6dc-6c335daa2f47",
+        "accessModel": "purchase",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "available"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "1854910",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-1e9f99ac-1804-4aa4-a6dc-6c335daa2f47",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/1854910/The_Soul_Box/",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      }
+    ],
+    "createdAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1854910/library_600x900_2x.jpg?t=1796427301"
+    },
+    "dates": {
+      "releaseMilestone": {
+        "date": "2022-05-23",
+        "kind": "full_release",
+        "sourceUrl": "https://store.steampowered.com/app/1854910/"
+      }
+    }
+  },
+  {
+    "id": "game-shadow-of-the-moonlight-c63d836e462cdf8b",
+    "slug": "shadow-of-the-moonlight",
+    "title": "",
+    "originalTitle": "Shadow of the Moonlight",
+    "developerIds": [],
+    "releaseStatus": "in_development",
+    "engine": null,
+    "year": null,
+    "genres": [],
+    "localization": {
+      "uk": "available",
+      "ru": "unavailable"
+    },
+    "adultContent": {
+      "level": "erotic",
+      "unconfirmed": true
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-fb1a5f64-20d8-4199-8c9a-b5f9d7acf8de",
+        "accessModel": "unknown",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "not_collected"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "3967330",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-fb1a5f64-20d8-4199-8c9a-b5f9d7acf8de",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/3967330/Shadow_of_the_Moonlight/",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      }
+    ],
+    "createdAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3967330/cc8206ee499264fc5c979b3023a0fa30a617b020/library_capsule_2x.jpg?t=1795456476"
+    }
+  },
+  {
+    "id": "game-conflux-prologue-3bca40aa2f64d449",
+    "slug": "conflux-prologue",
+    "title": "",
+    "originalTitle": "Conflux: Prologue",
+    "developerIds": [],
+    "releaseStatus": "released",
+    "engine": null,
+    "year": 2024,
+    "genres": [],
+    "localization": {
+      "uk": "available",
+      "ru": "unavailable"
+    },
+    "adultContent": {
+      "level": "erotic"
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-d0d570ab-deb0-4b60-846f-3406f0debf71",
+        "accessModel": "free",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "not_applicable"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "2849430",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-d0d570ab-deb0-4b60-846f-3406f0debf71",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/2849430/Conflux_Prologue/",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      }
+    ],
+    "createdAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2849430/library_600x900_2x.jpg?t=1725461474"
+    },
+    "dates": {
+      "releaseMilestone": {
+        "date": "2024-05-20",
+        "kind": "full_release",
+        "sourceUrl": "https://store.steampowered.com/app/2849430/"
+      }
+    }
+  },
+  {
+    "id": "game-conflux-09b42390568dbb98",
+    "slug": "conflux",
+    "title": "",
+    "originalTitle": "Conflux",
+    "developerIds": [],
+    "releaseStatus": "not_collected",
+    "engine": null,
+    "year": null,
+    "genres": [],
+    "localization": {
+      "uk": "available",
+      "ru": "unavailable"
+    },
+    "adultContent": {
+      "level": "erotic",
+      "unconfirmed": true
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-f83e1ae9-7af1-46d2-8d49-9f0224fa7441",
+        "accessModel": "unknown",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "not_collected"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "2179610",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-f83e1ae9-7af1-46d2-8d49-9f0224fa7441",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/2179610/Conflux/",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      }
+    ],
+    "createdAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2179610/library_600x900_2x.jpg?t=1716152285"
+    }
+  },
+  {
+    "id": "game-rose-in-the-mist-c718886029ffdcf1",
+    "slug": "rose-in-the-mist",
+    "title": "Троянда в Тумані",
+    "originalTitle": "Rose in the Mist",
+    "developerIds": [],
+    "releaseStatus": "not_collected",
+    "engine": "Ren'Py",
+    "year": null,
+    "genres": [],
+    "localization": {
+      "uk": "available",
+      "ru": "unavailable"
+    },
+    "adultContent": {
+      "level": "erotic",
+      "unconfirmed": true
+    },
+    "regionalAvailability": [
+      {
+        "linkId": "link-6e6d1017-d587-4c2e-a26e-62a60ca47918",
+        "accessModel": "unknown",
+        "regions": {
+          "ru": {
+            "access": "available",
+            "purchase": "not_collected"
+          }
+        }
+      }
+    ],
+    "steam": {
+      "appId": "3395180",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-6e6d1017-d587-4c2e-a26e-62a60ca47918",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/3395180/Rose_in_the_Mist/",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      }
+    ],
+    "createdAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "covers": {
+      "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3395180/baf5159b5f4a39d53933ed05e19e732403ef3109/library_600x900_2x.jpg?t=1791825734"
+    }
   }
 ]

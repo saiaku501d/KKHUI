@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import page from './fixtures/steam-curator-page.json' with {type: 'json'};
-import {curatorPageUrl, curatorSnapshot, curatorSnapshotSchema, fetchCuratorReviews, fetchStorePageReview, parseCuratorReviews,
+import {retrying, curatorPageUrl, curatorSnapshot, curatorSnapshotSchema, fetchCuratorReviews, fetchStorePageReview, parseCuratorReviews,
   parseReviewDate, parseStorePageReview} from '../scripts/steam-curator-core.mjs';
 
 const now = new Date('2026-12-06T12:00:00Z');
@@ -131,4 +131,34 @@ test('у знімку відгук зі сторінки гри йде післ�
   assert.equal(snapshot.entries.angel.reviewUrl, 'https://t.me/bloodgamedev/180?single');
   assert.equal(snapshot.entries.angel.sourceUrl, 'https://store.steampowered.com/app/2380590/?curator_clanid=45100494');
   assert.equal(curatorSnapshotSchema.safeParse(snapshot).success, true);
+});
+
+test('тимчасові збої Steam (502, 503, обрив) повторюються з паузами; решта відповідей — ні', async () => {
+  const waits = [];
+  const sleep = async ms => { waits.push(ms); };
+  const answers = [new Response('', {status: 502}), new Error('socket hang up'), new Response('ok', {status: 200})];
+  const seen = [];
+  const fetcher = retrying(async (url, options) => {
+    seen.push(options.signal);
+    const next = answers.shift();
+    if (next instanceof Error) throw next;
+    return next;
+  }, {delays: [5, 15, 45], sleep});
+  const first = {signal: AbortSignal.timeout(20000)};
+  assert.equal(await (await fetcher('https://store.steampowered.com/app/1/', first)).text(), 'ok');
+  assert.deepEqual(waits, [5, 15]);
+  assert.equal(seen[0], first.signal);
+  assert.notEqual(seen[1], first.signal, 'повтор — з новим тайм-аутом');
+
+  // A page that is not there is an answer, not a failure: no retry.
+  waits.length = 0;
+  const notFound = retrying(async () => new Response('', {status: 404}), {delays: [5], sleep});
+  assert.equal((await notFound('https://store.steampowered.com/app/2/')).status, 404);
+  assert.deepEqual(waits, []);
+
+  // When every try fails, the last answer or error comes back.
+  const down = retrying(async () => new Response('', {status: 503}), {delays: [1, 1], sleep});
+  assert.equal((await down('https://store.steampowered.com/app/3/')).status, 503);
+  const dropped = retrying(async () => { throw new Error('ECONNRESET'); }, {delays: [1], sleep});
+  await assert.rejects(dropped('https://store.steampowered.com/app/4/'), /ECONNRESET/);
 });

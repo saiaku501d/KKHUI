@@ -1,0 +1,138 @@
+---
+import { materialTypes, materialsOf, materialsShown, siteTone } from '../lib/game-materials';
+
+/**
+ * «Матеріали про гру»: reviews, videos and the like by other people (the developers' own ones marked). Videos as a showcase (YouTube's preview, a click opens the video
+ * there), articles as a list. One «Показати всі» opens the rest of both; it works without JavaScript.
+ */
+interface Props { gameId?: string; developerId?: string }
+const { gameId, developerId } = Astro.props;
+const { videos, articles } = materialsOf({ gameId, developerId });
+const heading = developerId ? 'Матеріали про розробника' : 'Матеріали про гру';
+const total = videos.length + articles.length;
+const hidden = Math.max(0, videos.length - materialsShown) + Math.max(0, articles.length - materialsShown);
+const flags = { uk: { country: 'ua', name: 'Українською' }, en: { country: 'gb', name: 'Англійською' } } as const;
+const toggleId = `materials-more-${developerId ?? gameId}`;
+---
+{total > 0 && (
+  <section class="game-materials" id="game-materials" aria-labelledby="game-materials-title">
+    <h2 id="game-materials-title">{heading} <span class="count">({total})</span></h2>
+    {hidden > 0 && <input class="more-toggle" id={toggleId} type="checkbox" aria-label={`Показати всі матеріали (${total})`} />}
+
+    {videos.length > 0 && (
+      <>
+        {articles.length > 0 && <h3>Відео <span class="count">({videos.length})</span></h3>}
+        <ul class="videos">
+          {videos.map((item, index) => (
+            <li class:list={[{ extra: index >= materialsShown }]}>
+              <a class="video" href={item.url} target="_blank" rel="noopener noreferrer">
+                <span class="media">
+                  <span class="masthead" style={`--tone:${siteTone(item.site)}`}>{item.site}</span>
+                  {item.thumbnail && <img src={item.thumbnail} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                    onerror="this.remove()" />}
+                  <span class="play" aria-hidden="true"></span>
+                </span>
+                <span class="body">
+                  <span class="meta">
+                    {item.official && <span class="official">Від розробника</span>}
+                    <span class="type" data-type={item.type}>{materialTypes[item.type as keyof typeof materialTypes]}</span>
+                    {item.date && <time datetime={item.date}>{item.date}</time>}
+                    {item.language !== 'other' && <img class="flag" width="16" height="12" src={`/description-flags/${flags[item.language].country}.svg`}
+                      alt={flags[item.language].name} title={flags[item.language].name} />}
+                  </span>
+                  <span class="title">{item.title}</span>
+                  <span class="by">{[item.site, item.author].filter(Boolean).join(' · ')}</span>
+                  {item.note && <span class="note">{item.note}</span>}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+
+    {articles.length > 0 && (
+      <>
+        {videos.length > 0 && <h3>Статті <span class="count">({articles.length})</span></h3>}
+        <ul class="articles">
+          {articles.map((item, index) => (
+            <li class:list={[{ extra: index >= materialsShown }]}>
+              <span class="badge" style={`--tone:${siteTone(item.site)}`} aria-hidden="true">{item.site.trim().charAt(0).toUpperCase()}</span>
+              <span class="article-body">
+                <span class="meta">
+                  {item.official && <span class="official">Від розробника</span>}
+                    <span class="type" data-type={item.type}>{materialTypes[item.type as keyof typeof materialTypes]}</span>
+                  <span class="site">{item.site}</span>
+                  {item.date && <time datetime={item.date}>{item.date}</time>}
+                  {item.language !== 'other' && <img class="flag" width="16" height="12" src={`/description-flags/${flags[item.language].country}.svg`}
+                    alt={flags[item.language].name} title={flags[item.language].name} />}
+                </span>
+                <a class="title" href={item.url} target="_blank" rel="noopener noreferrer">{item.title}</a>
+                {(item.author || item.note) && (
+                  <span class="by">{item.author && <>Автор: {item.author}</>}{item.author && item.note && ' · '}{item.note && <q>{item.note}</q>}</span>
+                )}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+
+    {hidden > 0 && (
+      <label class="more" for={toggleId}>
+        <span class="closed">Показати всі ({total}) ↓</span><span class="open">Згорнути ↑</span>
+      </label>
+    )}
+  </section>
+)}
+
+<style>
+  .game-materials{min-width:0;position:relative}
+  h2{font-size:1.2rem;margin:0 0 10px}
+  h3{font-size:.95rem;margin:14px 0 8px;color:#dfe6f2}
+  .count{color:#8f9bb0;font-weight:400}
+  ul{list-style:none;margin:0;padding:0}
+  /* The rest opens with «Показати всі»: a checkbox, so that it works without JavaScript. */
+  .more-toggle{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+  .game-materials .extra{display:none}
+  .game-materials:has(.more-toggle:checked) .videos .extra{display:block}
+  .game-materials:has(.more-toggle:checked) .articles .extra{display:flex}
+  .more{display:inline-block;margin-top:10px;font-size:.85rem;color:#aec4ff;cursor:pointer}
+  .more .open,.game-materials:has(.more-toggle:checked) .more .closed{display:none}
+  .game-materials:has(.more-toggle:checked) .more .open{display:inline}
+  .more-toggle:focus-visible ~ .more{outline:2px solid #9daff5;outline-offset:3px;border-radius:4px}
+
+  .videos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .video{display:flex;flex-direction:column;height:100%;background:#181c25;border:1px solid #2c3340;border-radius:10px;overflow:hidden;color:inherit;text-decoration:none}
+  .video:hover{border-color:#4a5670}
+  .media{position:relative;display:block;aspect-ratio:16/9;background:#232a36;overflow:hidden}
+  .media img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+  /* Without a preview (or when it does not load): the site's name in the corner, clear of the play mark. */
+  .masthead{display:flex;align-items:flex-start;height:100%;padding:10px 12px;box-sizing:border-box;background:linear-gradient(150deg,var(--tone),#141821);font-weight:800;font-size:.95rem}
+  .play{position:absolute;inset:0;margin:auto;width:46px;height:32px;border-radius:9px;background:#d23c3cdd;display:flex;align-items:center;justify-content:center}
+  .play::after{content:'';border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:3px}
+  .body{display:flex;flex-direction:column;gap:4px;padding:10px 12px 12px;min-width:0}
+  .meta{display:flex;align-items:center;flex-wrap:wrap;gap:3px 8px;font-size:.72rem;color:#9fb0c6}
+  time{font-variant-numeric:tabular-nums}
+  .type{padding:0 6px;border-radius:5px;font-weight:700;background:#2a3140;color:#c4ccda}
+  .official{padding:0 6px;border-radius:5px;font-weight:700;background:#e6ecf8;color:#18213a}
+  .type[data-type='review']{background:#1f3d5c;color:#cfe4ff}
+  .type[data-type='trailer']{background:#5c2a36;color:#ffd5dd}
+  .type[data-type='interview']{background:#3d2a5c;color:#e3d2ff}
+  .type[data-type='guide']{background:#1d4a33;color:#c9f5dc}
+  .type[data-type='letsplay']{background:#5a4512;color:#ffe29a}
+  .flag{border-radius:2px;box-shadow:0 0 0 1px #ffffff24}
+  .title{font-weight:600;font-size:.9rem;line-height:1.35;color:#eef2f8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+  .by{font-size:.78rem;color:#aab4c5;overflow-wrap:anywhere}
+  .note{font-size:.8rem;color:#b8c4d6;font-style:italic;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+  .articles li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #232a35;min-width:0}
+  .badge{flex:0 0 34px;height:34px;border-radius:8px;background:var(--tone);display:flex;align-items:center;justify-content:center;font-weight:800;color:#eef2f8}
+  .article-body{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .article-body .title{text-decoration:none}
+  .article-body .title:hover{text-decoration:underline}
+  .site{color:#c4ccda}
+  q{font-style:italic;color:#b8c4d6}
+  @media(max-width:900px){.videos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:520px){.videos{grid-template-columns:1fr}}
+</style>

@@ -4,11 +4,11 @@ export const editableFields = {
     title:"Українська назва",originalTitle:"Оригінальна назва",developerIds:"Основні розробники",
     releaseStatus:"Статус релізу",engine:"Рушій",year:"Рік виходу",
     "dates.firstKnown":"Перші відомості", "dates.lastActivity":"Остання активність", "dates.releaseMilestone":"Релізний рубіж",
-    genres:"Жанри",covers:"Обкладинка","localization.uk":"Українська локалізація",
+    genres:"Жанри",adultContent:"Вміст",covers:"Обкладинка","localization.uk":"Українська локалізація",
     "localization.ru":"Російська локалізація",links:"Посилання",regionalAvailability:"Регіональна доступність",
     sourceDescriptions:"Описи з джерел",steam:"Steam",
   },
-  developer: {name:"Назва",country:"Країна",type:"Тип",aliases:"Псевдоніми",links:"Посилання",avatar:"Аватар",profile:"Профіль",
+  developer: {name:"Назва",country:"Країна",type:"Тип",war:"Воєнний контекст",aliases:"Псевдоніми",links:"Посилання",avatar:"Аватар",profile:"Профіль",
     sourceDescriptions:"Описи з джерел"},
   description: {text:"Опис каталогу"},
   steamDescription: {entry:"Короткий опис Steam"},
@@ -20,6 +20,8 @@ export const historyFieldLabels = {
   catalogDescription: "Опис каталогу", steamDescription: "Короткий опис Steam",
   // Before covers had three sources, a game had a single «cover».
   cover: "Обкладинка",
+  // Early edits changed both localizations as one field.
+  localization: "Локалізація",
 };
 
 /** Description edits belong to their game; their single field gets a name of its own in the history. */
