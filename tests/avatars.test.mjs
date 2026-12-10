@@ -68,7 +68,7 @@ test('R2: аватари викладаються разом з обкладин
   assert.deepEqual(result.uploaded, ['avatars/a-1.png']);
 });
 
-test('сайт: локальний аватар — з бакета; без бакета на Pages — літера; при помилці завантаження — теж літера', () => {
+test('сайт: локальний аватар — з бакета; без бакета на Cloudflare — літера; при помилці завантаження — теж літера', () => {
   const base = 'https://images.example.com';
   assert.equal(siteAvatarUrl('/avatars/milk poison-1.png', base, true), 'https://images.example.com/avatars/milk%20poison-1.png');
   assert.equal(siteAvatarUrl('/avatars/a.png', '', true), '/avatars/a.png');

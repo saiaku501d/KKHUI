@@ -1,0 +1,20 @@
+// Cloudflare Workers: the site's settings for deployment (README, «Публікація»).
+// The Worker's name must be the same as the project's name in the Cloudflare dashboard.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "khtyva-ihroteka",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    // The built site (npm run build). Pages are served directly; only /images/… runs the Worker.
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/images/*"]
+  },
+  // The bucket with the catalog's own images (npm run covers:upload). bucket_name is the bucket's name, as in R2_BUCKET.
+  "r2_buckets": [{ "binding": "IMAGES", "bucket_name": "kkhui-images" }],
+  "workers_dev": true,
+  "preview_urls": true
+}
