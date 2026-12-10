@@ -100,11 +100,11 @@
 Сайт збирає Cloudflare Pages з гілки `main` при кожному злитті. Створення проєкту (один раз):
 
 1. Панель Cloudflare → Workers & Pages → Create → вкладка **Pages** → **Connect to Git** (не Workers). Дозволь Cloudflare доступ до GitHub — лише до репозиторію `KKHUI` — і обери його.
-2. **Project name** — нейтральна назва: з неї буде адреса `https://<назва>.pages.dev`, і змінити її потім не можна (лише створивши новий проєкт).
+2. **Project name** — `khtyva-ihroteka` (див. `docs/decisions.md`): з неї буде адреса `https://khtyva-ihroteka.pages.dev`, і змінити її потім не можна (лише створивши новий проєкт). Якщо Cloudflare показує під полем адресу з випадковим хвостом, назву зайнято — краще обрати іншу.
 3. **Production branch** — `main`.
 4. **Build settings:** Framework preset — Astro; Build command — `npm run build` (перед збіркою перевіряє дані); Build output directory — `dist`; Root directory — порожньо. Версію Node Cloudflare бере з `.node-version`.
 5. **Environment variables** (тут же, до першої збірки):
-   - `SITE_URL` = `https://<назва>.pages.dev` — канонічні адреси, `robots.txt`, `sitemap.xml`;
+   - `SITE_URL` = `https://khtyva-ihroteka.pages.dev` (точно та адреса, яку показав Cloudflare) — канонічні адреси, `robots.txt`, `sitemap.xml`;
    - `PUBLIC_COVERS_BASE` = `/images` — власні зображення каталогу з R2 (або `COVERS_WITHOUT_R2=1`, якщо R2 ще немає).
 6. **Save and Deploy.** Перша збірка займає кілька хвилин; зображення з R2 ще не працюватимуть — бракує прив'язки.
 7. Проєкт → Settings → **Bindings** → Add → R2 bucket: змінна `IMAGES`, бакет — твій. Потім Deployments → остання збірка → **Retry deployment** (прив'язка діє з нової збірки). Функцію `functions/images/` Pages знаходить сам.
