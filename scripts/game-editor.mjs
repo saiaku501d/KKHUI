@@ -8,6 +8,8 @@ import { steamAppIdFromLinks } from "./steam-cover-lib.mjs";
 import { coverEditorFields, coverEditorStyles, readCoversFromForm } from "./cover-editor.mjs";
 import { linkEditorStyles, linkRowHtml, platformsAttribute, readLinkRows } from "./link-editor.mjs";
 import { descriptionsSectionHtml, readSourceDescriptions } from "./source-descriptions.mjs";
+import { developerCandidates, matchDeveloper, newDeveloperHref } from "./developer-detection.mjs";
+import { ratingEditorStyles, ratingsSectionHtml, readRatingRows } from "./rating-editor.mjs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -15,6 +17,7 @@ const gamesPath = join(root, "src", "data", "games.json");
 const descriptionsPath = join(root, "src", "data", "game-descriptions.json");
 const developersPath = join(root, "src", "data", "developers.json");
 const steamSnapshotPath = join(root, "data", "external", "steam.json");
+const itchSnapshotPath = join(root, "data", "external", "itch-descriptions.json");
 const descriptionLimit = 8000;
 
 const releaseLabels = {
@@ -124,19 +127,58 @@ function developerChoices(developers, selectedIds = []) {
   </details>`;
 }
 
-async function steamNameFor(game) {
-  if (game.steam?.appId == null) return null;
-  let snapshot;
+async function readSnapshot(path) {
   try {
-    snapshot = JSON.parse(await readFile(steamSnapshotPath, "utf8"));
+    return JSON.parse(await readFile(path, "utf8"));
   } catch (error) {
     if (error.code === "ENOENT") return null;
     throw error;
   }
-  const entry = snapshot.entries?.[game.id];
-  if (String(entry?.appId ?? "") !== String(game.steam.appId)) return null;
-  const name = entry?.data?.name;
+}
+
+/** The game's entry in the Steam snapshot, only while it is for the game's current AppID. */
+async function steamEntryFor(game) {
+  if (game.steam?.appId == null) return null;
+  const entry = (await readSnapshot(steamSnapshotPath))?.entries?.[game.id];
+  return String(entry?.appId ?? "") === String(game.steam.appId) ? entry : null;
+}
+
+async function steamNameFor(game) {
+  const name = (await steamEntryFor(game))?.data?.name;
   return typeof name === "string" && name.trim() ? name.trim() : null;
+}
+
+const sourceRoleLabels = {
+  developer: "Steam: розробник", publisher: "Steam: видавець", author: "itch.io: автор", account: "itch.io: сторінка гри",
+};
+
+/**
+ * Developers named by the game's Steam page and itch.io pages, each with what to do: nothing when it is already
+ * the game's developer, «Пов'язати» when the catalog has it, «Створити» otherwise.
+ */
+async function detectedDevelopersHtml(game, developers) {
+  const candidates = developerCandidates(game, {
+    steamEntry: await steamEntryFor(game),
+    itchEntries: (await readSnapshot(itchSnapshotPath))?.entries?.[game.id],
+  });
+  if (!candidates.length) return "";
+  const selected = new Set(game.developerIds ?? []);
+  const byLabels = {link: "за сторінкою itch.io", name: "за назвою", alias: "за альтернативною назвою"};
+  const rows = candidates.map(candidate => {
+    const match = matchDeveloper(candidate, developers);
+    const roles = [...new Set(candidate.sources.map(source => sourceRoleLabels[source.role]))].join(" · ");
+    const name = `${esc(candidate.name)}${candidate.nameKnown ? "" : ' <small class="muted">(адреса сторінки)</small>'}`;
+    const action = !match
+      ? `<a class="button secondary" href="${esc(newDeveloperHref(candidate, game.id))}">Створити розробника</a>`
+      : selected.has(match.developer.id)
+        ? `<span class="muted">Пов'язано: <a href="/developer-editor?id=${encodeURIComponent(match.developer.id)}">${esc(match.developer.name)}</a></span>`
+        : `<button type="button" class="secondary" data-link-developer="${esc(match.developer.id)}">Пов'язати з «${esc(match.developer.name)}»</button>
+           <small class="muted">знайдено ${byLabels[match.by]}</small>`;
+    return `<li class="detected-developer"><div><strong>${name}</strong><br><small class="muted">${esc(roles)}</small></div><div class="detected-action">${action}</div></li>`;
+  }).join("");
+  return `<div class="detected-developers"><h4>Розробники зі Steam / itch.io</h4>
+    <p class="hint">З останньої синхронізації (<code>npm run sync:steam</code>, <code>npm run sync:itch-descriptions</code>) і з адрес сторінок itch.io. Видавець — не завжди розробник: познач лише тих, хто робив гру. Новий розробник проходить чергу; після прийняття повернись сюди й натисни «Пов'язати».</p>
+    <ul>${rows}</ul></div>`;
 }
 
 function displayTitle(game) {
@@ -176,7 +218,7 @@ function regionRow(entry, i, links) {
   </div>`;
 }
 
-const styles = `${linkEditorStyles}${coverEditorStyles}
+const styles = `${linkEditorStyles}${coverEditorStyles}${ratingEditorStyles}
 :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark;background:#0e1119;color:#eff2f8}
 *{box-sizing:border-box}body{margin:0}a{color:#aabcf8;text-decoration:none}a:hover{text-decoration:underline}
 header{background:#151a24;border-bottom:1px solid #303948;padding:22px max(20px,calc((100vw - 1100px)/2))}
@@ -211,6 +253,12 @@ button.delete{background:#6c3543;padding:8px 12px;font-size:.83rem}
 .add-row{background:#314762;margin:8px 0 3px}
 .note{padding:10px 12px;border-left:3px solid #6279bd;background:#232d40;color:#c2d0e7;font-size:.84rem;line-height:1.55}
 .nojs{color:#f1d593}
+.detected-developers{border:1px solid #394457;border-radius:9px;padding:12px 14px;margin:0 0 12px;background:#161c28}
+.detected-developers h4{margin:0 0 6px;font-size:.92rem}.detected-developers .hint{margin:0 0 8px}
+.detected-developers ul{list-style:none;margin:0;padding:0}
+.detected-developer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #2a3343}
+.detected-action{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;text-align:right}
+.detected-action button,.detected-action .button{padding:8px 12px;font-size:.84rem}.secondary{background:#384253}
 
 @media(max-width:700px){.grid,.game-list,.role-list{grid-template-columns:1fr}main{padding:0 13px 25px}.card{padding:17px}}
 `;
@@ -279,6 +327,7 @@ export async function renderGameEditor(id, csrfToken, notice = "") {
     ${renderGameDateFields(game.dates)}
     <section class="card"><h3>Основні розробники гри</h3>
       <p class="note">Відмічай лише тих, хто безпосередньо зазначений розробником гри. Членство людини у студії та її індивідуальний внесок ведемо окремо через «Учасники та команди».</p>
+      ${await detectedDevelopersHtml(game, developers)}
       ${developerChoices(developers, game.developerIds) || '<p class="muted">Розробників ще немає в каталозі. Створи їх у редакторі розробників.</p>'}
       <p class="muted"><a href="/developer-editor/new">+ Створити нового розробника</a> · <a href="/participation">Учасники та команди</a></p>
     </section>
@@ -298,6 +347,7 @@ export async function renderGameEditor(id, csrfToken, notice = "") {
       <template id="region-template">${regionRow({ linkId: "", accessModel: "unknown", regions: { ru: { access: "not_collected", purchase: "not_collected" }}}, "__INDEX__", game.links)}</template>
       <noscript><p class="nojs">Для додавання і видалення рядків потрібно увімкнути JavaScript у браузері.</p></noscript>
     </section>
+    ${ratingsSectionHtml(game.ratings ?? [])}
     <section class="card"><h3>Збереження</h3>
       <p class="muted">Після перевірки форма створить правку з попередніми й новими значеннями.</p>
       <button type="submit">Подати правку на перевірку</button>
@@ -440,8 +490,10 @@ export async function saveGameFromForm(form) {
     regionalAvailability,
     steam,
     sourceDescriptions: readSourceDescriptions(form, { ...original, steam, links, developerIds }, "game", developers),
+    ratings: readRatingRows(form),
   };
   if (!nextGame.sourceDescriptions.length) delete nextGame.sourceDescriptions;
+  if (!nextGame.ratings.length) delete nextGame.ratings;
 
   const gameOutcome = await submitCatalogEdit("game", original, nextGame);
   if (description.text === description.current) return gameOutcome;

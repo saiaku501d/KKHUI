@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Сторінку не знайдено · Каталог українських ігор" description="Такої сторінки в каталозі немає." noindex>
+  <main class="not-found">
+    <p class="code">404</p>
+    <h1>Сторінку не знайдено</h1>
+    <p>Можливо, адреса змінилася або сторінку прибрали. Спробуйте знайти гру за назвою:</p>
+    <form class="search" action="/games/" method="get" role="search">
+      <label class="visually-hidden" for="not-found-search">Пошук гри</label>
+      <input id="not-found-search" name="q" type="search" autocomplete="off" placeholder="Назва гри українською або в оригіналі…" />
+      <button type="submit">Знайти</button>
+    </form>
+    <p class="links"><a href="/">Головна</a> · <a href="/games/">Ігри</a> · <a href="/developers/">Розробники</a></p>
+  </main>
+</BaseLayout>
+
+<style>
+  .not-found{width:min(100% - 32px, 620px);margin:64px auto;text-align:center}
+  .code{margin:0;font-size:3rem;font-weight:800;color:#5266a8;line-height:1}
+  h1{margin:8px 0 12px}
+  p{color:#aab4c5;line-height:1.6}
+  .search{display:flex;gap:8px;margin:18px 0}
+  .search input{flex:1;min-width:0;height:44px;box-sizing:border-box;background:#141a23;color:#eff3fa;border:1px solid #46536a;border-radius:8px;padding:0 14px;font:inherit}
+  .search button{height:44px;padding:0 18px;border:0;border-radius:8px;background:#5266a8;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+  .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .links a{color:#aec4ff}
+</style>

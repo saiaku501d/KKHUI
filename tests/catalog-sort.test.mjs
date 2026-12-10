@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {compareCatalogCards, getCatalogSort} from '../src/lib/catalog-sort.ts';
+import {compareCatalogCards, getCatalogSort, ratingRank} from '../src/lib/catalog-sort.ts';
 
 test('за замовчуванням спершу ігри без негативних балів, далі за балансом і роком', () => {
   const card = (name, balance, year, negative = Math.max(0,-balance)) => ({name,balance,year,updated:'',negative});
@@ -24,4 +24,15 @@ test('за замовчуванням спершу ігри без негати�
   ]);
   assert.deepEqual(sorted('unsupported'),sorted(null));
   assert.deepEqual(sorted('year').slice(0,3),['нуль','плюс два із застереженням','мінус п’ять']);
+});
+
+test('за оцінкою: спершу з оцінкою (надійніша вища — вище), далі з малою кількістю оцінок, потім решта за назвою', () => {
+  const card = (name, percent, ratingCount, rated = true) => ({name,balance:0,year:0,updated:'',negative:0,
+    ratingRank: rated ? ratingRank(percent, ratingCount) : -1, ratingCount});
+  const cards = [card('без оцінок б',0,0,false), card('мало',100,3,false), card('сімдесят',70,500), card('сто з шести',100,6),
+    card('без оцінок а',0,0,false), card('дев’яносто сім зі ста п’ятдесяти семи',97,157), card('мало більше',90,4,false)];
+  assert.deepEqual([...cards].sort((a,b) => compareCatalogCards(a,b,getCatalogSort('rating'))).map(x=>x.name),
+    ['дев’яносто сім зі ста п’ятдесяти семи','сімдесят','сто з шести','мало більше','мало','без оцінок а','без оцінок б']);
+  assert.equal(ratingRank(50, 0), -1);
+  assert.ok(ratingRank(100, 1000) > ratingRank(100, 10));
 });

@@ -19,7 +19,7 @@ const context = { developers: new Map(developers.map(item => [item.id, item.name
 const detail = originDetail(entry.sourceUrl);
 const heading = entry.action === 'created' ? 'Додано до каталогу' : 'Правка запису';
 ---
-<BaseLayout title={`${heading}: ${subjectName}`}>
+<BaseLayout title={`${heading}: ${subjectName}`} noindex>
   <main class="edit-page">
     {subjectPath && <a class="back" href={`${subjectPath}#edit-history`}>← Історія змін: {subjectName}</a>}
     <h1>{heading}</h1>

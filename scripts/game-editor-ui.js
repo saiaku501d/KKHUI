@@ -112,7 +112,49 @@
     empty.hidden = shown > 0;
   });
   picker.addEventListener("change", refreshSummary);
+  // «Пов'язати» біля розробника зі Steam / itch.io відмічає його у списку.
+  for (const button of document.querySelectorAll("[data-link-developer]")) {
+    button.addEventListener("click", () => {
+      const input = options.map(option => option.querySelector("input")).find(item => item.value === button.dataset.linkDeveloper);
+      if (!input) return;
+      input.checked = true;
+      refreshSummary();
+      button.replaceWith(Object.assign(document.createElement("span"), {className: "muted", textContent: "Відмічено — збережи правку"}));
+    });
+  }
   // Enter у полі пошуку не повинен надсилати всю форму.
   search.addEventListener("keydown", event => { if (event.key === "Enter") event.preventDefault(); });
   refreshSummary();
+})();
+
+// Оцінки з інших джерел: додавання й видалення рядків, поля за шкалою, підпис з платформи.
+(() => {
+  const list = document.getElementById("ratings-list");
+  const template = document.getElementById("rating-template");
+  if (!list || !template) return;
+  let next = Math.max(0, ...[...list.querySelectorAll('[name$=".label"]')].map(input => Number(/\[(\d+)\]/.exec(input.name)?.[1] ?? -1) + 1));
+  const scaleKind = value => value === "votes" || value === "percent" ? value : "range";
+  document.getElementById("add-rating")?.addEventListener("click", () => {
+    const wrapper = document.createElement("div");
+    wrapper.innerHTML = template.innerHTML.replaceAll("__INDEX__", String(next++));
+    list.append(wrapper.firstElementChild);
+  });
+  list.addEventListener("click", event => {
+    const button = event.target.closest("[data-remove-rating]");
+    if (button) button.closest("[data-rating-row]")?.remove();
+  });
+  list.addEventListener("change", event => {
+    const row = event.target.closest("[data-rating-row]");
+    if (!row) return;
+    if (event.target.matches("[data-rating-scale]")) row.dataset.scale = scaleKind(event.target.value);
+    if (event.target.matches("[data-rating-platform]")) {
+      const label = row.querySelector("[data-rating-label]");
+      const previous = label.dataset.fromPlatform;
+      // Підпис змінюється з платформою, доки його не правили вручну.
+      if (!label.value || label.value === previous) {
+        label.value = event.target.value ? event.target.selectedOptions[0].textContent : "";
+        label.dataset.fromPlatform = label.value;
+      }
+    }
+  });
 })();

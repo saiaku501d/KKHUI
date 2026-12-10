@@ -4,7 +4,7 @@
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4546480/17f522d0c434130ddab193b3d70fac4f8daee8f5/library_capsule_2x.jpg?t=1779820561"
     },
     "id": "game-001",
-    "slug": "test-game-1",
+    "slug": "along-the-lonely-shadows",
     "title": "Вздовж самотніх тіней",
     "originalTitle": "Along the Lonely Shadows",
     "developerIds": [
@@ -56,7 +56,7 @@
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3333940/079ac3dcafcf5be4c52d532d3ca6220a05d6b646/library_600x900_2x.jpg?t=1740172451"
     },
     "id": "game-002",
-    "slug": "test-game-2",
+    "slug": "virtual-girlfriend-lia",
     "title": "",
     "originalTitle": "Virtual Girlfriend Lia",
     "developerIds": [
@@ -148,7 +148,7 @@
         "public": true
       }
     ],
-    "updatedAt": "2026-12-07",
+    "updatedAt": "2026-12-10",
     "sourceDescriptions": [
       {
         "linkId": "link-19006b36-daf3-4edd-af26-43b745b0bf06",
@@ -156,7 +156,15 @@
         "text": "You have been living a quiet and boring life, but one day everything changed. And this change is called the Spirit of Change. The creature that changed the destinies of many people has come to you. Will you use this opportunity to become a better person (perfect girl) or not? Everything depends only on you and only you.",
         "observedOn": "2026-12-07"
       }
-    ]
+    ],
+    "engine": null,
+    "dates": {
+      "releaseMilestone": {
+        "date": "2022-10-01",
+        "kind": "full_release",
+        "sourceUrl": "https://voytsik.itch.io/be-the-girl/devlog/434473/be-the-girl-10-release-and-other-plans"
+      }
+    }
   },
   {
     "id": "game-bd99ae9d-a3ed-4b9e-8914-e5950d84d4cd",
@@ -2183,7 +2191,7 @@
   {
     "id": "game-sand-story-1f4eb384413c81dc",
     "slug": "sand-story",
-    "title": "",
+    "title": "Пляжна історія",
     "originalTitle": "Sand Story",
     "developerIds": [
       "dev-meowgical-games-ff821124bfd610f5"
@@ -2229,7 +2237,7 @@
       }
     ],
     "createdAt": "2026-11-21",
-    "updatedAt": "2026-12-05",
+    "updatedAt": "2026-12-10",
     "dates": {
       "releaseMilestone": {
         "date": "2021-10-27",
@@ -2237,7 +2245,8 @@
         "sourceUrl": "https://store.steampowered.com/app/1749420/"
       }
     },
-    "year": 2021
+    "year": 2021,
+    "engine": null
   },
   {
     "id": "game-office-love-affair-c8a163e28d8ae2ca",
@@ -3621,10 +3630,20 @@
           "distribution"
         ],
         "public": true
+      },
+      {
+        "id": "link-d2457943-82e7-4b30-8a51-6019d05d6a6f",
+        "platform": "twitter",
+        "label": "Twitter",
+        "url": "https://x.com/CharmingBlood",
+        "roles": [
+          "other"
+        ],
+        "public": true
       }
     ],
     "createdAt": "2026-12-09",
-    "updatedAt": "2026-12-09",
+    "updatedAt": "2026-12-10",
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2055060/33162997c2abdef72aa85e545502f57aca975b93/library_600x900_2x.jpg?t=1754738166"
     },
@@ -3953,7 +3972,9 @@
     "slug": "shadow-of-the-moonlight",
     "title": "",
     "originalTitle": "Shadow of the Moonlight",
-    "developerIds": [],
+    "developerIds": [
+      "dev-tinelis-3b5829f66902964b"
+    ],
     "releaseStatus": "in_development",
     "engine": null,
     "year": null,
@@ -3992,10 +4013,20 @@
           "distribution"
         ],
         "public": true
+      },
+      {
+        "id": "link-1705609d-c9f9-4420-8de6-de527fe52984",
+        "platform": "itch",
+        "label": "itch.io",
+        "url": "https://tinelis.itch.io/shadow-of-the-moonlight",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
       }
     ],
     "createdAt": "2026-12-09",
-    "updatedAt": "2026-12-09",
+    "updatedAt": "2026-12-10",
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3967330/cc8206ee499264fc5c979b3023a0fa30a617b020/library_capsule_2x.jpg?t=1795456476"
     }
@@ -4005,7 +4036,9 @@
     "slug": "conflux-prologue",
     "title": "",
     "originalTitle": "Conflux: Prologue",
-    "developerIds": [],
+    "developerIds": [
+      "dev-berry-games-3d5b4834c500a53f"
+    ],
     "releaseStatus": "released",
     "engine": null,
     "year": 2024,
@@ -4043,10 +4076,20 @@
           "distribution"
         ],
         "public": true
+      },
+      {
+        "id": "link-0b89fb5f-ef13-4dba-8dcb-33853d1937b7",
+        "platform": "twitter",
+        "label": "Twitter",
+        "url": "https://x.com/Conflux_CCG",
+        "roles": [
+          "other"
+        ],
+        "public": true
       }
     ],
     "createdAt": "2026-12-09",
-    "updatedAt": "2026-12-09",
+    "updatedAt": "2026-12-10",
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2849430/library_600x900_2x.jpg?t=1725461474"
     },

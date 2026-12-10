@@ -1,0 +1,27 @@
+{
+  "sha256": "77a73f64e59be9b4b8558fb18568d043634836bdb5e0e87986c6b9435b8cbd04",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-yokais-wish-aa58e89fd4b20a52",
+    "appId": "2151700",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "Yokai's Wish",
+      "developers": [
+        "Milk Poison"
+      ],
+      "publishers": [
+        "Milk Poison"
+      ],
+      "supportedLanguagesRaw": "English, French, German, Simplified Chinese, Russian, Ukrainian, Japanese, Korean",
+      "isFree": false,
+      "releaseDate": "Dec 8, 2022",
+      "comingSoon": false,
+      "isEarlyAccess": false
+    }
+  }
+}

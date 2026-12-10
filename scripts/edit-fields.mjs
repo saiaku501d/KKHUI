@@ -6,7 +6,7 @@ export const editableFields = {
     "dates.firstKnown":"Перші відомості", "dates.lastActivity":"Остання активність", "dates.releaseMilestone":"Релізний рубіж",
     genres:"Жанри",adultContent:"Вміст",covers:"Обкладинка","localization.uk":"Українська локалізація",
     "localization.ru":"Російська локалізація",links:"Посилання",regionalAvailability:"Регіональна доступність",
-    sourceDescriptions:"Описи з джерел",steam:"Steam",
+    sourceDescriptions:"Описи з джерел",steam:"Steam",ratings:"Оцінки з інших джерел",
   },
   developer: {name:"Назва",country:"Країна",type:"Тип",war:"Воєнний контекст",aliases:"Псевдоніми",links:"Посилання",avatar:"Аватар",profile:"Профіль",
     sourceDescriptions:"Описи з джерел"},

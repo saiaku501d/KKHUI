@@ -56,6 +56,9 @@ const platforms: Record<string, Platform> = {
   f95zone: { name: 'F95Zone', group: 'other', color: '#d9534f', hosts: ['f95zone.to'] },
   redbubble: { name: 'Redbubble', group: 'other', icon: 'redbubble', color: '#ff4b4b', hosts: ['redbubble.com'] },
   imdb: { name: 'IMDb', group: 'other', icon: 'imdb', color: '#f5c518', hosts: ['imdb.com'] },
+  // Reference sites: mostly for unofficial resources (a fan wiki, an article about a game or a studio).
+  wikipedia: { name: 'Вікіпедія', group: 'other', icon: 'wikipedia', color: '#c8ccd1', hosts: ['wikipedia.org'] },
+  fandom: { name: 'Fandom', group: 'other', icon: 'fandom', color: '#fa005a', hosts: ['fandom.com', 'wikia.com'] },
   other: { name: 'Інший ресурс', group: 'other' },
 };
 

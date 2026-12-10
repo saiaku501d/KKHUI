@@ -13,7 +13,7 @@ import {
   renderGameEditor, saveGameFromForm, renderNewGame, createGameFromForm,
 } from "./game-editor.mjs";
 import {
-  renderDeveloperEditor, renderNewDeveloper, saveDeveloperFromForm, createDeveloperFromForm,
+  renderDeveloperEditor, renderNewDeveloper, newDeveloperPrefill, saveDeveloperFromForm, createDeveloperFromForm,
 } from "./developer-editor.mjs";
 import { renderParticipationEditor, saveParticipationFromForm } from "./participation-editor.mjs";
 import { fetchNewsDraft, renderNewsEditor, saveNews } from "./news-editor.mjs";
@@ -610,7 +610,7 @@ const server = createServer(async (req, res) => {
       const javascript = await readFile(developerEditorUiScript, "utf8");
       respond(res, 200, javascript, "application/javascript; charset=utf-8");
     } else if (req.method === "GET" && url.pathname === "/developer-editor/new") {
-      const html = await serialize(() => renderNewDeveloper(csrfToken));
+      const html = await serialize(() => renderNewDeveloper(csrfToken, newDeveloperPrefill(url.searchParams)));
       respond(res, 200, html);
     } else if (req.method === "POST" && url.pathname === "/developer-editor/create") {
       if (!isAllowedFormRequest(req)) {

@@ -1,0 +1,28 @@
+{
+  "sha256": "8330d69ad20de89295a7110482df863156595e3193aafdcc6b3d436b81e05503",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-the-soul-box-fb62739e0db674f8",
+    "appId": "1854910",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "The Soul Box",
+      "developers": [
+        "Ikuku"
+      ],
+      "publishers": [
+        "Ikuku",
+        "VISUAL FLOSS"
+      ],
+      "supportedLanguagesRaw": "English",
+      "isFree": false,
+      "releaseDate": "May 23, 2022",
+      "comingSoon": false,
+      "isEarlyAccess": false
+    }
+  }
+}

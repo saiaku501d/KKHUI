@@ -6,12 +6,18 @@ import { ageGateDays, ageGateKey } from "../lib/age-gate";
 interface Props {
     title: string;
     description?: string;
+    /** Pages search engines should not list (an edit's page, 404). */
+    noindex?: boolean;
 }
 
 const {
     title,
-    description = "Каталог українських ігор та їхніх розробників.",
+    description = "Каталог українських ігор для дорослих та їхніх розробників.",
+    noindex = false,
 } = Astro.props;
+// With the site's address (SITE_URL), each page names its canonical address; Open Graph has no image on purpose:
+// covers may be explicit.
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : null;
 
 const currentPath = Astro.url.pathname;
 const current = (prefix: string) => (currentPath.startsWith(prefix) ? "page" : undefined);
@@ -25,6 +31,14 @@ const current = (prefix: string) => (currentPath.startsWith(prefix) ? "page" : u
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="description" content={description} />
         <title>{title}</title>
+        {canonical && <link rel="canonical" href={canonical} />}
+        {noindex && <meta name="robots" content="noindex" />}
+        <meta property="og:site_name" content="Каталог українських ігор" />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="uk_UA" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        {canonical && <meta property="og:url" content={canonical} />}
         <!-- Adult content: for search engines' safe search and for parental filters. -->
         <meta name="rating" content="adult" />
         <meta name="rating" content="RTA-5042-1996-1400-1577-RTA" />
@@ -85,6 +99,34 @@ const current = (prefix: string) => (currentPath.startsWith(prefix) ? "page" : u
 <style>
     :global(:root) {
         --header-height: 50px;
+    }
+
+    /* Scrollbars in the site's colours: thin and dark, so that a panel's own scroll does not look foreign. */
+    :global(*) {
+        scrollbar-width: thin;
+        scrollbar-color: #3a4456 transparent;
+    }
+
+    :global(::-webkit-scrollbar) {
+        width: 10px;
+        height: 10px;
+    }
+
+    :global(::-webkit-scrollbar-track) {
+        background: transparent;
+    }
+
+    :global(::-webkit-scrollbar-thumb) {
+        background: #3a4456;
+        border: 2px solid transparent;
+        border-radius: 8px;
+        background-clip: padding-box;
+    }
+
+    :global(::-webkit-scrollbar-thumb:hover) {
+        background: #4d5a71;
+        border: 2px solid transparent;
+        background-clip: padding-box;
     }
 
     :global(html) {

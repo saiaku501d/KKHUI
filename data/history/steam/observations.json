@@ -4121,6 +4121,591 @@
       "sourceUrl": "https://store.steampowered.com/app/2151700/",
       "change": "unchanged",
       "previousHash": "afe087b56256f7e27f937288d1adf3eeb3345f7e2c9c1567f0aa308b9fb3570a"
+    },
+    {
+      "gameId": "game-001",
+      "appId": "4546480",
+      "checkedAt": "2026-12-10T11:49:22.521Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "a3b2f232e8da0213c0e45d7ae15de3787a5c341b0988bc04f47ddfb76172ee33",
+      "sourceUrl": "https://store.steampowered.com/app/4546480/",
+      "change": "changed",
+      "previousHash": "bf00995e601050b871087e764a49ba9d1eb5271d9079d0cb360a156d74fd3ab7"
+    },
+    {
+      "gameId": "game-002",
+      "appId": "3333940",
+      "checkedAt": "2026-12-10T11:49:23.947Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "31ffa615b9a5cfd6ff489c158509e522588912367b6aea5607778b4703863162",
+      "sourceUrl": "https://store.steampowered.com/app/3333940/",
+      "change": "changed",
+      "previousHash": "bb9060b8f44a4b46477c4a836ad21a35223bba7c78c4528c5cec484b3813f07c"
+    },
+    {
+      "gameId": "game-animal-wish-d6f71fece5e514bf",
+      "appId": "2056970",
+      "checkedAt": "2026-12-10T11:49:54.393Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "a1ad7edacf8dfa34e522404219103c7e3de3801c0af38e26a805db024b79386a",
+      "sourceUrl": "https://store.steampowered.com/app/2056970/",
+      "change": "changed",
+      "previousHash": "a1c0110ec21c6a52e2799a51b069883a2c4546b6dff43b5a155c75e846218c70"
+    },
+    {
+      "gameId": "game-c7ce2fb0-65bc-417a-b420-453376c7b615",
+      "appId": "5200360",
+      "checkedAt": "2026-12-10T11:49:25.380Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "dadeafc1bf7c6ad8f70fa775e0f0e43642a7bbddca956f448c411f0b8dbb979f",
+      "sourceUrl": "https://store.steampowered.com/app/5200360/",
+      "change": "changed",
+      "previousHash": "67a1bd68685eb21e8f7640b5bc8813a891da44ac08bc1c0ddca010437d8205f9"
+    },
+    {
+      "gameId": "game-charming-blood-cf137ae76cfcdd78",
+      "appId": "2055060",
+      "checkedAt": "2026-12-10T11:50:14.601Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "653c52d15d585c58dee81a4372f0a63e0b5cfd8c0bf644679c0db0f76d90a49a",
+      "sourceUrl": "https://store.steampowered.com/app/2055060/",
+      "change": "changed",
+      "previousHash": "177b67c3ac907c5c3fbe823ad4bc8222f8cbb967ccf190f2fc30622a29521dd2"
+    },
+    {
+      "gameId": "game-conflux-09b42390568dbb98",
+      "appId": "2179610",
+      "checkedAt": "2026-12-10T11:50:24.662Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "e5fd294c021a154062038b887362f040afff9e60db154254d028dd6a93c02bc8",
+      "sourceUrl": "https://store.steampowered.com/app/2179610/",
+      "change": "changed",
+      "previousHash": "d4c7fb4efb30158e8098b24ca47147596bcada860c7e711ecbb4f72427fc66b3"
+    },
+    {
+      "gameId": "game-conflux-prologue-3bca40aa2f64d449",
+      "appId": "2849430",
+      "checkedAt": "2026-12-10T11:50:23.233Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "9ca544b06ee9d6ac91988670dbe45dc15a5b94f970036b05e65a2f265cd2ed8a",
+      "sourceUrl": "https://store.steampowered.com/app/2849430/",
+      "change": "changed",
+      "previousHash": "3d41b57c13b9131e2188ed89efba299069b8d7baa90c97b4533861224ab5ead3"
+    },
+    {
+      "gameId": "game-cradle-c9d5ff1d35711dea",
+      "appId": "361550",
+      "checkedAt": "2026-12-10T11:50:16.112Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "6a5864bf90d9e7d47d3cbf7933e1a0d961ff755b59e1c89f07c338a962f23349",
+      "sourceUrl": "https://store.steampowered.com/app/361550/",
+      "change": "changed",
+      "previousHash": "2478b3d42e8b7664a85bb60a39ecebbe933df35d167cb4b280c2c38f5cd4bc4d"
+    },
+    {
+      "gameId": "game-desktop-companion-alt-girl-1753fe7a3fb36f59",
+      "appId": "4977520",
+      "checkedAt": "2026-12-10T11:50:11.683Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "50449db74c4ba308dcaab4747a85ad7fd84141ef8e219038adafd2b67dcd0b31",
+      "sourceUrl": "https://store.steampowered.com/app/4977520/",
+      "change": "changed",
+      "previousHash": "56954fcaafe8cf595e17377a2ca365cff28152469384a3f889ef108e33e39a1d"
+    },
+    {
+      "gameId": "game-for-ever-melancholia-a4c792d498b1badd",
+      "appId": "2812800",
+      "checkedAt": "2026-12-10T11:49:45.776Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "ff59353b4ca655395d9087c7d35e2354c5c01180fe94acf433b9737315d50728",
+      "sourceUrl": "https://store.steampowered.com/app/2812800/",
+      "change": "changed",
+      "previousHash": "fbea6ac5692ed494440edb7ab8d379022054e90f933fdd7fb7120d3e18de4894"
+    },
+    {
+      "gameId": "game-hentai-angel-smite-the-nazis-3e4511c258dc3ed6",
+      "appId": "2380590",
+      "checkedAt": "2026-12-10T11:49:38.550Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "597d12a8649f53f22f82cae94917221c57da5020c752327c3182c15fd2e4cf7e",
+      "sourceUrl": "https://store.steampowered.com/app/2380590/",
+      "change": "changed",
+      "previousHash": "8b6c3e9036bba210abb0ace46bb51690057427467cfaf2cb329e484dab81f35d"
+    },
+    {
+      "gameId": "game-hentai-archer-be658618ab9256b9",
+      "appId": "4220540",
+      "checkedAt": "2026-12-10T11:50:07.375Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "b14ec1af23fff49e5c8763e5157a21f0216a625843ffd5d50e83ce1dd761840b",
+      "sourceUrl": "https://store.steampowered.com/app/4220540/",
+      "change": "changed",
+      "previousHash": "2484a025d6d1afe2742978566ef412cca1d190e92bd8942fd3a96fe75a11f980"
+    },
+    {
+      "gameId": "game-hentai-barmaid-b028b0b5b4089f62",
+      "appId": "4188460",
+      "checkedAt": "2026-12-10T11:50:03.065Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "a70c929a498fd4601b62a3628c5c26624a6576f14fe1c4c4148115b21bd3dd9f",
+      "sourceUrl": "https://store.steampowered.com/app/4188460/",
+      "change": "changed",
+      "previousHash": "ba21292c851cbe8ba282561be5d6f65555973bde946692e976033715a7441425"
+    },
+    {
+      "gameId": "game-hentai-cowgirl-a7906a61e6d0484c",
+      "appId": "4188100",
+      "checkedAt": "2026-12-10T11:50:01.639Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "a5be8cfd3752c8b1cbe703533f9dc2d2078698806b07927de664c2896d90a5c0",
+      "sourceUrl": "https://store.steampowered.com/app/4188100/",
+      "change": "changed",
+      "previousHash": "ddaf018e5851e2e1fb70be827813aa45713110692c48ab532e6e1b7ffed83dab"
+    },
+    {
+      "gameId": "game-hentai-nazi-girl-c18157d3e2746c65",
+      "appId": "2084520",
+      "checkedAt": "2026-12-10T11:49:35.646Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "cb4619f442042dc973cac26549a1eff32ea73472fbd087fb7cb3010760650354",
+      "sourceUrl": "https://store.steampowered.com/app/2084520/",
+      "change": "changed",
+      "previousHash": "88fe3ad6641b99964292cd3a75fea706d08e9009b86e37169e749997d4f68f3e"
+    },
+    {
+      "gameId": "game-hentai-pop-star-966435f5d1dc4ec3",
+      "appId": "4219490",
+      "checkedAt": "2026-12-10T11:50:04.485Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "d3fb76524e8c1355ddfc0a334c2ea39487dbabeebc6c7f09cadb4e57644b43ef",
+      "sourceUrl": "https://store.steampowered.com/app/4219490/",
+      "change": "changed",
+      "previousHash": "3997399f63702d8c715815663bd7b04c582fa8f721fd80e53fc7776b202aba7f"
+    },
+    {
+      "gameId": "game-hentai-secrets-82a396856e8a0e0d",
+      "appId": "2301040",
+      "checkedAt": "2026-12-10T11:49:37.109Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "537e90f9d6d6a6807af5356f179862c4a95e1d73bd9d8e8c3482853b668bbdf6",
+      "sourceUrl": "https://store.steampowered.com/app/2301040/",
+      "change": "changed",
+      "previousHash": "ad8247526535c62cd74daaf70f84c01dc8eb987153cd70adaba47e20644ed877"
+    },
+    {
+      "gameId": "game-hentai-shinobi-d1fdf8c9a37d3166",
+      "appId": "4186830",
+      "checkedAt": "2026-12-10T11:50:00.156Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "068b266e952b4afbd66159fc17e16523556f851e240fcea47e6f2a4a441b3568",
+      "sourceUrl": "https://store.steampowered.com/app/4186830/",
+      "change": "changed",
+      "previousHash": "cdb9c11a5b7d19637a95e7aea0a79e9048a3ee18bfd7c1e7616f2dbb2cbf02a1"
+    },
+    {
+      "gameId": "game-hentai-spacegirl-ab8f443e0722b3d1",
+      "appId": "4220470",
+      "checkedAt": "2026-12-10T11:50:05.937Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "6a55e401f0e1f8ece122f55ff8f3b4cdda192a7698a1f26ee93dca165d31a059",
+      "sourceUrl": "https://store.steampowered.com/app/4220470/",
+      "change": "changed",
+      "previousHash": "58cb983774ada4cfe97963ef78d939f9f3c171ce9af434d4a5e2cd7b2a11ff4d"
+    },
+    {
+      "gameId": "game-isekai-hero-86790cccaa1fcc71",
+      "appId": "2587950",
+      "checkedAt": "2026-12-10T11:49:58.714Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "786bc8f65641529310c1f4538db474889f751a8177d38f13323661956189ab77",
+      "sourceUrl": "https://store.steampowered.com/app/2587950/",
+      "change": "changed",
+      "previousHash": "858d2c431bcf6ea3ad8af982df098ec4ba7a977781ea265aea003dd822319a43"
+    },
+    {
+      "gameId": "game-lewd-massage-027320f782322637",
+      "appId": "4373950",
+      "checkedAt": "2026-12-10T11:49:29.902Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "ed6c834cd4e4ea43e77087c951ab06078366503b0fba5787a4b81ca175f68d77",
+      "sourceUrl": "https://store.steampowered.com/app/4373950/",
+      "change": "changed",
+      "previousHash": "a6fa8572c9ab77bd76a6705801e314d00a2d45cd1b88d76592549ec0895860ee"
+    },
+    {
+      "gameId": "game-lifesigns-576d7de7f319ad8d",
+      "appId": "1383620",
+      "checkedAt": "2026-12-10T11:49:44.355Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "bebad2e58e44d650ce3d10ba26abe97999e7f23364e2ca6c51ddc27152586d19",
+      "sourceUrl": "https://store.steampowered.com/app/1383620/",
+      "change": "changed",
+      "previousHash": "7f6d4ad56e8eb62e351b58666e71c206f34190a14fef3c0d9cbde9f6f7c99a41"
+    },
+    {
+      "gameId": "game-lustful-beauties-forbidden-pleasures-03a50720370b30e3",
+      "appId": "4596020",
+      "checkedAt": "2026-12-10T11:50:10.259Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "877e18e5c213a8aa64825f749f9f09412d7e51e37dc6e4bba54ae7a50a9a3799",
+      "sourceUrl": "https://store.steampowered.com/app/4596020/",
+      "change": "changed",
+      "previousHash": "f463cfef2a2969548cf56a0630f91c27e18f576d9ff6f1208b3236367afc8882"
+    },
+    {
+      "gameId": "game-milf-city-8b0d57aff86f0893",
+      "appId": "1706820",
+      "checkedAt": "2026-12-10T11:49:51.521Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "b75e493c0ac771673b6773d7e3a619efb62922ef3862e13f615fc21c4d9c395f",
+      "sourceUrl": "https://store.steampowered.com/app/1706820/",
+      "change": "changed",
+      "previousHash": "96f72ed08872538325491bcb5c6e1bef3a4eeb0ef1c6669cf5a866caffac6399"
+    },
+    {
+      "gameId": "game-milf-hunter-50663ac809db3081",
+      "appId": "1854970",
+      "checkedAt": "2026-12-10T11:49:52.973Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "4b872efcbf47fd6d8a992800b4ec03376e2f6ed1dde428a665cb7c2c62e32570",
+      "sourceUrl": "https://store.steampowered.com/app/1854970/",
+      "change": "changed",
+      "previousHash": "779fa932bcf7889702656b8e6361e51c08d1029dacab78e930cea1f523e94027"
+    },
+    {
+      "gameId": "game-office-love-affair-c8a163e28d8ae2ca",
+      "appId": "1597430",
+      "checkedAt": "2026-12-10T11:49:50.079Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "561448a0a86b80b1b0a3d206bcc398302b4f1523cc91a17247ef09b5f27cb399",
+      "sourceUrl": "https://store.steampowered.com/app/1597430/",
+      "change": "changed",
+      "previousHash": "8457c126f21d3582534be2455dda226b4f8ef936c629c07f201c7c6cdc49ea50"
+    },
+    {
+      "gameId": "game-our-red-string-f3ca82a2dc3cdf89",
+      "appId": "3669040",
+      "checkedAt": "2026-12-10T11:49:26.812Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "8845ef97ac835324584c0f01648d00ff813f22bfe7a5a4c6d8bb73a22769b023",
+      "sourceUrl": "https://store.steampowered.com/app/3669040/",
+      "change": "changed",
+      "previousHash": "7ccbdf3e6c807bf69e3d0ce6c4cdbf8cf4cced5a955ae94018b2a10bbd2863ab"
+    },
+    {
+      "gameId": "game-parasite-echo-ddebf6ade16924b3",
+      "appId": "3645530",
+      "checkedAt": "2026-12-10T11:49:31.325Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "a177d89ed8acdfc5d27750b62975d5a82b511886d41dc5bed787308841f457df",
+      "sourceUrl": "https://store.steampowered.com/app/3645530/",
+      "change": "changed",
+      "previousHash": "54f4764daec05aa5921f950b6eed08029031fdf5ca9feddc027d71f582bb2686"
+    },
+    {
+      "gameId": "game-phantoms-68a6602cc8feab89",
+      "appId": "3393580",
+      "checkedAt": "2026-12-10T11:49:47.197Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "0e47057a7dab80974234d416562acb93b08e8d4158ca37fcafefcf5e9c3fedd8",
+      "sourceUrl": "https://store.steampowered.com/app/3393580/",
+      "change": "changed",
+      "previousHash": "8987176ceb9b94e7f632298fc8102829bd0cb0e840ae4a5ca34051e160367b67"
+    },
+    {
+      "gameId": "game-raid-496c17c2efdb8f93",
+      "appId": "1239470",
+      "checkedAt": "2026-12-10T11:49:42.889Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "dcf0414caa044ed68cb3f25d94e01a31602ea2728096a079e310f8b10b6e942c",
+      "sourceUrl": "https://store.steampowered.com/app/1239470/",
+      "change": "changed",
+      "previousHash": "dddcbc1aed8c11b3a4f0c1288ba82ad3fcb6f3a4a964da4d94b73206e9bf19fe"
+    },
+    {
+      "gameId": "game-rose-in-the-mist-c718886029ffdcf1",
+      "appId": "3395180",
+      "checkedAt": "2026-12-10T11:50:26.097Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "0a0c6cfb34cdb0720888f8808bf329301eb2f5487fb88f8b57ba8d2c7db3ab46",
+      "sourceUrl": "https://store.steampowered.com/app/3395180/",
+      "change": "changed",
+      "previousHash": "7e478810278c1b4fe91157fc69d7062fc2a815f91da07d80b74b3bb36b35c848"
+    },
+    {
+      "gameId": "game-sand-story-1f4eb384413c81dc",
+      "appId": "1749420",
+      "checkedAt": "2026-12-10T11:49:48.643Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "6a9197c2cb3eb4546d9ced7d157f1d102c1f7b0ef9e4c453f446e1a0923c7942",
+      "sourceUrl": "https://store.steampowered.com/app/1749420/",
+      "change": "changed",
+      "previousHash": "73fa818b9665b8f208d6d4d09c88d3ca21af3002f0e1073049d8e6056e5b457a"
+    },
+    {
+      "gameId": "game-shadow-of-the-moonlight-c63d836e462cdf8b",
+      "appId": "3967330",
+      "checkedAt": "2026-12-10T11:50:21.802Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "4764cb3bd7be4d452b2fd173bb2dc5d68b6c10b0db6ce8dfb4d621c459cd610c",
+      "sourceUrl": "https://store.steampowered.com/app/3967330/",
+      "change": "changed",
+      "previousHash": "02e2cab208a44ea5c931190a49fb02e48d81191d8630f7a2b31eced35bfd7c3e"
+    },
+    {
+      "gameId": "game-shut-up-and-dance-ed486ae5f9829f55",
+      "appId": "2218930",
+      "checkedAt": "2026-12-10T11:49:28.462Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "71172115dc9de5e8e8a50d9ff8f226a91ab1171fda72f47997a44fb3122f4a48",
+      "sourceUrl": "https://store.steampowered.com/app/2218930/",
+      "change": "changed",
+      "previousHash": "0b07561f52f7b590dde7c25f10493aa5a60a378c036471635c1bacefda87f336"
+    },
+    {
+      "gameId": "game-sister-wish-cf8a45a619236197",
+      "appId": "2251510",
+      "checkedAt": "2026-12-10T11:49:57.268Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "d9b6e7c74520d3fd3e88ddd03b628ab3e623bd4125d6715f9eab95c49120cde8",
+      "sourceUrl": "https://store.steampowered.com/app/2251510/",
+      "change": "changed",
+      "previousHash": "259a3ed3cf3f342c55cb7d12a9269df813cc0b86427fd43484c548d0188457c9"
+    },
+    {
+      "gameId": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d",
+      "appId": "1864190",
+      "checkedAt": "2026-12-10T11:50:18.963Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "f29532eaffab70ce4b5d12065e051828c9fcd3624f7b18262f655596fd1549cf",
+      "sourceUrl": "https://store.steampowered.com/app/1864190/",
+      "change": "changed",
+      "previousHash": "8ba83fe56136c05ecfe1533f8b87b1854af21402dc2feee34b6b195e13bb7d62"
+    },
+    {
+      "gameId": "game-st-maria-village-6019b853e56f3191",
+      "appId": "2900860",
+      "checkedAt": "2026-12-10T11:49:39.991Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "b89daf819090080eb4b09bd1e859e92ffb1b7e45e2d59e759481c25b7c542afc",
+      "sourceUrl": "https://store.steampowered.com/app/2900860/",
+      "change": "changed",
+      "previousHash": "f41a5b9dc292ea489e6e6db1ebeb851a226f49b4d349f16be0b5ba91be363d0f"
+    },
+    {
+      "gameId": "game-starcult-night-twisted-age-6b138103c4862235",
+      "appId": "4517570",
+      "checkedAt": "2026-12-10T11:50:17.543Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "265155ea13908b07d93073843acb82b5f5c3bb4025b827db3cc837b76a30a382",
+      "sourceUrl": "https://store.steampowered.com/app/4517570/",
+      "change": "changed",
+      "previousHash": "e85ca9330dc49769d84b3ec4ff8f035277081445c3aa24f29a01167446243595"
+    },
+    {
+      "gameId": "game-the-ark-sci-fi-adult-game-9a04ec974026090e",
+      "appId": "2940250",
+      "checkedAt": "2026-12-10T11:49:32.769Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "2e8b46b03b38ed7ddc580d1a91e2da0145ff277b4e2ba8c86b5f0cadeb251272",
+      "sourceUrl": "https://store.steampowered.com/app/2940250/",
+      "change": "changed",
+      "previousHash": "3094bf9f3cb5b9ab7a34036a592e3947b300120d1b917eb0bd0e0f6abd248ae6"
+    },
+    {
+      "gameId": "game-the-knight-of-the-crimson-tower-064bd31ef2b74d07",
+      "appId": "1187190",
+      "checkedAt": "2026-12-10T11:49:41.449Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "957fe90173b70f7aab6f173971678865e3588a5afbb458512c80e4807d7f46e9",
+      "sourceUrl": "https://store.steampowered.com/app/1187190/",
+      "change": "changed",
+      "previousHash": "e46490b9f504d6f276852d286383e3f56a99d0192efa98cc77968ac497889bae"
+    },
+    {
+      "gameId": "game-the-last-barbarian-rebirth-f591746094c76992",
+      "appId": "1602920",
+      "checkedAt": "2026-12-10T11:50:13.100Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "d44c9db4f11946dedf8a3cc0ac2a629750821b8149bb32091f79e07d2932be5f",
+      "sourceUrl": "https://store.steampowered.com/app/1602920/",
+      "change": "changed",
+      "previousHash": "865b9838763f3390f495e3df260419139d06916d795c2bd5d4e92ce102151b8e"
+    },
+    {
+      "gameId": "game-the-soul-box-fb62739e0db674f8",
+      "appId": "1854910",
+      "checkedAt": "2026-12-10T11:50:20.392Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "8330d69ad20de89295a7110482df863156595e3193aafdcc6b3d436b81e05503",
+      "sourceUrl": "https://store.steampowered.com/app/1854910/",
+      "change": "changed",
+      "previousHash": "88c23bd5d9cca05592691c88c628b56eb83147e0467fe7d0aa116118e4d4473f"
+    },
+    {
+      "gameId": "game-velvets-veil-ea02e8bff1225991",
+      "appId": "3350440",
+      "checkedAt": "2026-12-10T11:49:34.218Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "75a4b168d95e8ad16967515ab8b1ac9ac713eb9a726d2daa35b3eaa2f7a07f99",
+      "sourceUrl": "https://store.steampowered.com/app/3350440/",
+      "change": "changed",
+      "previousHash": "3c3018409d2519152c41bfd78ede5722f945d9d585978480769edde9000f0d5a"
+    },
+    {
+      "gameId": "game-virtual-girlfriend-25dbb009421347d3",
+      "appId": "3710450",
+      "checkedAt": "2026-12-10T11:50:08.818Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "a6ec0373c16f78973291cb1009b1724ada5e75240c9f66a219141928d32c9b13",
+      "sourceUrl": "https://store.steampowered.com/app/3710450/",
+      "change": "changed",
+      "previousHash": "0fbe8dc0dd1db6b580b004edea7445071feecd7ee7fc29698f5e2b800e63bea9"
+    },
+    {
+      "gameId": "game-yokais-wish-aa58e89fd4b20a52",
+      "appId": "2151700",
+      "checkedAt": "2026-12-10T11:49:55.832Z",
+      "query": {
+        "cc": "us",
+        "l": "english"
+      },
+      "snapshotHash": "77a73f64e59be9b4b8558fb18568d043634836bdb5e0e87986c6b9435b8cbd04",
+      "sourceUrl": "https://store.steampowered.com/app/2151700/",
+      "change": "changed",
+      "previousHash": "afe087b56256f7e27f937288d1adf3eeb3345f7e2c9c1567f0aa308b9fb3570a"
     }
   ]
 }

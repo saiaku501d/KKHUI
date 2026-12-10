@@ -1,0 +1,27 @@
+{
+  "sha256": "a6ec0373c16f78973291cb1009b1724ada5e75240c9f66a219141928d32c9b13",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-virtual-girlfriend-25dbb009421347d3",
+    "appId": "3710450",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "Virtual Girlfriend",
+      "developers": [
+        "SoerGameStudio"
+      ],
+      "publishers": [
+        "SoerGameStudio"
+      ],
+      "supportedLanguagesRaw": "English<strong>*</strong>, French, German, Spanish - Spain, Simplified Chinese, Ukrainian, Japanese<br><strong>*</strong>languages with full audio support",
+      "isFree": false,
+      "releaseDate": "Jul 30, 2025",
+      "comingSoon": false,
+      "isEarlyAccess": false
+    }
+  }
+}

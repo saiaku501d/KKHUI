@@ -29,6 +29,22 @@ export const dateKindLabels: Record<string, string> = {
   version_1_0: "версія 1.0",
 };
 
+/**
+ * One name per date row on the game page: the slot (first known, last activity, release) and the kind of event
+ * said at once, so that a heading does not repeat its own description.
+ */
+export const dateRowLabels: Record<string, string> = {
+  first_public_mention: "Перші відомості",
+  announcement: "Анонс",
+  development_started: "Початок розробки",
+  first_playable: "Перша збірка",
+  game_update: "Останнє оновлення",
+  devlog: "Останній девлог",
+  developer_statement: "Останнє повідомлення розробника",
+  full_release: "Повний реліз",
+  version_1_0: "Версія 1.0",
+};
+
 export function dateYear(date: string | undefined): number | null {
   return date && /^\d{4}/.test(date) ? Number(date.slice(0, 4)) : null;
 }

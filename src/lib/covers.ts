@@ -21,10 +21,16 @@ export function coverUrl(cover: string | null | undefined, base: string): string
 }
 
 const configured = coversBase(import.meta.env?.PUBLIC_COVERS_BASE);
-// Cloudflare Pages builds without public/covers/: without the bucket's address, local covers would be missing.
 const buildEnv = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env ?? {};
-if (!configured && buildEnv.CF_PAGES)
-  throw new Error('Збірка на Cloudflare Pages: задай змінну PUBLIC_COVERS_BASE (публічна адреса бакета R2 з обкладинками).');
+// Cloudflare Pages builds without public/covers/: local covers come from the bucket. Until it is set up,
+// COVERS_WITHOUT_R2=1 leaves them out on purpose (those games show another source or the title placeholder);
+// with neither, the build stops rather than publish empty covers unnoticed.
+const withoutBucket = !configured && (Boolean(buildEnv.CF_PAGES) || buildEnv.COVERS_WITHOUT_R2 === '1');
+if (withoutBucket && buildEnv.COVERS_WITHOUT_R2 !== '1')
+  throw new Error('Збірка на Cloudflare Pages: задай PUBLIC_COVERS_BASE (публічна адреса бакета R2 з обкладинками) ' +
+    'або, поки R2 не налаштовано, COVERS_WITHOUT_R2=1 — тоді локальних обкладинок на сайті не буде.');
+/** Whether local covers are shown on this build: not on Cloudflare Pages without the bucket. */
+export const localCoversShown = !withoutBucket;
 
 /** A cover's address on this build of the site. */
 export const siteCoverUrl = (cover: string | null | undefined) => coverUrl(cover, configured);
@@ -41,7 +47,8 @@ export const coverAspectRatio = `${coverAspect.width} / ${coverAspect.height}`;
  * What a page shows for a game's covers: the chosen source first, then the others to fall back on when an image does
  * not load; each with its address on this build and its framing.
  */
-export function siteCoverCandidates(covers: Covers | null | undefined, base = configured) {
-  return coverCandidates(covers).map(({ source, url, frame }: { source: string; url: string; frame: { x: number; y: number; zoom: number } }) =>
+export function siteCoverCandidates(covers: Covers | null | undefined, base = configured, showLocal = localCoversShown) {
+  const shown = covers && !showLocal ? { ...covers, local: undefined } : covers;
+  return coverCandidates(shown).map(({ source, url, frame }: { source: string; url: string; frame: { x: number; y: number; zoom: number } }) =>
     ({ source, url: coverUrl(url, base)!, style: frameStyle(frame) }));
 }

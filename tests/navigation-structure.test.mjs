@@ -93,3 +93,29 @@ test('«Про каталог»: окрема сторінка з посилан
   // The content levels come from the same texts as the badge hints.
   assert.match(about, /Object\.entries\(adultContentDescriptions\)/);
 });
+test('сторінка 404 у стилі сайту, з пошуком гри; без тестових адрес ігор', () => {
+  const page = file('src/pages/404.astro');
+  assert.match(page, /<BaseLayout /);
+  assert.match(page, /<form class="search" action="\/games\/" method="get"/);
+  const games = JSON.parse(file('src/data/games.json'));
+  assert.deepEqual(games.filter(game => /test|demo/i.test(game.slug)).map(game => game.slug), []);
+});
+test('дати гри: одна назва рядка замість заголовка й опису; смуги прокрутки в кольорах сайту', async () => {
+  const { dateRowLabels } = await import('../src/lib/game-dates.ts');
+  assert.equal(dateRowLabels.announcement, 'Анонс');
+  assert.equal(dateRowLabels.game_update, 'Останнє оновлення');
+  assert.equal(dateRowLabels.full_release, 'Повний реліз');
+  const sidebar = file('src/components/GameInfoSidebar.astro');
+  assert.match(sidebar, /<dt>\{dateRowLabels\[data\.kind\] \?\? title\}<\/dt>/);
+  assert.doesNotMatch(sidebar, /dateKindLabels/);
+  assert.match(file('src/layouts/BaseLayout.astro'), /scrollbar-color: #3a4456 transparent;/);
+});
+test('неофіційні ресурси: значок у квадраті, назва, під нею тип і сайт; Вікіпедія й Fandom мають свої значки', async () => {
+  const block = file('src/components/GameResources.astro');
+  assert.match(block, /<span class="meta">\{resourceTypes\[[^\]]+\]\} · \{item\.site\}<\/span>/);
+  assert.doesNotMatch(block, /PlatformLabel/);
+  const { platformFromUrl, platformHasIcon } = await import('../src/lib/platforms.ts');
+  assert.equal(platformFromUrl('https://cradle.fandom.com/wiki/Cradle'), 'fandom');
+  assert.equal(platformFromUrl('https://uk.wikipedia.org/wiki/X'), 'wikipedia');
+  assert.ok(platformHasIcon('fandom') && platformHasIcon('wikipedia'));
+});

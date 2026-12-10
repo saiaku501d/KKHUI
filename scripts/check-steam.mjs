@@ -92,6 +92,12 @@ if (targets.length === 0) {
                     )
                     : [],
 
+                publishers: Array.isArray(source.publishers)
+                    ? source.publishers.filter(
+                        (x) => typeof x === "string",
+                    )
+                    : [],
+
                 supportedLanguagesRaw:
                     typeof source.supported_languages === "string"
                         ? source.supported_languages : null,

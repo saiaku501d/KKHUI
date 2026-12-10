@@ -1,0 +1,27 @@
+{
+  "sha256": "d44c9db4f11946dedf8a3cc0ac2a629750821b8149bb32091f79e07d2932be5f",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-the-last-barbarian-rebirth-f591746094c76992",
+    "appId": "1602920",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "The Last Barbarian",
+      "developers": [
+        "Viktor Black"
+      ],
+      "publishers": [
+        "Viktor Black"
+      ],
+      "supportedLanguagesRaw": "English",
+      "isFree": false,
+      "releaseDate": "Coming soon",
+      "comingSoon": true,
+      "isEarlyAccess": true
+    }
+  }
+}
