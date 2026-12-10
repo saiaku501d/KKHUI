@@ -112,6 +112,16 @@
     empty.hidden = shown > 0;
   });
   picker.addEventListener("change", refreshSummary);
+  // «Пов'язати» біля розробника зі Steam / itch.io відмічає його у списку.
+  for (const button of document.querySelectorAll("[data-link-developer]")) {
+    button.addEventListener("click", () => {
+      const input = options.map(option => option.querySelector("input")).find(item => item.value === button.dataset.linkDeveloper);
+      if (!input) return;
+      input.checked = true;
+      refreshSummary();
+      button.replaceWith(Object.assign(document.createElement("span"), {className: "muted", textContent: "Відмічено — збережи правку"}));
+    });
+  }
   // Enter у полі пошуку не повинен надсилати всю форму.
   search.addEventListener("keydown", event => { if (event.key === "Enter") event.preventDefault(); });
   refreshSummary();

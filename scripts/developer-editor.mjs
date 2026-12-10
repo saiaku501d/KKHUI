@@ -1,7 +1,8 @@
 import { warStatusLabels } from "../src/lib/labels.ts";
 import { readFile } from "node:fs/promises";
 import { submitCatalogEdit } from "./catalog-edits.mjs";
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
+import { linkRoles, platformFromUrl, platformName } from "../src/lib/platforms.ts";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { generateIdentifiers } from "./id-utils.mjs";
@@ -230,17 +231,33 @@ export async function renderDeveloperEditor(id, csrfToken, notice = "") {
       <button type="submit">Подати правку на перевірку</button></section></form>`);
 }
 
-export async function renderNewDeveloper(csrfToken) {
+/**
+ * The form's starting values from the address (a developer found on a game's Steam or itch.io page):
+ * name, one link and the game to come back to. Anything else is left out.
+ */
+export function newDeveloperPrefill(query) {
+  const name = (query.get("name") ?? "").trim().slice(0, 300);
+  const url = (query.get("link") ?? "").trim();
+  const page = /^https?:$/.test(URL.parse(url)?.protocol ?? "") && url.length <= 1500 ? url : "";
+  const platform = page ? platformFromUrl(page) ?? "" : "";
+  const link = page ? {id: `link-${randomUUID()}`, platform, label: platform ? platformName(platform) : "", url: page,
+    roles: platform ? linkRoles(platform) : [], public: true} : null;
+  const game = /^[a-z0-9-]{1,200}$/.test(query.get("game") ?? "") ? query.get("game") : "";
+  return {name, links: link ? [link] : [], game};
+}
+
+export async function renderNewDeveloper(csrfToken, prefill = {name: "", links: [], game: ""}) {
   const { version } = await loadDevelopers();
+  const back = prefill.game ? `<p class="note">Знайдено на сторінці гри. Після прийняття в черзі повернись до <a href="/game-editor?id=${encodeURIComponent(prefill.game)}">гри</a> й натисни «Пов'язати». Перевір назву: адреса itch.io не завжди збігається з назвою розробника.</p>` : "";
   return frame(`<section class="card"><h2>Новий розробник</h2>
-    <p class="hint">ID генерується як <code>dev-назва-16hex</code>, slug — з назви. Обидва залишаються незмінними після створення.</p></section>
+    <p class="hint">ID генерується як <code>dev-назва-16hex</code>, slug — з назви. Обидва залишаються незмінними після створення.</p>${back}</section>
     <form method="post" action="/developer-editor/create">
       <input type="hidden" name="token" value="${esc(csrfToken)}">
       <input type="hidden" name="version" value="${esc(version)}">
       <section class="card"><h3>Основна інформація</h3><div class="grid">
-        <div class="field"><label for="name">Назва розробника</label><input id="name" name="name" required maxlength="300" autofocus></div>
+        <div class="field"><label for="name">Назва розробника</label><input id="name" name="name" required maxlength="300" autofocus value="${esc(prefill.name)}"></div>
         <div class="field"><label for="country">Країна</label><input id="country" name="country" required maxlength="150" placeholder="Україна / Не встановлено"><small class="hint">Не підставляємо країну автоматично.</small></div>
-      </div>${avatarField()}${typeField()}</section>${warField()}${profileFields()}${aliasesSection([])}${linksSection([])}${descriptionsSectionHtml(null, "developer")}
+      </div>${avatarField()}${typeField()}</section>${warField()}${profileFields()}${aliasesSection([])}${linksSection(prefill.links)}${descriptionsSectionHtml(null, "developer")}
       <section class="card"><button type="submit">Подати нового розробника на перевірку</button></section>
     </form>`);
 }

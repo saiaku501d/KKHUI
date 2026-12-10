@@ -6,6 +6,7 @@ import {setTimeout as pause} from "node:timers/promises";
 import {makeCatalogEdit, queueImportedEdits} from "./catalog-edits.mjs";
 import {emptyItchSnapshot, fetchItchPage, itchDescriptionChange, ItchRateLimit, itchPageLinks, parseItchDescription, withItchDescription}
   from "./itch-descriptions-core.mjs";
+import {parseItchAuthors} from "./developer-detection.mjs";
 
 const args = process.argv.slice(2);
 if (args.length && (args.length !== 2 || args[0] !== "--limit" || !/^[1-9]\d*$/.test(args[1]))) {
@@ -37,15 +38,19 @@ for (const game of targets) {
     // itch.io limits frequent requests: a few seconds between pages.
     if (pages++) await pause(4000);
     try {
-      const text = parseItchDescription(await fetchItchPage(link.url));
+      const html = await fetchItchPage(link.url);
+      const text = parseItchDescription(html);
+      // The page's authors: the game editor offers them as the game's developers.
+      const authors = parseItchAuthors(html);
       if (!text) {
         console.log(`${title}: на ${link.url} опису не знайдено`);
+        if (authors.length) (snapshot.entries[game.id] ??= {})[link.id] = {...snapshot.entries[game.id]?.[link.id], authors};
         continue;
       }
       found++;
       const previous = snapshot.entries[game.id]?.[link.id]?.text;
       const change = itchDescriptionChange(game, link, text, previous);
-      (snapshot.entries[game.id] ??= {})[link.id] = {text, readOn: today};
+      (snapshot.entries[game.id] ??= {})[link.id] = {text, readOn: today, ...(authors.length ? {authors} : {})};
       if (change) {
         after = withItchDescription(after, link, text, today);
         if (change.before !== undefined) sourceChanges.push({linkId: link.id, url: link.url, ...change});
