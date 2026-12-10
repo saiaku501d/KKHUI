@@ -2,7 +2,7 @@
 import { projectContact as contact } from "../lib/project-contact";
 import AgeGate from "../components/AgeGate.astro";
 import { ageGateDays, ageGateKey } from "../lib/age-gate";
-import { documentTitle, siteName } from "../lib/site";
+import { documentTitle, siteFullName, siteName } from "../lib/site";
 
 interface Props {
     /** The page's own title, without the site's name (the layout adds it); none on the home page. */
@@ -14,7 +14,7 @@ interface Props {
 
 const {
     title,
-    description = "Каталог українських ігор для дорослих та їхніх розробників.",
+    description = "Каталог хтивих українських ігор і їхніх розробників.",
     noindex = false,
 } = Astro.props;
 // With the site's address (SITE_URL), each page names its canonical address; Open Graph has no image on purpose:
@@ -35,11 +35,12 @@ const current = (prefix: string) => (currentPath.startsWith(prefix) ? "page" : u
         <title>{documentTitle(title)}</title>
         {canonical && <link rel="canonical" href={canonical} />}
         {noindex && <meta name="robots" content="noindex" />}
-        <!-- A link preview shows the site's name once: as its own line, and the page's title without it. -->
-        {title && <meta property="og:site_name" content={siteName} />}
+        <!-- A link preview names the site once, as its own line; the title under it is the page's own (on the home page,
+             the descriptive name). -->
+        <meta property="og:site_name" content={siteName} />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="uk_UA" />
-        <meta property="og:title" content={title ?? siteName} />
+        <meta property="og:title" content={title ?? siteFullName} />
         <meta property="og:description" content={description} />
         {canonical && <meta property="og:url" content={canonical} />}
         <!-- Adult content: for search engines' safe search and for parental filters. -->
@@ -60,7 +61,7 @@ const current = (prefix: string) => (currentPath.startsWith(prefix) ? "page" : u
         <header class="site-header">
             <div class="header-inner">
                 <a class="brand" href="/" aria-current={currentPath === "/" ? "page" : undefined}>
-                    Каталог українських ігор
+                    {siteName}
                 </a>
 
                 <nav class="sections" aria-label="Розділи каталогу">
@@ -82,8 +83,8 @@ const current = (prefix: string) => (currentPath.startsWith(prefix) ? "page" : u
         <footer class="site-footer">
             <div class="footer-inner">
                 <div class="footer-about">
-                    <strong>Каталог українських ігор</strong>
-                    <span>Незалежний довідник · 18+</span>
+                    <strong>{siteName}</strong>
+                    <span>{siteFullName} · 18+</span>
                 </div>
                 <nav class="footer-links" aria-label="Зворотний зв'язок і правила">
                     {contact && (

@@ -11,6 +11,7 @@ import { getGameTitles } from "../lib/game-titles";
 import { latestNewsOfGames, newsKindLabels } from "../lib/game-news";
 import { catalogWarnings } from "../lib/catalog-warnings";
 import { catalogNews, newsDate, newsExcerpt } from "../lib/catalog-news";
+import { siteFullName } from "../lib/site";
 
 /** «56 ігор», «33 розробники», «21 розробник». */
 const plural = (count: number, [one, few, many]: [string, string, string]) => {
@@ -37,12 +38,12 @@ const added = games
 ---
 
 <BaseLayout
-  description="Довідковий каталог українських NSFW-ігор, розробників та пов'язаних ресурсів."
+  description="Каталог хтивих українських ігор (18+): розробники, українська локалізація, оцінки гравців і офіційні ресурси."
 >
   <main>
     <section class="hero">
       <p class="eyebrow">НЕЗАЛЕЖНИЙ ДОВІДНИК · 18+</p>
-      <h1>Каталог українських NSFW-ігор</h1>
+      <h1>{siteFullName}</h1>
       <p class="hero-description">
         Українські ігри, їхні розробники, локалізація та офіційні ресурси в одному місці.
       </p>
