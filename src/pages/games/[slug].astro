@@ -86,7 +86,7 @@ const releaseYear = fullMilestone?.kind === 'full_release'
   : (game.releaseStatus === 'released' && game.year != null ? String(game.year) : null);
 ---
 
-<BaseLayout title={`${titles.primary} — Каталог українських ігор`} description={pageDescription}>
+<BaseLayout title={titles.primary} description={pageDescription}>
   <main class="game-page">
     <PageToolbar kind="game" id={game.id} updatedAt={extended.updatedAt} createdAt={extended.createdAt} />
     <EditHistory rows={history} kind="game" id={game.id} />

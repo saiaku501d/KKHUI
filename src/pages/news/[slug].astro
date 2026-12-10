@@ -11,7 +11,7 @@ export function getStaticPaths() {
 const { item } = Astro.props as { item: CatalogNews };
 ---
 
-<BaseLayout title={`${item.title} · Новини каталогу`} description={newsExcerpt(item.body, 160)}>
+<BaseLayout title={item.title} description={newsExcerpt(item.body, 160)}>
   <main class="news-item">
     <p class="crumbs"><a href="/news/">← Новини каталогу</a></p>
     <article>

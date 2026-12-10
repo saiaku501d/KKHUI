@@ -42,3 +42,19 @@ test('robots.txt і карта сайту: усе, крім сторінок п�
   assert.doesNotMatch(xml, /\/edits\//);
   assert.doesNotMatch(await sitemap({ site: undefined }).text(), /<url>/);
 });
+
+test('назва сайту: у вкладці — після заголовка сторінки, у прев\'ю посилання — один раз', async () => {
+  const { siteName, documentTitle } = await import('../src/lib/site.ts');
+  assert.equal(siteName, 'Каталог хтивих українських ігор');
+  assert.equal(documentTitle('Ігри'), 'Ігри — Каталог хтивих українських ігор');
+  assert.equal(documentTitle(), 'Каталог хтивих українських ігор');
+  const layout = file('src/layouts/BaseLayout.astro');
+  assert.match(layout, /<title>\{documentTitle\(title\)\}<\/title>/);
+  assert.match(layout, /\{title && <meta property="og:site_name" content=\{siteName\} \/>\}/);
+  assert.match(layout, /<meta property="og:title" content=\{title \?\? siteName\} \/>/);
+  // Pages give only their own title: the site's name is added by the layout.
+  for (const page of ['index.astro', 'games/index.astro', 'games/[slug].astro', 'developers/index.astro', 'developers/[slug].astro',
+    'news/index.astro', 'news/[slug].astro', 'about.astro', 'warnings.astro', 'rights-holders.astro', '404.astro'])
+    assert.doesNotMatch(file(`src/pages/${page}`), /Каталог українських ігор`?"?\s*(description|>)|title="[^"]*Каталог/, page);
+  assert.doesNotMatch(file('src/pages/index.astro'), /<BaseLayout\s+title=/);
+});

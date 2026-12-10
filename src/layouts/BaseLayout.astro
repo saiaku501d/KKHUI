@@ -2,9 +2,11 @@
 import { projectContact as contact } from "../lib/project-contact";
 import AgeGate from "../components/AgeGate.astro";
 import { ageGateDays, ageGateKey } from "../lib/age-gate";
+import { documentTitle, siteName } from "../lib/site";
 
 interface Props {
-    title: string;
+    /** The page's own title, without the site's name (the layout adds it); none on the home page. */
+    title?: string;
     description?: string;
     /** Pages search engines should not list (an edit's page, 404). */
     noindex?: boolean;
@@ -30,13 +32,14 @@ const current = (prefix: string) => (currentPath.startsWith(prefix) ? "page" : u
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="description" content={description} />
-        <title>{title}</title>
+        <title>{documentTitle(title)}</title>
         {canonical && <link rel="canonical" href={canonical} />}
         {noindex && <meta name="robots" content="noindex" />}
-        <meta property="og:site_name" content="Каталог українських ігор" />
+        <!-- A link preview shows the site's name once: as its own line, and the page's title without it. -->
+        {title && <meta property="og:site_name" content={siteName} />}
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="uk_UA" />
-        <meta property="og:title" content={title} />
+        <meta property="og:title" content={title ?? siteName} />
         <meta property="og:description" content={description} />
         {canonical && <meta property="og:url" content={canonical} />}
         <!-- Adult content: for search engines' safe search and for parental filters. -->
