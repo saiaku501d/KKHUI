@@ -63,7 +63,6 @@ const showLegacyYear = !dates?.releaseMilestone && releaseStatus === 'released' 
         <span class="content-badge" data-level={adultContent.level} title={adultContentDescriptions[adultContent.level]}>{adultContentLabels[adultContent.level] ?? adultContent.level}</span>
         {adultContent.unconfirmed && <span class="content-badge" data-unconfirmed title={adultUnconfirmedDescription}>{adultUnconfirmedLabel}</span>}
       </div>
-      {adultContent.unconfirmed && <small>{adultUnconfirmedDescription}</small>}
     </div>
   )}
 

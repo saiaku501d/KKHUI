@@ -29,13 +29,15 @@ test('кожна гра має вміст: відверта або еротич�
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
-test('сторінка гри показує вміст і «Не підтверджено» з поясненням', () => {
+test('сторінка гри показує вміст і «Не підтверджено» з поясненням при наведенні', () => {
   const sidebar = file('src/components/GameInfoSidebar.astro');
   assert.match(sidebar, /<span class="info-label">Вміст<\/span>/);
-  assert.match(sidebar, /adultContent\.unconfirmed && <small>\{adultUnconfirmedDescription\}<\/small>/);
+  // The explanation is a hover hint and a section of «Про каталог», not a line under the badges.
+  assert.doesNotMatch(sidebar, /<small>\{adultUnconfirmedDescription\}<\/small>/);
   // A short explanation of each level and of «Не підтверджено» shows on hover.
   assert.match(sidebar, /data-level=\{adultContent\.level\} title=\{adultContentDescriptions\[adultContent\.level\]\}/);
   assert.match(sidebar, /data-unconfirmed title=\{adultUnconfirmedDescription\}/);
+  assert.match(file('src/pages/about.astro'), /<dt>\{adultUnconfirmedLabel\}<\/dt><dd>\{adultUnconfirmedDescription\}<\/dd>/);
   assert.match(file('src/pages/games/[slug].astro'), /adultContent=\{\(game as any\)\.adultContent\}/);
 });
 
