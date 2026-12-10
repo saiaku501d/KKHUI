@@ -92,3 +92,21 @@ test('викладання: лише локальні обкладинки ка�
     { fetcher: async () => new Response('AccessDenied', { status: 403 }) });
   await assert.rejects(denied.etag('covers/a.png'), /HTTP 403: перевір ключі R2/);
 });
+
+test('без R2 (COVERS_WITHOUT_R2=1): локальна обкладинка не показується, гра бере інше джерело або заглушку', async () => {
+  const { siteCoverCandidates } = await import('../src/lib/covers.ts');
+  const steam = 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1/library_600x900_2x.jpg';
+  assert.deepEqual(siteCoverCandidates({ local: '/covers/a.png', steam, use: 'local' }, '', false).map(item => item.source), ['steam']);
+  assert.deepEqual(siteCoverCandidates({ local: '/covers/a.png' }, '', false), []);
+  assert.deepEqual(siteCoverCandidates({ local: '/covers/a.png' }, '', true).map(item => item.url), ['/covers/a.png']);
+});
+
+test('збірка на Cloudflare Pages: без R2 і без COVERS_WITHOUT_R2 — зупинка з поясненням; Node — з .node-version', async () => {
+  const { readFileSync } = await import('node:fs');
+  const source = readFileSync(new URL('../src/lib/covers.ts', import.meta.url), 'utf8');
+  assert.match(source, /buildEnv\.COVERS_WITHOUT_R2 !== '1'\)\s*throw new Error/);
+  const pinned = readFileSync(new URL('../.node-version', import.meta.url), 'utf8').trim();
+  const engines = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).engines.node.replace('>=', '');
+  const value = version => version.split('.').map(Number).reduce((sum, part) => sum * 1000 + part, 0);
+  assert.ok(value(pinned) >= value(engines), `${pinned} >= ${engines}`);
+});

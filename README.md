@@ -92,6 +92,6 @@
 2. Публічний доступ до бакета: Settings → Custom Domains — підключи піддомен свого домену (для опублікованого сайту). Адреса `r2.dev` (Public Development URL) підходить лише для перевірки: Cloudflare обмежує її швидкість.
 3. R2 → Manage API tokens → Create API token: права «Object Read & Write», лише для цього бакета. Скопіюй Access Key ID і Secret Access Key; Account ID видно на сторінці R2.
 4. Скопіюй `.env.example` у `.env` (якщо ще не зроблено) і заповни `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` і `PUBLIC_COVERS_BASE` (публічна адреса бакета, без `/` у кінці). Ключі R2 — лише в `.env`, нікому не пересилай.
-5. У налаштуваннях проєкту Cloudflare Pages → Environment variables додай лише `PUBLIC_COVERS_BASE` з тим самим значенням. Без неї збірка на Pages зупиниться з поясненням.
+5. У налаштуваннях проєкту Cloudflare Pages → Environment variables додай лише `PUBLIC_COVERS_BASE` з тим самим значенням. Без неї збірка на Pages зупиниться з поясненням. Поки R2 не налаштовано, замість неї задай `COVERS_WITHOUT_R2=1`: сайт збереться без локальних обкладинок (у цих ігор буде інша обкладинка або заглушка з назвою).
 
 Після кожної нової чи зміненої локальної обкладинки: `npm run covers:upload -- --dry-run` покаже, що буде викладено, `npm run covers:upload` — викладе. Незмінені файли пропускаються. Обкладинку краще замінювати новим файлом з іншою назвою: браузери й Cloudflare можуть добу показувати стару за тією самою адресою.

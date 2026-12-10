@@ -93,3 +93,10 @@ test('«Про каталог»: окрема сторінка з посилан
   // The content levels come from the same texts as the badge hints.
   assert.match(about, /Object\.entries\(adultContentDescriptions\)/);
 });
+test('сторінка 404 у стилі сайту, з пошуком гри; без тестових адрес ігор', () => {
+  const page = file('src/pages/404.astro');
+  assert.match(page, /<BaseLayout /);
+  assert.match(page, /<form class="search" action="\/games\/" method="get"/);
+  const games = JSON.parse(file('src/data/games.json'));
+  assert.deepEqual(games.filter(game => /test|demo/i.test(game.slug)).map(game => game.slug), []);
+});
