@@ -19,6 +19,7 @@
     "sync:steam-curator": "node scripts/sync-steam-curator.mjs",
     "sync:itch-descriptions": "node scripts/sync-itch-descriptions.mjs",
     "sync:game-news": "node scripts/sync-game-news.mjs",
+    "sync:ratings": "node scripts/sync-ratings.mjs",
     "sync:steam-tags": "node scripts/preview-steam-tags.mjs",
     "normalize:steam": "node scripts/normalize-steam.mjs",
     "reconcile:steam": "node scripts/reconcile-steam.mjs",
