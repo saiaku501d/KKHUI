@@ -1,4 +1,5 @@
 ---
+import { ukrainianFirst } from '../lib/description-order';
 import PlatformLabel from './PlatformLabel.astro';
 import { descriptionBlocks } from '../lib/description-blocks';
 
@@ -29,11 +30,13 @@ const languageFlags: Record<string, {country: string; name: string}> = {
   uk: {country: 'ua', name: 'Українською'},
   en: {country: 'gb', name: 'Англійською'},
 };
-const tabs = [
+const allTabs = [
   {id: 'catalog', label: 'Опис каталогу', text: catalog?.trim(), steam: undefined, source: undefined},
   {id: 'steam', text: steam?.text.trim(), steam, source: undefined},
   ...sources.map(source => ({id: `source-${source.id}`, text: source.text.trim(), steam: undefined, source})),
 ].filter(tab => tab.text);
+// The first tab in Ukrainian comes first (see ukrainianFirst); the catalog's own text is Ukrainian.
+const tabs = ukrainianFirst(allTabs, tab => tab.id === 'catalog' ? 'uk' : tab.steam?.language ?? tab.source?.language);
 ---
 {tabs.length > 0 ? (
   <section class="descriptions" data-description-tabs data-limit={limit} aria-label={names.label}>

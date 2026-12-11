@@ -9,7 +9,7 @@ import {
   catalogNewsBodyLimit, catalogNewsIssues, catalogNewsItemSchema, catalogNewsPath, catalogNewsSchema, catalogNewsTitleLimit,
   isRussianText, newsSlug,
 } from "./catalog-news-core.mjs";
-import {newsPlainText, renderNewsMarkup} from "./news-markup.js";
+import {newsExcerpt, newsPlainText, renderNewsMarkup} from "./news-markup.js";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const at = path => join(root, path);
@@ -71,6 +71,7 @@ label.check{display:flex;align-items:center;gap:8px;margin-top:16px;font-weight:
 .preview h2{font-size:1.15rem;margin:22px 0 8px}.preview p{margin:0 0 12px}.preview ul,.preview ol{margin:0 0 12px;padding-left:22px}
 .preview mark{background:#3d4a7a;color:#f2f5ff;border-radius:3px;padding:0 3px}.preview a{color:#aec4ff}
 .preview-title{font-size:.8rem;color:#9fadc3;margin:0 0 6px;font-weight:600}
+.excerpt{margin:0 0 14px;padding:10px 12px;border:1px dashed #485162;border-radius:8px;background:#141922;color:#c8d3e6;font-size:.9rem;line-height:1.55;min-height:2.6em}
 .picker{width:min(560px,92vw);background:#1b202b;color:#eff2f8;border:1px solid #485162;border-radius:10px;padding:18px}
 .picker::backdrop{background:#0008}.picker label{margin-top:0}.picker-list{list-style:none;margin:10px 0 0;padding:0;max-height:340px;overflow-y:auto}
 .picker-list button{display:flex;justify-content:space-between;gap:10px;width:100%;margin:0;padding:8px 10px;background:transparent;border-radius:6px;text-align:left}
@@ -123,13 +124,15 @@ export async function renderCatalogNewsEditor(csrfToken, {notice = "", editId = 
             <button type="button" data-line="## " title="Підзаголовок: ## на початку рядка">Підзаголовок</button>
             <button type="button" data-line="- " title="Список: - на початку рядка">• Список</button>
             <button type="button" data-line="1. " title="Нумерований список: 1. на початку рядка">1. Список</button>
+            <button type="button" data-break title="Межа уривка: окремий рядок ---, усе вище — анонс на головній і в списку новин">Межа уривка</button>
             <button type="button" data-pick title="Посилання на сторінку гри чи розробника з пошуком">Гра чи розробник</button>
             <button type="button" data-link title="Посилання: [текст](адреса)">Посилання</button>
           </div>
           <textarea id="body" name="body" required maxlength="${catalogNewsBodyLimit}" data-news-body>${esc(item.body)}</textarea>
-          <small>Порожній рядок — новий абзац. « -- » між пробілами стає довгим тире «—». Посилання — на сторінки сайту (<code>/games/…</code>, <code>/developers/…</code>) або https.</small>
+          <small>Порожній рядок — новий абзац. « -- » між пробілами стає довгим тире «—». Уривок — вступ до першого підзаголовка чи списку; «Межа уривка» (рядок <code>---</code>) задає його вручну. Посилання — на сторінки сайту (<code>/games/…</code>, <code>/developers/…</code>) або https.</small>
         </div>
-        <div><p class="preview-title">Як виглядатиме</p><div class="preview" data-news-preview>${renderNewsMarkup(item.body)}</div></div>
+        <div><p class="preview-title">Уривок на головній і в списку новин</p><p class="excerpt" data-news-excerpt>${esc(newsExcerpt(item.body))}</p>
+          <p class="preview-title">Як виглядатиме</p><div class="preview" data-news-preview>${renderNewsMarkup(item.body)}</div></div>
       </div>
       <label class="check"><input type="checkbox" name="draft" value="1"${item.draft ? " checked" : ""}> Чернетка — не показувати на сайті</label>
       <button type="submit">Зберегти</button>

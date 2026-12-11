@@ -6,7 +6,7 @@ import { adultContentDescriptions, adultContentLabels, releaseLabels } from '../
 import { getAvailableTagDefinitions, getGameTagIds, getGameDisplayTags } from '../lib/catalog-tags';
 import { catalogWarnings } from '../lib/catalog-warnings';
 import { getUkrainianLocalization } from '../lib/warning-scores';
-import { compareCatalogCards, defaultCatalogSort, ratingRank } from '../lib/catalog-sort';
+import { compareCatalogCards, defaultCatalogSort, ratingRank, showBalancePoints } from '../lib/catalog-sort';
 import { ratingGroupOf, ratingGroups, ratingOfGame } from '../lib/game-ratings';
 import type { RatingGroup } from '../lib/game-ratings';
 import { platformKey, platformName, sortLinks } from '../lib/platforms';
@@ -118,7 +118,7 @@ const displayCards = catalogGames.map(game => {
           <label for="catalog-sort">Сортування</label>
           <select id="catalog-sort">
             <option value="warning">Спочатку без застережень</option>
-            <option value="balance">За балансом балів</option>
+            {showBalancePoints && <option value="balance">За балансом балів</option>}
             <option value="rating">За оцінкою гравців</option>
             <option value="updated">За оновленням запису</option>
             <option value="title">За назвою</option>
@@ -154,7 +154,7 @@ const displayCards = catalogGames.map(game => {
             data-rating-rank={card.ratingRank}
             data-rating-count={card.ratingCount}
           >
-            <GameCard game={card.game as any} showBalance />
+            <GameCard game={card.game as any} showBalance={showBalancePoints} />
           </div>
         ))}
       </div>

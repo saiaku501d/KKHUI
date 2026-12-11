@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { isNewsLink, newsExcerpt, newsPlainText, renderNewsMarkup } from '../scripts/news-markup.js';
+import { isNewsLink, newsExcerpt, newsLead, newsPlainText, renderNewsMarkup } from '../scripts/news-markup.js';
 import { catalogNewsIssues, catalogNewsSchema, newsSlug } from '../scripts/catalog-news-core.mjs';
 
 const file = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
@@ -25,6 +25,18 @@ test('розмітка: « -- » між пробілами — довге тир
   assert.equal(renderNewsMarkup('Каталог -- довідник.\n-- репліка\n[гра](/games/a--b/) слово--слово'),
     '<p>Каталог — довідник.<br>— репліка<br><a href="/games/a--b/">гра</a> слово--слово</p>');
   assert.equal(newsPlainText('А -- Б'), 'А — Б');
+});
+
+test('уривок — вступ до першого підзаголовка чи списку або все вище межі ---', () => {
+  const article = '## Каталог релізнуто\nЦе все.\nДругий рядок.\n\n## Цікавинки\n- **Рушії:** UNIGINE -- Cradle\n- RPG Maker';
+  assert.equal(newsLead(article), 'Це все.\nДругий рядок.');
+  assert.equal(newsExcerpt(article), 'Це все. Другий рядок.');
+  // The break sets the excerpt by hand and is not shown on the page.
+  const marked = 'Вступ.\n\n## Цікавинки\n(оновлюватиметься)\n\n---\n\n- пункт';
+  assert.equal(newsExcerpt(marked), 'Вступ. (оновлюватиметься)');
+  assert.equal(renderNewsMarkup('Анонс.\n---\nДалі.'), '<p>Анонс.</p>\n<p>Далі.</p>');
+  // A text that starts with a list has no introduction: the whole text, cut.
+  assert.equal(newsExcerpt('- один\n- два', 40), 'один два');
 });
 
 test('розмітка: власний HTML і небезпечні посилання — лише текст', () => {
@@ -61,6 +73,8 @@ test('сайт: сторінки новин, блок на головній мі
   assert.match(file('src/pages/news/[slug].astro'), /<NewsText body=\{item\.body\} \/>/);
   assert.match(file('src/lib/catalog-news.ts'), /filter\(item => !item\.draft\)/);
   assert.match(file('src/pages/sitemap.xml.ts'), /\/news\/\$\{item\.slug\}\//);
+  assert.match(home, /-webkit-line-clamp: 3;/);
+  assert.match(file('src/pages/news/index.astro'), /-webkit-line-clamp:4/);
 });
 
 test('панель: створити, змінити, чернетка, видалити; помилки з введеним текстом', async (t) => {
@@ -93,6 +107,8 @@ test('панель: створити, змінити, чернетка, вида
   assert.match(page, /Змінити новину[\s\S]*value="Нова назва"[\s\S]*name="draft" value="1" checked/);
   assert.match(page, /<span class="draft-mark">чернетка<\/span>/);
   assert.match(page, /<script type="module" src="\/catalog-news-editor\/ui\.js"><\/script>/);
+  assert.match(page, /data-break title="Межа уривка/);
+  assert.match(page, /<p class="excerpt" data-news-excerpt>Інший текст<\/p>/);
   // «Гра чи розробник»: every game and developer with its page, as a data block that cannot close the script early.
   assert.match(page, /data-pick title="Посилання на сторінку гри чи розробника з пошуком">Гра чи розробник<\/button>/);
   const targets = JSON.parse(/<script type="application\/json" id="news-link-targets">([\s\S]*?)<\/script>/.exec(page)[1]);

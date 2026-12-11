@@ -1,3 +1,10 @@
+/**
+ * Whether the catalog shows each game's balance of points (the badge on its card and the «За балансом балів» sort).
+ * Off: the points were for checking the statements, readers would only be distracted. They still order the default
+ * view («Спочатку без застережень»). Set to true to bring them back.
+ */
+export const showBalancePoints = false;
+
 const catalogSortKeys = ['warning', 'balance', 'rating', 'updated', 'title', 'year'] as const;
 type CatalogSort = typeof catalogSortKeys[number];
 export const defaultCatalogSort: CatalogSort = 'warning';

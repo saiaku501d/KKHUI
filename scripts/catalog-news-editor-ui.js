@@ -1,12 +1,34 @@
 // «Новини каталогу» in the local panel: markup buttons and a live preview made by the same code as the site.
-import {renderNewsMarkup} from "/catalog-news-editor/markup.js";
+import {newsExcerpt, renderNewsMarkup} from "/catalog-news-editor/markup.js";
 
 const body = document.querySelector("[data-news-body]");
 const preview = document.querySelector("[data-news-preview]");
 
+const excerpt = document.querySelector("[data-news-excerpt]");
+
 function refresh() {
   // The markup escapes the text before adding its own tags (see news-markup.js).
   preview.innerHTML = renderNewsMarkup(body.value);
+  if (excerpt) excerpt.textContent = newsExcerpt(body.value);
+}
+
+/**
+ * Puts the «---» excerpt break on a line of its own: after the line the cursor is in, or before it when the cursor is
+ * at the start of a line, so that no line is cut in two. An earlier break is moved here.
+ */
+function excerptBreak() {
+  const {value, selectionStart} = body;
+  const atLineStart = selectionStart === 0 || value[selectionStart - 1] === "\n";
+  const lineEnd = value.indexOf("\n", selectionStart);
+  const position = atLineStart ? selectionStart : lineEnd === -1 ? value.length : lineEnd;
+  const before = body.value.slice(0, position).replace(/\n[ \t]*---[ \t]*(?=\n|$)/g, "");
+  const after = body.value.slice(position).replace(/(^|\n)[ \t]*---[ \t]*(?=\n|$)/g, "");
+  const head = before.replace(/\s+$/, "");
+  const tail = after.replace(/^\s+/, "");
+  // Three or more line breaks in a row (left where an earlier break was) read the same as two.
+  body.value = `${head}\n\n---\n\n${tail}`.replace(/\n{3,}/g, "\n\n");
+  const cursor = body.value.indexOf("\n---\n") + 6;
+  body.setSelectionRange(cursor, cursor);
 }
 
 /** Puts marks around the selection, or around a placeholder when nothing is selected. */
@@ -99,6 +121,7 @@ document.querySelector(".toolbar")?.addEventListener("click", event => {
   if (button.dataset.wrap) wrap(button.dataset.wrap);
   else if (button.dataset.line) prefixLines(button.dataset.line);
   else if ("link" in button.dataset) link();
+  else if ("break" in button.dataset) excerptBreak();
   refresh();
 });
 
