@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { suggestionSettings, suggestionToQueue, syncSuggestions } from '../scripts/suggestions-sync.mjs';
+import { reportDecisions, suggestionDecisions, suggestionSettings, suggestionToQueue, syncSuggestions } from '../scripts/suggestions-sync.mjs';
 import { historyEntry } from '../scripts/edit-history.mjs';
 import { publicPendingEdits } from '../scripts/pending-edits.mjs';
 import { historyDetail, pendingRows } from '../src/lib/edit-history.ts';
@@ -77,6 +77,47 @@ test('збір: правки в чергу, повідомлення у вхід
   await assert.rejects(syncSuggestions({ settings: { base: 'https://site.example', token: 'bad' }, fetcher: async () => new Response('', { status: 401 }), games: [game] }), /SUGGESTIONS_TOKEN/);
 });
 
+test('рішення модератора передаються сайту: лише нові, а скинуте — назад «на перевірці»', async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), 'kkhui-decisions-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const edits = { entries: {
+    'community:7K2MXQ4P': { edit: { origin: 'community', ref: '7K2MXQ4P' }, decision: { verdict: 'accepted' } },
+    'community:8M3NYR5Q': { edit: { origin: 'community', ref: '8M3NYR5Q' }, decision: { verdict: 'applying' } },
+    'editor:x': { edit: { origin: 'editor' }, decision: { verdict: 'rejected' } },
+  } };
+  const messages = { decisions: { 'community:9P4QZS6R': { verdict: 'rejected' }, 'steam:1': { verdict: 'accepted' } } };
+  assert.deepEqual(suggestionDecisions(edits, messages), { '7K2MXQ4P': 'accepted', '9P4QZS6R': 'rejected' });
+
+  const files = { 'data/review/catalog-edits.json': edits, 'data/review/queue-decisions.json': messages };
+  const read = async path => JSON.stringify(files[path]);
+  const sent = [];
+  const fetcher = async (url, options) => { sent.push([url, options.headers.authorization, JSON.parse(options.body).decisions]); return Response.json({}); };
+  const settings = { base: 'https://site.example', token: 'secret' };
+  const reported = join(dir, 'reported.json');
+  assert.equal(await reportDecisions({ settings, fetcher, read, reported }), 2);
+  assert.deepEqual(sent, [['https://site.example/api/suggestions/decided', 'Bearer secret', [{ id: '7K2MXQ4P', status: 'accepted' }, { id: '9P4QZS6R', status: 'rejected' }]]]);
+  assert.equal(await reportDecisions({ settings, fetcher, read, reported }), 0, 'вже передане не повторюється');
+  delete messages.decisions['community:9P4QZS6R'];
+  assert.equal(await reportDecisions({ settings, fetcher, read, reported }), 1);
+  assert.deepEqual(sent.at(-1)[2], [{ id: '9P4QZS6R', status: 'taken' }]);
+  assert.deepEqual(JSON.parse(await readFile(reported, 'utf8')), { '7K2MXQ4P': 'accepted', '9P4QZS6R': 'taken' });
+  await writeFile(reported, '{}');
+  await assert.rejects(reportDecisions({ settings, fetcher: async () => new Response('', { status: 500 }), read, reported }), /HTTP 500/);
+  assert.deepEqual(JSON.parse(await readFile(reported, 'utf8')), {}, 'невдале передавання не позначено');
+  assert.match(file('scripts/editor-panel.mjs'), /await syncSuggestions\(\{ settings \}\);[\s\S]*await reportDecisions\(\{ settings \}\);/);
+});
+
+test('сторінка «Правки» підтягує свіжі пропозиції з Worker\'а й шукає свою за номером', () => {
+  const page = file('src/pages/edits/index.astro');
+  assert.match(page, /fetch\('\/api\/suggestions\/public'/);
+  assert.match(page, /<script is:inline type="application\/json" data-live-suggestions/);
+  assert.match(page, /data-ref=\{edit\.ref\}/);
+  assert.match(page, /data-ref=\{entry\.ref\}/);
+  assert.match(page, /new URLSearchParams\(location\.search\)\.get\('ref'\)/);
+  assert.doesNotMatch(page, /<script>\s*import/, 'дані історії не потрапляють у скрипт сторінки');
+  assert.match(file('src/pages/games/[slug]/suggest.astro'), /href: `\/edits\/\?ref=\$\{encodeURIComponent\(answer\.id\)\}`/);
+});
+
 test('публічно: на перевірці — номер без підпису; після прийняття — підпис в історії', () => {
   const { edit } = suggestionToQueue(suggestion('engine', 'Unreal Engine', { comment: 'Приватний коментар' }), [game]);
   const pending = publicPendingEdits([{ id: edit.id, origin: 'catalog_community', status: 'needs_review', edit, observedAt: edit.observedAt }]);
@@ -85,6 +126,7 @@ test('публічно: на перевірці — номер без підпи
   assert.deepEqual(pendingRows('game', 'game-cradle', pending).map(row => [row.origin, row.detail]), [['Пропозиція відвідувача', '№ 7K2MXQ4P']]);
   const entry = historyEntry(edit, { changes: edit.changes, appliedAt: '2026-12-11T12:00:00.000Z' });
   assert.equal(entry.author, 'Тарас');
+  assert.equal(entry.ref, '7K2MXQ4P', 'номер лишається в історії: за ним пропозицію знайде її автор');
   assert.doesNotMatch(JSON.stringify(entry), /Приватний/);
   assert.equal(historyDetail(entry), 'Тарас');
   assert.match(file('src/pages/edits/[id].astro'), /\{entry\.author && <div><dt>Автор пропозиції<\/dt><dd>\{entry\.author\}<\/dd><\/div>\}/);

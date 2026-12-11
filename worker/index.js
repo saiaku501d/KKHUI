@@ -57,6 +57,8 @@ export default {
 // IP address with a secret: the address itself is not stored.
 
 export const suggestionRateLimits = {hour: 10, day: 30};
+/** How long the public list keeps a suggestion: enough for its author to see what became of it. */
+export const publicDays = 30;
 
 // The tables are created once per database binding the Worker sees (CREATE … IF NOT EXISTS is safe to repeat).
 const schemaReady = new WeakSet();
@@ -96,14 +98,19 @@ async function withinLimits(db, key, now) {
   return periods.every(([name], index) => counts[index].results[0].count <= suggestionRateLimits[name]);
 }
 
-async function turnstilePassed(env, token, ip, fetcher = fetch) {
-  if (!token || typeof token !== "string") return false;
+/**
+ * Asks Cloudflare whether a Turnstile token is good: {success, codes}. The codes (e.g. invalid-input-secret,
+ * timeout-or-duplicate) say why not; they are not secret and help to find a wrong setting.
+ */
+async function turnstileCheck(env, token, ip, fetcher = fetch) {
+  if (!token || typeof token !== "string") return {success: false, codes: ["missing-input-response"]};
   const body = new FormData();
-  body.append("secret", env.TURNSTILE_SECRET);
+  body.append("secret", String(env.TURNSTILE_SECRET).trim());
   body.append("response", token);
   if (ip) body.append("remoteip", ip);
   const response = await fetcher("https://challenges.cloudflare.com/turnstile/v0/siteverify", {method: "POST", body});
-  return Boolean((await response.json().catch(() => ({})))?.success);
+  const answer = await response.json().catch(() => ({}));
+  return {success: Boolean(answer?.success), codes: Array.isArray(answer?.["error-codes"]) ? answer["error-codes"].map(String) : []};
 }
 
 export async function handleApi(request, env, url, {now = new Date(), fetcher = fetch} = {}) {
@@ -122,8 +129,12 @@ export async function handleApi(request, env, url, {now = new Date(), fetcher = 
     const checked = checkSuggestion(input);
     if (checked.error) return json({error: checked.error}, 400);
     const ip = request.headers.get("cf-connecting-ip") ?? "";
-    if (!(await turnstilePassed(env, input.turnstileToken, ip, fetcher)))
-      return json({error: "Не вдалося підтвердити, що ти людина. Онови сторінку й спробуй ще раз."}, 403);
+    const check = await turnstileCheck(env, input.turnstileToken, ip, fetcher);
+    if (!check.success) {
+      console.error("Turnstile:", check.codes.join(", ") || "no codes");
+      const code = check.codes.length ? ` (код: ${check.codes.join(", ")})` : "";
+      return json({error: `Не вдалося підтвердити, що ти людина. Онови сторінку й спробуй ще раз${code}.`}, 403);
+    }
     await ensureSchema(db);
     const visitor = (await sha256Hex(`${env.SUGGESTIONS_TOKEN}:${ip}`)).slice(0, 32);
     if (!(await withinLimits(db, visitor, now))) return json({error: "Забагато пропозицій поспіль. Спробуй пізніше."}, 429);
@@ -150,6 +161,34 @@ export async function handleApi(request, env, url, {now = new Date(), fetcher = 
     // Old counters of the limits are no longer needed.
     await db.prepare("DELETE FROM rate_limits WHERE period < ?1").bind(`day:${new Date(now.getTime() - 2 * 86400000).toISOString().slice(0, 10)}`).run();
     return json({taken: ids.length});
+  }
+  // Public: the recent suggestions and where they stand, for the «Правки» page — number, game, names of the fields,
+  // status and time; never the values, the comment or the signature (those wait for the moderator).
+  if (url.pathname === "/api/suggestions/public" && request.method === "GET") {
+    await ensureSchema(db);
+    const since = new Date(now.getTime() - publicDays * 86400000).toISOString();
+    const {results} = await db.prepare("SELECT id, created_at, status, payload FROM suggestions WHERE created_at >= ?1 ORDER BY created_at DESC LIMIT 100")
+      .bind(since).all();
+    const suggestions = results.map(row => {
+      const payload = JSON.parse(row.payload);
+      return {ref: row.id, gameId: payload.gameId, fields: Object.keys(payload.changes ?? (payload.field ? {[payload.field]: ""} : {})),
+        status: row.status, createdAt: row.created_at};
+    });
+    return new Response(JSON.stringify({suggestions}), {headers: {
+      "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=30", "x-content-type-options": "nosniff",
+    }});
+  }
+  // The moderator's panel: the decisions made in the local queue, so that the public list shows them.
+  if (url.pathname === "/api/suggestions/decided" && request.method === "POST") {
+    if (!isModerator(request, env)) return json({error: "Немає доступу."}, 401);
+    const decisions = (await request.json().catch(() => ({})))?.decisions;
+    if (!Array.isArray(decisions) || decisions.length > 500 || decisions.some(item =>
+      typeof item?.id !== "string" || !/^[0-9A-Z]{8}$/.test(item.id) || !["accepted", "rejected", "taken"].includes(item.status)))
+      return json({error: "Неправильний перелік."}, 400);
+    await ensureSchema(db);
+    // "taken" undoes a decision reset in the panel. A suggestion not yet taken stays new.
+    if (decisions.length) await db.batch(decisions.map(item => db.prepare("UPDATE suggestions SET status = ?2 WHERE id = ?1 AND status != 'new'").bind(item.id, item.status)));
+    return json({decided: decisions.length});
   }
   return json({error: "Не знайдено."}, 404);
 }

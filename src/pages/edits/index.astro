@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import games from '../../data/games.json';
 import developers from '../../data/developers.json';
+import { suggestionFields } from '../../../worker/suggestions.js';
 import {
   allHistory, editPagePath, fieldsSummary, formatHistoryTime, historyDetail, originLabel, pendingEdits, pendingTitle, statusLabels,
 } from '../../lib/edit-history';
@@ -27,6 +28,14 @@ const waiting = pendingEdits().map(edit => ({
   label: edit.action === 'created' && edit.subject ? newSubject[edit.subject.kind] : null,
 }));
 const applied = allHistory().toSorted((a, b) => b.appliedAt.localeCompare(a.appliedAt));
+
+// Visitors' suggestions are fetched from the site's Worker in the browser, so a new one shows at once with where it
+// stands. Those already on the page (waiting in the queue or applied) are not repeated.
+const live = {
+  known: { pending: waiting.flatMap(({ edit }) => edit.ref ? [edit.ref] : []), applied: applied.flatMap(entry => entry.ref ? [entry.ref] : []) },
+  games: Object.fromEntries(games.map(game => [game.id, { name: game.title || game.originalTitle, href: `/games/${game.slug}/` }])),
+  fields: Object.fromEntries(Object.entries(suggestionFields).map(([key, field]) => [key, field.label])),
+};
 ---
 <BaseLayout title="Правки" description="Правки каталогу: що чекає на перевірку і що змінено останнім часом." noindex>
   <main class="edits-page">
@@ -38,13 +47,12 @@ const applied = allHistory().toSorted((a, b) => b.appliedAt.localeCompare(a.appl
     </p>
 
     <section aria-labelledby="waiting-title">
-      <h2 id="waiting-title">На перевірці <span>{waiting.length}</span></h2>
-      {waiting.length === 0 ? (
-        <p class="empty">Зараз нічого не чекає на перевірку.</p>
-      ) : (
-        <ul class="rows">
+      <h2 id="waiting-title">На перевірці <span data-waiting-count>{waiting.length}</span></h2>
+      <p class="empty" data-waiting-empty hidden={waiting.length > 0}>Зараз нічого не чекає на перевірку.</p>
+      {/* The list is there even when empty: visitors' suggestions are added to it in the browser. */}
+      <ul class="rows" data-waiting>
           {waiting.map(({ edit, subject, label }) => (
-            <li data-status={edit.applying ? 'applying' : 'pending'}>
+            <li data-status={edit.applying ? 'applying' : 'pending'} data-ref={edit.ref}>
               <span class="meta">
                 {edit.at ? <time datetime={edit.at}>{formatHistoryTime(edit.at)}</time> : <span>—</span>}
                 <span>{originLabel(edit.origin)}{edit.ref && <> · № {edit.ref}</>}</span>
@@ -54,8 +62,8 @@ const applied = allHistory().toSorted((a, b) => b.appliedAt.localeCompare(a.appl
               <span class="status">{statusLabels[edit.applying ? 'applying' : 'pending']}</span>
             </li>
           ))}
-        </ul>
-      )}
+      </ul>
+      <script is:inline type="application/json" data-live-suggestions set:html={JSON.stringify(live).replaceAll('<', '\\u003c')} />
     </section>
 
     <section aria-labelledby="applied-title">
@@ -68,7 +76,7 @@ const applied = allHistory().toSorted((a, b) => b.appliedAt.localeCompare(a.appl
           const subject = subjectOf(entry.subject);
           const detail = historyDetail(entry);
           return (
-            <li data-status="applied">
+            <li data-status="applied" data-ref={entry.ref}>
               <span class="meta">
                 <time datetime={entry.appliedAt}>{formatHistoryTime(entry.appliedAt)}</time>
                 <span>{originLabel(entry.origin)}{detail && <> · {detail}</>}</span>
@@ -85,6 +93,87 @@ const applied = allHistory().toSorted((a, b) => b.appliedAt.localeCompare(a.appl
     </section>
   </main>
 </BaseLayout>
+
+<script>
+  // As formatHistoryTime in lib/edit-history (not imported: it would bring the history's data into the script).
+  const formatHistoryTime = (iso: string) => new Intl.DateTimeFormat('uk-UA', {
+    day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Kyiv',
+  }).format(new Date(iso));
+
+  type Live = {
+    known: { pending: string[]; applied: string[] };
+    games: Record<string, { name: string; href: string }>;
+    fields: Record<string, string>;
+  };
+  type Suggestion = { ref: string; gameId: string; fields: string[]; status: string; createdAt: string };
+  // What became of a suggestion, in the Worker's words: new — not taken by the moderator yet; taken — in the queue.
+  const states: Record<string, { label: string; tone: string }> = {
+    new: { label: 'Отримано', tone: 'pending' },
+    taken: { label: 'На перевірці', tone: 'pending' },
+    accepted: { label: 'Прийнято, з’явиться після оновлення сайту', tone: 'applying' },
+    rejected: { label: 'Відхилено', tone: 'rejected' },
+  };
+
+  const list = document.querySelector<HTMLElement>('[data-waiting]');
+  const data = document.querySelector('[data-live-suggestions]')?.textContent;
+  const wanted = new URLSearchParams(location.search).get('ref')?.trim().toUpperCase() ?? '';
+
+  const highlight = () => {
+    if (!/^[0-9A-Z]{8}$/.test(wanted)) return false;
+    const row = document.querySelector<HTMLElement>(`[data-ref="${wanted}"]`);
+    if (!row) return false;
+    row.classList.add('wanted');
+    row.scrollIntoView({ block: 'center' });
+    return true;
+  };
+
+  // The page's styles are scoped (data-astro-cid-…): rows made here carry the same mark as the list.
+  const scope = list?.getAttributeNames().find(name => name.startsWith('data-astro-cid-'));
+  const make = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLElementTagNameMap[K]> = {}) => {
+    const element = Object.assign(document.createElement(tag), props);
+    if (scope) element.setAttribute(scope, '');
+    return element;
+  };
+
+  const row = (item: Suggestion, live: Live) => {
+    const state = states[item.status] ?? states.taken;
+    const li = make('li');
+    li.dataset.status = state.tone;
+    li.dataset.ref = item.ref;
+    const meta = make('span', { className: 'meta' });
+    meta.append(make('time', { dateTime: item.createdAt, textContent: formatHistoryTime(item.createdAt) }),
+      make('span', { textContent: `Пропозиція відвідувача · № ${item.ref}` }));
+    const subject = make('span', { className: 'subject' });
+    const game = live.games[item.gameId];
+    subject.append(game ? make('a', { href: game.href, textContent: game.name }) : 'Запис каталогу');
+    const names = item.fields.map(key => live.fields[key] ?? key);
+    li.append(meta, subject, make('span', { className: 'fields', textContent: names.join(', ') || 'Правка' }),
+      make('span', { className: 'status', textContent: state.label }));
+    return li;
+  };
+
+  if (list && data) {
+    const live: Live = JSON.parse(data);
+    const known = new Set([...live.known.pending, ...live.known.applied]);
+    const found = highlight();
+    fetch('/api/suggestions/public', { headers: { accept: 'application/json' } })
+      .then(response => response.ok ? response.json() : null)
+      .then((answer: { suggestions?: Suggestion[] } | null) => {
+        // A suggestion already on the page (waiting or applied) is not repeated.
+        const fresh = (answer?.suggestions ?? []).filter(item => /^[0-9A-Z]{8}$/.test(item.ref) && !known.has(item.ref));
+        if (!fresh.length) return;
+        // Newest first, before the queue's own rows.
+        list.prepend(...fresh.map(item => row(item, live)));
+        const count = document.querySelector('[data-waiting-count]');
+        // A rejected suggestion stays listed for its author to see, but no longer waits.
+        if (count) count.textContent = String(list.querySelectorAll(':scope > li:not([data-status="rejected"])').length);
+        document.querySelector<HTMLElement>('[data-waiting-empty]')?.setAttribute('hidden', '');
+        if (!found) highlight();
+      })
+      // Locally (astro dev / preview) there is no Worker: the page stays as built.
+      .catch(() => {});
+  }
+</script>
 
 <style>
   .edits-page{width:min(100% - 32px, 900px);margin:36px auto 54px}
@@ -107,4 +196,7 @@ const applied = allHistory().toSorted((a, b) => b.appliedAt.localeCompare(a.appl
   .status{grid-column:2;grid-row:1 / span 3;align-self:center;font-size:.7rem;font-weight:700;padding:3px 8px;border-radius:5px;white-space:nowrap;background:#1d3a2c;color:#bdf0d2}
   [data-status='pending'] .status{background:#3d3218;color:#f5dc9d}
   [data-status='applying'] .status{background:#1e3050;color:#c3d7ff}
+  [data-status='rejected'] .status{background:#2d2f36;color:#b9c0cc}
+  /* The suggestion the visitor came for (/edits/?ref=…). */
+  .rows li.wanted{margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:8px;background:#1c2638;outline:1px solid #4a6aa8}
 </style>

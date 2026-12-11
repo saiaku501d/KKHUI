@@ -18,6 +18,8 @@ export type HistoryEntry = {
   sourceUrl?: string;
   /** A visitor's signature, for an applied suggestion. */
   author?: string;
+  /** The public number of a visitor's suggestion. */
+  ref?: string;
   fieldsOnly?: true;
   changes: Change[];
 };

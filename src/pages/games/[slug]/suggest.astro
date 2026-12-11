@@ -195,7 +195,9 @@ const fields = Object.entries(suggestionFields).map(([key, field]) => ({
         form.reset();
         refresh();
         status.dataset.tone = 'ok';
-        status.textContent = `Дякуємо! Номер пропозиції: ${answer.id}. Її видно на сторінці «Правки», поки модератор її перевіряє.`;
+        // The number links to the «Правки» page, which finds the suggestion and shows where it stands.
+        const link = Object.assign(document.createElement('a'), { href: `/edits/?ref=${encodeURIComponent(answer.id)}`, textContent: 'на сторінці «Правки»' });
+        status.replaceChildren(`Дякуємо! Номер пропозиції: ${answer.id}. Її стан видно `, link, ', поки модератор її перевіряє.');
       } catch (error) {
         status.dataset.tone = 'error';
         status.textContent = error instanceof Error ? error.message : 'Не вдалося надіслати.';
