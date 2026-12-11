@@ -1,34 +1,71 @@
 // Visitors' suggestions of edits: which fields of a game can be suggested and how a suggestion is checked.
-// Plain JS without imports: the same rules run in the Worker (on submit), on the site (the form) and in the local
-// panel (when a suggestion becomes an edit in the review queue). Nothing a visitor sends changes the catalog by
-// itself: every suggestion is an edit the moderator accepts or rejects.
+// The same rules run in the Worker (on submit), on the site (the form) and in the local panel (when a suggestion
+// becomes an edit in the review queue); the only import is the catalog's own date rules, plain JS too. Nothing a
+// visitor sends changes the catalog by itself: every suggestion is an edit the moderator accepts or rejects.
+import {DATE_HEADINGS, DATE_TYPES, isValidPartialDate} from "../scripts/game-dates.mjs";
 
 /** Release statuses a visitor may suggest («Не перевірено» says nothing new). */
 export const suggestedReleaseStatuses = ["released", "in_development", "announced", "early_access", "cancelled", "unknown"];
 
+const dateField = slot => ({label: DATE_HEADINGS[slot], kind: "date", optional: true, options: Object.keys(DATE_TYPES[slot]), field: `dates.${slot}`});
+
 /**
  * Fields of a game a visitor may suggest, in the order of the form. `kind` text: a line of text (`optional` — may be
- * suggested empty, to remove it); choice: one of `options`. `field` is the editable field the value goes to.
+ * suggested empty, to remove it); choice: one of `options`; developers: the catalog's developers of the game, by ID
+ * (`max` of them); date: `{date, kind, sourceUrl}` — a date of the game with what happened (one of `options`) and the
+ * page that shows it, or "" to remove it. `field` is the editable field the value goes to.
  */
-/** @type {Record<string, {label: string, kind: "text" | "choice", max?: number, optional?: boolean, options?: string[], field: string}>} */
+/** @type {Record<string, {label: string, kind: "text" | "choice" | "developers" | "date", max?: number, optional?: boolean, options?: string[], field: string}>} */
 export const suggestionFields = {
   title: {label: "Українська назва", kind: "text", max: 300, optional: true, field: "title"},
   originalTitle: {label: "Оригінальна назва", kind: "text", max: 300, field: "originalTitle"},
   titleTranslation: {label: "Переклад назви", kind: "text", max: 300, optional: true, field: "titleTranslation"},
+  developerIds: {label: "Розробники", kind: "developers", max: 10, field: "developerIds"},
   engine: {label: "Рушій", kind: "text", max: 80, optional: true, field: "engine"},
   releaseStatus: {label: "Статус релізу", kind: "choice", options: suggestedReleaseStatuses, field: "releaseStatus"},
   ukLocalization: {label: "Українська локалізація", kind: "choice", options: ["available", "unavailable"], field: "localization.uk"},
+  ruLocalization: {label: "Російська локалізація", kind: "choice", options: ["available", "unavailable"], field: "localization.ru"},
   adultLevel: {label: "Вміст", kind: "choice", options: ["explicit", "erotic"], field: "adultContent"},
+  firstKnown: dateField("firstKnown"),
+  lastActivity: dateField("lastActivity"),
+  releaseMilestone: dateField("releaseMilestone"),
 };
 
 export const suggestionLimits = {comment: 1000, author: 60, sourceUrl: 500};
 
 const clean = value => typeof value === "string" ? value.normalize("NFC").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "").trim() : "";
 
+const recordId = value => typeof value === "string" && /^[a-z0-9][a-z0-9-]{0,199}$/.test(value);
+/** An https page without a login in it; "" when it is not one. */
+const pageUrl = raw => {
+  const value = clean(raw);
+  const url = URL.parse(value);
+  return url && ["https:", "http:"].includes(url.protocol) && !url.username && !url.password && value.length <= suggestionLimits.sourceUrl ? value : "";
+};
+
 /** Checks one suggested value of a field; returns the clean value or `{error}`. */
 function checkValue(key, raw) {
   const field = Object.hasOwn(suggestionFields, key) ? suggestionFields[key] : null;
   if (!field) return {error: "Це поле поки не можна запропонувати."};
+  if (field.kind === "developers") {
+    if (!Array.isArray(raw) || !raw.every(recordId)) return {error: "Неправильне значення."};
+    if (!raw.length) return {error: `${field.label}: залиш хоча б одного.`};
+    if (raw.length > (field.max ?? 10) || new Set(raw).size !== raw.length) return {error: `${field.label}: до ${field.max} різних.`};
+    return {value: [...raw]};
+  }
+  if (field.kind === "date") {
+    if (raw === "") return {value: ""};
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {error: "Неправильне значення."};
+    const date = clean(raw.date);
+    const kind = clean(raw.kind);
+    if (!isValidPartialDate(date)) return {error: `${field.label}: дата — рік, рік-місяць або повна дата (2024, 2024-05, 2024-05-17).`};
+    if (!field.options?.includes(kind)) return {error: `${field.label}: обери, що саме відбулося.`};
+    // The catalog keeps https sources of dates only.
+    const sourceUrl = pageUrl(raw.sourceUrl);
+    if (!sourceUrl.startsWith("https://")) return {error: `${field.label}: потрібне джерело — адреса сторінки з https://.`};
+    return {value: {date, kind, sourceUrl}};
+  }
+  if (typeof raw !== "string") return {error: "Неправильне значення."};
   const value = clean(raw).replace(/\s+/g, " ");
   if (field.kind === "choice" && !field.options?.includes(value)) return {error: `${field.label}: обери значення зі списку.`};
   if (field.kind === "text" && !value && !field.optional) return {error: `${field.label}: вкажи значення.`};
@@ -44,23 +81,18 @@ function checkValue(key, raw) {
 export function checkSuggestion(input) {
   if (!input || typeof input !== "object") return {error: "Порожня пропозиція."};
   const gameId = clean(input.gameId);
-  if (!/^[a-z0-9][a-z0-9-]{0,199}$/.test(gameId)) return {error: "Невідома гра."};
+  if (!recordId(gameId)) return {error: "Невідома гра."};
   const given = input.changes && typeof input.changes === "object" && !Array.isArray(input.changes) ? Object.entries(input.changes) : [];
   if (!given.length) return {error: "Зміни хоча б одне поле."};
   if (given.length > Object.keys(suggestionFields).length) return {error: "Забагато полів."};
   const changes = {};
   for (const [key, raw] of given) {
-    if (typeof raw !== "string") return {error: "Неправильне значення."};
     const checked = checkValue(key, raw);
     if (checked.error) return {error: checked.error};
     changes[key] = checked.value;
   }
-  const sourceUrl = clean(input.sourceUrl);
-  if (sourceUrl) {
-    const url = URL.parse(sourceUrl);
-    if (!url || !["https:", "http:"].includes(url.protocol) || url.username || url.password || sourceUrl.length > suggestionLimits.sourceUrl)
-      return {error: "Джерело — адреса сторінки, що починається з https://."};
-  }
+  const sourceUrl = pageUrl(input.sourceUrl);
+  if (clean(input.sourceUrl) && !sourceUrl) return {error: "Джерело — адреса сторінки, що починається з https://."};
   const comment = clean(input.comment).slice(0, suggestionLimits.comment + 1);
   if (comment.length > suggestionLimits.comment) return {error: `Коментар — не довше ${suggestionLimits.comment} символів.`};
   // The signature is optional: with it the accepted edit names its author (thanks, statistics).

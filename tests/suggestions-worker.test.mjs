@@ -41,8 +41,28 @@ test('перевірка пропозиції: кілька полів одра�
   assert.match(checkSuggestion({ ...good, author: 'https://spam.example' }).error, /без посилань/);
   assert.match(checkSuggestion({ ...good, sourceUrl: 'javascript:alert(1)' }).error, /https/);
   assert.match(checkSuggestion({ ...good, gameId: '../x' }).error, /Невідома гра/);
-  assert.deepEqual(Object.keys(suggestionFields), ['title', 'originalTitle', 'titleTranslation', 'engine', 'releaseStatus', 'ukLocalization', 'adultLevel']);
+  assert.deepEqual(Object.keys(suggestionFields), ['title', 'originalTitle', 'titleTranslation', 'developerIds', 'engine', 'releaseStatus',
+    'ukLocalization', 'ruLocalization', 'adultLevel', 'firstKnown', 'lastActivity', 'releaseMilestone']);
   assert.match(suggestionNumber(), /^[2-9A-HJ-NP-Z]{8}$/);
+});
+
+test('перевірка пропозиції: розробники за ID, дати з тим, що відбулося, і джерелом, російська локалізація', () => {
+  const date = { date: ' 2024-05 ', kind: 'announcement', sourceUrl: 'https://store.example/game' };
+  const changes = { developerIds: ['dev-a', 'dev-b'], firstKnown: date, releaseMilestone: '', ruLocalization: 'unavailable' };
+  assert.deepEqual(checkSuggestion({ ...good, changes }).suggestion.changes,
+    { ...changes, firstKnown: { ...date, date: '2024-05' } }, 'порожня дата — прибрати її');
+  const error = extra => checkSuggestion({ ...good, changes: extra }).error;
+  assert.match(error({ developerIds: [] }), /хоча б одного/);
+  assert.match(error({ developerIds: ['dev-a', 'dev-a'] }), /різних/);
+  assert.match(error({ developerIds: Array.from({ length: 11 }, (_, i) => `dev-${i}`) }), /до 10/);
+  assert.match(error({ developerIds: ['../x'] }), /Неправильне значення/);
+  assert.match(error({ developerIds: 'dev-a' }), /Неправильне значення/);
+  assert.match(error({ firstKnown: { ...date, date: '2024-02-30' } }), /Перші відомості про гру: дата/);
+  assert.match(error({ firstKnown: { ...date, kind: 'full_release' } }), /обери, що саме відбулося/, 'вид події — лише свого рядка');
+  assert.match(error({ lastActivity: { date: '2025', kind: 'devlog' } }), /потрібне джерело/);
+  assert.match(error({ lastActivity: { date: '2025', kind: 'devlog', sourceUrl: 'http://dev.example' } }), /https/, 'джерела дат — лише https, як у каталозі');
+  assert.match(error({ releaseMilestone: ['2025'] }), /Неправильне значення/);
+  assert.match(error({ ruLocalization: 'not_collected' }), /Російська локалізація: обери/);
 });
 
 test('API: пропозиція зберігається з номером; IP не зберігається; модератор забирає й позначає взятими', async () => {

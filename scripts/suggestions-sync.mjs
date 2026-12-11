@@ -9,6 +9,7 @@ import {readFile, rename, rm, writeFile, mkdir} from "node:fs/promises";
 import {dirname} from "node:path";
 import {fileURLToPath} from "node:url";
 import {makeCatalogEdit, queueImportedEdits} from "./catalog-edits.mjs";
+import {DATE_TYPES} from "./game-dates.mjs";
 import {suggestionFields} from "../worker/suggestions.js";
 
 const at = path => fileURLToPath(new URL(`../${path}`, import.meta.url));
@@ -32,7 +33,15 @@ function withSuggestion(game, changes) {
   for (const [key, value] of Object.entries(changes)) {
     const spec = suggestionFields[key];
     if (!spec) continue;
-    if (spec.field === "localization.uk") next.localization = {...next.localization, uk: value};
+    const [section, part] = spec.field.split(".");
+    if (section === "localization") next.localization = {...next.localization, [part]: value};
+    else if (section === "dates") {
+      const dates = {...next.dates};
+      if (value) dates[part] = value; else delete dates[part];
+      if (Object.keys(dates).length) next.dates = dates; else delete next.dates;
+      // A full release sets the year of the game, as in the editor.
+      if (part === "releaseMilestone" && value?.kind === "full_release") next.year = Number(value.date.slice(0, 4));
+    }
     else if (spec.field === "adultContent") next.adultContent = {level: value};
     else if (spec.field === "engine") next.engine = value || null;
     else if (spec.field === "titleTranslation") { if (value) next.titleTranslation = value; else delete next.titleTranslation; }
@@ -41,15 +50,24 @@ function withSuggestion(game, changes) {
   return next;
 }
 
+/** A suggested value in words, for the moderator's message. */
+function describe(key, value, developers) {
+  if (Array.isArray(value)) return value.map(id => developers?.find(item => item.id === id)?.name ?? `${id} (немає в каталозі)`).join(", ");
+  if (value && typeof value === "object") return `${value.date}, ${DATE_TYPES[key]?.[value.kind] ?? value.kind} — ${value.sourceUrl}`;
+  return value || "(порожньо)";
+}
+
 /**
  * A suggestion as one edit of the review queue with every changed field ({edit}), or as a message when it names no
- * known game or changes nothing ({message}).
+ * known game or developer, or changes nothing ({message}).
  */
-export function suggestionToQueue(suggestion, games) {
+export function suggestionToQueue(suggestion, games, developers) {
   const game = games.find(item => item.id === suggestion.gameId);
   const title = game ? game.title || game.originalTitle || game.id : suggestion.gameId;
   const changes = suggestedChanges(suggestion);
-  const edit = game ? makeCatalogEdit({
+  // Developers come from the form's list; one the catalog no longer has makes the suggestion a message.
+  const unknown = developers ? (changes.developerIds ?? []).filter(id => !developers.some(item => item.id === id)) : [];
+  const edit = game && !unknown.length ? makeCatalogEdit({
     id: `community:${suggestion.id}`, origin: "community", kind: "game", recordId: game.id, before: game,
     after: withSuggestion(game, changes), title, sourceUrl: suggestion.sourceUrl, observedAt: suggestion.createdAt,
   }) : null;
@@ -57,11 +75,11 @@ export function suggestionToQueue(suggestion, games) {
     return {edit: {...edit, ...(suggestion.author ? {author: suggestion.author} : {}), ref: suggestion.id,
       ...(suggestion.comment ? {comment: suggestion.comment} : {})}};
   }
-  const listed = Object.entries(changes).map(([key, value]) => `${suggestionFields[key]?.label ?? key}: ${value || "(порожньо)"}`);
+  const listed = Object.entries(changes).map(([key, value]) => `${suggestionFields[key]?.label ?? key}: ${describe(key, value, developers)}`);
+  const why = !game ? "Гру не знайдено в каталозі." : unknown.length ? "Розробника немає в каталозі." : "У каталозі вже так — змін немає.";
   return {message: {
     id: suggestion.id, type: "correction", gameId: game ? game.id : null, title: `${title}: пропозиція відвідувача`,
-    message: [`Підпис: ${suggestion.author || "—"}`, ...listed,
-      game ? "У каталозі вже так — змін немає." : "Гру не знайдено в каталозі.", suggestion.comment].filter(Boolean).join("\n"),
+    message: [`Підпис: ${suggestion.author || "—"}`, ...listed, why, suggestion.comment].filter(Boolean).join("\n"),
     sourceUrls: suggestion.sourceUrl ? [suggestion.sourceUrl] : [], submittedAt: suggestion.createdAt,
   }};
 }
@@ -83,17 +101,18 @@ async function addToInbox(messages, path) {
  * Takes the new suggestions into the queue and marks them taken in the Worker. Edits are queued before marking:
  * a failure in between at worst takes a suggestion twice (the queue keeps one per number), never loses it.
  */
-export async function syncSuggestions({settings, fetcher = fetch, games, queue = queueImportedEdits, inbox = at(inboxPath)}) {
+export async function syncSuggestions({settings, fetcher = fetch, games, developers, queue = queueImportedEdits, inbox = at(inboxPath)}) {
   const headers = {authorization: `Bearer ${settings.token}`};
   const response = await fetcher(`${settings.base}/api/suggestions`, {headers, signal: AbortSignal.timeout(15000)});
   if (!response.ok) throw new Error(`Пропозиції відвідувачів: сайт відповів HTTP ${response.status}${response.status === 401 ? " (перевір SUGGESTIONS_TOKEN)" : ""}.`);
   const {suggestions = []} = await response.json();
   if (!suggestions.length) return {taken: 0, edits: 0, messages: 0};
   const catalog = games ?? JSON.parse(await readFile(at("src/data/games.json"), "utf8"));
+  const people = developers ?? JSON.parse(await readFile(at("src/data/developers.json"), "utf8"));
   const edits = new Map();
   const messages = [];
   for (const suggestion of suggestions) {
-    const item = suggestionToQueue(suggestion, catalog);
+    const item = suggestionToQueue(suggestion, catalog, people);
     if (item.edit) edits.set(item.edit.id, item.edit);
     else messages.push(item.message);
   }

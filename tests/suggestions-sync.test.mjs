@@ -45,6 +45,23 @@ test('без підпису — правка без автора', () => {
   assert.equal(historyEntry(edit, { changes: edit.changes, appliedAt: '2026-12-11T12:00:00.000Z' }).author, undefined);
 });
 
+test('розробники, дати й російська локалізація стають полями правки; повний реліз задає рік; невідомий розробник — повідомлення', () => {
+  const developers = [{ id: 'dev-a', name: 'Студія А' }, { id: 'dev-b', name: 'Студія Б' }];
+  const full = { ...game, developerIds: ['dev-a'], year: 2023, dates: { firstKnown: { date: '2022', kind: 'announcement' } } };
+  const release = { date: '2025-03-01', kind: 'full_release', sourceUrl: 'https://store.example/game' };
+  const { edit } = suggestionToQueue({ ...suggestion('developerIds', ['dev-a', 'dev-b']),
+    changes: { developerIds: ['dev-a', 'dev-b'], releaseMilestone: release, firstKnown: '', ruLocalization: 'available' } }, [full], developers);
+  assert.deepEqual(Object.fromEntries(edit.changes.map(change => [change.field, change.after])), {
+    developerIds: ['dev-a', 'dev-b'], year: 2025, 'dates.firstKnown': undefined, 'dates.releaseMilestone': release, 'localization.ru': 'available',
+  });
+  const unknown = suggestionToQueue({ ...suggestion('developerIds', ['dev-a', 'dev-gone']) }, [full], developers);
+  assert.equal(unknown.edit, undefined);
+  assert.match(unknown.message.message, /Розробники: Студія А, dev-gone \(немає в каталозі\)/);
+  assert.match(unknown.message.message, /Розробника немає в каталозі/);
+  const dated = suggestionToQueue({ ...suggestion('lastActivity', { date: '2025-01', kind: 'devlog', sourceUrl: 'https://dev.example/log' }), gameId: 'game-gone' }, [full], developers);
+  assert.match(dated.message.message, /Остання підтверджена активність: 2025-01, Devlog про розробку — https:\/\/dev\.example\/log/);
+});
+
 test('пропозиція без змін чи до невідомої гри — повідомлення в черзі, а не правка', () => {
   const same = suggestionToQueue(suggestion('releaseStatus', 'released', { comment: 'Перевірте' }), [game]);
   assert.equal(same.edit, undefined);
@@ -146,6 +163,9 @@ test('сторінка гри веде на форму пропозиції; ф�
   assert.match(form, /\{fields\.map\(field => \(\s*<div class="field" data-suggest-field=\{field\.key\}/);
   assert.doesNotMatch(form, /data-field>/, 'немає центрального вибору поля');
   assert.doesNotMatch(form, /name="author"[^>]*required/);
+  assert.match(form, /<datalist id="developer-options">/);
+  assert.match(form, /data-date-part="sourceUrl"/);
+  assert.match(form, /import \{ checkSuggestion \} from '\.\.\/\.\.\/\.\.\/\.\.\/worker\/suggestions\.js';/, 'форма перевіряє тими самими правилами, що й Worker');
 });
 
 test('«Скинути рішення» лишає пропозицію відвідувача в черзі (її ніхто не відновить)', () => {
