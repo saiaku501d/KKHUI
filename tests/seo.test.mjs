@@ -42,3 +42,22 @@ test('robots.txt і карта сайту: усе, крім сторінок п�
   assert.doesNotMatch(xml, /\/edits\//);
   assert.doesNotMatch(await sitemap({ site: undefined }).text(), /<url>/);
 });
+
+test('назви: коротка «Хтива ігротека» й описова «Каталог хтивих українських ігор»; у прев\'ю — без повтору', async () => {
+  const { siteName, siteFullName, documentTitle } = await import('../src/lib/site.ts');
+  assert.deepEqual([siteName, siteFullName], ['Хтива ігротека', 'Каталог хтивих українських ігор']);
+  assert.equal(documentTitle('Ігри'), 'Ігри — Хтива ігротека');
+  assert.equal(documentTitle(), 'Хтива ігротека — каталог хтивих українських ігор');
+  const layout = file('src/layouts/BaseLayout.astro');
+  assert.match(layout, /<title>\{documentTitle\(title\)\}<\/title>/);
+  assert.match(layout, /<meta property="og:site_name" content=\{siteName\} \/>/);
+  assert.match(layout, /<meta property="og:title" content=\{title \?\? siteFullName\} \/>/);
+  assert.match(layout, /class="brand"[^>]*>\s*\{siteName\}/);
+  assert.match(layout, /<strong>\{siteName\}<\/strong>\s*<span>\{siteFullName\} · 18\+<\/span>/);
+  assert.match(file('src/pages/index.astro'), /<h1>\{siteFullName\}<\/h1>/);
+  // Pages give only their own title: the names are added by the layout.
+  for (const page of ['index.astro', 'games/index.astro', 'games/[slug].astro', 'developers/index.astro', 'developers/[slug].astro',
+    'news/index.astro', 'news/[slug].astro', 'about.astro', 'warnings.astro', 'rights-holders.astro', '404.astro'])
+    assert.doesNotMatch(file(`src/pages/${page}`), /title="[^"]*(Каталог|ігротека)|Каталог українських ігор|NSFW/, page);
+  assert.doesNotMatch(file('src/pages/index.astro'), /<BaseLayout\s+title=/);
+});

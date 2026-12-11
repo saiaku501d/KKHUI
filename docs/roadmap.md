@@ -4,6 +4,8 @@
 - **Публікація на Cloudflare Workers:** створити Worker з Git за README («Публікація»): назва `khtyva-ihroteka`, змінні збірки `SITE_URL` і `PUBLIC_COVERS_BASE=/images`, перевірка після розгортання. Зображень ігор у репозиторії не зберігати — лише посилання та R2.
 - **Зображення в R2:** викладено; лишилося перевірити на опублікованому сайті (`/images/…`).
 
+- **Статистика:** створити сайт у Cloudflare Web Analytics і задати `PUBLIC_CF_ANALYTICS_TOKEN`; за бажання — Google Search Console (`PUBLIC_GOOGLE_SITE_VERIFICATION`, потім подати `sitemap.xml`) (README, «Статистика й пошук»).
+
 ## Зображення (повернутися згодом)
 - **Аватари розробників у R2:** інструменти готові (`npm run avatars:download`, `npm run covers:upload` викладає й аватари, сайт показує `/avatars/…` з R2). Лишилося запустити на комп'ютері редактора, закомітити `developers.json` і викласти файли.
 - **Запасні обкладинки itch.io:** 6 ігор мають посилання на itch.io, але не мають обкладинки itch.io. Локально: `node scripts/itch-cover-pipeline.mjs scan`, далі `approve` і `apply --url --write` (з хмари itch.io відповідає 429).
