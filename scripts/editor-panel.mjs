@@ -19,7 +19,7 @@ import { renderParticipationEditor, saveParticipationFromForm } from "./particip
 import { fetchNewsDraft, renderNewsEditor, saveNews } from "./news-editor.mjs";
 import { fetchMaterialDraft, renderMaterialsEditor, saveMaterial } from "./materials-editor.mjs";
 import { renderCatalogNewsEditor, saveCatalogNews } from "./catalog-news-editor.mjs";
-import { suggestionSettings, syncSuggestions } from "./suggestions-sync.mjs";
+import { reportDecisions, suggestionSettings, syncSuggestions } from "./suggestions-sync.mjs";
 import { decideCatalogEdit, editableFields, proposalInput } from "./catalog-edits.mjs";
 import { historyFieldName } from "./edit-fields.mjs";
 import { textDiff } from "./text-diff.mjs";
@@ -64,6 +64,8 @@ async function takeSuggestions() {
   suggestionSync.at = Date.now();
   try {
     const result = await syncSuggestions({ settings });
+    // The decisions made since: the public «Правки» page shows what became of each suggestion.
+    await reportDecisions({ settings });
     if (result.taken) Object.assign(suggestionSync, { text: `Нових пропозицій відвідувачів: ${result.taken}.`, error: false });
     else if (suggestionSync.error) Object.assign(suggestionSync, { text: "", error: false });
   } catch (error) {

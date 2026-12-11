@@ -508,6 +508,9 @@ const editHistory = loadData("src/data/edit-history.json", z.strictObject({
     origin: text,
     action: z.enum(["created", "updated"]),
     sourceUrl: z.httpUrl().optional(),
+    // A visitor's suggestion: the optional signature and the public number.
+    author: z.string().trim().min(1).max(60).optional(),
+    ref: z.string().regex(/^[0-9A-Z]{8}$/).optional(),
     fieldsOnly: z.literal(true).optional(),
     changes: z.array(z.strictObject({ field: text, before: z.unknown().optional(), after: z.unknown().optional() })).min(1),
 }));

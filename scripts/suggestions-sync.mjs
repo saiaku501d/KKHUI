@@ -2,7 +2,8 @@
 // (at most once a minute), so the moderator only reviews; `npm run suggestions:pull` does the same by hand.
 // Each suggestion becomes an edit of the game, like one from the editor (origin «community», with the author's
 // signature if given, comment and number); one that would change nothing goes to the queue as a message. Taken suggestions
-// are marked so in the Worker's database and are not taken again.
+// are marked so in the Worker's database and are not taken again; the moderator's decisions are told to it too, so
+// the public «Правки» page shows what became of each suggestion.
 // Needs in .env: SUGGESTIONS_URL (the site's address) and SUGGESTIONS_TOKEN (the same secret as in the Worker).
 import {readFile, rename, rm, writeFile, mkdir} from "node:fs/promises";
 import {dirname} from "node:path";
@@ -106,6 +107,52 @@ export async function syncSuggestions({settings, fetcher = fetch, games, queue =
   return {taken: suggestions.length, edits: edits.size, messages: messages.length};
 }
 
+export const reportedPath = "data/inbox/reported-suggestions.json";
+
+/**
+ * The moderator's decisions on visitors' suggestions, by number: from the queue's edits (catalog-edits.json) and
+ * from the messages (queue-decisions.json). Only what was accepted or rejected.
+ */
+export function suggestionDecisions(editsStore, queueDecisions) {
+  const decided = {};
+  for (const {edit, decision} of Object.values(editsStore?.entries ?? {})) {
+    if (edit?.origin === "community" && /^[0-9A-Z]{8}$/.test(edit.ref ?? "") && ["accepted", "rejected"].includes(decision?.verdict))
+      decided[edit.ref] = decision.verdict;
+  }
+  for (const [id, decision] of Object.entries(queueDecisions?.decisions ?? {})) {
+    const ref = /^community:([0-9A-Z]{8})$/.exec(id)?.[1];
+    if (ref && ["accepted", "rejected"].includes(decision?.verdict)) decided[ref] = decision.verdict;
+  }
+  return decided;
+}
+
+/**
+ * Tells the Worker the decisions it does not know yet, so the public «Правки» page shows what became of each
+ * suggestion. What was told is remembered in data/inbox/reported-suggestions.json (not in git).
+ */
+export async function reportDecisions({settings, fetcher = fetch, read = path => readFile(at(path), "utf8"), reported = at(reportedPath)}) {
+  const json = path => read(path).then(JSON.parse, error => error.code === "ENOENT" ? null : Promise.reject(error));
+  const decided = suggestionDecisions(await json("data/review/catalog-edits.json"), await json("data/review/queue-decisions.json"));
+  const known = await readFile(reported, "utf8").then(JSON.parse, error => error.code === "ENOENT" ? {} : Promise.reject(error));
+  // A decision reset in the panel turns the suggestion back to «на перевірці» ("taken").
+  for (const id of Object.keys(known)) if (!decided[id] && known[id] !== "taken") decided[id] = "taken";
+  const fresh = Object.entries(decided).filter(([id, status]) => (known[id] ?? "taken") !== status).slice(0, 500);
+  if (!fresh.length) return 0;
+  const response = await fetcher(`${settings.base}/api/suggestions/decided`, {
+    method: "POST", headers: {authorization: `Bearer ${settings.token}`, "content-type": "application/json"},
+    body: JSON.stringify({decisions: fresh.map(([id, status]) => ({id, status}))}), signal: AbortSignal.timeout(15000),
+  });
+  if (!response.ok) throw new Error(`Пропозиції відвідувачів: не вдалося передати рішення (HTTP ${response.status}).`);
+  const next = {...known, ...Object.fromEntries(fresh)};
+  await mkdir(dirname(reported), {recursive: true});
+  const tmp = `${reported}.${process.pid}.tmp`;
+  try {
+    await writeFile(tmp, JSON.stringify(next, null, 2) + "\n", {flag: "wx"});
+    await rename(tmp, reported);
+  } finally { await rm(tmp, {force: true}); }
+  return fresh.length;
+}
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   try { process.loadEnvFile(at(".env")); } catch (error) { if (error.code !== "ENOENT") throw error; }
   const settings = suggestionSettings();
@@ -114,5 +161,6 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     process.exit(1);
   }
   const result = await syncSuggestions({settings});
-  console.log(`Нових пропозицій: ${result.taken} (правок у черзі: ${result.edits}, повідомлень: ${result.messages}).`);
+  const decided = await reportDecisions({settings});
+  console.log(`Нових пропозицій: ${result.taken} (правок у черзі: ${result.edits}, повідомлень: ${result.messages}). Передано рішень: ${decided}.`);
 }

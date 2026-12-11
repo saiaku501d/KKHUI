@@ -57,6 +57,8 @@ export default {
 // IP address with a secret: the address itself is not stored.
 
 export const suggestionRateLimits = {hour: 10, day: 30};
+/** How long the public list keeps a suggestion: enough for its author to see what became of it. */
+export const publicDays = 30;
 
 // The tables are created once per database binding the Worker sees (CREATE … IF NOT EXISTS is safe to repeat).
 const schemaReady = new WeakSet();
@@ -159,6 +161,34 @@ export async function handleApi(request, env, url, {now = new Date(), fetcher = 
     // Old counters of the limits are no longer needed.
     await db.prepare("DELETE FROM rate_limits WHERE period < ?1").bind(`day:${new Date(now.getTime() - 2 * 86400000).toISOString().slice(0, 10)}`).run();
     return json({taken: ids.length});
+  }
+  // Public: the recent suggestions and where they stand, for the «Правки» page — number, game, names of the fields,
+  // status and time; never the values, the comment or the signature (those wait for the moderator).
+  if (url.pathname === "/api/suggestions/public" && request.method === "GET") {
+    await ensureSchema(db);
+    const since = new Date(now.getTime() - publicDays * 86400000).toISOString();
+    const {results} = await db.prepare("SELECT id, created_at, status, payload FROM suggestions WHERE created_at >= ?1 ORDER BY created_at DESC LIMIT 100")
+      .bind(since).all();
+    const suggestions = results.map(row => {
+      const payload = JSON.parse(row.payload);
+      return {ref: row.id, gameId: payload.gameId, fields: Object.keys(payload.changes ?? (payload.field ? {[payload.field]: ""} : {})),
+        status: row.status, createdAt: row.created_at};
+    });
+    return new Response(JSON.stringify({suggestions}), {headers: {
+      "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=30", "x-content-type-options": "nosniff",
+    }});
+  }
+  // The moderator's panel: the decisions made in the local queue, so that the public list shows them.
+  if (url.pathname === "/api/suggestions/decided" && request.method === "POST") {
+    if (!isModerator(request, env)) return json({error: "Немає доступу."}, 401);
+    const decisions = (await request.json().catch(() => ({})))?.decisions;
+    if (!Array.isArray(decisions) || decisions.length > 500 || decisions.some(item =>
+      typeof item?.id !== "string" || !/^[0-9A-Z]{8}$/.test(item.id) || !["accepted", "rejected", "taken"].includes(item.status)))
+      return json({error: "Неправильний перелік."}, 400);
+    await ensureSchema(db);
+    // "taken" undoes a decision reset in the panel. A suggestion not yet taken stays new.
+    if (decisions.length) await db.batch(decisions.map(item => db.prepare("UPDATE suggestions SET status = ?2 WHERE id = ?1 AND status != 'new'").bind(item.id, item.status)));
+    return json({decided: decisions.length});
   }
   return json({error: "Не знайдено."}, 404);
 }

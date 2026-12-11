@@ -21,6 +21,8 @@ export function historyEntry(edit, {changes, appliedAt}) {
     ...(edit.sourceUrl ? {sourceUrl: edit.sourceUrl} : {}),
     // A visitor's signature is published with the applied edit (thanks, statistics); their comment is not.
     ...(edit.author ? {author: edit.author} : {}),
+    // A visitor's suggestion keeps its public number: its author finds it in the history.
+    ...(/^[0-9A-Z]{8}$/.test(edit.ref ?? "") ? {ref: edit.ref} : {}),
     changes: changes.map(({field, before, after}) => ({
       field: historyFieldName(edit.kind, field),
       ...(before === undefined ? {} : {before}),

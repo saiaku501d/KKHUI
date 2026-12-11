@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
-import worker, { handleApi, suggestionRateLimits } from '../worker/index.js';
+import worker, { handleApi, publicDays, suggestionRateLimits } from '../worker/index.js';
 import { checkSuggestion, suggestionFields, suggestionNumber } from '../worker/suggestions.js';
 
 /** Cloudflare D1's API over SQLite in memory: the Worker's own SQL runs as it is. */
@@ -64,6 +64,41 @@ test('API: пропозиція зберігається з номером; IP �
   const taken = await call(new Request(`${site}/api/suggestions/taken`, { method: 'POST', headers: { ...auth, 'content-type': 'application/json' }, body: JSON.stringify({ ids: [id] }) }), environment);
   assert.deepEqual(await taken.json(), { taken: 1 });
   assert.deepEqual((await (await call(new Request(`${site}/api/suggestions`, { headers: auth }), environment)).json()).suggestions, []);
+});
+
+test('API: публічний перелік — номер, гра, назви полів і стан, без значень і підпису; модератор передає рішення', async () => {
+  const environment = env();
+  const at = date => ({ now: new Date(date) });
+  const old = (await (await call(post(good), environment, at('2026-10-01T10:00:00Z'))).json()).id;
+  const first = (await (await call(post(good), environment, at('2026-12-11T10:00:00Z'))).json()).id;
+  const second = (await (await call(post({ ...good, changes: { title: 'Колиска' } }), environment, at('2026-12-11T11:00:00Z'))).json()).id;
+  const publicList = async () => {
+    const response = await call(new Request(`${site}/api/suggestions/public`), environment, at('2026-12-11T12:00:00Z'));
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get('cache-control'), /public, max-age=30/);
+    return (await response.json()).suggestions;
+  };
+  const listed = await publicList();
+  assert.deepEqual(listed, [
+    { ref: second, gameId: 'game-cradle', fields: ['title'], status: 'new', createdAt: '2026-12-11T11:00:00.000Z' },
+    { ref: first, gameId: 'game-cradle', fields: ['engine', 'releaseStatus'], status: 'new', createdAt: '2026-12-11T10:00:00.000Z' },
+  ], `старші за ${publicDays} днів не показано`);
+  assert.ok(!listed.some(item => item.ref === old));
+  assert.doesNotMatch(JSON.stringify(listed), /Тарас|Unreal|титрах|store\.example|Колиска/);
+
+  const auth = { authorization: 'Bearer moderator-token', 'content-type': 'application/json' };
+  const decide = (decisions, headers = auth) => call(new Request(`${site}/api/suggestions/decided`, { method: 'POST', headers, body: JSON.stringify({ decisions }) }), environment);
+  assert.equal((await decide([{ id: first, status: 'accepted' }], { 'content-type': 'application/json' })).status, 401);
+  assert.equal((await decide([{ id: first, status: 'new' }])).status, 400);
+  assert.equal((await decide([{ id: 'bad', status: 'accepted' }])).status, 400);
+  // Not taken yet: a decision does not skip the moderator's pull.
+  await decide([{ id: first, status: 'accepted' }]);
+  assert.equal((await publicList()).find(item => item.ref === first).status, 'new');
+  await call(new Request(`${site}/api/suggestions/taken`, { method: 'POST', headers: auth, body: JSON.stringify({ ids: [first, second] }) }), environment);
+  assert.deepEqual(await (await decide([{ id: first, status: 'accepted' }, { id: second, status: 'rejected' }])).json(), { decided: 2 });
+  assert.deepEqual((await publicList()).map(item => item.status), ['rejected', 'accepted']);
+  await decide([{ id: second, status: 'taken' }]);
+  assert.equal((await publicList())[0].status, 'taken', 'скинуте рішення — знову на перевірці');
 });
 
 test('API: Turnstile, пастка для ботів, обмеження частоти, помилки форми й відсутні налаштування', async () => {
