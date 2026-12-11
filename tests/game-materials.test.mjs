@@ -251,8 +251,8 @@ test('сторінка гри: вітрина відео, список стат�
   assert.doesNotMatch(source, /<iframe/);
   // The developers' own materials are marked in both the showcase and the list.
   assert.equal(source.match(/item\.official && <span class="official">Від розробника<\/span>/g).length, 2);
-  assert.match(await readFile(new URL('../src/pages/games/[slug].astro', import.meta.url), 'utf8'), /<GameNews [^>]*\/>\s*<GameMaterials gameId=\{game\.id\} \/>/);
+  assert.match(await readFile(new URL('../src/pages/games/[slug]/index.astro', import.meta.url), 'utf8'), /<GameNews [^>]*\/>\s*<GameMaterials gameId=\{game\.id\} \/>/);
   // Unofficial resources sit in the sidebar under the game's own resources, not in the materials block.
-  assert.match(await readFile(new URL('../src/pages/games/[slug].astro', import.meta.url), 'utf8'), /<GameResources slot="after" gameId=\{game\.id\} \/>\s*<\/PageSidebar>/);
+  assert.match(await readFile(new URL('../src/pages/games/[slug]/index.astro', import.meta.url), 'utf8'), /<GameResources slot="after" gameId=\{game\.id\} \/>\s*<\/PageSidebar>/);
   assert.match(await readFile(new URL('../src/components/GameResources.astro', import.meta.url), 'utf8'), /Неофіційні ресурси/);
 });

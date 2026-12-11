@@ -67,7 +67,7 @@ test('локальна панель застосовує редаговану п
   const root = await mkdtemp(join(tmpdir(),'kkhui-catalog-edits-'));
   t.after(()=>rm(root,{recursive:true,force:true}));
   const original = relative => new URL('../'+relative,import.meta.url);
-  await Promise.all(['scripts','src/data','src/lib','data/external','data/derived'].map(relative =>
+  await Promise.all(['scripts','worker','src/data','src/lib','data/external','data/derived'].map(relative =>
     cp(original(relative),join(root,relative),{recursive:true})));
   await symlink(fileURLToPath(original('node_modules')),join(root,'node_modules'),'junction');
   const read = async path => JSON.parse(await readFile(join(root,path),'utf8'));

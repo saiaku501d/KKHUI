@@ -12703,5 +12703,80 @@
         ]
       }
     ]
+  },
+  {
+    "id": "history-f6ebe513-3f9a-4846-8201-3e7c480bcb05",
+    "proposalId": "catalog:bafab968-b90e-4b6d-8965-f3221eb24f0d",
+    "subject": {
+      "kind": "game",
+      "id": "game-good-girl-gone-bad-e51e3e9b27aa90eb"
+    },
+    "appliedAt": "2026-12-11T02:27:42.102Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "covers",
+        "before": {
+          "itch": "https://img.itch.zone/aW1nLzUzMDkxMTYucG5n/original/fBqg%2FD.png"
+        },
+        "after": {
+          "itch": "https://img.itch.zone/aW1nLzUzMDkxMTYucG5n/original/fBqg%2FD.png",
+          "frames": {
+            "itch": {
+              "x": 0,
+              "y": 43.2,
+              "zoom": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-76b2a0df-e42f-4a43-a1b2-b07c67879655",
+    "proposalId": "catalog:7cf4164c-ddab-4628-a5f3-8f32465981dd",
+    "subject": {
+      "kind": "game",
+      "id": "game-cradle-c9d5ff1d35711dea"
+    },
+    "appliedAt": "2026-12-11T15:02:39.910Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "titleTranslation",
+        "after": "Колиска"
+      }
+    ]
+  },
+  {
+    "id": "history-f129507c-aefa-426d-b24b-0d293d370951",
+    "proposalId": "catalog:2ea1ba0b-300f-4ea6-a595-fe14cf0496c8",
+    "subject": {
+      "kind": "game",
+      "id": "game-night-adventure-13599ca892f78632"
+    },
+    "appliedAt": "2026-12-11T15:50:26.754Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "covers",
+        "before": {
+          "itch": "https://img.itch.zone/aW1nLzE1NTQ1NTY5LnBuZw==/original/6122%2Bd.png"
+        },
+        "after": {
+          "itch": "https://img.itch.zone/aW1nLzE1NTQ1NTY5LnBuZw==/original/6122%2Bd.png",
+          "frames": {
+            "itch": {
+              "x": 51.3,
+              "y": 50,
+              "zoom": 1.25
+            }
+          }
+        }
+      }
+    ]
   }
 ]

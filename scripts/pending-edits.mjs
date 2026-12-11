@@ -18,12 +18,15 @@ export const pendingEditsSchema = z.array(z.strictObject({
   origin: z.string().regex(/^[a-z_]+$/).max(40),
   at: z.string().max(40).nullable(),
   applying: z.literal(true).optional(),
+  // A visitor's suggestion: its number, which the visitor got on sending it (no author or values until accepted).
+  ref: z.string().regex(/^[0-9A-Z]{8}$/).optional(),
 }));
 
 /** An item's origin as the public history names it: editor, steam, itch, excel, community. */
 function originOf(item) {
   if (item.origin?.startsWith("catalog_")) return item.origin.slice("catalog_".length);
   if (item.origin === "steam_localization") return "steam";
+  if (item.origin === "community") return "community";
   return item.origin ?? "editor";
 }
 
@@ -48,6 +51,7 @@ export function publicPendingEdits(items) {
       origin: originOf(item),
       at: item.observedAt ?? edit?.observedAt ?? null,
       ...(item.applying ? {applying: true} : {}),
+      ...(typeof edit?.ref === "string" && /^[0-9A-Z]{8}$/.test(edit.ref) ? {ref: edit.ref} : {}),
     }];
   }).sort((a, b) => String(b.at ?? "").localeCompare(String(a.at ?? "")) || a.key.localeCompare(b.key));
 }

@@ -19,6 +19,8 @@ export function historyEntry(edit, {changes, appliedAt}) {
     origin: edit.origin ?? "editor",
     action: edit.create ? "created" : "updated",
     ...(edit.sourceUrl ? {sourceUrl: edit.sourceUrl} : {}),
+    // A visitor's signature is published with the applied edit (thanks, statistics); their comment is not.
+    ...(edit.author ? {author: edit.author} : {}),
     changes: changes.map(({field, before, after}) => ({
       field: historyFieldName(edit.kind, field),
       ...(before === undefined ? {} : {before}),

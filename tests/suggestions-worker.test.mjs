@@ -1,0 +1,94 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { DatabaseSync } from 'node:sqlite';
+import worker, { handleApi, suggestionRateLimits } from '../worker/index.js';
+import { checkSuggestion, suggestionFields, suggestionNumber } from '../worker/suggestions.js';
+
+/** Cloudflare D1's API over SQLite in memory: the Worker's own SQL runs as it is. */
+function d1() {
+  const db = new DatabaseSync(':memory:');
+  const statement = (sql, params = []) => ({
+    bind: (...values) => statement(sql, values),
+    run: async () => { db.prepare(sql).run(...params); return { success: true }; },
+    all: async () => ({ results: db.prepare(sql).all(...params) }),
+    exec: () => /^\s*(select|insert[\s\S]*returning)/i.test(sql) ? { results: db.prepare(sql).all(...params) } : (db.prepare(sql).run(...params), { results: [] }),
+  });
+  return { db, prepare: sql => statement(sql), batch: async statements => statements.map(item => item.exec()) };
+}
+
+const env = (extra = {}) => ({ SUGGESTIONS: d1(), TURNSTILE_SECRET: 'turnstile-secret', SUGGESTIONS_TOKEN: 'moderator-token', ...extra });
+const site = 'https://khtyva-ihroteka.example.workers.dev';
+const passing = async () => Response.json({ success: true });
+const failing = async () => Response.json({ success: false });
+const post = (body, headers = {}) => new Request(`${site}/api/suggestions`, {
+  method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '203.0.113.7', ...headers }, body: JSON.stringify(body),
+});
+const good = { gameId: 'game-cradle', changes: { engine: '  Unreal   Engine ', releaseStatus: 'cancelled' }, sourceUrl: 'https://store.example/cradle', comment: 'Видно в титрах', author: 'Тарас', turnstileToken: 'ok' };
+const call = (request, environment, options = {}) => handleApi(request, environment, new URL(request.url), { fetcher: passing, ...options });
+
+test('перевірка пропозиції: кілька полів одразу, лише відомі, значення зі списку, джерело https; підпис необов\'язковий', () => {
+  assert.deepEqual(checkSuggestion(good).suggestion,
+    { gameId: 'game-cradle', changes: { engine: 'Unreal Engine', releaseStatus: 'cancelled' }, sourceUrl: 'https://store.example/cradle', comment: 'Видно в титрах', author: 'Тарас' });
+  assert.match(checkSuggestion({ ...good, changes: {} }).error, /хоча б одне поле/);
+  assert.match(checkSuggestion({ ...good, changes: undefined }).error, /хоча б одне поле/);
+  assert.match(checkSuggestion({ ...good, changes: { links: 'x' } }).error, /не можна/);
+  assert.match(checkSuggestion({ ...good, changes: { releaseStatus: 'not_collected' } }).error, /Статус релізу: обери/);
+  assert.match(checkSuggestion({ ...good, changes: { originalTitle: '' } }).error, /Оригінальна назва: вкажи/);
+  assert.match(checkSuggestion({ ...good, changes: { engine: 5 } }).error, /Неправильне значення/);
+  assert.equal(checkSuggestion({ ...good, changes: { title: '' } }).suggestion.changes.title, '', 'українську назву можна запропонувати прибрати');
+  assert.equal(checkSuggestion({ ...good, author: '  ' }).suggestion.author, undefined, 'підпис необов\'язковий');
+  assert.match(checkSuggestion({ ...good, author: 'https://spam.example' }).error, /без посилань/);
+  assert.match(checkSuggestion({ ...good, sourceUrl: 'javascript:alert(1)' }).error, /https/);
+  assert.match(checkSuggestion({ ...good, gameId: '../x' }).error, /Невідома гра/);
+  assert.deepEqual(Object.keys(suggestionFields), ['title', 'originalTitle', 'titleTranslation', 'engine', 'releaseStatus', 'ukLocalization', 'adultLevel']);
+  assert.match(suggestionNumber(), /^[2-9A-HJ-NP-Z]{8}$/);
+});
+
+test('API: пропозиція зберігається з номером; IP не зберігається; модератор забирає й позначає взятими', async () => {
+  const environment = env();
+  const created = await call(post(good), environment, { now: new Date('2026-12-11T10:00:00Z') });
+  assert.equal(created.status, 201);
+  const { id } = await created.json();
+  assert.match(id, /^[0-9A-Z]{8}$/);
+  const stored = environment.SUGGESTIONS.db.prepare('SELECT * FROM suggestions').all();
+  assert.equal(stored.length, 1);
+  assert.doesNotMatch(JSON.stringify(stored), /203\.0\.113\.7|turnstile/, 'ні IP, ні токена перевірки в базі');
+  assert.doesNotMatch(JSON.stringify(environment.SUGGESTIONS.db.prepare('SELECT * FROM rate_limits').all()), /203\.0\.113\.7/);
+
+  const unauthorised = await call(new Request(`${site}/api/suggestions`), environment);
+  assert.equal(unauthorised.status, 401);
+  const auth = { authorization: 'Bearer moderator-token' };
+  const list = await (await call(new Request(`${site}/api/suggestions`, { headers: auth }), environment)).json();
+  assert.deepEqual(list.suggestions, [{ id, createdAt: '2026-12-11T10:00:00.000Z', ...checkSuggestion(good).suggestion }]);
+  const taken = await call(new Request(`${site}/api/suggestions/taken`, { method: 'POST', headers: { ...auth, 'content-type': 'application/json' }, body: JSON.stringify({ ids: [id] }) }), environment);
+  assert.deepEqual(await taken.json(), { taken: 1 });
+  assert.deepEqual((await (await call(new Request(`${site}/api/suggestions`, { headers: auth }), environment)).json()).suggestions, []);
+});
+
+test('API: Turnstile, пастка для ботів, обмеження частоти, помилки форми й відсутні налаштування', async () => {
+  const environment = env();
+  assert.equal((await call(post(good), environment, { fetcher: failing })).status, 403);
+  const bot = await call(post({ ...good, website: 'http://spam' }), environment);
+  assert.equal(bot.status, 201, 'бот бачить звичайну відповідь…');
+  assert.equal(environment.SUGGESTIONS.db.prepare("SELECT name FROM sqlite_master WHERE name = 'suggestions'").all().length, 0, '…але нічого не збережено');
+  const invalid = await call(post({ ...good, changes: { links: 'x' } }), environment);
+  assert.equal(invalid.status, 400);
+  assert.match((await invalid.json()).error, /не можна/);
+  const now = new Date('2026-12-11T10:00:00Z');
+  for (let i = 0; i < suggestionRateLimits.hour; i++) assert.equal((await call(post(good), environment, { now })).status, 201);
+  assert.equal((await call(post(good), environment, { now })).status, 429);
+  assert.equal((await call(post(good, { 'cf-connecting-ip': '198.51.100.1' }), environment, { now })).status, 201, 'інший відвідувач — свій ліміт');
+  assert.equal((await call(post(good), { SUGGESTIONS: d1() })).status, 503, 'без секретів — тимчасово недоступно');
+  assert.equal((await call(post(good), {})).status, 503);
+  const wrongType = new Request(`${site}/api/suggestions`, { method: 'POST', headers: { 'content-type': 'text/plain' }, body: '{}' });
+  assert.equal((await call(wrongType, environment)).status, 415);
+});
+
+test('Worker: /api/ через код, сторінки — статичні; налаштування D1 у wrangler.jsonc', async () => {
+  const response = await worker.fetch(new Request(`${site}/api/unknown`), env());
+  assert.equal(response.status, 404);
+  const config = JSON.parse(readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8').replace(/^\s*\/\/.*$/gm, ''));
+  assert.deepEqual(config.assets.run_worker_first, ['/images/*', '/api/*']);
+  assert.deepEqual(config.d1_databases, [{ binding: 'SUGGESTIONS', database_name: 'khtyva-ihroteka-suggestions', database_id: '34d5fa38-671c-451e-8238-0ce2d12e0543' }]);
+});

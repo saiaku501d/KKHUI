@@ -16,7 +16,7 @@ test('пошуковики: адреса сайту з SITE_URL, каноніч�
 });
 
 test('описи сторінок і заборона індексувати сторінки правок і 404', () => {
-  assert.match(file('src/pages/games/[slug].astro'), /description=\{pageDescription\}/);
+  assert.match(file('src/pages/games/[slug]/index.astro'), /description=\{pageDescription\}/);
   assert.match(file('src/pages/developers/[slug].astro'), /description=\{`\$\{developer\.name\} — \$\{typeLabel/);
   for (const page of ['src/pages/games/index.astro', 'src/pages/developers/index.astro', 'src/pages/warnings.astro', 'src/pages/about.astro', 'src/pages/rights-holders.astro'])
     assert.match(file(page), /description=/, page);
@@ -36,7 +36,9 @@ test('robots.txt і карта сайту: усе, крім сторінок п�
   const games = JSON.parse(file('src/data/games.json'));
   const developers = JSON.parse(file('src/data/developers.json'));
   const news = JSON.parse(file('src/data/catalog-news.json')).filter(item => !item.draft);
-  assert.equal(xml.match(/<url>/g).length, 7 + games.length + developers.length + news.length);
+  const { systemPages } = await import('../src/lib/system-pages.ts');
+  assert.equal(xml.match(/<url>/g).length, 7 + systemPages.length + games.length + developers.length + news.length);
+  assert.match(xml, /<loc>https:\/\/catalog\.pages\.dev\/guide\/<\/loc>/);
   assert.match(xml, /<loc>https:\/\/catalog\.pages\.dev\/news\/<\/loc>/);
   assert.match(xml, new RegExp(`<loc>https://catalog\\.pages\\.dev/games/${games[0].slug}/</loc>`));
   assert.doesNotMatch(xml, /\/edits\//);
@@ -56,7 +58,7 @@ test('назви: коротка «Хтива ігротека» й описов
   assert.match(layout, /<p class="footer-title"><strong>\{siteName\}<\/strong> <span>· \{siteFullName\} · 18\+<\/span><\/p>/);
   assert.match(file('src/pages/index.astro'), /<h1>\{siteFullName\}<\/h1>/);
   // Pages give only their own title: the names are added by the layout.
-  for (const page of ['index.astro', 'games/index.astro', 'games/[slug].astro', 'developers/index.astro', 'developers/[slug].astro',
+  for (const page of ['index.astro', 'games/index.astro', 'games/[slug]/index.astro', 'developers/index.astro', 'developers/[slug].astro',
     'news/index.astro', 'news/[slug].astro', 'about.astro', 'warnings.astro', 'rights-holders.astro', '404.astro'])
     assert.doesNotMatch(file(`src/pages/${page}`), /title="[^"]*(Каталог|ігротека)|Каталог українських ігор|NSFW/, page);
   assert.doesNotMatch(file('src/pages/index.astro'), /<BaseLayout\s+title=/);

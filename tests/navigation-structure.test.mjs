@@ -7,14 +7,14 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const file = path => readFileSync(join(root, path), 'utf8');
 
 test('shared PageSidebar is used on both profile pages', () => {
-  for (const path of ['src/pages/games/[slug].astro', 'src/pages/developers/[slug].astro']) {
+  for (const path of ['src/pages/games/[slug]/index.astro', 'src/pages/developers/[slug].astro']) {
     const source = file(path);
     assert.match(source, /<PageSidebar\b/);
     assert.match(source, /<PageToolbar\b/);
   }
 });
 test('game page uses developer cards rather than duplicating developer resources', () => {
-  const source = file('src/pages/games/[slug].astro');
+  const source = file('src/pages/games/[slug]/index.astro');
   assert.match(source, /<DeveloperCard\b/);
   assert.match(source, /<GameContributorCards\b/);
   assert.doesNotMatch(source, /item\.developer\.links/);

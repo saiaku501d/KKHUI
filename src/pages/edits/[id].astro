@@ -32,6 +32,7 @@ const heading = entry.action === 'created' ? 'Додано до каталогу
       <div><dt>Статус</dt><dd><span class="status">{statusLabels.applied}</span></dd></div>
       <div><dt>Час</dt><dd><time datetime={entry.appliedAt}>{formatHistoryTime(entry.appliedAt)}</time></dd></div>
       <div><dt>Походження</dt><dd>{originLabel(entry.origin)}{detail && <> · {detail}</>}</dd></div>
+      {entry.author && <div><dt>Автор пропозиції</dt><dd>{entry.author}</dd></div>}
       {entry.sourceUrl && <div><dt>Джерело</dt><dd><a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">{entry.sourceUrl}</a></dd></div>}
     </dl>
 

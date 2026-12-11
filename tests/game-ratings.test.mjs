@@ -50,7 +50,7 @@ test('сторінка гри: рядок «Оцінки» з загальною
   const sidebar = readFileSync(new URL('../src/components/GameInfoSidebar.astro', import.meta.url), 'utf8');
   assert.match(sidebar, /<span class="info-label">Оцінки<\/span>/);
   assert.match(sidebar, /rating\.overall\.count >= ratingMinimum/);
-  assert.match(readFileSync(new URL('../src/pages/games/[slug].astro', import.meta.url), 'utf8'), /rating=\{ratingOfGame\(game\)\}/);
+  assert.match(readFileSync(new URL('../src/pages/games/[slug]/index.astro', import.meta.url), 'utf8'), /rating=\{ratingOfGame\(game\)\}/);
 });
 
 test('рядки джерел короткі: відсоток і кількість; власна оцінка джерела — при наведенні', async () => {

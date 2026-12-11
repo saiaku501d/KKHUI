@@ -3,9 +3,9 @@ import {resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)),'..');
-const target = resolve(root,'src/pages/games/[slug].astro');
+const target = resolve(root,'src/pages/games/[slug]/index.astro');
 let source = await readFile(target,'utf8');
-const newImport = "import GameTagChips from '../../components/GameTagChips.astro';";
+const newImport = "import GameTagChips from '../../../components/GameTagChips.astro';";
 const insert = '            <GameTagChips gameId={game.id} genres={game.genres} />';
 const block = /[ \t]*\{\(game\.genres\.length > 0 \|\| uniqueTags\.length > 0\) && \([\s\S]*?<div class="tag-row"[\s\S]*?<\/div>\s*\)\}/;
 if (source.includes(newImport) && source.includes(insert.trim())) {

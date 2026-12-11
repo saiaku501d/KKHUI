@@ -727,7 +727,14 @@
       "level": "explicit"
     },
     "covers": {
-      "itch": "https://img.itch.zone/aW1nLzUzMDkxMTYucG5n/original/fBqg%2FD.png"
+      "itch": "https://img.itch.zone/aW1nLzUzMDkxMTYucG5n/original/fBqg%2FD.png",
+      "frames": {
+        "itch": {
+          "x": 0,
+          "y": 43.2,
+          "zoom": 1
+        }
+      }
     },
     "localization": {
       "uk": "unavailable",
@@ -752,7 +759,7 @@
     ],
     "createdAt": "2026-11-21",
     "engine": null,
-    "updatedAt": "2026-12-07",
+    "updatedAt": "2026-12-11",
     "sourceDescriptions": [
       {
         "linkId": "link-34531d04-ef2d-4a76-83f6-596c0662b7cc",
@@ -3384,7 +3391,14 @@
       "level": "explicit"
     },
     "covers": {
-      "itch": "https://img.itch.zone/aW1nLzE1NTQ1NTY5LnBuZw==/original/6122%2Bd.png"
+      "itch": "https://img.itch.zone/aW1nLzE1NTQ1NTY5LnBuZw==/original/6122%2Bd.png",
+      "frames": {
+        "itch": {
+          "x": 51.3,
+          "y": 50,
+          "zoom": 1.25
+        }
+      }
     },
     "localization": {
       "uk": "available",
@@ -3426,7 +3440,7 @@
         "observedOn": "2026-12-07"
       }
     ],
-    "updatedAt": "2026-12-07"
+    "updatedAt": "2026-12-11"
   },
   {
     "id": "game-new-life-with-aunt-5ebc4be95dd35fa3",
@@ -3704,7 +3718,7 @@
       }
     ],
     "createdAt": "2026-12-09",
-    "updatedAt": "2026-12-09",
+    "updatedAt": "2026-12-11",
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/361550/library_600x900_2x.jpg?t=1748364096"
     },
@@ -3714,7 +3728,8 @@
         "kind": "full_release",
         "sourceUrl": "https://store.steampowered.com/app/361550/"
       }
-    }
+    },
+    "titleTranslation": "Колиска"
   },
   {
     "id": "game-starcult-night-twisted-age-6b138103c4862235",

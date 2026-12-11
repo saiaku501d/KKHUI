@@ -32,6 +32,7 @@
     "review:queue": "node scripts/review-queue.mjs",
     "covers:upload": "node scripts/upload-covers.mjs",
     "avatars:download": "node scripts/download-avatars.mjs",
+    "suggestions:pull": "node scripts/suggestions-sync.mjs",
     "admin:local": "node scripts/editor-panel.mjs",
     "admin:tags": "node scripts/tag-dictionary-editor.mjs",
     "migrate:steam-tags": "node scripts/migrate-steam-tag-mappings.mjs",

@@ -33,6 +33,6 @@ test('екран 18+ на кожній сторінці: спільний мак
   // Until confirmed, the page behind is hidden from sight, keyboard and screen readers.
   assert.match(gate, /> :not\(\.age-gate\):not\(\.age-ok\)\{visibility:hidden\}/);
   // The layout is the only page shell, so every page gets the screen.
-  for (const page of ['src/pages/index.astro', 'src/pages/games/[slug].astro', 'src/pages/developers/[slug].astro', 'src/pages/rights-holders.astro'])
+  for (const page of ['src/pages/index.astro', 'src/pages/games/[slug]/index.astro', 'src/pages/developers/[slug].astro', 'src/pages/rights-holders.astro'])
     assert.match(file(page), /BaseLayout/, page);
 });
