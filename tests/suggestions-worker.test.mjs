@@ -68,6 +68,9 @@ test('API: пропозиція зберігається з номером; IP �
 
 test('API: Turnstile, пастка для ботів, обмеження частоти, помилки форми й відсутні налаштування', async () => {
   const environment = env();
+  const refused = await call(post(good), environment, { fetcher: async () => Response.json({ success: false, 'error-codes': ['invalid-input-secret'] }) });
+  assert.equal(refused.status, 403);
+  assert.match((await refused.json()).error, /код: invalid-input-secret/, 'код Cloudflare допомагає знайти хибне налаштування');
   assert.equal((await call(post(good), environment, { fetcher: failing })).status, 403);
   const bot = await call(post({ ...good, website: 'http://spam' }), environment);
   assert.equal(bot.status, 201, 'бот бачить звичайну відповідь…');

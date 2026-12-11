@@ -96,14 +96,19 @@ async function withinLimits(db, key, now) {
   return periods.every(([name], index) => counts[index].results[0].count <= suggestionRateLimits[name]);
 }
 
-async function turnstilePassed(env, token, ip, fetcher = fetch) {
-  if (!token || typeof token !== "string") return false;
+/**
+ * Asks Cloudflare whether a Turnstile token is good: {success, codes}. The codes (e.g. invalid-input-secret,
+ * timeout-or-duplicate) say why not; they are not secret and help to find a wrong setting.
+ */
+async function turnstileCheck(env, token, ip, fetcher = fetch) {
+  if (!token || typeof token !== "string") return {success: false, codes: ["missing-input-response"]};
   const body = new FormData();
-  body.append("secret", env.TURNSTILE_SECRET);
+  body.append("secret", String(env.TURNSTILE_SECRET).trim());
   body.append("response", token);
   if (ip) body.append("remoteip", ip);
   const response = await fetcher("https://challenges.cloudflare.com/turnstile/v0/siteverify", {method: "POST", body});
-  return Boolean((await response.json().catch(() => ({})))?.success);
+  const answer = await response.json().catch(() => ({}));
+  return {success: Boolean(answer?.success), codes: Array.isArray(answer?.["error-codes"]) ? answer["error-codes"].map(String) : []};
 }
 
 export async function handleApi(request, env, url, {now = new Date(), fetcher = fetch} = {}) {
@@ -122,8 +127,12 @@ export async function handleApi(request, env, url, {now = new Date(), fetcher = 
     const checked = checkSuggestion(input);
     if (checked.error) return json({error: checked.error}, 400);
     const ip = request.headers.get("cf-connecting-ip") ?? "";
-    if (!(await turnstilePassed(env, input.turnstileToken, ip, fetcher)))
-      return json({error: "Не вдалося підтвердити, що ти людина. Онови сторінку й спробуй ще раз."}, 403);
+    const check = await turnstileCheck(env, input.turnstileToken, ip, fetcher);
+    if (!check.success) {
+      console.error("Turnstile:", check.codes.join(", ") || "no codes");
+      const code = check.codes.length ? ` (код: ${check.codes.join(", ")})` : "";
+      return json({error: `Не вдалося підтвердити, що ти людина. Онови сторінку й спробуй ще раз${code}.`}, 403);
+    }
     await ensureSchema(db);
     const visitor = (await sha256Hex(`${env.SUGGESTIONS_TOKEN}:${ip}`)).slice(0, 32);
     if (!(await withinLimits(db, visitor, now))) return json({error: "Забагато пропозицій поспіль. Спробуй пізніше."}, 429);
