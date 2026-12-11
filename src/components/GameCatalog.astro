@@ -78,7 +78,7 @@ const displayCards = catalogGames.map(game => {
   const rating = catalogWarnings.byGame.get(game.id);
   return {
     game,
-    search: [game.title,game.originalTitle,...developerNames,...game.genres,...getGameDisplayTags(game.id).map(x => x.label),engine].join(' ').toLocaleLowerCase('uk-UA'),
+    search: [game.title,game.originalTitle,(game as { titleTranslation?: string }).titleTranslation ?? '',...developerNames,...game.genres,...getGameDisplayTags(game.id).map(x => x.label),engine].join(' ').toLocaleLowerCase('uk-UA'),
     name: (game.title || game.originalTitle).toLocaleLowerCase('uk-UA'),
     updated: game.updatedAt ?? game.createdAt ?? '',
     year: Number(game.dates?.releaseMilestone?.kind === 'full_release'

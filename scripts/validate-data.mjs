@@ -149,6 +149,8 @@ const gameSchema = z.strictObject({
     slug,
     title: z.string().trim(),
     originalTitle: z.string().trim(),
+    // An unofficial translation of the title, for readers: shown only when the game has no Ukrainian title.
+    titleTranslation: z.string().trim().min(1).max(300).optional(),
     developerIds: z.array(text),
 
 
