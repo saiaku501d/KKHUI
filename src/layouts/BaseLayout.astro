@@ -3,6 +3,7 @@ import { projectContact as contact } from "../lib/project-contact";
 import AgeGate from "../components/AgeGate.astro";
 import { ageGateDays, ageGateKey } from "../lib/age-gate";
 import { documentTitle, siteFullName, siteName } from "../lib/site";
+import { cloudflareAnalyticsToken, googleSiteVerification } from "../lib/analytics";
 
 interface Props {
     /** The page's own title, without the site's name (the layout adds it); none on the home page. */
@@ -46,6 +47,7 @@ const current = (prefix: string) => (currentPath.startsWith(prefix) ? "page" : u
         <!-- Adult content: for search engines' safe search and for parental filters. -->
         <meta name="rating" content="adult" />
         <meta name="rating" content="RTA-5042-1996-1400-1577-RTA" />
+        {googleSiteVerification && <meta name="google-site-verification" content={googleSiteVerification} />}
         <!-- Hides the 18+ screen before the page shows when this browser has confirmed the age (see AgeGate). -->
         <script is:inline define:vars={{ ageGateKey, ageGateDays }}>
             try {
@@ -98,6 +100,11 @@ const current = (prefix: string) => (currentPath.startsWith(prefix) ? "page" : u
                 </nav>
             </div>
         </footer>
+        {/* Visit statistics without cookies (Cloudflare Web Analytics); only on the published site, see analytics.ts. */}
+        {cloudflareAnalyticsToken && (
+            <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js"
+                data-cf-beacon={JSON.stringify({ token: cloudflareAnalyticsToken })}></script>
+        )}
     </body>
 </html>
 
