@@ -6,6 +6,7 @@
 //   1. пункт                 — a numbered list
 //   **жирний**, *курсив*, ==виділення==, [текст](https://… або /games/…)
 //   « -- » між пробілами (або на початку рядка) — довге тире «—»
+//   ---  (окремий рядок)    — межа уривка: усе вище — анонс на головній і в списку новин; на сторінці не видно
 //   an empty line            — a new paragraph; a single line break stays a line break
 //
 // Everything is escaped first, so the text can never carry its own HTML.
@@ -41,6 +42,8 @@ function inline(text) {
 const bullet = /^\s*[-*]\s+(.*)$/;
 const numbered = /^\s*\d{1,3}[.)]\s+(.*)$/;
 const subheading = /^##\s+(.*)$/;
+/** A line of its own: the end of the excerpt (see newsLead). */
+const excerptBreak = /^\s*---\s*$/;
 
 /** The text as HTML: paragraphs, subheadings, lists and inline emphasis. */
 export function renderNewsMarkup(text) {
@@ -55,7 +58,7 @@ export function renderNewsMarkup(text) {
     list = null;
   };
   for (const line of lines) {
-    if (!line.trim()) { flush(); continue; }
+    if (!line.trim() || excerptBreak.test(line)) { flush(); continue; }
     const heading = subheading.exec(line);
     if (heading) { flush(); blocks.push(`<h2>${inline(heading[1].trim())}</h2>`); continue; }
     const item = bullet.exec(line) ?? numbered.exec(line);
@@ -80,7 +83,7 @@ export function renderNewsMarkup(text) {
  */
 export function newsPlainText(text) {
   return String(text ?? "").replace(/\r\n?/g, "\n").split("\n")
-    .filter(line => !subheading.test(line))
+    .filter(line => !subheading.test(line) && !excerptBreak.test(line))
     .map(line => line.replace(bullet, "$1").replace(numbered, "$1"))
     .join(" ")
     .replace(/\[([^\]\n]+)\]\([^)\s]+\)/g, "$1")
@@ -89,9 +92,30 @@ export function newsPlainText(text) {
     .replace(/\s+/g, " ").trim();
 }
 
-/** The beginning of the text, cut at a word, with «…» when cut. */
+/**
+ * The part of a news text that introduces it, for the excerpt: everything above a «---» line when there is one;
+ * otherwise the opening paragraphs — after any subheadings at the very start, up to the next subheading or list.
+ * Lists and subheadings never get into it, so the excerpt does not run them together. When the text has no such
+ * paragraph (it starts with a list), the whole text.
+ */
+export function newsLead(text) {
+  const lines = String(text ?? "").replace(/\r\n?/g, "\n").split("\n");
+  const marker = lines.findIndex(line => excerptBreak.test(line));
+  if (marker !== -1) return lines.slice(0, marker).join("\n").trim();
+  let start = 0;
+  while (start < lines.length && (!lines[start].trim() || subheading.test(lines[start]))) start++;
+  const lead = [];
+  for (const line of lines.slice(start)) {
+    if (subheading.test(line) || bullet.test(line) || numbered.test(line)) break;
+    lead.push(line);
+  }
+  const intro = lead.join("\n").trim();
+  return intro || String(text ?? "").trim();
+}
+
+/** The beginning of the text's introduction (newsLead), cut at a word, with «…» when cut. */
 export function newsExcerpt(text, limit = 220) {
-  const plain = newsPlainText(text);
+  const plain = newsPlainText(newsLead(text));
   if (plain.length <= limit) return plain;
   const room = plain.slice(0, limit - 1);
   const cut = room.lastIndexOf(" ");
