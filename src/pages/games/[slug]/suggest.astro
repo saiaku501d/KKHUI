@@ -33,9 +33,13 @@ const currentValues: Record<string, string> = {
   ukLocalization: availabilityLabels[game.localization.uk] ?? game.localization.uk,
   adultLevel: adultContentLabels[game.adultContent?.level ?? ''] ?? '',
 };
+// The current value's own key for fields chosen from a list: the form starts from it.
+const currentKeys: Record<string, string> = {
+  releaseStatus: game.releaseStatus, ukLocalization: game.localization.uk, adultLevel: game.adultContent?.level ?? '',
+};
 const fields = Object.entries(suggestionFields).map(([key, field]) => ({
   key, label: field.label, kind: field.kind, max: field.max,
-  current: currentValues[key]?.trim() || '—',
+  raw: currentValues[key]?.trim() ?? '', rawKey: currentKeys[key] ?? '', current: currentValues[key]?.trim() || '—',
   options: (field.options ?? []).map((value: string) => ({ value, label: optionLabels[key]?.[value] ?? value })),
 }));
 ---
@@ -52,7 +56,7 @@ const fields = Object.entries(suggestionFields).map(([key, field]) => ({
       <label for="field">Що змінити</label>
       <select id="field" name="field" data-field>
         {fields.map(field => (
-          <option value={field.key} data-kind={field.kind} data-current={field.current} data-max={field.max}>{field.label}</option>
+          <option value={field.key} data-kind={field.kind} data-current={field.current} data-raw={field.raw} data-raw-key={field.rawKey} data-max={field.max}>{field.label}</option>
         ))}
       </select>
       <p class="current">Зараз у каталозі: <strong data-current-value>{fields[0].current}</strong></p>
@@ -64,7 +68,11 @@ const fields = Object.entries(suggestionFields).map(([key, field]) => ({
           {field.options.map(option => <option value={option.value}>{option.label}</option>)}
         </select>
       ))}
-      <small class="hint" data-empty-hint>Щоб прибрати значення, лиши поле порожнім.</small>
+      <small class="hint" data-empty-hint>Тут уже поточне значення: виправ його. Щоб прибрати значення, зітри текст.</small>
+      <div class="change" data-change hidden>
+        <span class="change-title">Що зміниться</span>
+        <p data-change-text></p>
+      </div>
 
       <label for="source">Джерело <span>(необов'язково, але дуже допомагає)</span></label>
       <input id="source" name="sourceUrl" type="url" maxlength={suggestionLimits.sourceUrl} placeholder="https://…" inputmode="url" />
@@ -73,13 +81,14 @@ const fields = Object.entries(suggestionFields).map(([key, field]) => ({
       <label for="comment">Коментар <span>(необов'язково)</span></label>
       <textarea id="comment" name="comment" rows="3" maxlength={suggestionLimits.comment}></textarea>
 
-      <label for="author">Підпис</label>
-      <input id="author" name="author" type="text" maxlength={suggestionLimits.author} required autocomplete="nickname" />
-      <small class="hint">Нік чи ім'я: він буде в історії змін поруч із прийнятою правкою, щоб подякувати.</small>
+      <label for="author">Підпис <span>(необов'язково)</span></label>
+      <input id="author" name="author" type="text" maxlength={suggestionLimits.author} autocomplete="nickname" />
+      <small class="hint">Нік чи ім'я: він буде в історії змін поруч із прийнятою правкою, щоб подякувати. Без підпису — просто «Пропозиція відвідувача».</small>
 
       {/* Only bots fill this in: people do not see it. */}
       <div class="trap" aria-hidden="true"><label>Сайт <input name="website" type="text" tabindex="-1" autocomplete="off" /></label></div>
 
+      {import.meta.env.DEV && <p class="dev-note">Локальний перегляд: надсилання працює лише на опублікованому сайті, тут сервера пропозицій немає.</p>}
       {siteKey ? (
         <>
           <div class="cf-turnstile" data-sitekey={siteKey} data-language="uk" data-theme="dark"></div>
@@ -100,6 +109,8 @@ const fields = Object.entries(suggestionFields).map(([key, field]) => ({
 </BaseLayout>
 
 <script>
+  import { textDiff } from '../../../../scripts/text-diff.mjs';
+
   const form = document.querySelector<HTMLFormElement>('[data-suggest-form]');
   if (form) {
     const field = form.querySelector<HTMLSelectElement>('[data-field]')!;
@@ -108,6 +119,29 @@ const fields = Object.entries(suggestionFields).map(([key, field]) => ({
     const choices = [...form.querySelectorAll<HTMLSelectElement>('[data-value-choice]')];
     const emptyHint = form.querySelector<HTMLElement>('[data-empty-hint]')!;
     const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const change = form.querySelector<HTMLElement>('[data-change]')!;
+    const changeText = form.querySelector<HTMLElement>('[data-change-text]')!;
+    const piece = (tag: 'del' | 'ins' | 'span', text: string) => Object.assign(document.createElement(tag), { textContent: text });
+
+    // What the suggestion changes: removed words struck through, added ones highlighted (as in the moderator's queue).
+    const showChange = () => {
+      const option = field.selectedOptions[0];
+      const before = option.dataset.raw ?? '';
+      const choice = choices.find(select => select.dataset.valueChoice === field.value);
+      const after = choice ? (choice.selectedOptions[0]?.textContent ?? '') : text.value.trim().replace(/\s+/g, ' ');
+      changeText.replaceChildren();
+      // Nothing is shown until the value differs from the catalog's.
+      change.hidden = before === after;
+      if (change.hidden) return;
+      if (choice || !before || !after) {
+        if (before) changeText.append(piece('del', before));
+        if (before) changeText.append(piece('span', ' → '));
+        changeText.append(after ? piece('ins', after) : piece('span', '(значення буде прибрано)'));
+        return;
+      }
+      for (const part of textDiff(before, after))
+        changeText.append(piece(part.type === 'removed' ? 'del' : part.type === 'added' ? 'ins' : 'span', part.text));
+    };
     const optional = new Set(['title', 'titleTranslation', 'engine']);
 
     // The value control follows the field: a line of text, or the field's own list.
@@ -119,8 +153,14 @@ const fields = Object.entries(suggestionFields).map(([key, field]) => ({
       if (option.dataset.max) text.maxLength = Number(option.dataset.max);
       for (const select of choices) select.hidden = select.disabled = select !== choice;
       emptyHint.hidden = Boolean(choice) || !optional.has(field.value);
+      // The form starts from what the catalog has: the text to correct, or the current item of the list.
+      text.value = choice ? '' : option.dataset.raw ?? '';
+      if (choice && [...choice.options].some(item => item.value === option.dataset.rawKey)) choice.value = option.dataset.rawKey!;
+      showChange();
     };
     field.addEventListener('change', show);
+    text.addEventListener('input', showChange);
+    for (const select of choices) select.addEventListener('change', showChange);
     show();
 
     form.addEventListener('submit', async event => {
@@ -129,8 +169,8 @@ const fields = Object.entries(suggestionFields).map(([key, field]) => ({
       const token = String(data.get('cf-turnstile-response') ?? '');
       const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
       status.dataset.tone = '';
-      if (!String(data.get('author') ?? '').trim()) { status.textContent = 'Вкажи підпис.'; status.dataset.tone = 'error'; return; }
       if (!token) { status.textContent = 'Зачекай, доки завершиться перевірка, що ти людина.'; status.dataset.tone = 'error'; return; }
+      if (change.hidden) { status.textContent = 'Нове значення таке саме, як у каталозі: зміни нічого.'; status.dataset.tone = 'error'; return; }
       if (button) button.disabled = true;
       status.textContent = 'Надсилаємо…';
       try {
@@ -141,8 +181,10 @@ const fields = Object.entries(suggestionFields).map(([key, field]) => ({
             comment: data.get('comment'), author: data.get('author'), website: data.get('website'), turnstileToken: token,
           }),
         });
-        const answer = await response.json().catch(() => ({}));
-        if (!response.ok) throw new Error(answer.error || 'Не вдалося надіслати. Спробуй пізніше.');
+        const answer = (response.headers.get('content-type') ?? '').includes('application/json') ? await response.json().catch(() => ({})) : {};
+        if (!response.ok) throw new Error(answer.error || (response.status === 404
+          ? 'Сервер пропозицій не відповідає за цією адресою (локальний перегляд?). На опублікованому сайті надсилання працює.'
+          : `Не вдалося надіслати (код ${response.status}). Спробуй пізніше.`));
         form.reset();
         show();
         status.dataset.tone = 'ok';
@@ -182,6 +224,12 @@ const fields = Object.entries(suggestionFields).map(([key, field]) => ({
   button:hover{background:#657bc0}
   button:disabled{opacity:.6;cursor:wait}
   .status{min-height:1.4em;margin:10px 0 0;line-height:1.5}
+  .change{margin-top:8px;padding:10px 12px;border:1px solid #2c3442;border-radius:8px;background:#161b24}
+  .change-title{display:block;margin-bottom:4px;font-size:.75rem;color:#9fadc3}
+  .change p{margin:0;line-height:1.55;overflow-wrap:anywhere}
+  .change :global(del){background:#4a2730;color:#ffd0d6;text-decoration:line-through;border-radius:3px;padding:0 2px}
+  .change :global(ins){background:#1f4433;color:#cdf5dd;text-decoration:none;border-radius:3px;padding:0 2px}
+  .dev-note{margin:14px 0 0;color:#f5dc9d;font-size:.85rem}
   .status[data-tone='ok']{color:#bdf0d2}
   .status[data-tone='error']{color:#ffc2c8}
   .unavailable{margin-top:16px;color:#f5dc9d}

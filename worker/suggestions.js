@@ -48,11 +48,11 @@ export function checkSuggestion(input) {
   }
   const comment = clean(input.comment).slice(0, suggestionLimits.comment + 1);
   if (comment.length > suggestionLimits.comment) return {error: `Коментар — не довше ${suggestionLimits.comment} символів.`};
+  // The signature is optional: with it the accepted edit names its author (thanks, statistics).
   const author = clean(input.author).replace(/\s+/g, " ");
-  if (!author) return {error: "Вкажи підпис: так ми зможемо подякувати."};
   if (author.length > suggestionLimits.author || /https?:|www\.|[<>]/i.test(author))
     return {error: `Підпис — до ${suggestionLimits.author} символів, без посилань.`};
-  return {suggestion: {gameId, field: key, value, ...(sourceUrl ? {sourceUrl} : {}), ...(comment ? {comment} : {}), author}};
+  return {suggestion: {gameId, field: key, value, ...(sourceUrl ? {sourceUrl} : {}), ...(comment ? {comment} : {}), ...(author ? {author} : {})}};
 }
 
 /** A short public number of a suggestion: what the visitor sees and finds on the «Правки» page. */

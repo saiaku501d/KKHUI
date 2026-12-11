@@ -1,7 +1,7 @@
 // Visitors' suggestions into the local review queue. The local panel runs this by itself when it shows the queue
 // (at most once a minute), so the moderator only reviews; `npm run suggestions:pull` does the same by hand.
 // Each suggestion becomes an edit of the game, like one from the editor (origin «community», with the author's
-// signature, comment and number); one that would change nothing goes to the queue as a message. Taken suggestions
+// signature if given, comment and number); one that would change nothing goes to the queue as a message. Taken suggestions
 // are marked so in the Worker's database and are not taken again.
 // Needs in .env: SUGGESTIONS_URL (the site's address) and SUGGESTIONS_TOKEN (the same secret as in the Worker).
 import {readFile, rename, rm, writeFile, mkdir} from "node:fs/promises";
@@ -48,11 +48,12 @@ export function suggestionToQueue(suggestion, games) {
     after: withSuggestion(game, suggestion), title, sourceUrl: suggestion.sourceUrl, observedAt: suggestion.createdAt,
   }) : null;
   if (edit) {
-    return {edit: {...edit, author: suggestion.author, ref: suggestion.id, ...(suggestion.comment ? {comment: suggestion.comment} : {})}};
+    return {edit: {...edit, ...(suggestion.author ? {author: suggestion.author} : {}), ref: suggestion.id,
+      ...(suggestion.comment ? {comment: suggestion.comment} : {})}};
   }
   return {message: {
     id: suggestion.id, type: "correction", gameId: game ? game.id : null, title: `${title}: ${spec?.label ?? suggestion.field}`,
-    message: [`Підпис: ${suggestion.author}`, `Запропоновано: ${suggestion.value || "(порожньо)"}`,
+    message: [`Підпис: ${suggestion.author || "—"}`, `Запропоновано: ${suggestion.value || "(порожньо)"}`,
       game ? "У каталозі вже так — змін немає." : "Гру не знайдено в каталозі.", suggestion.comment].filter(Boolean).join("\n"),
     sourceUrls: suggestion.sourceUrl ? [suggestion.sourceUrl] : [], submittedAt: suggestion.createdAt,
   }};

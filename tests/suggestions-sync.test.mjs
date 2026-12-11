@@ -29,6 +29,12 @@ test('пропозиція стає правкою гри з походженн�
   assert.deepEqual(suggestionToQueue(suggestion('titleTranslation', 'Колиска'), [game]).edit.changes, [{ field: 'titleTranslation', after: 'Колиска' }]);
 });
 
+test('без підпису — правка без автора', () => {
+  const { edit } = suggestionToQueue({ ...suggestion('engine', 'Unity'), author: undefined }, [game]);
+  assert.equal('author' in edit, false);
+  assert.equal(historyEntry(edit, { changes: edit.changes, appliedAt: '2026-12-11T12:00:00.000Z' }).author, undefined);
+});
+
 test('пропозиція без змін чи до невідомої гри — повідомлення в черзі, а не правка', () => {
   const same = suggestionToQueue(suggestion('releaseStatus', 'released', { comment: 'Перевірте' }), [game]);
   assert.equal(same.edit, undefined);
@@ -83,6 +89,9 @@ test('сторінка гри веде на форму пропозиції; ф�
   assert.match(form, /noindex>/);
   assert.match(form, /fetch\('\/api\/suggestions'/);
   assert.match(form, /name="website"/);
+  assert.match(form, /import \{ textDiff \} from '\.\.\/\.\.\/\.\.\/\.\.\/scripts\/text-diff\.mjs';/);
+  assert.match(form, /<label for="author">Підпис <span>\(необов'язково\)<\/span><\/label>/);
+  assert.doesNotMatch(form, /name="author"[^>]*required/);
 });
 
 test('«Скинути рішення» лишає пропозицію відвідувача в черзі (її ніхто не відновить)', () => {

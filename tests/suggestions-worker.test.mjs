@@ -34,7 +34,7 @@ test('перевірка пропозиції: лише відомі поля, �
   assert.match(checkSuggestion({ ...good, field: 'releaseStatus', value: 'not_collected' }).error, /зі списку/);
   assert.match(checkSuggestion({ ...good, field: 'originalTitle', value: '' }).error, /нове значення/);
   assert.equal(checkSuggestion({ ...good, field: 'title', value: '' }).suggestion.value, '', 'українську назву можна запропонувати прибрати');
-  assert.match(checkSuggestion({ ...good, author: '' }).error, /підпис/);
+  assert.equal(checkSuggestion({ ...good, author: '  ' }).suggestion.author, undefined, 'підпис необов\'язковий');
   assert.match(checkSuggestion({ ...good, author: 'https://spam.example' }).error, /без посилань/);
   assert.match(checkSuggestion({ ...good, sourceUrl: 'javascript:alert(1)' }).error, /https/);
   assert.match(checkSuggestion({ ...good, gameId: '../x' }).error, /Невідома гра/);
