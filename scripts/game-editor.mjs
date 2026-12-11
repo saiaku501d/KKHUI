@@ -37,6 +37,9 @@ const availabilityLabels = {
 };
 const availabilityValue = value => Object.hasOwn(availabilityLabels, value) ? value : "not_collected";
 // Відверта чи еротична гра; «Не підтверджено» — джерела не кажуть цього однозначно.
+// Переклад назви — не українська назва: лише підказка читачеві, показується, коли української назви немає.
+const titleTranslationField = (value = "") => `<div class="field"><label for="titleTranslation">Переклад назви (необов'язково)</label><input id="titleTranslation" name="titleTranslation" maxlength="300" value="${esc(value)}" autocomplete="off"><small>Неофіційний переклад для розуміння назви. На сайті — дрібним курсивом після назви й лише тоді, коли української назви немає; ще знаходиться пошуком.</small></div>`;
+const readTitleTranslation = (form) => form.has("titleTranslation") ? exactlyOne(form, "titleTranslation").trim() : "";
 const adultLevelLabels = adultContentLabels;
 const adultContentFields = (adult = { level: "explicit" }) => `
         <div class="field"><label for="adultLevel">Вміст</label><select id="adultLevel" name="adultLevel">${options(adultLevelLabels, adult.level)}</select>
@@ -306,6 +309,7 @@ export async function renderGameEditor(id, csrfToken, notice = "") {
       <div class="grid">
         <div class="field"><label for="title">Українська назва (за наявності)</label><input id="title" name="title" maxlength="300" value="${esc(game.title)}"><small>Якщо українську назву не встановлено, залиш порожнім.</small></div>
         <div class="field"><label for="originalTitle">Оригінальна назва</label><input id="originalTitle" name="originalTitle" maxlength="300" value="${esc(game.originalTitle)}"><small>Зазвичай англійською. Відображається під українською або замість неї.</small></div>
+        ${titleTranslationField(game.titleTranslation)}
         <div class="field"><label for="releaseStatus">Статус релізу</label><select id="releaseStatus" name="releaseStatus">${options(releaseLabels,game.releaseStatus)}</select></div>
         <div class="field"><label for="engine">Рушій (якщо встановлено)</label><input id="engine" name="engine" list="engine-presets" maxlength="80" value="${esc(game.engine ?? '')}" placeholder="Ren'Py, Unity, Godot…"></div>
         <div class="field"><label for="uk">Українська локалізація</label><select id="uk" name="uk">${options(availabilityLabels,availabilityValue(game.localization.uk))}</select></div>
@@ -472,10 +476,13 @@ export async function saveGameFromForm(form) {
   }
   const covers = readCoversFromForm(form, { steam, links });
 
+  const titleTranslation = readTitleTranslation(form);
+  if (titleTranslation.length > 300) throw problem("Переклад назви — не більше 300 символів.");
   const nextGame = {
     ...original,
     title,
     originalTitle,
+    titleTranslation: titleTranslation || undefined,
     developerIds,
     releaseStatus,
     engine: engineText || null,
@@ -493,6 +500,7 @@ export async function saveGameFromForm(form) {
     ratings: readRatingRows(form),
   };
   if (!nextGame.sourceDescriptions.length) delete nextGame.sourceDescriptions;
+  if (!nextGame.titleTranslation) delete nextGame.titleTranslation;
   if (!nextGame.ratings.length) delete nextGame.ratings;
 
   const gameOutcome = await submitCatalogEdit("game", original, nextGame);
@@ -524,6 +532,7 @@ export async function renderNewGame(csrfToken) {
       <div class="grid">
         <div class="field"><label for="title">Українська назва (якщо є)</label><input id="title" name="title" maxlength="300" autocomplete="off"><small>Не генерується автоматичним перекладом.</small></div>
         <div class="field"><label for="originalTitle">Оригінальна назва (зазвичай англійська)</label><input id="originalTitle" name="originalTitle" maxlength="300" autocomplete="off" autofocus><small>Потрібно вказати хоча б одну назву.</small></div>
+        ${titleTranslationField()}
         <div class="field"><label for="steamId">Steam AppID (необов'язково)</label><input id="steamId" name="steamId" inputmode="numeric" pattern="[1-9][0-9]*" placeholder="123456"><small>Можна не заповнювати: AppID візьметься з посилання на сторінку гри в Steam. Після створення запусти синхронізацію Steam.</small></div>
         <div class="field"><label for="releaseStatus">Статус релізу</label><select id="releaseStatus" name="releaseStatus">${options(releaseLabels,"not_collected")}</select></div>
         <div class="field"><label for="engine">Рушій (якщо встановлено)</label><input id="engine" name="engine" list="engine-presets" maxlength="80" placeholder="Ren'Py, Unity, Godot…"></div>
@@ -610,11 +619,14 @@ export async function createGameFromForm(form) {
     "game", originalTitle || title, current.games
   );
   const date = new Date().toISOString().slice(0, 10);
+  const titleTranslation = readTitleTranslation(form);
+  if (titleTranslation.length > 300) throw problem("Переклад назви — не більше 300 символів.");
   const game = {
     id,
     slug,
     title,
     originalTitle,
+    ...(titleTranslation ? { titleTranslation } : {}),
     developerIds,
     releaseStatus,
     engine: engineText || null,

@@ -1,7 +1,7 @@
 // Fields an edit may change, with their Ukrainian labels. Shared by the review queue and the public edit history.
 export const editableFields = {
   game: {
-    title:"Українська назва",originalTitle:"Оригінальна назва",developerIds:"Основні розробники",
+    title:"Українська назва",originalTitle:"Оригінальна назва",titleTranslation:"Переклад назви",developerIds:"Основні розробники",
     releaseStatus:"Статус релізу",engine:"Рушій",year:"Рік виходу",
     "dates.firstKnown":"Перші відомості", "dates.lastActivity":"Остання активність", "dates.releaseMilestone":"Релізний рубіж",
     genres:"Жанри",adultContent:"Вміст",covers:"Обкладинка","localization.uk":"Українська локалізація",

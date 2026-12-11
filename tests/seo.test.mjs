@@ -53,7 +53,7 @@ test('назви: коротка «Хтива ігротека» й описов
   assert.match(layout, /<meta property="og:site_name" content=\{siteName\} \/>/);
   assert.match(layout, /<meta property="og:title" content=\{title \?\? siteFullName\} \/>/);
   assert.match(layout, /class="brand"[^>]*>\s*\{siteName\}/);
-  assert.match(layout, /<strong>\{siteName\}<\/strong>\s*<span>\{siteFullName\} · 18\+<\/span>/);
+  assert.match(layout, /<p class="footer-title"><strong>\{siteName\}<\/strong> <span>· \{siteFullName\} · 18\+<\/span><\/p>/);
   assert.match(file('src/pages/index.astro'), /<h1>\{siteFullName\}<\/h1>/);
   // Pages give only their own title: the names are added by the layout.
   for (const page of ['index.astro', 'games/index.astro', 'games/[slug].astro', 'developers/index.astro', 'developers/[slug].astro',

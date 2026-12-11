@@ -54,6 +54,7 @@ const platforms: Record<string, Platform> = {
   facebook: { name: 'Facebook', group: 'social', icon: 'facebook', color: '#3b8bff', hosts: ['facebook.com', 'fb.com'] },
   vk: { name: 'VK', group: 'social', icon: 'vk', color: '#3d8bff', hosts: ['vk.com', 'vk.ru'] },
   f95zone: { name: 'F95Zone', group: 'other', color: '#d9534f', hosts: ['f95zone.to'] },
+  github: { name: 'GitHub', group: 'other', icon: 'github', color: '#e6edf3', hosts: ['github.com'] },
   redbubble: { name: 'Redbubble', group: 'other', icon: 'redbubble', color: '#ff4b4b', hosts: ['redbubble.com'] },
   imdb: { name: 'IMDb', group: 'other', icon: 'imdb', color: '#f5c518', hosts: ['imdb.com'] },
   // Reference sites: mostly for unofficial resources (a fan wiki, an article about a game or a studio).

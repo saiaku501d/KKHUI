@@ -111,6 +111,8 @@ const releaseYear = fullMilestone?.kind === 'full_release'
                 <h1>
                   {titles.primary}
                   {releaseYear && <span class="release-year"> ({releaseYear})</span>}
+                  {/* The translation continues the heading as text: it wraps after a long title instead of taking a line of its own. */}
+                  {titles.translation && <span class="title-translation" lang="uk" title="Переклад назви (неофіційний)"> {titles.translation}</span>}
                 </h1>
                 {titles.secondary && <p class="original-title">{titles.secondary}</p>}
               </div>
@@ -182,6 +184,7 @@ const releaseYear = fullMilestone?.kind === 'full_release'
   .names{min-width:0;flex:1}
   h1{font-size:clamp(1.55rem,2.8vw,2.5rem);line-height:1.15;letter-spacing:-.025em;overflow-wrap:anywhere;margin:0}
   .release-year{font-size:.72em;font-weight:500;color:#aebbd0;white-space:nowrap;letter-spacing:normal}
+  .title-translation{margin-left:.2em;font-size:.56em;font-weight:400;font-style:italic;color:#9fb0c6;letter-spacing:normal}
   .original-title{margin:8px 0 0;color:#a7b4c8;font-size:.92rem;overflow-wrap:anywhere}
   .tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:15px;min-width:0}
   .tag-row span{font-size:.72rem;line-height:1.3;border:1px solid #384559;border-radius:6px;padding:5px 9px;min-width:0;max-width:100%;overflow-wrap:anywhere}

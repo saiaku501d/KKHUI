@@ -8,5 +8,15 @@
         "label": "Telegram",
         "url": "https://t.me/name26626",
         "public": true
+    },
+    {
+        "id": "project-github",
+        "platform": "github",
+        "roles": [
+            "official"
+        ],
+        "label": "GitHub",
+        "url": "https://github.com/saiaku501d/KKHUI",
+        "public": true
     }
 ]

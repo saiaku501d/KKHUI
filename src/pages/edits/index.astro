@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import games from '../../data/games.json';
+import developers from '../../data/developers.json';
+import {
+  allHistory, editPagePath, fieldsSummary, formatHistoryTime, originDetail, originLabel, pendingEdits, pendingTitle, statusLabels,
+} from '../../lib/edit-history';
+
+/**
+ * Edits of the whole catalog. Waiting ones: only which record, which fields, where from and when — their values stay
+ * in the local review queue. Applied ones: newest first, each opening its own page with what changed.
+ */
+const appliedShown = 60;
+const subjectOf = (subject: { kind: 'game' | 'developer'; id: string } | null) => {
+  if (!subject) return null;
+  if (subject.kind === 'game') {
+    const game = games.find(item => item.id === subject.id);
+    return game ? { name: game.title || game.originalTitle, href: `/games/${game.slug}/` } : null;
+  }
+  const developer = developers.find(item => item.id === subject.id);
+  return developer ? { name: developer.name, href: `/developers/${developer.slug}/` } : null;
+};
+const newSubject = { game: 'Нова гра', developer: 'Новий розробник' } as const;
+
+const waiting = pendingEdits().map(edit => ({
+  edit, subject: subjectOf(edit.subject),
+  label: edit.action === 'created' && edit.subject ? newSubject[edit.subject.kind] : null,
+}));
+const applied = allHistory().toSorted((a, b) => b.appliedAt.localeCompare(a.appliedAt));
+---
+<BaseLayout title="Правки" description="Правки каталогу: що чекає на перевірку і що змінено останнім часом." noindex>
+  <main class="edits-page">
+    <h1>Правки</h1>
+    <p class="lead">
+      Кожна зміна каталогу проходить перевірку. Тут видно, які записи чекають на неї, і що змінено останнім часом.
+      Подробиці правки — що саме було і що стало — відкриваються лише після того, як її прийнято.
+    </p>
+
+    <section aria-labelledby="waiting-title">
+      <h2 id="waiting-title">На перевірці <span>{waiting.length}</span></h2>
+      {waiting.length === 0 ? (
+        <p class="empty">Зараз нічого не чекає на перевірку.</p>
+      ) : (
+        <ul class="rows">
+          {waiting.map(({ edit, subject, label }) => (
+            <li data-status={edit.applying ? 'applying' : 'pending'}>
+              <span class="meta">
+                {edit.at ? <time datetime={edit.at}>{formatHistoryTime(edit.at)}</time> : <span>—</span>}
+                <span>{originLabel(edit.origin)}</span>
+              </span>
+              <span class="subject">{label ?? (subject ? <a href={subject.href}>{subject.name}</a> : 'Запис каталогу')}</span>
+              <span class="fields">{pendingTitle(edit)}</span>
+              <span class="status">{statusLabels[edit.applying ? 'applying' : 'pending']}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+
+    <section aria-labelledby="applied-title">
+      <h2 id="applied-title">Прийняті <span>{applied.length}</span></h2>
+      {applied.length > appliedShown && (
+        <p class="note">Показано {appliedShown} останніх. Усю історію запису видно на сторінці гри чи розробника (кнопка «Історія змін»).</p>
+      )}
+      <ul class="rows">
+        {applied.slice(0, appliedShown).map(entry => {
+          const subject = subjectOf(entry.subject);
+          const detail = originDetail(entry.sourceUrl);
+          return (
+            <li data-status="applied">
+              <span class="meta">
+                <time datetime={entry.appliedAt}>{formatHistoryTime(entry.appliedAt)}</time>
+                <span>{originLabel(entry.origin)}{detail && <> · {detail}</>}</span>
+              </span>
+              <span class="subject">{subject ? <a href={subject.href}>{subject.name}</a> : 'Запис більше не існує'}</span>
+              <a class="fields" href={editPagePath(entry)}>
+                {entry.action === 'created' ? 'Додано до каталогу' : fieldsSummary(entry.changes.map(change => change.field))}
+              </a>
+              <span class="status">{statusLabels.applied}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .edits-page{width:min(100% - 32px, 900px);margin:36px auto 54px}
+  h1{margin:0 0 14px;line-height:1.2}
+  .lead{margin:0 0 26px;padding:2px 0 2px 16px;border-left:3px solid #4a6aa8;color:#dbe3f1;line-height:1.6}
+  h2{margin:30px 0 10px;font-size:1.2rem}
+  h2 span{color:#9fadc3;font-weight:500;font-size:.95rem;margin-left:4px}
+  .empty,.note{color:#9fadc3;font-size:.9rem}
+  .rows{list-style:none;margin:0;padding:0}
+  .rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;padding:10px 0;border-top:1px solid #ffffff14}
+  .rows li:first-child{border-top:0}
+  .meta{display:flex;flex-wrap:wrap;gap:0 10px;font-size:.74rem;color:#9fb0c6}
+  time{font-variant-numeric:tabular-nums}
+  .subject{grid-column:1;font-weight:700;overflow-wrap:anywhere}
+  .subject a{color:#eef2fb;text-decoration:none}
+  .subject a:hover{color:#aec4ff;text-decoration:underline}
+  .fields{grid-column:1;font-size:.86rem;color:#c3cddc;overflow-wrap:anywhere}
+  a.fields{color:#aec4ff;text-decoration:none}
+  a.fields:hover{text-decoration:underline}
+  .status{grid-column:2;grid-row:1 / span 3;align-self:center;font-size:.7rem;font-weight:700;padding:3px 8px;border-radius:5px;white-space:nowrap;background:#1d3a2c;color:#bdf0d2}
+  [data-status='pending'] .status{background:#3d3218;color:#f5dc9d}
+  [data-status='applying'] .status{background:#1e3050;color:#c3d7ff}
+</style>
