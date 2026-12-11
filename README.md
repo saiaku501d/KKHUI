@@ -28,9 +28,9 @@
 
 Налаштування (один раз):
 1. **База D1** `khtyva-ihroteka-suggestions` — уже створена й записана у `wrangler.jsonc`; таблиці Worker створює сам.
-2. **Turnstile:** панель Cloudflare → Turnstile → Add widget, адреса сайту (`khtyva-ihroteka.saik0.workers.dev`), режим Managed. **Site key** — змінна збірки `PUBLIC_TURNSTILE_SITE_KEY` (Worker → Settings → Build → Variables and secrets); **Secret key** — секрет Worker'а `TURNSTILE_SECRET` (Worker → Settings → Variables and Secrets → Add → Secret).
+2. **Turnstile:** панель Cloudflare → Turnstile → Add widget, адреса сайту (`khtyva-ihroteka.saik0.workers.dev`), режим Managed. **Site key** публічний і вже записаний у `src/pages/games/[slug]/suggest.astro` (змінна збірки `PUBLIC_TURNSTILE_SITE_KEY` може його замінити); **Secret key** — секрет Worker'а `TURNSTILE_SECRET` (Worker → Settings → **Variables and Secrets** → Add → тип Secret; не змінні збірки).
 3. **Ключ панелі:** довгий випадковий рядок (наприклад, `node -e "console.log(crypto.randomBytes(32).toString('hex'))"`) — секрет Worker'а `SUGGESTIONS_TOKEN` і той самий рядок у `.env` як `SUGGESTIONS_TOKEN`; там же `SUGGESTIONS_URL=https://khtyva-ihroteka.saik0.workers.dev`.
-4. Нове розгортання. Без `PUBLIC_TURNSTILE_SITE_KEY` форма пише «Пропозиції тимчасово недоступні»; без секретів Worker відповідає так само.
+4. Нове розгортання. Без секретів `TURNSTILE_SECRET` і `SUGGESTIONS_TOKEN` Worker відповідає «Пропозиції тимчасово недоступні».
 
 ## Локальні панелі
 

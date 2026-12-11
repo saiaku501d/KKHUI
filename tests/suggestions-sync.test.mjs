@@ -79,6 +79,7 @@ test('сторінка гри веде на форму пропозиції; ф�
   assert.match(file('src/pages/games/[slug]/index.astro'), /suggestHref=\{`\/games\/\$\{game\.slug\}\/suggest\/`\}/);
   const form = file('src/pages/games/[slug]/suggest.astro');
   assert.match(form, /class="cf-turnstile" data-sitekey=\{siteKey\}/);
+  assert.match(form, /const turnstileSiteKey = '0x4AAAAAAGrBiC1VJ2BZsdT0';/);
   assert.match(form, /noindex>/);
   assert.match(form, /fetch\('\/api\/suggestions'/);
   assert.match(form, /name="website"/);

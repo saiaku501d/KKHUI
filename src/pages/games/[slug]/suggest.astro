@@ -17,8 +17,10 @@ type Game = (typeof games)[number] & { titleTranslation?: string };
 const { game } = Astro.props as { game: Game };
 const titles = getGameTitles(game);
 
-// The Turnstile widget's public key (build variable). Locally the always-passing test key of Cloudflare.
-const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || (import.meta.env.DEV ? '1x00000000000000000000AA' : '');
+// The Turnstile widget's key: public by design (it is in every page with the widget), so it lives here.
+// PUBLIC_TURNSTILE_SITE_KEY may replace it; locally the always-passing test key of Cloudflare is used.
+const turnstileSiteKey = '0x4AAAAAAGrBiC1VJ2BZsdT0';
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || (import.meta.env.DEV ? '1x00000000000000000000AA' : turnstileSiteKey);
 
 const optionLabels: Record<string, Record<string, string>> = {
   releaseStatus: releaseLabels,
