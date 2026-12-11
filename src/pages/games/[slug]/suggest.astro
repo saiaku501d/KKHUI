@@ -1,4 +1,5 @@
 ---
+import { getEntry } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import games from '../../../data/games.json';
 import { getGameTitles } from '../../../lib/game-titles';
@@ -37,7 +38,10 @@ const currentValues: Record<string, string> = {
 const currentKeys: Record<string, string> = {
   releaseStatus: game.releaseStatus, ukLocalization: game.localization.uk, adultLevel: game.adultContent?.level ?? '',
 };
+// Hints next to the fields come from the edit guide (src/content/pages/guide.md, fieldHints), with a link to its section.
+const hints = (await getEntry('pages', 'guide'))?.data.fieldHints ?? {};
 const fields = Object.entries(suggestionFields).map(([key, field]) => ({
+  hint: hints[key],
   key, label: field.label, kind: field.kind, max: field.max,
   raw: currentValues[key]?.trim() ?? '', rawKey: currentKeys[key] ?? '', current: currentValues[key]?.trim() || '—',
   options: (field.options ?? []).map((value: string) => ({ value, label: optionLabels[key]?.[value] ?? value })),
@@ -50,6 +54,7 @@ const fields = Object.entries(suggestionFields).map(([key, field]) => ({
     <p class="lead">
       Бачиш помилку чи знаєш більше? Запропонуй нове значення — його перевірить модератор. Після надсилання отримаєш
       номер пропозиції: за ним її видно на сторінці <a href="/edits/">«Правки»</a>, поки її перевіряють.
+      Правила й поради — у <a href="/guide/">посібнику з правок</a>; що каталог збирає сам — <a href="/data-sources/">тут</a>.
     </p>
 
     <form class="suggest-form" data-suggest-form data-game-id={game.id} novalidate>
@@ -66,6 +71,9 @@ const fields = Object.entries(suggestionFields).map(([key, field]) => ({
               </select>
             ) : (
               <input id={`field-${field.key}`} type="text" value={field.raw} maxlength={field.max} autocomplete="off" data-value />
+            )}
+            {field.hint && (
+              <small class="hint">{field.hint.hint}{field.hint.anchor && <> <a href={`/guide/#${field.hint.anchor}`}>Детальніше</a></>}</small>
             )}
             <p class="change" data-change hidden></p>
           </div>
@@ -216,7 +224,8 @@ const fields = Object.entries(suggestionFields).map(([key, field]) => ({
   [hidden]{display:none!important}
   .current{margin:2px 0 0;font-size:.85rem;color:#9fadc3}
   .current strong{color:#dfe5f0;font-weight:600}
-  .hint{font-size:.8rem;color:#98a7ba}
+  .hint{font-size:.8rem;color:#98a7ba;line-height:1.45}
+  .hint a{color:#aec4ff}
   .trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
   .cf-turnstile{margin-top:16px;min-height:65px}
   button{align-self:flex-start;margin-top:12px;height:44px;padding:0 18px;border:0;border-radius:8px;background:#5266a8;color:#fff;font:inherit;font-weight:600;cursor:pointer}

@@ -1,0 +1,42 @@
+---
+// System pages from Markdown (src/content/pages/<name>.md → /<name>/): the edit guide, the data sources and the like.
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+  return pages.map(entry => ({ params: { page: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+// A table of contents for long pages: their second-level headings.
+const sections = headings.filter(heading => heading.depth === 2);
+---
+<BaseLayout title={entry.data.title} description={entry.data.description}>
+  <main class="content-page">
+    <h1>{entry.data.title}</h1>
+    {sections.length >= 4 && (
+      <nav class="toc" aria-label="Зміст">
+        <ol>{sections.map(section => <li><a href={`#${section.slug}`}>{section.text}</a></li>)}</ol>
+      </nav>
+    )}
+    <div class="prose"><Content /></div>
+  </main>
+</BaseLayout>
+
+<style>
+  .content-page{width:min(100% - 32px, 780px);margin:36px auto 54px}
+  h1{margin:0 0 16px;line-height:1.2}
+  .toc{margin:0 0 26px;padding:12px 16px;border:1px solid #2c3442;border-radius:10px;background:#161b24}
+  .toc ol{margin:0;padding-left:22px;display:grid;gap:4px;font-size:.92rem}
+  .toc a,.prose :global(a){color:#aec4ff}
+  .prose{line-height:1.65;color:#e3e8f2}
+  .prose :global(h2){margin:34px 0 10px;font-size:1.3rem;scroll-margin-top:calc(var(--header-height, 56px) + 12px)}
+  .prose :global(h3){margin:24px 0 8px;font-size:1.06rem;scroll-margin-top:calc(var(--header-height, 56px) + 12px)}
+  .prose :global(p){margin:0 0 12px}
+  .prose :global(ul),.prose :global(ol){margin:0 0 14px;padding-left:24px}
+  .prose :global(li+li){margin-top:6px}
+  .prose :global(strong){color:#fff}
+  .prose > :global(p:first-child){padding:2px 0 2px 16px;border-left:3px solid #4a6aa8;color:#dbe3f1}
+</style>
