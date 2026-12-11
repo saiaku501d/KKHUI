@@ -110,7 +110,7 @@ test('історія змін показує джерела, кадр і виб�
 test('рамка 2:3 однакова на картках, сторінці гри, головній і в редакторі', () => {
   assert.deepEqual(coverAspect, { width: 2, height: 3 });
   assert.match(file('src/components/GameCard.astro'), /\.cover-link\{[^}]*aspect-ratio:2\/3/);
-  assert.match(file('src/pages/games/[slug].astro'), /\.poster\{[^}]*aspect-ratio:2\/3/);
+  assert.match(file('src/pages/games/[slug]/index.astro'), /\.poster\{[^}]*aspect-ratio:2\/3/);
   assert.match(file('src/pages/index.astro'), /\.thumb \{\s*flex: 0 0 46px;\s*height: 69px;/);
   assert.match(file('scripts/cover-editor.mjs'), /aspect-ratio:\$\{coverAspect\.width\}\/\$\{coverAspect\.height\}/);
   // The site falls back to the next source when an image does not load, then to the title placeholder.

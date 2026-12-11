@@ -64,6 +64,6 @@ test('each platform with an icon has its file; Cults3D and YCH.commishes are rec
 test('game pages borrow only Patreon-like developer pages, and only where the game has none of its own', async () => {
   const {developerPlatformsForGames} = await import('../src/lib/platforms.ts');
   assert.deepEqual([...developerPlatformsForGames].sort(), ['boosty', 'fanbox', 'fantia', 'patreon', 'subscribestar']);
-  const page = readFileSync(new URL('../src/pages/games/[slug].astro', import.meta.url), 'utf8');
+  const page = readFileSync(new URL('../src/pages/games/[slug]/index.astro', import.meta.url), 'utf8');
   assert.match(page, /developerPlatformsForGames\.has\(platformKey\(link\.platform\)\) && !ownPlatforms\.has\(platformKey\(link\.platform\)\)/);
 });

@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = path => readFileSync(join(root,path),'utf8');
-const page = read('src/pages/games/[slug].astro');
+const page = read('src/pages/games/[slug]/index.astro');
 const sidebar = read('src/components/PageSidebar.astro');
 const info = read('src/components/GameInfoSidebar.astro');
 const tags = read('src/components/GameTagChips.astro');

@@ -38,7 +38,7 @@ test('сторінка гри показує вміст і «Не підтвер
   assert.match(sidebar, /data-level=\{adultContent\.level\} title=\{adultContentDescriptions\[adultContent\.level\]\}/);
   assert.match(sidebar, /data-unconfirmed title=\{adultUnconfirmedDescription\}/);
   assert.match(file('src/pages/about.astro'), /<dt>\{adultUnconfirmedLabel\}<\/dt><dd>\{adultUnconfirmedDescription\}<\/dd>/);
-  assert.match(file('src/pages/games/[slug].astro'), /adultContent=\{\(game as any\)\.adultContent\}/);
+  assert.match(file('src/pages/games/[slug]/index.astro'), /adultContent=\{\(game as any\)\.adultContent\}/);
 });
 
 test('каталог: фільтри «Вміст» і «Підтвердження вмісту» окремими групами', () => {

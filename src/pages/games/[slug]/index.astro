@@ -1,35 +1,35 @@
 ---
-import GameTagChips from '../../components/GameTagChips.astro';
-import DescriptionTabs from '../../components/DescriptionTabs.astro';
-import catalogDescriptions from '../../data/game-descriptions.json';
-import steamDescriptions from '../../../data/external/steam-descriptions.json';
-import games from '../../data/games.json';
-import developers from '../../data/developers.json';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import GameCover from '../../components/GameCover.astro';
-import DeveloperCard from '../../components/DeveloperCard.astro';
-import GameContributorCards from '../../components/GameContributorCards.astro';
-import GameNews from '../../components/GameNews.astro';
-import GameMaterials from '../../components/GameMaterials.astro';
-import GameResources from '../../components/GameResources.astro';
-import { ratingOfGame } from '../../lib/game-ratings';
-import WarningStatements from '../../components/WarningStatements.astro';
-import EvidenceList from '../../components/EvidenceList.astro';
-import GameInfoSidebar from '../../components/GameInfoSidebar.astro';
-import PageSidebar from '../../components/PageSidebar.astro';
-import PageToolbar from '../../components/PageToolbar.astro';
-import EditHistory from '../../components/EditHistory.astro';
-import { historyRows } from '../../lib/edit-history';
-import { localReviewQueue } from '../../lib/local-review-queue.mjs';
-import { releaseLabels } from '../../lib/labels';
-import { getGameTitles } from '../../lib/game-titles';
-import { getEngineBadge } from '../../lib/game-engines';
-import { developerPlatformsForGames, platformKey, platformName } from '../../lib/platforms';
-import { engineStyle, statusStyle } from '../../lib/badge-colors';
-import type { GameDates } from '../../lib/game-dates';
-import { catalogWarnings } from '../../lib/catalog-warnings';
-import { getUkrainianLocalization, severityLabels } from '../../lib/warning-scores';
-import { publicSourceDescriptions } from '../../../scripts/source-descriptions.mjs';
+import GameTagChips from '../../../components/GameTagChips.astro';
+import DescriptionTabs from '../../../components/DescriptionTabs.astro';
+import catalogDescriptions from '../../../data/game-descriptions.json';
+import steamDescriptions from '../../../../data/external/steam-descriptions.json';
+import games from '../../../data/games.json';
+import developers from '../../../data/developers.json';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import GameCover from '../../../components/GameCover.astro';
+import DeveloperCard from '../../../components/DeveloperCard.astro';
+import GameContributorCards from '../../../components/GameContributorCards.astro';
+import GameNews from '../../../components/GameNews.astro';
+import GameMaterials from '../../../components/GameMaterials.astro';
+import GameResources from '../../../components/GameResources.astro';
+import { ratingOfGame } from '../../../lib/game-ratings';
+import WarningStatements from '../../../components/WarningStatements.astro';
+import EvidenceList from '../../../components/EvidenceList.astro';
+import GameInfoSidebar from '../../../components/GameInfoSidebar.astro';
+import PageSidebar from '../../../components/PageSidebar.astro';
+import PageToolbar from '../../../components/PageToolbar.astro';
+import EditHistory from '../../../components/EditHistory.astro';
+import { historyRows } from '../../../lib/edit-history';
+import { localReviewQueue } from '../../../lib/local-review-queue.mjs';
+import { releaseLabels } from '../../../lib/labels';
+import { getGameTitles } from '../../../lib/game-titles';
+import { getEngineBadge } from '../../../lib/game-engines';
+import { developerPlatformsForGames, platformKey, platformName } from '../../../lib/platforms';
+import { engineStyle, statusStyle } from '../../../lib/badge-colors';
+import type { GameDates } from '../../../lib/game-dates';
+import { catalogWarnings } from '../../../lib/catalog-warnings';
+import { getUkrainianLocalization, severityLabels } from '../../../lib/warning-scores';
+import { publicSourceDescriptions } from '../../../../scripts/source-descriptions.mjs';
 
 export function getStaticPaths() {
   return games.map(game => ({ params: { slug: game.slug }, props: { game } }));
@@ -88,7 +88,7 @@ const releaseYear = fullMilestone?.kind === 'full_release'
 
 <BaseLayout title={titles.primary} description={pageDescription}>
   <main class="game-page">
-    <PageToolbar kind="game" id={game.id} updatedAt={extended.updatedAt} createdAt={extended.createdAt} />
+    <PageToolbar kind="game" id={game.id} updatedAt={extended.updatedAt} createdAt={extended.createdAt} suggestHref={`/games/${game.slug}/suggest/`} />
     <EditHistory rows={history} kind="game" id={game.id} />
 
     <div class="page-columns">

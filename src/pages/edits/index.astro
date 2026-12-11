@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import games from '../../data/games.json';
 import developers from '../../data/developers.json';
 import {
-  allHistory, editPagePath, fieldsSummary, formatHistoryTime, originDetail, originLabel, pendingEdits, pendingTitle, statusLabels,
+  allHistory, editPagePath, fieldsSummary, formatHistoryTime, historyDetail, originLabel, pendingEdits, pendingTitle, statusLabels,
 } from '../../lib/edit-history';
 
 /**
@@ -33,7 +33,8 @@ const applied = allHistory().toSorted((a, b) => b.appliedAt.localeCompare(a.appl
     <h1>Правки</h1>
     <p class="lead">
       Кожна зміна каталогу проходить перевірку. Тут видно, які записи чекають на неї, і що змінено останнім часом.
-      Подробиці правки — що саме було і що стало — відкриваються лише після того, як її прийнято.
+      Подробиці правки — що саме було і що стало — відкриваються лише після того, як її прийнято. Свою пропозицію
+      шукай за номером, отриманим після надсилання.
     </p>
 
     <section aria-labelledby="waiting-title">
@@ -46,7 +47,7 @@ const applied = allHistory().toSorted((a, b) => b.appliedAt.localeCompare(a.appl
             <li data-status={edit.applying ? 'applying' : 'pending'}>
               <span class="meta">
                 {edit.at ? <time datetime={edit.at}>{formatHistoryTime(edit.at)}</time> : <span>—</span>}
-                <span>{originLabel(edit.origin)}</span>
+                <span>{originLabel(edit.origin)}{edit.ref && <> · № {edit.ref}</>}</span>
               </span>
               <span class="subject">{label ?? (subject ? <a href={subject.href}>{subject.name}</a> : 'Запис каталогу')}</span>
               <span class="fields">{pendingTitle(edit)}</span>
@@ -65,7 +66,7 @@ const applied = allHistory().toSorted((a, b) => b.appliedAt.localeCompare(a.appl
       <ul class="rows">
         {applied.slice(0, appliedShown).map(entry => {
           const subject = subjectOf(entry.subject);
-          const detail = originDetail(entry.sourceUrl);
+          const detail = historyDetail(entry);
           return (
             <li data-status="applied">
               <span class="meta">

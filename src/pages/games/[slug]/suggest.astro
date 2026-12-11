@@ -1,0 +1,187 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import games from '../../../data/games.json';
+import { getGameTitles } from '../../../lib/game-titles';
+import { adultContentLabels, availabilityLabels, releaseLabels } from '../../../lib/labels';
+import { suggestionFields, suggestionLimits } from '../../../../worker/suggestions.js';
+
+/**
+ * A visitor's suggestion of an edit to a game: one field, the new value, a source, a comment and a signature.
+ * Sent to the site's Worker (/api/suggestions), checked by Cloudflare Turnstile; the moderator accepts or rejects it.
+ */
+export function getStaticPaths() {
+  return games.map(game => ({ params: { slug: game.slug }, props: { game } }));
+}
+
+type Game = (typeof games)[number] & { titleTranslation?: string };
+const { game } = Astro.props as { game: Game };
+const titles = getGameTitles(game);
+
+// The Turnstile widget's public key (build variable). Locally the always-passing test key of Cloudflare.
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || (import.meta.env.DEV ? '1x00000000000000000000AA' : '');
+
+const optionLabels: Record<string, Record<string, string>> = {
+  releaseStatus: releaseLabels,
+  ukLocalization: { available: availabilityLabels.available, unavailable: availabilityLabels.unavailable },
+  adultLevel: adultContentLabels,
+};
+const currentValues: Record<string, string> = {
+  title: game.title, originalTitle: game.originalTitle, titleTranslation: game.titleTranslation ?? '', engine: game.engine ?? '',
+  releaseStatus: releaseLabels[game.releaseStatus] ?? game.releaseStatus,
+  ukLocalization: availabilityLabels[game.localization.uk] ?? game.localization.uk,
+  adultLevel: adultContentLabels[game.adultContent?.level ?? ''] ?? '',
+};
+const fields = Object.entries(suggestionFields).map(([key, field]) => ({
+  key, label: field.label, kind: field.kind, max: field.max,
+  current: currentValues[key]?.trim() || '—',
+  options: (field.options ?? []).map((value: string) => ({ value, label: optionLabels[key]?.[value] ?? value })),
+}));
+---
+<BaseLayout title={`Запропонувати правку: ${titles.primary}`} description={`Запропонувати правку до сторінки гри ${titles.primary}.`} noindex>
+  <main class="suggest-page">
+    <a class="back" href={`/games/${game.slug}/`}>← {titles.primary}</a>
+    <h1>Запропонувати правку</h1>
+    <p class="lead">
+      Бачиш помилку чи знаєш більше? Запропонуй нове значення — його перевірить модератор. Після надсилання отримаєш
+      номер пропозиції: за ним її видно на сторінці <a href="/edits/">«Правки»</a>, поки її перевіряють.
+    </p>
+
+    <form class="suggest-form" data-suggest-form data-game-id={game.id} novalidate>
+      <label for="field">Що змінити</label>
+      <select id="field" name="field" data-field>
+        {fields.map(field => (
+          <option value={field.key} data-kind={field.kind} data-current={field.current} data-max={field.max}>{field.label}</option>
+        ))}
+      </select>
+      <p class="current">Зараз у каталозі: <strong data-current-value>{fields[0].current}</strong></p>
+
+      <label for="value-text">Нове значення</label>
+      <input id="value-text" name="value" type="text" data-value-text maxlength={fields[0].max} autocomplete="off" />
+      {fields.filter(field => field.kind === 'choice').map(field => (
+        <select name="value" data-value-choice={field.key} hidden disabled aria-label={`Нове значення: ${field.label}`}>
+          {field.options.map(option => <option value={option.value}>{option.label}</option>)}
+        </select>
+      ))}
+      <small class="hint" data-empty-hint>Щоб прибрати значення, лиши поле порожнім.</small>
+
+      <label for="source">Джерело <span>(необов'язково, але дуже допомагає)</span></label>
+      <input id="source" name="sourceUrl" type="url" maxlength={suggestionLimits.sourceUrl} placeholder="https://…" inputmode="url" />
+      <small class="hint">Сторінка в крамниці, допис розробника тощо. Не файлообмінники й не теми із завантаженнями.</small>
+
+      <label for="comment">Коментар <span>(необов'язково)</span></label>
+      <textarea id="comment" name="comment" rows="3" maxlength={suggestionLimits.comment}></textarea>
+
+      <label for="author">Підпис</label>
+      <input id="author" name="author" type="text" maxlength={suggestionLimits.author} required autocomplete="nickname" />
+      <small class="hint">Нік чи ім'я: він буде в історії змін поруч із прийнятою правкою, щоб подякувати.</small>
+
+      {/* Only bots fill this in: people do not see it. */}
+      <div class="trap" aria-hidden="true"><label>Сайт <input name="website" type="text" tabindex="-1" autocomplete="off" /></label></div>
+
+      {siteKey ? (
+        <>
+          <div class="cf-turnstile" data-sitekey={siteKey} data-language="uk" data-theme="dark"></div>
+          <button type="submit">Надіслати пропозицію</button>
+        </>
+      ) : (
+        <p class="unavailable">Пропозиції тимчасово недоступні.</p>
+      )}
+      <p class="status" data-status role="status" aria-live="polite"></p>
+    </form>
+
+    <p class="privacy">
+      Пропозицію бачить лише модератор, доки її не прийнято; тоді в історії змін видно нове значення й підпис.
+      IP-адресу не зберігаємо — лише її незворотний відбиток, щоб обмежити кількість пропозицій поспіль.
+    </p>
+  </main>
+  {siteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-suggest-form]');
+  if (form) {
+    const field = form.querySelector<HTMLSelectElement>('[data-field]')!;
+    const current = form.querySelector<HTMLElement>('[data-current-value]')!;
+    const text = form.querySelector<HTMLInputElement>('[data-value-text]')!;
+    const choices = [...form.querySelectorAll<HTMLSelectElement>('[data-value-choice]')];
+    const emptyHint = form.querySelector<HTMLElement>('[data-empty-hint]')!;
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const optional = new Set(['title', 'titleTranslation', 'engine']);
+
+    // The value control follows the field: a line of text, or the field's own list.
+    const show = () => {
+      const option = field.selectedOptions[0];
+      current.textContent = option.dataset.current ?? '—';
+      const choice = choices.find(select => select.dataset.valueChoice === field.value);
+      text.hidden = text.disabled = Boolean(choice);
+      if (option.dataset.max) text.maxLength = Number(option.dataset.max);
+      for (const select of choices) select.hidden = select.disabled = select !== choice;
+      emptyHint.hidden = Boolean(choice) || !optional.has(field.value);
+    };
+    field.addEventListener('change', show);
+    show();
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const token = String(data.get('cf-turnstile-response') ?? '');
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      status.dataset.tone = '';
+      if (!String(data.get('author') ?? '').trim()) { status.textContent = 'Вкажи підпис.'; status.dataset.tone = 'error'; return; }
+      if (!token) { status.textContent = 'Зачекай, доки завершиться перевірка, що ти людина.'; status.dataset.tone = 'error'; return; }
+      if (button) button.disabled = true;
+      status.textContent = 'Надсилаємо…';
+      try {
+        const response = await fetch('/api/suggestions', {
+          method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            gameId: form.dataset.gameId, field: field.value, value: data.get('value') ?? '', sourceUrl: data.get('sourceUrl'),
+            comment: data.get('comment'), author: data.get('author'), website: data.get('website'), turnstileToken: token,
+          }),
+        });
+        const answer = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(answer.error || 'Не вдалося надіслати. Спробуй пізніше.');
+        form.reset();
+        show();
+        status.dataset.tone = 'ok';
+        status.textContent = `Дякуємо! Номер пропозиції: ${answer.id}. Її видно на сторінці «Правки», поки модератор її перевіряє.`;
+      } catch (error) {
+        status.dataset.tone = 'error';
+        status.textContent = error instanceof Error ? error.message : 'Не вдалося надіслати.';
+      } finally {
+        if (button) button.disabled = false;
+        // A Turnstile token is good once: the next suggestion needs a fresh check.
+        (window as { turnstile?: { reset: () => void } }).turnstile?.reset();
+      }
+    });
+  }
+</script>
+
+<style>
+  .suggest-page{width:min(100% - 32px, 680px);margin:30px auto 54px}
+  .back{display:inline-block;margin-bottom:14px;font-size:.88rem;color:#aec4ff;text-decoration:none}
+  .back:hover{text-decoration:underline}
+  h1{margin:0 0 12px;line-height:1.2}
+  .lead{margin:0 0 22px;padding:2px 0 2px 16px;border-left:3px solid #4a6aa8;color:#dbe3f1;line-height:1.6}
+  .lead a,.privacy a{color:#aec4ff}
+  .suggest-form{display:flex;flex-direction:column;gap:6px}
+  label{margin-top:12px;font-weight:600;font-size:.9rem;color:#e3e8f2}
+  label span{font-weight:400;color:#9fadc3}
+  input,select,textarea{box-sizing:border-box;width:100%;padding:10px 12px;background:#141a23;color:#eff3fa;border:1px solid #46536a;border-radius:8px;font:inherit}
+  input:focus,select:focus,textarea:focus{outline:2px solid #7088d6;outline-offset:1px}
+  textarea{resize:vertical}
+  [hidden]{display:none!important}
+  .current{margin:2px 0 0;font-size:.85rem;color:#9fadc3}
+  .current strong{color:#dfe5f0;font-weight:600}
+  .hint{font-size:.8rem;color:#98a7ba}
+  .trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+  .cf-turnstile{margin-top:16px;min-height:65px}
+  button{align-self:flex-start;margin-top:12px;height:44px;padding:0 18px;border:0;border-radius:8px;background:#5266a8;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+  button:hover{background:#657bc0}
+  button:disabled{opacity:.6;cursor:wait}
+  .status{min-height:1.4em;margin:10px 0 0;line-height:1.5}
+  .status[data-tone='ok']{color:#bdf0d2}
+  .status[data-tone='error']{color:#ffc2c8}
+  .unavailable{margin-top:16px;color:#f5dc9d}
+  .privacy{margin-top:26px;font-size:.82rem;line-height:1.55;color:#98a7ba}
+</style>

@@ -1,7 +1,9 @@
 // The site on Cloudflare Workers: the built pages (dist/) are static assets served by Cloudflare directly, without
-// running this code; only /images/… comes here (wrangler.jsonc, assets.run_worker_first). These are the catalog's own
+// running this code; only /images/… and /api/… come here (wrangler.jsonc, assets.run_worker_first). These are the catalog's own
 // images — local covers and developer avatars — read from the R2 bucket bound as IMAGES, at the site's own address,
 // so no domain of our own and no r2.dev address are needed. Only covers/ and avatars/ are served, only for reading.
+import {checkSuggestion, suggestionNumber} from "./suggestions.js";
+
 
 /** The object key of a path under /images/, e.g. "avatars/studio-1a2b.png"; null when it is not allowed. */
 export function imageKey(path) {
@@ -26,9 +28,20 @@ export async function serveImage(request, env, key) {
   return new Response(request.method === "HEAD" ? null : object.body, {headers});
 }
 
+const json = (body, status = 200) => new Response(JSON.stringify(body), {
+  status, headers: {"content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff"},
+});
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith("/api/")) {
+      try { return await handleApi(request, env, url); }
+      catch (error) {
+        console.error(error);
+        return json({error: "Сервер не зміг прийняти запит. Спробуй пізніше."}, 500);
+      }
+    }
     if (url.pathname.startsWith("/images/")) {
       if (!["GET", "HEAD"].includes(request.method)) return new Response("Method not allowed", {status: 405, headers: {allow: "GET, HEAD"}});
       return serveImage(request, env, imageKey(url.pathname.slice("/images/".length)));
@@ -37,3 +50,106 @@ export default {
     return env.ASSETS.fetch(request);
   },
 };
+
+// ── Visitors' suggestions (/api/suggestions) ────────────────────────────────────────────────────────────────────
+// Stored in D1 (binding SUGGESTIONS) until the moderator's local panel takes them (with SUGGESTIONS_TOKEN) into the
+// review queue. Protected by Cloudflare Turnstile (TURNSTILE_SECRET) and a limit per visitor, kept as a hash of the
+// IP address with a secret: the address itself is not stored.
+
+export const suggestionRateLimits = {hour: 10, day: 30};
+
+// The tables are created once per database binding the Worker sees (CREATE … IF NOT EXISTS is safe to repeat).
+const schemaReady = new WeakSet();
+async function ensureSchema(db) {
+  if (schemaReady.has(db)) return;
+  await db.batch([
+    db.prepare("CREATE TABLE IF NOT EXISTS suggestions (id TEXT PRIMARY KEY, created_at TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'new', payload TEXT NOT NULL)"),
+    db.prepare("CREATE INDEX IF NOT EXISTS suggestions_status ON suggestions (status, created_at)"),
+    db.prepare("CREATE TABLE IF NOT EXISTS rate_limits (key TEXT NOT NULL, period TEXT NOT NULL, count INTEGER NOT NULL, PRIMARY KEY (key, period))"),
+  ]);
+  schemaReady.add(db);
+}
+
+async function sha256Hex(text) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, "0")).join("");
+}
+
+/** Compares two secrets without stopping at the first difference. */
+function sameSecret(a, b) {
+  const x = new TextEncoder().encode(String(a));
+  const y = new TextEncoder().encode(String(b));
+  let difference = x.length ^ y.length;
+  for (let i = 0; i < Math.max(x.length, y.length); i++) difference |= (x[i] ?? 0) ^ (y[i] ?? 0);
+  return difference === 0;
+}
+
+const isModerator = (request, env) => Boolean(env.SUGGESTIONS_TOKEN) &&
+  sameSecret(request.headers.get("authorization") ?? "", `Bearer ${env.SUGGESTIONS_TOKEN}`);
+
+/** Counts one more submission of a visitor in this hour and day; false when over the limit. */
+async function withinLimits(db, key, now) {
+  const periods = [["hour", now.toISOString().slice(0, 13)], ["day", now.toISOString().slice(0, 10)]];
+  const counts = await db.batch(periods.map(([name, period]) => db.prepare(
+    "INSERT INTO rate_limits (key, period, count) VALUES (?1, ?2, 1) ON CONFLICT (key, period) DO UPDATE SET count = count + 1 RETURNING count",
+  ).bind(key, `${name}:${period}`)));
+  return periods.every(([name], index) => counts[index].results[0].count <= suggestionRateLimits[name]);
+}
+
+async function turnstilePassed(env, token, ip, fetcher = fetch) {
+  if (!token || typeof token !== "string") return false;
+  const body = new FormData();
+  body.append("secret", env.TURNSTILE_SECRET);
+  body.append("response", token);
+  if (ip) body.append("remoteip", ip);
+  const response = await fetcher("https://challenges.cloudflare.com/turnstile/v0/siteverify", {method: "POST", body});
+  return Boolean((await response.json().catch(() => ({})))?.success);
+}
+
+export async function handleApi(request, env, url, {now = new Date(), fetcher = fetch} = {}) {
+  if (!env.SUGGESTIONS) return json({error: "Пропозиції тимчасово недоступні."}, 503);
+  const db = env.SUGGESTIONS;
+
+  if (url.pathname === "/api/suggestions" && request.method === "POST") {
+    if (!env.TURNSTILE_SECRET || !env.SUGGESTIONS_TOKEN) return json({error: "Пропозиції тимчасово недоступні."}, 503);
+    if (!(request.headers.get("content-type") ?? "").includes("application/json")) return json({error: "Неправильний запит."}, 415);
+    const text = await request.text();
+    if (text.length > 8000) return json({error: "Пропозиція завелика."}, 413);
+    let input;
+    try { input = JSON.parse(text); } catch { return json({error: "Неправильний запит."}, 400); }
+    // A field people do not see: only bots fill it in. They get the same answer as everyone, and nothing is stored.
+    if (input?.website) return json({id: suggestionNumber()}, 201);
+    const checked = checkSuggestion(input);
+    if (checked.error) return json({error: checked.error}, 400);
+    const ip = request.headers.get("cf-connecting-ip") ?? "";
+    if (!(await turnstilePassed(env, input.turnstileToken, ip, fetcher)))
+      return json({error: "Не вдалося підтвердити, що ти людина. Онови сторінку й спробуй ще раз."}, 403);
+    await ensureSchema(db);
+    const visitor = (await sha256Hex(`${env.SUGGESTIONS_TOKEN}:${ip}`)).slice(0, 32);
+    if (!(await withinLimits(db, visitor, now))) return json({error: "Забагато пропозицій поспіль. Спробуй пізніше."}, 429);
+    const id = suggestionNumber();
+    await db.prepare("INSERT INTO suggestions (id, created_at, status, payload) VALUES (?1, ?2, 'new', ?3)")
+      .bind(id, now.toISOString(), JSON.stringify(checked.suggestion)).run();
+    return json({id}, 201);
+  }
+
+  // The moderator's panel: new suggestions, then «taken» once they are in the local queue.
+  if (url.pathname === "/api/suggestions" && request.method === "GET") {
+    if (!isModerator(request, env)) return json({error: "Немає доступу."}, 401);
+    await ensureSchema(db);
+    const {results} = await db.prepare("SELECT id, created_at, payload FROM suggestions WHERE status = 'new' ORDER BY created_at LIMIT 200").all();
+    return json({suggestions: results.map(row => ({id: row.id, createdAt: row.created_at, ...JSON.parse(row.payload)}))});
+  }
+  if (url.pathname === "/api/suggestions/taken" && request.method === "POST") {
+    if (!isModerator(request, env)) return json({error: "Немає доступу."}, 401);
+    const ids = (await request.json().catch(() => ({})))?.ids;
+    if (!Array.isArray(ids) || ids.length > 200 || ids.some(id => typeof id !== "string" || !/^[0-9A-Z]{8}$/.test(id)))
+      return json({error: "Неправильний перелік."}, 400);
+    await ensureSchema(db);
+    if (ids.length) await db.batch(ids.map(id => db.prepare("UPDATE suggestions SET status = 'taken' WHERE id = ?1").bind(id)));
+    // Old counters of the limits are no longer needed.
+    await db.prepare("DELETE FROM rate_limits WHERE period < ?1").bind(`day:${new Date(now.getTime() - 2 * 86400000).toISOString().slice(0, 10)}`).run();
+    return json({taken: ids.length});
+  }
+  return json({error: "Не знайдено."}, 404);
+}
