@@ -25,21 +25,36 @@ export const suggestionLimits = {comment: 1000, author: 60, sourceUrl: 500};
 
 const clean = value => typeof value === "string" ? value.normalize("NFC").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "").trim() : "";
 
+/** Checks one suggested value of a field; returns the clean value or `{error}`. */
+function checkValue(key, raw) {
+  const field = Object.hasOwn(suggestionFields, key) ? suggestionFields[key] : null;
+  if (!field) return {error: "Це поле поки не можна запропонувати."};
+  const value = clean(raw).replace(/\s+/g, " ");
+  if (field.kind === "choice" && !field.options?.includes(value)) return {error: `${field.label}: обери значення зі списку.`};
+  if (field.kind === "text" && !value && !field.optional) return {error: `${field.label}: вкажи значення.`};
+  if (field.kind === "text" && value.length > (field.max ?? 300)) return {error: `${field.label}: не довше ${field.max} символів.`};
+  return {value};
+}
+
 /**
- * Checks a suggestion as sent by the form and returns it clean, or `{error}` in Ukrainian for the visitor.
- * The game's existence is checked later, in the panel: the Worker does not know the catalog.
+ * Checks a suggestion as sent by the form — the changed fields of one game ({changes: {field: value}}), a source,
+ * a comment and a signature — and returns it clean, or `{error}` in Ukrainian for the visitor. Which values differ
+ * from the catalog is the form's and the panel's business: the Worker does not know the catalog.
  */
 export function checkSuggestion(input) {
   if (!input || typeof input !== "object") return {error: "Порожня пропозиція."};
   const gameId = clean(input.gameId);
   if (!/^[a-z0-9][a-z0-9-]{0,199}$/.test(gameId)) return {error: "Невідома гра."};
-  const key = clean(input.field);
-  const field = Object.hasOwn(suggestionFields, key) ? suggestionFields[key] : null;
-  if (!field) return {error: "Це поле поки не можна запропонувати."};
-  const value = clean(input.value).replace(/\s+/g, " ");
-  if (field.kind === "choice" && !field.options?.includes(value)) return {error: "Обери значення зі списку."};
-  if (field.kind === "text" && !value && !field.optional) return {error: "Вкажи нове значення."};
-  if (field.kind === "text" && value.length > (field.max ?? 300)) return {error: `Нове значення — не довше ${field.max} символів.`};
+  const given = input.changes && typeof input.changes === "object" && !Array.isArray(input.changes) ? Object.entries(input.changes) : [];
+  if (!given.length) return {error: "Зміни хоча б одне поле."};
+  if (given.length > Object.keys(suggestionFields).length) return {error: "Забагато полів."};
+  const changes = {};
+  for (const [key, raw] of given) {
+    if (typeof raw !== "string") return {error: "Неправильне значення."};
+    const checked = checkValue(key, raw);
+    if (checked.error) return {error: checked.error};
+    changes[key] = checked.value;
+  }
   const sourceUrl = clean(input.sourceUrl);
   if (sourceUrl) {
     const url = URL.parse(sourceUrl);
@@ -52,7 +67,7 @@ export function checkSuggestion(input) {
   const author = clean(input.author).replace(/\s+/g, " ");
   if (author.length > suggestionLimits.author || /https?:|www\.|[<>]/i.test(author))
     return {error: `Підпис — до ${suggestionLimits.author} символів, без посилань.`};
-  return {suggestion: {gameId, field: key, value, ...(sourceUrl ? {sourceUrl} : {}), ...(comment ? {comment} : {}), ...(author ? {author} : {})}};
+  return {suggestion: {gameId, changes, ...(sourceUrl ? {sourceUrl} : {}), ...(comment ? {comment} : {}), ...(author ? {author} : {})}};
 }
 
 /** A short public number of a suggestion: what the visitor sees and finds on the «Правки» page. */

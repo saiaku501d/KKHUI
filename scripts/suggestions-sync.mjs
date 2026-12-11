@@ -22,38 +22,44 @@ export function suggestionSettings(env = process.env) {
   return {base, token};
 }
 
-/** The game with the suggested value in place. */
-function withSuggestion(game, suggestion) {
-  const spec = suggestionFields[suggestion.field];
+/** The suggested values ({field: value}); an early suggestion of one field ({field, value}) reads the same. */
+export const suggestedChanges = suggestion => suggestion.changes ?? (suggestion.field ? {[suggestion.field]: suggestion.value ?? ""} : {});
+
+/** The game with the suggested values in place. */
+function withSuggestion(game, changes) {
   const next = structuredClone(game);
-  const value = suggestion.value;
-  if (spec.field === "localization.uk") next.localization = {...next.localization, uk: value};
-  else if (spec.field === "adultContent") next.adultContent = {level: value};
-  else if (spec.field === "engine") next.engine = value || null;
-  else if (spec.field === "titleTranslation") { if (value) next.titleTranslation = value; else delete next.titleTranslation; }
-  else next[spec.field] = value;
+  for (const [key, value] of Object.entries(changes)) {
+    const spec = suggestionFields[key];
+    if (!spec) continue;
+    if (spec.field === "localization.uk") next.localization = {...next.localization, uk: value};
+    else if (spec.field === "adultContent") next.adultContent = {level: value};
+    else if (spec.field === "engine") next.engine = value || null;
+    else if (spec.field === "titleTranslation") { if (value) next.titleTranslation = value; else delete next.titleTranslation; }
+    else next[spec.field] = value;
+  }
   return next;
 }
 
 /**
- * A suggestion as an edit of the review queue ({edit}), or as a message when it names no known game or changes
- * nothing ({message}).
+ * A suggestion as one edit of the review queue with every changed field ({edit}), or as a message when it names no
+ * known game or changes nothing ({message}).
  */
 export function suggestionToQueue(suggestion, games) {
   const game = games.find(item => item.id === suggestion.gameId);
   const title = game ? game.title || game.originalTitle || game.id : suggestion.gameId;
-  const spec = suggestionFields[suggestion.field];
-  const edit = game && spec ? makeCatalogEdit({
+  const changes = suggestedChanges(suggestion);
+  const edit = game ? makeCatalogEdit({
     id: `community:${suggestion.id}`, origin: "community", kind: "game", recordId: game.id, before: game,
-    after: withSuggestion(game, suggestion), title, sourceUrl: suggestion.sourceUrl, observedAt: suggestion.createdAt,
+    after: withSuggestion(game, changes), title, sourceUrl: suggestion.sourceUrl, observedAt: suggestion.createdAt,
   }) : null;
   if (edit) {
     return {edit: {...edit, ...(suggestion.author ? {author: suggestion.author} : {}), ref: suggestion.id,
       ...(suggestion.comment ? {comment: suggestion.comment} : {})}};
   }
+  const listed = Object.entries(changes).map(([key, value]) => `${suggestionFields[key]?.label ?? key}: ${value || "(порожньо)"}`);
   return {message: {
-    id: suggestion.id, type: "correction", gameId: game ? game.id : null, title: `${title}: ${spec?.label ?? suggestion.field}`,
-    message: [`Підпис: ${suggestion.author || "—"}`, `Запропоновано: ${suggestion.value || "(порожньо)"}`,
+    id: suggestion.id, type: "correction", gameId: game ? game.id : null, title: `${title}: пропозиція відвідувача`,
+    message: [`Підпис: ${suggestion.author || "—"}`, ...listed,
       game ? "У каталозі вже так — змін немає." : "Гру не знайдено в каталозі.", suggestion.comment].filter(Boolean).join("\n"),
     sourceUrls: suggestion.sourceUrl ? [suggestion.sourceUrl] : [], submittedAt: suggestion.createdAt,
   }};

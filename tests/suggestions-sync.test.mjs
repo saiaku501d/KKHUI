@@ -14,7 +14,7 @@ const game = {
   id: 'game-cradle', title: '', originalTitle: 'Cradle', engine: 'UNIGINE Engine', releaseStatus: 'released',
   localization: { uk: 'available', ru: 'unavailable' }, adultContent: { level: 'erotic', unconfirmed: true }, links: [],
 };
-const suggestion = (field, value, extra = {}) => ({ id: '7K2MXQ4P', createdAt: '2026-12-11T10:00:00.000Z', gameId: 'game-cradle', field, value, author: 'Тарас', ...extra });
+const suggestion = (field, value, extra = {}) => ({ id: '7K2MXQ4P', createdAt: '2026-12-11T10:00:00.000Z', gameId: 'game-cradle', changes: { [field]: value }, author: 'Тарас', ...extra });
 
 test('пропозиція стає правкою гри з походженням «community», підписом, номером і коментарем', () => {
   const { edit } = suggestionToQueue(suggestion('releaseStatus', 'cancelled', { comment: 'Закрито', sourceUrl: 'https://store.example/cradle' }), [game]);
@@ -29,6 +29,16 @@ test('пропозиція стає правкою гри з походженн�
   assert.deepEqual(suggestionToQueue(suggestion('titleTranslation', 'Колиска'), [game]).edit.changes, [{ field: 'titleTranslation', after: 'Колиска' }]);
 });
 
+test('кілька полів однієї пропозиції — одна правка з усіма змінами; давній формат з одним полем теж читається', () => {
+  const { edit } = suggestionToQueue({ ...suggestion('engine', 'Unity'), changes: { engine: 'Unity', releaseStatus: 'cancelled', title: '' } }, [game]);
+  assert.deepEqual(edit.changes, [
+    { field: 'releaseStatus', before: 'released', after: 'cancelled' },
+    { field: 'engine', before: 'UNIGINE Engine', after: 'Unity' },
+  ]);
+  const legacy = suggestionToQueue({ id: 'AAAAAAAA', createdAt: '2026-12-11T10:00:00.000Z', gameId: 'game-cradle', field: 'engine', value: 'Godot' }, [game]);
+  assert.deepEqual(legacy.edit.changes, [{ field: 'engine', before: 'UNIGINE Engine', after: 'Godot' }]);
+});
+
 test('без підпису — правка без автора', () => {
   const { edit } = suggestionToQueue({ ...suggestion('engine', 'Unity'), author: undefined }, [game]);
   assert.equal('author' in edit, false);
@@ -39,7 +49,7 @@ test('пропозиція без змін чи до невідомої гри �
   const same = suggestionToQueue(suggestion('releaseStatus', 'released', { comment: 'Перевірте' }), [game]);
   assert.equal(same.edit, undefined);
   assert.equal(same.message.type, 'correction');
-  assert.match(same.message.message, /Підпис: Тарас[\s\S]*вже так[\s\S]*Перевірте/);
+  assert.match(same.message.message, /Підпис: Тарас[\s\S]*Статус релізу: released[\s\S]*вже так[\s\S]*Перевірте/);
   assert.match(suggestionToQueue({ ...suggestion('engine', 'Unity'), gameId: 'game-gone' }, [game]).message.message, /не знайдено/);
 });
 
@@ -91,6 +101,8 @@ test('сторінка гри веде на форму пропозиції; ф�
   assert.match(form, /name="website"/);
   assert.match(form, /import \{ textDiff \} from '\.\.\/\.\.\/\.\.\/\.\.\/scripts\/text-diff\.mjs';/);
   assert.match(form, /<label for="author">Підпис <span>\(необов'язково\)<\/span><\/label>/);
+  assert.match(form, /\{fields\.map\(field => \(\s*<div class="field" data-suggest-field=\{field\.key\}/);
+  assert.doesNotMatch(form, /data-field>/, 'немає центрального вибору поля');
   assert.doesNotMatch(form, /name="author"[^>]*required/);
 });
 

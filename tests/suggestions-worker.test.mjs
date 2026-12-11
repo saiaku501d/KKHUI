@@ -24,16 +24,19 @@ const failing = async () => Response.json({ success: false });
 const post = (body, headers = {}) => new Request(`${site}/api/suggestions`, {
   method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '203.0.113.7', ...headers }, body: JSON.stringify(body),
 });
-const good = { gameId: 'game-cradle', field: 'engine', value: '  Unreal   Engine ', sourceUrl: 'https://store.example/cradle', comment: 'Видно в титрах', author: 'Тарас', turnstileToken: 'ok' };
+const good = { gameId: 'game-cradle', changes: { engine: '  Unreal   Engine ', releaseStatus: 'cancelled' }, sourceUrl: 'https://store.example/cradle', comment: 'Видно в титрах', author: 'Тарас', turnstileToken: 'ok' };
 const call = (request, environment, options = {}) => handleApi(request, environment, new URL(request.url), { fetcher: passing, ...options });
 
-test('перевірка пропозиції: лише відомі поля, значення зі списку, підпис, джерело https', () => {
+test('перевірка пропозиції: кілька полів одразу, лише відомі, значення зі списку, джерело https; підпис необов\'язковий', () => {
   assert.deepEqual(checkSuggestion(good).suggestion,
-    { gameId: 'game-cradle', field: 'engine', value: 'Unreal Engine', sourceUrl: 'https://store.example/cradle', comment: 'Видно в титрах', author: 'Тарас' });
-  assert.match(checkSuggestion({ ...good, field: 'links' }).error, /не можна/);
-  assert.match(checkSuggestion({ ...good, field: 'releaseStatus', value: 'not_collected' }).error, /зі списку/);
-  assert.match(checkSuggestion({ ...good, field: 'originalTitle', value: '' }).error, /нове значення/);
-  assert.equal(checkSuggestion({ ...good, field: 'title', value: '' }).suggestion.value, '', 'українську назву можна запропонувати прибрати');
+    { gameId: 'game-cradle', changes: { engine: 'Unreal Engine', releaseStatus: 'cancelled' }, sourceUrl: 'https://store.example/cradle', comment: 'Видно в титрах', author: 'Тарас' });
+  assert.match(checkSuggestion({ ...good, changes: {} }).error, /хоча б одне поле/);
+  assert.match(checkSuggestion({ ...good, changes: undefined }).error, /хоча б одне поле/);
+  assert.match(checkSuggestion({ ...good, changes: { links: 'x' } }).error, /не можна/);
+  assert.match(checkSuggestion({ ...good, changes: { releaseStatus: 'not_collected' } }).error, /Статус релізу: обери/);
+  assert.match(checkSuggestion({ ...good, changes: { originalTitle: '' } }).error, /Оригінальна назва: вкажи/);
+  assert.match(checkSuggestion({ ...good, changes: { engine: 5 } }).error, /Неправильне значення/);
+  assert.equal(checkSuggestion({ ...good, changes: { title: '' } }).suggestion.changes.title, '', 'українську назву можна запропонувати прибрати');
   assert.equal(checkSuggestion({ ...good, author: '  ' }).suggestion.author, undefined, 'підпис необов\'язковий');
   assert.match(checkSuggestion({ ...good, author: 'https://spam.example' }).error, /без посилань/);
   assert.match(checkSuggestion({ ...good, sourceUrl: 'javascript:alert(1)' }).error, /https/);
@@ -69,7 +72,7 @@ test('API: Turnstile, пастка для ботів, обмеження час�
   const bot = await call(post({ ...good, website: 'http://spam' }), environment);
   assert.equal(bot.status, 201, 'бот бачить звичайну відповідь…');
   assert.equal(environment.SUGGESTIONS.db.prepare("SELECT name FROM sqlite_master WHERE name = 'suggestions'").all().length, 0, '…але нічого не збережено');
-  const invalid = await call(post({ ...good, field: 'links' }), environment);
+  const invalid = await call(post({ ...good, changes: { links: 'x' } }), environment);
   assert.equal(invalid.status, 400);
   assert.match((await invalid.json()).error, /не можна/);
   const now = new Date('2026-12-11T10:00:00Z');
