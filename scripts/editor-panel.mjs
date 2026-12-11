@@ -19,6 +19,7 @@ import { renderParticipationEditor, saveParticipationFromForm } from "./particip
 import { fetchNewsDraft, renderNewsEditor, saveNews } from "./news-editor.mjs";
 import { fetchMaterialDraft, renderMaterialsEditor, saveMaterial } from "./materials-editor.mjs";
 import { renderCatalogNewsEditor, saveCatalogNews } from "./catalog-news-editor.mjs";
+import { suggestionSettings, syncSuggestions } from "./suggestions-sync.mjs";
 import { decideCatalogEdit, editableFields, proposalInput } from "./catalog-edits.mjs";
 import { historyFieldName } from "./edit-fields.mjs";
 import { textDiff } from "./text-diff.mjs";
@@ -50,6 +51,25 @@ const browserScripts = {
 };
 const warningClaimsUiScript = join(root, "scripts", "warning-claims-ui.js");
 const queueFile = join(root, "data", "review", "unified-queue.json");
+
+// Keys and addresses from .env (e.g. the visitors' suggestions: SUGGESTIONS_URL, SUGGESTIONS_TOKEN).
+try { process.loadEnvFile(join(root, ".env")); } catch (error) { if (error.code !== "ENOENT") throw error; }
+
+// Visitors' suggestions are taken into the queue by themselves whenever it is shown, at most once a minute.
+const suggestionSync = { at: 0, text: "", error: false };
+async function takeSuggestions() {
+  let settings;
+  try { settings = suggestionSettings(); } catch (error) { Object.assign(suggestionSync, { text: error.message, error: true }); return; }
+  if (!settings || Date.now() - suggestionSync.at < 60000) return;
+  suggestionSync.at = Date.now();
+  try {
+    const result = await syncSuggestions({ settings });
+    if (result.taken) Object.assign(suggestionSync, { text: `Нових пропозицій відвідувачів: ${result.taken}.`, error: false });
+    else if (suggestionSync.error) Object.assign(suggestionSync, { text: "", error: false });
+  } catch (error) {
+    Object.assign(suggestionSync, { text: `Пропозиції відвідувачів не завантажено: ${error.message}`, error: true });
+  }
+}
 const avatarTypes = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", gif: "image/gif" };
 // A request path with its escapes decoded; null when they are malformed.
 const decodedPath = (path) => { try { return decodeURIComponent(path); } catch { return null; } };
@@ -69,6 +89,7 @@ const origins = {
   catalog_editor: "Форма редактора",
   catalog_steam: "Steam · Правка",
   catalog_itch: "itch.io · Правка",
+  catalog_community: "Пропозиція відвідувача",
   steam_localization: "Steam · Локалізація",
   steam_history: "Steam · Історія",
   community: "Спільнота",
@@ -198,6 +219,7 @@ async function cli(...args) {
 }
 
 async function queueItems() {
+  await takeSuggestions();
   await cli("build");
   const queue = JSON.parse(await readFile(queueFile, "utf8"));
   if (!Array.isArray(queue.items)) throw new Error("У unified-queue.json немає масиву items");
@@ -239,6 +261,8 @@ function redirectEditor(res, outcome, path, anchor = "") {
 }
 
 const styles = `
+.sync-note,.sync-error{padding:9px max(20px,calc((100vw - 1360px)/2));font-size:.88rem}.sync-note{background:#1e3324;color:#cdeed7}.sync-error{background:#3d2227;color:#ffd0d6}
+.visitor-comment{margin:8px 0;padding:8px 12px;border-left:3px solid #6279bd;background:#1d2433;color:#d3dbea;white-space:pre-line}
 :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark;background:#0e1119;color:#eff2f8}
 *{box-sizing:border-box}body{margin:0}a{color:#aabcf8;text-decoration:none}a:hover{text-decoration:underline}
 header{padding:23px max(20px,calc((100vw - 1360px)/2));border-bottom:1px solid #2e3542;background:#151a24}
@@ -365,7 +389,10 @@ function proposalDetail(item, link, editLink) {
   // An import whose source text changed since it was last read: what changed there, to carry over into a corrected text.
   const sourceChanges = (edit.sourceChanges ?? []).map(change =>
     diffHtml(change.before, change.after, `Що змінилося на ${URL.parse(change.url)?.hostname ?? "джерелі"} з минулого разу`, true)).join("");
-  const details = `<h2>${escapeHtml(item.title)}</h2><p class="meta">${escapeHtml(origins[item.origin])} · ${escapeHtml(item.observedAt)}</p>
+  // A visitor's suggestion: who signed it (published with the applied edit), its number and the comment (not published).
+  const visitor = edit.author ? `<p class="meta">Підпис: <strong>${escapeHtml(edit.author)}</strong>${edit.ref ? ` · № ${escapeHtml(edit.ref)}` : ""}</p>
+    ${edit.comment ? `<blockquote class="visitor-comment">${escapeHtml(edit.comment)}</blockquote>` : ""}` : "";
+  const details = `<h2>${escapeHtml(item.title)}</h2><p class="meta">${escapeHtml(origins[item.origin])} · ${escapeHtml(item.observedAt)}</p>${visitor}
     ${link ? `<p>${link}</p>` : ""}${editLink}
     ${item.previousDecision ? '<p class="mini">Попередня черга зберегла рішення окремо. Тут можна перевірити правку та застосувати її.</p>' : ""}
     ${item.note ? `<p>${escapeHtml(item.note)}</p>` : ""}`;
@@ -422,6 +449,7 @@ function page(items, url) {
     ? `data-submitted-draft="/${edit.kind}-editor/${edit.create ? "create" : "save"}:${escapeHtml(edit.create ? "new" : edit.recordId)}"` : "";
   return `<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Редакторська панель · Локальний каталог</title><style>${styles}</style></head><body>
+    ${suggestionSync.text ? `<div class="${suggestionSync.error ? "sync-error" : "sync-note"}">${escapeHtml(suggestionSync.text)}</div>` : ""}
     <header><h1>Редакторська черга</h1><p>Локальна панель · тільки цей комп'ютер · жодної автоматичної публікації · <a href="/game-editor">Ігри</a> · <a href="/game-editor/new">+ Нова гра</a> · <a href="/developer-editor">Розробники</a> · <a href="/developer-editor/new">+ Новий розробник</a> · <a href="/participation">Учасники та команди</a> · <a href="/news-editor">Новини з Telegram</a> · <a href="/materials-editor">Матеріали</a> · <a href="/catalog-news-editor">Новини каталогу</a> · <a href="/warning-claims">Твердження</a> · <a href="/localization-review">Перевірка мов</a> · <a href="/?source=steam_history">Історія Steam</a></p></header>
     ${id ? `<main class="single"><nav class="item-nav"><a href="${escapeHtml(listUrl)}">← До списку</a>
       ${next && next.id !== selected?.id ? `<a class="next" href="${escapeHtml(urlFor(next.id, url.searchParams))}">Наступна правка: ${escapeHtml(next.title)} →</a>` : ""}</nav>

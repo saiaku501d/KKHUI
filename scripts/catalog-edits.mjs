@@ -355,7 +355,8 @@ export async function decideCatalogEdit(edit,action,note,form) {
     throw problem("Правку вже застосовано.",409);
   if (action === "reset") {
     if (previous?.verdict === "applying") throw problem("Незавершений запис потрібно застосувати повторно.",409);
-    if (edit.origin === "editor" || edit.kind === "steamDescription") store.entries[edit.id] = {edit};
+    // Imports (Steam, itch.io) propose their edits again by themselves; the editor's and visitors' edits would be lost.
+    if (["editor", "community"].includes(edit.origin) || edit.kind === "steamDescription") store.entries[edit.id] = {edit};
     else delete store.entries[edit.id];
     await saveStore(store,raw);
     return "reset";

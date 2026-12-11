@@ -16,6 +16,8 @@ export type HistoryEntry = {
   origin: string;
   action: 'created' | 'updated';
   sourceUrl?: string;
+  /** A visitor's signature, for an applied suggestion. */
+  author?: string;
   fieldsOnly?: true;
   changes: Change[];
 };
@@ -139,6 +141,8 @@ export type HistoryRow = {
 export type PendingEdit = {
   key: string; subject: { kind: 'game' | 'developer'; id: string } | null; action: 'created' | 'updated' | 'message';
   fields: string[]; origin: string; at: string | null; applying?: true;
+  /** A visitor's suggestion: the number they got on sending it. */
+  ref?: string;
 };
 export const pendingEdits = () => pending as PendingEdit[];
 
@@ -150,15 +154,18 @@ export const pendingTitle = (edit: PendingEdit) => edit.action === 'created' ? '
 export function pendingRows(kind: 'game' | 'developer', id: string, edits = pendingEdits()): HistoryRow[] {
   return edits.filter(edit => edit.subject?.kind === kind && edit.subject.id === id).map(edit => ({
     key: edit.key, at: edit.at ?? '', status: edit.applying ? 'applying' : 'pending', origin: originLabel(edit.origin),
-    title: pendingTitle(edit), href: '', external: false,
+    ...(edit.ref ? { detail: `№ ${edit.ref}` } : {}), title: pendingTitle(edit), href: '', external: false,
   }));
 }
 
 export const editPagePath = (entry: Pick<HistoryEntry, 'id'>) => `/edits/${entry.id}/`;
 
+/** What follows the origin: a visitor's signature, otherwise where the edit came from (a site or a Steam app). */
+export const historyDetail = (entry: Pick<HistoryEntry, 'author' | 'sourceUrl'>) => entry.author || originDetail(entry.sourceUrl);
+
 function appliedRow(entry: HistoryEntry): HistoryRow {
   return {
-    key: entry.id, at: entry.appliedAt, status: 'applied', origin: originLabel(entry.origin), detail: originDetail(entry.sourceUrl),
+    key: entry.id, at: entry.appliedAt, status: 'applied', origin: originLabel(entry.origin), detail: historyDetail(entry),
     title: entry.action === 'created' ? 'Додано до каталогу' : fieldsSummary(entry.changes.map(change => change.field)),
     href: editPagePath(entry), external: false,
   };

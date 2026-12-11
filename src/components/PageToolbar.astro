@@ -7,11 +7,14 @@ interface Props {
   id: string;
   updatedAt?: string | null;
   createdAt?: string | null;
+  /** The page where visitors suggest an edit of this record (games for now). */
+  suggestHref?: string;
 }
-const { updatedAt, createdAt } = Astro.props;
+const { updatedAt, createdAt, suggestHref } = Astro.props;
 ---
 <div class="page-toolbar" role="group" aria-label="Відомості про запис">
   <CatalogUpdated updatedAt={updatedAt} createdAt={createdAt} showUnknown />
+  {suggestHref && <a class="suggest-link" href={suggestHref}>Запропонувати правку</a>}
   <button type="button" class="history-button" data-history-open aria-controls="edit-history" aria-haspopup="dialog">
     {import.meta.env.DEV ? '✎ Редагування й історія змін' : 'Історія змін'}
   </button>
@@ -21,5 +24,7 @@ const { updatedAt, createdAt } = Astro.props;
   .page-toolbar{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:8px 14px;min-width:0;min-height:30px;margin:10px 0 16px}
   .history-button{border:1px solid #3a4660;background:transparent;color:#c8d6f0;border-radius:6px;padding:5px 10px;font:inherit;font-size:.8rem;cursor:pointer}
   .history-button:hover{background:#1f2633;color:#fff}
+  .suggest-link{border:1px solid #3a4660;border-radius:6px;padding:5px 10px;color:#c8d6f0;font-size:.8rem;text-decoration:none}
+  .suggest-link:hover{background:#1f2633;color:#fff}
   @media(max-width:670px){.page-toolbar{justify-content:flex-start}}
 </style>

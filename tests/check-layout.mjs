@@ -9,7 +9,7 @@ test('card retains catalog filtering hooks and compact fields', () => {
  assert.ok(!code.includes('Українська:')); // localization not displayed on the card
 });
 test('page retains existing resources, participation, and evidence', () => {
- const code = file('src/pages/games/[slug].astro');
+ const code = file('src/pages/games/[slug]/index.astro');
  const info = file('src/components/GameInfoSidebar.astro');
  const contributors = file('src/components/GameContributorCards.astro');
  const sidebar = file('src/components/PageSidebar.astro');
@@ -32,5 +32,5 @@ test('short and full warning modes point at the same details', () => {
  const code = file('src/components/WarningStatements.astro');
  assert.ok(code.includes('href="#statements-details"'));
  assert.ok(code.includes("id={mode === 'details' ? 'statements-details' : undefined}"));
- assert.match(file('src/pages/games/[slug].astro'), /class="poster-warning"[^>]*href="#statements-details"/);
+ assert.match(file('src/pages/games/[slug]/index.astro'), /class="poster-warning"[^>]*href="#statements-details"/);
 });

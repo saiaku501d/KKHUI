@@ -11,10 +11,13 @@
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/images/*"]
+    "run_worker_first": ["/images/*", "/api/*"]
   },
   // The bucket with the catalog's own images (npm run covers:upload). bucket_name is the bucket's name, as in R2_BUCKET.
   "r2_buckets": [{ "binding": "IMAGES", "bucket_name": "kkhui-images" }],
+  // Visitors' suggestions until the moderator's panel takes them (the Worker creates its tables itself).
+  // Secrets, set in the dashboard (Worker → Settings → Variables and Secrets): TURNSTILE_SECRET, SUGGESTIONS_TOKEN.
+  "d1_databases": [{ "binding": "SUGGESTIONS", "database_name": "khtyva-ihroteka-suggestions", "database_id": "34d5fa38-671c-451e-8238-0ce2d12e0543" }],
   "workers_dev": true,
   "preview_urls": true
 }

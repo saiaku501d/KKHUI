@@ -53,7 +53,7 @@ test('wrangler.jsonc: сайт з dist, Worker лише для /images/*, бак
   const config = JSON.parse(readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8').replace(/^\s*\/\/.*$/gm, ''));
   assert.equal(config.main, 'worker/index.js');
   assert.equal(config.assets.directory, './dist');
-  assert.deepEqual(config.assets.run_worker_first, ['/images/*']);
+  assert.deepEqual(config.assets.run_worker_first, ['/images/*', '/api/*']);
   assert.equal(config.assets.not_found_handling, '404-page');
   assert.equal(config.r2_buckets[0].binding, 'IMAGES');
 });

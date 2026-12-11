@@ -15,7 +15,7 @@ test('переклад назви — лише коли української �
 });
 
 test('сторінка гри: переклад продовжує заголовок дрібним курсивом; пошук каталогу знаходить за ним', () => {
-  const page = file('src/pages/games/[slug].astro');
+  const page = file('src/pages/games/[slug]/index.astro');
   assert.match(page, /\{titles\.translation && <span class="title-translation" lang="uk"[^>]*> \{titles\.translation\}<\/span>\}\s*<\/h1>/);
   assert.match(page, /\.title-translation\{[^}]*font-style:italic/);
   assert.match(file('src/components/GameCatalog.astro'), /titleTranslation \?\? ''/);
