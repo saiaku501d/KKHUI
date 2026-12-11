@@ -25,3 +25,21 @@ test('бали балансу в каталозі вимкнено одним п
   assert.match(catalog, /<GameCard game=\{card\.game as any\} showBalance=\{showBalancePoints\} \/>/);
   assert.match(catalog, /\{showBalancePoints && <option value="balance">За балансом балів<\/option>\}/);
 });
+
+test('шапка й підвал: «Правки» в шапці; ліворуч назви й сторінки про каталог, праворуч іконки Telegram і GitHub', async () => {
+  const layout = file('src/layouts/BaseLayout.astro');
+  const header = layout.slice(layout.indexOf('<header'), layout.indexOf('</header>'));
+  const footer = layout.slice(layout.indexOf('<footer'), layout.indexOf('</footer>'));
+  assert.match(header, /<a href="\/edits\/" aria-current=\{current\("\/edits"\)\}>Правки<\/a>/);
+  assert.doesNotMatch(footer, /href="\/edits\/"/);
+  const main = footer.slice(footer.indexOf('footer-main'), footer.indexOf('footer-social'));
+  for (const page of ['/about/', '/warnings/', '/rights-holders/']) assert.match(main, new RegExp(`href="${page}"`), page);
+  const social = footer.slice(footer.indexOf('footer-social'));
+  assert.match(social, /platform-icons\/telegram\.svg/);
+  assert.match(social, /\{repository && \(/);
+  assert.match(social, /platform-icons\/github\.svg/);
+  assert.match(social, /aria-label=\{`Зворотний зв'язок · \$\{contact\.label\}`\}/);
+  const { projectRepository } = await import('../src/lib/project-contact.ts');
+  assert.equal(projectRepository, null, 'GitHub у підвалі — лише після додавання публічного посилання в project-links.json');
+  assert.ok(readFileSync(new URL('../public/platform-icons/github.svg', import.meta.url), 'utf8').includes('<svg'));
+});
