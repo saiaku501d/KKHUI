@@ -40,6 +40,6 @@ test('шапка й підвал: «Правки» в шапці; ліворуч
   assert.match(social, /platform-icons\/github\.svg/);
   assert.match(social, /aria-label=\{`Зворотний зв'язок · \$\{contact\.label\}`\}/);
   const { projectRepository } = await import('../src/lib/project-contact.ts');
-  assert.equal(projectRepository, null, 'GitHub у підвалі — лише після додавання публічного посилання в project-links.json');
+  assert.equal(projectRepository?.url, 'https://github.com/saiaku501d/KKHUI', 'GitHub у підвалі — з публічного посилання в project-links.json');
   assert.ok(readFileSync(new URL('../public/platform-icons/github.svg', import.meta.url), 'utf8').includes('<svg'));
 });
