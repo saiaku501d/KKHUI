@@ -10,6 +10,7 @@ import { z } from "zod";
 import { manualNewsSchema } from "./telegram-news.mjs";
 import { materialsSchema } from "./game-materials.mjs";
 import { catalogNewsIssues, catalogNewsPath, catalogNewsSchema } from "./catalog-news-core.mjs";
+import { pendingEditsPath, pendingEditsSchema } from "./pending-edits.mjs";
 
 import {
     releaseLabels,
@@ -559,6 +560,16 @@ if (editHistory) checkUnique(editHistory, "id", "edit history");
         else for (const issue of catalogNewsIssues(parsed.data)) report(`${catalogNewsPath}: ${issue}`);
     } catch (error) {
         if (error.code !== "ENOENT") report(`${catalogNewsPath}: ${error.message}`);
+    }
+}
+
+// The public list of edits waiting for review (written with the queue): only record, fields, origin and time.
+{
+    try {
+        const parsed = pendingEditsSchema.safeParse(JSON.parse(readFileSync(pendingEditsPath, "utf8")));
+        if (!parsed.success) for (const issue of parsed.error.issues) report(`${pendingEditsPath} → ${issue.path.join(".")}: ${issue.message}`);
+    } catch (error) {
+        if (error.code !== "ENOENT") report(`${pendingEditsPath}: ${error.message}`);
     }
 }
 

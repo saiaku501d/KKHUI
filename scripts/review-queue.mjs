@@ -1,4 +1,5 @@
 import { readFile, writeFile, mkdir, rename, rm } from "node:fs/promises";
+import { pendingEditsPath, writePendingEdits } from "./pending-edits.mjs";
 import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -276,6 +277,8 @@ async function main() {
                 (status) => [status, items.filter((item) => item.status === status).length]
             )
         );
+        // The public part: which records wait for review, without any values (src/data/pending-edits.json).
+        await writePendingEdits(items, at(pendingEditsPath));
         await writeJson(paths.queue, {
             version: 1,
             generatedAt: new Date().toISOString(),

@@ -1,5 +1,6 @@
 // Edit history of a game or developer for its public page: entries newest first and readable field values.
 import history from '../data/edit-history.json' with { type: 'json' };
+import pending from '../data/pending-edits.json' with { type: 'json' };
 import { historyFieldLabels, historyFieldName, historySubject } from '../../scripts/edit-fields.mjs';
 import { manualRatingOwnFigure } from '../../scripts/game-ratings-core.mjs';
 import { adultContentLabels, adultUnconfirmedLabel, availabilityLabels, regionalStatusLabels, releaseLabels, warStatusLabels } from './labels.ts';
@@ -25,6 +26,7 @@ export type HistoryContext = { developers: Map<string, string>; links: Link[] };
 
 const originLabels: Record<string, string> = {
   editor: 'Редактор', steam: 'Синхронізація Steam', itch: 'Синхронізація itch.io', excel: 'Імпорт з Excel',
+  community: 'Пропозиція відвідувача',
 };
 const languageNames: Record<string, string> = { uk: 'українська', en: 'англійська', ru: 'російська', other: 'інша мова' };
 
@@ -124,11 +126,33 @@ export const statusLabels: Record<HistoryStatus, string> = {
   applied: 'Застосовано', pending: 'На перевірці', applying: 'Застосовується', rejected: 'Відхилено',
 };
 
-/** One row of the side panel. Unapplied edits come only from the local queue and open the review panel. */
+/**
+ * One row of the side panel. An applied edit opens its page; an unapplied one opens the local review panel on the
+ * dev server, and nothing on the published site (href empty): only that it waits is public.
+ */
 export type HistoryRow = {
   key: string; at: string; status: HistoryStatus; origin: string; detail?: string;
   title: string; href: string; external: boolean;
 };
+
+/** An edit waiting for review as the published site knows it (scripts/pending-edits.mjs): no values. */
+export type PendingEdit = {
+  key: string; subject: { kind: 'game' | 'developer'; id: string } | null; action: 'created' | 'updated' | 'message';
+  fields: string[]; origin: string; at: string | null; applying?: true;
+};
+export const pendingEdits = () => pending as PendingEdit[];
+
+/** What a waiting edit is about, in a few words: «Додавання до каталогу», the fields, or a visitor's message. */
+export const pendingTitle = (edit: PendingEdit) => edit.action === 'created' ? 'Додавання до каталогу'
+  : edit.action === 'message' ? 'Повідомлення' : edit.fields.length ? fieldsSummary(edit.fields) : 'Зміна запису';
+
+/** Rows for the published list of waiting edits of one record. */
+export function pendingRows(kind: 'game' | 'developer', id: string, edits = pendingEdits()): HistoryRow[] {
+  return edits.filter(edit => edit.subject?.kind === kind && edit.subject.id === id).map(edit => ({
+    key: edit.key, at: edit.at ?? '', status: edit.applying ? 'applying' : 'pending', origin: originLabel(edit.origin),
+    title: pendingTitle(edit), href: '', external: false,
+  }));
+}
 
 export const editPagePath = (entry: Pick<HistoryEntry, 'id'>) => `/edits/${entry.id}/`;
 
@@ -163,8 +187,12 @@ export function queueRows(items: QueueItem[], kind: 'game' | 'developer', id: st
   });
 }
 
-/** Rows of the side panel, newest first; `queue` holds the local review queue on the dev server. */
+/**
+ * Rows of the side panel, newest first. `queue` holds the local review queue on the dev server, with links into the
+ * panel; without it (the published site) the waiting edits come from the public list, without links.
+ */
 export function historyRows(kind: 'game' | 'developer', id: string, queue: QueueItem[] = []): HistoryRow[] {
-  return [...queueRows(queue, kind, id), ...historyFor(kind, id).map(appliedRow)]
+  const waiting = queue.length ? queueRows(queue, kind, id) : pendingRows(kind, id);
+  return [...waiting, ...historyFor(kind, id).map(appliedRow)]
     .sort((a, b) => b.at.localeCompare(a.at));
 }

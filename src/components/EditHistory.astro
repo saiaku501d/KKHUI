@@ -31,15 +31,21 @@ const claimHref = `${panel}/warning-claims?target=${encodeURIComponent(`${kind}:
     <ol>
       {rows.map(row => (
         <li>
-          <a href={row.href} data-status={row.status}
-            {...(row.external ? { target: '_blank', rel: 'noopener noreferrer', title: 'Відкрити в редакторській черзі' } : {})}>
-            <span class="meta">
-              <time datetime={row.at}>{formatHistoryTime(row.at)}</time>
-              <span class="origin">{row.origin}{row.detail && <> · {row.detail}</>}</span>
-            </span>
-            <span class="fields">{row.title}</span>
-            <span class="status">{statusLabels[row.status]}</span>
-          </a>
+          {/* A waiting edit on the published site has no page: only that it waits is public. */}
+          {(() => {
+            const Row = row.href ? 'a' : 'div';
+            return (
+              <Row class="row" href={row.href || undefined} data-status={row.status}
+                {...(row.external ? { target: '_blank', rel: 'noopener noreferrer', title: 'Відкрити в редакторській черзі' } : {})}>
+                <span class="meta">
+                  <time datetime={row.at}>{row.at ? formatHistoryTime(row.at) : '—'}</time>
+                  <span class="origin">{row.origin}{row.detail && <> · {row.detail}</>}</span>
+                </span>
+                <span class="fields">{row.title}</span>
+                <span class="status">{statusLabels[row.status]}</span>
+              </Row>
+            );
+          })()}
         </li>
       ))}
     </ol>
@@ -76,8 +82,8 @@ const claimHref = `${panel}/warning-claims?target=${encodeURIComponent(`${kind}:
   .list-title{margin:14px 18px 0;padding-bottom:6px;border-bottom:1px solid #2a313d;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#9fb0c6}
   .list-title span{font-weight:500;letter-spacing:0}
   li+li{border-top:1px solid #222935}
-  li>a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;padding:9px 10px;border-radius:7px;color:inherit;text-decoration:none}
-  li>a:hover,li>a:focus-visible{background:#1c232e}
+  .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;padding:9px 10px;border-radius:7px;color:inherit;text-decoration:none}
+  a.row:hover,a.row:focus-visible{background:#1c232e}
   .meta{display:flex;flex-wrap:wrap;gap:0 8px;font-size:.72rem;color:#9fb0c6;min-width:0}
   time{font-variant-numeric:tabular-nums}
   .fields{grid-column:1;font-size:.84rem;font-weight:600;overflow-wrap:anywhere}
