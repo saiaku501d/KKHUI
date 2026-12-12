@@ -7,6 +7,7 @@ interface CatalogLink {
   label: string;
   url: string;
   public: boolean;
+  inactive?: { since: string; note?: string };
 }
 interface Props {
   links: CatalogLink[];

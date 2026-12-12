@@ -1,6 +1,7 @@
 ---
 import PlatformLabel from "./PlatformLabel.astro";
 import { platformGroup, sortLinks } from "../lib/platforms";
+import { inactiveSinceText, isActiveLink } from "../../scripts/link-status.mjs";
 
 interface LinkItem {
   id: string;
@@ -9,6 +10,7 @@ interface LinkItem {
   label: string;
   url: string;
   public: boolean;
+  inactive?: { since: string; note?: string };
 }
 
 interface Props {
@@ -23,18 +25,36 @@ const { links, title = "Посилання", showTitle = true } = Astro.props;
 // Ролі посилань залишаються в даних, а в інтерфейсі показуємо один список у сталому порядку.
 const visibleLinks = sortLinks(links.filter((link) => link.public))
   .filter((link, index, all) => all.findIndex((item) => item.url === link.url) === index);
+// Links that no longer work stay as part of the record's history: apart, folded, still clickable.
+const workingLinks = visibleLinks.filter(isActiveLink);
+const inactiveLinks = visibleLinks.filter((link) => !isActiveLink(link));
 ---
 
 {visibleLinks.length > 0 && (
   <section class="links-list">
     {showTitle && <h2>{title}</h2>}
-    <ul>
-      {visibleLinks.map((link) => (
-        <li class={platformGroup(link) === "store" ? "primary" : undefined}>
-          <PlatformLabel platform={link.platform} label={link.label} href={link.url} />
-        </li>
-      ))}
-    </ul>
+    {workingLinks.length > 0 && (
+      <ul>
+        {workingLinks.map((link) => (
+          <li class={platformGroup(link) === "store" ? "primary" : undefined}>
+            <PlatformLabel platform={link.platform} label={link.label} href={link.url} />
+          </li>
+        ))}
+      </ul>
+    )}
+    {inactiveLinks.length > 0 && (
+      <details class="inactive-links">
+        <summary>Більше не працюють <span>({inactiveLinks.length})</span></summary>
+        <ul>
+          {inactiveLinks.map((link) => (
+            <li>
+              <PlatformLabel platform={link.platform} label={link.label} href={link.url} />
+              <small>{[inactiveSinceText(link.inactive?.since), link.inactive?.note].filter(Boolean).join(" · ")}</small>
+            </li>
+          ))}
+        </ul>
+      </details>
+    )}
   </section>
 )}
 
@@ -57,4 +77,15 @@ const visibleLinks = sortLinks(links.filter((link) => link.public))
     border-color: var(--brand); background: color-mix(in srgb, var(--brand) 10%, #1a1f28);
   }
   li :global(.platform-name) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* Links that no longer work: folded under the working ones, one per row, dimmed, with since when. */
+  .inactive-links { margin-top: 8px; }
+  ul + .inactive-links { padding-top: 8px; border-top: 1px solid #ffffff12; }
+  .inactive-links summary { cursor: pointer; font-size: .78rem; color: #9cacbf; }
+  .inactive-links summary span { color: #7f8da1; }
+  .inactive-links summary:hover { color: #c9d4e4; }
+  .inactive-links ul { grid-template-columns: minmax(0, 1fr); margin-top: 8px; }
+  .inactive-links li { display: flex; flex-direction: column; gap: 3px; }
+  .inactive-links li :global(.platform-label) { opacity: .72; background: transparent; border-style: dashed; }
+  .inactive-links li :global(.platform-label:hover) { opacity: 1; }
+  .inactive-links small { padding-left: 2px; font-size: .72rem; color: #8f9db0; }
 </style>

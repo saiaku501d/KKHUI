@@ -1,5 +1,6 @@
 // Descriptions of games from their itch.io pages. Each one becomes the source description of the game's itch.io
 // link (see source-descriptions.mjs) and goes to the review queue as an edit of the game.
+import {activeLinks} from "./link-status.mjs";
 import {parseFragment, serialize} from "parse5";
 import {steamDescriptionText} from "./steam-descriptions-core.mjs";
 import {detectLanguage} from "./language-detect.js";
@@ -31,7 +32,8 @@ export function parseItchDescription(html) {
 }
 
 /** The game's itch.io page links that can be read: pages on a creator's subdomain, not profiles. */
-export const itchPageLinks = game => (game.links ?? []).filter(link => link.platform === "itch" && validItchPageUrl(link.url));
+// Pages that no longer work are not read (their descriptions and news already taken stay).
+export const itchPageLinks = game => activeLinks(game.links).filter(link => link.platform === "itch" && validItchPageUrl(link.url));
 
 /**
  * The game after taking the description of one of its itch.io links. The date stays when the text is the same,

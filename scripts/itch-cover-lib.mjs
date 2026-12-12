@@ -134,6 +134,12 @@ export function canonicalPageUrl(pageUrl) {
   return u.toString();
 }
 
+/** The game's itch.io pages that still work: where the cover pipeline looks for a cover. */
+export function activeItchLinks(game) {
+  return itchLinks({...game, links: (game.links ?? []).filter(link => !link?.inactive)});
+}
+
+// Every itch.io page of the game, working or not: an itch.io cover stays valid while the game has such a page.
 export function itchLinks(game) {
   return [...new Set((game.links ?? [])
     .filter(l => l && l.public !== false && validItchPageUrl(l.url) &&

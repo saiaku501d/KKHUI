@@ -59,6 +59,11 @@ const linkSchema = z.strictObject({
     label: text,
     url: z.httpUrl(),
     public: z.boolean(),
+    // The link no longer works: since when (a year, a month or a day) and, optionally, what happened.
+    inactive: z.strictObject({
+        since: z.string().refine(isValidPartialDate, "Некоректна дата (YYYY, YYYY-MM або YYYY-MM-DD)"),
+        note: z.string().trim().min(1).max(200).optional(),
+    }).optional(),
 });
 
 // Опис, узятий з ресурсу самої гри чи розробника; джерело — одне з посилань запису.
