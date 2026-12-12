@@ -358,6 +358,10 @@ function detailHtml(item) {
     }
   } else if (item.origin === "community") {
     compare = `<h3>Повідомлення</h3><p class="summary">${escapeHtml(d.message ?? item.summary)}</p>`;
+    // A visitor's new game: the form of a new game with its link already there.
+    if (d.type === "new_game" && !item.gameId && sourceHref(d.sourceUrls?.[0])) {
+      compare += `<p><a class="button" href="/game-editor/new?${escapeHtml(new URLSearchParams({ link: d.sourceUrls[0] }).toString())}">Створити гру з цим посиланням</a></p>`;
+    }
     if (Array.isArray(d.sourceUrls)) {
       compare += d.sourceUrls.map(u => {
         const href = sourceHref(u);
@@ -755,7 +759,7 @@ const server = createServer(async (req, res) => {
       const javascript = await readFile(gameEditorUiScript, "utf8");
       respond(res, 200, javascript, "application/javascript; charset=utf-8");
     } else if (req.method === "GET" && url.pathname === "/game-editor/new") {
-      const html = await serialize(() => renderNewGame(csrfToken));
+      const html = await serialize(() => renderNewGame(csrfToken, { link: url.searchParams.get("link") ?? "" }));
       respond(res, 200, html);
     } else if (req.method === "POST" && url.pathname === "/game-editor/create") {
       if (!isAllowedFormRequest(req)) {

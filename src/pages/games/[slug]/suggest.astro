@@ -1,6 +1,7 @@
 ---
 import { getEntry } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { turnstileSiteKey } from '../../../lib/turnstile';
 import games from '../../../data/games.json';
 import developers from '../../../data/developers.json';
 import { DATE_TYPES } from '../../../../scripts/game-dates.mjs';
@@ -28,10 +29,7 @@ type Game = (typeof games)[number] & { titleTranslation?: string; dates?: Record
 const { game } = Astro.props as { game: Game };
 const titles = getGameTitles(game);
 
-// The Turnstile widget's key: public by design (it is in every page with the widget), so it lives here.
-// PUBLIC_TURNSTILE_SITE_KEY may replace it; locally the always-passing test key of Cloudflare is used.
-const turnstileSiteKey = '0x4AAAAAAGrBiC1VJ2BZsdT0';
-const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || (import.meta.env.DEV ? '1x00000000000000000000AA' : turnstileSiteKey);
+const siteKey = turnstileSiteKey;
 
 const optionLabels: Record<string, Record<string, string>> = {
   releaseStatus: releaseLabels,
@@ -114,7 +112,7 @@ const groups = fieldGroups.map(group => ({ ...group, fields: group.keys.map(key 
     <h1>Запропонувати правку</h1>
     <p class="lead">
       Бачиш помилку чи знаєш більше? Запропонуй нове значення — його перевірить модератор. Після надсилання отримаєш
-      номер пропозиції: за ним її видно на сторінці <a href="/edits/">«Правки»</a>, поки її перевіряють.
+      номер пропозиції: за ним її видно на сторінці <a href="/edits/">«Долучитися»</a>, поки її перевіряють.
       Правила й поради — у <a href="/guide/">посібнику з правок</a>; що каталог збирає сам — <a href="/data-sources/">тут</a>.
     </p>
 
@@ -632,8 +630,8 @@ const groups = fieldGroups.map(group => ({ ...group, fields: group.keys.map(key 
         fillMonths();
         refresh();
         status.dataset.tone = 'ok';
-        // The number links to the «Правки» page, which finds the suggestion and shows where it stands.
-        const link = Object.assign(document.createElement('a'), { href: `/edits/?ref=${encodeURIComponent(answer.id)}`, textContent: 'на сторінці «Правки»' });
+        // The number links to the «Долучитися» page (/edits/), which finds the suggestion and shows where it stands.
+        const link = Object.assign(document.createElement('a'), { href: `/edits/?ref=${encodeURIComponent(answer.id)}`, textContent: 'на сторінці «Долучитися»' });
         status.replaceChildren(`Дякуємо! Номер пропозиції: ${answer.id}. Її стан видно `, link, ', поки модератор її перевіряє.');
       } catch (error) {
         status.dataset.tone = 'error';

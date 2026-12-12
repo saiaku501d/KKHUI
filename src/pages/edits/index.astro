@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import games from '../../data/games.json';
 import developers from '../../data/developers.json';
 import { suggestionFields } from '../../../worker/suggestions.js';
+import { platformChoices } from '../../lib/platforms';
 import {
   allHistory, editPagePath, fieldsSummary, formatHistoryTime, historyDetail, originLabel, pendingEdits, pendingTitle, statusLabels,
 } from '../../lib/edit-history';
@@ -35,16 +36,24 @@ const live = {
   known: { pending: waiting.flatMap(({ edit }) => edit.ref ? [edit.ref] : []), applied: applied.flatMap(entry => entry.ref ? [entry.ref] : []) },
   games: Object.fromEntries(games.map(game => [game.id, { name: game.title || game.originalTitle, href: `/games/${game.slug}/` }])),
   fields: Object.fromEntries(Object.entries(suggestionFields).map(([key, field]) => [key, field.label])),
+  platforms: Object.fromEntries(platformChoices().map(item => [item.key, item.name])),
 };
 ---
-<BaseLayout title="Правки" description="Правки каталогу: що чекає на перевірку і що змінено останнім часом." noindex>
+<BaseLayout title="Долучитися" description="Як допомогти каталогу: запропонувати гру чи правку; що чекає на перевірку і що змінено останнім часом." noindex>
   <main class="edits-page">
-    <h1>Правки</h1>
+    <h1>Долучитися</h1>
     <p class="lead">
-      Кожна зміна каталогу проходить перевірку. Тут видно, які записи чекають на неї, і що змінено останнім часом.
-      Подробиці правки — що саме було і що стало — відкриваються лише після того, як її прийнято. Свою пропозицію
-      шукай за номером, отриманим після надсилання.
+      Каталог тримається на перевірених відомостях — і на тих, хто ними ділиться. Кожна пропозиція проходить перевірку;
+      свою шукай нижче за номером, отриманим після надсилання.
     </p>
+
+    {/* The ways to help, as buttons; the lists of edits follow. */}
+    <nav class="actions" aria-label="Як допомогти">
+      <a class="action primary" href="/suggest-game/"><strong>Запропонувати гру</strong><span>Посилання на сторінку й підтвердження, що розробник з України</span></a>
+      <a class="action" href="/games/"><strong>Виправити гру</strong><span>Кнопка «Запропонувати правку» на сторінці гри</span></a>
+      <a class="action" href="/guide/"><strong>Посібник з правок</strong><span>Що й як заповнювати</span></a>
+      <a class="action" href="/data-sources/"><strong>Що каталог збирає сам</strong><span>Steam, itch.io та інші джерела</span></a>
+    </nav>
 
     <section aria-labelledby="waiting-title">
       <h2 id="waiting-title">На перевірці <span data-waiting-count>{waiting.length}</span></h2>
@@ -104,8 +113,9 @@ const live = {
     known: { pending: string[]; applied: string[] };
     games: Record<string, { name: string; href: string }>;
     fields: Record<string, string>;
+    platforms: Record<string, string>;
   };
-  type Suggestion = { ref: string; gameId: string; fields: string[]; status: string; createdAt: string };
+  type Suggestion = { ref: string; kind?: string; platform?: string; gameId?: string; fields: string[]; status: string; createdAt: string };
   // What became of a suggestion, in the Worker's words: new — not taken by the moderator yet; taken — in the queue.
   const states: Record<string, { label: string; tone: string }> = {
     new: { label: 'Отримано', tone: 'pending' },
@@ -144,9 +154,11 @@ const live = {
     meta.append(make('time', { dateTime: item.createdAt, textContent: formatHistoryTime(item.createdAt) }),
       make('span', { textContent: `Пропозиція відвідувача · № ${item.ref}` }));
     const subject = make('span', { className: 'subject' });
-    const game = live.games[item.gameId];
-    subject.append(game ? make('a', { href: game.href, textContent: game.name }) : 'Запис каталогу');
-    const names = item.fields.map(key => live.fields[key] ?? key);
+    // A new game is named by where its page is, until it is added.
+    const game = item.gameId ? live.games[item.gameId] : undefined;
+    subject.append(item.kind === 'game' ? `Нова гра · ${live.platforms[item.platform ?? ''] ?? 'сайт'}`
+      : game ? make('a', { href: game.href, textContent: game.name }) : 'Запис каталогу');
+    const names = item.kind === 'game' ? ['Додати до каталогу'] : item.fields.map(key => live.fields[key] ?? key);
     li.append(meta, subject, make('span', { className: 'fields', textContent: names.join(', ') || 'Правка' }),
       make('span', { className: 'status', textContent: state.label }));
     return li;
@@ -178,7 +190,13 @@ const live = {
 <style>
   .edits-page{width:min(100% - 32px, 900px);margin:36px auto 54px}
   h1{margin:0 0 14px;line-height:1.2}
-  .lead{margin:0 0 26px;padding:2px 0 2px 16px;border-left:3px solid #4a6aa8;color:#dbe3f1;line-height:1.6}
+  .actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:0 0 10px}
+  .action{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid #2c3546;border-radius:10px;background:#141a23;color:#dbe3f1;text-decoration:none}
+  .action strong{color:#eef2fb}
+  .action span{font-size:.8rem;color:#9fadc3;line-height:1.4}
+  .action:hover{border-color:#5d78c8;background:#18202c}
+  .action.primary{border-color:#4a6aa8;background:#1a2438}
+  .lead{margin:0 0 20px;padding:2px 0 2px 16px;border-left:3px solid #4a6aa8;color:#dbe3f1;line-height:1.6}
   h2{margin:30px 0 10px;font-size:1.2rem}
   h2 span{color:#9fadc3;font-weight:500;font-size:.95rem;margin-left:4px}
   .empty,.note{color:#9fadc3;font-size:.9rem}

@@ -119,6 +119,35 @@ test('описи: опис каталогу — окрема правка з т�
   assert.deepEqual(suggestionDecisions(store, {}), { '7K2MXQ4P': 'accepted' }, 'прийнято хоч одну — пропозицію прийнято');
 });
 
+test('нова гра — повідомлення в черзі з адресою й підтвердженням; гра, що вже є, — так і сказано; форма нової гри з посиланням', async () => {
+  const proposal = { id: '9P4QZS6R', kind: 'game', url: 'https://newdev.itch.io/new-game/', proof: 'Допис розробника: https://x.com/dev/1', author: 'Тарас', createdAt: '2026-12-12T10:00:00.000Z' };
+  const { message } = suggestionToQueue(proposal, [game], []);
+  assert.deepEqual([message.type, message.gameId, message.sourceUrls], ['new_game', null, ['https://newdev.itch.io/new-game/']]);
+  assert.match(message.message, /^Адреса: https:\/\/newdev\.itch\.io\/new-game\/\nПідтвердження, що розробник з України: Допис розробника/);
+  const steam = { ...game, steam: { appId: 777 }, links: [{ id: 'l', url: 'https://www.newdev.itch.io/new-game' }] };
+  assert.match(suggestionToQueue(proposal, [steam], []).message.message, /^Ця гра вже є в каталозі: Cradle\./);
+  assert.equal(suggestionToQueue({ ...proposal, url: 'https://store.steampowered.com/app/777/' }, [steam], []).message.gameId, 'game-cradle', 'за AppID Steam');
+  const panel = file('scripts/editor-panel.mjs');
+  assert.match(panel, /d\.type === "new_game" && !item\.gameId/);
+  assert.match(panel, /href="\/game-editor\/new\?\$\{escapeHtml\(new URLSearchParams\(\{ link: d\.sourceUrls\[0\] \}\)/);
+  const { renderNewGame } = await import('../scripts/game-editor.mjs');
+  const html = await renderNewGame('token', { link: 'https://store.steampowered.com/app/123456/Game/' });
+  assert.match(html, /name="links\[0\]\.url" type="url" maxlength="1500" required value="https:\/\/store\.steampowered\.com\/app\/123456\/Game\/"/);
+  assert.doesNotMatch(await renderNewGame('token', { link: 'javascript:alert(1)' }), /name="links\[0\]\.url"/);
+});
+
+test('«Долучитися»: кнопки дій над списками; сторінка нової гри — з підтвердженням і поясненням, що далі', () => {
+  const hub = file('src/pages/edits/index.astro');
+  for (const href of ['/suggest-game/', '/games/', '/guide/', '/data-sources/']) assert.match(hub, new RegExp(`class="action[^"]*" href="${href.replaceAll('/', '\\/')}"`));
+  assert.match(hub, /subject\.append\(item\.kind === 'game' \? `Нова гра · /);
+  const page = file('src/pages/suggest-game.astro');
+  assert.match(page, /Підтвердження, що розробник з України/);
+  assert.match(page, /POHRAI\/NE HRAI: Steam Developers Tracker/);
+  assert.match(page, /<a href="\/data-sources\/">що саме<\/a>/);
+  assert.match(page, /kind: 'game', url: data\.get\('url'\), proof: data\.get\('proof'\)/);
+  assert.match(page, /noindex>/);
+});
+
 test('пропозиція без змін чи до невідомої гри — повідомлення в черзі, а не правка', () => {
   const same = suggestionToQueue(suggestion('releaseStatus', 'released', { comment: 'Перевірте' }), [game]);
   assert.equal(same.edit, undefined);
@@ -211,7 +240,8 @@ test('сторінка гри веде на форму пропозиції; ф�
   assert.match(file('src/pages/games/[slug]/index.astro'), /suggestHref=\{`\/games\/\$\{game\.slug\}\/suggest\/`\}/);
   const form = file('src/pages/games/[slug]/suggest.astro');
   assert.match(form, /class="cf-turnstile" data-sitekey=\{siteKey\}/);
-  assert.match(form, /const turnstileSiteKey = '0x4AAAAAAGrBiC1VJ2BZsdT0';/);
+  assert.match(file('src/lib/turnstile.ts'), /const productionSiteKey = '0x4AAAAAAGrBiC1VJ2BZsdT0';/);
+  assert.match(form, /const siteKey = turnstileSiteKey;/);
   assert.match(form, /noindex>/);
   assert.match(form, /fetch\('\/api\/suggestions'/);
   assert.match(form, /name="website"/);

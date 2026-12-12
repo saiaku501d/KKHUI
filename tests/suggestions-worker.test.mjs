@@ -105,6 +105,23 @@ test('API: пропозиція з описами вміщується (до 48 
   assert.equal((await call(post({ ...good, comment: 'x'.repeat(50000) }), environment)).status, 413);
 });
 
+test('нова гра: адреса за правилами посилань, підтвердження, що розробник з України, обов\'язкове; публічно — лише платформа', async () => {
+  const game = { kind: 'game', url: ' https://store.steampowered.com/app/123456/New/ ', proof: 'Країна в профілі Steam: Україна', comment: 'Вийшла вчора', author: 'Тарас' };
+  assert.deepEqual(checkSuggestion(game).suggestion,
+    { kind: 'game', url: 'https://store.steampowered.com/app/123456/New/', proof: 'Країна в профілі Steam: Україна', comment: 'Вийшла вчора', author: 'Тарас' });
+  assert.match(checkSuggestion({ ...game, proof: '' }).error, /підтвердження, що розробник з України/);
+  assert.match(checkSuggestion({ ...game, url: 'https://mega.nz/file/x' }).error, /Адреса гри: Файлообмінники/);
+  assert.match(checkSuggestion({ ...game, url: 'https://f95zone.to/threads/x.1/' }).error, /Адреса гри/);
+  assert.match(checkSuggestion({ ...game, proof: 'x'.repeat(1001) }).error, /не довше 1000/);
+  const environment = env();
+  const { id } = await (await call(post({ ...game, turnstileToken: 'ok' }), environment)).json();
+  const listed = (await (await call(new Request(`${site}/api/suggestions/public`), environment)).json()).suggestions;
+  assert.deepEqual(listed.map(item => ({ ...item, createdAt: undefined })), [{ ref: id, kind: 'game', platform: 'steam', fields: [], status: 'new', createdAt: undefined }]);
+  assert.doesNotMatch(JSON.stringify(listed), /123456|Україна|вчора|Тарас/, 'ні адреси, ні підтвердження, ні підпису');
+  const { suggestionNote } = await import('../worker/telegram.js');
+  assert.equal(suggestionNote({ id, suggestion: checkSuggestion(game).suggestion, origin: site }), `Нова гра ${id}: Steam\nПідпис: Тарас\nЄ коментар\n${site}/edits/?ref=${id}`);
+});
+
 test('API: пропозиція зберігається з номером; IP не зберігається; модератор забирає й позначає взятими', async () => {
   const environment = env();
   const created = await call(post(good), environment, { now: new Date('2026-12-11T10:00:00Z') });

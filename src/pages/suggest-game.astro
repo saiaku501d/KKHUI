@@ -1,0 +1,161 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import games from '../data/games.json';
+import { turnstileSiteKey } from '../lib/turnstile';
+import { proofLimits, suggestionLimits } from '../../worker/suggestions.js';
+import { addressKey, steamAppOfUrl } from '../../scripts/link-policy.mjs';
+
+/**
+ * A visitor's new game: the address of its page and a proof that its developer is from Ukraine. Sent to the site's
+ * Worker (/api/suggestions, kind «game»); the moderator adds the game, and its data is then collected by itself.
+ */
+const siteKey = turnstileSiteKey;
+// The catalog's pages of each game, to say at once that a game is here already (by address or by Steam AppID).
+const known = games.flatMap(game => {
+  const target = { title: game.title || game.originalTitle, href: `/games/${game.slug}/` };
+  return [
+    ...(game.steam?.appId ? [{ ...target, appId: String(game.steam.appId) }] : []),
+    ...game.links.map(link => ({ ...target, key: addressKey(link.url), appId: steamAppOfUrl(link.url) })),
+  ];
+});
+const tracker = 'https://chromewebstore.google.com/detail/pohraine-hrai-steam-devel/mcmmldkegalnagpcokhkppcpjecfcfje';
+---
+<BaseLayout title="Запропонувати гру" description="Запропонувати українську гру для каталогу." noindex>
+  <main class="suggest-game">
+    <a class="back" href="/edits/">← Долучитися</a>
+    <h1>Запропонувати гру</h1>
+    <p class="lead">Знаєш українську гру, якої ще немає в каталозі? Дай посилання на її сторінку — решту каталог збере сам.</p>
+
+    <form class="form" data-game-form novalidate>
+      <label for="game-url">Сторінка гри</label>
+      <input id="game-url" name="url" type="url" maxlength={suggestionLimits.sourceUrl} placeholder="https://…" inputmode="url" required />
+      <small class="hint" data-url-note>Steam, itch.io, DLsite, Patreon, сайт гри — будь-яка сторінка самої гри чи її розробника.</small>
+
+      <label for="proof">Підтвердження, що розробник з України</label>
+      <textarea id="proof" name="proof" rows="3" maxlength={proofLimits.max} required></textarea>
+      <small class="hint">Хоча б одне: країна в профілі, допис розробника чи запис в іншій базі — наприклад, у розширенні{' '}
+        <a href={tracker} target="_blank" rel="noopener noreferrer">POHRAI/NE HRAI: Steam Developers Tracker</a>.</small>
+
+      <label for="comment">Коментар <span>(необов'язково)</span></label>
+      <textarea id="comment" name="comment" rows="2" maxlength={suggestionLimits.comment}></textarea>
+
+      <label for="author">Підпис <span>(необов'язково)</span></label>
+      <input id="author" name="author" type="text" maxlength={suggestionLimits.author} autocomplete="nickname" />
+
+      {/* Only bots fill this in: people do not see it. */}
+      <div class="trap" aria-hidden="true"><label>Сайт <input name="website" type="text" tabindex="-1" autocomplete="off" /></label></div>
+      {import.meta.env.DEV && <p class="dev-note">Локальний перегляд: надсилання працює лише на опублікованому сайті.</p>}
+      <div class="cf-turnstile" data-sitekey={siteKey} data-language="uk" data-theme="dark"></div>
+      <button type="submit">Надіслати</button>
+      <p class="status" data-status role="status" aria-live="polite"></p>
+      <script is:inline type="application/json" data-known-games set:html={JSON.stringify(known).replaceAll('<', '\\u003c')} />
+    </form>
+
+    <section class="next" aria-labelledby="next-title">
+      <h2 id="next-title">Що далі</h2>
+      <ol>
+        <li>Модератор перевіряє гру й підтвердження.</li>
+        <li>Після прийняття гру додають до каталогу, а назву, розробників, дати, обкладинку й описи зі Steam та itch.io каталог підтягне сам — <a href="/data-sources/">що саме</a>.</li>
+        <li>Стан пропозиції видно на сторінці <a href="/edits/">«Долучитися»</a> за номером.</li>
+      </ol>
+    </section>
+  </main>
+  <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</BaseLayout>
+
+<script>
+  import { checkSuggestion } from '../../worker/suggestions.js';
+  import { addressKey, blockedUrlIssue, steamAppOfUrl } from '../../scripts/link-policy.mjs';
+
+  type Known = { title: string; href: string; key?: string; appId?: string };
+  const form = document.querySelector<HTMLFormElement>('[data-game-form]');
+  if (form) {
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const note = form.querySelector<HTMLElement>('[data-url-note]')!;
+    const hint = note.textContent;
+    const url = form.querySelector<HTMLInputElement>('#game-url')!;
+    const known: Known[] = JSON.parse(form.querySelector('[data-known-games]')?.textContent || '[]');
+    // Under the address: the game is here already, or the address cannot be taken (the catalog's link policy).
+    const describe = () => {
+      const value = url.value.trim();
+      note.dataset.tone = '';
+      note.replaceChildren(hint ?? '');
+      if (!value) return;
+      const issue = blockedUrlIssue(value);
+      if (issue) { note.dataset.tone = 'error'; note.textContent = issue; return; }
+      const appId = steamAppOfUrl(value);
+      const game = known.find(item => (appId && item.appId === appId) || item.key === addressKey(value));
+      if (game) {
+        note.dataset.tone = 'error';
+        note.replaceChildren('Ця гра вже є в каталозі: ', Object.assign(document.createElement('a'), { href: game.href, textContent: game.title }),
+          '. Виправлення — кнопкою «Запропонувати правку» на її сторінці.');
+      }
+    };
+    url.addEventListener('input', describe);
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const input = { kind: 'game', url: data.get('url'), proof: data.get('proof'), comment: data.get('comment'), author: data.get('author') };
+      status.dataset.tone = 'error';
+      const checked = checkSuggestion(input);
+      if (checked.error) { status.textContent = checked.error; return; }
+      const token = String(data.get('cf-turnstile-response') ?? '');
+      if (!token) { status.textContent = 'Зачекай, доки завершиться перевірка, що ти людина.'; return; }
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      if (button) button.disabled = true;
+      status.dataset.tone = '';
+      status.textContent = 'Надсилаємо…';
+      try {
+        const response = await fetch('/api/suggestions', {
+          method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ ...input, website: data.get('website'), turnstileToken: token }),
+        });
+        const answer = (response.headers.get('content-type') ?? '').includes('application/json') ? await response.json().catch(() => ({})) : {};
+        if (!response.ok) throw new Error(answer.error || (response.status === 404
+          ? 'Сервер пропозицій не відповідає за цією адресою (локальний перегляд?).' : `Не вдалося надіслати (код ${response.status}).`));
+        form.reset();
+        describe();
+        status.dataset.tone = 'ok';
+        const link = Object.assign(document.createElement('a'), { href: `/edits/?ref=${encodeURIComponent(answer.id)}`, textContent: 'на сторінці «Долучитися»' });
+        status.replaceChildren(`Дякуємо! Номер пропозиції: ${answer.id}. Її стан видно `, link, '.');
+      } catch (error) {
+        status.dataset.tone = 'error';
+        status.textContent = error instanceof Error ? error.message : 'Не вдалося надіслати.';
+      } finally {
+        if (button) button.disabled = false;
+        (window as { turnstile?: { reset: () => void } }).turnstile?.reset();
+      }
+    });
+  }
+</script>
+
+<style>
+  .suggest-game{width:min(100% - 32px, 720px);margin:30px auto 54px}
+  .back{display:inline-block;margin-bottom:14px;font-size:.88rem;color:#aec4ff;text-decoration:none}
+  .back:hover{text-decoration:underline}
+  h1{margin:0 0 12px;line-height:1.2}
+  .lead{margin:0 0 22px;padding:2px 0 2px 16px;border-left:3px solid #4a6aa8;color:#dbe3f1;line-height:1.6}
+  .form{display:flex;flex-direction:column;gap:6px}
+  label{margin-top:12px;font-weight:600;font-size:.9rem;color:#e3e8f2}
+  label span{font-weight:400;color:#9fadc3}
+  input,textarea{box-sizing:border-box;width:100%;padding:10px 12px;background:#141a23;color:#eff3fa;border:1px solid #46536a;border-radius:8px;font:inherit}
+  input:focus,textarea:focus{outline:2px solid #7088d6;outline-offset:1px}
+  textarea{resize:vertical}
+  .hint{font-size:.8rem;color:#98a7ba;line-height:1.45}
+  .hint a,.next a{color:#aec4ff}
+  .hint[data-tone='error']{color:#ffc2c8}
+  .trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+  .cf-turnstile{margin-top:16px;min-height:65px}
+  button{align-self:flex-start;margin-top:12px;height:44px;padding:0 18px;border:0;border-radius:8px;background:#5266a8;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+  button:hover{background:#657bc0}
+  button:disabled{opacity:.6;cursor:wait}
+  .status{min-height:1.4em;margin:10px 0 0;line-height:1.5}
+  .status[data-tone='ok']{color:#bdf0d2}
+  .status[data-tone='error']{color:#ffc2c8}
+  .status :global(a){color:#aec4ff}
+  .dev-note{margin:14px 0 0;color:#f5dc9d;font-size:.85rem}
+  .next{margin-top:30px;padding:14px 18px;border:1px solid #2c3546;border-radius:10px;background:#12161d}
+  .next h2{margin:0 0 8px;font-size:1rem}
+  .next ol{margin:0;padding-left:1.2em;color:#c9d2e0;font-size:.9rem;line-height:1.6}
+</style>
