@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { reportDecisions, suggestionDecisions, suggestionSettings, suggestionToQueue, syncSuggestions } from '../scripts/suggestions-sync.mjs';
 import { historyEntry } from '../scripts/edit-history.mjs';
+import { suggestionFields } from '../worker/suggestions.js';
 import { publicPendingEdits } from '../scripts/pending-edits.mjs';
 import { historyDetail, pendingRows } from '../src/lib/edit-history.ts';
 
@@ -160,7 +161,12 @@ test('сторінка гри веде на форму пропозиції; ф�
   assert.match(form, /name="website"/);
   assert.match(form, /import \{ textDiff \} from '\.\.\/\.\.\/\.\.\/\.\.\/scripts\/text-diff\.mjs';/);
   assert.match(form, /<label for="author">Підпис <span>\(необов'язково\)<\/span><\/label>/);
-  assert.match(form, /\{fields\.map\(field => \(\s*<div class="field" data-suggest-field=\{field\.key\}/);
+  assert.match(form, /\{group\.fields\.map\(field => \(\s*<div class="field" data-suggest-field=\{field\.key\}/);
+  assert.match(form, /<details class="group" data-group=\{group\.key\}>/, 'поля — у згортуваних блоках');
+  const grouped = [...form.slice(form.indexOf('const fieldGroups'), form.indexOf('const groups =')).matchAll(/keys: \[([^\]]*)\]/g)]
+    .flatMap(([, keys]) => [...keys.matchAll(/'(\w+)'/g)].map(([, key]) => key));
+  assert.deepEqual(grouped.toSorted(), Object.keys(suggestionFields).toSorted(), 'кожне поле — рівно в одному блоці');
+  assert.doesNotMatch(form, /name="sourceUrl"/, 'джерела — у коментарі, окремого поля немає');
   assert.doesNotMatch(form, /data-field>/, 'немає центрального вибору поля');
   assert.doesNotMatch(form, /name="author"[^>]*required/);
   assert.match(form, /<datalist id="developer-options">/);

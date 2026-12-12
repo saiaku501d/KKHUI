@@ -31,7 +31,8 @@ export const suggestionFields = {
   releaseMilestone: dateField("releaseMilestone"),
 };
 
-export const suggestionLimits = {comment: 1000, author: 60, sourceUrl: 500};
+// The comment holds the visitor's sources too (links take room); a page-wide sourceUrl is still read from older forms.
+export const suggestionLimits = {comment: 2000, author: 60, sourceUrl: 500};
 
 const clean = value => typeof value === "string" ? value.normalize("NFC").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "").trim() : "";
 

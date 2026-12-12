@@ -9,7 +9,7 @@ import { adultContentLabels, availabilityLabels, releaseLabels } from '../../../
 import { suggestionFields, suggestionLimits } from '../../../../worker/suggestions.js';
 
 /**
- * A visitor's suggestion of an edit to a game: every field it may change at once, a source, a comment and a signature.
+ * A visitor's suggestion of an edit to a game: every field it may change, in folded groups, a comment with sources and a signature.
  * Sent to the site's Worker (/api/suggestions), checked by Cloudflare Turnstile; the moderator accepts or rejects it.
  */
 export function getStaticPaths() {
@@ -71,6 +71,15 @@ const fields = Object.entries(suggestionFields).map(([key, field]) => {
     options: (field.options ?? []).map((value: string) => ({ value, label: optionLabels[key]?.[value] ?? value })),
   };
 });
+// Fields in collapsible groups, in this order: what a visitor looks for together. Each field of the suggestion is in
+// exactly one group (a test checks it).
+const fieldGroups = [
+  { key: 'titles', title: 'Назви', keys: ['title', 'originalTitle', 'titleTranslation'] },
+  { key: 'development', title: 'Розробка', keys: ['developerIds', 'engine'] },
+  { key: 'timeline', title: 'Стан і дати', keys: ['releaseStatus', 'firstKnown', 'lastActivity', 'releaseMilestone'] },
+  { key: 'content', title: 'Мови й вміст', keys: ['ukLocalization', 'ruLocalization', 'adultLevel'] },
+];
+const groups = fieldGroups.map(group => ({ ...group, fields: group.keys.map(key => fields.find(field => field.key === key)!) }));
 ---
 <BaseLayout title={`Запропонувати правку: ${titles.primary}`} description={`Запропонувати правку до сторінки гри ${titles.primary}.`} noindex>
   <main class="suggest-page">
@@ -83,9 +92,16 @@ const fields = Object.entries(suggestionFields).map(([key, field]) => {
     </p>
 
     <form class="suggest-form" data-suggest-form data-game-id={game.id} novalidate>
-      <p class="hint form-hint">Поля вже заповнені тим, що є в каталозі: виправ потрібні. Щоб прибрати значення, зітри текст.</p>
+      <p class="hint form-hint">Поля вже заповнені тим, що є в каталозі: розгорни потрібний блок і виправ. Щоб прибрати значення, зітри текст.</p>
+      {groups.map(group => (
+      <details class="group" data-group={group.key}>
+        <summary>
+          <span class="group-title">{group.title}</span>
+          <span class="group-fields">{group.fields.map(field => field.label).join(' · ')}</span>
+          <span class="group-count" data-group-count></span>
+        </summary>
       <div class="fields">
-        {fields.map(field => (
+        {group.fields.map(field => (
           <div class="field" data-suggest-field={field.key} data-kind={field.kind} data-raw={field.raw} data-raw-label={field.rawLabel}>
             <label for={`field-${field.key}`}>{field.label}</label>
             {field.kind === 'choice' ? (
@@ -126,15 +142,16 @@ const fields = Object.entries(suggestionFields).map(([key, field]) => {
           </div>
         ))}
       </div>
+      </details>
+      ))}
       <datalist id="developer-options">{developerOptions.map(item => <option value={item.name} />)}</datalist>
       <script is:inline type="application/json" data-developers set:html={JSON.stringify(Object.fromEntries(developerOptions.map(item => [item.name, item.id]))).replaceAll('<', '\\u003c')} />
 
-      <label for="source">Джерело <span>(необов'язково, але дуже допомагає)</span></label>
-      <input id="source" name="sourceUrl" type="url" maxlength={suggestionLimits.sourceUrl} placeholder="https://…" inputmode="url" />
-      <small class="hint">Сторінка в крамниці, допис розробника тощо. Не файлообмінники й не теми із завантаженнями.</small>
-
-      <label for="comment">Коментар <span>(необов'язково)</span></label>
-      <textarea id="comment" name="comment" rows="3" maxlength={suggestionLimits.comment}></textarea>
+      {/* Sources go into the comment: only the moderator sees it. A date keeps its own source, which is published with it. */}
+      <label for="comment">Коментар і джерела <span>(необов'язково, але дуже допомагає)</span></label>
+      <textarea id="comment" name="comment" rows="4" maxlength={suggestionLimits.comment}
+        placeholder="Звідки відомості: посилання на крамницю, допис розробника тощо. І все, що варто знати модератору."></textarea>
+      <small class="hint">Бачить лише модератор. Не файлообмінники й не теми із завантаженнями.</small>
 
       <label for="author">Підпис <span>(необов'язково)</span></label>
       <input id="author" name="author" type="text" maxlength={suggestionLimits.author} autocomplete="nickname" />
@@ -246,10 +263,17 @@ const fields = Object.entries(suggestionFields).map(([key, field]) => {
         change.append(piece(item.type === 'removed' ? 'del' : item.type === 'added' ? 'ins' : 'span', item.text));
     };
     const plural = (n: number) => n % 10 === 1 && n % 100 !== 11 ? 'зміна' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'зміни' : 'змін';
+    const groups = [...form.querySelectorAll<HTMLDetailsElement>('[data-group]')];
     const refresh = () => {
       for (const block of blocks) showChange(block);
       const changed = blocks.filter(block => block.hasAttribute('data-changed')).length;
       if (count) count.textContent = changed ? ` (${changed} ${plural(changed)})` : '';
+      // A folded group still says how many of its fields are changed.
+      for (const group of groups) {
+        const inGroup = group.querySelectorAll('[data-suggest-field][data-changed]').length;
+        group.querySelector('[data-group-count]')!.textContent = inGroup ? `${inGroup} ${plural(inGroup)}` : '';
+        group.toggleAttribute('data-changed', inGroup > 0);
+      }
     };
 
     // Developers: chips of the chosen ones; a name from the list adds one. Chips made here carry the page's
@@ -312,8 +336,13 @@ const fields = Object.entries(suggestionFields).map(([key, field]) => {
       status.dataset.tone = 'error';
       if (!Object.keys(changes).length) { status.textContent = 'Зміни хоча б одне поле.'; return; }
       // The Worker's own rules, before sending: the visitor sees what to fix at once.
-      const checked = checkSuggestion({ gameId: form.dataset.gameId, changes, sourceUrl: data.get('sourceUrl'), comment: data.get('comment'), author: data.get('author') });
-      if (checked.error) { status.textContent = checked.error; return; }
+      const checked = checkSuggestion({ gameId: form.dataset.gameId, changes, comment: data.get('comment'), author: data.get('author') });
+      if (checked.error) {
+        // The field at fault may be folded: its group opens.
+        for (const group of groups) if (group.hasAttribute('data-changed')) group.open = true;
+        status.textContent = checked.error;
+        return;
+      }
       if (!token) { status.textContent = 'Зачекай, доки завершиться перевірка, що ти людина.'; return; }
       status.dataset.tone = '';
       if (button) button.disabled = true;
@@ -322,7 +351,7 @@ const fields = Object.entries(suggestionFields).map(([key, field]) => {
         const response = await fetch('/api/suggestions', {
           method: 'POST', headers: { 'content-type': 'application/json' },
           body: JSON.stringify({
-            gameId: form.dataset.gameId, changes, sourceUrl: data.get('sourceUrl'), comment: data.get('comment'),
+            gameId: form.dataset.gameId, changes, comment: data.get('comment'),
             author: data.get('author'), website: data.get('website'), turnstileToken: token,
           }),
         });
@@ -374,7 +403,20 @@ const fields = Object.entries(suggestionFields).map(([key, field]) => {
   button:disabled{opacity:.6;cursor:wait}
   .status{min-height:1.4em;margin:10px 0 0;line-height:1.5}
   .form-hint{margin:0 0 4px}
-  /* Every field at once, as in the editor: two columns where there is room. */
+  /* Fields in folded groups; inside a group, two columns where there is room. */
+  .group{border:1px solid #2c3546;border-radius:10px;background:#12161d}
+  .group+.group{margin-top:8px}
+  .group[data-changed]{border-color:#4a6aa8}
+  summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:12px 14px;cursor:pointer;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:'▸';color:#9fadc3;transition:transform .15s}
+  .group[open] summary::before{transform:rotate(90deg)}
+  summary:hover .group-title{color:#aec4ff}
+  .group-title{font-weight:700;color:#eef2fb}
+  .group-fields{flex:1;min-width:12rem;font-size:.8rem;color:#98a7ba}
+  .group-count{font-size:.75rem;font-weight:700;color:#c3d7ff}
+  .group-count:empty{display:none}
+  .group .fields{padding:0 14px 14px}
   .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px}
   .field{display:flex;flex-direction:column;gap:6px;min-width:0}
   .field[data-changed] :is(input,select),.field[data-changed] .chips li{border-color:#6f86d6}
