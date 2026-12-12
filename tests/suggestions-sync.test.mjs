@@ -63,6 +63,28 @@ test('розробники, дати й російська локалізаці�
   assert.match(dated.message.message, /Остання активність: 2025-01, Devlog про розробку — https:\/\/dev\.example\/log/);
 });
 
+test('посилання: нові з платформою за адресою, наявні — позначка; приховані не чіпаються; Steam AppID з нової сторінки', () => {
+  const links = [
+    { id: 'link-itch', platform: 'itch', label: 'itch.io', url: 'https://dev.itch.io/game', roles: ['distribution'], public: true },
+    { id: 'link-site', platform: 'website', label: 'Сайт', url: 'https://dev.example/', roles: ['official'], public: true, inactive: { since: '2025' } },
+    { id: 'link-hidden', platform: 'patreon', label: 'Patreon', url: 'https://patreon.com/dev', roles: ['support'], public: false },
+  ];
+  const full = { ...game, links, steam: { appId: null, listingStatus: 'not_collected' } };
+  const value = { added: [{ url: 'https://store.steampowered.com/app/123456/Cradle/', distribution: true }, { url: 'https://DEV.itch.io/game/', distribution: false }],
+    marked: [{ id: 'link-itch', inactive: { since: '2026-11', note: 'Сторінку прибрано' } }, { id: 'link-site', inactive: null }, { id: 'link-hidden', inactive: { since: '2026' } }] };
+  const { edit } = suggestionToQueue({ ...suggestion('links', value) }, [full], []);
+  const after = Object.fromEntries(edit.changes.map(change => [change.field, change.after]));
+  assert.deepEqual(after.links.map(link => [link.id, link.inactive ?? null]), [
+    ['link-itch', { since: '2026-11', note: 'Сторінку прибрано' }], ['link-site', null], ['link-hidden', null], [after.links[3].id, null],
+  ], 'та сама сторінка itch.io не додається вдруге; прихованого посилання відвідувач не позначає');
+  assert.deepEqual(after.links[3], { id: after.links[3].id, platform: 'steam', label: 'Steam', url: 'https://store.steampowered.com/app/123456/Cradle/', roles: ['distribution'], public: true });
+  assert.match(after.links[3].id, /^link-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);
+  assert.equal(suggestionToQueue({ ...suggestion('links', value) }, [full], []).edit.changes[0].after[3].id, after.links[3].id, 'той самий номер — той самий ID');
+  assert.deepEqual(after.steam, { appId: '123456', listingStatus: 'unknown' }, 'як у редакторі: AppID — з нової сторінки Steam');
+  const message = suggestionToQueue({ ...suggestion('links', value), gameId: 'game-gone' }, [full], []).message.message;
+  assert.match(message, /Посилання: \+ https:\/\/store\.steampowered\.com\/app\/123456\/Cradle\/ \(тут можна отримати гру\); \+ https:\/\/DEV\.itch\.io\/game\/; link-itch: не працює з листопада 2026, Сторінку прибрано; link-site: знову працює/);
+});
+
 test('пропозиція без змін чи до невідомої гри — повідомлення в черзі, а не правка', () => {
   const same = suggestionToQueue(suggestion('releaseStatus', 'released', { comment: 'Перевірте' }), [game]);
   assert.equal(same.edit, undefined);
@@ -171,6 +193,8 @@ test('сторінка гри веде на форму пропозиції; ф�
   assert.doesNotMatch(form, /name="author"[^>]*required/);
   assert.match(form, /<datalist id="developer-options">/);
   assert.match(form, /data-date-part="sourceUrl"/);
+  assert.match(form, /gameLinks = sortLinks\(\(game\.links as GameLink\[\]\)\.filter\(link => link\.public\)\)/, 'прихованих посилань відвідувач не бачить');
+  assert.match(form, /import \{ blockedUrlIssue \} from '\.\.\/\.\.\/\.\.\/\.\.\/scripts\/link-policy\.mjs';/, 'адресу перевіряють ті самі правила посилань');
   assert.match(form, /import \{ checkSuggestion \} from '\.\.\/\.\.\/\.\.\/\.\.\/worker\/suggestions\.js';/, 'форма перевіряє тими самими правилами, що й Worker');
 });
 

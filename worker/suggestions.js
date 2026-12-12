@@ -6,6 +6,7 @@
 import {DATE_TYPES, isValidPartialDate} from "../scripts/game-dates.mjs";
 import {editableFields} from "../scripts/edit-fields.mjs";
 import {adultContentLabels, availabilityLabels, releaseLabels} from "../src/lib/labels.ts";
+import {blockedUrlIssue} from "../scripts/link-policy.mjs";
 
 /** Release statuses a visitor may suggest: all but «Не перевірено», which says nothing new. */
 export const suggestedReleaseStatuses = Object.keys(releaseLabels).filter(status => status !== "not_collected");
@@ -20,9 +21,11 @@ const dateField = slot => field(`dates.${slot}`, {kind: "date", optional: true, 
  * Fields of a game a visitor may suggest, in the order of the form. `kind` text: a line of text (`optional` — may be
  * suggested empty, to remove it); choice: one of `options`; developers: the catalog's developers of the game, by ID
  * (`max` of them); date: `{date, kind, sourceUrl}` — a date of the game with what happened (one of `options`) and the
- * page that shows it, or "" to remove it. `field` is the editable field the value goes to.
+ * page that shows it, or "" to remove it; links: `{added: [{url, distribution}], marked: [{id, inactive}]}` — new links of
+ * the game (`distribution`: the game can be got there) and the game's links marked as no longer working
+ * (`inactive`: `{since, note?}`) or working again (null). `field` is the editable field the value goes to.
  */
-/** @type {Record<string, {label: string, kind: "text" | "choice" | "developers" | "date", max?: number, optional?: boolean, options?: string[], field: string}>} */
+/** @type {Record<string, {label: string, kind: "text" | "choice" | "developers" | "date" | "links", max?: number, optional?: boolean, options?: string[], field: string}>} */
 export const suggestionFields = {
   title: field("title", {kind: "text", max: 300, optional: true}),
   originalTitle: field("originalTitle", {kind: "text", max: 300}),
@@ -36,9 +39,13 @@ export const suggestionFields = {
   firstKnown: dateField("firstKnown"),
   lastActivity: dateField("lastActivity"),
   releaseMilestone: dateField("releaseMilestone"),
+  links: field("links", {kind: "links", max: 5}),
 };
 
-export const suggestionLimits = {comment: 2000, author: 60, sourceUrl: 500};
+/** How many links one suggestion may mark: a game has a few dozen at most. */
+const markedLimit = 50;
+
+export const suggestionLimits = {comment: 2000, author: 60, sourceUrl: 500, linkNote: 200};
 
 const clean = value => typeof value === "string" ? value.normalize("NFC").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "").trim() : "";
 
@@ -60,6 +67,7 @@ function checkValue(key, raw) {
     if (raw.length > (field.max ?? 10) || new Set(raw).size !== raw.length) return {error: `${field.label}: до ${field.max} різних.`};
     return {value: [...raw]};
   }
+  if (field.kind === "links") return checkLinks(field, raw);
   if (field.kind === "date") {
     if (raw === "") return {value: ""};
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {error: "Неправильне значення."};
@@ -78,6 +86,38 @@ function checkValue(key, raw) {
   if (field.kind === "text" && !value && !field.optional) return {error: `${field.label}: вкажи значення.`};
   if (field.kind === "text" && value.length > (field.max ?? 300)) return {error: `${field.label}: не довше ${field.max} символів.`};
   return {value};
+}
+
+/** New links and links marked as (not) working; each new address within the catalog's link policy. */
+function checkLinks(field, raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {error: "Неправильне значення."};
+  const {added = [], marked = []} = raw;
+  if (!Array.isArray(added) || !Array.isArray(marked)) return {error: "Неправильне значення."};
+  if (!added.length && !marked.length) return {error: `${field.label}: додай посилання або познач наявне.`};
+  if (added.length > (field.max ?? 5)) return {error: `${field.label}: до ${field.max} нових за раз.`};
+  if (marked.length > markedLimit) return {error: "Неправильне значення."};
+  const links = [];
+  for (const item of added) {
+    if (!item || typeof item !== "object") return {error: "Неправильне значення."};
+    const url = clean(item.url);
+    if (url.length > suggestionLimits.sourceUrl) return {error: `${field.label}: адреса задовга.`};
+    const issue = blockedUrlIssue(url);
+    if (issue) return {error: `${field.label}: ${url || "порожня адреса"} — ${issue}`};
+    if (links.some(link => link.url === url)) return {error: `${field.label}: ${url} — уже є серед нових.`};
+    links.push({url, distribution: item.distribution === true});
+  }
+  const marks = [];
+  for (const item of marked) {
+    if (!item || typeof item !== "object" || typeof item.id !== "string" || !/^[A-Za-z0-9_-]{1,120}$/.test(item.id)
+      || marks.some(mark => mark.id === item.id)) return {error: "Неправильне значення."};
+    if (item.inactive === null) { marks.push({id: item.id, inactive: null}); continue; }
+    const since = clean(item.inactive?.since);
+    const note = clean(item.inactive?.note).replace(/\s+/g, " ");
+    if (!isValidPartialDate(since)) return {error: `${field.label}: з якого часу не працює — рік, рік-місяць або повна дата.`};
+    if (note.length > suggestionLimits.linkNote) return {error: `${field.label}: примітка — до ${suggestionLimits.linkNote} символів.`};
+    marks.push({id: item.id, inactive: {since, ...(note ? {note} : {})}});
+  }
+  return {value: {added: links, marked: marks}};
 }
 
 /**

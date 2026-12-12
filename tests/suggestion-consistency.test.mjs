@@ -49,6 +49,8 @@ test('пропозиція з кожним значенням кожного п�
     if (spec.kind === 'text') return ['Нове значення'];
     if (spec.kind === 'developers') return [[developers[0].id]];
     if (spec.kind === 'date') return spec.options.map(kind => ({ date: '2024-05', kind, sourceUrl: source }));
+    if (spec.kind === 'links') return [{ added: [{ url: 'https://new-dev.itch.io/game', distribution: true }, { url: 'https://example.org/dev' }],
+      marked: game.links.filter(link => link.public).slice(0, 1).map(link => ({ id: link.id, inactive: { since: '2026-11' } })) }];
     return spec.options;
   };
   for (const key of Object.keys(suggestionFields)) {
