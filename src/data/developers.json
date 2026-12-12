@@ -650,7 +650,11 @@
         "roles": [
           "official"
         ],
-        "public": true
+        "public": true,
+        "inactive": {
+          "since": "2026",
+          "note": "Немає зв’язку із сайтом"
+        }
       },
       {
         "id": "link-38ec3a85-cb00-4506-9e24-c883523a66de",
@@ -674,7 +678,7 @@
       }
     ],
     "avatar": "/avatars/ikuku-e8ea323b8f.png",
-    "updatedAt": "2026-12-06"
+    "updatedAt": "2026-12-12"
   },
   {
     "id": "dev-meowgical-games-ff821124bfd610f5",
@@ -1395,7 +1399,7 @@
         "label": "Patreon",
         "url": "https://www.patreon.com/cw/BlueDahilaGames",
         "roles": [
-          "other"
+          "support"
         ],
         "public": true
       },
@@ -1404,11 +1408,24 @@
         "platform": "twitter",
         "label": "Twitter",
         "url": "https://x.com/BlueDah1ia",
-        "roles": [],
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-d4ccf3d6-6b7a-49c0-8ce9-0bc196e1311a",
+        "platform": "f95zone",
+        "label": "F95Zone",
+        "url": "https://f95zone.to/members/namuswill.4998269/",
+        "roles": [
+          "other"
+        ],
         "public": true
       }
     ],
-    "avatar": "/avatars/blue-dahlia-games-060a525daf.png"
+    "avatar": "/avatars/blue-dahlia-games-060a525daf.png",
+    "updatedAt": "2026-12-12"
   },
   {
     "id": "dev-alex-horn-ed51045be26a6555",
@@ -2276,5 +2293,52 @@
     "avatar": null,
     "createdAt": "2026-12-10",
     "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "dev-kostiantyn-l-2f342927b2bb1561",
+    "slug": "kostiantyn-l",
+    "name": "KOSTIANTYN L",
+    "country": "Україна",
+    "type": "person",
+    "aliases": [
+      {
+        "name": "limonov_k_art",
+        "platform": "other",
+        "sourceUrl": "https://www.instagram.com/limonov_k_art/"
+      }
+    ],
+    "links": [
+      {
+        "id": "link-c1dce08e-fed8-4ece-bfa5-fd283423b341",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/search/?developer=KOSTIANTYN%20L",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-e129f91d-37b0-4e46-91a5-a62d5f570be0",
+        "platform": "instagram",
+        "label": "Instagram",
+        "url": "https://www.instagram.com/limonov_k_art/",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      }
+    ],
+    "avatar": "/avatars/kostiantyn-l-6d3bc822ac.jpg",
+    "createdAt": "2026-12-12",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-e129f91d-37b0-4e46-91a5-a62d5f570be0",
+        "language": "en",
+        "text": "Ukraine\nCreator/Artist\nFantasy, digital, color portraits.\nI am creating a visual novel «Rose in the Mist».",
+        "observedOn": "2026-12-12"
+      }
+    ],
+    "updatedAt": "2026-12-12"
   }
 ]

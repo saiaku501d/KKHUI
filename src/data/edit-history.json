@@ -12778,5 +12778,298 @@
         }
       }
     ]
+  },
+  {
+    "id": "history-36081768-90e0-4fee-96a7-efd3b2c88511",
+    "proposalId": "community:H7YC93N3",
+    "subject": {
+      "kind": "game",
+      "id": "game-night-adventure-13599ca892f78632"
+    },
+    "appliedAt": "2026-12-11T23:32:54.164Z",
+    "origin": "community",
+    "action": "updated",
+    "ref": "H7YC93N3",
+    "changes": [
+      {
+        "field": "titleTranslation",
+        "after": "Нічна пригода"
+      }
+    ]
+  },
+  {
+    "id": "history-52553bb8-ce38-4b9b-9479-425b25f578f3",
+    "proposalId": "community:BZFZRSTQ",
+    "subject": {
+      "kind": "game",
+      "id": "game-st-maria-village-6019b853e56f3191"
+    },
+    "appliedAt": "2026-12-11T23:32:59.931Z",
+    "origin": "community",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/2900860/St_Maria_Village/?l=ukrainian#game_area_description",
+    "ref": "BZFZRSTQ",
+    "changes": [
+      {
+        "field": "titleTranslation",
+        "after": "Селище Св. Марії"
+      }
+    ]
+  },
+  {
+    "id": "history-cca5e2d1-494e-4a2d-ae81-d7fca93c9db4",
+    "proposalId": "catalog:d95c9fc3-c4a9-4662-b7eb-fb95e8046bd1",
+    "subject": {
+      "kind": "game",
+      "id": "game-the-silver-lining-8dbc0ae9842322b0"
+    },
+    "appliedAt": "2026-12-12T00:59:26.459Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "links",
+        "before": [],
+        "after": [
+          {
+            "id": "link-2d102789-5a95-479b-a66b-3768974fa76d",
+            "platform": "f95zone",
+            "label": "F95Zone",
+            "url": "https://f95zone.to/threads/the-silver-lining-v0-9-namuswill.165063/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-4e7cb7f4-f965-45eb-acf0-cab4579c6ece",
+    "proposalId": "catalog:96430517-7064-425b-a02a-6a888697eb37",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-blue-dahlia-games-7c7e89be5be31882"
+    },
+    "appliedAt": "2026-12-12T01:00:22.243Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-32113850-ce04-4242-950f-8905d4ee0c81",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/BlueDahilaGames",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-da94c4d3-d2cf-41f4-825d-0d0d23b64205",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/BlueDah1ia",
+            "roles": [],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-32113850-ce04-4242-950f-8905d4ee0c81",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/BlueDahilaGames",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-da94c4d3-d2cf-41f4-825d-0d0d23b64205",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/BlueDah1ia",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-d4ccf3d6-6b7a-49c0-8ce9-0bc196e1311a",
+            "platform": "f95zone",
+            "label": "F95Zone",
+            "url": "https://f95zone.to/members/namuswill.4998269/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-2794ed74-4a48-45ca-a9c4-4f30172e6371",
+    "proposalId": "catalog:09448650-1df8-4727-8de9-5bfd04372d80",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-ikuku-1fdfdd76d3d39c15"
+    },
+    "appliedAt": "2026-12-12T01:07:49.030Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-625d426c-5216-4382-92a6-abd5a9ef4346",
+            "platform": "website",
+            "label": "Офіційний сайт",
+            "url": "https://ikuku.vision/",
+            "roles": [
+              "official"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-38ec3a85-cb00-4506-9e24-c883523a66de",
+            "platform": "vk",
+            "label": "VK",
+            "url": "https://vk.ru/b.ikuku",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-bce2191e-2b96-4dac-b7d7-d2cfe42d03b5",
+            "platform": "vk",
+            "label": "VK Група",
+            "url": "https://vk.ru/beautyikuku",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-625d426c-5216-4382-92a6-abd5a9ef4346",
+            "platform": "website",
+            "label": "Офіційний сайт",
+            "url": "https://ikuku.vision/",
+            "roles": [
+              "official"
+            ],
+            "public": true,
+            "inactive": {
+              "since": "2026",
+              "note": "Немає зв’язку із сайтом"
+            }
+          },
+          {
+            "id": "link-38ec3a85-cb00-4506-9e24-c883523a66de",
+            "platform": "vk",
+            "label": "VK",
+            "url": "https://vk.ru/b.ikuku",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-bce2191e-2b96-4dac-b7d7-d2cfe42d03b5",
+            "platform": "vk",
+            "label": "VK Група",
+            "url": "https://vk.ru/beautyikuku",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-eda6e7f0-f73c-420e-b164-ec4e094e0a90",
+    "proposalId": "catalog:0f634599-95b9-4f50-80b8-32cfa066b6e6",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-kostiantyn-l-2f342927b2bb1561"
+    },
+    "appliedAt": "2026-12-12T01:22:32.020Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "name",
+        "after": "KOSTIANTYN L"
+      },
+      {
+        "field": "country",
+        "after": "Україна"
+      },
+      {
+        "field": "type",
+        "after": "person"
+      },
+      {
+        "field": "aliases",
+        "after": [
+          {
+            "name": "limonov_k_art",
+            "platform": "other",
+            "sourceUrl": "https://www.instagram.com/limonov_k_art/"
+          }
+        ]
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-c1dce08e-fed8-4ece-bfa5-fd283423b341",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/search/?developer=KOSTIANTYN%20L",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-e129f91d-37b0-4e46-91a5-a62d5f570be0",
+            "platform": "instagram",
+            "label": "Instagram",
+            "url": "https://www.instagram.com/limonov_k_art/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "avatar",
+        "after": "/avatars/kostiantyn-l-6d3bc822ac.jpg"
+      },
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-e129f91d-37b0-4e46-91a5-a62d5f570be0",
+            "language": "en",
+            "text": "Ukraine\nCreator/Artist\nFantasy, digital, color portraits.\nI am creating a visual novel «Rose in the Mist».",
+            "observedOn": "2026-12-12"
+          }
+        ]
+      }
+    ]
   }
 ]

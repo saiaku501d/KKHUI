@@ -1068,9 +1068,20 @@
       "appId": null,
       "listingStatus": "not_collected"
     },
-    "links": [],
+    "links": [
+      {
+        "id": "link-2d102789-5a95-479b-a66b-3768974fa76d",
+        "platform": "f95zone",
+        "label": "F95Zone",
+        "url": "https://f95zone.to/threads/the-silver-lining-v0-9-namuswill.165063/",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      }
+    ],
     "createdAt": "2026-11-21",
-    "updatedAt": "2026-11-22",
+    "updatedAt": "2026-12-12",
     "engine": "Ren'Py",
     "dates": {
       "lastActivity": {
@@ -1880,7 +1891,7 @@
       }
     ],
     "createdAt": "2026-11-21",
-    "updatedAt": "2026-12-07",
+    "updatedAt": "2026-12-11",
     "engine": "Ren'Py",
     "dates": {
       "lastActivity": {
@@ -1896,7 +1907,8 @@
         "text": "This is a story about Isaac, a catboy sophomore student. This summer he returns to the place of his childhood, where the warm scents of grass and flowers intertwine, where rivers flow fresh from the feet of breathtaking mountains, and the melodies of crickets permeate cozy evenings, to the village charmingly named Saint Mary's Village.",
         "observedOn": "2026-12-07"
       }
-    ]
+    ],
+    "titleTranslation": "Селище Св. Марії"
   },
   {
     "id": "game-the-knight-of-the-crimson-tower-064bd31ef2b74d07",
@@ -3440,7 +3452,8 @@
         "observedOn": "2026-12-07"
       }
     ],
-    "updatedAt": "2026-12-11"
+    "updatedAt": "2026-12-11",
+    "titleTranslation": "Нічна пригода"
   },
   {
     "id": "game-new-life-with-aunt-5ebc4be95dd35fa3",
