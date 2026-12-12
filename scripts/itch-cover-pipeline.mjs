@@ -6,7 +6,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import {
   sha256, esc, validItchPageUrl, validItchCoverUrl,
-  extractItchCover, itchLinks,
+  extractItchCover, itchLinks, activeItchLinks,
 } from './itch-cover-lib.mjs';
 import { withCoverSource } from './covers-core.mjs';
 
@@ -98,11 +98,12 @@ ${e.sourceUrl ? `<p><a href="${esc(e.sourceUrl)}" target="_blank" rel="noopener 
 async function scan() {
   const games = await loadJson(GAMES);
   if (!Array.isArray(games)) fail('games.json повинен бути масивом.');
-  const eligible = games.filter(g=>!g.covers?.itch && itchLinks(g).length > 0);
+  // Only pages that still work are read.
+  const eligible = games.filter(g=>!g.covers?.itch && activeItchLinks(g).length > 0);
   const entries=[];
   for (let i=0; i<eligible.length; i++) {
     const g=eligible[i];
-    const pages=itchLinks(g);
+    const pages=activeItchLinks(g);
     const base = { gameId:g.id, title:gameTitle(g), pageUrl:pages[0], recordFingerprint:recordHash(g) };
     let outcome;
     if (pages.length > 1) {

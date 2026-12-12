@@ -17,8 +17,9 @@ test('Майданчики: лише публічні distribution-посила�
     { platform: 'itch.io', roles: ['distribution'], public: true },
     { platform: 'patreon', roles: ['support'], public: true },
     { platform: 'gog', roles: ['distribution'], public: false },
+    { platform: 'patreon', roles: ['distribution'], public: true, inactive: { since: '2026-11' } },
   ]};
-  assert.deepEqual(getStores(game, platformKey), ['steam', 'itch']);
+  assert.deepEqual(getStores(game, platformKey), ['steam', 'itch'], 'посилання, що не працює, — не майданчик');
   assert.deepEqual(getStores({links: []}, platformKey), []);
   assert.deepEqual(getStores({}, platformKey), []);
 });

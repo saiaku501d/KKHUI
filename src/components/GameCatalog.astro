@@ -16,7 +16,7 @@ type CatalogGame = {
   genres: string[]; releaseStatus: string; developerIds: string[];
   engine?: string | null; year: number | null;
   localization?: { uk?: string };
-  links?: { platform?: string; roles?: string[]; public?: boolean }[];
+  links?: { platform?: string; roles?: string[]; public?: boolean; inactive?: { since: string } }[];
   dates?: {releaseMilestone?: {date:string;kind:string}|null}|null;
   updatedAt?: string; createdAt?: string;
   adultContent?: { level: string; unconfirmed?: true };
@@ -30,7 +30,8 @@ const developerMap = new Map(developers.map(d => [d.id, d.name]));
 // не за наявністю Steam AppID і не за посиланнями підтримки/спільноти.
 function getStores(game: CatalogGame): string[] {
   const codes = (game.links ?? [])
-    .filter(link => link.public !== false && (link.roles ?? []).includes('distribution'))
+    // A store page that no longer works is not a place to get the game.
+    .filter(link => link.public !== false && !link.inactive && (link.roles ?? []).includes('distribution'))
     .map(link => platformKey(link.platform))
     .filter(Boolean);
   return [...new Set(codes)];

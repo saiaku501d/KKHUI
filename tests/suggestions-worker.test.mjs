@@ -32,7 +32,7 @@ test('перевірка пропозиції: кілька полів одра�
     { gameId: 'game-cradle', changes: { engine: 'Unreal Engine', releaseStatus: 'cancelled' }, sourceUrl: 'https://store.example/cradle', comment: 'Видно в титрах', author: 'Тарас' });
   assert.match(checkSuggestion({ ...good, changes: {} }).error, /хоча б одне поле/);
   assert.match(checkSuggestion({ ...good, changes: undefined }).error, /хоча б одне поле/);
-  assert.match(checkSuggestion({ ...good, changes: { links: 'x' } }).error, /не можна/);
+  assert.match(checkSuggestion({ ...good, changes: { covers: 'x' } }).error, /не можна/);
   assert.match(checkSuggestion({ ...good, changes: { releaseStatus: 'not_collected' } }).error, /Статус релізу: обери/);
   assert.match(checkSuggestion({ ...good, changes: { originalTitle: '' } }).error, /Оригінальна назва: вкажи/);
   assert.match(checkSuggestion({ ...good, changes: { engine: 5 } }).error, /Неправильне значення/);
@@ -41,8 +41,45 @@ test('перевірка пропозиції: кілька полів одра�
   assert.match(checkSuggestion({ ...good, author: 'https://spam.example' }).error, /без посилань/);
   assert.match(checkSuggestion({ ...good, sourceUrl: 'javascript:alert(1)' }).error, /https/);
   assert.match(checkSuggestion({ ...good, gameId: '../x' }).error, /Невідома гра/);
-  assert.deepEqual(Object.keys(suggestionFields), ['title', 'originalTitle', 'titleTranslation', 'engine', 'releaseStatus', 'ukLocalization', 'adultLevel']);
+  assert.deepEqual(Object.keys(suggestionFields), ['title', 'originalTitle', 'titleTranslation', 'developerIds', 'engine', 'releaseStatus',
+    'ukLocalization', 'ruLocalization', 'adultLevel', 'firstKnown', 'lastActivity', 'releaseMilestone', 'links']);
   assert.match(suggestionNumber(), /^[2-9A-HJ-NP-Z]{8}$/);
+});
+
+test('перевірка пропозиції: розробники за ID, дати з тим, що відбулося, і джерелом, російська локалізація', () => {
+  const date = { date: ' 2024-05 ', kind: 'announcement', sourceUrl: 'https://store.example/game' };
+  const changes = { developerIds: ['dev-a', 'dev-b'], firstKnown: date, releaseMilestone: '', ruLocalization: 'unavailable' };
+  assert.deepEqual(checkSuggestion({ ...good, changes }).suggestion.changes,
+    { ...changes, firstKnown: { ...date, date: '2024-05' } }, 'порожня дата — прибрати її');
+  const error = extra => checkSuggestion({ ...good, changes: extra }).error;
+  assert.match(error({ developerIds: [] }), /хоча б одного/);
+  assert.match(error({ developerIds: ['dev-a', 'dev-a'] }), /різних/);
+  assert.match(error({ developerIds: Array.from({ length: 11 }, (_, i) => `dev-${i}`) }), /до 10/);
+  assert.match(error({ developerIds: ['../x'] }), /Неправильне значення/);
+  assert.match(error({ developerIds: 'dev-a' }), /Неправильне значення/);
+  assert.match(error({ firstKnown: { ...date, date: '2024-02-30' } }), /Перші відомості: дата/);
+  assert.match(error({ firstKnown: { ...date, kind: 'full_release' } }), /обери, що саме відбулося/, 'вид події — лише свого рядка');
+  assert.match(error({ lastActivity: { date: '2025', kind: 'devlog' } }), /потрібне джерело/);
+  assert.match(error({ lastActivity: { date: '2025', kind: 'devlog', sourceUrl: 'http://dev.example' } }), /https/, 'джерела дат — лише https, як у каталозі');
+  assert.match(error({ releaseMilestone: ['2025'] }), /Неправильне значення/);
+  assert.match(error({ ruLocalization: 'not_collected' }), /Російська локалізація: обери/);
+});
+
+test('перевірка посилань: нові — лише за правилами посилань каталогу, наявні — позначка «не працює» чи «знову працює»', () => {
+  const links = value => checkSuggestion({ ...good, changes: { links: value } });
+  assert.deepEqual(links({ added: [{ url: ' https://dev.itch.io/game ', distribution: true }, { url: 'https://patreon.com/dev', distribution: 'yes' }],
+    marked: [{ id: 'link-1', inactive: { since: '2026-11', note: ' Акаунт   видалено ' } }, { id: 'link-2', inactive: null }] }).suggestion.changes.links, {
+    added: [{ url: 'https://dev.itch.io/game', distribution: true }, { url: 'https://patreon.com/dev', distribution: false }],
+    marked: [{ id: 'link-1', inactive: { since: '2026-11', note: 'Акаунт видалено' } }, { id: 'link-2', inactive: null }],
+  });
+  for (const url of ['https://mega.nz/file/x', 'https://f95zone.to/threads/game.1/', 'https://game.ru/', 'https://x.torrent.example/', 'http://dev.example/', 'javascript:alert(1)'])
+    assert.ok(links({ added: [{ url }] }).error, url);
+  assert.match(links({}).error, /додай посилання або познач наявне/);
+  assert.match(links({ added: Array.from({ length: 6 }, (_, i) => ({ url: `https://dev${i}.example/` })) }).error, /до 5 нових/);
+  assert.match(links({ added: [{ url: 'https://dev.example/' }, { url: 'https://dev.example/' }] }).error, /уже є серед нових/);
+  assert.match(links({ marked: [{ id: 'link-1', inactive: { since: 'грудень' } }] }).error, /з якого часу/);
+  assert.match(links({ marked: [{ id: '../x', inactive: null }] }).error, /Неправильне значення/);
+  assert.match(links({ marked: [{ id: 'a', inactive: null }, { id: 'a', inactive: null }] }).error, /Неправильне значення/);
 });
 
 test('API: пропозиція зберігається з номером; IP не зберігається; модератор забирає й позначає взятими', async () => {
@@ -110,7 +147,7 @@ test('API: Turnstile, пастка для ботів, обмеження час�
   const bot = await call(post({ ...good, website: 'http://spam' }), environment);
   assert.equal(bot.status, 201, 'бот бачить звичайну відповідь…');
   assert.equal(environment.SUGGESTIONS.db.prepare("SELECT name FROM sqlite_master WHERE name = 'suggestions'").all().length, 0, '…але нічого не збережено');
-  const invalid = await call(post({ ...good, changes: { links: 'x' } }), environment);
+  const invalid = await call(post({ ...good, changes: { covers: 'x' } }), environment);
   assert.equal(invalid.status, 400);
   assert.match((await invalid.json()).error, /не можна/);
   const now = new Date('2026-12-11T10:00:00Z');

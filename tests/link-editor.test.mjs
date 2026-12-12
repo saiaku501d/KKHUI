@@ -53,3 +53,18 @@ test('панель показує зображення аватарів і ло�
   assert.match(panel, /img-src 'self' https:\/\/i\.postimg\.cc/);
   assert.match(panel, /url\.pathname\.startsWith\("\/avatars\/"\) && isAllowedDeveloperAvatar\(url\.pathname\)/);
 });
+
+test('посилання, що не працює: позначка з датою й приміткою, адреса лишається', () => {
+  const base = {'links[0].id': 'old-link', 'links[0].url': 'https://www.patreon.com/creator', 'links[0].platform': 'patreon',
+    'links[0].label': 'Patreon', 'links[0].public': 'yes', 'links[0].inactiveSince': '2026-12', 'links[0].inactiveNote': ''};
+  const [working] = readLinkRows(form(base), [{id: 'old-link'}]);
+  assert.equal(working.inactive, undefined, 'без позначки дата з поля не зберігається');
+  const [dead] = readLinkRows(form({...base, 'links[0].inactive': 'yes', 'links[0].inactiveNote': ' Акаунт видалено '}), [{id: 'old-link'}]);
+  assert.deepEqual(dead, {id: 'old-link', platform: 'patreon', label: 'Patreon', url: 'https://www.patreon.com/creator',
+    roles: ['support'], public: true, inactive: {since: '2026-12', note: 'Акаунт видалено'}});
+  assert.throws(() => readLinkRows(form({...base, 'links[0].inactive': 'yes', 'links[0].inactiveSince': 'грудень'}), [{id: 'old-link'}]),
+    /з якого часу не працює/);
+  const row = linkRowHtml(dead, 0, {attributes: 'data-link-row', removeAttribute: 'data-remove-row'});
+  assert.match(row, /name="links\[0\]\.inactive" value="yes" data-link-inactive checked/);
+  assert.match(row, /name="links\[0\]\.inactiveNote" maxlength="200" value="Акаунт видалено"/);
+});

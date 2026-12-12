@@ -36,6 +36,8 @@ data/reports/steam-localization-check.json
 data/review/steam-cover-preview.html
 
 data/backups/
+# What npm run covers:upload last put into R2 (this computer's own record)
+data/r2/
 data/review/manual-edits.jsonl
 
 public/covers/

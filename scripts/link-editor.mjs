@@ -4,6 +4,7 @@
 import {
   isKnownPlatform, linkRoles, platformChoices, platformFromUrl, platformGroupLabels, platformKey, platformName,
 } from "../src/lib/platforms.ts";
+import {isValidPartialDate} from "./game-dates.mjs";
 
 const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
@@ -53,7 +54,7 @@ export function linkRowHtml(link, index, {attributes, removeAttribute, distribut
   const name = link.label || (link.platform ? platformName(link.platform) : "");
   const summary = [name || "Нове посилання", shortUrl(link.url)].filter(Boolean).join(" · ");
   return `<details class="link-row" ${attributes} data-link-editor${open ? " open" : ""}>
-    <summary><span data-link-summary>${esc(summary)}</span><span class="link-hidden" data-link-hidden${link.public ? " hidden" : ""}>приховане</span></summary>
+    <summary><span data-link-summary>${esc(summary)}</span><span class="link-badges"><span class="link-dead">не працює</span><span class="link-hidden" data-link-hidden${link.public ? " hidden" : ""}>приховане</span></span></summary>
     <div class="link-body">
       <input type="hidden" name="${p}.id" data-link-id value="${esc(link.id)}">
       <div class="field"><label>URL (http/https)<input name="${p}.url" type="url" maxlength="1500" required value="${esc(link.url)}" placeholder="https://…" data-link-url></label></div>
@@ -65,6 +66,12 @@ export function linkRowHtml(link, index, {attributes, removeAttribute, distribut
       </div>
       ${distribution ? `<label class="check"><input type="checkbox" name="${p}.distribution" value="yes" data-link-distribution${link.roles?.includes("distribution") ? " checked" : ""}> Гру можна отримати або придбати тут</label>` : ""}
       <label class="check"><input type="checkbox" name="${p}.public" value="yes" data-link-public${link.public ? " checked" : ""}> Показувати на сайті</label>
+      <label class="check"><input type="checkbox" name="${p}.inactive" value="yes" data-link-inactive${link.inactive ? " checked" : ""}> Не працює</label>
+      <div class="grid inactive-fields">
+        <div class="field"><label>З якого часу<input name="${p}.inactiveSince" maxlength="10" value="${esc(link.inactive?.since ?? new Date().toISOString().slice(0, 7))}" placeholder="2026-12"></label>
+          <small class="hint">Рік, рік-місяць або повна дата.</small></div>
+        <div class="field"><label>Що сталося (необов'язково)<input name="${p}.inactiveNote" maxlength="200" value="${esc(link.inactive?.note ?? "")}" placeholder="Акаунт видалено, сайт закрито…"></label></div>
+      </div>
       <button type="button" class="delete" ${removeAttribute}>Видалити посилання</button>
     </div>
   </details>`;
@@ -76,6 +83,12 @@ export const linkEditorStyles = `
 .link-row[open]>summary{border-bottom:1px solid #2c3647}
 .link-hidden{flex:none;font-weight:400;font-size:.75rem;color:#c9b27a;border:1px dashed #8d7a4c;border-radius:5px;padding:1px 6px}
 .link-hidden[hidden]{display:none}
+/* A link that no longer works: kept, shown apart on the site; its date and note only when marked. */
+.link-badges{display:flex;gap:6px;flex:none}
+.link-dead{display:none;font-weight:400;font-size:.75rem;color:#e3a3ad;border:1px dashed #8d4c58;border-radius:5px;padding:1px 6px}
+.link-row:has([data-link-inactive]:checked) .link-dead{display:inline}
+.link-body .inactive-fields{display:none}
+.link-row:has([data-link-inactive]:checked) .inactive-fields{display:grid}
 .link-body{padding:12px 13px}
 .link-body label{display:flex;flex-direction:column;gap:6px}
 .link-body label.check{flex-direction:row;align-items:center;gap:8px;margin:6px 0;font-weight:400}
@@ -107,10 +120,20 @@ export function readLinkRows(form, originalLinks, {distribution = false} = {}) {
       if (values.length > 1 || values.some(value => value !== "yes")) throw problem(`Некоректний прапорець посилання ${id}.`);
       return values.length === 1;
     };
+    // A link that no longer works keeps its address: since when, and optionally what happened.
+    let inactive;
+    if (flags("inactive")) {
+      const since = (form.get(`${p}.inactiveSince`) ?? "").toString().trim();
+      const note = (form.get(`${p}.inactiveNote`) ?? "").toString().trim();
+      if (!isValidPartialDate(since)) throw problem(`Посилання ${url || id}: з якого часу не працює — рік, рік-місяць або повна дата.`);
+      if (note.length > 200) throw problem(`Посилання ${url || id}: примітка — до 200 символів.`);
+      inactive = {since, ...(note ? {note} : {})};
+    }
     links.push({
       id, platform, label, url,
       roles: linkRoles(platform, distribution ? flags("distribution") : undefined),
       public: flags("public"),
+      ...(inactive ? {inactive} : {}),
     });
   }
   if (new Set(links.map(link => link.id)).size !== links.length) throw problem("Повторювані ID посилань.");

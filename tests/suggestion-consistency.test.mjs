@@ -1,0 +1,72 @@
+// The visitors' form and the moderator's editor are two windows on the same catalog: the fields a visitor may
+// suggest, their names and the values they take must be the editor's and the data check's own.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { suggestionFields, checkSuggestion } from '../worker/suggestions.js';
+import { suggestionToQueue } from '../scripts/suggestions-sync.mjs';
+import { editableFields } from '../scripts/edit-fields.mjs';
+import { DATE_TYPES } from '../scripts/game-dates.mjs';
+import { adultContentLabels, availabilityLabels, releaseLabels } from '../src/lib/labels.ts';
+
+const file = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+const games = JSON.parse(file('src/data/games.json'));
+const developers = JSON.parse(file('src/data/developers.json'));
+// What the data check accepts for each field a visitor chooses from a list.
+const allowed = {
+  releaseStatus: Object.keys(releaseLabels), 'localization.uk': Object.keys(availabilityLabels),
+  'localization.ru': Object.keys(availabilityLabels), adultContent: Object.keys(adultContentLabels),
+  ...Object.fromEntries(Object.entries(DATE_TYPES).map(([slot, kinds]) => [`dates.${slot}`, Object.keys(kinds)])),
+};
+
+test('кожне поле пропозиції — поле, яке змінює редактор, з тією самою назвою', () => {
+  for (const [key, spec] of Object.entries(suggestionFields)) {
+    assert.ok(Object.hasOwn(editableFields.game, spec.field), `${key}: «${spec.field}» немає серед полів редактора`);
+    assert.equal(spec.label, editableFields.game[spec.field], `${key}: назва поля — як у редакторі й історії змін`);
+  }
+});
+
+test('кожне значення зі списку у формі проходить перевірку даних', () => {
+  for (const [key, spec] of Object.entries(suggestionFields)) {
+    if (!spec.options) continue;
+    assert.ok(allowed[spec.field], `${key}: невідомо, які значення приймає перевірка даних`);
+    for (const option of spec.options) assert.ok(allowed[spec.field].includes(option), `${key}: «${option}» не пройде перевірку даних`);
+  }
+  // The data check takes its lists from the same places.
+  const check = file('scripts/validate-data.mjs');
+  assert.match(check, /const releaseStatus = z\.enum\(Object\.keys\(releaseLabels\)\)/);
+  assert.match(check, /const availability = z\.enum\(Object\.keys\(availabilityLabels\)\)/);
+  assert.match(check, /level: z\.enum\(Object\.keys\(adultContentLabels\)\)/);
+  assert.match(check, /Object\.entries\(DATE_TYPES\)\.map\(\(\[slot, kinds\]\) =>\s*\[slot, gameDateSlotSchema\(Object\.keys\(kinds\)\)/);
+  assert.doesNotMatch(file('scripts/game-editor.mjs'), /const releaseLabels = \{/, 'редактор не тримає власного списку статусів');
+});
+
+test('пропозиція з кожним значенням кожного поля стає правкою, яку приймає редактор', () => {
+  const game = games.find(item => item.developerIds.length && item.dates);
+  const source = 'https://store.example/game';
+  const values = key => {
+    const spec = suggestionFields[key];
+    if (spec.kind === 'text') return ['Нове значення'];
+    if (spec.kind === 'developers') return [[developers[0].id]];
+    if (spec.kind === 'date') return spec.options.map(kind => ({ date: '2024-05', kind, sourceUrl: source }));
+    if (spec.kind === 'links') return [{ added: [{ url: 'https://new-dev.itch.io/game', distribution: true }, { url: 'https://example.org/dev' }],
+      marked: game.links.filter(link => link.public).slice(0, 1).map(link => ({ id: link.id, inactive: { since: '2026-11' } })) }];
+    return spec.options;
+  };
+  for (const key of Object.keys(suggestionFields)) {
+    for (const value of values(key)) {
+      const checked = checkSuggestion({ gameId: game.id, changes: { [key]: value } });
+      assert.equal(checked.error, undefined, `${key}: ${JSON.stringify(value)} — ${checked.error}`);
+      const item = suggestionToQueue({ id: '7K2MXQ4P', createdAt: '2026-12-12T10:00:00.000Z', ...checked.suggestion }, games, developers);
+      if (!item.edit) continue; // the catalog already has this value
+      for (const change of item.edit.changes)
+        assert.ok(Object.hasOwn(editableFields.game, change.field), `${key}: правка змінює «${change.field}», якого немає в редакторі`);
+      const after = Object.fromEntries(item.edit.changes.map(change => [change.field, change.after]));
+      if (allowed[suggestionFields[key].field]) {
+        const stored = suggestionFields[key].field === 'adultContent' ? after.adultContent?.level
+          : suggestionFields[key].kind === 'date' ? after[suggestionFields[key].field]?.kind : after[suggestionFields[key].field];
+        assert.ok(allowed[suggestionFields[key].field].includes(stored), `${key}: у даних опиниться «${stored}»`);
+      }
+    }
+  }
+});

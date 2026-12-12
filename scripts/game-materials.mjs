@@ -4,6 +4,7 @@
 // Kept in src/data/game-materials.json.
 import {parse} from "parse5";
 import {z} from "zod";
+import {blockedUrlIssue} from "./link-policy.mjs";
 
 export const materialsPath = "src/data/game-materials.json";
 export const materialKinds = {video: "Відео", article: "Стаття", resource: "Ресурс"};
@@ -32,24 +33,8 @@ export function youTubeId(value) {
 }
 export const youTubeThumbnail = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 
-/** Hosts a material may not come from: file hosts, piracy and forum threads with downloads, Russian domains. */
-const blockedHosts = ["mega.nz", "mega.io", "mediafire.com", "drive.google.com", "docs.google.com", "dropbox.com", "1fichier.com",
-  "gofile.io", "pixeldrain.com", "workupload.com", "uploadhaven.com", "anonfiles.com", "krakenfiles.com", "nopy.to",
-  "lewdzone.com", "rutracker.org", "thepiratebay.org", "1337x.to", "nyaa.si"];
-// Game threads there carry downloads. An unofficial resource may be a thread without them (fan art, discussion):
-// the editor checks that.
-const forumWithDownloads = "f95zone.to";
-/** Why an address cannot be a material of the kind; null when it can. */
-export function materialUrlIssue(value, kind = "article") {
-  const url = URL.parse(String(value ?? "").trim());
-  if (!url || url.protocol !== "https:" || url.username || url.password) return "Потрібна адреса https без облікових даних.";
-  const host = url.hostname.toLowerCase();
-  if (/\.(?:ru|su|xn--p1ai)$/.test(host)) return "Російські ресурси не додаються.";
-  const blocked = [...blockedHosts, ...(kind === "resource" ? [] : [forumWithDownloads])];
-  if (/torrent|crack|leak/.test(host) || blocked.some(item => host === item || host.endsWith(`.${item}`)))
-    return "Файлообмінники, теми із завантаженнями, торенти й зламані версії не додаються.";
-  return null;
-}
+/** Why an address cannot be a material of the kind; null when it can (the catalog's link policy, scripts/link-policy.mjs). */
+export const materialUrlIssue = (value, kind = "article") => blockedUrlIssue(value, {allowForum: kind === "resource"});
 
 /** What an address most likely is: a YouTube video, an unofficial resource (wiki, community, forum thread) or an article. */
 export function guessKind(value) {

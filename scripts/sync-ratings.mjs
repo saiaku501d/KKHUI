@@ -2,6 +2,7 @@
 // Steam reviews and the averages of itch.io, DLsite and F95zone — kept in data/external/game-ratings.json for their pages. Each source of each game is
 // replaced only when it was read, so a failed or skipped one keeps what it had. Steam answers for all games in a few
 // requests; itch.io limits frequent requests, so its pages are read slowly.
+import {activeLinks} from "./link-status.mjs";
 import {readFile, rename, rm, writeFile} from "node:fs/promises";
 import {setTimeout as pause} from "node:timers/promises";
 import {fileURLToPath} from "node:url";
@@ -110,7 +111,8 @@ async function readPages(platform, label, pagesOf, read1, wait) {
   }
 }
 
-const linksOf = (game, platform) => (game.links ?? []).filter(link => link.platform === platform);
+// Pages that no longer work are not read; ratings taken from them earlier stay.
+const linksOf = (game, platform) => activeLinks(game.links).filter(link => link.platform === platform);
 
 if (wanted("dlsite")) {
   await readPages("dlsite", "DLsite",

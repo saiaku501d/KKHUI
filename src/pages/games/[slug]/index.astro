@@ -1,4 +1,5 @@
 ---
+import { activeLinks, isActiveLink } from '../../../../scripts/link-status.mjs';
 import GameTagChips from '../../../components/GameTagChips.astro';
 import DescriptionTabs from '../../../components/DescriptionTabs.astro';
 import catalogDescriptions from '../../../data/game-descriptions.json';
@@ -70,9 +71,10 @@ const gameDevelopers = (game.developerIds as string[]).map(id => ({
 }));
 // Developer pages on platforms where games are usually offered (Patreon and the like), for a game without its own
 // page there; the developer's name tells them apart from the game's links.
-const ownPlatforms = new Set(game.links.map(link => platformKey(link.platform)));
+// Only working pages count: a game's dead page there leaves room for the developer's, and a dead page of the developer is not offered.
+const ownPlatforms = new Set(activeLinks(game.links).map(link => platformKey(link.platform)));
 const developerLinks = gameDevelopers.flatMap(item => (item.developer?.links ?? [])
-  .filter(link => link.public !== false && developerPlatformsForGames.has(platformKey(link.platform)) && !ownPlatforms.has(platformKey(link.platform)))
+  .filter(link => link.public !== false && isActiveLink(link) && developerPlatformsForGames.has(platformKey(link.platform)) && !ownPlatforms.has(platformKey(link.platform)))
   .map(link => ({ ...link, id: `developer-${item.developer!.id}-${link.id}`, label: `${link.label || platformName(link.platform)} · ${item.developer!.name}` })));
 
 // The page's description for search engines: the game, who made it, what the page tells.

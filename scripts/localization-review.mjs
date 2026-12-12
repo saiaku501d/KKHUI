@@ -7,7 +7,7 @@ export const localizationLanguages = {uk: "Українська", ru: "Росі�
 function storeSources(game) {
   const sources = new Map();
   for (const link of game.links ?? []) {
-    if (!link.public) continue;
+    if (!link.public || link.inactive) continue;
     const page = URL.parse(link.url);
     if (!page || page.username || page.password) continue;
     if (validItchPageUrl(link.url) && page.pathname.split("/").filter(Boolean).length === 1) {

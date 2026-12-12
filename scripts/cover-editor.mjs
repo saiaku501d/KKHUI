@@ -1,12 +1,13 @@
 // The «Обкладинка» block of the game editor: three sources, which one is shown, and the framing of each in the
 // site's 2:3 frame. The browser part (cover-editor-ui.js) shows the previews and sets the point by a click.
+import {imageUploadField, imageUploadStyles} from "./image-upload-field.mjs";
 import {cleanCovers, coverAspect, coverCandidates, coverSourceLabels, coverSources, coversIssues, frameLimits, frameStyle} from "./covers-core.mjs";
 
 const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"})[char]);
 const problem = message => Object.assign(new Error(message), {status: 422});
 
 const hints = {
-  local: "Шлях /covers/<файл>; файл лежить у public/covers/, на сайті — з R2 (npm run covers:upload).",
+  local: "«Завантажити файл…» покладе зображення в public/covers/ і впише шлях; можна й вручну /covers/<файл>. На сайті — з R2 (npm run covers:upload).",
   steam: "Адреса Steam CDN для AppID цієї гри; заповнює синхронізація Steam.",
   itch: "Адреса img.itch.zone; гра має мати посилання на itch.io.",
 };
@@ -16,7 +17,7 @@ const useLabels = {"": "Авто: локальна → Steam → itch.io", ...co
 /** Origins the editor page loads cover previews from (for its Content-Security-Policy). */
 export const coverPreviewOrigins = ["https://shared.akamai.steamstatic.com", "https://img.itch.zone", "https://img.itch.io"];
 
-export const coverEditorStyles = `
+export const coverEditorStyles = `${imageUploadStyles}
 .cover-sources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .cover-source{border:1px solid #384455;background:#151b27;border-radius:10px;padding:13px;min-width:0}
 .cover-source[data-shown]{border-color:#7b93dc;box-shadow:0 0 0 1px #7b93dc}
@@ -42,7 +43,7 @@ export const coverEditorStyles = `
 `;
 
 /** The block's HTML for a game's covers (none for a new game). */
-export function coverEditorFields(covers = undefined) {
+export function coverEditorFields(covers = undefined, {slug = ""} = {}) {
   const shown = coverCandidates(covers)[0]?.source;
   const sources = coverSources.map(source => {
     const url = covers?.[source] ?? "";
@@ -51,6 +52,7 @@ export function coverEditorFields(covers = undefined) {
     return `<div class="cover-source" data-cover-source="${source}"${shown === source ? " data-shown" : ""}>
       <h4><label for="${id}">${esc(coverSourceLabels[source])}</label><span data-cover-state>${shown === source ? "показується" : url ? "запасна" : ""}</span></h4>
       <input id="${id}" name="cover.${source}" value="${esc(url)}" placeholder="${esc(placeholders[source])}" autocomplete="off" data-cover-url>
+      ${source === "local" ? imageUploadField({kind: "cover", target: id, name: slug, nameFrom: "#originalTitle"}) : ""}
       <small>${esc(hints[source])}</small>
       <div class="cover-panes">
         <div class="cover-full" data-cover-full tabindex="0" role="slider" aria-label="Точка в кадрі: клік по зображенню або стрілки"

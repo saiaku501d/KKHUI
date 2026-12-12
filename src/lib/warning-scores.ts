@@ -36,7 +36,7 @@ type Game = {
   dates?: { releaseMilestone?: { date: string; kind: string } | null } | null;
   localization?: Partial<Record<Language, string>>;
   steam?: { appId: string | number | null };
-  links?: { id: string; label: string; roles: string[]; public: boolean; url: string }[];
+  links?: { id: string; label: string; roles: string[]; public: boolean; url: string; inactive?: { since: string; note?: string } }[];
   regionalAvailability?: { linkId: string; regions: { ru: Record<RegionField, string> } }[];
 };
 type Evidence = {
@@ -214,7 +214,8 @@ function automaticClaims(
     });
   }
   for (const region of game.regionalAvailability ?? []) {
-    const link = game.links?.find(item => item.id === region.linkId && item.public && item.roles.includes('distribution'));
+    // A store page that no longer works says nothing about the game's availability now.
+    const link = game.links?.find(item => item.id === region.linkId && item.public && !item.inactive && item.roles.includes('distribution'));
     if (!link) continue;
     for (const key of ['access', 'purchase'] as const) {
       const status = region.regions.ru[key];

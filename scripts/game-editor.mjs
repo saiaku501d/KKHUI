@@ -1,4 +1,4 @@
-import { adultContentDescriptions, adultContentLabels } from "../src/lib/labels.ts";
+import { adultContentDescriptions, adultContentLabels, availabilityLabels as allAvailabilityLabels, releaseLabels } from "../src/lib/labels.ts";
 import { renderGameDateFields, readGameDatesFromForm, resolveReleaseYear } from "./game-dates.mjs";
 import { readFile } from "node:fs/promises";
 import { submitCatalogEdit } from "./catalog-edits.mjs";
@@ -20,21 +20,9 @@ const steamSnapshotPath = join(root, "data", "external", "steam.json");
 const itchSnapshotPath = join(root, "data", "external", "itch-descriptions.json");
 const descriptionLimit = 8000;
 
-const releaseLabels = {
-  released: "Вийшла",
-  in_development: "У розробці",
-  announced: "Анонсована",
-  early_access: "Ранній доступ",
-  cancelled: "Скасована",
-  unknown: "Невідомо",
-  not_collected: "Не перевірено",
-};
+// Statuses and their names are the site's own (src/lib/labels.ts), as in the data check and the visitors' form.
 // «Невідомо» на сайті нічим не відрізняється від «Не перевірено», тож редактор пропонує три стани.
-const availabilityLabels = {
-  available: "Є",
-  unavailable: "Немає",
-  not_collected: "Не перевірено",
-};
+const availabilityLabels = Object.fromEntries(["available", "unavailable", "not_collected"].map(key => [key, allAvailabilityLabels[key]]));
 const availabilityValue = value => Object.hasOwn(availabilityLabels, value) ? value : "not_collected";
 // Відверта чи еротична гра; «Не підтверджено» — джерела не кажуть цього однозначно.
 // Переклад назви — не українська назва: лише підказка читачеві, показується, коли української назви немає.
@@ -271,7 +259,7 @@ const frame = (content) => `<!doctype html><html lang="uk"><head>
 <title>Картки ігор · Редакторська панель</title><style>${styles}</style>
 </head><body><header><h1>Редактор карток ігор</h1><nav>
 <a href="/">Черга перевірки</a><a href="/game-editor">Список ігор</a><a href="/game-editor/new">+ Нова гра</a>
-</nav></header><main>${content}</main><script src="/game-editor/ui.js" defer></script><script src="/admin/cover-editor.js" defer></script><script src="/admin/link-editor.js" defer></script><script type="module" src="/admin/source-descriptions.js"></script><script src="/admin/form-drafts.js" defer></script></body></html>`;
+</nav></header><main>${content}</main><script src="/game-editor/ui.js" defer></script><script src="/admin/cover-editor.js" defer></script><script src="/admin/image-upload.js" defer></script><script src="/admin/link-editor.js" defer></script><script type="module" src="/admin/source-descriptions.js"></script><script src="/admin/form-drafts.js" defer></script></body></html>`;
 
 export async function renderGameEditor(id, csrfToken, notice = "") {
   const { games, version } = await loadGames();
@@ -321,7 +309,7 @@ export async function renderGameEditor(id, csrfToken, notice = "") {
       </p>
       <div class="field"><label for="genres">Жанри (по одному в рядку)</label><textarea id="genres" name="genres" rows="4">${esc(game.genres.join("\n"))}</textarea></div>
     </section>
-    ${coverEditorFields(game.covers)}
+    ${coverEditorFields(game.covers, { slug: game.slug })}
     <section class="card" id="catalog-description"><h3>Опис каталогу</h3>
       <input type="hidden" name="descriptionVersion" value="${hash(description)}">
       <div class="field"><label for="description">Власний текст каталогу</label>

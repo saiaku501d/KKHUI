@@ -6,6 +6,7 @@ import { manualRatingOwnFigure } from '../../scripts/game-ratings-core.mjs';
 import { adultContentLabels, adultUnconfirmedLabel, availabilityLabels, regionalStatusLabels, releaseLabels, warStatusLabels } from './labels.ts';
 import { dateKindLabels } from './game-dates.ts';
 import { platformName } from './platforms.ts';
+import { inactiveSinceText } from '../../scripts/link-status.mjs';
 
 type Change = { field: string; before?: unknown; after?: unknown };
 export type HistoryEntry = {
@@ -24,7 +25,7 @@ export type HistoryEntry = {
   changes: Change[];
 };
 
-type Link = { id: string; label?: string; platform?: string; url?: string; public?: boolean };
+type Link = { id: string; label?: string; platform?: string; url?: string; public?: boolean; inactive?: { since: string; note?: string } };
 /** Names the values refer to: developers by ID and the record's links by ID. */
 export type HistoryContext = { developers: Map<string, string>; links: Link[] };
 
@@ -57,7 +58,8 @@ export function formatHistoryValue(field: string, value: unknown, context: Histo
   if ((field === 'genres') && Array.isArray(value)) return value.join(', ');
   if (field === 'aliases' && Array.isArray(value)) return value.map(alias => alias?.name ?? '').filter(Boolean).join(', ');
   if (field === 'links' && Array.isArray(value)) {
-    return value.map((link: Link) => `${linkName(link, link.id)}: ${link.url ?? ''}${link.public === false ? ' (приховане)' : ''}`).join('\n');
+    return value.map((link: Link) => `${linkName(link, link.id)}: ${link.url ?? ''}${link.public === false ? ' (приховане)' : ''}`
+      + (link.inactive ? ` (не працює ${[inactiveSinceText(link.inactive.since), link.inactive.note].filter(Boolean).join(', ')})` : '')).join('\n');
   }
   if (field.startsWith('dates.') && isObject(value)) {
     return [value.date, dateKindLabels[value.kind] ?? value.kind, value.sourceUrl].filter(Boolean).join(' · ');

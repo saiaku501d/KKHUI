@@ -7,6 +7,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { generateIdentifiers } from "./id-utils.mjs";
 import { isAllowedDeveloperAvatar } from "./avatar-url.mjs";
+import { imageUploadField, imageUploadStyles } from "./image-upload-field.mjs";
 import { linkEditorStyles, linkRowHtml, platformsAttribute, readLinkRows } from "./link-editor.mjs";
 import { descriptionsSectionHtml, readSourceDescriptions } from "./source-descriptions.mjs";
 
@@ -79,11 +80,12 @@ function aliasesSection(aliases) {
 }
 
 // DEVELOPER_AVATAR_INTEGRATION_V1
-function avatarField(value = null) {
+function avatarField(value = null, slug = "") {
   const safe = value && isAllowedDeveloperAvatar(value) ? value : "";
   return `<div class="field"><label for="dev-avatar">Аватар розробника (необов'язково)</label>
     <input id="dev-avatar" name="avatar" type="text" inputmode="url" maxlength="1800" value="${esc(value ?? "")}" placeholder="/avatars/nazva-rozrobnyka.png">
-    <small class="hint">Файл поклади в <code>public/avatars/</code> і вкажи шлях <code>/avatars/…</code> (на сайті він піде з R2 після <code>npm run covers:upload</code>). Ще приймається прямий URL i.postimg.cc, але такі аватари краще забрати командою <code>npm run avatars:download</code>. Формат JPG, PNG, WebP чи GIF; зображення обрізається до квадрата. Новий аватар — під новою назвою файлу, щоб кеш не показував старий.</small>
+    ${imageUploadField({kind: "avatar", target: "dev-avatar", name: slug})}
+    <small class="hint">Найпростіше — «Завантажити файл…»: панель перевірить зображення, назве його за розробником і відбитком вмісту (новий аватар — нова адреса, кеш не покаже старого), покладе в <code>public/avatars/</code> і впише шлях. Можна й вручну: файл у <code>public/avatars/</code>, шлях <code>/avatars/…</code>. На сайті аватар піде з R2 після <code>npm run covers:upload</code>. Формат JPG, PNG, WebP чи GIF до 5 МБ; зображення обрізається до квадрата.</small>
     <img class="dev-avatar-preview" data-avatar-preview src="${esc(safe)}" alt="Превʼю аватара" width="104" height="104"${safe ? "" : " hidden"}>
   </div>`;
 }
@@ -167,6 +169,7 @@ button.delete{background:#6c3543;padding:8px 12px;font-size:.83rem}
 .check input{width:auto;margin:0;accent-color:#819bea}
 .add-row{background:#314762;margin:8px 0 3px}
 .note{padding:10px 12px;border-left:3px solid #6279bd;background:#232d40;color:#c2d0e7;font-size:.84rem;line-height:1.55}
+${imageUploadStyles}
 .dev-avatar-preview{width:104px;height:104px;object-fit:cover;display:block;border-radius:12px;border:1px solid #49546b;background:#263344;margin:8px 0}
 textarea{min-height:85px;resize:vertical}details{border:1px solid #394457;border-radius:9px;padding:13px}summary{cursor:pointer;font-weight:700}
 .check-label{display:flex;align-items:center;gap:8px;margin:4px 0 14px;font-weight:400}.check-label input{width:auto;margin:0}
@@ -179,7 +182,7 @@ function frame(content) {
   <header><h1>Редактор розробників</h1><nav><a href="/">Черга перевірки</a>
   <a href="/game-editor">Ігри</a><a href="/developer-editor">Розробники</a>
   <a href="/developer-editor/new">+ Новий розробник</a></nav></header>
-  <main>${content}</main><script src="/developer-editor/ui.js" defer></script><script src="/admin/link-editor.js" defer></script><script type="module" src="/admin/source-descriptions.js"></script><script src="/admin/form-drafts.js" defer></script></body></html>`;
+  <main>${content}</main><script src="/developer-editor/ui.js" defer></script><script src="/admin/image-upload.js" defer></script><script src="/admin/link-editor.js" defer></script><script type="module" src="/admin/source-descriptions.js"></script><script src="/admin/form-drafts.js" defer></script></body></html>`;
 }
 
 function linksSection(links) {
@@ -226,7 +229,7 @@ export async function renderDeveloperEditor(id, csrfToken, notice = "") {
       <section class="card"><h3>Основні відомості</h3><div class="grid">
         <div class="field"><label for="name">Назва розробника</label><input id="name" name="name" required maxlength="300" value="${esc(dev.name)}"></div>
         <div class="field"><label for="country">Країна / позначка невизначеності</label><input id="country" name="country" required maxlength="150" value="${esc(dev.country)}"><small class="hint">Якщо країну не встановлено, вкажи «Не встановлено», а не здогад.</small></div>
-      </div>${avatarField(dev.avatar ?? null)}${typeField(dev.type ?? "unknown")}</section>${warField(dev.war)}${profileFields(dev.profile)}${aliasesSection(dev.aliases ?? [])}${linksSection(dev.links)}${descriptionsSectionHtml(dev, "developer")}
+      </div>${avatarField(dev.avatar ?? null, dev.slug)}${typeField(dev.type ?? "unknown")}</section>${warField(dev.war)}${profileFields(dev.profile)}${aliasesSection(dev.aliases ?? [])}${linksSection(dev.links)}${descriptionsSectionHtml(dev, "developer")}
       <section class="card"><h3>Збереження</h3><p class="hint">Перед записом — перевірка всього каталогу, резервна копія та журнал.</p>
       <button type="submit">Подати правку на перевірку</button></section></form>`);
 }

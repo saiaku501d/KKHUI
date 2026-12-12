@@ -1,5 +1,5 @@
 import { isAllowedDeveloperAvatar } from "./avatar-url.mjs";
-import { isValidPartialDate } from "./game-dates.mjs";
+import { DATE_TYPES, isValidPartialDate } from "./game-dates.mjs";
 import {
     duplicatesSyncedLanguage, standardsIssues, syncedLanguageSourceMessage,
     warningClaimItemSchema, warningClaimSchemaFor, warningStandardSchema,
@@ -18,6 +18,7 @@ import {
     linkRoleLabels,
     regionalStatusLabels,
     accessModelLabels,
+    adultContentLabels,
 } from "../src/lib/labels.ts";
 
 import {
@@ -59,6 +60,11 @@ const linkSchema = z.strictObject({
     label: text,
     url: z.httpUrl(),
     public: z.boolean(),
+    // The link no longer works: since when (a year, a month or a day) and, optionally, what happened.
+    inactive: z.strictObject({
+        since: z.string().refine(isValidPartialDate, "Некоректна дата (YYYY, YYYY-MM або YYYY-MM-DD)"),
+        note: z.string().trim().min(1).max(200).optional(),
+    }).optional(),
 });
 
 // Опис, узятий з ресурсу самої гри чи розробника; джерело — одне з посилань запису.
@@ -137,11 +143,9 @@ const gameDateSlotSchema = (types) => z.strictObject({
   kind: z.enum(types),
   sourceUrl: gameDateUrlSchema.optional(),
 });
-const gameDatesSchema = z.strictObject({
-  firstKnown: gameDateSlotSchema(["first_public_mention", "announcement", "development_started", "first_playable"]).optional(),
-  lastActivity: gameDateSlotSchema(["game_update", "devlog", "developer_statement"]).optional(),
-  releaseMilestone: gameDateSlotSchema(["full_release", "version_1_0"]).optional(),
-});
+// What may have happened on each date: the same list as in the editor and the visitors' form (DATE_TYPES).
+const gameDatesSchema = z.strictObject(Object.fromEntries(Object.entries(DATE_TYPES).map(([slot, kinds]) =>
+  [slot, gameDateSlotSchema(Object.keys(kinds)).optional()])));
 
 const gameSchema = z.strictObject({
   dates: gameDatesSchema.optional(),
@@ -168,7 +172,7 @@ const gameSchema = z.strictObject({
     covers: coversShapeSchema.optional(),
     // Відверта чи еротична гра; unconfirmed — джерела не кажуть цього однозначно.
     adultContent: z.strictObject({
-        level: z.enum(["explicit", "erotic"]),
+        level: z.enum(Object.keys(adultContentLabels)),
         unconfirmed: z.literal(true).optional(),
     }),
 
