@@ -1,13 +1,20 @@
 // Visitors' suggestions of edits: which fields of a game can be suggested and how a suggestion is checked.
 // The same rules run in the Worker (on submit), on the site (the form) and in the local panel (when a suggestion
-// becomes an edit in the review queue); the only import is the catalog's own date rules, plain JS too. Nothing a
-// visitor sends changes the catalog by itself: every suggestion is an edit the moderator accepts or rejects.
-import {DATE_HEADINGS, DATE_TYPES, isValidPartialDate} from "../scripts/game-dates.mjs";
+// becomes an edit in the review queue). The fields, their names and the values they take are the catalog's own —
+// those of the editor, the edit history and the data check (a test keeps them in step). Nothing a visitor sends
+// changes the catalog by itself: every suggestion is an edit the moderator accepts or rejects.
+import {DATE_TYPES, isValidPartialDate} from "../scripts/game-dates.mjs";
+import {editableFields} from "../scripts/edit-fields.mjs";
+import {adultContentLabels, availabilityLabels, releaseLabels} from "../src/lib/labels.ts";
 
-/** Release statuses a visitor may suggest («Не перевірено» says nothing new). */
-export const suggestedReleaseStatuses = ["released", "in_development", "announced", "early_access", "cancelled", "unknown"];
+/** Release statuses a visitor may suggest: all but «Не перевірено», which says nothing new. */
+export const suggestedReleaseStatuses = Object.keys(releaseLabels).filter(status => status !== "not_collected");
+/** A language either is in the game or is not: «Невідомо» and «Не перевірено» are the catalog's to say. */
+const localizationValues = Object.keys(availabilityLabels).filter(value => ["available", "unavailable"].includes(value));
 
-const dateField = slot => ({label: DATE_HEADINGS[slot], kind: "date", optional: true, options: Object.keys(DATE_TYPES[slot]), field: `dates.${slot}`});
+/** A suggested field: its name is the one the editor and the history give the catalog's field. */
+const field = (path, spec) => ({label: editableFields.game[path], field: path, ...spec});
+const dateField = slot => field(`dates.${slot}`, {kind: "date", optional: true, options: Object.keys(DATE_TYPES[slot])});
 
 /**
  * Fields of a game a visitor may suggest, in the order of the form. `kind` text: a line of text (`optional` — may be
@@ -17,21 +24,20 @@ const dateField = slot => ({label: DATE_HEADINGS[slot], kind: "date", optional: 
  */
 /** @type {Record<string, {label: string, kind: "text" | "choice" | "developers" | "date", max?: number, optional?: boolean, options?: string[], field: string}>} */
 export const suggestionFields = {
-  title: {label: "Українська назва", kind: "text", max: 300, optional: true, field: "title"},
-  originalTitle: {label: "Оригінальна назва", kind: "text", max: 300, field: "originalTitle"},
-  titleTranslation: {label: "Переклад назви", kind: "text", max: 300, optional: true, field: "titleTranslation"},
-  developerIds: {label: "Розробники", kind: "developers", max: 10, field: "developerIds"},
-  engine: {label: "Рушій", kind: "text", max: 80, optional: true, field: "engine"},
-  releaseStatus: {label: "Статус релізу", kind: "choice", options: suggestedReleaseStatuses, field: "releaseStatus"},
-  ukLocalization: {label: "Українська локалізація", kind: "choice", options: ["available", "unavailable"], field: "localization.uk"},
-  ruLocalization: {label: "Російська локалізація", kind: "choice", options: ["available", "unavailable"], field: "localization.ru"},
-  adultLevel: {label: "Вміст", kind: "choice", options: ["explicit", "erotic"], field: "adultContent"},
+  title: field("title", {kind: "text", max: 300, optional: true}),
+  originalTitle: field("originalTitle", {kind: "text", max: 300}),
+  titleTranslation: field("titleTranslation", {kind: "text", max: 300, optional: true}),
+  developerIds: field("developerIds", {kind: "developers", max: 10}),
+  engine: field("engine", {kind: "text", max: 80, optional: true}),
+  releaseStatus: field("releaseStatus", {kind: "choice", options: suggestedReleaseStatuses}),
+  ukLocalization: field("localization.uk", {kind: "choice", options: localizationValues}),
+  ruLocalization: field("localization.ru", {kind: "choice", options: localizationValues}),
+  adultLevel: field("adultContent", {kind: "choice", options: Object.keys(adultContentLabels)}),
   firstKnown: dateField("firstKnown"),
   lastActivity: dateField("lastActivity"),
   releaseMilestone: dateField("releaseMilestone"),
 };
 
-// The comment holds the visitor's sources too (links take room); a page-wide sourceUrl is still read from older forms.
 export const suggestionLimits = {comment: 2000, author: 60, sourceUrl: 500};
 
 const clean = value => typeof value === "string" ? value.normalize("NFC").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "").trim() : "";

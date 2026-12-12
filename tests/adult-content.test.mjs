@@ -56,7 +56,7 @@ test('редактор і історія змін', () => {
   assert.equal(editor.match(/\$\{adultContentFields\(/g).length, 2, 'у формі гри й у формі нової гри');
   assert.match(editor, /name="adultUnconfirmed" value="1"/);
   // The editor shows the same criteria as the site, from one place.
-  assert.match(editor, /import \{ adultContentDescriptions, adultContentLabels \} from "\.\.\/src\/lib\/labels\.ts";/);
+  assert.match(editor, /import \{ adultContentDescriptions, adultContentLabels, [^}]*\} from "\.\.\/src\/lib\/labels\.ts";/);
   const context = { developers: new Map(), links: [] };
   assert.equal(formatHistoryValue('adultContent', { level: 'erotic', unconfirmed: true }, context), 'Еротична (не підтверджено)');
   assert.equal(formatHistoryValue('adultContent', { level: 'explicit' }, context), 'Відверта');

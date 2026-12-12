@@ -57,10 +57,10 @@ test('розробники, дати й російська локалізаці�
   });
   const unknown = suggestionToQueue({ ...suggestion('developerIds', ['dev-a', 'dev-gone']) }, [full], developers);
   assert.equal(unknown.edit, undefined);
-  assert.match(unknown.message.message, /Розробники: Студія А, dev-gone \(немає в каталозі\)/);
+  assert.match(unknown.message.message, /Основні розробники: Студія А, dev-gone \(немає в каталозі\)/);
   assert.match(unknown.message.message, /Розробника немає в каталозі/);
   const dated = suggestionToQueue({ ...suggestion('lastActivity', { date: '2025-01', kind: 'devlog', sourceUrl: 'https://dev.example/log' }), gameId: 'game-gone' }, [full], developers);
-  assert.match(dated.message.message, /Остання підтверджена активність: 2025-01, Devlog про розробку — https:\/\/dev\.example\/log/);
+  assert.match(dated.message.message, /Остання активність: 2025-01, Devlog про розробку — https:\/\/dev\.example\/log/);
 });
 
 test('пропозиція без змін чи до невідомої гри — повідомлення в черзі, а не правка', () => {

@@ -57,7 +57,7 @@ test('перевірка пропозиції: розробники за ID, д�
   assert.match(error({ developerIds: Array.from({ length: 11 }, (_, i) => `dev-${i}`) }), /до 10/);
   assert.match(error({ developerIds: ['../x'] }), /Неправильне значення/);
   assert.match(error({ developerIds: 'dev-a' }), /Неправильне значення/);
-  assert.match(error({ firstKnown: { ...date, date: '2024-02-30' } }), /Перші відомості про гру: дата/);
+  assert.match(error({ firstKnown: { ...date, date: '2024-02-30' } }), /Перші відомості: дата/);
   assert.match(error({ firstKnown: { ...date, kind: 'full_release' } }), /обери, що саме відбулося/, 'вид події — лише свого рядка');
   assert.match(error({ lastActivity: { date: '2025', kind: 'devlog' } }), /потрібне джерело/);
   assert.match(error({ lastActivity: { date: '2025', kind: 'devlog', sourceUrl: 'http://dev.example' } }), /https/, 'джерела дат — лише https, як у каталозі');

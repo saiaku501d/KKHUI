@@ -1,4 +1,4 @@
-import { adultContentDescriptions, adultContentLabels } from "../src/lib/labels.ts";
+import { adultContentDescriptions, adultContentLabels, availabilityLabels as allAvailabilityLabels, releaseLabels } from "../src/lib/labels.ts";
 import { renderGameDateFields, readGameDatesFromForm, resolveReleaseYear } from "./game-dates.mjs";
 import { readFile } from "node:fs/promises";
 import { submitCatalogEdit } from "./catalog-edits.mjs";
@@ -20,21 +20,9 @@ const steamSnapshotPath = join(root, "data", "external", "steam.json");
 const itchSnapshotPath = join(root, "data", "external", "itch-descriptions.json");
 const descriptionLimit = 8000;
 
-const releaseLabels = {
-  released: "Вийшла",
-  in_development: "У розробці",
-  announced: "Анонсована",
-  early_access: "Ранній доступ",
-  cancelled: "Скасована",
-  unknown: "Невідомо",
-  not_collected: "Не перевірено",
-};
+// Statuses and their names are the site's own (src/lib/labels.ts), as in the data check and the visitors' form.
 // «Невідомо» на сайті нічим не відрізняється від «Не перевірено», тож редактор пропонує три стани.
-const availabilityLabels = {
-  available: "Є",
-  unavailable: "Немає",
-  not_collected: "Не перевірено",
-};
+const availabilityLabels = Object.fromEntries(["available", "unavailable", "not_collected"].map(key => [key, allAvailabilityLabels[key]]));
 const availabilityValue = value => Object.hasOwn(availabilityLabels, value) ? value : "not_collected";
 // Відверта чи еротична гра; «Не підтверджено» — джерела не кажуть цього однозначно.
 // Переклад назви — не українська назва: лише підказка читачеві, показується, коли української назви немає.
