@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 const file = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
 test('пошуковики: адреса сайту з SITE_URL, канонічні адреси й Open Graph без зображень', () => {
-  assert.match(file('astro.config.mjs'), /\.process\.env\.SITE_URL \|\| undefined/);
+  assert.match(file('astro.config.mjs'), /site: siteUrl\(/);
   const layout = file('src/layouts/BaseLayout.astro');
   assert.match(layout, /const canonical = Astro\.site \? new URL\(Astro\.url\.pathname, Astro\.site\)\.href : null;/);
   assert.match(layout, /<link rel="canonical" href=\{canonical\} \/>/);
@@ -62,4 +62,17 @@ test('назви: коротка «Хтива ігротека» й описов
     'news/index.astro', 'news/[slug].astro', 'about.astro', 'warnings.astro', 'rights-holders.astro', '404.astro'])
     assert.doesNotMatch(file(`src/pages/${page}`), /title="[^"]*(Каталог|ігротека)|Каталог українських ігор|NSFW/, page);
   assert.doesNotMatch(file('src/pages/index.astro'), /<BaseLayout\s+title=/);
+});
+
+test('адреса сайту для збірки: неправильна SITE_URL зупиняє main, а в гілці лише попереджає', async () => {
+  const { siteUrl } = await import('../scripts/site-url.mjs');
+  const warnings = [];
+  const warn = message => warnings.push(message);
+  assert.equal(siteUrl({}), undefined);
+  assert.equal(siteUrl({ SITE_URL: '  ' }), undefined);
+  assert.equal(siteUrl({ SITE_URL: ' https://khtyva-ihroteka.example.workers.dev/ ' }), 'https://khtyva-ihroteka.example.workers.dev');
+  assert.throws(() => siteUrl({ SITE_URL: 'khtyva-ihroteka.example.workers.dev' }), /SITE_URL має бути повною адресою/);
+  assert.throws(() => siteUrl({ SITE_URL: 'https//x', WORKERS_CI_BRANCH: 'main' }), /"https\/\/x"/);
+  assert.equal(siteUrl({ SITE_URL: 'khtyva-ihroteka.example.workers.dev', WORKERS_CI_BRANCH: 'claude/x' }, { warn }), undefined);
+  assert.match(warnings[0], /Тестова збірка гілки claude\/x — без канонічних адрес/);
 });
