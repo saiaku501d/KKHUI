@@ -12,7 +12,9 @@ import {makeCatalogEdit, queueImportedEdits} from "./catalog-edits.mjs";
 import {createHash} from "node:crypto";
 import {DATE_TYPES} from "./game-dates.mjs";
 import {steamAppIdFromLinks} from "./steam-cover-lib.mjs";
-import {inactiveSinceText} from "./link-status.mjs";
+import {inactiveSinceText, isActiveLink} from "./link-status.mjs";
+import {sourceChoices} from "./source-descriptions.mjs";
+import {detectLanguage} from "./language-detect.js";
 import {linkRoles, platformFromUrl, platformName} from "../src/lib/platforms.ts";
 import {suggestionFields} from "../worker/suggestions.js";
 
@@ -60,12 +62,34 @@ function withLinks(links, {added = [], marked = []}, suggestionId) {
   return next;
 }
 
-/** The game with the suggested values in place. */
-function withSuggestion(game, changes, {games = [], suggestionId = ""} = {}) {
+/**
+ * The game's descriptions from sources with a visitor's texts in place. Only a public, working link of the game or
+ * its developers may be the source, never the game's own Steam page (synced); an itch.io page only gets a corrected
+ * text, a new one comes from its sync. The language is detected; a Russian text is not taken.
+ */
+function withDescriptions(game, entries, developers, observedOn) {
+  const choices = sourceChoices(game, "game", developers);
+  const next = [...(game.sourceDescriptions ?? [])];
+  for (const {linkId, text} of entries) {
+    const link = choices.find(choice => choice.link.id === linkId)?.link;
+    if (!link?.public || !isActiveLink(link)) continue;
+    const index = next.findIndex(entry => entry.linkId === linkId);
+    if (index < 0 && link.platform === "itch") continue;
+    const language = detectLanguage(text) || next[index]?.language || "other";
+    if (language === "ru") continue;
+    const entry = {linkId, language, text, observedOn: next[index]?.observedOn ?? observedOn};
+    if (index < 0) next.push(entry); else next[index] = entry;
+  }
+  const order = choices.map(choice => choice.link.id);
+  return next.sort((a, b) => order.indexOf(a.linkId) - order.indexOf(b.linkId));
+}
+
+/** The game with the suggested values in place (the fields of the game itself; its catalog description is apart). */
+function withSuggestion(game, changes, {games = [], developers = [], suggestionId = "", observedOn} = {}) {
   const next = structuredClone(game);
   for (const [key, value] of Object.entries(changes)) {
     const spec = suggestionFields[key];
-    if (!spec) continue;
+    if (!spec || spec.edit) continue;
     const [section, part] = spec.field.split(".");
     if (section === "localization") next.localization = {...next.localization, [part]: value};
     else if (section === "dates") {
@@ -74,6 +98,10 @@ function withSuggestion(game, changes, {games = [], suggestionId = ""} = {}) {
       if (Object.keys(dates).length) next.dates = dates; else delete next.dates;
       // A full release sets the year of the game, as in the editor.
       if (part === "releaseMilestone" && value?.kind === "full_release") next.year = Number(value.date.slice(0, 4));
+    }
+    else if (spec.field === "sourceDescriptions") {
+      next.sourceDescriptions = withDescriptions(next, value, developers, observedOn);
+      if (!next.sourceDescriptions.length) delete next.sourceDescriptions;
     }
     else if (spec.field === "links") {
       next.links = withLinks(next.links ?? [], value, suggestionId);
@@ -94,6 +122,8 @@ function withSuggestion(game, changes, {games = [], suggestionId = ""} = {}) {
 /** A suggested value in words, for the moderator's message. */
 function describe(key, value, developers) {
   if (Array.isArray(value)) return value.map(id => developers?.find(item => item.id === id)?.name ?? `${id} (немає в каталозі)`).join(", ");
+  if (key === "sourceDescriptions" && Array.isArray(value)) return value.map(entry => `${entry.linkId}: ${entry.text.slice(0, 200)}${entry.text.length > 200 ? "…" : ""}`).join("; ");
+  if (key === "catalogDescription") return `${value.slice(0, 200)}${value.length > 200 ? "…" : ""}`;
   if (key === "links" && value && typeof value === "object") return [
     ...(value.added ?? []).map(link => `+ ${link.url}${link.distribution ? " (тут можна отримати гру)" : ""}`),
     ...(value.marked ?? []).map(mark => `${mark.id}: ${mark.inactive ? `не працює ${inactiveSinceText(mark.inactive.since)}${mark.inactive.note ? `, ${mark.inactive.note}` : ""}` : "знову працює"}`),
@@ -103,23 +133,35 @@ function describe(key, value, developers) {
 }
 
 /**
- * A suggestion as one edit of the review queue with every changed field ({edit}), or as a message when it names no
- * known game or developer, or changes nothing ({message}).
+ * A suggestion as the edits of the review queue ({edits, edit} — `edit` is the first): one of the game with every
+ * changed field and, apart, one of its catalog description, both with the suggestion's number; or a message when it
+ * names no known game or developer, or changes nothing ({message}).
  */
-export function suggestionToQueue(suggestion, games, developers) {
+export function suggestionToQueue(suggestion, games, developers, descriptions = {}) {
   const game = games.find(item => item.id === suggestion.gameId);
   const title = game ? game.title || game.originalTitle || game.id : suggestion.gameId;
   const changes = suggestedChanges(suggestion);
   // Developers come from the form's list; one the catalog no longer has makes the suggestion a message.
   const unknown = developers ? (changes.developerIds ?? []).filter(id => !developers.some(item => item.id === id)) : [];
-  const edit = game && !unknown.length ? makeCatalogEdit({
-    id: `community:${suggestion.id}`, origin: "community", kind: "game", recordId: game.id, before: game,
-    after: withSuggestion(game, changes, {games, suggestionId: suggestion.id}), title, sourceUrl: suggestion.sourceUrl, observedAt: suggestion.createdAt,
-  }) : null;
-  if (edit) {
-    return {edit: {...edit, ...(suggestion.author ? {author: suggestion.author} : {}), ref: suggestion.id,
-      ...(suggestion.comment ? {comment: suggestion.comment} : {})}};
+  const edits = [];
+  if (game && !unknown.length) {
+    const observedOn = String(suggestion.createdAt ?? "").slice(0, 10) || new Date().toISOString().slice(0, 10);
+    edits.push(makeCatalogEdit({
+      id: `community:${suggestion.id}`, origin: "community", kind: "game", recordId: game.id, before: game,
+      after: withSuggestion(game, changes, {games, developers: developers ?? [], suggestionId: suggestion.id, observedOn}),
+      title, sourceUrl: suggestion.sourceUrl, observedAt: suggestion.createdAt,
+    }));
+    if (typeof changes.catalogDescription === "string") {
+      const current = Object.hasOwn(descriptions, game.id) ? descriptions[game.id] : game.description?.trim() ?? "";
+      edits.push(makeCatalogEdit({
+        id: `community:${suggestion.id}:description`, origin: "community", kind: "description", recordId: game.id,
+        before: {text: current}, after: {text: changes.catalogDescription}, title, observedAt: suggestion.createdAt,
+      }));
+    }
   }
+  const made = edits.filter(Boolean).map(edit => ({...edit, ...(suggestion.author ? {author: suggestion.author} : {}), ref: suggestion.id,
+    ...(suggestion.comment ? {comment: suggestion.comment} : {})}));
+  if (made.length) return {edits: made, edit: made[0]};
   const listed = Object.entries(changes).map(([key, value]) => `${suggestionFields[key]?.label ?? key}: ${describe(key, value, developers)}`);
   const why = !game ? "Гру не знайдено в каталозі." : unknown.length ? "Розробника немає в каталозі." : "У каталозі вже так — змін немає.";
   return {message: {
@@ -146,7 +188,7 @@ async function addToInbox(messages, path) {
  * Takes the new suggestions into the queue and marks them taken in the Worker. Edits are queued before marking:
  * a failure in between at worst takes a suggestion twice (the queue keeps one per number), never loses it.
  */
-export async function syncSuggestions({settings, fetcher = fetch, games, developers, queue = queueImportedEdits, inbox = at(inboxPath)}) {
+export async function syncSuggestions({settings, fetcher = fetch, games, developers, descriptions, queue = queueImportedEdits, inbox = at(inboxPath)}) {
   const headers = {authorization: `Bearer ${settings.token}`};
   const response = await fetcher(`${settings.base}/api/suggestions`, {headers, signal: AbortSignal.timeout(15000)});
   if (!response.ok) throw new Error(`Пропозиції відвідувачів: сайт відповів HTTP ${response.status}${response.status === 401 ? " (перевір SUGGESTIONS_TOKEN)" : ""}.`);
@@ -154,11 +196,12 @@ export async function syncSuggestions({settings, fetcher = fetch, games, develop
   if (!suggestions.length) return {taken: 0, edits: 0, messages: 0};
   const catalog = games ?? JSON.parse(await readFile(at("src/data/games.json"), "utf8"));
   const people = developers ?? JSON.parse(await readFile(at("src/data/developers.json"), "utf8"));
+  const texts = descriptions ?? JSON.parse(await readFile(at("src/data/game-descriptions.json"), "utf8"));
   const edits = new Map();
   const messages = [];
   for (const suggestion of suggestions) {
-    const item = suggestionToQueue(suggestion, catalog, people);
-    if (item.edit) edits.set(item.edit.id, item.edit);
+    const item = suggestionToQueue(suggestion, catalog, people, texts);
+    if (item.edits) for (const edit of item.edits) edits.set(edit.id, edit);
     else messages.push(item.message);
   }
   if (edits.size) await queue(edits);
@@ -179,9 +222,13 @@ export const reportedPath = "data/inbox/reported-suggestions.json";
  */
 export function suggestionDecisions(editsStore, queueDecisions) {
   const decided = {};
+  // A suggestion may be two edits (the game and its description): decided once both are; accepted if either is.
+  const verdicts = {};
   for (const {edit, decision} of Object.values(editsStore?.entries ?? {})) {
-    if (edit?.origin === "community" && /^[0-9A-Z]{8}$/.test(edit.ref ?? "") && ["accepted", "rejected"].includes(decision?.verdict))
-      decided[edit.ref] = decision.verdict;
+    if (edit?.origin === "community" && /^[0-9A-Z]{8}$/.test(edit.ref ?? "")) (verdicts[edit.ref] ??= []).push(decision?.verdict);
+  }
+  for (const [ref, list] of Object.entries(verdicts)) {
+    if (list.every(verdict => ["accepted", "rejected"].includes(verdict))) decided[ref] = list.includes("accepted") ? "accepted" : "rejected";
   }
   for (const [id, decision] of Object.entries(queueDecisions?.decisions ?? {})) {
     const ref = /^community:([0-9A-Z]{8})$/.exec(id)?.[1];

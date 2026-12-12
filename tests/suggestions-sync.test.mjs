@@ -85,6 +85,40 @@ test('посилання: нові з платформою за адресою, 
   assert.match(message, /Посилання: \+ https:\/\/store\.steampowered\.com\/app\/123456\/Cradle\/ \(тут можна отримати гру\); \+ https:\/\/DEV\.itch\.io\/game\/; link-itch: не працює з листопада 2026, Сторінку прибрано; link-site: знову працює/);
 });
 
+test('описи: опис каталогу — окрема правка з тим самим номером; описи з джерел — у правці гри за правилами джерел', () => {
+  const developers = [{ id: 'dev-a', name: 'Студія А', links: [{ id: 'dev-patreon', platform: 'patreon', label: 'Patreon', url: 'https://patreon.com/a', roles: ['support'], public: true }] }];
+  const full = { ...game, developerIds: ['dev-a'], steam: { appId: 1 }, links: [
+    { id: 'steam', platform: 'steam', label: 'Steam', url: 'https://store.steampowered.com/app/1/', roles: ['distribution'], public: true },
+    { id: 'itch', platform: 'itch', label: 'itch.io', url: 'https://dev.itch.io/game', roles: ['distribution'], public: true },
+    { id: 'itch-2', platform: 'itch', label: 'itch.io', url: 'https://dev.itch.io/other', roles: ['distribution'], public: true },
+    { id: 'site', platform: 'website', label: 'Сайт', url: 'https://dev.example/', roles: ['official'], public: true },
+    { id: 'hidden', platform: 'website', label: 'Сайт', url: 'https://hidden.example/', roles: ['official'], public: false },
+  ], sourceDescriptions: [{ linkId: 'itch', language: 'en', text: 'Old text.', observedOn: '2026-01-01' }] };
+  const value = [
+    { linkId: 'itch', text: 'Fixed text.' }, { linkId: 'itch-2', text: 'New itch text.' }, { linkId: 'steam', text: 'Steam text.' },
+    { linkId: 'site', text: 'Офіційний опис гри.' }, { linkId: 'hidden', text: 'Hidden.' }, { linkId: 'dev-patreon', text: 'Patreon text.' },
+  ];
+  const item = suggestionToQueue({ ...suggestion('sourceDescriptions', value), changes: { sourceDescriptions: value, catalogDescription: 'Новий опис каталогу.' } },
+    [full], developers, { 'game-cradle': 'Старий опис.' });
+  assert.deepEqual(item.edits.map(edit => [edit.id, edit.kind, edit.ref]),
+    [['community:7K2MXQ4P', 'game', '7K2MXQ4P'], ['community:7K2MXQ4P:description', 'description', '7K2MXQ4P']]);
+  assert.deepEqual(item.edits[1].changes, [{ field: 'text', before: 'Старий опис.', after: 'Новий опис каталогу.' }]);
+  assert.equal(item.edits[1].author, 'Тарас');
+  assert.deepEqual(item.edits[0].changes[0].after, [
+    { linkId: 'itch', language: 'en', text: 'Fixed text.', observedOn: '2026-01-01' },
+    { linkId: 'site', language: 'uk', text: 'Офіційний опис гри.', observedOn: '2026-12-11' },
+    { linkId: 'dev-patreon', language: 'en', text: 'Patreon text.', observedOn: '2026-12-11' },
+  ], 'itch.io — лише виправлення; Steam — лише синхронізація; приховане посилання — ні');
+
+  const store = { entries: {
+    'community:7K2MXQ4P': { edit: { origin: 'community', ref: '7K2MXQ4P' }, decision: { verdict: 'rejected' } },
+    'community:7K2MXQ4P:description': { edit: { origin: 'community', ref: '7K2MXQ4P' } },
+  } };
+  assert.deepEqual(suggestionDecisions(store, {}), {}, 'одну з двох правок ще не вирішено');
+  store.entries['community:7K2MXQ4P:description'].decision = { verdict: 'accepted' };
+  assert.deepEqual(suggestionDecisions(store, {}), { '7K2MXQ4P': 'accepted' }, 'прийнято хоч одну — пропозицію прийнято');
+});
+
 test('пропозиція без змін чи до невідомої гри — повідомлення в черзі, а не правка', () => {
   const same = suggestionToQueue(suggestion('releaseStatus', 'released', { comment: 'Перевірте' }), [game]);
   assert.equal(same.edit, undefined);
@@ -195,7 +229,7 @@ test('сторінка гри веде на форму пропозиції; ф�
   assert.match(form, /data-date-part="sourceUrl"/);
   assert.match(form, /gameLinks = sortLinks\(\(game\.links as GameLink\[\]\)\.filter\(link => link\.public\)\)/, 'прихованих посилань відвідувач не бачить');
   assert.match(form, /import \{ blockedUrlIssue \} from '\.\.\/\.\.\/\.\.\/\.\.\/scripts\/link-policy\.mjs';/, 'адресу перевіряють ті самі правила посилань');
-  assert.match(form, /import \{ checkSuggestion \} from '\.\.\/\.\.\/\.\.\/\.\.\/worker\/suggestions\.js';/, 'форма перевіряє тими самими правилами, що й Worker');
+  assert.match(form, /import \{ checkSuggestion, cleanLongText, descriptionLimit \} from '\.\.\/\.\.\/\.\.\/\.\.\/worker\/suggestions\.js';/, 'форма перевіряє тими самими правилами, що й Worker');
 });
 
 test('«Скинути рішення» лишає пропозицію відвідувача в черзі (її ніхто не відновить)', () => {
