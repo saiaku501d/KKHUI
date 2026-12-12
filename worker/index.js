@@ -3,6 +3,7 @@
 // images — local covers and developer avatars — read from the R2 bucket bound as IMAGES, at the site's own address,
 // so no domain of our own and no r2.dev address are needed. Only covers/ and avatars/ are served, only for reading.
 import {checkSuggestion, suggestionNumber, suggestionSizeLimit} from "./suggestions.js";
+import {gameTitleHint, notifyTelegram, suggestionNote} from "./telegram.js";
 
 
 /** The object key of a path under /images/, e.g. "avatars/studio-1a2b.png"; null when it is not allowed. */
@@ -33,10 +34,11 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), {
 });
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname.startsWith("/api/")) {
-      try { return await handleApi(request, env, url); }
+      // Work after the answer (the moderator's note in Telegram): the visitor does not wait for it.
+      try { return await handleApi(request, env, url, {waitUntil: promise => ctx?.waitUntil(promise)}); }
       catch (error) {
         console.error(error);
         return json({error: "Сервер не зміг прийняти запит. Спробуй пізніше."}, 500);
@@ -113,7 +115,7 @@ async function turnstileCheck(env, token, ip, fetcher = fetch) {
   return {success: Boolean(answer?.success), codes: Array.isArray(answer?.["error-codes"]) ? answer["error-codes"].map(String) : []};
 }
 
-export async function handleApi(request, env, url, {now = new Date(), fetcher = fetch} = {}) {
+export async function handleApi(request, env, url, {now = new Date(), fetcher = fetch, waitUntil = promise => promise} = {}) {
   if (!env.SUGGESTIONS) return json({error: "Пропозиції тимчасово недоступні."}, 503);
   const db = env.SUGGESTIONS;
 
@@ -141,6 +143,7 @@ export async function handleApi(request, env, url, {now = new Date(), fetcher = 
     const id = suggestionNumber();
     await db.prepare("INSERT INTO suggestions (id, created_at, status, payload) VALUES (?1, ?2, 'new', ?3)")
       .bind(id, now.toISOString(), JSON.stringify(checked.suggestion)).run();
+    waitUntil(notifyTelegram(env, suggestionNote({id, suggestion: checked.suggestion, title: gameTitleHint(input.gameTitle), origin: url.origin}), fetcher));
     return json({id}, 201);
   }
 
