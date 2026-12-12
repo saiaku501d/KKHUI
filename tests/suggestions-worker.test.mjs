@@ -42,7 +42,7 @@ test('перевірка пропозиції: кілька полів одра�
   assert.match(checkSuggestion({ ...good, sourceUrl: 'javascript:alert(1)' }).error, /https/);
   assert.match(checkSuggestion({ ...good, gameId: '../x' }).error, /Невідома гра/);
   assert.deepEqual(Object.keys(suggestionFields), ['title', 'originalTitle', 'titleTranslation', 'developerIds', 'engine', 'releaseStatus',
-    'ukLocalization', 'ruLocalization', 'adultLevel', 'firstKnown', 'lastActivity', 'releaseMilestone', 'links']);
+    'ukLocalization', 'ruLocalization', 'adultLevel', 'firstKnown', 'lastActivity', 'releaseMilestone', 'links', 'catalogDescription', 'sourceDescriptions']);
   assert.match(suggestionNumber(), /^[2-9A-HJ-NP-Z]{8}$/);
 });
 
@@ -80,6 +80,29 @@ test('перевірка посилань: нові — лише за прави
   assert.match(links({ marked: [{ id: 'link-1', inactive: { since: 'грудень' } }] }).error, /з якого часу/);
   assert.match(links({ marked: [{ id: '../x', inactive: null }] }).error, /Неправильне значення/);
   assert.match(links({ marked: [{ id: 'a', inactive: null }, { id: 'a', inactive: null }] }).error, /Неправильне значення/);
+});
+
+test('перевірка описів: опис каталогу — українською, описи з джерел — не російською, розміри', () => {
+  const check = changes => checkSuggestion({ ...good, changes });
+  assert.equal(check({ catalogDescription: 'Перший абзац.  \r\n\r\n\r\n\r\nДругий абзац про гру й її світ.' }).suggestion.changes.catalogDescription,
+    'Перший абзац.\n\nДругий абзац про гру й її світ.', 'рядки — як у каталозі, не більше одного порожнього');
+  assert.match(check({ catalogDescription: 'A quest about a mechanical girl.' }).error, /лише українською/);
+  assert.match(check({ catalogDescription: '   ' }).error, /напиши текст/);
+  assert.match(check({ catalogDescription: 'Гра. '.repeat(1700) }).error, /не довше 8000/);
+  assert.deepEqual(check({ sourceDescriptions: [{ linkId: 'link-1', text: ' A quest. ' }, { linkId: 'link-2', text: 'Квест.' }] }).suggestion.changes.sourceDescriptions,
+    [{ linkId: 'link-1', text: 'A quest.' }, { linkId: 'link-2', text: 'Квест.' }]);
+  assert.match(check({ sourceDescriptions: [{ linkId: 'link-1', text: 'Это квест про ёжика, который ищет друзей.' }] }).error, /російськомовних/);
+  assert.match(check({ sourceDescriptions: [] }).error, /від 1 до 3/);
+  assert.match(check({ sourceDescriptions: [1, 2, 3, 4].map(i => ({ linkId: `l${i}`, text: 'x' })) }).error, /від 1 до 3/);
+  assert.match(check({ sourceDescriptions: [{ linkId: 'a', text: 'x' }, { linkId: 'a', text: 'y' }] }).error, /Неправильне значення/);
+});
+
+test('API: пропозиція з описами вміщується (до 48 000 символів), більша — 413', async () => {
+  const environment = env();
+  const long = 'Гра про пригоди. '.repeat(460);
+  const ok = await call(post({ ...good, changes: { catalogDescription: long, sourceDescriptions: [{ linkId: 'l1', text: long }, { linkId: 'l2', text: long }] } }), environment);
+  assert.equal(ok.status, 201);
+  assert.equal((await call(post({ ...good, comment: 'x'.repeat(50000) }), environment)).status, 413);
 });
 
 test('API: пропозиція зберігається з номером; IP не зберігається; модератор забирає й позначає взятими', async () => {

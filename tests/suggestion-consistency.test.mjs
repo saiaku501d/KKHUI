@@ -21,8 +21,9 @@ const allowed = {
 
 test('кожне поле пропозиції — поле, яке змінює редактор, з тією самою назвою', () => {
   for (const [key, spec] of Object.entries(suggestionFields)) {
-    assert.ok(Object.hasOwn(editableFields.game, spec.field), `${key}: «${spec.field}» немає серед полів редактора`);
-    assert.equal(spec.label, editableFields.game[spec.field], `${key}: назва поля — як у редакторі й історії змін`);
+    const fields = editableFields[spec.edit ?? 'game'];
+    assert.ok(fields && Object.hasOwn(fields, spec.field), `${key}: «${spec.field}» немає серед полів редактора`);
+    assert.equal(spec.label, fields[spec.field], `${key}: назва поля — як у редакторі й історії змін`);
   }
 });
 
@@ -42,13 +43,17 @@ test('кожне значення зі списку у формі проходи
 });
 
 test('пропозиція з кожним значенням кожного поля стає правкою, яку приймає редактор', () => {
-  const game = games.find(item => item.developerIds.length && item.dates);
+  // A game with every kind of field to try, a link with a description of its own among them.
+  const game = games.find(item => item.developerIds.length && item.dates && item.links.some(link => link.public && !['itch', 'steam'].includes(link.platform)));
   const source = 'https://store.example/game';
   const values = key => {
     const spec = suggestionFields[key];
     if (spec.kind === 'text') return ['Нове значення'];
     if (spec.kind === 'developers') return [[developers[0].id]];
     if (spec.kind === 'date') return spec.options.map(kind => ({ date: '2024-05', kind, sourceUrl: source }));
+    if (spec.kind === 'description') return ['Науково-фантастичний квест про механічну дівчину й покинутий парк розваг.'];
+    if (spec.kind === 'descriptions') return [game.links.filter(link => link.public && link.platform !== 'itch' && link.platform !== 'steam').slice(0, 1)
+      .map(link => ({ linkId: link.id, text: 'A science fiction quest about a mechanical girl.' }))].filter(list => list.length);
     if (spec.kind === 'links') return [{ added: [{ url: 'https://new-dev.itch.io/game', distribution: true }, { url: 'https://example.org/dev' }],
       marked: game.links.filter(link => link.public).slice(0, 1).map(link => ({ id: link.id, inactive: { since: '2026-11' } })) }];
     return spec.options;
@@ -59,8 +64,8 @@ test('пропозиція з кожним значенням кожного п�
       assert.equal(checked.error, undefined, `${key}: ${JSON.stringify(value)} — ${checked.error}`);
       const item = suggestionToQueue({ id: '7K2MXQ4P', createdAt: '2026-12-12T10:00:00.000Z', ...checked.suggestion }, games, developers);
       if (!item.edit) continue; // the catalog already has this value
-      for (const change of item.edit.changes)
-        assert.ok(Object.hasOwn(editableFields.game, change.field), `${key}: правка змінює «${change.field}», якого немає в редакторі`);
+      for (const edit of item.edits) for (const change of edit.changes)
+        assert.ok(Object.hasOwn(editableFields[edit.kind], change.field), `${key}: правка змінює «${change.field}», якого немає в редакторі`);
       const after = Object.fromEntries(item.edit.changes.map(change => [change.field, change.after]));
       if (allowed[suggestionFields[key].field]) {
         const stored = suggestionFields[key].field === 'adultContent' ? after.adultContent?.level
@@ -69,4 +74,11 @@ test('пропозиція з кожним значенням кожного п�
       }
     }
   }
+});
+
+test('кожна гра й кожен розробник каталогу проходять перевірку ID у Worker\'і', () => {
+  for (const game of games) assert.equal(checkSuggestion({ gameId: game.id, changes: { engine: 'Ren\'Py' } }).error, undefined, game.id);
+  for (const developer of developers)
+    assert.equal(checkSuggestion({ gameId: games[0].id, changes: { developerIds: [developer.id] } }).error, undefined, developer.id);
+  assert.ok(checkSuggestion({ gameId: '../x', changes: { engine: 'x' } }).error);
 });

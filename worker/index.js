@@ -2,7 +2,7 @@
 // running this code; only /images/… and /api/… come here (wrangler.jsonc, assets.run_worker_first). These are the catalog's own
 // images — local covers and developer avatars — read from the R2 bucket bound as IMAGES, at the site's own address,
 // so no domain of our own and no r2.dev address are needed. Only covers/ and avatars/ are served, only for reading.
-import {checkSuggestion, suggestionNumber} from "./suggestions.js";
+import {checkSuggestion, suggestionNumber, suggestionSizeLimit} from "./suggestions.js";
 
 
 /** The object key of a path under /images/, e.g. "avatars/studio-1a2b.png"; null when it is not allowed. */
@@ -121,7 +121,7 @@ export async function handleApi(request, env, url, {now = new Date(), fetcher = 
     if (!env.TURNSTILE_SECRET || !env.SUGGESTIONS_TOKEN) return json({error: "Пропозиції тимчасово недоступні."}, 503);
     if (!(request.headers.get("content-type") ?? "").includes("application/json")) return json({error: "Неправильний запит."}, 415);
     const text = await request.text();
-    if (text.length > 8000) return json({error: "Пропозиція завелика."}, 413);
+    if (text.length > suggestionSizeLimit) return json({error: "Пропозиція завелика."}, 413);
     let input;
     try { input = JSON.parse(text); } catch { return json({error: "Неправильний запит."}, 400); }
     // A field people do not see: only bots fill it in. They get the same answer as everyone, and nothing is stored.

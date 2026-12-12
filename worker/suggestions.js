@@ -7,14 +7,18 @@ import {DATE_TYPES, isValidPartialDate} from "../scripts/game-dates.mjs";
 import {editableFields} from "../scripts/edit-fields.mjs";
 import {adultContentLabels, availabilityLabels, releaseLabels} from "../src/lib/labels.ts";
 import {blockedUrlIssue} from "../scripts/link-policy.mjs";
+import {detectLanguage} from "../scripts/language-detect.js";
 
 /** Release statuses a visitor may suggest: all but «Не перевірено», which says nothing new. */
 export const suggestedReleaseStatuses = Object.keys(releaseLabels).filter(status => status !== "not_collected");
 /** A language either is in the game or is not: «Невідомо» and «Не перевірено» are the catalog's to say. */
 const localizationValues = Object.keys(availabilityLabels).filter(value => ["available", "unavailable"].includes(value));
 
-/** A suggested field: its name is the one the editor and the history give the catalog's field. */
-const field = (path, spec) => ({label: editableFields.game[path], field: path, ...spec});
+/**
+ * A suggested field: its name is the one the editor and the history give the catalog's field. `edit` — the kind of
+ * queue edit it goes to: the game's own (default) or its catalog description, an edit of its own.
+ */
+const field = (path, spec, edit = "game") => ({label: editableFields[edit][path], field: path, ...(edit === "game" ? {} : {edit}), ...spec});
 const dateField = slot => field(`dates.${slot}`, {kind: "date", optional: true, options: Object.keys(DATE_TYPES[slot])});
 
 /**
@@ -23,9 +27,11 @@ const dateField = slot => field(`dates.${slot}`, {kind: "date", optional: true, 
  * (`max` of them); date: `{date, kind, sourceUrl}` — a date of the game with what happened (one of `options`) and the
  * page that shows it, or "" to remove it; links: `{added: [{url, distribution}], marked: [{id, inactive}]}` — new links of
  * the game (`distribution`: the game can be got there) and the game's links marked as no longer working
- * (`inactive`: `{since, note?}`) or working again (null). `field` is the editable field the value goes to.
+ * (`inactive`: `{since, note?}`) or working again (null); description: the catalog's own text of the game, in
+ * Ukrainian; descriptions: `[{linkId, text}]` — a description taken from a link of the game or its developer, new or
+ * corrected (`max` at once). `field` is the editable field the value goes to.
  */
-/** @type {Record<string, {label: string, kind: "text" | "choice" | "developers" | "date" | "links", max?: number, optional?: boolean, options?: string[], field: string}>} */
+/** @type {Record<string, {label: string, kind: "text" | "choice" | "developers" | "date" | "links" | "description" | "descriptions", edit?: string, max?: number, optional?: boolean, options?: string[], field: string}>} */
 export const suggestionFields = {
   title: field("title", {kind: "text", max: 300, optional: true}),
   originalTitle: field("originalTitle", {kind: "text", max: 300}),
@@ -40,7 +46,18 @@ export const suggestionFields = {
   lastActivity: dateField("lastActivity"),
   releaseMilestone: dateField("releaseMilestone"),
   links: field("links", {kind: "links", max: 5}),
+  catalogDescription: field("text", {kind: "description", max: 8000}, "description"),
+  sourceDescriptions: field("sourceDescriptions", {kind: "descriptions", max: 3}),
 };
+
+/** The longest description, as the catalog keeps it. */
+export const descriptionLimit = 8000;
+/** A whole suggestion as the Worker takes it: room for the descriptions and everything else. */
+export const suggestionSizeLimit = 48000;
+
+/** A long text as the catalog keeps it: line breaks of one kind, no spaces at line ends, at most one empty line. */
+export const cleanLongText = raw => String(raw ?? "").normalize("NFC").replace(/\r\n?/g, "\n")
+  .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
 
 /** How many links one suggestion may mark: a game has a few dozen at most. */
 const markedLimit = 50;
@@ -49,7 +66,9 @@ export const suggestionLimits = {comment: 2000, author: 60, sourceUrl: 500, link
 
 const clean = value => typeof value === "string" ? value.normalize("NFC").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "").trim() : "";
 
-const recordId = value => typeof value === "string" && /^[a-z0-9][a-z0-9-]{0,199}$/.test(value);
+// IDs of games and developers as the catalog has them: mostly «game-cradle-…», but a few early ones have capitals and
+// spaces («Be The Girl-003»). Nothing else: the Worker stores them, it never builds a path from them.
+const recordId = value => typeof value === "string" && /^[A-Za-z0-9][A-Za-z0-9 _-]{0,199}$/.test(value) && value === value.trim();
 /** An https page without a login in it; "" when it is not one. */
 const pageUrl = raw => {
   const value = clean(raw);
@@ -68,6 +87,30 @@ function checkValue(key, raw) {
     return {value: [...raw]};
   }
   if (field.kind === "links") return checkLinks(field, raw);
+  if (field.kind === "description") {
+    if (typeof raw !== "string") return {error: "Неправильне значення."};
+    const text = cleanLongText(raw);
+    if (!text) return {error: `${field.label}: напиши текст.`};
+    if (text.length > descriptionLimit) return {error: `${field.label}: не довше ${descriptionLimit} символів.`};
+    // The catalog's own description is Ukrainian; a text in another language is a description from its source.
+    // (A text without the letters that tell Ukrainian from Russian, mostly Cyrillic, passes: the moderator reads it.)
+    if (!["uk", ""].includes(detectLanguage(text))) return {error: `${field.label}: лише українською. Опис з крамниці чи сайту розробника — у «Описах з джерел».`};
+    return {value: text};
+  }
+  if (field.kind === "descriptions") {
+    if (!Array.isArray(raw) || !raw.length || raw.length > (field.max ?? 3)) return {error: `${field.label}: від 1 до ${field.max} за раз.`};
+    const entries = [];
+    for (const item of raw) {
+      if (!item || typeof item !== "object" || typeof item.linkId !== "string" || !/^[A-Za-z0-9_-]{1,120}$/.test(item.linkId)
+        || entries.some(entry => entry.linkId === item.linkId)) return {error: "Неправильне значення."};
+      const text = cleanLongText(item.text);
+      if (!text) return {error: `${field.label}: напиши текст опису.`};
+      if (text.length > descriptionLimit) return {error: `${field.label}: опис не довше ${descriptionLimit} символів.`};
+      if (detectLanguage(text) === "ru") return {error: `${field.label}: російськомовних текстів не додаємо.`};
+      entries.push({linkId: item.linkId, text});
+    }
+    return {value: entries};
+  }
   if (field.kind === "date") {
     if (raw === "") return {value: ""};
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {error: "Неправильне значення."};

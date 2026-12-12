@@ -5,6 +5,9 @@ import games from '../../../data/games.json';
 import developers from '../../../data/developers.json';
 import { DATE_TYPES } from '../../../../scripts/game-dates.mjs';
 import { platformName, sortLinks } from '../../../lib/platforms';
+import catalogDescriptions from '../../../data/game-descriptions.json';
+import { sourceChoices } from '../../../../scripts/source-descriptions.mjs';
+import { isActiveLink } from '../../../../scripts/link-status.mjs';
 import { getGameTitles } from '../../../lib/game-titles';
 import { adultContentLabels, availabilityLabels, releaseLabels } from '../../../lib/labels';
 import { suggestionFields, suggestionLimits } from '../../../../worker/suggestions.js';
@@ -19,7 +22,9 @@ export function getStaticPaths() {
 
 type GameDate = { date: string; kind: string; sourceUrl?: string };
 type GameLink = { id: string; platform: string; label: string; url: string; roles: string[]; public: boolean; inactive?: { since: string; note?: string } };
-type Game = (typeof games)[number] & { titleTranslation?: string; dates?: Record<string, GameDate>; links: GameLink[] };
+type SourceDescription = { linkId: string; language: string; text: string; observedOn: string };
+type Game = (typeof games)[number] & { titleTranslation?: string; dates?: Record<string, GameDate>; links: GameLink[];
+  description?: string; sourceDescriptions?: SourceDescription[] };
 const { game } = Astro.props as { game: Game };
 const titles = getGameTitles(game);
 
@@ -64,12 +69,25 @@ const shortUrl = (url: string) => { const page = URL.parse(url); return page ? `
 const gameLinks = sortLinks((game.links as GameLink[]).filter(link => link.public)).map(link => ({
   id: link.id, name: link.label || platformName(link.platform), url: link.url, short: shortUrl(link.url), inactive: link.inactive ?? null,
 }));
+// Descriptions: the catalog's own text, and the links a description from a source may cite — public working links of
+// the game and its developers, not the game's own Steam page (synced); an itch.io page only when it has a text to
+// correct (a new one comes from its sync). Their texts are those the game page shows: Russian ones are not.
+const catalogText = (catalogDescriptions as Record<string, string>)[game.id] ?? game.description?.trim() ?? '';
+const descriptionSources = sourceChoices(game, 'game', developers)
+  .filter(({ link }) => link.public && isActiveLink(link))
+  .map(({ link, owner }) => {
+    const entry = game.sourceDescriptions?.find(item => item.linkId === link.id);
+    return { id: link.id, platform: link.platform, name: `${link.label || platformName(link.platform)}${owner ? ` · ${owner.name}` : ''}`,
+      text: entry && entry.language !== 'ru' ? entry.text : '' };
+  })
+  .filter(source => source.platform !== 'itch' || source.text);
 const fields = Object.entries(suggestionFields).map(([key, field]) => {
   const date = field.kind === 'date' ? dateOf(key) : null;
   // What the form compares with: text as it is, a choice by its key, developers and dates as JSON.
-  const raw = field.kind === 'links' ? JSON.stringify({ added: [], marked: [] }) : field.kind === 'developers' ? JSON.stringify(game.developerIds)
+  const raw = field.kind === 'description' ? catalogText : field.kind === 'descriptions' ? '[]'
+    : field.kind === 'links' ? JSON.stringify({ added: [], marked: [] }) : field.kind === 'developers' ? JSON.stringify(game.developerIds)
     : date ? JSON.stringify(date.raw) : field.kind === 'choice' ? currentKeys[key] ?? '' : currentValues[key]?.trim() ?? '';
-  const rawLabel = field.kind === 'links' ? '' : field.kind === 'developers' ? game.developerIds.map(developerName).join(', ') : date ? date.label : currentValues[key]?.trim() ?? '';
+  const rawLabel = field.kind === 'description' ? catalogText : field.kind === 'links' || field.kind === 'descriptions' ? '' : field.kind === 'developers' ? game.developerIds.map(developerName).join(', ') : date ? date.label : currentValues[key]?.trim() ?? '';
   return {
     hint: hints[key],
     key, label: field.label, kind: field.kind, max: field.max, raw, rawLabel, rawKey: currentKeys[key] ?? '',
@@ -86,6 +104,7 @@ const fieldGroups = [
   { key: 'timeline', title: 'Стан і дати', keys: ['releaseStatus', 'firstKnown', 'lastActivity', 'releaseMilestone'] },
   { key: 'content', title: 'Мови й вміст', keys: ['ukLocalization', 'ruLocalization', 'adultLevel'] },
   { key: 'links', title: 'Посилання', keys: ['links'] },
+  { key: 'description', title: 'Опис', keys: ['catalogDescription', 'sourceDescriptions'] },
 ];
 const groups = fieldGroups.map(group => ({ ...group, fields: group.keys.map(key => fields.find(field => field.key === key)!) }));
 ---
@@ -128,6 +147,21 @@ const groups = fieldGroups.map(group => ({ ...group, fields: group.keys.map(key 
                   <input id={`field-${field.key}`} type="text" list="developer-options" placeholder="Почни вводити назву розробника" autocomplete="off" data-developer-input />
                   <button type="button" class="secondary" data-add>Додати</button>
                 </div>
+              </div>
+            ) : field.kind === 'description' ? (
+              <div class="long-text">
+                <textarea id={`field-${field.key}`} rows="8" maxlength={field.max} data-value data-long-text>{catalogText}</textarea>
+                <small class="counter" data-counter></small>
+              </div>
+            ) : field.kind === 'descriptions' ? (
+              <div class="descriptions-editor">
+                {descriptionSources.length ? (
+                  <>
+                    <div class="description-rows" data-description-rows></div>
+                    <button type="button" class="secondary" id={`field-${field.key}`} data-add-description>+ Опис з джерела</button>
+                    <script is:inline type="application/json" data-description-sources set:html={JSON.stringify(descriptionSources).replaceAll('<', '\\u003c')} />
+                  </>
+                ) : <p class="hint">У гри немає посилань, з яких можна додати опис.</p>}
               </div>
             ) : field.kind === 'links' ? (
               <div class="links-editor">
@@ -213,7 +247,7 @@ const groups = fieldGroups.map(group => ({ ...group, fields: group.keys.map(key 
 
 <script>
   import { textDiff } from '../../../../scripts/text-diff.mjs';
-  import { checkSuggestion } from '../../../../worker/suggestions.js';
+  import { checkSuggestion, cleanLongText, descriptionLimit } from '../../../../worker/suggestions.js';
   import { blockedUrlIssue } from '../../../../scripts/link-policy.mjs';
   import { inactiveSinceText } from '../../../../scripts/link-status.mjs';
   import { platformFromUrl, platformName } from '../../../lib/platforms';
@@ -221,7 +255,9 @@ const groups = fieldGroups.map(group => ({ ...group, fields: group.keys.map(key 
   type DateValue = { date: string; kind: string; sourceUrl: string };
   type Inactive = { since: string; note?: string };
   type LinksValue = { added: { url: string; distribution: boolean }[]; marked: { id: string; inactive: Inactive | null }[] };
-  type Value = string | string[] | DateValue | LinksValue;
+  type DescriptionsValue = { linkId: string; text: string }[];
+  type Source = { id: string; name: string; text: string };
+  type Value = string | string[] | DateValue | LinksValue | DescriptionsValue;
 
   const form = document.querySelector<HTMLFormElement>('[data-suggest-form]');
   if (form) {
@@ -235,7 +271,29 @@ const groups = fieldGroups.map(group => ({ ...group, fields: group.keys.map(key 
     const control = (block: HTMLElement) => block.querySelector<HTMLInputElement | HTMLSelectElement>('[data-value]')!;
     const part = (block: HTMLElement, name: string) => block.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-date-part="${name}"]`)!;
     const normalized = (value: string) => value.trim().replace(/\s+/g, ' ');
-    const complex = (block: HTMLElement) => ['developers', 'date', 'links'].includes(block.dataset.kind ?? '');
+    const complex = (block: HTMLElement) => ['developers', 'date', 'links', 'descriptions'].includes(block.dataset.kind ?? '');
+    // Descriptions from sources: the links they may cite, with the text each has now ("" — none yet).
+    const sources: Source[] = JSON.parse(form.querySelector('[data-description-sources]')?.textContent || '[]');
+    const sourceOf = (id: string) => sources.find(source => source.id === id);
+    /** Description rows whose text differs from what the source has now. */
+    const readDescriptions = (block: HTMLElement): DescriptionsValue => [...block.querySelectorAll<HTMLElement>('[data-description-row]')].flatMap(row => {
+      const linkId = row.querySelector<HTMLSelectElement>('select')!.value;
+      const text = cleanLongText(row.querySelector<HTMLTextAreaElement>('textarea')!.value);
+      return linkId && text && text !== cleanLongText(sourceOf(linkId)?.text) ? [{ linkId, text }] : [];
+    });
+    // A long text's change: the changed words with a little of what is around them, not the whole text twice.
+    const longDiff = (target: HTMLElement, before: string, after: string) => {
+      const parts = textDiff(before, after);
+      const keep = 90;
+      parts.forEach((part, index) => {
+        let text = part.text;
+        if (part.type !== 'removed' && part.type !== 'added' && text.length > keep * 2 + 20) {
+          const first = index === 0, last = index === parts.length - 1;
+          text = first ? `… ${text.slice(-keep)}` : last ? `${text.slice(0, keep)} …` : `${text.slice(0, keep)} … ${text.slice(-keep)}`;
+        }
+        target.append(piece(part.type === 'removed' ? 'del' : part.type === 'added' ? 'ins' : 'span', text));
+      });
+    };
     // Elements made here carry the page's scoped-style mark, as those built with the page.
     const scope = form.getAttributeNames().find(name => name.startsWith('data-astro-cid-'));
     const make = <T extends HTMLElement>(element: T): T => {
@@ -263,6 +321,8 @@ const groups = fieldGroups.map(group => ({ ...group, fields: group.keys.map(key 
     /** What the field holds now; null when a choice is left unset. */
     const read = (block: HTMLElement): Value | null => {
       if (block.dataset.kind === 'links') return readLinks(block);
+      if (block.dataset.kind === 'descriptions') return readDescriptions(block);
+      if (block.dataset.kind === 'description') return cleanLongText(control(block).value);
       if (block.dataset.kind === 'developers') return [...block.querySelectorAll<HTMLElement>('[data-chips] li')].map(item => item.dataset.id!);
       if (block.dataset.kind === 'date') {
         const value = { date: normalized(part(block, 'date').value), kind: part(block, 'kind').value, sourceUrl: part(block, 'sourceUrl').value.trim() };
@@ -287,10 +347,27 @@ const groups = fieldGroups.map(group => ({ ...group, fields: group.keys.map(key 
       change.hidden = value === null;
       if (value === null) return;
       const before = block.dataset.rawLabel ?? '';
-      if (Array.isArray(value)) {
+      if (block.dataset.kind === 'description') {
+        if (!before) change.append(piece('ins', `Новий опис, ${(value as string).length} символів.`));
+        else if (!value) change.append(piece('span', '(опис буде прибрано — так не можна: напиши, що з ним не так, у коментарі)'));
+        else longDiff(change, before, value as string);
+        return;
+      }
+      if (block.dataset.kind === 'descriptions') {
+        (value as DescriptionsValue).forEach((entry, index) => {
+          const source = sourceOf(entry.linkId);
+          if (index) change.append(document.createElement('br'));
+          change.append(Object.assign(document.createElement('strong'), { textContent: `${source?.name ?? entry.linkId}: ` }));
+          if (source?.text) longDiff(change, cleanLongText(source.text), entry.text);
+          else change.append(piece('ins', `новий опис, ${entry.text.length} символів`));
+        });
+        return;
+      }
+      if (block.dataset.kind === 'developers') {
         const was = rawOf(block) as string[];
-        const names = [...was.filter(id => !value.includes(id)).map(id => piece('del', developerNames[id] ?? id)),
-          ...value.map(id => piece(was.includes(id) ? 'span' : 'ins', developerNames[id] ?? id))];
+        const ids = value as string[];
+        const names = [...was.filter(id => !ids.includes(id)).map(id => piece('del', developerNames[id] ?? id)),
+          ...ids.map(id => piece(was.includes(id) ? 'span' : 'ins', developerNames[id] ?? id))];
         names.forEach((name, index) => change.append(...(index ? [piece('span', ', '), name] : [name])));
         return;
       }
@@ -447,6 +524,65 @@ const groups = fieldGroups.map(group => ({ ...group, fields: group.keys.map(key 
     }
     fillMonths();
 
+    // The catalog's description: how many characters are left.
+    const counters = [...form.querySelectorAll<HTMLElement>('[data-long-text]')].map(area => {
+      const counter = area.parentElement!.querySelector<HTMLElement>('[data-counter]')!;
+      const update = () => {
+        const length = (area as HTMLTextAreaElement).value.length;
+        counter.textContent = `${length} / ${descriptionLimit}`;
+        counter.dataset.tone = length > descriptionLimit ? 'error' : '';
+      };
+      area.addEventListener('input', update);
+      return update;
+    });
+    counters.forEach(update => update());
+
+    // Descriptions from sources: «+ Опис з джерела» adds a row — the link it is from and its text; a link that has a
+    // text already puts it into the row, to correct.
+    const descriptionBlocks = blocks.filter(block => block.dataset.kind === 'descriptions');
+    for (const block of descriptionBlocks) {
+      const rows = block.querySelector<HTMLElement>('[data-description-rows]');
+      const add = block.querySelector<HTMLButtonElement>('[data-add-description]');
+      if (!rows || !add) continue;
+      const max = 3;
+      add.addEventListener('click', () => {
+        if (rows.children.length >= max) { status.dataset.tone = 'error'; status.textContent = `До ${max} описів за раз.`; return; }
+        const row = make(document.createElement('div'));
+        row.className = 'description-row';
+        row.setAttribute('data-description-row', '');
+        const head = make(document.createElement('div'));
+        head.className = 'row-head';
+        const select = make(document.createElement('select'));
+        select.setAttribute('aria-label', 'Посилання, з якого опис');
+        select.append(make(Object.assign(document.createElement('option'), { value: '', textContent: '— З якого посилання опис —' })),
+          ...sources.map(source => make(Object.assign(document.createElement('option'), {
+            value: source.id, textContent: `${source.name}${source.text ? ' (є опис — виправити)' : ''}` }))));
+        const remove = make(document.createElement('button'));
+        remove.type = 'button';
+        remove.className = 'secondary';
+        remove.textContent = 'Прибрати';
+        const area = make(document.createElement('textarea'));
+        area.rows = 8;
+        area.maxLength = descriptionLimit;
+        area.placeholder = 'Текст опису так, як його подає джерело. Російськомовних не додаємо.';
+        area.setAttribute('aria-label', 'Текст опису');
+        let edited = false;
+        area.addEventListener('input', () => { edited = true; });
+        select.addEventListener('change', () => {
+          // The text the source has now, to correct; a text the visitor already typed is kept.
+          if (!edited) area.value = sourceOf(select.value)?.text ?? '';
+          refresh();
+        });
+        remove.addEventListener('click', () => { row.remove(); refresh(); });
+        head.append(select, remove);
+        row.append(head, area);
+        rows.append(row);
+        select.focus();
+        refresh();
+      });
+      block.addEventListener('input', refresh);
+    }
+
     for (const element of form.querySelectorAll('[data-value], [data-date-part]')) {
       element.addEventListener('input', refresh);
       element.addEventListener('change', refresh);
@@ -491,6 +627,8 @@ const groups = fieldGroups.map(group => ({ ...group, fields: group.keys.map(key 
         form.reset();
         for (const block of blocks.filter(item => item.dataset.kind === 'developers')) resetDevelopers(block);
         for (const block of linkBlocks) block.querySelector('[data-new-links]')!.replaceChildren();
+        for (const block of descriptionBlocks) block.querySelector('[data-description-rows]')?.replaceChildren();
+        counters.forEach(update => update());
         fillMonths();
         refresh();
         status.dataset.tone = 'ok';
@@ -553,7 +691,20 @@ const groups = fieldGroups.map(group => ({ ...group, fields: group.keys.map(key 
   .field[data-changed] :is(input,select),.field[data-changed] .chips li{border-color:#6f86d6}
   .change{margin:0;padding:6px 9px;border-radius:6px;background:#161b24;font-size:.85rem;line-height:1.5;overflow-wrap:anywhere}
   /* Developers and dates take the whole row. */
-  .field:is([data-kind='developers'],[data-kind='date'],[data-kind='links']){grid-column:1 / -1}
+  .field:is([data-kind='developers'],[data-kind='date'],[data-kind='links'],[data-kind='description'],[data-kind='descriptions']){grid-column:1 / -1}
+  /* Descriptions: the catalog's text, and texts from sources, each with its source chosen from the game's links. */
+  .long-text{display:flex;flex-direction:column;gap:4px}
+  .long-text textarea{min-height:10rem}
+  .counter{align-self:flex-end;font-size:.75rem;color:#8f9db0;font-variant-numeric:tabular-nums}
+  .counter[data-tone='error']{color:#ffc2c8}
+  .descriptions-editor{display:flex;flex-direction:column;gap:8px}
+  .description-rows{display:flex;flex-direction:column;gap:8px}
+  .description-row{display:flex;flex-direction:column;gap:6px;padding:10px;border:1px solid #2c3546;border-radius:8px;background:#151b25}
+  .description-row .row-head{display:flex;gap:8px}
+  .description-row .row-head select{flex:1}
+  .description-row .row-head button{margin:0;height:auto;align-self:stretch}
+  .description-row textarea{min-height:8rem}
+  [data-add-description]{align-self:flex-start;margin:0;height:38px}
   /* Links: the game's own, each with «Не працює»; new ones below. */
   .links-editor{display:flex;flex-direction:column;gap:8px}
   .game-links,.new-links{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
