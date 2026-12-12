@@ -37,6 +37,11 @@
 2. **Turnstile:** панель Cloudflare → Turnstile → Add widget, адреса сайту (`khtyva-ihroteka.saik0.workers.dev`), режим Managed. **Site key** публічний і вже записаний у `src/pages/games/[slug]/suggest.astro` (змінна збірки `PUBLIC_TURNSTILE_SITE_KEY` може його замінити); **Secret key** — секрет Worker'а `TURNSTILE_SECRET` (Worker → Settings → **Variables and Secrets** → Add → тип Secret; не змінні збірки).
 3. **Ключ панелі:** довгий випадковий рядок (наприклад, `node -e "console.log(crypto.randomBytes(32).toString('hex'))"`) — секрет Worker'а `SUGGESTIONS_TOKEN` і той самий рядок у `.env` як `SUGGESTIONS_TOKEN`; там же `SUGGESTIONS_URL=https://khtyva-ihroteka.saik0.workers.dev`.
 4. Нове розгортання. Без секретів `TURNSTILE_SECRET` і `SUGGESTIONS_TOKEN` Worker відповідає «Пропозиції тимчасово недоступні».
+5. **Сповіщення в Telegram** (необов'язково): про кожну нову пропозицію Worker пише в Telegram номер, гру, назви змінених полів, підпис і посилання на `/edits/?ref=<номер>` — без значень і коментаря (лише «Є коментар»): їх видно в черзі.
+   - У [@BotFather](https://t.me/BotFather) — `/newbot`, назва й ім'я бота (закінчується на `bot`). Отриманий **токен** — секрет Worker'а `TELEGRAM_BOT_TOKEN`; нікуди більше його не вставляй.
+   - Напиши ботові будь-що (першим він писати не може), потім відкрий у своєму браузері `https://api.telegram.org/bot<токен>/getUpdates`: число в `"chat":{"id":…}` — секрет `TELEGRAM_CHAT_ID`. Для групи — додай бота в групу, напиши там і візьми `id` групи (від'ємне число).
+   - Група з темами (один бот на кілька проєктів, тема на проєкт): ID теми — останнє число в посиланні на повідомлення в ній (`https://t.me/c/…/<тема>/<повідомлення>`) — секрет `TELEGRAM_THREAD_ID`.
+   - Без цих секретів сповіщень немає, пропозиції працюють як раніше. Якщо Telegram відмовив, причину видно в журналі Worker'а (Worker → Logs), наприклад «chat not found».
 
 ## Локальні панелі
 

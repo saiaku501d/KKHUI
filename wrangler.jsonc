@@ -16,7 +16,8 @@
   // The bucket with the catalog's own images (npm run covers:upload). bucket_name is the bucket's name, as in R2_BUCKET.
   "r2_buckets": [{ "binding": "IMAGES", "bucket_name": "kkhui-images" }],
   // Visitors' suggestions until the moderator's panel takes them (the Worker creates its tables itself).
-  // Secrets, set in the dashboard (Worker → Settings → Variables and Secrets): TURNSTILE_SECRET, SUGGESTIONS_TOKEN.
+  // Secrets, set in the dashboard (Worker → Settings → Variables and Secrets): TURNSTILE_SECRET, SUGGESTIONS_TOKEN;
+  // optional, for a note in Telegram about each new suggestion: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, TELEGRAM_THREAD_ID.
   "d1_databases": [{ "binding": "SUGGESTIONS", "database_name": "khtyva-ihroteka-suggestions", "database_id": "34d5fa38-671c-451e-8238-0ce2d12e0543" }],
   // The Worker's logs in the dashboard (Worker → Logs): errors of suggestions, e.g. a Turnstile setting.
   "observability": { "enabled": true },

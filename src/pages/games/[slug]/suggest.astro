@@ -118,7 +118,7 @@ const groups = fieldGroups.map(group => ({ ...group, fields: group.keys.map(key 
       Правила й поради — у <a href="/guide/">посібнику з правок</a>; що каталог збирає сам — <a href="/data-sources/">тут</a>.
     </p>
 
-    <form class="suggest-form" data-suggest-form data-game-id={game.id} novalidate>
+    <form class="suggest-form" data-suggest-form data-game-id={game.id} data-game-title={titles.primary} novalidate>
       <p class="hint form-hint">Поля вже заповнені тим, що є в каталозі: розгорни потрібний блок і виправ. Щоб прибрати значення, зітри текст.</p>
       {groups.map(group => (
       <details class="group" data-group={group.key}>
@@ -616,7 +616,7 @@ const groups = fieldGroups.map(group => ({ ...group, fields: group.keys.map(key 
         const response = await fetch('/api/suggestions', {
           method: 'POST', headers: { 'content-type': 'application/json' },
           body: JSON.stringify({
-            gameId: form.dataset.gameId, changes, comment: data.get('comment'),
+            gameId: form.dataset.gameId, gameTitle: form.dataset.gameTitle, changes, comment: data.get('comment'),
             author: data.get('author'), website: data.get('website'), turnstileToken: token,
           }),
         });

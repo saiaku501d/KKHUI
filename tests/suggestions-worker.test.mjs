@@ -190,3 +190,33 @@ test('Worker: /api/ через код, сторінки — статичні; н
   assert.deepEqual(config.assets.run_worker_first, ['/images/*', '/api/*']);
   assert.deepEqual(config.d1_databases, [{ binding: 'SUGGESTIONS', database_name: 'khtyva-ihroteka-suggestions', database_id: '34d5fa38-671c-451e-8238-0ce2d12e0543' }]);
 });
+
+test('сповіщення в Telegram: номер, гра, назви полів — без значень і коментаря; без секретів не надсилається', async () => {
+  const { gameTitleHint, suggestionNote } = await import('../worker/telegram.js');
+  assert.equal(gameTitleHint(' Cradle\n'), 'Cradle');
+  assert.equal(gameTitleHint('Купи тут https://spam.example'), '', 'адрес у назві не пропускаємо');
+  const telegram = [];
+  const fetcher = async (target, options = {}) => {
+    if (String(target).startsWith('https://api.telegram.org/')) { telegram.push({ target: String(target), body: JSON.parse(options.body) }); return Response.json({ ok: true }); }
+    return Response.json({ success: true });
+  };
+  const pending = [];
+  const waitUntil = promise => pending.push(promise);
+  // Without the secrets: stored, nothing sent.
+  await call(post({ ...good, gameTitle: 'Cradle' }), env(), { fetcher, waitUntil });
+  await Promise.all(pending);
+  assert.equal(telegram.length, 0);
+  const environment = env({ TELEGRAM_BOT_TOKEN: '123:abc', TELEGRAM_CHAT_ID: '-1001', TELEGRAM_THREAD_ID: '7' });
+  const created = await call(post({ ...good, gameTitle: 'Cradle' }), environment, { fetcher, waitUntil });
+  const { id } = await created.json();
+  await Promise.all(pending);
+  assert.equal(telegram.length, 1);
+  assert.equal(telegram[0].target, 'https://api.telegram.org/bot123:abc/sendMessage');
+  assert.deepEqual({ ...telegram[0].body, text: undefined }, { chat_id: '-1001', message_thread_id: 7, link_preview_options: { is_disabled: true }, text: undefined });
+  assert.equal(telegram[0].body.text, `Нова пропозиція ${id}\nCradle (game-cradle)\nПоля: Рушій, Статус релізу\nПідпис: Тарас\nЄ коментар\n${site}/edits/?ref=${id}`);
+  assert.doesNotMatch(telegram[0].body.text, /Unreal|титрах|store\.example/, 'значень, коментаря й джерела в сповіщенні немає');
+  // Telegram refusing does not touch the suggestion.
+  const refusing = async (target) => String(target).startsWith('https://api.telegram.org/') ? Response.json({ ok: false, description: 'chat not found' }, { status: 400 }) : Response.json({ success: true });
+  assert.equal((await call(post(good), environment, { fetcher: refusing, waitUntil })).status, 201);
+  assert.deepEqual(await Promise.all(pending.splice(0)), [false, true, false]);
+});
