@@ -21,5 +21,13 @@
   // The Worker's logs in the dashboard (Worker → Logs): errors of suggestions, e.g. a Turnstile setting.
   "observability": { "enabled": true },
   "workers_dev": true,
-  "preview_urls": true
+  "preview_urls": true,
+  // Test versions of branches (Workers Builds runs `wrangler preview` for every branch but main). They read the
+  // same images. They see the same suggestions database, but cannot write to it: Previews have their own secrets
+  // (`wrangler preview secret`), none are set, so their form answers «тимчасово недоступні» and stores nothing;
+  // the public list of suggestions there is the live one. A database of their own would need creating first.
+  "previews": {
+    "r2_buckets": [{ "binding": "IMAGES", "bucket_name": "kkhui-images" }],
+    "d1_databases": [{ "binding": "SUGGESTIONS", "database_name": "khtyva-ihroteka-suggestions", "database_id": "34d5fa38-671c-451e-8238-0ce2d12e0543" }]
+  }
 }
