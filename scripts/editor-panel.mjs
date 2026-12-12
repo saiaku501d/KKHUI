@@ -7,6 +7,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isAllowedDeveloperAvatar } from "./avatar-url.mjs";
+import { imageKinds, pendingUploads, readUploadedManifest, saveUploadedImage, uploadedManifestPath } from "./image-upload.mjs";
 import { coverPreviewOrigins } from "./cover-editor.mjs";
 import { validLocalCover } from "./covers-core.mjs";
 import {
@@ -48,6 +49,7 @@ const browserScripts = {
   "/admin/source-descriptions.js": join(root, "scripts", "source-descriptions-ui.js"),
   "/admin/language-detect.js": join(root, "scripts", "language-detect.js"),
   "/admin/cover-editor.js": join(root, "scripts", "cover-editor-ui.js"),
+  "/admin/image-upload.js": join(root, "scripts", "image-upload-ui.js"),
 };
 const warningClaimsUiScript = join(root, "scripts", "warning-claims-ui.js");
 const queueFile = join(root, "data", "review", "unified-queue.json");
@@ -220,8 +222,23 @@ async function cli(...args) {
   }
 }
 
+// The catalog's own images (avatars, local covers) the data points at but R2 does not have yet, as npm run
+// covers:upload last saw it: the site would show a placeholder for them until they are put there.
+const imageUploads = { pending: [] };
+async function checkImageUploads() {
+  try {
+    const [games, developers, manifest] = await Promise.all([
+      readFile(join(root, "src", "data", "games.json"), "utf8").then(JSON.parse),
+      readFile(join(root, "src", "data", "developers.json"), "utf8").then(JSON.parse),
+      readUploadedManifest(join(root, uploadedManifestPath)),
+    ]);
+    imageUploads.pending = await pendingUploads({ games, developers, publicDir: join(root, "public"), manifest });
+  } catch { imageUploads.pending = []; }
+}
+
 async function queueItems() {
   await takeSuggestions();
+  await checkImageUploads();
   await cli("build");
   const queue = JSON.parse(await readFile(queueFile, "utf8"));
   if (!Array.isArray(queue.items)) throw new Error("У unified-queue.json немає масиву items");
@@ -244,7 +261,7 @@ function respond(res, code, body, type = "text/html; charset=utf-8") {
     "X-Frame-Options": "DENY",
     "Referrer-Policy": "no-referrer",
     // Зображення: локальні аватари панелі та дозволені зовнішні аватари розробників.
-    "Content-Security-Policy": `default-src 'none'; img-src 'self' https://i.postimg.cc ${coverPreviewOrigins.join(" ")} https://i.ytimg.com; style-src 'unsafe-inline'; script-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`,
+    "Content-Security-Policy": `default-src 'none'; img-src 'self' https://i.postimg.cc ${coverPreviewOrigins.join(" ")} https://i.ytimg.com; style-src 'unsafe-inline'; script-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`,
   });
   res.end(body);
 }
@@ -452,6 +469,7 @@ function page(items, url) {
   return `<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Редакторська панель · Локальний каталог</title><style>${styles}</style></head><body>
     ${suggestionSync.text ? `<div class="${suggestionSync.error ? "sync-error" : "sync-note"}">${escapeHtml(suggestionSync.text)}</div>` : ""}
+    ${imageUploads.pending.length ? `<div class="sync-error" data-pending-uploads>Зображень, яких ще немає в R2: ${imageUploads.pending.length} (${escapeHtml(imageUploads.pending.slice(0, 3).join(", "))}${imageUploads.pending.length > 3 ? ", …" : ""}). Перед злиттям у main запусти <code>npm run covers:upload</code>, інакше на сайті замість них буде заглушка.</div>` : ""}
     <header><h1>Редакторська черга</h1><p>Локальна панель · тільки цей комп'ютер · жодної автоматичної публікації · <a href="/game-editor">Ігри</a> · <a href="/game-editor/new">+ Нова гра</a> · <a href="/developer-editor">Розробники</a> · <a href="/developer-editor/new">+ Новий розробник</a> · <a href="/participation">Учасники та команди</a> · <a href="/news-editor">Новини з Telegram</a> · <a href="/materials-editor">Матеріали</a> · <a href="/catalog-news-editor">Новини каталогу</a> · <a href="/warning-claims">Твердження</a> · <a href="/localization-review">Перевірка мов</a> · <a href="/?source=steam_history">Історія Steam</a></p></header>
     ${id ? `<main class="single"><nav class="item-nav"><a href="${escapeHtml(listUrl)}">← До списку</a>
       ${next && next.id !== selected?.id ? `<a class="next" href="${escapeHtml(urlFor(next.id, url.searchParams))}">Наступна правка: ${escapeHtml(next.title)} →</a>` : ""}</nav>
@@ -468,6 +486,18 @@ function page(items, url) {
       ${label ? `<div class="notice">${escapeHtml(label)}</div>` : ""}
       <div class="list">${list || `<p class="empty">Записів за фільтром немає.</p>`}</div>
     </section></main>`}${draft ? '<script src="/admin/form-drafts.js" defer></script>' : ""}</body></html>`;
+}
+
+/** The request's body as bytes, up to maxBytes; null when it is longer. */
+async function bodyBytes(req, maxBytes) {
+  let total = 0;
+  const parts = [];
+  for await (const chunk of req) {
+    total += chunk.length;
+    if (total > maxBytes) return null;
+    parts.push(chunk);
+  }
+  return Buffer.concat(parts);
 }
 
 async function bodyText(req, maxBytes = 8192) {
@@ -640,6 +670,24 @@ const server = createServer(async (req, res) => {
         "Cache-Control": "no-store",
       });
       res.end();
+    } else if (req.method === "POST" && url.pathname === "/admin/upload-image") {
+      // An image file from an editor (avatar, local cover): sent by the panel's own script with its token.
+      const fetchSite = req.headers["sec-fetch-site"];
+      if ((fetchSite && fetchSite !== "same-origin") || (req.headers.origin && req.headers.origin !== BASE)
+        || req.headers["x-panel-token"] !== csrfToken) {
+        respond(res, 403, JSON.stringify({ error: "Неприпустимий запит." }), "application/json; charset=utf-8");
+        return;
+      }
+      const kind = url.searchParams.get("kind") ?? "";
+      const bytes = Object.hasOwn(imageKinds, kind) ? await bodyBytes(req, imageKinds[kind].limit) : Buffer.alloc(0);
+      try {
+        if (bytes === null) throw Object.assign(new Error(`${imageKinds[kind].label}: файл понад ${imageKinds[kind].limit / 1024 / 1024} МБ.`), { status: 413 });
+        const saved = await saveUploadedImage({ kind, name: url.searchParams.get("name") ?? "", bytes, publicDir: join(root, "public") });
+        respond(res, 200, JSON.stringify(saved), "application/json; charset=utf-8");
+      } catch (error) {
+        if (!error.status) throw error;
+        respond(res, error.status, JSON.stringify({ error: error.message }), "application/json; charset=utf-8");
+      }
     } else if (req.method === "GET" && Object.hasOwn(browserScripts, url.pathname)) {
       respond(res, 200, await readFile(browserScripts[url.pathname], "utf8"), "application/javascript; charset=utf-8");
     } else if (req.method === "GET" && url.pathname === "/admin/form-drafts.js") {
