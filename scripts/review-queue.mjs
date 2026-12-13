@@ -77,7 +77,7 @@ function assertArray(value, description) {
 }
 
 const validCommunityTypes = new Set([
-    "new_game", "game_update", "developer_update", "correction", "other",
+    "new_game", "game_update", "developer_update", "correction", "news", "other",
 ]);
 
 async function loadQueue() {

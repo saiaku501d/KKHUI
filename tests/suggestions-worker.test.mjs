@@ -144,6 +144,22 @@ test('правка розробника: назва, країна, тип, по�
     `Нова пропозиція ${id}\nРозробник: Voytsik (Voytsik-003)\nПоля: Країна, Тип, Опис каталогу\nПідпис: Тарас\n${site}/edits/?ref=${id}`);
 });
 
+test('новина: гра й допис Telegram-каналу; публічно — лише гра; у Telegram — «Нова новина»', async () => {
+  const input = { kind: 'news', gameId: 'game-cradle', url: 'https://t.me/s/DevChannel/497/', comment: 'Реліз', author: 'Тарас' };
+  assert.deepEqual(checkSuggestion(input).suggestion, { kind: 'news', gameId: 'game-cradle', url: 'https://t.me/DevChannel/497', comment: 'Реліз', author: 'Тарас' });
+  for (const url of ['https://t.me/DevChannel', 'https://example.org/DevChannel/497', 'http://t.me/DevChannel/497', 'https://t.me/joinchat/abc'])
+    assert.match(checkSuggestion({ ...input, url }).error, /https:\/\/t\.me\/канал\/123/, url);
+  assert.match(checkSuggestion({ ...input, gameId: '../x' }).error, /Невідома гра/);
+  const environment = env();
+  const { id } = await (await call(post({ ...input, subjectTitle: 'Cradle', turnstileToken: 'ok' }), environment)).json();
+  const [listed] = (await (await call(new Request(`${site}/api/suggestions/public`), environment)).json()).suggestions;
+  assert.deepEqual({ ...listed, createdAt: undefined }, { ref: id, kind: 'news', gameId: 'game-cradle', fields: [], status: 'new', createdAt: undefined });
+  assert.doesNotMatch(JSON.stringify(listed), /DevChannel/);
+  const { suggestionNote } = await import('../worker/telegram.js');
+  assert.equal(suggestionNote({ id, suggestion: checkSuggestion(input).suggestion, title: 'Cradle', origin: site }),
+    `Нова новина ${id}: Cradle (game-cradle)\nПідпис: Тарас\nЄ коментар\n${site}/edits/?ref=${id}`);
+});
+
 test('API: пропозиція зберігається з номером; IP не зберігається; модератор забирає й позначає взятими', async () => {
   const environment = env();
   const created = await call(post(good), environment, { now: new Date('2026-12-11T10:00:00Z') });

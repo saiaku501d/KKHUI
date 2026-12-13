@@ -8,6 +8,7 @@ import {editableFields} from "../scripts/edit-fields.mjs";
 import {adultContentLabels, availabilityLabels, developerTypeLabels, releaseLabels} from "../src/lib/labels.ts";
 import {blockedUrlIssue} from "../scripts/link-policy.mjs";
 import {detectLanguage} from "../scripts/language-detect.js";
+import {parseTelegramPost} from "../scripts/telegram-links.mjs";
 
 /** Release statuses a visitor may suggest: all but «Не перевірено», which says nothing new. */
 export const suggestedReleaseStatuses = Object.keys(releaseLabels).filter(status => status !== "not_collected");
@@ -187,6 +188,7 @@ function checkLinks(field, raw) {
 export function checkSuggestion(input) {
   if (!input || typeof input !== "object") return {error: "Порожня пропозиція."};
   if (input.kind === "game") return checkNewGame(input);
+  if (input.kind === "news") return checkNews(input);
   // A developer's edit: the same rules over the developer's fields.
   const developer = input.kind === "developer";
   const fields = developer ? developerSuggestionFields : suggestionFields;
@@ -217,6 +219,20 @@ function commentAndAuthor(input) {
   if (author.length > suggestionLimits.author || /https?:|www\.|[<>]/i.test(author))
     return {error: `Підпис — до ${suggestionLimits.author} символів, без посилань.`};
   return {value: {...(comment ? {comment} : {}), ...(author ? {author} : {})}};
+}
+
+/**
+ * News of a game: a post of a Telegram channel of the game or its developers (https://t.me/<channel>/<number>).
+ * The moderator reads it and writes the title and the text in the news editor, so nobody can put words in it.
+ */
+function checkNews(input) {
+  const gameId = clean(input.gameId);
+  if (!recordId(gameId)) return {error: "Невідома гра."};
+  const post = parseTelegramPost(input.url);
+  if (!post) return {error: "Допис — адреса виду https://t.me/канал/123."};
+  const common = commentAndAuthor(input);
+  if (common.error) return common;
+  return {suggestion: {kind: "news", gameId, url: post.url, ...common.value}};
 }
 
 /** How long the proof that the developer is from Ukraine may be: a few links and a line or two about them. */

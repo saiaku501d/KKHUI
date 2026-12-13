@@ -16,6 +16,8 @@ import {steamAppIdFromLinks} from "./steam-cover-lib.mjs";
 import {inactiveSinceText, isActiveLink} from "./link-status.mjs";
 import {sourceChoices} from "./source-descriptions.mjs";
 import {detectLanguage} from "./language-detect.js";
+import {allowedChannels} from "./telegram-news.mjs";
+import {telegramChannelOf} from "./telegram-links.mjs";
 import {linkRoles, platformFromUrl, platformName} from "../src/lib/platforms.ts";
 import {developerSuggestionFields, suggestionFields} from "../worker/suggestions.js";
 
@@ -178,9 +180,10 @@ function developerToQueue(suggestion, developers) {
   }};
 }
 
-export function suggestionToQueue(suggestion, games, developers, descriptions = {}) {
+export function suggestionToQueue(suggestion, games, developers, descriptions = {}, options = {}) {
   if (suggestion.kind === "game") return newGameMessage(suggestion, games);
   if (suggestion.kind === "developer") return developerToQueue(suggestion, developers);
+  if (suggestion.kind === "news") return newsMessage(suggestion, games, developers, options);
   const game = games.find(item => item.id === suggestion.gameId);
   const title = game ? game.title || game.originalTitle || game.id : suggestion.gameId;
   const changes = suggestedChanges(suggestion);
@@ -211,6 +214,29 @@ export function suggestionToQueue(suggestion, games, developers, descriptions = 
     id: suggestion.id, type: "correction", gameId: game ? game.id : null, title: `${title}: пропозиція відвідувача`,
     message: [`Підпис: ${suggestion.author || "—"}`, ...listed, why, suggestion.comment].filter(Boolean).join("\n"),
     sourceUrls: suggestion.sourceUrl ? [suggestion.sourceUrl] : [], submittedAt: suggestion.createdAt,
+  }};
+}
+
+/**
+ * A visitor's news of a game as a message of the queue (type news): the post, and whether its channel is among the
+ * game's (and its developers', credited people's) channels and whether the catalog has the post already. The panel
+ * opens it in the news editor, where the moderator writes the title and the text.
+ */
+function newsMessage(suggestion, games, developers, {participation, news = []}) {
+  const game = games.find(item => item.id === suggestion.gameId);
+  const channel = telegramChannelOf(suggestion.url);
+  const allowed = game ? allowedChannels(game, developers ?? [], participation ?? {memberships: [], credits: []}).has(channel) : false;
+  const known = news.some(item => item.url === suggestion.url);
+  return {message: {
+    id: suggestion.id, type: "news", gameId: game?.id ?? null,
+    title: `${game ? game.title || game.originalTitle : suggestion.gameId}: новина від відвідувача`,
+    message: [
+      ...(known ? ["Цей допис уже є серед новин гри."] : []),
+      ...(game && !allowed ? ["Канал не серед посилань гри, її розробників чи людей з внеском — спершу додай його або відхили."] : []),
+      ...(!game ? ["Гру не знайдено в каталозі."] : []),
+      `Допис: ${suggestion.url}`, `Підпис: ${suggestion.author || "—"}`, suggestion.comment,
+    ].filter(Boolean).join("\n"),
+    sourceUrls: [suggestion.url], submittedAt: suggestion.createdAt,
   }};
 }
 
@@ -266,10 +292,15 @@ export async function syncSuggestions({settings, fetcher = fetch, games, develop
   const catalog = games ?? JSON.parse(await readFile(at("src/data/games.json"), "utf8"));
   const people = developers ?? JSON.parse(await readFile(at("src/data/developers.json"), "utf8"));
   const texts = descriptions ?? JSON.parse(await readFile(at("src/data/game-descriptions.json"), "utf8"));
+  // For news: whose channels a game may cite, and the posts the catalog has already.
+  const context = {
+    participation: JSON.parse(await readFile(at("src/data/participation.json"), "utf8")),
+    news: JSON.parse(await readFile(at("src/data/game-news-manual.json"), "utf8")),
+  };
   const edits = new Map();
   const messages = [];
   for (const suggestion of suggestions) {
-    const item = suggestionToQueue(suggestion, catalog, people, texts);
+    const item = suggestionToQueue(suggestion, catalog, people, texts, context);
     if (item.edits) for (const edit of item.edits) edits.set(edit.id, edit);
     else messages.push(item.message);
   }

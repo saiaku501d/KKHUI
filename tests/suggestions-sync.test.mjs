@@ -180,6 +180,25 @@ test('форма розробника — та сама, що й гри; у бі
   assert.match(file('src/components/SuggestForm.astro'), /\{ kind: 'developer', developerId: form\.dataset\.subjectId \}/);
 });
 
+test('новина — повідомлення в черзі з дописом; чужий канал чи наявний допис — так і сказано; редактор новин з дописом', async () => {
+  const withChannel = { ...game, links: [{ id: 'tg', platform: 'telegram', label: 'Telegram', url: 'https://t.me/DevChannel', roles: ['community'], public: true }] };
+  const proposal = { id: '5R7TWX9A', kind: 'news', gameId: 'game-cradle', url: 'https://t.me/DevChannel/497', author: 'Тарас' };
+  const context = { participation: { memberships: [], credits: [] }, news: [] };
+  const { message } = suggestionToQueue(proposal, [withChannel], [], {}, context);
+  assert.deepEqual([message.type, message.gameId, message.sourceUrls], ['news', 'game-cradle', ['https://t.me/DevChannel/497']]);
+  assert.match(message.message, /^Допис: https:\/\/t\.me\/DevChannel\/497\nПідпис: Тарас$/);
+  assert.match(suggestionToQueue({ ...proposal, url: 'https://t.me/Other/1' }, [withChannel], [], {}, context).message.message, /^Канал не серед посилань гри/);
+  assert.match(suggestionToQueue(proposal, [withChannel], [], {}, { ...context, news: [{ url: 'https://t.me/DevChannel/497' }] }).message.message, /^Цей допис уже є серед новин гри\./);
+  assert.match(file('scripts/editor-panel.mjs'), /d\.type === "news" && item\.gameId/);
+  assert.match(file('scripts/review-queue.mjs'), /"correction", "news", "other"/);
+  const { renderNewsEditor } = await import('../scripts/news-editor.mjs');
+  assert.match(await renderNewsEditor('token', { gameId: 'game-001', url: 'https://t.me/DevChannel/497' }), /name="url" type="url" required placeholder="https:\/\/t\.me\/канал\/123" value="https:\/\/t\.me\/DevChannel\/497"/);
+  const page = file('src/pages/games/[slug]/suggest-news.astro');
+  assert.match(page, /allowedChannels\(game, developers, participation\)\.size \? \[/, 'сторінка — лише в гри з каналами');
+  assert.match(page, /Цей канал не серед посилань гри чи її розробників/);
+  assert.match(page, /kind: 'news', gameId: form\.dataset\.gameId/);
+});
+
 test('пропозиція без змін чи до невідомої гри — повідомлення в черзі, а не правка', () => {
   const same = suggestionToQueue(suggestion('releaseStatus', 'released', { comment: 'Перевірте' }), [game]);
   assert.equal(same.edit, undefined);
@@ -270,7 +289,8 @@ test('публічно: на перевірці — номер без підпи
 
 test('сторінка гри веде на форму пропозиції; форма — з Turnstile і без індексації', () => {
   const gamePage = file('src/pages/games/[slug]/index.astro');
-  assert.match(gamePage, /actions=\{\[\{ href: `\/games\/\$\{game\.slug\}\/suggest\/`, label: '✎ Запропонувати правку' \}\]\}/, 'пропозиція — у бічній панелі');
+  assert.match(gamePage, /actions=\{\[\s*\{ href: `\/games\/\$\{game\.slug\}\/suggest\/`, label: '✎ Запропонувати правку' \},/, 'пропозиція — у бічній панелі');
+  assert.match(gamePage, /allowedChannels\(game, developers, participationData\)\.size \? \[\{ href: `\/games\/\$\{game\.slug\}\/suggest-news\/`, label: '\+ Запропонувати новину' \}\]/, 'новина — лише в гри з каналами');
   assert.match(gamePage, /<PageToolbar [^>]*editable \/>/);
   assert.doesNotMatch(file('src/components/PageToolbar.astro'), /suggest-link/, 'окремої кнопки поза панеллю немає');
   // The form itself is shared by games and developers; each page prepares its record's fields.

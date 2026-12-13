@@ -160,10 +160,11 @@ const live = {
     const subject = make('span', { className: 'subject' });
     // A new game is named by where its page is, until it is added.
     const record = item.kind === 'developer' ? live.developers[item.developerId ?? ''] : item.gameId ? live.games[item.gameId] : undefined;
+    // A news suggestion: the game and «Новина з Telegram», never the post until the moderator adds it.
     subject.append(item.kind === 'game' ? `Нова гра · ${live.platforms[item.platform ?? ''] ?? 'сайт'}`
       : record ? make('a', { href: record.href, textContent: record.name }) : 'Запис каталогу');
     const labels = item.kind === 'developer' ? live.developerFields : live.fields;
-    const names = item.kind === 'game' ? ['Додати до каталогу'] : item.fields.map(key => labels[key] ?? key);
+    const names = item.kind === 'game' ? ['Додати до каталогу'] : item.kind === 'news' ? ['Новина з Telegram'] : item.fields.map(key => labels[key] ?? key);
     li.append(meta, subject, make('span', { className: 'fields', textContent: names.join(', ') || 'Правка' }),
       make('span', { className: 'status', textContent: state.label }));
     return li;

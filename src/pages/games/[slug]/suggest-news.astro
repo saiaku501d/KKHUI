@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import games from '../../../data/games.json';
+import developers from '../../../data/developers.json';
+import participation from '../../../data/participation.json';
+import manualNews from '../../../data/game-news-manual.json';
+import { getGameTitles } from '../../../lib/game-titles';
+import { turnstileSiteKey } from '../../../lib/turnstile';
+import { suggestionLimits } from '../../../../worker/suggestions.js';
+import { allowedChannels } from '../../../../scripts/telegram-news.mjs';
+
+/**
+ * A visitor's news of a game: a post of a Telegram channel of the game or its developers. The moderator writes the
+ * title and the text in the news editor. Only for a game that has such channels among its links.
+ */
+export function getStaticPaths() {
+  return games.flatMap(game => allowedChannels(game, developers, participation).size ? [{ params: { slug: game.slug }, props: { game } }] : []);
+}
+const { game } = Astro.props as { game: (typeof games)[number] };
+const titles = getGameTitles(game);
+const channels = [...allowedChannels(game, developers, participation)].sort();
+const known = manualNews.filter(item => item.gameId === game.id).map(item => item.url);
+const siteKey = turnstileSiteKey;
+---
+<BaseLayout title={`Запропонувати новину: ${titles.primary}`} description={`Запропонувати новину про гру ${titles.primary}.`} noindex>
+  <main class="suggest-news">
+    <a class="back" href={`/games/${game.slug}/`}>← {titles.primary}</a>
+    <h1>Запропонувати новину</h1>
+    <p class="lead">Новина про гру з Telegram-каналу її розробника. Дай посилання на допис — заголовок і текст підготує модератор.</p>
+
+    <form class="form" data-news-form data-game-id={game.id} data-channels={JSON.stringify(channels)} data-known={JSON.stringify(known)} novalidate>
+      <label for="post">Допис у Telegram</label>
+      <input id="post" name="url" type="url" maxlength={suggestionLimits.sourceUrl} placeholder="https://t.me/канал/123" inputmode="url" required />
+      <small class="hint" data-post-note>Канали гри: {channels.map((channel, index) => <>{index ? ', ' : ''}<a href={`https://t.me/${channel}`} target="_blank" rel="noopener noreferrer">@{channel}</a></>)}. Інший канал спершу додай у «Посилання» гри чи розробника.</small>
+
+      <label for="comment">Коментар <span>(необов'язково)</span></label>
+      <textarea id="comment" name="comment" rows="2" maxlength={suggestionLimits.comment} placeholder="Що це за новина: оновлення, реліз, DLC…"></textarea>
+
+      <label for="author">Підпис <span>(необов'язково)</span></label>
+      <input id="author" name="author" type="text" maxlength={suggestionLimits.author} autocomplete="nickname" />
+
+      {/* Only bots fill this in: people do not see it. */}
+      <div class="trap" aria-hidden="true"><label>Сайт <input name="website" type="text" tabindex="-1" autocomplete="off" /></label></div>
+      {import.meta.env.DEV && <p class="dev-note">Локальний перегляд: надсилання працює лише на опублікованому сайті.</p>}
+      <div class="cf-turnstile" data-sitekey={siteKey} data-language="uk" data-theme="dark"></div>
+      <button type="submit">Надіслати</button>
+      <p class="status" data-status role="status" aria-live="polite"></p>
+    </form>
+  </main>
+  <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</BaseLayout>
+
+<script>
+  import { sendSuggestion } from '../../../lib/send-suggestion';
+  import { parseTelegramPost } from '../../../../scripts/telegram-links.mjs';
+
+  const form = document.querySelector<HTMLFormElement>('[data-news-form]');
+  if (form) {
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const post = form.querySelector<HTMLInputElement>('#post')!;
+    const channels: string[] = JSON.parse(form.dataset.channels || '[]');
+    const known: string[] = JSON.parse(form.dataset.known || '[]');
+    // The post must be of one of the game's channels (the link policy); one the catalog has is not sent again.
+    const problem = () => {
+      const parsed = parseTelegramPost(post.value);
+      if (!parsed) return 'Допис — адреса виду https://t.me/канал/123.';
+      if (!channels.includes(parsed.channel.toLowerCase())) return 'Цей канал не серед посилань гри чи її розробників. Спершу запропонуй посилання на канал.';
+      if (known.includes(parsed.url)) return 'Цей допис уже є серед новин гри.';
+      return '';
+    };
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const why = problem();
+      if (why) { status.dataset.tone = 'error'; status.textContent = why; return; }
+      const data = new FormData(form);
+      await sendSuggestion(form, { kind: 'news', gameId: form.dataset.gameId, url: post.value, comment: data.get('comment'), author: data.get('author') }, status);
+    });
+  }
+</script>
+
+<style>
+  .suggest-news{width:min(100% - 32px, 720px);margin:30px auto 54px}
+  .back{display:inline-block;margin-bottom:14px;font-size:.88rem;color:#aec4ff;text-decoration:none}
+  .back:hover{text-decoration:underline}
+  h1{margin:0 0 12px;line-height:1.2}
+  .lead{margin:0 0 22px;padding:2px 0 2px 16px;border-left:3px solid #4a6aa8;color:#dbe3f1;line-height:1.6}
+  .form{display:flex;flex-direction:column;gap:6px}
+  label{margin-top:12px;font-weight:600;font-size:.9rem;color:#e3e8f2}
+  label span{font-weight:400;color:#9fadc3}
+  input,textarea{box-sizing:border-box;width:100%;padding:10px 12px;background:#141a23;color:#eff3fa;border:1px solid #46536a;border-radius:8px;font:inherit}
+  input:focus,textarea:focus{outline:2px solid #7088d6;outline-offset:1px}
+  textarea{resize:vertical}
+  .hint{font-size:.8rem;color:#98a7ba;line-height:1.45}
+  .hint a{color:#aec4ff}
+  .trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+  .cf-turnstile{margin-top:16px;min-height:65px}
+  button{align-self:flex-start;margin-top:12px;height:44px;padding:0 18px;border:0;border-radius:8px;background:#5266a8;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+  button:hover{background:#657bc0}
+  button:disabled{opacity:.6;cursor:wait}
+  .status{min-height:1.4em;margin:10px 0 0;line-height:1.5}
+  .status[data-tone='ok']{color:#bdf0d2}
+  .status[data-tone='error']{color:#ffc2c8}
+  .status :global(a){color:#aec4ff}
+  .dev-note{margin:14px 0 0;color:#f5dc9d;font-size:.85rem}
+</style>

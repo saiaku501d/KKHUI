@@ -178,6 +178,7 @@ export async function handleApi(request, env, url, {now = new Date(), fetcher = 
       // A new game: only where its page is (the platform), not the address, until the moderator adds it.
       if (payload.kind === "game") return {ref: row.id, kind: "game", platform: platformFromUrl(payload.url) ?? "website", fields: [],
         status: row.status, createdAt: row.created_at};
+      if (payload.kind === "news") return {ref: row.id, kind: "news", gameId: payload.gameId, fields: [], status: row.status, createdAt: row.created_at};
       if (payload.kind === "developer") return {ref: row.id, kind: "developer", developerId: payload.developerId,
         fields: Object.keys(payload.changes ?? {}), status: row.status, createdAt: row.created_at};
       return {ref: row.id, gameId: payload.gameId, fields: Object.keys(payload.changes ?? (payload.field ? {[payload.field]: ""} : {})),

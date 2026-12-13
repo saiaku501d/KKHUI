@@ -19,6 +19,12 @@ export function suggestionNote({id, suggestion, title, origin}) {
     ...(suggestion.comment ? ["Є коментар"] : []),
     `${origin}/edits/?ref=${id}`,
   ].join("\n");
+  if (suggestion.kind === "news") return [
+    `Нова новина ${id}: ${title || "гра"} (${suggestion.gameId})`,
+    ...(suggestion.author ? [`Підпис: ${suggestion.author}`] : []),
+    ...(suggestion.comment ? ["Є коментар"] : []),
+    `${origin}/edits/?ref=${id}`,
+  ].join("\n");
   const developer = suggestion.kind === "developer";
   const labels = developer ? developerSuggestionFields : suggestionFields;
   const fields = Object.keys(suggestion.changes).map(key => labels[key]?.label ?? key);

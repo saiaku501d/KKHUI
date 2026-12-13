@@ -41,7 +41,7 @@ const options = (entries, selected) => entries.map(([value, label]) =>
   `<option value="${esc(value)}"${value === selected ? " selected" : ""}>${esc(label)}</option>`).join("");
 
 /** The page; `draft` is the post read by «Підтягнути текст», ready to be titled and saved. */
-export async function renderNewsEditor(csrfToken, {notice = "", gameId = "", draft = null, error = ""} = {}) {
+export async function renderNewsEditor(csrfToken, {notice = "", gameId = "", url = "", draft = null, error = ""} = {}) {
   const {games, news} = await loadState();
   const gameChoices = [["", "— Обери гру —"], ...games.map(game => [game.id, gameName(game)])];
   const selectedGame = draft?.gameId ?? gameId;
@@ -58,7 +58,7 @@ export async function renderNewsEditor(csrfToken, {notice = "", gameId = "", dra
   <section class="card"><h2>1. Допис</h2>
     <form method="post" action="/news-editor/fetch">${token}
       <label>Гра</label><select name="gameId" required>${options(gameChoices, selectedGame)}</select>
-      <label>Посилання на допис</label><input name="url" type="url" required placeholder="https://t.me/канал/123" value="${esc(draft?.url ?? "")}">
+      <label>Посилання на допис</label><input name="url" type="url" required placeholder="https://t.me/канал/123" value="${esc(draft?.url ?? url)}">
       <button type="submit">Підтягнути текст</button>
     </form>
   </section>

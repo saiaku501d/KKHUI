@@ -358,6 +358,10 @@ function detailHtml(item) {
     }
   } else if (item.origin === "community") {
     compare = `<h3>Повідомлення</h3><p class="summary">${escapeHtml(d.message ?? item.summary)}</p>`;
+    // A visitor's news: the news editor with the game and the post already there.
+    if (d.type === "news" && item.gameId && sourceHref(d.sourceUrls?.[0])) {
+      compare += `<p><a class="button" href="/news-editor?${escapeHtml(new URLSearchParams({ game: item.gameId, url: d.sourceUrls[0] }).toString())}">Відкрити в редакторі новин</a></p>`;
+    }
     // A visitor's new game: the form of a new game with its link already there.
     if (d.type === "new_game" && !item.gameId && sourceHref(d.sourceUrls?.[0])) {
       compare += `<p><a class="button" href="/game-editor/new?${escapeHtml(new URLSearchParams({ link: d.sourceUrls[0] }).toString())}">Створити гру з цим посиланням</a></p>`;
@@ -565,7 +569,7 @@ const server = createServer(async (req, res) => {
       res.writeHead(303, {Location: location, "Cache-Control": "no-store"});
       res.end();
     } else if (req.method === "GET" && url.pathname === "/news-editor") {
-      respond(res, 200, await renderNewsEditor(csrfToken, {notice: url.searchParams.get("notice") ?? "", gameId: url.searchParams.get("game") ?? ""}));
+      respond(res, 200, await renderNewsEditor(csrfToken, {notice: url.searchParams.get("notice") ?? "", gameId: url.searchParams.get("game") ?? "", url: url.searchParams.get("url") ?? ""}));
     } else if (req.method === "POST" && ["/news-editor/fetch", "/news-editor/save"].includes(url.pathname)) {
       if (!isAllowedFormRequest(req)) {
         respond(res, 403, "Неприпустимий запит", "text/plain; charset=utf-8");
