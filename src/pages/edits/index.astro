@@ -55,6 +55,7 @@ const live = {
     {/* The ways to help, as buttons; the lists of edits follow. */}
     <nav class="actions" aria-label="Як допомогти">
       <a class="action primary" href="/suggest-game/"><strong>Запропонувати гру</strong><span>Посилання на сторінку й підтвердження, що розробник з України</span></a>
+      <a class="action" href="/suggest-developer/"><strong>Запропонувати розробника</strong><span>Назва, сторінка й підтвердження, що з України</span></a>
       <a class="action" href="/games/"><strong>Виправити гру чи розробника</strong><span>«Редагування й історія змін» на їхній сторінці</span></a>
       <a class="action" href="/guide/"><strong>Посібник з правок</strong><span>Що й як заповнювати</span></a>
       <a class="action" href="/data-sources/"><strong>Що каталог збирає сам</strong><span>Steam, itch.io та інші джерела</span></a>
@@ -175,11 +176,13 @@ const live = {
     const record = developerId ? live.developers[developerId] : gameId ? live.games[gameId] : undefined;
     // A news suggestion: the game and «Новина з Telegram», never the post until the moderator adds it.
     subject.append(item.kind === 'game' ? `Нова гра · ${live.platforms[item.platform ?? ''] ?? 'сайт'}`
+      : item.kind === 'new_developer' ? `Новий розробник · ${live.platforms[item.platform ?? ''] ?? 'сайт'}`
       : record ? make('a', { href: record.href, textContent: record.name }) : 'Запис каталогу');
     const labels = item.kind === 'developer' ? live.developerFields : live.fields;
     // A claim or a dispute: only that there is one — its kind and text wait for the moderator.
-    const names = item.kind === 'game' ? ['Додати до каталогу'] : item.kind === 'news' ? ['Новина з Telegram']
-      : item.kind === 'claim' ? ['Твердження'] : item.kind === 'dispute' ? ['Оскарження твердження'] : item.fields.map(key => labels[key] ?? key);
+    const names = item.kind === 'game' || item.kind === 'new_developer' ? ['Додати до каталогу'] : item.kind === 'news' ? ['Новина з Telegram']
+      : item.kind === 'claim' ? ['Твердження'] : item.kind === 'dispute' ? ['Оскарження твердження']
+      : item.kind === 'material' ? ['Матеріал'] : item.fields.map(key => labels[key] ?? key);
     li.append(meta, subject, make('span', { className: 'fields', textContent: names.join(', ') || 'Правка' }),
       make('span', { className: 'status', textContent: state.label }));
     return li;

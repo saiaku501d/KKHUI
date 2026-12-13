@@ -168,6 +168,21 @@ test('правка розробника — правка черги розроб
   assert.match(missing.message.message, /Країна: Україна\nРозробника не знайдено в каталозі\./);
 });
 
+test('псевдоніми й опис нового посилання стають полями правки розробника', () => {
+  const developer = { id: 'dev-a', slug: 'dev-a', name: 'Студія А', country: 'Україна', type: 'studio', links: [],
+    aliases: [{ name: 'Old', platform: 'other', sourceUrl: 'https://old.example/' }, { name: 'Keep', platform: 'patreon' }] };
+  const patreon = 'https://www.patreon.com/cw/dev-a';
+  const { edit } = suggestionToQueue({ id: '7K2MXQ4P', createdAt: '2026-12-13T10:00:00.000Z', kind: 'developer', developerId: 'dev-a', changes: {
+    sourceDescriptions: [{ url: patreon, text: 'About the studio.' }], links: { added: [{ url: patreon, distribution: false }], marked: [] },
+    aliases: { added: [{ name: 'New name', sourceUrl: patreon }, { name: 'keep', sourceUrl: patreon }], removed: ['old'] } } }, [game], [developer]);
+  const after = Object.fromEntries(edit.changes.map(change => [change.field, change.after]));
+  assert.deepEqual(after.aliases, [{ name: 'Keep', platform: 'patreon' }, { name: 'New name', platform: 'patreon', sourceUrl: patreon }], 'наявне ім\'я не дублюється');
+  assert.deepEqual(after.sourceDescriptions, [{ linkId: after.links[0].id, language: 'en', text: 'About the studio.', observedOn: '2026-12-13' }], 'опис — нового посилання');
+  const form = file('src/components/SuggestForm.astro');
+  assert.match(form, /if \(linkId\.startsWith\('new:'\)\) return text \? \[\{ url: linkId\.slice\(4\), text \}\] : \[\];/);
+  assert.match(form, /group\.label = 'Нові посилання цієї пропозиції';/);
+});
+
 test('форма розробника — та сама, що й гри; у бічній панелі розробника — «Запропонувати правку»', () => {
   const page = file('src/pages/developers/[slug]/suggest.astro');
   assert.match(page, /<SuggestForm subject=\{\{ kind: 'developer', id: developer\.id/);
@@ -190,7 +205,7 @@ test('новина — повідомлення в черзі з дописом;
   assert.match(suggestionToQueue({ ...proposal, url: 'https://t.me/Other/1' }, [withChannel], [], {}, context).message.message, /^Канал не серед посилань гри/);
   assert.match(suggestionToQueue(proposal, [withChannel], [], {}, { ...context, news: [{ url: 'https://t.me/DevChannel/497' }] }).message.message, /^Цей допис уже є серед новин гри\./);
   assert.match(file('scripts/editor-panel.mjs'), /d\.type === "news" && item\.gameId/);
-  assert.match(file('scripts/review-queue.mjs'), /"correction", "news", "claim", "claim_dispute", "other"/);
+  assert.match(file('scripts/review-queue.mjs'), /"correction", "news", "claim", "claim_dispute", "material", "new_developer", "other"/);
   const { renderNewsEditor } = await import('../scripts/news-editor.mjs');
   assert.match(await renderNewsEditor('token', { gameId: 'game-001', url: 'https://t.me/DevChannel/497' }), /name="url" type="url" required placeholder="https:\/\/t\.me\/канал\/123" value="https:\/\/t\.me\/DevChannel\/497"/);
   const page = file('src/pages/games/[slug]/suggest-news.astro');
@@ -233,6 +248,40 @@ test('твердження на сторінках: «Додати твердж�
   const claim = file('src/pages/suggest-claim.astro');
   assert.match(claim, /filter\(item => !automaticClaimReasons\.includes\(item\.id\)\)/, 'автоматичних тверджень у списку немає');
   assert.match(claim, /<option value="other">Інше — опишу сам<\/option>/);
+});
+
+test('матеріал — повідомлення з посиланням у редактор матеріалів; наявний матеріал чи власне посилання — так і сказано', async () => {
+  const withLink = { ...game, links: [{ id: 'site', platform: 'website', label: 'Сайт', url: 'https://cradle.example/', roles: ['official'], public: true }] };
+  const proposal = { id: '6S8UVW2X', kind: 'material', subjectKind: 'game', subjectId: 'game-cradle', url: 'https://www.youtube.com/watch?v=abcdefghijk', author: 'Тарас' };
+  const { message } = suggestionToQueue(proposal, [withLink], [], {}, { materials: [] });
+  assert.deepEqual([message.type, message.gameId, message.sourceUrls], ['material', 'game-cradle', [proposal.url]]);
+  assert.match(message.message, /^Адреса: https:\/\/www\.youtube\.com\/watch\?v=abcdefghijk\nПідпис: Тарас$/);
+  assert.deepEqual(Object.fromEntries(new URL(message.editor, 'http://127.0.0.1').searchParams), { subject: 'game:game-cradle', url: proposal.url });
+  assert.match(suggestionToQueue(proposal, [withLink], [], {}, { materials: [{ url: proposal.url }] }).message.message, /^Цей матеріал уже є в каталозі\./);
+  assert.match(suggestionToQueue({ ...proposal, url: 'https://www.cradle.example' }, [withLink], [], {}, { materials: [] }).message.message, /^Це посилання самого запису/);
+  assert.match(file('scripts/editor-panel.mjs'), /d\.type === "material" && typeof d\.editor === "string" && d\.editor\.startsWith\("\/materials-editor\?"\)/);
+  const { renderMaterialsEditor } = await import('../scripts/materials-editor.mjs');
+  assert.match(await renderMaterialsEditor('token', { subject: 'game:game-001', url: 'https://www.youtube.com/watch?v=abcdefghijk' }),
+    /name="url" type="url" required placeholder="[^"]*" value="https:\/\/www\.youtube\.com\/watch\?v=abcdefghijk"/);
+  for (const page of ['src/pages/games/[slug]/index.astro', 'src/pages/developers/[slug].astro']) assert.match(file(page), /label: '\+ Запропонувати матеріал'/, page);
+  assert.match(file('src/pages/suggest-material.astro'), /blockedUrlIssue\(value, \{ allowForum: true \}\)/);
+});
+
+test('новий розробник — повідомлення з кнопкою «Створити розробника»; наявний (за сторінкою, назвою чи псевдонімом) — так і сказано', () => {
+  const developers = [{ id: 'dev-a', name: 'Студія А', aliases: [{ name: 'Studio A', platform: 'patreon' }], links: [{ url: 'https://studio-a.itch.io' }] }];
+  const proposal = { id: '8V2WXY4Z', kind: 'new_developer', name: 'Нова студія', url: 'https://new.itch.io', proof: 'Профіль: Україна', author: 'Тарас' };
+  const { message } = suggestionToQueue(proposal, [game], developers);
+  assert.deepEqual([message.type, message.developerId, message.sourceUrls], ['new_developer', null, ['https://new.itch.io']]);
+  assert.match(message.message, /^Назва: Нова студія\nСторінка: https:\/\/new\.itch\.io\nПідтвердження, що розробник з України: Профіль: Україна/);
+  assert.equal(message.editor, '/developer-editor/new?name=%D0%9D%D0%BE%D0%B2%D0%B0+%D1%81%D1%82%D1%83%D0%B4%D1%96%D1%8F&link=https%3A%2F%2Fnew.itch.io');
+  for (const known of [{ url: 'https://www.studio-a.itch.io/' }, { name: 'студія а' }, { name: 'STUDIO A' }]) {
+    const repeated = suggestionToQueue({ ...proposal, ...known }, [game], developers).message;
+    assert.match(repeated.message, /^Цей розробник уже є в каталозі: Студія А\./, JSON.stringify(known));
+    assert.equal(repeated.editor, undefined, 'створювати вдруге нічого');
+  }
+  assert.match(file('scripts/editor-panel.mjs'), /d\.type === "new_developer" && !item\.developerId/);
+  assert.match(file('src/pages/edits/index.astro'), /<a class="action" href="\/suggest-developer\/"><strong>Запропонувати розробника<\/strong>/);
+  assert.match(file('src/pages/suggest-developer.astro'), /kind: 'new_developer', name: values\.get\('name'\)/);
 });
 
 test('повідомлення відвідувача в публічному «На перевірці» має номер — без типу й тексту', async () => {

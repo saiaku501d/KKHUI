@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ShortSuggestForm from '../components/ShortSuggestForm.astro';
+import developers from '../data/developers.json';
+import { proofLimits, suggestionLimits } from '../../worker/suggestions.js';
+import { addressKey } from '../../scripts/link-policy.mjs';
+
+/**
+ * A visitor's new developer: the name, a page of the developer and a proof that the developer is from Ukraine. Sent
+ * to the site's Worker (kind «new_developer»); the moderator adds the developer.
+ */
+// The catalog's developers by their pages, names and aliases, to say at once that one is here already.
+const known = developers.map(developer => ({
+  name: developer.name, href: `/developers/${developer.slug}/`,
+  names: [developer.name, ...developer.aliases.map(alias => alias.name)].map(name => name.toLocaleLowerCase('uk')),
+  keys: developer.links.map(link => addressKey(link.url)),
+}));
+const tracker = 'https://chromewebstore.google.com/detail/pohraine-hrai-steam-devel/mcmmldkegalnagpcokhkppcpjecfcfje';
+---
+<BaseLayout title="Запропонувати розробника" description="Запропонувати українського розробника для каталогу." noindex>
+  <ShortSuggestForm title="Запропонувати розробника" hook="data-developer-form">
+    <p class="lead" slot="lead">
+      Знаєш українського розробника, якого ще немає в каталозі? Дай назву й посилання на його сторінку. Якщо є гра —
+      краще <a href="/suggest-game/">запропонуй гру</a>: розробник додасться разом із нею.
+    </p>
+
+    <label for="name">Назва розробника</label>
+    <input id="name" name="name" type="text" maxlength="300" autocomplete="off" required />
+
+    <label for="url">Сторінка розробника</label>
+    <input id="url" name="url" type="url" maxlength={suggestionLimits.sourceUrl} placeholder="https://…" inputmode="url" required />
+    <small class="hint" data-known-note>Крамниця, сайт, Patreon, профіль у соцмережі чи на форумі — сторінка самого розробника.</small>
+
+    <label for="proof">Підтвердження, що розробник з України</label>
+    <textarea id="proof" name="proof" rows="3" maxlength={proofLimits.max} required></textarea>
+    <small class="hint">Хоча б одне: країна в профілі, допис розробника чи запис в іншій базі — наприклад, у розширенні{' '}
+      <a href={tracker} target="_blank" rel="noopener noreferrer">POHRAI/NE HRAI: Steam Developers Tracker</a>.</small>
+    <script is:inline type="application/json" data-known-developers set:html={JSON.stringify(known).replaceAll('<', '\\u003c')} />
+
+    <section class="next" slot="after" aria-labelledby="next-title">
+      <h2 id="next-title">Що далі</h2>
+      <ol>
+        <li>Модератор перевіряє розробника й підтвердження.</li>
+        <li>Після прийняття розробник з'явиться в каталозі. Його ігри додаються окремо — <a href="/suggest-game/">запропонуй їх</a>.</li>
+        <li>Стан пропозиції видно на сторінці <a href="/edits/">«Долучитися»</a> за номером.</li>
+      </ol>
+    </section>
+  </ShortSuggestForm>
+</BaseLayout>
+
+<script>
+  import { sendSuggestion } from '../lib/send-suggestion';
+  import { addressKey, blockedUrlIssue } from '../../scripts/link-policy.mjs';
+
+  type Known = { name: string; href: string; names: string[]; keys: string[] };
+  const form = document.querySelector<HTMLFormElement>('[data-developer-form]');
+  if (form) {
+    const known: Known[] = JSON.parse(form.querySelector('[data-known-developers]')?.textContent || '[]');
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const name = form.querySelector<HTMLInputElement>('#name')!;
+    const url = form.querySelector<HTMLInputElement>('#url')!;
+    const note = form.querySelector<HTMLElement>('[data-known-note]')!;
+    const hint = note.textContent ?? '';
+    // Under the page: a developer the catalog has (by page, name or alias), or why the address cannot be taken.
+    const describe = () => {
+      note.dataset.tone = '';
+      note.replaceChildren(hint);
+      const page = url.value.trim();
+      const issue = page ? blockedUrlIssue(page, { allowForum: true }) : null;
+      if (issue) { note.dataset.tone = 'error'; note.textContent = issue; return; }
+      const title = name.value.trim().toLocaleLowerCase('uk');
+      const found = known.find(item => (page && item.keys.includes(addressKey(page))) || (title && item.names.includes(title)));
+      if (found) {
+        note.dataset.tone = 'error';
+        note.replaceChildren('Цей розробник уже є в каталозі: ', Object.assign(document.createElement('a'), { href: found.href, textContent: found.name }),
+          '. Виправлення — через «Редагування й історія змін» на його сторінці.');
+      }
+    };
+    name.addEventListener('input', describe);
+    url.addEventListener('input', describe);
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const values = new FormData(form);
+      const sent = await sendSuggestion(form, { kind: 'new_developer', name: values.get('name'), url: values.get('url'), proof: values.get('proof'),
+        comment: values.get('comment'), author: values.get('author') }, status);
+      if (sent) describe();
+    });
+  }
+</script>
+
+<style>
+  [data-known-note][data-tone='error']{color:#ffc2c8}
+  .next{margin-top:30px;padding:14px 18px;border:1px solid #2c3546;border-radius:10px;background:#12161d}
+  .next h2{margin:0 0 8px;font-size:1rem}
+  .next ol{margin:0;padding-left:1.2em;color:#c9d2e0;font-size:.9rem;line-height:1.6}
+  .next a{color:#aec4ff}
+</style>

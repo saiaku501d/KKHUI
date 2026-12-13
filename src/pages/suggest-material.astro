@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ShortSuggestForm from '../components/ShortSuggestForm.astro';
+import games from '../data/games.json';
+import developers from '../data/developers.json';
+import materials from '../data/game-materials.json';
+import { suggestionLimits } from '../../worker/suggestions.js';
+import { addressKey } from '../../scripts/link-policy.mjs';
+
+/**
+ * A visitor's material about a game or a developer (/suggest-material/?kind=game&id=…, from the side panel of its
+ * page): a review, a video, an interview, a guide or an unofficial resource — the address only. The moderator fills
+ * in the type and the title in the materials editor.
+ */
+const records = Object.fromEntries([
+  ...games.map(game => [`game:${game.id}`, { name: game.title || game.originalTitle, href: `/games/${game.slug}/`, own: game.links.map(link => addressKey(link.url)) }]),
+  ...developers.map(developer => [`developer:${developer.id}`, { name: developer.name, href: `/developers/${developer.slug}/`, own: developer.links.map(link => addressKey(link.url)) }]),
+]);
+// The addresses the catalog has already, to say so at once.
+const known = (materials as { url: string }[]).map(item => addressKey(item.url));
+---
+<BaseLayout title="Запропонувати матеріал" description="Запропонувати матеріал про гру чи розробника." noindex>
+  <ShortSuggestForm title="Запропонувати матеріал" hook="data-material-form">
+    <p class="lead" slot="lead">
+      Огляд, відео, інтерв'ю, гайд чи фанатський ресурс (вікі, спільнота) про гру чи розробника. Дай посилання — тип і
+      назву підготує модератор.
+    </p>
+    <p class="hint" data-subject>Відкрий цю сторінку з бічної панелі гри чи розробника — «Редагування й історія змін».</p>
+
+    <label for="url">Посилання на матеріал</label>
+    <input id="url" name="url" type="url" maxlength={suggestionLimits.sourceUrl} placeholder="https://…" inputmode="url" required />
+    <small class="hint" data-url-note>Не файлообмінники, теми із завантаженнями, торенти, зламані версії, російські ресурси й російськомовні матеріали.</small>
+    <script is:inline type="application/json" data-material-data set:html={JSON.stringify({ records, known }).replaceAll('<', '\\u003c')} />
+  </ShortSuggestForm>
+</BaseLayout>
+
+<script>
+  import { sendSuggestion } from '../lib/send-suggestion';
+  import { addressKey, blockedUrlIssue } from '../../scripts/link-policy.mjs';
+
+  type Data = { records: Record<string, { name: string; href: string; own: string[] }>; known: string[] };
+  const form = document.querySelector<HTMLFormElement>('[data-material-form]');
+  if (form) {
+    const data: Data = JSON.parse(form.querySelector('[data-material-data]')?.textContent || '{}');
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const params = new URLSearchParams(location.search);
+    const kind = params.get('kind') === 'developer' ? 'developer' : 'game';
+    const id = params.get('id') ?? '';
+    const record = data.records[`${kind}:${id}`];
+    if (record) {
+      form.querySelector('[data-subject]')!.replaceChildren(`Про ${kind === 'game' ? 'гру' : 'розробника'}: `,
+        Object.assign(document.createElement('a'), { href: record.href, textContent: record.name }));
+      const back = document.querySelector<HTMLAnchorElement>('[data-back]')!;
+      back.href = record.href;
+      back.querySelector('[data-back-label]')!.textContent = record.name;
+    }
+    const url = form.querySelector<HTMLInputElement>('#url')!;
+    const note = form.querySelector<HTMLElement>('[data-url-note]')!;
+    const hint = note.textContent ?? '';
+    // Under the address: why it cannot be taken, or that the catalog has it (as a material or as the record's own link).
+    const problem = () => {
+      const value = url.value.trim();
+      if (!value) return '';
+      const issue = blockedUrlIssue(value, { allowForum: true });
+      if (issue) return issue;
+      if (data.known.includes(addressKey(value))) return 'Цей матеріал уже є в каталозі.';
+      if (record?.own.includes(addressKey(value))) return 'Це посилання самого запису, а не матеріал про нього.';
+      return '';
+    };
+    url.addEventListener('input', () => {
+      const why = problem();
+      note.dataset.tone = why ? 'error' : '';
+      note.textContent = why || hint;
+    });
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      status.dataset.tone = 'error';
+      if (!record) { status.textContent = 'Невідомо, про який запис матеріал: відкрий форму зі сторінки гри чи розробника.'; return; }
+      const why = problem();
+      if (why) { status.textContent = why; return; }
+      const values = new FormData(form);
+      await sendSuggestion(form, {
+        kind: 'material', subjectKind: kind, subjectId: id, subjectTitle: record.name, url: values.get('url'),
+        comment: values.get('comment'), author: values.get('author'),
+      }, status);
+    });
+  }
+</script>
+
+<style>
+  [data-url-note][data-tone='error']{color:#ffc2c8}
+</style>

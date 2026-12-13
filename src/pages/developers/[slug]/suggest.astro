@@ -19,6 +19,7 @@ export function getStaticPaths() {
 
 type DeveloperLink = { id: string; platform: string; label: string; url: string; roles: string[]; public: boolean; inactive?: { since: string; note?: string } };
 type Developer = (typeof developers)[number] & { links: DeveloperLink[]; profile?: { about?: string };
+  aliases: { name: string; platform: string; sourceUrl?: string }[];
   sourceDescriptions?: { linkId: string; language: string; text: string; observedOn: string }[] };
 const { developer } = Astro.props as { developer: Developer };
 
@@ -43,14 +44,16 @@ const descriptionSources = sourceChoices(developer, 'developer')
 const fields = Object.entries(developerSuggestionFields).map(([key, field]) => ({
   hint: hints[key], key, label: field.label, kind: field.kind, max: field.max,
   raw: field.kind === 'descriptions' ? '[]' : field.kind === 'links' ? JSON.stringify({ added: [], marked: [] })
+    : field.kind === 'aliases' ? JSON.stringify({ added: [], removed: [] })
     : field.kind === 'choice' ? currentKeys[key] ?? '' : currentValues[key] ?? '',
-  rawLabel: field.kind === 'links' || field.kind === 'descriptions' ? '' : currentValues[key] ?? '',
+  rawLabel: ['links', 'descriptions', 'aliases'].includes(field.kind) ? '' : currentValues[key] ?? '',
   rawKey: currentKeys[key] ?? '', text: currentValues[key] ?? '', date: null, developers: [],
+  aliases: field.kind === 'aliases' ? developer.aliases.map(alias => ({ name: alias.name, short: alias.sourceUrl ? shortUrl(alias.sourceUrl) : alias.platform })) : [],
   options: (field.options ?? []).map((value: string) => ({ value, label: developerTypeLabels[value] ?? value })),
 }));
 // Fields in collapsible groups; each field of the suggestion is in exactly one group (a test checks it).
 const fieldGroups = [
-  { key: 'main', title: 'Основне', keys: ['name', 'country', 'type'] },
+  { key: 'main', title: 'Основне', keys: ['name', 'aliases', 'country', 'type'] },
   { key: 'links', title: 'Посилання', keys: ['links'] },
   { key: 'description', title: 'Опис', keys: ['about', 'sourceDescriptions'] },
 ];

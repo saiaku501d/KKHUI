@@ -19,8 +19,14 @@ export function suggestionNote({id, suggestion, title, origin}) {
     ...(suggestion.comment ? ["Є коментар"] : []),
     `${origin}/edits/?ref=${id}`,
   ].join("\n");
-  if (suggestion.kind === "claim" || suggestion.kind === "dispute") return [
-    `${suggestion.kind === "claim" ? "Нове твердження" : "Оскарження твердження"} ${id}: ${title || suggestion.subjectId}`,
+  if (suggestion.kind === "new_developer") return [
+    `Новий розробник ${id}: ${gameTitleHint(suggestion.name) || "—"} (${platformName(platformFromUrl(suggestion.url) ?? "website")})`,
+    ...(suggestion.author ? [`Підпис: ${suggestion.author}`] : []),
+    ...(suggestion.comment ? ["Є коментар"] : []),
+    `${origin}/edits/?ref=${id}`,
+  ].join("\n");
+  if (["claim", "dispute", "material"].includes(suggestion.kind)) return [
+    `${{claim: "Нове твердження", dispute: "Оскарження твердження", material: "Новий матеріал"}[suggestion.kind]} ${id}: ${title || suggestion.subjectId}`,
     ...(suggestion.author ? [`Підпис: ${suggestion.author}`] : []),
     `${origin}/edits/?ref=${id}`,
   ].join("\n");

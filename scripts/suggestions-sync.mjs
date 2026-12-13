@@ -70,25 +70,32 @@ function withLinks(links, {added = [], marked = []}, suggestionId, kind = "game"
 function withDescriptions(game, entries, developers, observedOn, kind = "game") {
   const choices = sourceChoices(game, kind, developers);
   const next = [...(game.sourceDescriptions ?? [])];
-  for (const {linkId, text} of entries) {
+  for (const entry of entries) {
+    // A description of a link this suggestion adds names it by its address: the link is in place by now.
+    const linkId = entry.linkId ?? (game.links ?? []).find(link => sameAddress(link.url, entry.url))?.id;
+    const {text} = entry;
+    if (!linkId) continue;
     const link = choices.find(choice => choice.link.id === linkId)?.link;
     if (!link?.public || !isActiveLink(link)) continue;
-    const index = next.findIndex(entry => entry.linkId === linkId);
+    const index = next.findIndex(item => item.linkId === linkId);
     // A game's itch.io description comes from its sync; a developer's descriptions are not collected by themselves.
     if (index < 0 && kind === "game" && link.platform === "itch") continue;
     const language = detectLanguage(text) || next[index]?.language || "other";
     if (language === "ru") continue;
-    const entry = {linkId, language, text, observedOn: next[index]?.observedOn ?? observedOn};
-    if (index < 0) next.push(entry); else next[index] = entry;
+    const stored = {linkId, language, text, observedOn: next[index]?.observedOn ?? observedOn};
+    if (index < 0) next.push(stored); else next[index] = stored;
   }
   const order = choices.map(choice => choice.link.id);
   return next.sort((a, b) => order.indexOf(a.linkId) - order.indexOf(b.linkId));
 }
 
+/** The suggested fields, links first: a description may cite a link the same suggestion adds. */
+const linksFirst = changes => Object.entries(changes).sort(([a], [b]) => Number(b === "links") - Number(a === "links"));
+
 /** The game with the suggested values in place (the fields of the game itself; its catalog description is apart). */
 function withSuggestion(game, changes, {games = [], developers = [], suggestionId = "", observedOn} = {}) {
   const next = structuredClone(game);
-  for (const [key, value] of Object.entries(changes)) {
+  for (const [key, value] of linksFirst(changes)) {
     const spec = suggestionFields[key];
     if (!spec || spec.edit) continue;
     const [section, part] = spec.field.split(".");
@@ -123,7 +130,10 @@ function withSuggestion(game, changes, {games = [], developers = [], suggestionI
 /** A suggested value in words, for the moderator's message. */
 function describe(key, value, developers) {
   if (Array.isArray(value)) return value.map(id => developers?.find(item => item.id === id)?.name ?? `${id} (немає в каталозі)`).join(", ");
-  if (key === "sourceDescriptions" && Array.isArray(value)) return value.map(entry => `${entry.linkId}: ${entry.text.slice(0, 200)}${entry.text.length > 200 ? "…" : ""}`).join("; ");
+  if (key === "aliases" && value && typeof value === "object") return [
+    ...(value.added ?? []).map(alias => `+ ${alias.name} (${alias.sourceUrl})`), ...(value.removed ?? []).map(name => `− ${name}`),
+  ].join("; ");
+  if (key === "sourceDescriptions" && Array.isArray(value)) return value.map(entry => `${entry.linkId ?? entry.url}: ${entry.text.slice(0, 200)}${entry.text.length > 200 ? "…" : ""}`).join("; ");
   if (key === "catalogDescription" || key === "about") return `${value.slice(0, 200)}${value.length > 200 ? "…" : ""}`;
   if (key === "links" && value && typeof value === "object") return [
     ...(value.added ?? []).map(link => `+ ${link.url}${link.distribution ? " (тут можна отримати гру)" : ""}`),
@@ -141,11 +151,19 @@ function describe(key, value, developers) {
 /** The developer with the suggested values in place. */
 function withDeveloperSuggestion(developer, changes, {suggestionId, observedOn}) {
   const next = structuredClone(developer);
-  for (const [key, value] of Object.entries(changes)) {
+  for (const [key, value] of linksFirst(changes)) {
     const spec = developerSuggestionFields[key];
     if (!spec) continue;
     if (spec.field === "links") next.links = withLinks(next.links ?? [], value, suggestionId, "developer");
     else if (spec.field === "profile") next.profile = {...next.profile, about: value};
+    else if (spec.field === "aliases") {
+      // Other names: the removed ones go (by name), new ones come with the page that shows them.
+      const removed = new Set(value.removed.map(name => name.toLowerCase()));
+      const aliases = (next.aliases ?? []).filter(alias => !removed.has(alias.name.toLowerCase()));
+      for (const {name, sourceUrl} of value.added)
+        if (!aliases.some(alias => alias.name.toLowerCase() === name.toLowerCase())) aliases.push({name, platform: platformFromUrl(sourceUrl) ?? "website", sourceUrl});
+      next.aliases = aliases;
+    }
     else if (spec.field === "sourceDescriptions") {
       next.sourceDescriptions = withDescriptions(next, value, [], observedOn, "developer");
       if (!next.sourceDescriptions.length) delete next.sourceDescriptions;
@@ -185,6 +203,8 @@ export function suggestionToQueue(suggestion, games, developers, descriptions = 
   if (suggestion.kind === "developer") return developerToQueue(suggestion, developers);
   if (suggestion.kind === "news") return newsMessage(suggestion, games, developers, options);
   if (suggestion.kind === "claim" || suggestion.kind === "dispute") return claimMessage(suggestion, games, developers, options);
+  if (suggestion.kind === "material") return materialMessage(suggestion, games, developers, options);
+  if (suggestion.kind === "new_developer") return newDeveloperMessage(suggestion, developers ?? []);
   const game = games.find(item => item.id === suggestion.gameId);
   const title = game ? game.title || game.originalTitle || game.id : suggestion.gameId;
   const changes = suggestedChanges(suggestion);
@@ -275,6 +295,59 @@ function claimMessage(suggestion, games, developers, {standards = []}) {
   }};
 }
 
+/**
+ * A visitor's material as a message of the queue (type material), with a link to the materials editor with the
+ * record and the address filled in; one the catalog already has, or one of the record's own links, is said so.
+ */
+function materialMessage(suggestion, games, developers, {materials = []}) {
+  const record = suggestion.subjectKind === "developer"
+    ? developers?.find(item => item.id === suggestion.subjectId) : games.find(item => item.id === suggestion.subjectId);
+  const name = record ? record.name ?? (record.title || record.originalTitle) : suggestion.subjectId;
+  const subject = `${suggestion.subjectKind}:${suggestion.subjectId}`;
+  const known = materials.some(item => sameAddress(item.url, suggestion.url));
+  const own = (record?.links ?? []).some(link => sameAddress(link.url, suggestion.url));
+  return {message: {
+    id: suggestion.id, type: "material",
+    ...(suggestion.subjectKind === "developer" ? {developerId: record?.id ?? null} : {gameId: record?.id ?? null}),
+    title: `${name}: матеріал від відвідувача`,
+    message: [
+      ...(!record ? ["Запису не знайдено в каталозі."] : []),
+      ...(known ? ["Цей матеріал уже є в каталозі."] : []),
+      ...(own ? ["Це посилання самого запису, а не матеріал про нього."] : []),
+      `Адреса: ${suggestion.url}`, `Підпис: ${suggestion.author || "—"}`, suggestion.comment,
+    ].filter(Boolean).join("\n"),
+    sourceUrls: [suggestion.url], submittedAt: suggestion.createdAt,
+    editor: `/materials-editor?${new URLSearchParams({subject, url: suggestion.url})}`,
+  }};
+}
+
+/** The catalog's developer with this page, name or alias; null when none. */
+export function knownDeveloperOf({name, url}, developers) {
+  const same = value => String(value ?? "").trim().toLocaleLowerCase("uk") === String(name ?? "").trim().toLocaleLowerCase("uk");
+  return developers.find(developer => (developer.links ?? []).some(link => sameAddress(link.url, url))
+    || same(developer.name) || (developer.aliases ?? []).some(alias => same(alias.name))) ?? null;
+}
+
+/**
+ * A visitor's new developer as a message of the queue (type new_developer): the name, the page, the proof that the
+ * developer is from Ukraine; the panel offers to create the developer with this name and link. A developer the
+ * catalog already has is said so at the top.
+ */
+function newDeveloperMessage(suggestion, developers) {
+  const known = knownDeveloperOf(suggestion, developers);
+  return {message: {
+    id: suggestion.id, type: "new_developer", developerId: known?.id ?? null,
+    title: `Новий розробник (${suggestion.name}): пропозиція відвідувача`,
+    message: [
+      ...(known ? [`Цей розробник уже є в каталозі: ${known.name}.`] : []),
+      `Назва: ${suggestion.name}`, `Сторінка: ${suggestion.url}`, `Підтвердження, що розробник з України: ${suggestion.proof}`,
+      `Підпис: ${suggestion.author || "—"}`, suggestion.comment,
+    ].filter(Boolean).join("\n"),
+    sourceUrls: [suggestion.url], submittedAt: suggestion.createdAt,
+    ...(known ? {} : {editor: `/developer-editor/new?${new URLSearchParams({name: suggestion.name, link: suggestion.url})}`}),
+  }};
+}
+
 /** The catalog's game that already has this page (by address, or by the Steam AppID in it); null when none. */
 export function knownGameOf(url, games) {
   const appId = steamAppOfUrl(url);
@@ -332,6 +405,7 @@ export async function syncSuggestions({settings, fetcher = fetch, games, develop
     participation: JSON.parse(await readFile(at("src/data/participation.json"), "utf8")),
     news: JSON.parse(await readFile(at("src/data/game-news-manual.json"), "utf8")),
     standards: JSON.parse(await readFile(at("src/data/warning-standards.json"), "utf8")),
+    materials: JSON.parse(await readFile(at("src/data/game-materials.json"), "utf8")),
   };
   const edits = new Map();
   const messages = [];

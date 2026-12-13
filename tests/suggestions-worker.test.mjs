@@ -124,7 +124,7 @@ test('нова гра: адреса за правилами посилань, п
 
 test('правка розробника: назва, країна, тип, посилання, опис і описи з джерел; воєнний контекст і аватар — ні', async () => {
   const { developerSuggestionFields } = await import('../worker/suggestions.js');
-  assert.deepEqual(Object.keys(developerSuggestionFields), ['name', 'country', 'type', 'links', 'about', 'sourceDescriptions']);
+  assert.deepEqual(Object.keys(developerSuggestionFields), ['name', 'aliases', 'country', 'type', 'links', 'about', 'sourceDescriptions']);
   const input = { kind: 'developer', developerId: 'Voytsik-003', changes: { country: 'Україна', type: 'studio', about: 'Студія з Києва.' }, author: 'Тарас' };
   assert.deepEqual(checkSuggestion(input).suggestion, { kind: 'developer', developerId: 'Voytsik-003', changes: input.changes, author: 'Тарас' });
   const error = changes => checkSuggestion({ ...input, changes }).error;
@@ -191,6 +191,52 @@ test('автоматичні твердження у Worker\'і — ті сам�
   const { automaticClaimReasons } = await import('../worker/suggestions.js');
   const { standardRules } = await import('../scripts/warning-claims-core.mjs');
   assert.deepEqual([...automaticClaimReasons].sort(), Object.entries(standardRules).filter(([, rule]) => rule.verifiedFact).map(([id]) => id).sort());
+});
+
+test('псевдоніми й опис з нового посилання тієї самої пропозиції', () => {
+  const base = { kind: 'developer', developerId: 'Voytsik-003' };
+  const aliases = changes => checkSuggestion({ ...base, changes: { aliases: changes } });
+  assert.deepEqual(aliases({ added: [{ name: ' Ze  gamez ', sourceUrl: 'https://www.patreon.com/cw/zegamez' }], removed: ['Old'] }).suggestion.changes.aliases,
+    { added: [{ name: 'Ze gamez', sourceUrl: 'https://www.patreon.com/cw/zegamez' }], removed: ['Old'] });
+  assert.match(aliases({ added: [{ name: 'X' }], removed: [] }).error, /потрібна сторінка, де видно це ім'я/);
+  assert.match(aliases({ added: [{ name: 'https://spam.example', sourceUrl: 'https://x.example' }], removed: [] }).error, /без посилань/);
+  assert.match(aliases({ added: [], removed: [] }).error, /хоча б одне/);
+  const patreon = 'https://www.patreon.com/cw/dev';
+  const changes = { links: { added: [{ url: patreon }] }, sourceDescriptions: [{ url: patreon, text: 'About the studio.' }] };
+  assert.deepEqual(checkSuggestion({ ...base, changes }).suggestion.changes.sourceDescriptions, [{ url: patreon, text: 'About the studio.' }]);
+  assert.match(checkSuggestion({ ...base, changes: { sourceDescriptions: changes.sourceDescriptions } }).error, /додай його в блоці «Посилання»/);
+  assert.equal(checkSuggestion({ gameId: 'game-cradle', changes }).error, undefined, 'для гри так само');
+});
+
+test('матеріал: запис і адреса за правилами матеріалів; публічно — лише що є', async () => {
+  const material = { kind: 'material', subjectKind: 'game', subjectId: 'game-cradle', url: 'https://www.youtube.com/watch?v=abcdefghijk', comment: 'Огляд', author: 'Тарас' };
+  assert.deepEqual(checkSuggestion(material).suggestion, material);
+  assert.equal(checkSuggestion({ ...material, url: 'https://f95zone.to/threads/fanart.1/' }).error, undefined, 'тема без завантажень — ресурс, перевіряє модератор');
+  for (const url of ['https://mega.nz/x', 'https://game.ru/review', 'https://x.torrent.example/', 'http://blog.example/review'])
+    assert.ok(checkSuggestion({ ...material, url }).error, url);
+  assert.match(checkSuggestion({ ...material, subjectKind: 'studio' }).error, /Невідомий запис/);
+  const environment = env();
+  const { id } = await (await call(post({ ...material, subjectTitle: 'Cradle', turnstileToken: 'ok' }), environment)).json();
+  const [listed] = (await (await call(new Request(`${site}/api/suggestions/public`), environment)).json()).suggestions;
+  assert.deepEqual({ ...listed, createdAt: undefined }, { ref: id, kind: 'material', subjectKind: 'game', subjectId: 'game-cradle', fields: [], status: 'new', createdAt: undefined });
+  const { suggestionNote } = await import('../worker/telegram.js');
+  assert.match(suggestionNote({ id, suggestion: material, title: 'Cradle', origin: site }), new RegExp(`^Новий матеріал ${id}: Cradle\\n`));
+});
+
+test('новий розробник: назва, сторінка й підтвердження, що з України; публічно — лише майданчик', async () => {
+  const input = { kind: 'new_developer', name: ' Нова  Студія ', url: 'https://newstudio.itch.io', proof: 'Країна в профілі — Україна', author: 'Тарас' };
+  assert.deepEqual(checkSuggestion(input).suggestion, { ...input, name: 'Нова Студія' });
+  assert.equal(checkSuggestion({ ...input, url: 'https://f95zone.to/members/newstudio.1/' }).error, undefined, 'профіль на форумі — сторінка розробника');
+  assert.match(checkSuggestion({ ...input, proof: '' }).error, /підтвердження, що розробник з України/);
+  assert.match(checkSuggestion({ ...input, name: '' }).error, /Назва розробника/);
+  assert.match(checkSuggestion({ ...input, url: 'https://mega.nz/x' }).error, /Сторінка розробника/);
+  const environment = env();
+  const { id } = await (await call(post({ ...input, turnstileToken: 'ok' }), environment)).json();
+  const [listed] = (await (await call(new Request(`${site}/api/suggestions/public`), environment)).json()).suggestions;
+  assert.deepEqual({ ...listed, createdAt: undefined }, { ref: id, kind: 'new_developer', platform: 'itch', fields: [], status: 'new', createdAt: undefined });
+  assert.doesNotMatch(JSON.stringify(listed), /Студія|newstudio|Україна|Тарас/);
+  const { suggestionNote } = await import('../worker/telegram.js');
+  assert.match(suggestionNote({ id, suggestion: checkSuggestion(input).suggestion, origin: site }), new RegExp(`^Новий розробник ${id}: Нова Студія \\(itch\\.io\\)\\n`));
 });
 
 test('API: пропозиція зберігається з номером; IP не зберігається; модератор забирає й позначає взятими', async () => {
