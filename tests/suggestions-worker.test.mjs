@@ -223,6 +223,22 @@ test('матеріал: запис і адреса за правилами ма�
   assert.match(suggestionNote({ id, suggestion: material, title: 'Cradle', origin: site }), new RegExp(`^Новий матеріал ${id}: Cradle\\n`));
 });
 
+test('новий розробник: назва, сторінка й підтвердження, що з України; публічно — лише майданчик', async () => {
+  const input = { kind: 'new_developer', name: ' Нова  Студія ', url: 'https://newstudio.itch.io', proof: 'Країна в профілі — Україна', author: 'Тарас' };
+  assert.deepEqual(checkSuggestion(input).suggestion, { ...input, name: 'Нова Студія' });
+  assert.equal(checkSuggestion({ ...input, url: 'https://f95zone.to/members/newstudio.1/' }).error, undefined, 'профіль на форумі — сторінка розробника');
+  assert.match(checkSuggestion({ ...input, proof: '' }).error, /підтвердження, що розробник з України/);
+  assert.match(checkSuggestion({ ...input, name: '' }).error, /Назва розробника/);
+  assert.match(checkSuggestion({ ...input, url: 'https://mega.nz/x' }).error, /Сторінка розробника/);
+  const environment = env();
+  const { id } = await (await call(post({ ...input, turnstileToken: 'ok' }), environment)).json();
+  const [listed] = (await (await call(new Request(`${site}/api/suggestions/public`), environment)).json()).suggestions;
+  assert.deepEqual({ ...listed, createdAt: undefined }, { ref: id, kind: 'new_developer', platform: 'itch', fields: [], status: 'new', createdAt: undefined });
+  assert.doesNotMatch(JSON.stringify(listed), /Студія|newstudio|Україна|Тарас/);
+  const { suggestionNote } = await import('../worker/telegram.js');
+  assert.match(suggestionNote({ id, suggestion: checkSuggestion(input).suggestion, origin: site }), new RegExp(`^Новий розробник ${id}: Нова Студія \\(itch\\.io\\)\\n`));
+});
+
 test('API: пропозиція зберігається з номером; IP не зберігається; модератор забирає й позначає взятими', async () => {
   const environment = env();
   const created = await call(post(good), environment, { now: new Date('2026-12-11T10:00:00Z') });

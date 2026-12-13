@@ -362,6 +362,10 @@ function detailHtml(item) {
     if (["claim", "claim_dispute"].includes(d.type) && typeof d.editor === "string" && d.editor.startsWith("/warning-claims?")) {
       compare += `<p><a class="button" href="${escapeHtml(d.editor)}">${d.type === "claim" ? "Відкрити в редакторі тверджень" : "Відкрити твердження запису"}</a></p>`;
     }
+    // A visitor's new developer: the form of a new developer with the name and the link already there.
+    if (d.type === "new_developer" && !item.developerId && typeof d.editor === "string" && d.editor.startsWith("/developer-editor/new?")) {
+      compare += `<p><a class="button" href="${escapeHtml(d.editor)}">Створити розробника з цим посиланням</a></p>`;
+    }
     // A visitor's material: the materials editor with the record and the address already there.
     if (d.type === "material" && typeof d.editor === "string" && d.editor.startsWith("/materials-editor?")) {
       compare += `<p><a class="button" href="${escapeHtml(d.editor)}">Відкрити в редакторі матеріалів</a></p>`;

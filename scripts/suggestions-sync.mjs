@@ -204,6 +204,7 @@ export function suggestionToQueue(suggestion, games, developers, descriptions = 
   if (suggestion.kind === "news") return newsMessage(suggestion, games, developers, options);
   if (suggestion.kind === "claim" || suggestion.kind === "dispute") return claimMessage(suggestion, games, developers, options);
   if (suggestion.kind === "material") return materialMessage(suggestion, games, developers, options);
+  if (suggestion.kind === "new_developer") return newDeveloperMessage(suggestion, developers ?? []);
   const game = games.find(item => item.id === suggestion.gameId);
   const title = game ? game.title || game.originalTitle || game.id : suggestion.gameId;
   const changes = suggestedChanges(suggestion);
@@ -317,6 +318,33 @@ function materialMessage(suggestion, games, developers, {materials = []}) {
     ].filter(Boolean).join("\n"),
     sourceUrls: [suggestion.url], submittedAt: suggestion.createdAt,
     editor: `/materials-editor?${new URLSearchParams({subject, url: suggestion.url})}`,
+  }};
+}
+
+/** The catalog's developer with this page, name or alias; null when none. */
+export function knownDeveloperOf({name, url}, developers) {
+  const same = value => String(value ?? "").trim().toLocaleLowerCase("uk") === String(name ?? "").trim().toLocaleLowerCase("uk");
+  return developers.find(developer => (developer.links ?? []).some(link => sameAddress(link.url, url))
+    || same(developer.name) || (developer.aliases ?? []).some(alias => same(alias.name))) ?? null;
+}
+
+/**
+ * A visitor's new developer as a message of the queue (type new_developer): the name, the page, the proof that the
+ * developer is from Ukraine; the panel offers to create the developer with this name and link. A developer the
+ * catalog already has is said so at the top.
+ */
+function newDeveloperMessage(suggestion, developers) {
+  const known = knownDeveloperOf(suggestion, developers);
+  return {message: {
+    id: suggestion.id, type: "new_developer", developerId: known?.id ?? null,
+    title: `Новий розробник (${suggestion.name}): пропозиція відвідувача`,
+    message: [
+      ...(known ? [`Цей розробник уже є в каталозі: ${known.name}.`] : []),
+      `Назва: ${suggestion.name}`, `Сторінка: ${suggestion.url}`, `Підтвердження, що розробник з України: ${suggestion.proof}`,
+      `Підпис: ${suggestion.author || "—"}`, suggestion.comment,
+    ].filter(Boolean).join("\n"),
+    sourceUrls: [suggestion.url], submittedAt: suggestion.createdAt,
+    ...(known ? {} : {editor: `/developer-editor/new?${new URLSearchParams({name: suggestion.name, link: suggestion.url})}`}),
   }};
 }
 

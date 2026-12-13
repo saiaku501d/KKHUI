@@ -176,7 +176,7 @@ export async function handleApi(request, env, url, {now = new Date(), fetcher = 
     const suggestions = results.map(row => {
       const payload = JSON.parse(row.payload);
       // A new game: only where its page is (the platform), not the address, until the moderator adds it.
-      if (payload.kind === "game") return {ref: row.id, kind: "game", platform: platformFromUrl(payload.url) ?? "website", fields: [],
+      if (payload.kind === "game" || payload.kind === "new_developer") return {ref: row.id, kind: payload.kind, platform: platformFromUrl(payload.url) ?? "website", fields: [],
         status: row.status, createdAt: row.created_at};
       // A claim or a dispute: only that there is one, and about which record — never its kind or text.
       if (payload.kind === "claim" || payload.kind === "dispute" || payload.kind === "material") return {ref: row.id, kind: payload.kind, subjectKind: payload.subjectKind,

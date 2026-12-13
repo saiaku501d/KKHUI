@@ -237,6 +237,7 @@ export function checkSuggestion(input) {
   if (input.kind === "claim") return checkClaim(input);
   if (input.kind === "dispute") return checkDispute(input);
   if (input.kind === "material") return checkMaterial(input);
+  if (input.kind === "new_developer") return checkNewDeveloper(input);
   // A developer's edit: the same rules over the developer's fields.
   const developer = input.kind === "developer";
   const fields = developer ? developerSuggestionFields : suggestionFields;
@@ -366,6 +367,24 @@ function checkMaterial(input) {
   const common = commentAndAuthor(input);
   if (common.error) return common;
   return {suggestion: {kind: "material", ...subject, url, ...common.value}};
+}
+
+/**
+ * A developer the catalog does not have yet: the name, a page of the developer (a store, a profile, a site — a
+ * forum profile too) and at least one proof that the developer is from Ukraine. The moderator adds the developer.
+ */
+function checkNewDeveloper(input) {
+  const name = clean(input.name).replace(/\s+/g, " ");
+  if (!name || name.length > 300 || /https?:|www\.|[<>]/i.test(name)) return {error: "Назва розробника — до 300 символів, без посилань."};
+  const url = clean(input.url);
+  const issue = blockedUrlIssue(url, {allowForum: true});
+  if (issue || url.length > suggestionLimits.sourceUrl) return {error: `Сторінка розробника: ${issue ?? "адреса задовга."}`};
+  const proof = cleanLongText(input.proof);
+  if (proof.length < proofLimits.min) return {error: "Додай підтвердження, що розробник з України: посилання на профіль, допис чи запис в іншій базі."};
+  if (proof.length > proofLimits.max) return {error: `Підтвердження — не довше ${proofLimits.max} символів.`};
+  const common = commentAndAuthor(input);
+  if (common.error) return common;
+  return {suggestion: {kind: "new_developer", name, url, proof, ...common.value}};
 }
 
 /** How long the proof that the developer is from Ukraine may be: a few links and a line or two about them. */
