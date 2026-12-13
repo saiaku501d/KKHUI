@@ -1,4 +1,6 @@
 // The project's contact for feedback and rights holders: its public Telegram link, until there is a contact page.
+// The one place of the address (src/data/project-links.json, «project-telegram»): the footer, «Про каталог»,
+// «Правовласникам» and the feedback row of «Долучитися» all take it from here.
 import projectLinks from '../data/project-links.json' with { type: 'json' };
 
 export const projectContact = projectLinks.find(

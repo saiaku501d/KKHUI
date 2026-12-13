@@ -228,7 +228,8 @@ test('твердження на сторінках: «Додати твердж�
   const hub = file('src/pages/edits/index.astro');
   assert.match(hub, /item\.kind === 'claim' \? \['Твердження'\] : item\.kind === 'dispute' \? \['Оскарження твердження'\]/);
   assert.match(hub, /class="action feedback" href=\{feedbackHref\}/);
-  assert.match(hub, /const feedbackHref = 'https:\/\/t\.me\/name26626\/66';/);
+  assert.match(hub, /const feedbackHref = projectContact\?\.url;/, 'адреса — з одного місця');
+  assert.equal(JSON.parse(file('src/data/project-links.json')).find(link => link.id === 'project-telegram').url, 'https://t.me/name26626/66');
   const claim = file('src/pages/suggest-claim.astro');
   assert.match(claim, /filter\(item => !automaticClaimReasons\.includes\(item\.id\)\)/, 'автоматичних тверджень у списку немає');
   assert.match(claim, /<option value="other">Інше — опишу сам<\/option>/);
