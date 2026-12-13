@@ -134,6 +134,18 @@ test('прибране посилання йде разом з описом і �
   assert.match(form, /deadCheck\.append\(dead, ' Вже не працює'\);/);
 });
 
+test('підписи посилань: нове — з підписом відвідувача, наявне — перейменоване; приховане не чіпається', () => {
+  const full = { ...game, links: [
+    { id: 'discord', platform: 'discord', label: 'Discord', url: 'https://discord.com/users/1', roles: ['community'], public: true },
+    { id: 'hidden', platform: 'website', label: 'Сайт', url: 'https://hidden.example/', roles: ['official'], public: false },
+  ] };
+  const { edit } = suggestionToQueue({ ...suggestion('links', { added: [{ url: 'https://discord.gg/abc', distribution: false, label: 'Discord · сервер' }], marked: [],
+    relabeled: [{ id: 'discord', label: 'Discord · профіль' }, { id: 'hidden', label: 'Інше' }] }) }, [full], []);
+  const [links] = edit.changes.filter(change => change.field === 'links').map(change => change.after);
+  assert.deepEqual(links.map(link => link.label), ['Discord · профіль', 'Сайт', 'Discord · сервер']);
+  assert.match(file('src/components/SuggestForm.astro'), /data-link-label data-label-was=\{link\.label\}/);
+});
+
 test('нова гра — повідомлення в черзі з адресою й підтвердженням; гра, що вже є, — так і сказано; форма нової гри з посиланням', async () => {
   const proposal = { id: '9P4QZS6R', kind: 'game', url: 'https://newdev.itch.io/new-game/', proof: 'Допис розробника: https://x.com/dev/1', author: 'Тарас', createdAt: '2026-12-12T10:00:00.000Z' };
   const { message } = suggestionToQueue(proposal, [game], []);

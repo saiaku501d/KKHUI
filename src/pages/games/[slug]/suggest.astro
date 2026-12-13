@@ -63,7 +63,7 @@ const hints = (await getEntry('pages', 'guide'))?.data.fieldHints ?? {};
 // The game's links the site shows (hidden ones stay the moderator's): each may be marked as no longer working.
 const shortUrl = (url: string) => { const page = URL.parse(url); return page ? `${page.hostname.replace(/^www\./, '')}${page.pathname.replace(/\/$/, '')}` : url; };
 const gameLinks = sortLinks((game.links as GameLink[]).filter(link => link.public)).map(link => ({
-  id: link.id, name: link.label || platformName(link.platform), url: link.url, short: shortUrl(link.url), inactive: link.inactive ?? null,
+  id: link.id, name: link.label || platformName(link.platform), label: link.label ?? '', url: link.url, short: shortUrl(link.url), inactive: link.inactive ?? null,
 }));
 // Descriptions: the catalog's own text, and the links a description from a source may cite — public working links of
 // the game and its developers, not the game's own Steam page (synced); an itch.io page only when it has a text to
@@ -81,7 +81,7 @@ const fields = Object.entries(suggestionFields).map(([key, field]) => {
   const date = field.kind === 'date' ? dateOf(key) : null;
   // What the form compares with: text as it is, a choice by its key, developers and dates as JSON.
   const raw = field.kind === 'description' ? catalogText : field.kind === 'descriptions' ? '[]'
-    : field.kind === 'links' ? JSON.stringify({ added: [], marked: [], removed: [] }) : field.kind === 'developers' ? JSON.stringify(game.developerIds)
+    : field.kind === 'links' ? JSON.stringify({ added: [], marked: [], removed: [], relabeled: [] }) : field.kind === 'developers' ? JSON.stringify(game.developerIds)
     : date ? JSON.stringify(date.raw) : field.kind === 'choice' ? currentKeys[key] ?? '' : currentValues[key]?.trim() ?? '';
   const rawLabel = field.kind === 'description' ? catalogText : field.kind === 'links' || field.kind === 'descriptions' ? '' : field.kind === 'developers' ? game.developerIds.map(developerName).join(', ') : date ? date.label : currentValues[key]?.trim() ?? '';
   return {

@@ -44,21 +44,24 @@ const sameAddress = (a, b) => addressKey(a) === addressKey(b);
  * already has is skipped) and links marked as (not) working. A new link's ID follows from the suggestion and the
  * address, so taking the same suggestion twice gives the same edit.
  */
-function withLinks(links, {added = [], marked = [], removed = []}, suggestionId, kind = "game") {
-  // A wrong link the visitor asks to remove goes (only one the site shows); the rest may be marked.
+function withLinks(links, {added = [], marked = [], removed = [], relabeled = []}, suggestionId, kind = "game") {
+  // A wrong link the visitor asks to remove goes (only one the site shows); the rest may be marked and renamed.
   const next = links.filter(link => !(link.public && removed.includes(link.id))).map(link => {
-    // Only links the site shows can be marked: a hidden one is not the visitor's to see.
-    const mark = link.public ? marked.find(item => item.id === link.id) : null;
-    if (!mark) return link;
-    const {inactive, ...rest} = link;
+    // Only links the site shows can be changed: a hidden one is not the visitor's to see.
+    if (!link.public) return link;
+    const label = relabeled.find(item => item.id === link.id)?.label;
+    const named = label ? {...link, label} : link;
+    const mark = marked.find(item => item.id === link.id);
+    if (!mark) return named;
+    const {inactive, ...rest} = named;
     return mark.inactive ? {...rest, inactive: mark.inactive} : rest;
   });
-  for (const {url, distribution, inactive} of added) {
+  for (const {url, distribution, inactive, label} of added) {
     if (next.some(link => sameAddress(link.url, url))) continue;
     const hash = createHash("sha256").update(`${suggestionId}:${url}`).digest("hex");
     const platform = platformFromUrl(url) ?? "website";
     next.push({id: `link-${hash.slice(0, 8)}-${hash.slice(8, 12)}-${hash.slice(12, 16)}-${hash.slice(16, 20)}-${hash.slice(20, 32)}`,
-      platform, label: platformName(platform), url, roles: linkRoles(platform, kind === "game" ? distribution : undefined), public: true,
+      platform, label: label || platformName(platform), url, roles: linkRoles(platform, kind === "game" ? distribution : undefined), public: true,
       ...(inactive ? {inactive} : {})});
   }
   return next;
@@ -157,6 +160,7 @@ function describe(key, value, developers) {
   if (key === "links" && value && typeof value === "object") return [
     ...(value.added ?? []).map(link => `+ ${link.url}${link.distribution ? " (тут можна отримати гру)" : ""}${link.inactive ? ` (не працює ${inactiveSinceText(link.inactive.since)})` : ""}`),
     ...(value.removed ?? []).map(id => `− ${id}`),
+    ...(value.relabeled ?? []).map(item => `${item.id}: підпис «${item.label}»`),
     ...(value.marked ?? []).map(mark => `${mark.id}: ${mark.inactive ? `не працює ${inactiveSinceText(mark.inactive.since)}${mark.inactive.note ? `, ${mark.inactive.note}` : ""}` : "знову працює"}`),
   ].join("; ");
   if (value && typeof value === "object") return `${value.date}, ${DATE_TYPES[key]?.[value.kind] ?? value.kind} — ${value.sourceUrl}`;

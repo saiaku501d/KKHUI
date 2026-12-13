@@ -32,7 +32,7 @@ const hints = (await getEntry('pages', 'guide'))?.data.developerFieldHints ?? {}
 // The developer's links the site shows: each may be marked as no longer working.
 const shortUrl = (url: string) => { const page = URL.parse(url); return page ? `${page.hostname.replace(/^www\./, '')}${page.pathname.replace(/\/$/, '')}` : url; };
 const linkItems = sortLinks((developer.links as DeveloperLink[]).filter(link => link.public)).map(link => ({
-  id: link.id, name: link.label || platformName(link.platform), url: link.url, short: shortUrl(link.url), inactive: link.inactive ?? null,
+  id: link.id, name: link.label || platformName(link.platform), label: link.label ?? '', url: link.url, short: shortUrl(link.url), inactive: link.inactive ?? null,
 }));
 // Descriptions from sources: the developer's own public working links; nothing collects them by itself.
 const descriptionSources = sourceChoices(developer, 'developer')
@@ -43,7 +43,7 @@ const descriptionSources = sourceChoices(developer, 'developer')
   });
 const fields = Object.entries(developerSuggestionFields).map(([key, field]) => ({
   hint: hints[key], key, label: field.label, kind: field.kind, max: field.max,
-  raw: field.kind === 'descriptions' ? '[]' : field.kind === 'links' ? JSON.stringify({ added: [], marked: [], removed: [] })
+  raw: field.kind === 'descriptions' ? '[]' : field.kind === 'links' ? JSON.stringify({ added: [], marked: [], removed: [], relabeled: [] })
     : field.kind === 'aliases' ? JSON.stringify({ added: [], removed: [] })
     : field.kind === 'choice' ? currentKeys[key] ?? '' : currentValues[key] ?? '',
   rawLabel: ['links', 'descriptions', 'aliases'].includes(field.kind) ? '' : currentValues[key] ?? '',

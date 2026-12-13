@@ -77,6 +77,7 @@ export const developerSuggestionFields = {
 };
 
 /** How many links one suggestion may mark: a game has a few dozen at most. */
+export const linkLabelLimit = 200;
 const markedLimit = 50;
 
 export const suggestionLimits = {comment: 2000, author: 60, sourceUrl: 500, linkNote: 200};
@@ -196,9 +197,9 @@ function checkAliases(field, raw) {
 /** New links and links marked as (not) working; each new address within the catalog's link policy. */
 function checkLinks(field, raw) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {error: "Неправильне значення."};
-  const {added = [], marked = [], removed = []} = raw;
-  if (!Array.isArray(added) || !Array.isArray(marked) || !Array.isArray(removed)) return {error: "Неправильне значення."};
-  if (!added.length && !marked.length && !removed.length) return {error: `${field.label}: додай посилання, познач чи прибери наявне.`};
+  const {added = [], marked = [], removed = [], relabeled = []} = raw;
+  if (!Array.isArray(added) || !Array.isArray(marked) || !Array.isArray(removed) || !Array.isArray(relabeled)) return {error: "Неправильне значення."};
+  if (!added.length && !marked.length && !removed.length && !relabeled.length) return {error: `${field.label}: додай посилання, познач, підпиши чи прибери наявне.`};
   if (added.length > (field.max ?? 5)) return {error: `${field.label}: до ${field.max} нових за раз.`};
   if (marked.length > markedLimit || removed.length > markedLimit) return {error: "Неправильне значення."};
   // «Не працює з …»: for a link of the record, or for a new one that already does not work (it stays as history).
@@ -208,6 +209,12 @@ function checkLinks(field, raw) {
     if (!isValidPartialDate(since)) return {error: `${field.label}: з якого часу не працює — рік, рік-місяць або повна дата.`};
     if (note.length > suggestionLimits.linkNote) return {error: `${field.label}: примітка — до ${suggestionLimits.linkNote} символів.`};
     return {value: {since, ...(note ? {note} : {})}};
+  };
+  // A link's own name, to tell apart links of one platform (the developer's Discord server and profile): plain text.
+  const labelOf = value => {
+    const label = clean(value).replace(/\s+/g, " ");
+    if (label.length > linkLabelLimit || /https?:|www\.|[<>]/i.test(label)) return {error: `${field.label}: підпис — до ${linkLabelLimit} символів, без адрес.`};
+    return {value: label};
   };
   const links = [];
   for (const item of added) {
@@ -219,7 +226,9 @@ function checkLinks(field, raw) {
     if (links.some(link => link.url === url)) return {error: `${field.label}: ${url} — уже є серед нових.`};
     const inactive = item.inactive ? inactiveOf(item.inactive) : null;
     if (inactive?.error) return inactive;
-    links.push({url, distribution: item.distribution === true, ...(inactive ? {inactive: inactive.value} : {})});
+    const label = labelOf(item.label);
+    if (label.error) return label;
+    links.push({url, distribution: item.distribution === true, ...(label.value ? {label: label.value} : {}), ...(inactive ? {inactive: inactive.value} : {})});
   }
   const isId = value => typeof value === "string" && /^[A-Za-z0-9_-]{1,120}$/.test(value);
   const marks = [];
@@ -236,7 +245,16 @@ function checkLinks(field, raw) {
     if (!isId(id) || gone.includes(id) || marks.some(mark => mark.id === id)) return {error: "Неправильне значення."};
     gone.push(id);
   }
-  return {value: {added: links, marked: marks, ...(gone.length ? {removed: gone} : {})}};
+  // New names of the record's links (not of one removed).
+  const names = [];
+  for (const item of relabeled) {
+    if (!item || typeof item !== "object" || !isId(item.id) || gone.includes(item.id) || names.some(entry => entry.id === item.id)) return {error: "Неправильне значення."};
+    const label = labelOf(item.label);
+    if (label.error) return label;
+    if (!label.value) return {error: `${field.label}: підпис не може бути порожнім.`};
+    names.push({id: item.id, label: label.value});
+  }
+  return {value: {added: links, marked: marks, ...(gone.length ? {removed: gone} : {}), ...(names.length ? {relabeled: names} : {})}};
 }
 
 /**

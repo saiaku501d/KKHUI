@@ -20,7 +20,7 @@ interface Props {
   subject: { kind: 'game' | 'developer'; id: string; title: string; href: string };
   groups: SuggestGroup[];
   /** The record's links the site shows: each may be marked as no longer working. */
-  linkItems: { id: string; name: string; url: string; short: string; inactive: { since: string; note?: string } | null }[];
+  linkItems: { id: string; name: string; label: string; url: string; short: string; inactive: { since: string; note?: string } | null }[];
   /** Links a description from a source may cite, with the text each has now. */
   descriptionSources: { id: string; platform: string; name: string; text: string }[];
   /** The catalog's developers to choose from (a game's developers). */
@@ -109,6 +109,8 @@ const siteKey = turnstileSiteKey;
                           <strong>{link.name}</strong>
                           <a href={link.url} target="_blank" rel="noopener noreferrer nofollow">{link.short}</a>
                         </div>
+                        <input type="text" class="link-label" value={link.label} maxlength="200" placeholder={link.name} aria-label={`${link.name}: підпис`}
+                          data-link-label data-label-was={link.label} />
                         <div class="link-options">
                           <label class="check"><input type="checkbox" data-link-dead checked={Boolean(link.inactive)} /> Не працює</label>
                           <label class="check"><input type="checkbox" data-link-remove /> Прибрати — помилкове чи чуже</label>
@@ -193,7 +195,8 @@ const siteKey = turnstileSiteKey;
 
   type DateValue = { date: string; kind: string; sourceUrl: string };
   type Inactive = { since: string; note?: string };
-  type LinksValue = { added: { url: string; distribution: boolean; inactive?: Inactive }[]; marked: { id: string; inactive: Inactive | null }[]; removed: string[] };
+  type LinksValue = { added: { url: string; distribution: boolean; label?: string; inactive?: Inactive }[]; marked: { id: string; inactive: Inactive | null }[];
+    removed: string[]; relabeled: { id: string; label: string }[] };
   type DescriptionsValue = ({ linkId: string; text: string } | { url: string; text: string })[];
   type AliasesValue = { added: { name: string; sourceUrl: string }[]; removed: string[] };
   type Source = { id: string; name: string; text: string };
@@ -252,7 +255,8 @@ const siteKey = turnstileSiteKey;
         // A page that already does not work may still be added: it stays as history, marked so.
         const dead = row.querySelector<HTMLInputElement>('[data-link-dead]')!.checked;
         const note = normalized(row.querySelector<HTMLInputElement>('[data-link-note]')!.value);
-        return [{ url, distribution: row.querySelector<HTMLInputElement>('[data-new-distribution]')!.checked,
+        const label = normalized(row.querySelector<HTMLInputElement>('[data-new-label]')!.value);
+        return [{ url, distribution: row.querySelector<HTMLInputElement>('[data-new-distribution]')!.checked, ...(label ? { label } : {}),
           ...(dead ? { inactive: { since: row.querySelector<HTMLInputElement>('[data-link-since]')!.value.trim(), ...(note ? { note } : {}) } } : {}) }];
       }),
       marked: [...block.querySelectorAll<HTMLElement>('[data-link-id]')].filter(item => !item.querySelector<HTMLInputElement>('[data-link-remove]')!.checked)
@@ -266,6 +270,13 @@ const siteKey = turnstileSiteKey;
       // A wrong or someone else's link, to remove; one that only stopped working is marked instead.
       removed: [...block.querySelectorAll<HTMLElement>('[data-link-id]')].filter(item => item.querySelector<HTMLInputElement>('[data-link-remove]')!.checked)
         .map(item => item.dataset.linkId!),
+      // A new name of a link, to tell links of one platform apart (the Discord server and the profile).
+      relabeled: [...block.querySelectorAll<HTMLElement>('[data-link-id]')].filter(item => !item.querySelector<HTMLInputElement>('[data-link-remove]')!.checked)
+        .flatMap(item => {
+          const input = item.querySelector<HTMLInputElement>('[data-link-label]')!;
+          const label = normalized(input.value);
+          return label && label !== input.dataset.labelWas ? [{ id: item.dataset.linkId!, label }] : [];
+        }),
     });
     const rawOf = (block: HTMLElement): Value => complex(block) ? JSON.parse(block.dataset.raw || '""') : block.dataset.raw ?? '';
 
@@ -341,8 +352,9 @@ const siteKey = turnstileSiteKey;
       if (block.dataset.kind === 'links') {
         const links = value as LinksValue;
         const lines = [
-          ...links.added.map(link => piece('ins', `+ ${platformName(platformFromUrl(link.url) ?? 'website')} · ${link.url}${link.distribution ? ' · тут можна отримати гру' : ''}${link.inactive ? ` · не працює ${inactiveSinceText(link.inactive.since) || '(вкажи, з якого часу)'}` : ''}`)),
+          ...links.added.map(link => piece('ins', `+ ${link.label ?? platformName(platformFromUrl(link.url) ?? 'website')} · ${link.url}${link.distribution ? ' · тут можна отримати гру' : ''}${link.inactive ? ` · не працює ${inactiveSinceText(link.inactive.since) || '(вкажи, з якого часу)'}` : ''}`)),
           ...links.removed.map(id => piece('del', `${block.querySelector<HTMLElement>(`[data-link-id="${CSS.escape(id)}"]`)?.dataset.linkName ?? id}: прибрати`)),
+          ...links.relabeled.map(item => piece('ins', `${block.querySelector<HTMLElement>(`[data-link-id="${CSS.escape(item.id)}"]`)?.dataset.linkName ?? item.id} → «${item.label}»`)),
           ...links.marked.map(mark => {
             const name = block.querySelector<HTMLElement>(`[data-link-id="${CSS.escape(mark.id)}"]`)?.dataset.linkName ?? mark.id;
             return mark.inactive
@@ -395,7 +407,7 @@ const siteKey = turnstileSiteKey;
           group.label = 'Нові посилання цієї пропозиції';
           group.setAttribute('data-new-links', '');
           group.append(...links.map(link => make(Object.assign(document.createElement('option'), {
-            value: `new:${link.url}`, textContent: `${platformName(platformFromUrl(link.url) ?? 'website')} · ${URL.parse(link.url)?.hostname ?? link.url}` }))));
+            value: `new:${link.url}`, textContent: `${link.label ?? platformName(platformFromUrl(link.url) ?? 'website')} · ${URL.parse(link.url)?.hostname ?? link.url}` }))));
           select.append(group);
         }
         // A chosen new link that is no longer in «Посилання» falls back to nothing chosen.
@@ -524,7 +536,15 @@ const siteKey = turnstileSiteKey;
         deadNote.setAttribute('data-link-note', '');
         deadNote.setAttribute('aria-label', 'Що сталося');
         deadFields.append(since, deadNote);
-        row.append(url, remove, check, deadCheck, deadFields, note);
+        // Its name: empty — the platform's. Tells links of one platform apart.
+        const label = make(document.createElement('input'));
+        label.type = 'text';
+        label.maxLength = 200;
+        label.placeholder = "Підпис (необов'язково): напр. «Discord · сервер»";
+        label.setAttribute('data-new-label', '');
+        label.setAttribute('aria-label', 'Підпис нового посилання');
+        label.className = 'link-label';
+        row.append(url, remove, label, check, deadCheck, deadFields, note);
         remove.addEventListener('click', () => { row.remove(); refresh(); });
         url.addEventListener('input', () => describeNewLink(row));
         describeNewLink(row);
@@ -750,7 +770,8 @@ const siteKey = turnstileSiteKey;
   .group .fields{padding:0 14px 14px}
   .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px}
   .field{display:flex;flex-direction:column;gap:6px;min-width:0}
-  .field[data-changed] :is(input,select),.field[data-changed] .chips li{border-color:#6f86d6}
+  /* A changed field is outlined; in the blocks of many inputs (links, aliases) the changes list below says what changed. */
+  .field[data-changed]:not([data-kind='links'],[data-kind='aliases']) :is(input,select),.field[data-changed][data-kind='developers'] .chips li{border-color:#6f86d6}
   .change{margin:0;padding:6px 9px;border-radius:6px;background:#161b24;font-size:.85rem;line-height:1.5;overflow-wrap:anywhere}
   /* Developers and dates take the whole row. */
   .field:is([data-kind='developers'],[data-kind='date'],[data-kind='links'],[data-kind='description'],[data-kind='descriptions'],[data-kind='aliases']){grid-column:1 / -1}
@@ -779,6 +800,9 @@ const siteKey = turnstileSiteKey;
   .game-links li:has([data-link-dead]:checked) .dead-fields,.new-link:has([data-link-dead]:checked) .dead-fields{display:grid}
   .new-link .dead-fields{grid-column:1 / -1}
   .link-options{display:flex;flex-wrap:wrap;gap:0 18px}
+  .links-editor .link-label{margin-top:6px;padding:6px 10px;font-size:.86rem}
+  .new-link .link-label{grid-column:1 / -1;margin-top:0}
+  .game-links li:has([data-link-remove]:checked) .link-label{display:none}
   /* A link to remove: crossed out, and «Не працює» does not apply. */
   .game-links li:has([data-link-remove]:checked) .link-head{text-decoration:line-through;opacity:.6}
   .game-links li:has([data-link-remove]:checked) :is(.dead-fields,label:has([data-link-dead])){display:none}
