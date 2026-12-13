@@ -90,8 +90,9 @@ const releaseYear = fullMilestone?.kind === 'full_release'
 
 <BaseLayout title={titles.primary} description={pageDescription}>
   <main class="game-page">
-    <PageToolbar kind="game" id={game.id} updatedAt={extended.updatedAt} createdAt={extended.createdAt} suggestHref={`/games/${game.slug}/suggest/`} />
-    <EditHistory rows={history} kind="game" id={game.id} />
+    <PageToolbar kind="game" id={game.id} updatedAt={extended.updatedAt} createdAt={extended.createdAt} editable />
+    {/* Everything a visitor can change about the game starts in its side panel. */}
+    <EditHistory rows={history} kind="game" id={game.id} actions={[{ href: `/games/${game.slug}/suggest/`, label: '✎ Запропонувати правку' }]} />
 
     <div class="page-columns">
       <article class="main-column">

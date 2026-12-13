@@ -237,7 +237,10 @@ test('публічно: на перевірці — номер без підпи
 });
 
 test('сторінка гри веде на форму пропозиції; форма — з Turnstile і без індексації', () => {
-  assert.match(file('src/pages/games/[slug]/index.astro'), /suggestHref=\{`\/games\/\$\{game\.slug\}\/suggest\/`\}/);
+  const gamePage = file('src/pages/games/[slug]/index.astro');
+  assert.match(gamePage, /actions=\{\[\{ href: `\/games\/\$\{game\.slug\}\/suggest\/`, label: '✎ Запропонувати правку' \}\]\}/, 'пропозиція — у бічній панелі');
+  assert.match(gamePage, /<PageToolbar [^>]*editable \/>/);
+  assert.doesNotMatch(file('src/components/PageToolbar.astro'), /suggest-link/, 'окремої кнопки поза панеллю немає');
   const form = file('src/pages/games/[slug]/suggest.astro');
   assert.match(form, /class="cf-turnstile" data-sitekey=\{siteKey\}/);
   assert.match(file('src/lib/turnstile.ts'), /const productionSiteKey = '0x4AAAAAAGrBiC1VJ2BZsdT0';/);

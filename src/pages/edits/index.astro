@@ -50,7 +50,7 @@ const live = {
     {/* The ways to help, as buttons; the lists of edits follow. */}
     <nav class="actions" aria-label="Як допомогти">
       <a class="action primary" href="/suggest-game/"><strong>Запропонувати гру</strong><span>Посилання на сторінку й підтвердження, що розробник з України</span></a>
-      <a class="action" href="/games/"><strong>Виправити гру</strong><span>Кнопка «Запропонувати правку» на сторінці гри</span></a>
+      <a class="action" href="/games/"><strong>Виправити гру</strong><span>«Редагування й історія змін» на сторінці гри</span></a>
       <a class="action" href="/guide/"><strong>Посібник з правок</strong><span>Що й як заповнювати</span></a>
       <a class="action" href="/data-sources/"><strong>Що каталог збирає сам</strong><span>Steam, itch.io та інші джерела</span></a>
     </nav>
@@ -78,7 +78,7 @@ const live = {
     <section aria-labelledby="applied-title">
       <h2 id="applied-title">Прийняті <span>{applied.length}</span></h2>
       {applied.length > appliedShown && (
-        <p class="note">Показано {appliedShown} останніх. Усю історію запису видно на сторінці гри чи розробника (кнопка «Історія змін»).</p>
+        <p class="note">Показано {appliedShown} останніх. Усю історію запису видно на сторінці гри чи розробника (кнопка «Редагування й історія змін» чи «Історія змін»).</p>
       )}
       <ul class="rows">
         {applied.slice(0, appliedShown).map(entry => {

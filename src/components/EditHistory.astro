@@ -3,12 +3,16 @@ import { formatHistoryTime, statusLabels } from '../lib/edit-history';
 import type { HistoryRow } from '../lib/edit-history';
 
 /**
- * Side panel with a compact list of edits of one game or developer; opened by the «Історія змін» button
- * or by the #edit-history address. An applied edit opens its own page; an unapplied one (dev server only)
- * opens the local review queue.
+ * Side panel of one game or developer: the one place to change its data, then its history of edits. Opened by the
+ * «Редагування й історія змін» button (or «Історія змін», when there is nothing to do yet) or by the #edit-history
+ * address. On the published site its actions are the visitors' (suggest an edit; later claims, news and the like),
+ * on the dev server the moderator's local editors. An applied edit opens its own page; an unapplied one (dev server
+ * only) opens the local review queue.
  */
-interface Props { rows: HistoryRow[]; kind: 'game' | 'developer'; id: string; }
-const { rows, kind, id } = Astro.props;
+export type HistoryAction = { href: string; label: string };
+interface Props { rows: HistoryRow[]; kind: 'game' | 'developer'; id: string; actions?: HistoryAction[]; }
+const { rows, kind, id, actions = [] } = Astro.props;
+const editable = import.meta.env.DEV || actions.length > 0;
 // On the dev server the panel also leads to the local editors of this record (npm run admin:local).
 const panel = 'http://127.0.0.1:4311';
 const editHref = `${panel}/${kind === 'game' ? 'game-editor' : 'developer-editor'}?id=${encodeURIComponent(id)}`;
@@ -16,10 +20,16 @@ const claimHref = `${panel}/warning-claims?target=${encodeURIComponent(`${kind}:
 ---
 <dialog class="history-drawer" id="edit-history" aria-labelledby="edit-history-title">
     <header>
-      <h2 id="edit-history-title">{import.meta.env.DEV ? 'Редагування й історія змін' : 'Історія змін'}</h2>
+      <h2 id="edit-history-title">{editable ? 'Редагування й історія змін' : 'Історія змін'}</h2>
       <button type="button" class="close" data-history-close aria-label="Закрити історію змін">×</button>
     </header>
-    {/* Creating comes first: the local editors of this record, above the list, set apart from it. */}
+    {/* Changing comes first, above the list, set apart from it: the visitors' actions on the published site, the
+        local editors of this record on the dev server (where the visitors' form cannot send). */}
+    {!import.meta.env.DEV && actions.length > 0 && (
+      <section class="create" aria-label="Редагування">
+        {actions.map(action => <a href={action.href}>{action.label}</a>)}
+      </section>
+    )}
     {import.meta.env.DEV && (
       <section class="create" aria-label="Редагування">
         <a href={editHref} target="_blank" rel="noopener noreferrer">✎ Створити правку</a>

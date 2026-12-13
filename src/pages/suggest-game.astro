@@ -88,7 +88,7 @@ const tracker = 'https://chromewebstore.google.com/detail/pohraine-hrai-steam-de
       if (game) {
         note.dataset.tone = 'error';
         note.replaceChildren('Ця гра вже є в каталозі: ', Object.assign(document.createElement('a'), { href: game.href, textContent: game.title }),
-          '. Виправлення — кнопкою «Запропонувати правку» на її сторінці.');
+          '. Виправлення — через «Редагування й історія змін» на її сторінці.');
       }
     };
     url.addEventListener('input', describe);
