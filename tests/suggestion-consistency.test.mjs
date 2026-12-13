@@ -3,11 +3,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { suggestionFields, checkSuggestion } from '../worker/suggestions.js';
+import { developerSuggestionFields, suggestionFields, checkSuggestion } from '../worker/suggestions.js';
 import { suggestionToQueue } from '../scripts/suggestions-sync.mjs';
 import { editableFields } from '../scripts/edit-fields.mjs';
 import { DATE_TYPES } from '../scripts/game-dates.mjs';
-import { adultContentLabels, availabilityLabels, releaseLabels } from '../src/lib/labels.ts';
+import { adultContentLabels, availabilityLabels, developerTypeLabels, releaseLabels } from '../src/lib/labels.ts';
 
 const file = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const games = JSON.parse(file('src/data/games.json'));
@@ -25,6 +25,16 @@ test('кожне поле пропозиції — поле, яке змінює
     assert.ok(fields && Object.hasOwn(fields, spec.field), `${key}: «${spec.field}» немає серед полів редактора`);
     assert.equal(spec.label, fields[spec.field], `${key}: назва поля — як у редакторі й історії змін`);
   }
+});
+
+test('кожне поле правки розробника — поле редактора розробника з тією самою назвою; типи — ті, що приймає перевірка даних', () => {
+  for (const [key, spec] of Object.entries(developerSuggestionFields)) {
+    assert.ok(Object.hasOwn(editableFields.developer, spec.field), `${key}: «${spec.field}» немає серед полів редактора розробника`);
+    assert.equal(spec.label, editableFields.developer[spec.field], key);
+  }
+  for (const type of developerSuggestionFields.type.options) assert.ok(Object.hasOwn(developerTypeLabels, type), type);
+  assert.match(file('scripts/validate-data.mjs'), /type: z\.enum\(Object\.keys\(developerTypeLabels\)\)/, 'перевірка даних — з того самого довідника');
+  assert.match(file('scripts/developer-editor.mjs'), /const developerTypes = developerTypeLabels;/, 'редактор бере ті самі назви типів');
 });
 
 test('кожне значення зі списку у формі проходить перевірку даних', () => {

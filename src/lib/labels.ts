@@ -43,6 +43,14 @@ export const accessModelLabels: Record<string, string> = {
 };
 
 /** What kind of adult game it is (field adultContent.level). */
+/** What a developer of the catalog is. */
+export const developerTypeLabels: Record<string, string> = {
+  person: 'Окремий розробник',
+  studio: 'Студія',
+  team: 'Команда',
+  unknown: 'Не встановлено',
+};
+
 export const adultContentLabels: Record<string, string> = {
   explicit: 'Відверта',
   erotic: 'Еротична',

@@ -5,7 +5,7 @@
 // changes the catalog by itself: every suggestion is an edit the moderator accepts or rejects.
 import {DATE_TYPES, isValidPartialDate} from "../scripts/game-dates.mjs";
 import {editableFields} from "../scripts/edit-fields.mjs";
-import {adultContentLabels, availabilityLabels, releaseLabels} from "../src/lib/labels.ts";
+import {adultContentLabels, availabilityLabels, developerTypeLabels, releaseLabels} from "../src/lib/labels.ts";
 import {blockedUrlIssue} from "../scripts/link-policy.mjs";
 import {detectLanguage} from "../scripts/language-detect.js";
 
@@ -59,6 +59,20 @@ export const suggestionSizeLimit = 48000;
 export const cleanLongText = raw => String(raw ?? "").normalize("NFC").replace(/\r\n?/g, "\n")
   .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
 
+/**
+ * Fields of a developer a visitor may suggest, in the order of the form; the same kinds as a game's. The war context
+ * and the avatar stay the moderator's: the one is too sensitive, the other is a file.
+ */
+/** @type {Record<string, {label: string, kind: "text" | "choice" | "links" | "description" | "descriptions", max?: number, optional?: boolean, options?: string[], field: string, edit?: string}>} */
+export const developerSuggestionFields = {
+  name: field("name", {kind: "text", max: 300}, "developer"),
+  country: field("country", {kind: "text", max: 150}, "developer"),
+  type: field("type", {kind: "choice", options: Object.keys(developerTypeLabels).filter(type => type !== "unknown")}, "developer"),
+  links: field("links", {kind: "links", max: 5}, "developer"),
+  about: field("profile", {kind: "description", max: 5000}, "developer"),
+  sourceDescriptions: field("sourceDescriptions", {kind: "descriptions", max: 3}, "developer"),
+};
+
 /** How many links one suggestion may mark: a game has a few dozen at most. */
 const markedLimit = 50;
 
@@ -77,8 +91,8 @@ const pageUrl = raw => {
 };
 
 /** Checks one suggested value of a field; returns the clean value or `{error}`. */
-function checkValue(key, raw) {
-  const field = Object.hasOwn(suggestionFields, key) ? suggestionFields[key] : null;
+function checkValue(key, raw, fields = suggestionFields) {
+  const field = Object.hasOwn(fields, key) ? fields[key] : null;
   if (!field) return {error: "Це поле поки не можна запропонувати."};
   if (field.kind === "developers") {
     if (!Array.isArray(raw) || !raw.every(recordId)) return {error: "Неправильне значення."};
@@ -91,7 +105,8 @@ function checkValue(key, raw) {
     if (typeof raw !== "string") return {error: "Неправильне значення."};
     const text = cleanLongText(raw);
     if (!text) return {error: `${field.label}: напиши текст.`};
-    if (text.length > descriptionLimit) return {error: `${field.label}: не довше ${descriptionLimit} символів.`};
+    const limit = field.max ?? descriptionLimit;
+    if (text.length > limit) return {error: `${field.label}: не довше ${limit} символів.`};
     // The catalog's own description is Ukrainian; a text in another language is a description from its source.
     // (A text without the letters that tell Ukrainian from Russian, mostly Cyrillic, passes: the moderator reads it.)
     if (!["uk", ""].includes(detectLanguage(text))) return {error: `${field.label}: лише українською. Опис з крамниці чи сайту розробника — у «Описах з джерел».`};
@@ -172,14 +187,18 @@ function checkLinks(field, raw) {
 export function checkSuggestion(input) {
   if (!input || typeof input !== "object") return {error: "Порожня пропозиція."};
   if (input.kind === "game") return checkNewGame(input);
-  const gameId = clean(input.gameId);
-  if (!recordId(gameId)) return {error: "Невідома гра."};
+  // A developer's edit: the same rules over the developer's fields.
+  const developer = input.kind === "developer";
+  const fields = developer ? developerSuggestionFields : suggestionFields;
+  const recordKey = developer ? "developerId" : "gameId";
+  const subject = clean(input[recordKey]);
+  if (!recordId(subject)) return {error: developer ? "Невідомий розробник." : "Невідома гра."};
   const given = input.changes && typeof input.changes === "object" && !Array.isArray(input.changes) ? Object.entries(input.changes) : [];
   if (!given.length) return {error: "Зміни хоча б одне поле."};
-  if (given.length > Object.keys(suggestionFields).length) return {error: "Забагато полів."};
+  if (given.length > Object.keys(fields).length) return {error: "Забагато полів."};
   const changes = {};
   for (const [key, raw] of given) {
-    const checked = checkValue(key, raw);
+    const checked = checkValue(key, raw, fields);
     if (checked.error) return {error: checked.error};
     changes[key] = checked.value;
   }
@@ -187,7 +206,7 @@ export function checkSuggestion(input) {
   if (clean(input.sourceUrl) && !sourceUrl) return {error: "Джерело — адреса сторінки, що починається з https://."};
   const common = commentAndAuthor(input);
   if (common.error) return common;
-  return {suggestion: {gameId, changes, ...(sourceUrl ? {sourceUrl} : {}), ...common.value}};
+  return {suggestion: {...(developer ? {kind: "developer"} : {}), [recordKey]: subject, changes, ...(sourceUrl ? {sourceUrl} : {}), ...common.value}};
 }
 
 /** The comment (moderator only) and the optional signature (thanks, statistics), shared by every suggestion. */

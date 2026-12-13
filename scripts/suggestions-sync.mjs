@@ -17,7 +17,7 @@ import {inactiveSinceText, isActiveLink} from "./link-status.mjs";
 import {sourceChoices} from "./source-descriptions.mjs";
 import {detectLanguage} from "./language-detect.js";
 import {linkRoles, platformFromUrl, platformName} from "../src/lib/platforms.ts";
-import {suggestionFields} from "../worker/suggestions.js";
+import {developerSuggestionFields, suggestionFields} from "../worker/suggestions.js";
 
 const at = path => fileURLToPath(new URL(`../${path}`, import.meta.url));
 export const inboxPath = "data/inbox/community-submissions.json";
@@ -42,7 +42,7 @@ const sameAddress = (a, b) => addressKey(a) === addressKey(b);
  * already has is skipped) and links marked as (not) working. A new link's ID follows from the suggestion and the
  * address, so taking the same suggestion twice gives the same edit.
  */
-function withLinks(links, {added = [], marked = []}, suggestionId) {
+function withLinks(links, {added = [], marked = []}, suggestionId, kind = "game") {
   const next = links.map(link => {
     // Only links the site shows can be marked: a hidden one is not the visitor's to see.
     const mark = link.public ? marked.find(item => item.id === link.id) : null;
@@ -55,7 +55,7 @@ function withLinks(links, {added = [], marked = []}, suggestionId) {
     const hash = createHash("sha256").update(`${suggestionId}:${url}`).digest("hex");
     const platform = platformFromUrl(url) ?? "website";
     next.push({id: `link-${hash.slice(0, 8)}-${hash.slice(8, 12)}-${hash.slice(12, 16)}-${hash.slice(16, 20)}-${hash.slice(20, 32)}`,
-      platform, label: platformName(platform), url, roles: linkRoles(platform, distribution), public: true});
+      platform, label: platformName(platform), url, roles: linkRoles(platform, kind === "game" ? distribution : undefined), public: true});
   }
   return next;
 }
@@ -65,14 +65,15 @@ function withLinks(links, {added = [], marked = []}, suggestionId) {
  * its developers may be the source, never the game's own Steam page (synced); an itch.io page only gets a corrected
  * text, a new one comes from its sync. The language is detected; a Russian text is not taken.
  */
-function withDescriptions(game, entries, developers, observedOn) {
-  const choices = sourceChoices(game, "game", developers);
+function withDescriptions(game, entries, developers, observedOn, kind = "game") {
+  const choices = sourceChoices(game, kind, developers);
   const next = [...(game.sourceDescriptions ?? [])];
   for (const {linkId, text} of entries) {
     const link = choices.find(choice => choice.link.id === linkId)?.link;
     if (!link?.public || !isActiveLink(link)) continue;
     const index = next.findIndex(entry => entry.linkId === linkId);
-    if (index < 0 && link.platform === "itch") continue;
+    // A game's itch.io description comes from its sync; a developer's descriptions are not collected by themselves.
+    if (index < 0 && kind === "game" && link.platform === "itch") continue;
     const language = detectLanguage(text) || next[index]?.language || "other";
     if (language === "ru") continue;
     const entry = {linkId, language, text, observedOn: next[index]?.observedOn ?? observedOn};
@@ -121,7 +122,7 @@ function withSuggestion(game, changes, {games = [], developers = [], suggestionI
 function describe(key, value, developers) {
   if (Array.isArray(value)) return value.map(id => developers?.find(item => item.id === id)?.name ?? `${id} (немає в каталозі)`).join(", ");
   if (key === "sourceDescriptions" && Array.isArray(value)) return value.map(entry => `${entry.linkId}: ${entry.text.slice(0, 200)}${entry.text.length > 200 ? "…" : ""}`).join("; ");
-  if (key === "catalogDescription") return `${value.slice(0, 200)}${value.length > 200 ? "…" : ""}`;
+  if (key === "catalogDescription" || key === "about") return `${value.slice(0, 200)}${value.length > 200 ? "…" : ""}`;
   if (key === "links" && value && typeof value === "object") return [
     ...(value.added ?? []).map(link => `+ ${link.url}${link.distribution ? " (тут можна отримати гру)" : ""}`),
     ...(value.marked ?? []).map(mark => `${mark.id}: ${mark.inactive ? `не працює ${inactiveSinceText(mark.inactive.since)}${mark.inactive.note ? `, ${mark.inactive.note}` : ""}` : "знову працює"}`),
@@ -135,8 +136,51 @@ function describe(key, value, developers) {
  * changed field and, apart, one of its catalog description, both with the suggestion's number; or a message when it
  * names no known game or developer, or changes nothing ({message}).
  */
+/** The developer with the suggested values in place. */
+function withDeveloperSuggestion(developer, changes, {suggestionId, observedOn}) {
+  const next = structuredClone(developer);
+  for (const [key, value] of Object.entries(changes)) {
+    const spec = developerSuggestionFields[key];
+    if (!spec) continue;
+    if (spec.field === "links") next.links = withLinks(next.links ?? [], value, suggestionId, "developer");
+    else if (spec.field === "profile") next.profile = {...next.profile, about: value};
+    else if (spec.field === "sourceDescriptions") {
+      next.sourceDescriptions = withDescriptions(next, value, [], observedOn, "developer");
+      if (!next.sourceDescriptions.length) delete next.sourceDescriptions;
+    }
+    else next[spec.field] = value;
+  }
+  return next;
+}
+
+/** A visitor's edit of a developer: one edit of the queue ({edits, edit}), or a message ({message}). */
+function developerToQueue(suggestion, developers) {
+  const developer = developers?.find(item => item.id === suggestion.developerId);
+  const changes = suggestion.changes ?? {};
+  const observedOn = String(suggestion.createdAt ?? "").slice(0, 10) || new Date().toISOString().slice(0, 10);
+  const edit = developer ? makeCatalogEdit({
+    id: `community:${suggestion.id}`, origin: "community", kind: "developer", recordId: developer.id, before: developer,
+    after: withDeveloperSuggestion(developer, changes, {suggestionId: suggestion.id, observedOn}),
+    title: developer.name, observedAt: suggestion.createdAt,
+  }) : null;
+  if (edit) {
+    const made = {...edit, ...(suggestion.author ? {author: suggestion.author} : {}), ref: suggestion.id,
+      ...(suggestion.comment ? {comment: suggestion.comment} : {})};
+    return {edits: [made], edit: made};
+  }
+  const listed = Object.entries(changes).map(([key, value]) => `${developerSuggestionFields[key]?.label ?? key}: ${describe(key, value, developers)}`);
+  return {message: {
+    id: suggestion.id, type: "developer_update", developerId: developer?.id ?? null,
+    title: `${developer?.name ?? suggestion.developerId}: пропозиція відвідувача`,
+    message: [`Підпис: ${suggestion.author || "—"}`, ...listed, developer ? "У каталозі вже так — змін немає." : "Розробника не знайдено в каталозі.",
+      suggestion.comment].filter(Boolean).join("\n"),
+    sourceUrls: [], submittedAt: suggestion.createdAt,
+  }};
+}
+
 export function suggestionToQueue(suggestion, games, developers, descriptions = {}) {
   if (suggestion.kind === "game") return newGameMessage(suggestion, games);
+  if (suggestion.kind === "developer") return developerToQueue(suggestion, developers);
   const game = games.find(item => item.id === suggestion.gameId);
   const title = game ? game.title || game.originalTitle || game.id : suggestion.gameId;
   const changes = suggestedChanges(suggestion);

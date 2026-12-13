@@ -8,7 +8,7 @@ export const editableFields = {
     "localization.ru":"Російська локалізація",links:"Посилання",regionalAvailability:"Регіональна доступність",
     sourceDescriptions:"Описи з джерел",steam:"Steam",ratings:"Оцінки з інших джерел",
   },
-  developer: {name:"Назва",country:"Країна",type:"Тип",war:"Воєнний контекст",aliases:"Псевдоніми",links:"Посилання",avatar:"Аватар",profile:"Профіль",
+  developer: {name:"Назва",country:"Країна",type:"Тип",war:"Воєнний контекст",aliases:"Псевдоніми",links:"Посилання",avatar:"Аватар",profile:"Опис каталогу",
     sourceDescriptions:"Описи з джерел"},
   description: {text:"Опис каталогу"},
   steamDescription: {entry:"Короткий опис Steam"},

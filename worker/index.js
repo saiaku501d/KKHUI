@@ -144,7 +144,7 @@ export async function handleApi(request, env, url, {now = new Date(), fetcher = 
     const id = suggestionNumber();
     await db.prepare("INSERT INTO suggestions (id, created_at, status, payload) VALUES (?1, ?2, 'new', ?3)")
       .bind(id, now.toISOString(), JSON.stringify(checked.suggestion)).run();
-    waitUntil(notifyTelegram(env, suggestionNote({id, suggestion: checked.suggestion, title: gameTitleHint(input.gameTitle), origin: url.origin}), fetcher));
+    waitUntil(notifyTelegram(env, suggestionNote({id, suggestion: checked.suggestion, title: gameTitleHint(input.gameTitle ?? input.subjectTitle), origin: url.origin}), fetcher));
     return json({id}, 201);
   }
 
@@ -178,6 +178,8 @@ export async function handleApi(request, env, url, {now = new Date(), fetcher = 
       // A new game: only where its page is (the platform), not the address, until the moderator adds it.
       if (payload.kind === "game") return {ref: row.id, kind: "game", platform: platformFromUrl(payload.url) ?? "website", fields: [],
         status: row.status, createdAt: row.created_at};
+      if (payload.kind === "developer") return {ref: row.id, kind: "developer", developerId: payload.developerId,
+        fields: Object.keys(payload.changes ?? {}), status: row.status, createdAt: row.created_at};
       return {ref: row.id, gameId: payload.gameId, fields: Object.keys(payload.changes ?? (payload.field ? {[payload.field]: ""} : {})),
         status: row.status, createdAt: row.created_at};
     });

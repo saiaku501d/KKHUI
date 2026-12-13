@@ -122,6 +122,28 @@ test('нова гра: адреса за правилами посилань, п
   assert.equal(suggestionNote({ id, suggestion: checkSuggestion(game).suggestion, origin: site }), `Нова гра ${id}: Steam\nПідпис: Тарас\nЄ коментар\n${site}/edits/?ref=${id}`);
 });
 
+test('правка розробника: назва, країна, тип, посилання, опис і описи з джерел; воєнний контекст і аватар — ні', async () => {
+  const { developerSuggestionFields } = await import('../worker/suggestions.js');
+  assert.deepEqual(Object.keys(developerSuggestionFields), ['name', 'country', 'type', 'links', 'about', 'sourceDescriptions']);
+  const input = { kind: 'developer', developerId: 'Voytsik-003', changes: { country: 'Україна', type: 'studio', about: 'Студія з Києва.' }, author: 'Тарас' };
+  assert.deepEqual(checkSuggestion(input).suggestion, { kind: 'developer', developerId: 'Voytsik-003', changes: input.changes, author: 'Тарас' });
+  const error = changes => checkSuggestion({ ...input, changes }).error;
+  assert.match(error({ war: 'military' }), /не можна/);
+  assert.match(error({ avatar: '/avatars/x.png' }), /не можна/);
+  assert.match(error({ type: 'unknown' }), /Тип: обери/);
+  assert.match(error({ name: '' }), /Назва: вкажи/);
+  assert.match(error({ about: 'An indie studio.' }), /лише українською/);
+  assert.match(error({ about: 'Студія. '.repeat(700) }), /не довше 5000/);
+  assert.match(checkSuggestion({ ...input, developerId: '../x' }).error, /Невідомий розробник/);
+  const environment = env();
+  const { id } = await (await call(post({ ...input, subjectTitle: 'Voytsik', turnstileToken: 'ok' }), environment)).json();
+  const [listed] = (await (await call(new Request(`${site}/api/suggestions/public`), environment)).json()).suggestions;
+  assert.deepEqual({ ...listed, createdAt: undefined }, { ref: id, kind: 'developer', developerId: 'Voytsik-003', fields: ['country', 'type', 'about'], status: 'new', createdAt: undefined });
+  const { suggestionNote } = await import('../worker/telegram.js');
+  assert.equal(suggestionNote({ id, suggestion: checkSuggestion(input).suggestion, title: 'Voytsik', origin: site }),
+    `Нова пропозиція ${id}\nРозробник: Voytsik (Voytsik-003)\nПоля: Країна, Тип, Опис каталогу\nПідпис: Тарас\n${site}/edits/?ref=${id}`);
+});
+
 test('API: пропозиція зберігається з номером; IP не зберігається; модератор забирає й позначає взятими', async () => {
   const environment = env();
   const created = await call(post(good), environment, { now: new Date('2026-12-11T10:00:00Z') });

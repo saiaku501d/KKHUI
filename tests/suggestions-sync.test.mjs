@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { reportDecisions, suggestionDecisions, suggestionSettings, suggestionToQueue, syncSuggestions } from '../scripts/suggestions-sync.mjs';
 import { historyEntry } from '../scripts/edit-history.mjs';
-import { suggestionFields } from '../worker/suggestions.js';
+import { developerSuggestionFields, suggestionFields } from '../worker/suggestions.js';
 import { publicPendingEdits } from '../scripts/pending-edits.mjs';
 import { historyDetail, pendingRows } from '../src/lib/edit-history.ts';
 
@@ -148,6 +148,38 @@ test('«Долучитися»: кнопки дій над списками; с�
   assert.match(page, /noindex>/);
 });
 
+test('правка розробника — правка черги розробника; посилання без «тут можна отримати гру»; описи — з його посилань', () => {
+  const developer = { id: 'dev-a', slug: 'dev-a', name: 'Студія А', country: 'Не встановлено', type: 'unknown', aliases: [], links: [
+    { id: 'itch', platform: 'itch', label: 'itch.io', url: 'https://dev-a.itch.io', roles: ['distribution'], public: true },
+  ], profile: { about: 'Старе.' } };
+  const changes = { country: 'Україна', type: 'studio', about: 'Студія з Києва.', links: { added: [{ url: 'https://patreon.com/dev-a', distribution: true }], marked: [] },
+    sourceDescriptions: [{ linkId: 'itch', text: 'An indie studio.' }] };
+  const { edit, edits } = suggestionToQueue({ id: '7K2MXQ4P', createdAt: '2026-12-13T10:00:00.000Z', kind: 'developer', developerId: 'dev-a', changes, author: 'Тарас' }, [game], [developer]);
+  assert.equal(edits.length, 1);
+  assert.deepEqual([edit.id, edit.kind, edit.recordId, edit.ref, edit.author], ['community:7K2MXQ4P', 'developer', 'dev-a', '7K2MXQ4P', 'Тарас']);
+  const after = Object.fromEntries(edit.changes.map(change => [change.field, change.after]));
+  assert.equal(after.country, 'Україна');
+  assert.equal(after.type, 'studio');
+  assert.deepEqual(after.profile, { about: 'Студія з Києва.' });
+  assert.deepEqual(after.links[1].roles, ['support'], 'у розробника немає «тут можна отримати гру»');
+  assert.deepEqual(after.sourceDescriptions, [{ linkId: 'itch', language: 'en', text: 'An indie studio.', observedOn: '2026-12-13' }], 'новий опис і з itch.io: описи розробників не збираються самі');
+  const missing = suggestionToQueue({ id: '7K2MXQ4P', kind: 'developer', developerId: 'dev-gone', changes: { country: 'Україна' } }, [game], [developer]);
+  assert.deepEqual([missing.message.type, missing.message.developerId], ['developer_update', null]);
+  assert.match(missing.message.message, /Країна: Україна\nРозробника не знайдено в каталозі\./);
+});
+
+test('форма розробника — та сама, що й гри; у бічній панелі розробника — «Запропонувати правку»', () => {
+  const page = file('src/pages/developers/[slug]/suggest.astro');
+  assert.match(page, /<SuggestForm subject=\{\{ kind: 'developer', id: developer\.id/);
+  const grouped = [...page.slice(page.indexOf('const fieldGroups'), page.indexOf('const groups =')).matchAll(/keys: \[([^\]]*)\]/g)]
+    .flatMap(([, keys]) => [...keys.matchAll(/'(\w+)'/g)].map(([, key]) => key));
+  assert.deepEqual(grouped.toSorted(), Object.keys(developerSuggestionFields).toSorted(), 'кожне поле — рівно в одному блоці');
+  assert.match(page, /linkItems = sortLinks\(\(developer\.links as DeveloperLink\[\]\)\.filter\(link => link\.public\)\)/);
+  const developerPage = file('src/pages/developers/[slug].astro');
+  assert.match(developerPage, /actions=\{\[\{ href: `\/developers\/\$\{developer\.slug\}\/suggest\/`, label: '✎ Запропонувати правку' \}\]\}/);
+  assert.match(file('src/components/SuggestForm.astro'), /\{ kind: 'developer', developerId: form\.dataset\.subjectId \}/);
+});
+
 test('пропозиція без змін чи до невідомої гри — повідомлення в черзі, а не правка', () => {
   const same = suggestionToQueue(suggestion('releaseStatus', 'released', { comment: 'Перевірте' }), [game]);
   assert.equal(same.edit, undefined);
@@ -218,7 +250,7 @@ test('сторінка «Правки» підтягує свіжі пропоз
   assert.match(page, /data-ref=\{entry\.ref\}/);
   assert.match(page, /new URLSearchParams\(location\.search\)\.get\('ref'\)/);
   assert.doesNotMatch(page, /<script>\s*import/, 'дані історії не потрапляють у скрипт сторінки');
-  assert.match(file('src/pages/games/[slug]/suggest.astro'), /href: `\/edits\/\?ref=\$\{encodeURIComponent\(answer\.id\)\}`/);
+  assert.match(file('src/components/SuggestForm.astro'), /href: `\/edits\/\?ref=\$\{encodeURIComponent\(answer\.id\)\}`/);
 });
 
 test('публічно: на перевірці — номер без підпису; після прийняття — підпис в історії', () => {
@@ -241,18 +273,21 @@ test('сторінка гри веде на форму пропозиції; ф�
   assert.match(gamePage, /actions=\{\[\{ href: `\/games\/\$\{game\.slug\}\/suggest\/`, label: '✎ Запропонувати правку' \}\]\}/, 'пропозиція — у бічній панелі');
   assert.match(gamePage, /<PageToolbar [^>]*editable \/>/);
   assert.doesNotMatch(file('src/components/PageToolbar.astro'), /suggest-link/, 'окремої кнопки поза панеллю немає');
-  const form = file('src/pages/games/[slug]/suggest.astro');
+  // The form itself is shared by games and developers; each page prepares its record's fields.
+  const form = file('src/components/SuggestForm.astro');
+  const page = file('src/pages/games/[slug]/suggest.astro');
   assert.match(form, /class="cf-turnstile" data-sitekey=\{siteKey\}/);
   assert.match(file('src/lib/turnstile.ts'), /const productionSiteKey = '0x4AAAAAAGrBiC1VJ2BZsdT0';/);
   assert.match(form, /const siteKey = turnstileSiteKey;/);
-  assert.match(form, /noindex>/);
+  assert.match(page, /noindex>/);
+  assert.match(page, /<SuggestForm subject=\{\{ kind: 'game', id: game\.id/);
   assert.match(form, /fetch\('\/api\/suggestions'/);
   assert.match(form, /name="website"/);
-  assert.match(form, /import \{ textDiff \} from '\.\.\/\.\.\/\.\.\/\.\.\/scripts\/text-diff\.mjs';/);
+  assert.match(form, /import \{ textDiff \} from '\.\.\/\.\.\/scripts\/text-diff\.mjs';/);
   assert.match(form, /<label for="author">Підпис <span>\(необов'язково\)<\/span><\/label>/);
   assert.match(form, /\{group\.fields\.map\(field => \(\s*<div class="field" data-suggest-field=\{field\.key\}/);
   assert.match(form, /<details class="group" data-group=\{group\.key\}>/, 'поля — у згортуваних блоках');
-  const grouped = [...form.slice(form.indexOf('const fieldGroups'), form.indexOf('const groups =')).matchAll(/keys: \[([^\]]*)\]/g)]
+  const grouped = [...page.slice(page.indexOf('const fieldGroups'), page.indexOf('const groups =')).matchAll(/keys: \[([^\]]*)\]/g)]
     .flatMap(([, keys]) => [...keys.matchAll(/'(\w+)'/g)].map(([, key]) => key));
   assert.deepEqual(grouped.toSorted(), Object.keys(suggestionFields).toSorted(), 'кожне поле — рівно в одному блоці');
   assert.doesNotMatch(form, /name="sourceUrl"/, 'джерела — у коментарі, окремого поля немає');
@@ -260,9 +295,9 @@ test('сторінка гри веде на форму пропозиції; ф�
   assert.doesNotMatch(form, /name="author"[^>]*required/);
   assert.match(form, /<datalist id="developer-options">/);
   assert.match(form, /data-date-part="sourceUrl"/);
-  assert.match(form, /gameLinks = sortLinks\(\(game\.links as GameLink\[\]\)\.filter\(link => link\.public\)\)/, 'прихованих посилань відвідувач не бачить');
-  assert.match(form, /import \{ blockedUrlIssue \} from '\.\.\/\.\.\/\.\.\/\.\.\/scripts\/link-policy\.mjs';/, 'адресу перевіряють ті самі правила посилань');
-  assert.match(form, /import \{ checkSuggestion, cleanLongText, descriptionLimit \} from '\.\.\/\.\.\/\.\.\/\.\.\/worker\/suggestions\.js';/, 'форма перевіряє тими самими правилами, що й Worker');
+  assert.match(page, /gameLinks = sortLinks\(\(game\.links as GameLink\[\]\)\.filter\(link => link\.public\)\)/, 'прихованих посилань відвідувач не бачить');
+  assert.match(form, /import \{ blockedUrlIssue \} from '\.\.\/\.\.\/scripts\/link-policy\.mjs';/, 'адресу перевіряють ті самі правила посилань');
+  assert.match(form, /import \{ checkSuggestion, cleanLongText, descriptionLimit \} from '\.\.\/\.\.\/worker\/suggestions\.js';/, 'форма перевіряє тими самими правилами, що й Worker');
 });
 
 test('«Скинути рішення» лишає пропозицію відвідувача в черзі (її ніхто не відновить)', () => {

@@ -19,6 +19,7 @@ import {
     regionalStatusLabels,
     accessModelLabels,
     adultContentLabels,
+    developerTypeLabels,
 } from "../src/lib/labels.ts";
 
 import {
@@ -99,12 +100,8 @@ const developerSchema = z.strictObject({
     // DEVELOPER_AVATAR_INTEGRATION_V1
     avatar: z.string().trim().refine(isAllowedDeveloperAvatar, { message: "Некоректний URL аватара розробника" }).nullable().optional(),
 
-    type: z.enum([
-        "person",
-        "studio",
-        "team",
-        "unknown",
-    ]),
+    // The same types as the editor and the visitors' form (src/lib/labels.ts).
+    type: z.enum(Object.keys(developerTypeLabels)),
 
     country: text,
 
