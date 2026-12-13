@@ -205,7 +205,7 @@ test('новина — повідомлення в черзі з дописом;
   assert.match(suggestionToQueue({ ...proposal, url: 'https://t.me/Other/1' }, [withChannel], [], {}, context).message.message, /^Канал не серед посилань гри/);
   assert.match(suggestionToQueue(proposal, [withChannel], [], {}, { ...context, news: [{ url: 'https://t.me/DevChannel/497' }] }).message.message, /^Цей допис уже є серед новин гри\./);
   assert.match(file('scripts/editor-panel.mjs'), /d\.type === "news" && item\.gameId/);
-  assert.match(file('scripts/review-queue.mjs'), /"correction", "news", "claim", "claim_dispute", "other"/);
+  assert.match(file('scripts/review-queue.mjs'), /"correction", "news", "claim", "claim_dispute", "material", "other"/);
   const { renderNewsEditor } = await import('../scripts/news-editor.mjs');
   assert.match(await renderNewsEditor('token', { gameId: 'game-001', url: 'https://t.me/DevChannel/497' }), /name="url" type="url" required placeholder="https:\/\/t\.me\/канал\/123" value="https:\/\/t\.me\/DevChannel\/497"/);
   const page = file('src/pages/games/[slug]/suggest-news.astro');
@@ -248,6 +248,23 @@ test('твердження на сторінках: «Додати твердж�
   const claim = file('src/pages/suggest-claim.astro');
   assert.match(claim, /filter\(item => !automaticClaimReasons\.includes\(item\.id\)\)/, 'автоматичних тверджень у списку немає');
   assert.match(claim, /<option value="other">Інше — опишу сам<\/option>/);
+});
+
+test('матеріал — повідомлення з посиланням у редактор матеріалів; наявний матеріал чи власне посилання — так і сказано', async () => {
+  const withLink = { ...game, links: [{ id: 'site', platform: 'website', label: 'Сайт', url: 'https://cradle.example/', roles: ['official'], public: true }] };
+  const proposal = { id: '6S8UVW2X', kind: 'material', subjectKind: 'game', subjectId: 'game-cradle', url: 'https://www.youtube.com/watch?v=abcdefghijk', author: 'Тарас' };
+  const { message } = suggestionToQueue(proposal, [withLink], [], {}, { materials: [] });
+  assert.deepEqual([message.type, message.gameId, message.sourceUrls], ['material', 'game-cradle', [proposal.url]]);
+  assert.match(message.message, /^Адреса: https:\/\/www\.youtube\.com\/watch\?v=abcdefghijk\nПідпис: Тарас$/);
+  assert.deepEqual(Object.fromEntries(new URL(message.editor, 'http://127.0.0.1').searchParams), { subject: 'game:game-cradle', url: proposal.url });
+  assert.match(suggestionToQueue(proposal, [withLink], [], {}, { materials: [{ url: proposal.url }] }).message.message, /^Цей матеріал уже є в каталозі\./);
+  assert.match(suggestionToQueue({ ...proposal, url: 'https://www.cradle.example' }, [withLink], [], {}, { materials: [] }).message.message, /^Це посилання самого запису/);
+  assert.match(file('scripts/editor-panel.mjs'), /d\.type === "material" && typeof d\.editor === "string" && d\.editor\.startsWith\("\/materials-editor\?"\)/);
+  const { renderMaterialsEditor } = await import('../scripts/materials-editor.mjs');
+  assert.match(await renderMaterialsEditor('token', { subject: 'game:game-001', url: 'https://www.youtube.com/watch?v=abcdefghijk' }),
+    /name="url" type="url" required placeholder="[^"]*" value="https:\/\/www\.youtube\.com\/watch\?v=abcdefghijk"/);
+  for (const page of ['src/pages/games/[slug]/index.astro', 'src/pages/developers/[slug].astro']) assert.match(file(page), /label: '\+ Запропонувати матеріал'/, page);
+  assert.match(file('src/pages/suggest-material.astro'), /blockedUrlIssue\(value, \{ allowForum: true \}\)/);
 });
 
 test('повідомлення відвідувача в публічному «На перевірці» має номер — без типу й тексту', async () => {

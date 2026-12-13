@@ -236,6 +236,7 @@ export function checkSuggestion(input) {
   if (input.kind === "news") return checkNews(input);
   if (input.kind === "claim") return checkClaim(input);
   if (input.kind === "dispute") return checkDispute(input);
+  if (input.kind === "material") return checkMaterial(input);
   // A developer's edit: the same rules over the developer's fields.
   const developer = input.kind === "developer";
   const fields = developer ? developerSuggestionFields : suggestionFields;
@@ -349,6 +350,22 @@ function checkDispute(input) {
   const common = commentAndAuthor(input);
   if (common.error) return common;
   return {suggestion: {kind: "dispute", ...subject, reason, ...(statement ? {statement} : {}), text, ...(sourceUrl ? {sourceUrl} : {}), ...common.value}};
+}
+
+/**
+ * A material about a game or a developer by other people (a review, a video, an interview, a guide) or an unofficial
+ * resource (a fan wiki, a community): its address only. The moderator reads it and fills in the type and the title
+ * in the materials editor. A forum thread may be a resource (without downloads — the moderator checks).
+ */
+function checkMaterial(input) {
+  const subject = claimSubject(input);
+  if (!subject) return {error: "Невідомий запис."};
+  const url = clean(input.url);
+  const issue = blockedUrlIssue(url, {allowForum: true});
+  if (issue || url.length > suggestionLimits.sourceUrl) return {error: `Адреса матеріалу: ${issue ?? "задовга."}`};
+  const common = commentAndAuthor(input);
+  if (common.error) return common;
+  return {suggestion: {kind: "material", ...subject, url, ...common.value}};
 }
 
 /** How long the proof that the developer is from Ukraine may be: a few links and a line or two about them. */

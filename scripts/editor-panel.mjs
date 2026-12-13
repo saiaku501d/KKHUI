@@ -362,6 +362,10 @@ function detailHtml(item) {
     if (["claim", "claim_dispute"].includes(d.type) && typeof d.editor === "string" && d.editor.startsWith("/warning-claims?")) {
       compare += `<p><a class="button" href="${escapeHtml(d.editor)}">${d.type === "claim" ? "Відкрити в редакторі тверджень" : "Відкрити твердження запису"}</a></p>`;
     }
+    // A visitor's material: the materials editor with the record and the address already there.
+    if (d.type === "material" && typeof d.editor === "string" && d.editor.startsWith("/materials-editor?")) {
+      compare += `<p><a class="button" href="${escapeHtml(d.editor)}">Відкрити в редакторі матеріалів</a></p>`;
+    }
     // A visitor's news: the news editor with the game and the post already there.
     if (d.type === "news" && item.gameId && sourceHref(d.sourceUrls?.[0])) {
       compare += `<p><a class="button" href="/news-editor?${escapeHtml(new URLSearchParams({ game: item.gameId, url: d.sourceUrls[0] }).toString())}">Відкрити в редакторі новин</a></p>`;
@@ -629,7 +633,8 @@ const server = createServer(async (req, res) => {
       }
     } else if (req.method === "GET" && url.pathname === "/materials-editor") {
       respond(res, 200, await renderMaterialsEditor(csrfToken, {notice: url.searchParams.get("notice") ?? "",
-        subject: url.searchParams.get("subject") ?? "", gameId: url.searchParams.get("game") ?? "", editId: url.searchParams.get("edit") ?? ""}));
+        subject: url.searchParams.get("subject") ?? "", gameId: url.searchParams.get("game") ?? "", editId: url.searchParams.get("edit") ?? "",
+        url: url.searchParams.get("url") ?? ""}));
     } else if (req.method === "POST" && ["/materials-editor/fetch", "/materials-editor/save"].includes(url.pathname)) {
       if (!isAllowedFormRequest(req)) {
         respond(res, 403, "Неприпустимий запит", "text/plain; charset=utf-8");

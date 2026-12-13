@@ -179,7 +179,7 @@ export async function handleApi(request, env, url, {now = new Date(), fetcher = 
       if (payload.kind === "game") return {ref: row.id, kind: "game", platform: platformFromUrl(payload.url) ?? "website", fields: [],
         status: row.status, createdAt: row.created_at};
       // A claim or a dispute: only that there is one, and about which record — never its kind or text.
-      if (payload.kind === "claim" || payload.kind === "dispute") return {ref: row.id, kind: payload.kind, subjectKind: payload.subjectKind,
+      if (payload.kind === "claim" || payload.kind === "dispute" || payload.kind === "material") return {ref: row.id, kind: payload.kind, subjectKind: payload.subjectKind,
         subjectId: payload.subjectId, fields: [], status: row.status, createdAt: row.created_at};
       if (payload.kind === "news") return {ref: row.id, kind: "news", gameId: payload.gameId, fields: [], status: row.status, createdAt: row.created_at};
       if (payload.kind === "developer") return {ref: row.id, kind: "developer", developerId: payload.developerId,

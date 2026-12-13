@@ -52,7 +52,7 @@ const options = (entries, selected) => entries.map(([value, label]) =>
   `<option value="${esc(value)}"${value === selected ? " selected" : ""}>${esc(label)}</option>`).join("");
 
 /** The page; `draft` is a material read by «Підтягнути» or opened for a change, ready to be checked and saved. */
-export async function renderMaterialsEditor(csrfToken, {notice = "", subject = "", gameId = "", draft = null, error = "", editId = ""} = {}) {
+export async function renderMaterialsEditor(csrfToken, {notice = "", subject = "", gameId = "", draft = null, error = "", editId = "", url = ""} = {}) {
   const {games, developers, materials} = await loadState();
   if (!draft && editId) {
     const item = materials.find(entry => entry.id === editId);
@@ -76,7 +76,7 @@ export async function renderMaterialsEditor(csrfToken, {notice = "", subject = "
   <section class="card"><h2>1. Посилання</h2>
     <form method="post" action="/materials-editor/fetch">${token}
       <label>Про кого</label><select name="subject" required>${choices}</select>
-      <label>Адреса відео чи статті</label><input name="url" type="url" required placeholder="https://www.youtube.com/watch?v=… або https://сайт/стаття" value="${esc(draft && !draft.id ? draft.url : "")}">
+      <label>Адреса відео чи статті</label><input name="url" type="url" required placeholder="https://www.youtube.com/watch?v=… або https://сайт/стаття" value="${esc(draft && !draft.id ? draft.url : /^https:\/\//.test(url) ? url : "")}">
       <button type="submit">Підтягнути</button>
     </form>
   </section>

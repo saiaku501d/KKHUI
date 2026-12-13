@@ -98,6 +98,7 @@ const releaseYear = fullMilestone?.kind === 'full_release'
       { href: `/games/${game.slug}/suggest/`, label: '✎ Запропонувати правку' },
       // News only from the channels of the game and its people (the link policy): a game without one has nothing to offer.
       ...(allowedChannels(game, developers, participationData).size ? [{ href: `/games/${game.slug}/suggest-news/`, label: '+ Запропонувати новину' }] : []),
+      { href: `/suggest-material/?${new URLSearchParams({ kind: 'game', id: game.id })}`, label: '+ Запропонувати матеріал' },
       { href: `/suggest-claim/?${new URLSearchParams({ kind: 'game', id: game.id })}`, label: '+ Додати твердження' },
     ]} />
 

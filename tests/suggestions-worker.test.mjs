@@ -208,6 +208,21 @@ test('псевдоніми й опис з нового посилання тіє
   assert.equal(checkSuggestion({ gameId: 'game-cradle', changes }).error, undefined, 'для гри так само');
 });
 
+test('матеріал: запис і адреса за правилами матеріалів; публічно — лише що є', async () => {
+  const material = { kind: 'material', subjectKind: 'game', subjectId: 'game-cradle', url: 'https://www.youtube.com/watch?v=abcdefghijk', comment: 'Огляд', author: 'Тарас' };
+  assert.deepEqual(checkSuggestion(material).suggestion, material);
+  assert.equal(checkSuggestion({ ...material, url: 'https://f95zone.to/threads/fanart.1/' }).error, undefined, 'тема без завантажень — ресурс, перевіряє модератор');
+  for (const url of ['https://mega.nz/x', 'https://game.ru/review', 'https://x.torrent.example/', 'http://blog.example/review'])
+    assert.ok(checkSuggestion({ ...material, url }).error, url);
+  assert.match(checkSuggestion({ ...material, subjectKind: 'studio' }).error, /Невідомий запис/);
+  const environment = env();
+  const { id } = await (await call(post({ ...material, subjectTitle: 'Cradle', turnstileToken: 'ok' }), environment)).json();
+  const [listed] = (await (await call(new Request(`${site}/api/suggestions/public`), environment)).json()).suggestions;
+  assert.deepEqual({ ...listed, createdAt: undefined }, { ref: id, kind: 'material', subjectKind: 'game', subjectId: 'game-cradle', fields: [], status: 'new', createdAt: undefined });
+  const { suggestionNote } = await import('../worker/telegram.js');
+  assert.match(suggestionNote({ id, suggestion: material, title: 'Cradle', origin: site }), new RegExp(`^Новий матеріал ${id}: Cradle\\n`));
+});
+
 test('API: пропозиція зберігається з номером; IP не зберігається; модератор забирає й позначає взятими', async () => {
   const environment = env();
   const created = await call(post(good), environment, { now: new Date('2026-12-11T10:00:00Z') });

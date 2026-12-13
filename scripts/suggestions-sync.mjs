@@ -203,6 +203,7 @@ export function suggestionToQueue(suggestion, games, developers, descriptions = 
   if (suggestion.kind === "developer") return developerToQueue(suggestion, developers);
   if (suggestion.kind === "news") return newsMessage(suggestion, games, developers, options);
   if (suggestion.kind === "claim" || suggestion.kind === "dispute") return claimMessage(suggestion, games, developers, options);
+  if (suggestion.kind === "material") return materialMessage(suggestion, games, developers, options);
   const game = games.find(item => item.id === suggestion.gameId);
   const title = game ? game.title || game.originalTitle || game.id : suggestion.gameId;
   const changes = suggestedChanges(suggestion);
@@ -293,6 +294,32 @@ function claimMessage(suggestion, games, developers, {standards = []}) {
   }};
 }
 
+/**
+ * A visitor's material as a message of the queue (type material), with a link to the materials editor with the
+ * record and the address filled in; one the catalog already has, or one of the record's own links, is said so.
+ */
+function materialMessage(suggestion, games, developers, {materials = []}) {
+  const record = suggestion.subjectKind === "developer"
+    ? developers?.find(item => item.id === suggestion.subjectId) : games.find(item => item.id === suggestion.subjectId);
+  const name = record ? record.name ?? (record.title || record.originalTitle) : suggestion.subjectId;
+  const subject = `${suggestion.subjectKind}:${suggestion.subjectId}`;
+  const known = materials.some(item => sameAddress(item.url, suggestion.url));
+  const own = (record?.links ?? []).some(link => sameAddress(link.url, suggestion.url));
+  return {message: {
+    id: suggestion.id, type: "material",
+    ...(suggestion.subjectKind === "developer" ? {developerId: record?.id ?? null} : {gameId: record?.id ?? null}),
+    title: `${name}: матеріал від відвідувача`,
+    message: [
+      ...(!record ? ["Запису не знайдено в каталозі."] : []),
+      ...(known ? ["Цей матеріал уже є в каталозі."] : []),
+      ...(own ? ["Це посилання самого запису, а не матеріал про нього."] : []),
+      `Адреса: ${suggestion.url}`, `Підпис: ${suggestion.author || "—"}`, suggestion.comment,
+    ].filter(Boolean).join("\n"),
+    sourceUrls: [suggestion.url], submittedAt: suggestion.createdAt,
+    editor: `/materials-editor?${new URLSearchParams({subject, url: suggestion.url})}`,
+  }};
+}
+
 /** The catalog's game that already has this page (by address, or by the Steam AppID in it); null when none. */
 export function knownGameOf(url, games) {
   const appId = steamAppOfUrl(url);
@@ -350,6 +377,7 @@ export async function syncSuggestions({settings, fetcher = fetch, games, develop
     participation: JSON.parse(await readFile(at("src/data/participation.json"), "utf8")),
     news: JSON.parse(await readFile(at("src/data/game-news-manual.json"), "utf8")),
     standards: JSON.parse(await readFile(at("src/data/warning-standards.json"), "utf8")),
+    materials: JSON.parse(await readFile(at("src/data/game-materials.json"), "utf8")),
   };
   const edits = new Map();
   const messages = [];

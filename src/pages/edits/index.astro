@@ -179,7 +179,8 @@ const live = {
     const labels = item.kind === 'developer' ? live.developerFields : live.fields;
     // A claim or a dispute: only that there is one — its kind and text wait for the moderator.
     const names = item.kind === 'game' ? ['Додати до каталогу'] : item.kind === 'news' ? ['Новина з Telegram']
-      : item.kind === 'claim' ? ['Твердження'] : item.kind === 'dispute' ? ['Оскарження твердження'] : item.fields.map(key => labels[key] ?? key);
+      : item.kind === 'claim' ? ['Твердження'] : item.kind === 'dispute' ? ['Оскарження твердження']
+      : item.kind === 'material' ? ['Матеріал'] : item.fields.map(key => labels[key] ?? key);
     li.append(meta, subject, make('span', { className: 'fields', textContent: names.join(', ') || 'Правка' }),
       make('span', { className: 'status', textContent: state.label }));
     return li;
