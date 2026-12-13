@@ -12,6 +12,8 @@ export type SuggestField = {
   key: string; label: string; kind: string; max?: number; raw: string; rawLabel: string; rawKey: string; text: string;
   date: { date: string; kind: string; sourceUrl: string } | null; developers: { id: string; name: string }[];
   options: { value: string; label: string }[]; hint?: { hint: string; anchor?: string };
+  /** A developer's other names (aliases), with where each is shown. */
+  aliases?: { name: string; short: string }[];
 };
 export type SuggestGroup = { key: string; title: string; fields: SuggestField[] };
 interface Props {
@@ -57,6 +59,19 @@ const siteKey = turnstileSiteKey;
                 {!field.options.some(option => option.value === field.rawKey) && <option value="" selected>— не вказано —</option>}
                 {field.options.map(option => <option value={option.value} selected={option.value === field.rawKey}>{option.label}</option>)}
               </select>
+            ) : field.kind === 'aliases' ? (
+              <div class="aliases-editor" data-alias-names={JSON.stringify((field.aliases ?? []).map(alias => alias.name))}>
+                <ul class="chips" data-alias-chips>
+                  {(field.aliases ?? []).map(alias => (
+                    <li data-alias={alias.name} title={alias.short}><span>{alias.name}</span><button type="button" data-remove-alias aria-label={`Прибрати: ${alias.name}`}>×</button></li>
+                  ))}
+                </ul>
+                <div class="alias-add">
+                  <input id={`field-${field.key}`} type="text" maxlength="100" placeholder="Інше ім'я" autocomplete="off" data-alias-name />
+                  <input type="url" maxlength={suggestionLimits.sourceUrl} placeholder="Де воно видно: https://…" inputmode="url" aria-label="Сторінка, де видно це ім'я" data-alias-source />
+                  <button type="button" class="secondary" data-add-alias>Додати</button>
+                </div>
+              </div>
             ) : field.kind === 'developers' ? (
               <div class="developers">
                 <ul class="chips" data-chips>
@@ -176,9 +191,10 @@ const siteKey = turnstileSiteKey;
   type DateValue = { date: string; kind: string; sourceUrl: string };
   type Inactive = { since: string; note?: string };
   type LinksValue = { added: { url: string; distribution: boolean }[]; marked: { id: string; inactive: Inactive | null }[] };
-  type DescriptionsValue = { linkId: string; text: string }[];
+  type DescriptionsValue = ({ linkId: string; text: string } | { url: string; text: string })[];
+  type AliasesValue = { added: { name: string; sourceUrl: string }[]; removed: string[] };
   type Source = { id: string; name: string; text: string };
-  type Value = string | string[] | DateValue | LinksValue | DescriptionsValue;
+  type Value = string | string[] | DateValue | LinksValue | DescriptionsValue | AliasesValue;
 
   const form = document.querySelector<HTMLFormElement>('[data-suggest-form]');
   if (form) {
@@ -192,14 +208,16 @@ const siteKey = turnstileSiteKey;
     const control = (block: HTMLElement) => block.querySelector<HTMLInputElement | HTMLSelectElement>('[data-value]')!;
     const part = (block: HTMLElement, name: string) => block.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-date-part="${name}"]`)!;
     const normalized = (value: string) => value.trim().replace(/\s+/g, ' ');
-    const complex = (block: HTMLElement) => ['developers', 'date', 'links', 'descriptions'].includes(block.dataset.kind ?? '');
+    const complex = (block: HTMLElement) => ['developers', 'date', 'links', 'descriptions', 'aliases'].includes(block.dataset.kind ?? '');
     // Descriptions from sources: the links they may cite, with the text each has now ("" — none yet).
     const sources: Source[] = JSON.parse(form.querySelector('[data-description-sources]')?.textContent || '[]');
     const sourceOf = (id: string) => sources.find(source => source.id === id);
     /** Description rows whose text differs from what the source has now. */
-    const readDescriptions = (block: HTMLElement): DescriptionsValue => [...block.querySelectorAll<HTMLElement>('[data-description-row]')].flatMap(row => {
+    const readDescriptions = (block: HTMLElement): DescriptionsValue => [...block.querySelectorAll<HTMLElement>('[data-description-row]')].flatMap((row): DescriptionsValue => {
       const linkId = row.querySelector<HTMLSelectElement>('select')!.value;
       const text = cleanLongText(row.querySelector<HTMLTextAreaElement>('textarea')!.value);
+      // A link this suggestion adds (in «Посилання») is named by its address.
+      if (linkId.startsWith('new:')) return text ? [{ url: linkId.slice(4), text }] : [];
       return linkId && text && text !== cleanLongText(sourceOf(linkId)?.text) ? [{ linkId, text }] : [];
     });
     // A long text's change: the changed words with a little of what is around them, not the whole text twice.
@@ -242,6 +260,14 @@ const siteKey = turnstileSiteKey;
     /** What the field holds now; null when a choice is left unset. */
     const read = (block: HTMLElement): Value | null => {
       if (block.dataset.kind === 'links') return readLinks(block);
+      if (block.dataset.kind === 'aliases') {
+        const chips = [...block.querySelectorAll<HTMLElement>('[data-alias-chips] li')];
+        const kept = new Set(chips.filter(chip => !chip.hasAttribute('data-new')).map(chip => chip.dataset.alias!));
+        return {
+          added: chips.filter(chip => chip.hasAttribute('data-new')).map(chip => ({ name: chip.dataset.alias!, sourceUrl: chip.dataset.source! })),
+          removed: (JSON.parse(block.querySelector<HTMLElement>('[data-alias-names]')?.dataset.aliasNames || '[]') as string[]).filter(name => !kept.has(name)),
+        };
+      }
       if (block.dataset.kind === 'descriptions') return readDescriptions(block);
       if (block.dataset.kind === 'description') return cleanLongText(control(block).value);
       if (block.dataset.kind === 'developers') return [...block.querySelectorAll<HTMLElement>('[data-chips] li')].map(item => item.dataset.id!);
@@ -274,11 +300,19 @@ const siteKey = turnstileSiteKey;
         else longDiff(change, before, value as string);
         return;
       }
+      if (block.dataset.kind === 'aliases') {
+        const aliases = value as AliasesValue;
+        const items = [...aliases.removed.map(name => piece('del', name)),
+          ...aliases.added.map(alias => piece('ins', `${alias.name} (${URL.parse(alias.sourceUrl)?.hostname ?? alias.sourceUrl})`))];
+        items.forEach((item, index) => change.append(...(index ? [piece('span', ', '), item] : [item])));
+        return;
+      }
       if (block.dataset.kind === 'descriptions') {
         (value as DescriptionsValue).forEach((entry, index) => {
-          const source = sourceOf(entry.linkId);
+          const source = 'linkId' in entry ? sourceOf(entry.linkId) : undefined;
+          const name = 'linkId' in entry ? source?.name ?? entry.linkId : `Нове посилання · ${URL.parse(entry.url)?.hostname ?? entry.url}`;
           if (index) change.append(document.createElement('br'));
-          change.append(Object.assign(document.createElement('strong'), { textContent: `${source?.name ?? entry.linkId}: ` }));
+          change.append(Object.assign(document.createElement('strong'), { textContent: `${name}: ` }));
           if (source?.text) longDiff(change, cleanLongText(source.text), entry.text);
           else change.append(piece('ins', `новий опис, ${entry.text.length} символів`));
         });
@@ -336,7 +370,27 @@ const siteKey = turnstileSiteKey;
     };
     const plural = (n: number) => n % 10 === 1 && n % 100 !== 11 ? 'зміна' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'зміни' : 'змін';
     const groups = [...form.querySelectorAll<HTMLDetailsElement>('[data-group]')];
+    // Description sources: the links the record has, and the ones this suggestion adds in «Посилання» (by address).
+    const newLinkOptions = () => {
+      const links = blocks.filter(block => block.dataset.kind === 'links').flatMap(block => readLinks(block).added)
+        .filter(link => !blockedUrlIssue(link.url));
+      for (const select of form.querySelectorAll<HTMLSelectElement>('[data-description-row] select')) {
+        const chosen = select.value;
+        select.querySelector('optgroup[data-new-links]')?.remove();
+        if (links.length) {
+          const group = make(document.createElement('optgroup'));
+          group.label = 'Нові посилання цієї пропозиції';
+          group.setAttribute('data-new-links', '');
+          group.append(...links.map(link => make(Object.assign(document.createElement('option'), {
+            value: `new:${link.url}`, textContent: `${platformName(platformFromUrl(link.url) ?? 'website')} · ${URL.parse(link.url)?.hostname ?? link.url}` }))));
+          select.append(group);
+        }
+        // A chosen new link that is no longer in «Посилання» falls back to nothing chosen.
+        select.value = [...select.options].some(option => option.value === chosen) ? chosen : '';
+      }
+    };
     const refresh = () => {
+      newLinkOptions();
       for (const block of blocks) showChange(block);
       const changed = blocks.filter(block => block.hasAttribute('data-changed')).length;
       if (count) count.textContent = changed ? ` (${changed} ${plural(changed)})` : '';
@@ -506,6 +560,51 @@ const siteKey = turnstileSiteKey;
       block.addEventListener('input', refresh);
     }
 
+    // Aliases: chips of the developer's other names (× removes one), a new one comes with the page that shows it.
+    const aliasChip = (list: HTMLElement, name: string, source?: string) => {
+      const item = make(document.createElement('li'));
+      item.dataset.alias = name;
+      if (source) { item.dataset.source = source; item.setAttribute('data-new', ''); item.title = source; }
+      const remove = make(document.createElement('button'));
+      remove.type = 'button';
+      remove.textContent = '×';
+      remove.setAttribute('data-remove-alias', '');
+      remove.setAttribute('aria-label', `Прибрати: ${name}`);
+      item.append(make(Object.assign(document.createElement('span'), { textContent: name })), remove);
+      return item;
+    };
+    const aliasBlocks = blocks.filter(block => block.dataset.kind === 'aliases');
+    const resetAliases = (block: HTMLElement) => {
+      const list = block.querySelector<HTMLElement>('[data-alias-chips]')!;
+      const names: string[] = JSON.parse(block.querySelector<HTMLElement>('[data-alias-names]')?.dataset.aliasNames || '[]');
+      list.replaceChildren(...names.map(name => aliasChip(list, name)));
+    };
+    for (const block of aliasBlocks) {
+      const list = block.querySelector<HTMLElement>('[data-alias-chips]')!;
+      const name = block.querySelector<HTMLInputElement>('[data-alias-name]')!;
+      const source = block.querySelector<HTMLInputElement>('[data-alias-source]')!;
+      block.querySelector('[data-add-alias]')!.addEventListener('click', () => {
+        const value = name.value.trim().replace(/\s+/g, ' ');
+        const url = source.value.trim();
+        status.dataset.tone = 'error';
+        if (!value) { status.textContent = "Псевдоніми: напиши ім'я."; return; }
+        const issue = blockedUrlIssue(url, { allowForum: true });
+        if (issue) { status.textContent = `Псевдоніми: потрібна сторінка, де видно це ім'я. ${issue}`; return; }
+        if ([...list.children].some(item => (item as HTMLElement).dataset.alias?.toLowerCase() === value.toLowerCase())) { status.textContent = `«${value}» уже є.`; return; }
+        status.textContent = '';
+        list.append(aliasChip(list, value, url));
+        name.value = '';
+        source.value = '';
+        refresh();
+      });
+      list.addEventListener('click', event => {
+        const button = (event.target as HTMLElement).closest('[data-remove-alias]');
+        if (!button) return;
+        button.closest('li')?.remove();
+        refresh();
+      });
+    }
+
     for (const element of form.querySelectorAll('[data-value], [data-date-part]')) {
       element.addEventListener('input', refresh);
       element.addEventListener('change', refresh);
@@ -554,6 +653,7 @@ const siteKey = turnstileSiteKey;
         for (const block of blocks.filter(item => item.dataset.kind === 'developers')) resetDevelopers(block);
         for (const block of linkBlocks) block.querySelector('[data-new-links]')!.replaceChildren();
         for (const block of descriptionBlocks) block.querySelector('[data-description-rows]')?.replaceChildren();
+        for (const block of aliasBlocks) resetAliases(block);
         counters.forEach(update => update());
         fillMonths();
         refresh();
@@ -617,7 +717,7 @@ const siteKey = turnstileSiteKey;
   .field[data-changed] :is(input,select),.field[data-changed] .chips li{border-color:#6f86d6}
   .change{margin:0;padding:6px 9px;border-radius:6px;background:#161b24;font-size:.85rem;line-height:1.5;overflow-wrap:anywhere}
   /* Developers and dates take the whole row. */
-  .field:is([data-kind='developers'],[data-kind='date'],[data-kind='links'],[data-kind='description'],[data-kind='descriptions']){grid-column:1 / -1}
+  .field:is([data-kind='developers'],[data-kind='date'],[data-kind='links'],[data-kind='description'],[data-kind='descriptions'],[data-kind='aliases']){grid-column:1 / -1}
   /* Descriptions: the catalog's text, and texts from sources, each with its source chosen from the game's links. */
   .long-text{display:flex;flex-direction:column;gap:4px}
   .long-text textarea{min-height:10rem}
@@ -653,7 +753,11 @@ const siteKey = turnstileSiteKey;
   .chips li{display:inline-flex;align-items:center;gap:4px;padding:4px 4px 4px 10px;border:1px solid #46536a;border-radius:999px;background:#1b2230;font-size:.88rem}
   .chips button{margin:0;width:24px;height:24px;padding:0;border-radius:50%;background:transparent;color:#cfd9ea;font-size:1.05rem;line-height:1}
   .chips button:hover{background:#3a2530;color:#ffd0d6}
-  .developers{display:flex;flex-direction:column;gap:8px}
+  .developers,.aliases-editor{display:flex;flex-direction:column;gap:8px}
+  .alias-add{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:8px}
+  .alias-add button{margin:0;height:auto;align-self:stretch}
+  @media(max-width:640px){.alias-add{grid-template-columns:minmax(0,1fr)}}
+  .chips li[data-new]{border-color:#3f7a5c;background:#17281f}
   .add-row{display:flex;gap:8px}
   .add-row button{align-self:stretch;margin:0;height:auto}
   button.secondary{background:#2b3548;color:#dce7ff}

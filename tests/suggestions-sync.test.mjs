@@ -168,6 +168,21 @@ test('правка розробника — правка черги розроб
   assert.match(missing.message.message, /Країна: Україна\nРозробника не знайдено в каталозі\./);
 });
 
+test('псевдоніми й опис нового посилання стають полями правки розробника', () => {
+  const developer = { id: 'dev-a', slug: 'dev-a', name: 'Студія А', country: 'Україна', type: 'studio', links: [],
+    aliases: [{ name: 'Old', platform: 'other', sourceUrl: 'https://old.example/' }, { name: 'Keep', platform: 'patreon' }] };
+  const patreon = 'https://www.patreon.com/cw/dev-a';
+  const { edit } = suggestionToQueue({ id: '7K2MXQ4P', createdAt: '2026-12-13T10:00:00.000Z', kind: 'developer', developerId: 'dev-a', changes: {
+    sourceDescriptions: [{ url: patreon, text: 'About the studio.' }], links: { added: [{ url: patreon, distribution: false }], marked: [] },
+    aliases: { added: [{ name: 'New name', sourceUrl: patreon }, { name: 'keep', sourceUrl: patreon }], removed: ['old'] } } }, [game], [developer]);
+  const after = Object.fromEntries(edit.changes.map(change => [change.field, change.after]));
+  assert.deepEqual(after.aliases, [{ name: 'Keep', platform: 'patreon' }, { name: 'New name', platform: 'patreon', sourceUrl: patreon }], 'наявне ім\'я не дублюється');
+  assert.deepEqual(after.sourceDescriptions, [{ linkId: after.links[0].id, language: 'en', text: 'About the studio.', observedOn: '2026-12-13' }], 'опис — нового посилання');
+  const form = file('src/components/SuggestForm.astro');
+  assert.match(form, /if \(linkId\.startsWith\('new:'\)\) return text \? \[\{ url: linkId\.slice\(4\), text \}\] : \[\];/);
+  assert.match(form, /group\.label = 'Нові посилання цієї пропозиції';/);
+});
+
 test('форма розробника — та сама, що й гри; у бічній панелі розробника — «Запропонувати правку»', () => {
   const page = file('src/pages/developers/[slug]/suggest.astro');
   assert.match(page, /<SuggestForm subject=\{\{ kind: 'developer', id: developer\.id/);

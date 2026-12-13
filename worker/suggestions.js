@@ -64,9 +64,10 @@ export const cleanLongText = raw => String(raw ?? "").normalize("NFC").replace(/
  * Fields of a developer a visitor may suggest, in the order of the form; the same kinds as a game's. The war context
  * and the avatar stay the moderator's: the one is too sensitive, the other is a file.
  */
-/** @type {Record<string, {label: string, kind: "text" | "choice" | "links" | "description" | "descriptions", max?: number, optional?: boolean, options?: string[], field: string, edit?: string}>} */
+/** @type {Record<string, {label: string, kind: "text" | "choice" | "links" | "description" | "descriptions" | "aliases", max?: number, optional?: boolean, options?: string[], field: string, edit?: string}>} */
 export const developerSuggestionFields = {
   name: field("name", {kind: "text", max: 300}, "developer"),
+  aliases: field("aliases", {kind: "aliases"}, "developer"),
   country: field("country", {kind: "text", max: 150}, "developer"),
   type: field("type", {kind: "choice", options: Object.keys(developerTypeLabels).filter(type => type !== "unknown")}, "developer"),
   links: field("links", {kind: "links", max: 5}, "developer"),
@@ -102,6 +103,7 @@ function checkValue(key, raw, fields = suggestionFields) {
     return {value: [...raw]};
   }
   if (field.kind === "links") return checkLinks(field, raw);
+  if (field.kind === "aliases") return checkAliases(field, raw);
   if (field.kind === "description") {
     if (typeof raw !== "string") return {error: "Неправильне значення."};
     const text = cleanLongText(raw);
@@ -117,7 +119,19 @@ function checkValue(key, raw, fields = suggestionFields) {
     if (!Array.isArray(raw) || !raw.length || raw.length > (field.max ?? 3)) return {error: `${field.label}: від 1 до ${field.max} за раз.`};
     const entries = [];
     for (const item of raw) {
-      if (!item || typeof item !== "object" || typeof item.linkId !== "string" || !/^[A-Za-z0-9_-]{1,120}$/.test(item.linkId)
+      // A description cites a link the record has (linkId) or one this suggestion adds (url, in «Посилання»).
+      if (!item || typeof item !== "object") return {error: "Неправильне значення."};
+      if (typeof item.url === "string" && item.linkId === undefined) {
+        const url = clean(item.url);
+        if (blockedUrlIssue(url) || entries.some(entry => entry.url === url)) return {error: "Неправильне значення."};
+        const text = cleanLongText(item.text);
+        if (!text) return {error: `${field.label}: напиши текст опису.`};
+        if (text.length > descriptionLimit) return {error: `${field.label}: опис не довше ${descriptionLimit} символів.`};
+        if (detectLanguage(text) === "ru") return {error: `${field.label}: російськомовних текстів не додаємо.`};
+        entries.push({url, text});
+        continue;
+      }
+      if (typeof item.linkId !== "string" || !/^[A-Za-z0-9_-]{1,120}$/.test(item.linkId)
         || entries.some(entry => entry.linkId === item.linkId)) return {error: "Неправильне значення."};
       const text = cleanLongText(item.text);
       if (!text) return {error: `${field.label}: напиши текст опису.`};
@@ -145,6 +159,37 @@ function checkValue(key, raw, fields = suggestionFields) {
   if (field.kind === "text" && !value && !field.optional) return {error: `${field.label}: вкажи значення.`};
   if (field.kind === "text" && value.length > (field.max ?? 300)) return {error: `${field.label}: не довше ${field.max} символів.`};
   return {value};
+}
+
+export const aliasLimits = {name: 100, count: 20};
+
+/**
+ * Other names of a developer: new ones, each with the page that shows it (names of people only as they show them
+ * themselves), and ones to remove (by name).
+ */
+function checkAliases(field, raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {error: "Неправильне значення."};
+  const {added = [], removed = []} = raw;
+  if (!Array.isArray(added) || !Array.isArray(removed) || added.length > aliasLimits.count || removed.length > aliasLimits.count)
+    return {error: "Неправильне значення."};
+  if (!added.length && !removed.length) return {error: `${field.label}: додай чи прибери хоча б одне.`};
+  const names = [];
+  for (const item of added) {
+    const name = clean(item?.name).replace(/\s+/g, " ");
+    if (!name || name.length > aliasLimits.name || /https?:|www\.|[<>]/i.test(name)) return {error: `${field.label}: ім'я — до ${aliasLimits.name} символів, без посилань.`};
+    const sourceUrl = clean(item?.sourceUrl);
+    const issue = blockedUrlIssue(sourceUrl, {allowForum: true});
+    if (issue || sourceUrl.length > suggestionLimits.sourceUrl) return {error: `${field.label}: «${name}» — потрібна сторінка, де видно це ім'я (${issue ?? "адреса задовга."})`};
+    if (names.some(entry => entry.name.toLowerCase() === name.toLowerCase())) return {error: `${field.label}: «${name}» — двічі.`};
+    names.push({name, sourceUrl});
+  }
+  const gone = [];
+  for (const value of removed) {
+    const name = clean(value).replace(/\s+/g, " ");
+    if (!name || name.length > aliasLimits.name) return {error: "Неправильне значення."};
+    gone.push(name);
+  }
+  return {value: {added: names, removed: gone}};
 }
 
 /** New links and links marked as (not) working; each new address within the catalog's link policy. */
@@ -206,6 +251,10 @@ export function checkSuggestion(input) {
     if (checked.error) return {error: checked.error};
     changes[key] = checked.value;
   }
+  // A description from a new link: the link must be among the ones this suggestion adds.
+  const addedUrls = (changes.links?.added ?? []).map(link => link.url);
+  if ((changes.sourceDescriptions ?? []).some(entry => entry.url && !addedUrls.includes(entry.url)))
+    return {error: `${fields.sourceDescriptions?.label ?? "Описи"}: нове посилання для опису — додай його в блоці «Посилання».`};
   const sourceUrl = pageUrl(input.sourceUrl);
   if (clean(input.sourceUrl) && !sourceUrl) return {error: "Джерело — адреса сторінки, що починається з https://."};
   const common = commentAndAuthor(input);

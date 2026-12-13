@@ -124,7 +124,7 @@ test('нова гра: адреса за правилами посилань, п
 
 test('правка розробника: назва, країна, тип, посилання, опис і описи з джерел; воєнний контекст і аватар — ні', async () => {
   const { developerSuggestionFields } = await import('../worker/suggestions.js');
-  assert.deepEqual(Object.keys(developerSuggestionFields), ['name', 'country', 'type', 'links', 'about', 'sourceDescriptions']);
+  assert.deepEqual(Object.keys(developerSuggestionFields), ['name', 'aliases', 'country', 'type', 'links', 'about', 'sourceDescriptions']);
   const input = { kind: 'developer', developerId: 'Voytsik-003', changes: { country: 'Україна', type: 'studio', about: 'Студія з Києва.' }, author: 'Тарас' };
   assert.deepEqual(checkSuggestion(input).suggestion, { kind: 'developer', developerId: 'Voytsik-003', changes: input.changes, author: 'Тарас' });
   const error = changes => checkSuggestion({ ...input, changes }).error;
@@ -191,6 +191,21 @@ test('автоматичні твердження у Worker\'і — ті сам�
   const { automaticClaimReasons } = await import('../worker/suggestions.js');
   const { standardRules } = await import('../scripts/warning-claims-core.mjs');
   assert.deepEqual([...automaticClaimReasons].sort(), Object.entries(standardRules).filter(([, rule]) => rule.verifiedFact).map(([id]) => id).sort());
+});
+
+test('псевдоніми й опис з нового посилання тієї самої пропозиції', () => {
+  const base = { kind: 'developer', developerId: 'Voytsik-003' };
+  const aliases = changes => checkSuggestion({ ...base, changes: { aliases: changes } });
+  assert.deepEqual(aliases({ added: [{ name: ' Ze  gamez ', sourceUrl: 'https://www.patreon.com/cw/zegamez' }], removed: ['Old'] }).suggestion.changes.aliases,
+    { added: [{ name: 'Ze gamez', sourceUrl: 'https://www.patreon.com/cw/zegamez' }], removed: ['Old'] });
+  assert.match(aliases({ added: [{ name: 'X' }], removed: [] }).error, /потрібна сторінка, де видно це ім'я/);
+  assert.match(aliases({ added: [{ name: 'https://spam.example', sourceUrl: 'https://x.example' }], removed: [] }).error, /без посилань/);
+  assert.match(aliases({ added: [], removed: [] }).error, /хоча б одне/);
+  const patreon = 'https://www.patreon.com/cw/dev';
+  const changes = { links: { added: [{ url: patreon }] }, sourceDescriptions: [{ url: patreon, text: 'About the studio.' }] };
+  assert.deepEqual(checkSuggestion({ ...base, changes }).suggestion.changes.sourceDescriptions, [{ url: patreon, text: 'About the studio.' }]);
+  assert.match(checkSuggestion({ ...base, changes: { sourceDescriptions: changes.sourceDescriptions } }).error, /додай його в блоці «Посилання»/);
+  assert.equal(checkSuggestion({ gameId: 'game-cradle', changes }).error, undefined, 'для гри так само');
 });
 
 test('API: пропозиція зберігається з номером; IP не зберігається; модератор забирає й позначає взятими', async () => {

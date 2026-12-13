@@ -70,25 +70,32 @@ function withLinks(links, {added = [], marked = []}, suggestionId, kind = "game"
 function withDescriptions(game, entries, developers, observedOn, kind = "game") {
   const choices = sourceChoices(game, kind, developers);
   const next = [...(game.sourceDescriptions ?? [])];
-  for (const {linkId, text} of entries) {
+  for (const entry of entries) {
+    // A description of a link this suggestion adds names it by its address: the link is in place by now.
+    const linkId = entry.linkId ?? (game.links ?? []).find(link => sameAddress(link.url, entry.url))?.id;
+    const {text} = entry;
+    if (!linkId) continue;
     const link = choices.find(choice => choice.link.id === linkId)?.link;
     if (!link?.public || !isActiveLink(link)) continue;
-    const index = next.findIndex(entry => entry.linkId === linkId);
+    const index = next.findIndex(item => item.linkId === linkId);
     // A game's itch.io description comes from its sync; a developer's descriptions are not collected by themselves.
     if (index < 0 && kind === "game" && link.platform === "itch") continue;
     const language = detectLanguage(text) || next[index]?.language || "other";
     if (language === "ru") continue;
-    const entry = {linkId, language, text, observedOn: next[index]?.observedOn ?? observedOn};
-    if (index < 0) next.push(entry); else next[index] = entry;
+    const stored = {linkId, language, text, observedOn: next[index]?.observedOn ?? observedOn};
+    if (index < 0) next.push(stored); else next[index] = stored;
   }
   const order = choices.map(choice => choice.link.id);
   return next.sort((a, b) => order.indexOf(a.linkId) - order.indexOf(b.linkId));
 }
 
+/** The suggested fields, links first: a description may cite a link the same suggestion adds. */
+const linksFirst = changes => Object.entries(changes).sort(([a], [b]) => Number(b === "links") - Number(a === "links"));
+
 /** The game with the suggested values in place (the fields of the game itself; its catalog description is apart). */
 function withSuggestion(game, changes, {games = [], developers = [], suggestionId = "", observedOn} = {}) {
   const next = structuredClone(game);
-  for (const [key, value] of Object.entries(changes)) {
+  for (const [key, value] of linksFirst(changes)) {
     const spec = suggestionFields[key];
     if (!spec || spec.edit) continue;
     const [section, part] = spec.field.split(".");
@@ -123,7 +130,10 @@ function withSuggestion(game, changes, {games = [], developers = [], suggestionI
 /** A suggested value in words, for the moderator's message. */
 function describe(key, value, developers) {
   if (Array.isArray(value)) return value.map(id => developers?.find(item => item.id === id)?.name ?? `${id} (немає в каталозі)`).join(", ");
-  if (key === "sourceDescriptions" && Array.isArray(value)) return value.map(entry => `${entry.linkId}: ${entry.text.slice(0, 200)}${entry.text.length > 200 ? "…" : ""}`).join("; ");
+  if (key === "aliases" && value && typeof value === "object") return [
+    ...(value.added ?? []).map(alias => `+ ${alias.name} (${alias.sourceUrl})`), ...(value.removed ?? []).map(name => `− ${name}`),
+  ].join("; ");
+  if (key === "sourceDescriptions" && Array.isArray(value)) return value.map(entry => `${entry.linkId ?? entry.url}: ${entry.text.slice(0, 200)}${entry.text.length > 200 ? "…" : ""}`).join("; ");
   if (key === "catalogDescription" || key === "about") return `${value.slice(0, 200)}${value.length > 200 ? "…" : ""}`;
   if (key === "links" && value && typeof value === "object") return [
     ...(value.added ?? []).map(link => `+ ${link.url}${link.distribution ? " (тут можна отримати гру)" : ""}`),
@@ -141,11 +151,19 @@ function describe(key, value, developers) {
 /** The developer with the suggested values in place. */
 function withDeveloperSuggestion(developer, changes, {suggestionId, observedOn}) {
   const next = structuredClone(developer);
-  for (const [key, value] of Object.entries(changes)) {
+  for (const [key, value] of linksFirst(changes)) {
     const spec = developerSuggestionFields[key];
     if (!spec) continue;
     if (spec.field === "links") next.links = withLinks(next.links ?? [], value, suggestionId, "developer");
     else if (spec.field === "profile") next.profile = {...next.profile, about: value};
+    else if (spec.field === "aliases") {
+      // Other names: the removed ones go (by name), new ones come with the page that shows them.
+      const removed = new Set(value.removed.map(name => name.toLowerCase()));
+      const aliases = (next.aliases ?? []).filter(alias => !removed.has(alias.name.toLowerCase()));
+      for (const {name, sourceUrl} of value.added)
+        if (!aliases.some(alias => alias.name.toLowerCase() === name.toLowerCase())) aliases.push({name, platform: platformFromUrl(sourceUrl) ?? "website", sourceUrl});
+      next.aliases = aliases;
+    }
     else if (spec.field === "sourceDescriptions") {
       next.sourceDescriptions = withDescriptions(next, value, [], observedOn, "developer");
       if (!next.sourceDescriptions.length) delete next.sourceDescriptions;
