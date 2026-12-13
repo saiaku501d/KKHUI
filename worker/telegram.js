@@ -3,6 +3,7 @@
 // The note says which game and which fields, never the values or the comment: those wait for the moderator's
 // queue, Telegram being a service of its own. A failure to send is logged and does not touch the suggestion.
 import {suggestionFields} from "./suggestions.js";
+import {platformFromUrl, platformName} from "../src/lib/platforms.ts";
 
 /** The game's name as the form sends it: a hint for the note only, plain text, no addresses in it. */
 export function gameTitleHint(value) {
@@ -12,6 +13,12 @@ export function gameTitleHint(value) {
 
 /** The text of the note. */
 export function suggestionNote({id, suggestion, title, origin}) {
+  if (suggestion.kind === "game") return [
+    `Нова гра ${id}: ${platformName(platformFromUrl(suggestion.url) ?? "website")}`,
+    ...(suggestion.author ? [`Підпис: ${suggestion.author}`] : []),
+    ...(suggestion.comment ? ["Є коментар"] : []),
+    `${origin}/edits/?ref=${id}`,
+  ].join("\n");
   const fields = Object.keys(suggestion.changes).map(key => suggestionFields[key]?.label ?? key);
   return [
     `Нова пропозиція ${id}`,

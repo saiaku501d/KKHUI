@@ -167,9 +167,11 @@ function checkLinks(field, raw) {
  * Checks a suggestion as sent by the form — the changed fields of one game ({changes: {field: value}}), a source,
  * a comment and a signature — and returns it clean, or `{error}` in Ukrainian for the visitor. Which values differ
  * from the catalog is the form's and the panel's business: the Worker does not know the catalog.
+ * @returns {{error: string, suggestion?: undefined} | {suggestion: Record<string, any>, error?: undefined}}
  */
 export function checkSuggestion(input) {
   if (!input || typeof input !== "object") return {error: "Порожня пропозиція."};
+  if (input.kind === "game") return checkNewGame(input);
   const gameId = clean(input.gameId);
   if (!recordId(gameId)) return {error: "Невідома гра."};
   const given = input.changes && typeof input.changes === "object" && !Array.isArray(input.changes) ? Object.entries(input.changes) : [];
@@ -183,13 +185,40 @@ export function checkSuggestion(input) {
   }
   const sourceUrl = pageUrl(input.sourceUrl);
   if (clean(input.sourceUrl) && !sourceUrl) return {error: "Джерело — адреса сторінки, що починається з https://."};
-  const comment = clean(input.comment).slice(0, suggestionLimits.comment + 1);
+  const common = commentAndAuthor(input);
+  if (common.error) return common;
+  return {suggestion: {gameId, changes, ...(sourceUrl ? {sourceUrl} : {}), ...common.value}};
+}
+
+/** The comment (moderator only) and the optional signature (thanks, statistics), shared by every suggestion. */
+function commentAndAuthor(input) {
+  const comment = cleanLongText(input.comment).slice(0, suggestionLimits.comment + 1);
   if (comment.length > suggestionLimits.comment) return {error: `Коментар — не довше ${suggestionLimits.comment} символів.`};
-  // The signature is optional: with it the accepted edit names its author (thanks, statistics).
   const author = clean(input.author).replace(/\s+/g, " ");
   if (author.length > suggestionLimits.author || /https?:|www\.|[<>]/i.test(author))
     return {error: `Підпис — до ${suggestionLimits.author} символів, без посилань.`};
-  return {suggestion: {gameId, changes, ...(sourceUrl ? {sourceUrl} : {}), ...(comment ? {comment} : {}), ...(author ? {author} : {})}};
+  return {value: {...(comment ? {comment} : {}), ...(author ? {author} : {})}};
+}
+
+/** How long the proof that the developer is from Ukraine may be: a few links and a line or two about them. */
+export const proofLimits = {min: 5, max: 1000};
+
+/**
+ * A game the catalog does not have yet: the address of its page (any the catalog's link policy allows — the data of
+ * Steam and itch.io pages is then collected by itself) and at least one proof that its developer is from Ukraine
+ * (the profile's country, a post, a record in another database). The moderator checks it and adds the game.
+ */
+function checkNewGame(input) {
+  const url = clean(input.url);
+  if (url.length > suggestionLimits.sourceUrl) return {error: "Адреса гри задовга."};
+  const issue = blockedUrlIssue(url);
+  if (issue) return {error: `Адреса гри: ${issue}`};
+  const proof = cleanLongText(input.proof);
+  if (proof.length < proofLimits.min) return {error: "Додай підтвердження, що розробник з України: посилання на профіль, допис чи запис в іншій базі."};
+  if (proof.length > proofLimits.max) return {error: `Підтвердження — не довше ${proofLimits.max} символів.`};
+  const common = commentAndAuthor(input);
+  if (common.error) return common;
+  return {suggestion: {kind: "game", url, proof, ...common.value}};
 }
 
 /** A short public number of a suggestion: what the visitor sees and finds on the «Правки» page. */

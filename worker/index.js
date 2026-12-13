@@ -4,6 +4,7 @@
 // so no domain of our own and no r2.dev address are needed. Only covers/ and avatars/ are served, only for reading.
 import {checkSuggestion, suggestionNumber, suggestionSizeLimit} from "./suggestions.js";
 import {gameTitleHint, notifyTelegram, suggestionNote} from "./telegram.js";
+import {platformFromUrl} from "../src/lib/platforms.ts";
 
 
 /** The object key of a path under /images/, e.g. "avatars/studio-1a2b.png"; null when it is not allowed. */
@@ -174,6 +175,9 @@ export async function handleApi(request, env, url, {now = new Date(), fetcher = 
       .bind(since).all();
     const suggestions = results.map(row => {
       const payload = JSON.parse(row.payload);
+      // A new game: only where its page is (the platform), not the address, until the moderator adds it.
+      if (payload.kind === "game") return {ref: row.id, kind: "game", platform: platformFromUrl(payload.url) ?? "website", fields: [],
+        status: row.status, createdAt: row.created_at};
       return {ref: row.id, gameId: payload.gameId, fields: Object.keys(payload.changes ?? (payload.field ? {[payload.field]: ""} : {})),
         status: row.status, createdAt: row.created_at};
     });

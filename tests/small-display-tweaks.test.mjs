@@ -30,7 +30,7 @@ test('шапка й підвал: «Правки» в шапці; ліворуч
   const layout = file('src/layouts/BaseLayout.astro');
   const header = layout.slice(layout.indexOf('<header'), layout.indexOf('</header>'));
   const footer = layout.slice(layout.indexOf('<footer'), layout.indexOf('</footer>'));
-  assert.match(header, /<a href="\/edits\/" aria-current=\{current\("\/edits"\)\}>Правки<\/a>/);
+  assert.match(header, /<a href="\/edits\/" aria-current=\{current\("\/edits"\)\}>Долучитися<\/a>/);
   assert.doesNotMatch(footer, /href="\/edits\/"/);
   const main = footer.slice(footer.indexOf('footer-main'), footer.indexOf('footer-social'));
   for (const page of ['/about/', '/warnings/', '/rights-holders/']) assert.match(main, new RegExp(`href="${page}"`), page);

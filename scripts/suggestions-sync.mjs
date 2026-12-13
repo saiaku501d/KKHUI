@@ -10,6 +10,7 @@ import {dirname} from "node:path";
 import {fileURLToPath} from "node:url";
 import {makeCatalogEdit, queueImportedEdits} from "./catalog-edits.mjs";
 import {createHash} from "node:crypto";
+import {addressKey, steamAppOfUrl} from "./link-policy.mjs";
 import {DATE_TYPES} from "./game-dates.mjs";
 import {steamAppIdFromLinks} from "./steam-cover-lib.mjs";
 import {inactiveSinceText, isActiveLink} from "./link-status.mjs";
@@ -33,11 +34,8 @@ export function suggestionSettings(env = process.env) {
 /** The suggested values ({field: value}); an early suggestion of one field ({field, value}) reads the same. */
 export const suggestedChanges = suggestion => suggestion.changes ?? (suggestion.field ? {[suggestion.field]: suggestion.value ?? ""} : {});
 
-/** A link's address compared without what does not change the page: case of the host, «www.», a final slash. */
-const sameAddress = (a, b) => {
-  const key = value => { const url = URL.parse(value); return url ? `${url.hostname.toLowerCase().replace(/^www\./, "")}${url.pathname.replace(/\/+$/, "")}${url.search}` : value; };
-  return key(a) === key(b);
-};
+/** Two addresses of the same page (scripts/link-policy.mjs: case of the host, «www.», a final slash). */
+const sameAddress = (a, b) => addressKey(a) === addressKey(b);
 
 /**
  * The game's links with a visitor's suggestion in place: new links (platform from the address, an address the game
@@ -138,6 +136,7 @@ function describe(key, value, developers) {
  * names no known game or developer, or changes nothing ({message}).
  */
 export function suggestionToQueue(suggestion, games, developers, descriptions = {}) {
+  if (suggestion.kind === "game") return newGameMessage(suggestion, games);
   const game = games.find(item => item.id === suggestion.gameId);
   const title = game ? game.title || game.originalTitle || game.id : suggestion.gameId;
   const changes = suggestedChanges(suggestion);
@@ -168,6 +167,32 @@ export function suggestionToQueue(suggestion, games, developers, descriptions = 
     id: suggestion.id, type: "correction", gameId: game ? game.id : null, title: `${title}: пропозиція відвідувача`,
     message: [`Підпис: ${suggestion.author || "—"}`, ...listed, why, suggestion.comment].filter(Boolean).join("\n"),
     sourceUrls: suggestion.sourceUrl ? [suggestion.sourceUrl] : [], submittedAt: suggestion.createdAt,
+  }};
+}
+
+/** The catalog's game that already has this page (by address, or by the Steam AppID in it); null when none. */
+export function knownGameOf(url, games) {
+  const appId = steamAppOfUrl(url);
+  return games.find(game => (appId && String(game.steam?.appId ?? "") === appId)
+    || (game.links ?? []).some(link => sameAddress(link.url, url))) ?? null;
+}
+
+/**
+ * A visitor's new game as a message of the queue (type new_game): the address, the proof that the developer is from
+ * Ukraine, the signature and the comment; the panel offers to create the game with this link. A game the catalog
+ * already has is said so at the top.
+ */
+function newGameMessage(suggestion, games) {
+  const platform = platformName(platformFromUrl(suggestion.url) ?? "website");
+  const known = knownGameOf(suggestion.url, games);
+  return {message: {
+    id: suggestion.id, type: "new_game", gameId: known?.id ?? null, title: `Нова гра (${platform}): пропозиція відвідувача`,
+    message: [
+      ...(known ? [`Ця гра вже є в каталозі: ${known.title || known.originalTitle}.`] : []),
+      `Адреса: ${suggestion.url}`, `Підтвердження, що розробник з України: ${suggestion.proof}`,
+      `Підпис: ${suggestion.author || "—"}`, suggestion.comment,
+    ].filter(Boolean).join("\n"),
+    sourceUrls: [suggestion.url], submittedAt: suggestion.createdAt,
   }};
 }
 

@@ -2,7 +2,8 @@ import { adultContentDescriptions, adultContentLabels, availabilityLabels as all
 import { renderGameDateFields, readGameDatesFromForm, resolveReleaseYear } from "./game-dates.mjs";
 import { readFile } from "node:fs/promises";
 import { submitCatalogEdit } from "./catalog-edits.mjs";
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
+import { linkRoles, platformFromUrl, platformName } from "../src/lib/platforms.ts";
 import { generateIdentifiers } from "./id-utils.mjs";
 import { steamAppIdFromLinks } from "./steam-cover-lib.mjs";
 import { coverEditorFields, coverEditorStyles, readCoversFromForm } from "./cover-editor.mjs";
@@ -502,7 +503,16 @@ export async function saveGameFromForm(form) {
 
 // Створення нового запису. Використовує ті самі валідатор, зв'язки,
 // резервне копіювання та журнал, що й редактор чинних ігор.
-export async function renderNewGame(csrfToken) {
+/** The first link of a new game (from a visitor's suggestion): its platform from the address; empty when not https. */
+function prefilledLink(url) {
+  const page = URL.parse(String(url ?? "").trim());
+  if (!page || page.protocol !== "https:" || page.username || page.password) return null;
+  const platform = platformFromUrl(page.href) ?? "website";
+  return { id: `link-${randomUUID()}`, platform, label: platformName(platform), url: page.href, roles: linkRoles(platform, true), public: true };
+}
+
+export async function renderNewGame(csrfToken, { link = "" } = {}) {
+  const first = prefilledLink(link);
   const { version } = await loadGames();
   const { developers, version: developerVersion } = await loadDevelopers();
   const choices = developerChoices(developers);
@@ -538,7 +548,7 @@ export async function renderNewGame(csrfToken) {
     <section class="card"><h3>Посилання гри</h3>
       <p class="muted">Початкові посилання необов'язкові. Можеш додати їх зараз або після створення картки.</p>
       <datalist id="engine-presets"><option value="Ren'Py"><option value="Unity"><option value="Unreal Engine"><option value="Godot"><option value="RPG Maker MV"><option value="RPG Maker MZ"><option value="GameMaker"><option value="Twine"><option value="Construct 3"></datalist>
-      <div id="links-list" data-platforms="${platformsAttribute()}"></div>
+      <div id="links-list" data-platforms="${platformsAttribute()}">${first ? linkRow(first, 0, true) : ""}</div>
       <button class="add-row" type="button" id="add-link">+ Додати посилання</button>
       <template id="link-template">${linkRow({ id: "__NEW_LINK_ID__", platform: "", label: "", url: "", roles: [], public: true }, "__INDEX__", true)}</template>
     </section>
