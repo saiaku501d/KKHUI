@@ -22,7 +22,7 @@ test('page retains existing resources, participation, and evidence', () => {
  assert.match(code, /<GameContributorCards gameId=\{game\.id\}/);
  assert.match(contributors, /\.filter\(credit => credit\.gameId === gameId && credit\.personId\)/);
  assert.match(code, /<EvidenceList gameId=\{game\.id\}/);
- assert.match(code, /<WarningStatements mode="details" rating=\{rating\} \/>/);
+ assert.match(code, /<WarningStatements mode="details" rating=\{rating\} subject=\{\{ kind: 'game', id: game\.id \}\} \/>/);
  assert.doesNotMatch(code, /GameWarnings|game\.warnings/);
  assert.match(code, /<PageToolbar kind="game" id=\{game\.id\}/);
  assert.match(code, /<DescriptionTabs subject="game" limit="anchor" catalog=\{catalogDescription\} steam=\{steamDescription\}/);

@@ -11,6 +11,8 @@ const pages = defineCollection({
     description: z.string(),
     /** Short hints next to the fields of the suggestion form, with the section of the page that says more. */
     fieldHints: z.record(z.string(), z.object({ hint: z.string(), anchor: z.string().optional() })).optional(),
+    /** The same for the form of a developer. */
+    developerFieldHints: z.record(z.string(), z.object({ hint: z.string(), anchor: z.string().optional() })).optional(),
   }),
 });
 

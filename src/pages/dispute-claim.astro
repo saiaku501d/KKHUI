@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ShortSuggestForm from '../components/ShortSuggestForm.astro';
+import games from '../data/games.json';
+import developers from '../data/developers.json';
+import { claimLimits, suggestionLimits } from '../../worker/suggestions.js';
+
+/**
+ * A visitor's dispute of a claim (/dispute-claim/?kind=game&id=…&reason=…&statement=…, from «Оскаржити» under the
+ * claim on the page of a game or a developer): what is wrong with it and, if there is one, a page that shows it.
+ */
+const records = Object.fromEntries([
+  ...games.map(game => [`game:${game.id}`, { name: game.title || game.originalTitle, href: `/games/${game.slug}/` }]),
+  ...developers.map(developer => [`developer:${developer.id}`, { name: developer.name, href: `/developers/${developer.slug}/` }]),
+]);
+---
+<BaseLayout title="Оскаржити твердження" description="Оскаржити твердження про гру чи розробника." noindex>
+  <ShortSuggestForm title="Оскаржити твердження" hook="data-dispute-form" comment={false}>
+    <p class="lead" slot="lead">
+      Твердження неправдиве, застаріле чи неточне? Поясни, що не так, — модератор перевірить і виправить чи прибере його.
+    </p>
+    <p class="hint" data-subject>Відкрий цю сторінку кнопкою «Оскаржити» під твердженням на сторінці гри чи розробника.</p>
+    <p class="quote" data-statement hidden></p>
+
+    <label for="text">Що не так</label>
+    <textarea id="text" name="text" rows="4" maxlength={claimLimits.dispute} required></textarea>
+    <small class="hint">Наприклад: «російську локалізацію прибрали в оновленні 1.2», «це інший розробник з тією самою назвою». Якщо ти розробник — так і напиши.</small>
+
+    <label for="source">Джерело <span>(необов'язково, але дуже допомагає)</span></label>
+    <input id="source" name="sourceUrl" type="url" maxlength={suggestionLimits.sourceUrl} placeholder="https://…" inputmode="url" />
+    <script is:inline type="application/json" data-dispute-data set:html={JSON.stringify(records).replaceAll('<', '\\u003c')} />
+  </ShortSuggestForm>
+</BaseLayout>
+
+<script>
+  import { sendSuggestion } from '../lib/send-suggestion';
+
+  const form = document.querySelector<HTMLFormElement>('[data-dispute-form]');
+  if (form) {
+    const records: Record<string, { name: string; href: string }> = JSON.parse(form.querySelector('[data-dispute-data]')?.textContent || '{}');
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const params = new URLSearchParams(location.search);
+    const kind = params.get('kind') === 'developer' ? 'developer' : 'game';
+    const id = params.get('id') ?? '';
+    const reason = params.get('reason') ?? '';
+    // The claim's own words, as the page shows them: text only.
+    const statement = (params.get('statement') ?? '').replace(/\s+/g, ' ').trim().slice(0, 300);
+    const record = records[`${kind}:${id}`];
+    if (record) {
+      form.querySelector('[data-subject]')!.replaceChildren(`Твердження про ${kind === 'game' ? 'гру' : 'розробника'} `,
+        Object.assign(document.createElement('a'), { href: `${record.href}#statements-details`, textContent: record.name }), ':');
+      const back = document.querySelector<HTMLAnchorElement>('[data-back]')!;
+      back.href = record.href;
+      back.querySelector('[data-back-label]')!.textContent = record.name;
+    }
+    const quote = form.querySelector<HTMLElement>('[data-statement]')!;
+    quote.textContent = statement;
+    quote.hidden = !statement;
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (!record || !reason) { status.dataset.tone = 'error'; status.textContent = 'Невідомо, яке твердження оскаржити: відкрий форму кнопкою «Оскаржити» під ним.'; return; }
+      const values = new FormData(form);
+      await sendSuggestion(form, {
+        kind: 'dispute', subjectKind: kind, subjectId: id, subjectTitle: record.name, reason, statement,
+        text: values.get('text'), sourceUrl: values.get('sourceUrl'), author: values.get('author'),
+      }, status);
+    });
+  }
+</script>

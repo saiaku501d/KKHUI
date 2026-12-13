@@ -1,5 +1,7 @@
 ---
 import { activeLinks, isActiveLink } from '../../../../scripts/link-status.mjs';
+import participationData from '../../../data/participation.json';
+import { allowedChannels } from '../../../../scripts/telegram-news.mjs';
 import GameTagChips from '../../../components/GameTagChips.astro';
 import DescriptionTabs from '../../../components/DescriptionTabs.astro';
 import catalogDescriptions from '../../../data/game-descriptions.json';
@@ -92,7 +94,12 @@ const releaseYear = fullMilestone?.kind === 'full_release'
   <main class="game-page">
     <PageToolbar kind="game" id={game.id} updatedAt={extended.updatedAt} createdAt={extended.createdAt} editable />
     {/* Everything a visitor can change about the game starts in its side panel. */}
-    <EditHistory rows={history} kind="game" id={game.id} actions={[{ href: `/games/${game.slug}/suggest/`, label: '✎ Запропонувати правку' }]} />
+    <EditHistory rows={history} kind="game" id={game.id} actions={[
+      { href: `/games/${game.slug}/suggest/`, label: '✎ Запропонувати правку' },
+      // News only from the channels of the game and its people (the link policy): a game without one has nothing to offer.
+      ...(allowedChannels(game, developers, participationData).size ? [{ href: `/games/${game.slug}/suggest-news/`, label: '+ Запропонувати новину' }] : []),
+      { href: `/suggest-claim/?${new URLSearchParams({ kind: 'game', id: game.id })}`, label: '+ Додати твердження' },
+    ]} />
 
     <div class="page-columns">
       <article class="main-column">
@@ -148,7 +155,7 @@ const releaseYear = fullMilestone?.kind === 'full_release'
         <GameContributorCards gameId={game.id} />
         <GameNews game={game as any} steamAppId={game.steam?.appId} />
         <GameMaterials gameId={game.id} />
-        <WarningStatements mode="details" rating={rating} />
+        <WarningStatements mode="details" rating={rating} subject={{ kind: 'game', id: game.id }} />
         <EvidenceList gameId={game.id} />
       </article>
 

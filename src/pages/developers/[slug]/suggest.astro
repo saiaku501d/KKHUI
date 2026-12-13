@@ -1,0 +1,62 @@
+---
+import { getEntry } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SuggestForm from '../../../components/SuggestForm.astro';
+import developers from '../../../data/developers.json';
+import { platformName, sortLinks } from '../../../lib/platforms';
+import { developerTypeLabels } from '../../../lib/labels';
+import { sourceChoices } from '../../../../scripts/source-descriptions.mjs';
+import { isActiveLink } from '../../../../scripts/link-status.mjs';
+import { developerSuggestionFields } from '../../../../worker/suggestions.js';
+
+/**
+ * A visitor's suggestion of an edit to a developer: the developer's fields for the shared form
+ * (components/SuggestForm.astro) — current values, options, hints from the edit guide, in groups.
+ */
+export function getStaticPaths() {
+  return developers.map(developer => ({ params: { slug: developer.slug }, props: { developer } }));
+}
+
+type DeveloperLink = { id: string; platform: string; label: string; url: string; roles: string[]; public: boolean; inactive?: { since: string; note?: string } };
+type Developer = (typeof developers)[number] & { links: DeveloperLink[]; profile?: { about?: string };
+  sourceDescriptions?: { linkId: string; language: string; text: string; observedOn: string }[] };
+const { developer } = Astro.props as { developer: Developer };
+
+const currentValues: Record<string, string> = {
+  name: developer.name, country: developer.country, type: developerTypeLabels[developer.type] ?? developer.type,
+  about: developer.profile?.about?.trim() ?? '',
+};
+const currentKeys: Record<string, string> = { type: developer.type };
+const hints = (await getEntry('pages', 'guide'))?.data.developerFieldHints ?? {};
+// The developer's links the site shows: each may be marked as no longer working.
+const shortUrl = (url: string) => { const page = URL.parse(url); return page ? `${page.hostname.replace(/^www\./, '')}${page.pathname.replace(/\/$/, '')}` : url; };
+const linkItems = sortLinks((developer.links as DeveloperLink[]).filter(link => link.public)).map(link => ({
+  id: link.id, name: link.label || platformName(link.platform), url: link.url, short: shortUrl(link.url), inactive: link.inactive ?? null,
+}));
+// Descriptions from sources: the developer's own public working links; nothing collects them by itself.
+const descriptionSources = sourceChoices(developer, 'developer')
+  .filter(({ link }) => link.public && isActiveLink(link))
+  .map(({ link }) => {
+    const entry = developer.sourceDescriptions?.find(item => item.linkId === link.id);
+    return { id: link.id, platform: link.platform, name: link.label || platformName(link.platform), text: entry && entry.language !== 'ru' ? entry.text : '' };
+  });
+const fields = Object.entries(developerSuggestionFields).map(([key, field]) => ({
+  hint: hints[key], key, label: field.label, kind: field.kind, max: field.max,
+  raw: field.kind === 'descriptions' ? '[]' : field.kind === 'links' ? JSON.stringify({ added: [], marked: [] })
+    : field.kind === 'choice' ? currentKeys[key] ?? '' : currentValues[key] ?? '',
+  rawLabel: field.kind === 'links' || field.kind === 'descriptions' ? '' : currentValues[key] ?? '',
+  rawKey: currentKeys[key] ?? '', text: currentValues[key] ?? '', date: null, developers: [],
+  options: (field.options ?? []).map((value: string) => ({ value, label: developerTypeLabels[value] ?? value })),
+}));
+// Fields in collapsible groups; each field of the suggestion is in exactly one group (a test checks it).
+const fieldGroups = [
+  { key: 'main', title: 'Основне', keys: ['name', 'country', 'type'] },
+  { key: 'links', title: 'Посилання', keys: ['links'] },
+  { key: 'description', title: 'Опис', keys: ['about', 'sourceDescriptions'] },
+];
+const groups = fieldGroups.map(group => ({ ...group, fields: group.keys.map(key => fields.find(field => field.key === key)!) }));
+---
+<BaseLayout title={`Запропонувати правку: ${developer.name}`} description={`Запропонувати правку до сторінки розробника ${developer.name}.`} noindex>
+  <SuggestForm subject={{ kind: 'developer', id: developer.id, title: developer.name, href: `/developers/${developer.slug}/` }} groups={groups}
+    linkItems={linkItems} descriptionSources={descriptionSources} />
+</BaseLayout>

@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { parse } from 'yaml';
 import GithubSlugger from 'github-slugger';
 import { systemPages } from '../src/lib/system-pages.ts';
-import { suggestionFields } from '../worker/suggestions.js';
+import { developerSuggestionFields, suggestionFields } from '../worker/suggestions.js';
 
 const file = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const page = name => {
@@ -28,10 +28,12 @@ test('посібник: підказка для кожного поля форм
   assert.deepEqual(Object.keys(data.fieldHints).sort(), Object.keys(suggestionFields).sort(), 'підказки — для тих самих полів, що у формі');
   const slugger = new GithubSlugger();
   const anchors = new Set([...body.matchAll(/^#{2,3} (.+)$/gm)].map(([, heading]) => slugger.slug(heading)));
-  for (const [key, { hint, anchor }] of Object.entries(data.fieldHints)) {
+  assert.deepEqual(Object.keys(data.developerFieldHints).sort(), Object.keys(developerSuggestionFields).sort(), 'і для форми розробника');
+  for (const [key, { hint, anchor }] of [...Object.entries(data.fieldHints), ...Object.entries(data.developerFieldHints)]) {
     assert.ok(hint.length > 10, key);
     assert.ok(anchors.has(anchor), `${key}: розділу #${anchor} немає в посібнику`);
   }
+  assert.match(file('src/pages/developers/[slug]/suggest.astro'), /\(await getEntry\('pages', 'guide'\)\)\?\.data\.developerFieldHints/);
   assert.match(file('src/pages/games/[slug]/suggest.astro'), /\(await getEntry\('pages', 'guide'\)\)\?\.data\.fieldHints/);
 });
 

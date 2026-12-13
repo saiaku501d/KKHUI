@@ -1,3 +1,4 @@
+import { developerTypeLabels } from "../src/lib/labels.ts";
 import { warStatusLabels } from "../src/lib/labels.ts";
 import { readFile } from "node:fs/promises";
 import { submitCatalogEdit } from "./catalog-edits.mjs";
@@ -15,12 +16,8 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const developersPath = join(root, "src", "data", "developers.json");
 const gamesPath = join(root, "src", "data", "games.json");
 
-const developerTypes = {
-  person: "Окремий розробник",
-  studio: "Студія",
-  team: "Команда",
-  unknown: "Не встановлено",
-};
+// The same names as on the site and in the visitors' form (src/lib/labels.ts).
+const developerTypes = developerTypeLabels;
 
 const aliasPlatforms = [
   "steam", "itch", "patreon", "subscribestar", "discord", "website", "other",

@@ -64,7 +64,7 @@ const tracker = 'https://chromewebstore.google.com/detail/pohraine-hrai-steam-de
 </BaseLayout>
 
 <script>
-  import { checkSuggestion } from '../../worker/suggestions.js';
+  import { sendSuggestion } from '../lib/send-suggestion';
   import { addressKey, blockedUrlIssue, steamAppOfUrl } from '../../scripts/link-policy.mjs';
 
   type Known = { title: string; href: string; key?: string; appId?: string };
@@ -97,35 +97,7 @@ const tracker = 'https://chromewebstore.google.com/detail/pohraine-hrai-steam-de
       event.preventDefault();
       const data = new FormData(form);
       const input = { kind: 'game', url: data.get('url'), proof: data.get('proof'), comment: data.get('comment'), author: data.get('author') };
-      status.dataset.tone = 'error';
-      const checked = checkSuggestion(input);
-      if (checked.error) { status.textContent = checked.error; return; }
-      const token = String(data.get('cf-turnstile-response') ?? '');
-      if (!token) { status.textContent = 'Зачекай, доки завершиться перевірка, що ти людина.'; return; }
-      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
-      if (button) button.disabled = true;
-      status.dataset.tone = '';
-      status.textContent = 'Надсилаємо…';
-      try {
-        const response = await fetch('/api/suggestions', {
-          method: 'POST', headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ ...input, website: data.get('website'), turnstileToken: token }),
-        });
-        const answer = (response.headers.get('content-type') ?? '').includes('application/json') ? await response.json().catch(() => ({})) : {};
-        if (!response.ok) throw new Error(answer.error || (response.status === 404
-          ? 'Сервер пропозицій не відповідає за цією адресою (локальний перегляд?).' : `Не вдалося надіслати (код ${response.status}).`));
-        form.reset();
-        describe();
-        status.dataset.tone = 'ok';
-        const link = Object.assign(document.createElement('a'), { href: `/edits/?ref=${encodeURIComponent(answer.id)}`, textContent: 'на сторінці «Долучитися»' });
-        status.replaceChildren(`Дякуємо! Номер пропозиції: ${answer.id}. Її стан видно `, link, '.');
-      } catch (error) {
-        status.dataset.tone = 'error';
-        status.textContent = error instanceof Error ? error.message : 'Не вдалося надіслати.';
-      } finally {
-        if (button) button.disabled = false;
-        (window as { turnstile?: { reset: () => void } }).turnstile?.reset();
-      }
+      if (await sendSuggestion(form, input, status)) describe();
     });
   }
 </script>

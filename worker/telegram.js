@@ -2,7 +2,7 @@
 // TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID nothing is sent (TELEGRAM_THREAD_ID — a topic of a group with topics).
 // The note says which game and which fields, never the values or the comment: those wait for the moderator's
 // queue, Telegram being a service of its own. A failure to send is logged and does not touch the suggestion.
-import {suggestionFields} from "./suggestions.js";
+import {developerSuggestionFields, suggestionFields} from "./suggestions.js";
 import {platformFromUrl, platformName} from "../src/lib/platforms.ts";
 
 /** The game's name as the form sends it: a hint for the note only, plain text, no addresses in it. */
@@ -19,10 +19,23 @@ export function suggestionNote({id, suggestion, title, origin}) {
     ...(suggestion.comment ? ["Є коментар"] : []),
     `${origin}/edits/?ref=${id}`,
   ].join("\n");
-  const fields = Object.keys(suggestion.changes).map(key => suggestionFields[key]?.label ?? key);
+  if (suggestion.kind === "claim" || suggestion.kind === "dispute") return [
+    `${suggestion.kind === "claim" ? "Нове твердження" : "Оскарження твердження"} ${id}: ${title || suggestion.subjectId}`,
+    ...(suggestion.author ? [`Підпис: ${suggestion.author}`] : []),
+    `${origin}/edits/?ref=${id}`,
+  ].join("\n");
+  if (suggestion.kind === "news") return [
+    `Нова новина ${id}: ${title || "гра"} (${suggestion.gameId})`,
+    ...(suggestion.author ? [`Підпис: ${suggestion.author}`] : []),
+    ...(suggestion.comment ? ["Є коментар"] : []),
+    `${origin}/edits/?ref=${id}`,
+  ].join("\n");
+  const developer = suggestion.kind === "developer";
+  const labels = developer ? developerSuggestionFields : suggestionFields;
+  const fields = Object.keys(suggestion.changes).map(key => labels[key]?.label ?? key);
   return [
     `Нова пропозиція ${id}`,
-    `${title || "Гра"} (${suggestion.gameId})`,
+    developer ? `Розробник: ${title || "—"} (${suggestion.developerId})` : `${title || "Гра"} (${suggestion.gameId})`,
     `Поля: ${fields.join(", ")}`,
     ...(suggestion.author ? [`Підпис: ${suggestion.author}`] : []),
     ...(suggestion.comment ? ["Є коментар"] : []),

@@ -34,6 +34,11 @@ function originOf(item) {
  * The public summary of the unified queue's items that wait for a decision (or are being applied). Items that are
  * only observations (Steam history) and decided items are left out. The key is a hash: queue IDs are not published.
  */
+const numberOf = item => {
+  const ref = item.edit ? item.edit.ref : item.origin === "community" ? item.details?.id : undefined;
+  return typeof ref === "string" && /^[0-9A-Z]{8}$/.test(ref) ? ref : undefined;
+};
+
 export function publicPendingEdits(items) {
   return items.flatMap(item => {
     const waiting = ["needs_review", "changed"].includes(item.status) || item.applying;
@@ -51,7 +56,8 @@ export function publicPendingEdits(items) {
       origin: originOf(item),
       at: item.observedAt ?? edit?.observedAt ?? null,
       ...(item.applying ? {applying: true} : {}),
-      ...(typeof edit?.ref === "string" && /^[0-9A-Z]{8}$/.test(edit.ref) ? {ref: edit.ref} : {}),
+      // A visitor's number: an edit keeps it as `ref`, a message (a new game, news, a claim) as its own ID.
+      ...(numberOf(item) ? {ref: numberOf(item)} : {}),
     }];
   }).sort((a, b) => String(b.at ?? "").localeCompare(String(a.at ?? "")) || a.key.localeCompare(b.key));
 }

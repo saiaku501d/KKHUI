@@ -5,9 +5,10 @@
 // changes the catalog by itself: every suggestion is an edit the moderator accepts or rejects.
 import {DATE_TYPES, isValidPartialDate} from "../scripts/game-dates.mjs";
 import {editableFields} from "../scripts/edit-fields.mjs";
-import {adultContentLabels, availabilityLabels, releaseLabels} from "../src/lib/labels.ts";
+import {adultContentLabels, availabilityLabels, developerTypeLabels, releaseLabels} from "../src/lib/labels.ts";
 import {blockedUrlIssue} from "../scripts/link-policy.mjs";
 import {detectLanguage} from "../scripts/language-detect.js";
+import {parseTelegramPost} from "../scripts/telegram-links.mjs";
 
 /** Release statuses a visitor may suggest: all but «Не перевірено», which says nothing new. */
 export const suggestedReleaseStatuses = Object.keys(releaseLabels).filter(status => status !== "not_collected");
@@ -59,6 +60,20 @@ export const suggestionSizeLimit = 48000;
 export const cleanLongText = raw => String(raw ?? "").normalize("NFC").replace(/\r\n?/g, "\n")
   .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
 
+/**
+ * Fields of a developer a visitor may suggest, in the order of the form; the same kinds as a game's. The war context
+ * and the avatar stay the moderator's: the one is too sensitive, the other is a file.
+ */
+/** @type {Record<string, {label: string, kind: "text" | "choice" | "links" | "description" | "descriptions", max?: number, optional?: boolean, options?: string[], field: string, edit?: string}>} */
+export const developerSuggestionFields = {
+  name: field("name", {kind: "text", max: 300}, "developer"),
+  country: field("country", {kind: "text", max: 150}, "developer"),
+  type: field("type", {kind: "choice", options: Object.keys(developerTypeLabels).filter(type => type !== "unknown")}, "developer"),
+  links: field("links", {kind: "links", max: 5}, "developer"),
+  about: field("profile", {kind: "description", max: 5000}, "developer"),
+  sourceDescriptions: field("sourceDescriptions", {kind: "descriptions", max: 3}, "developer"),
+};
+
 /** How many links one suggestion may mark: a game has a few dozen at most. */
 const markedLimit = 50;
 
@@ -77,8 +92,8 @@ const pageUrl = raw => {
 };
 
 /** Checks one suggested value of a field; returns the clean value or `{error}`. */
-function checkValue(key, raw) {
-  const field = Object.hasOwn(suggestionFields, key) ? suggestionFields[key] : null;
+function checkValue(key, raw, fields = suggestionFields) {
+  const field = Object.hasOwn(fields, key) ? fields[key] : null;
   if (!field) return {error: "Це поле поки не можна запропонувати."};
   if (field.kind === "developers") {
     if (!Array.isArray(raw) || !raw.every(recordId)) return {error: "Неправильне значення."};
@@ -91,7 +106,8 @@ function checkValue(key, raw) {
     if (typeof raw !== "string") return {error: "Неправильне значення."};
     const text = cleanLongText(raw);
     if (!text) return {error: `${field.label}: напиши текст.`};
-    if (text.length > descriptionLimit) return {error: `${field.label}: не довше ${descriptionLimit} символів.`};
+    const limit = field.max ?? descriptionLimit;
+    if (text.length > limit) return {error: `${field.label}: не довше ${limit} символів.`};
     // The catalog's own description is Ukrainian; a text in another language is a description from its source.
     // (A text without the letters that tell Ukrainian from Russian, mostly Cyrillic, passes: the moderator reads it.)
     if (!["uk", ""].includes(detectLanguage(text))) return {error: `${field.label}: лише українською. Опис з крамниці чи сайту розробника — у «Описах з джерел».`};
@@ -172,14 +188,21 @@ function checkLinks(field, raw) {
 export function checkSuggestion(input) {
   if (!input || typeof input !== "object") return {error: "Порожня пропозиція."};
   if (input.kind === "game") return checkNewGame(input);
-  const gameId = clean(input.gameId);
-  if (!recordId(gameId)) return {error: "Невідома гра."};
+  if (input.kind === "news") return checkNews(input);
+  if (input.kind === "claim") return checkClaim(input);
+  if (input.kind === "dispute") return checkDispute(input);
+  // A developer's edit: the same rules over the developer's fields.
+  const developer = input.kind === "developer";
+  const fields = developer ? developerSuggestionFields : suggestionFields;
+  const recordKey = developer ? "developerId" : "gameId";
+  const subject = clean(input[recordKey]);
+  if (!recordId(subject)) return {error: developer ? "Невідомий розробник." : "Невідома гра."};
   const given = input.changes && typeof input.changes === "object" && !Array.isArray(input.changes) ? Object.entries(input.changes) : [];
   if (!given.length) return {error: "Зміни хоча б одне поле."};
-  if (given.length > Object.keys(suggestionFields).length) return {error: "Забагато полів."};
+  if (given.length > Object.keys(fields).length) return {error: "Забагато полів."};
   const changes = {};
   for (const [key, raw] of given) {
-    const checked = checkValue(key, raw);
+    const checked = checkValue(key, raw, fields);
     if (checked.error) return {error: checked.error};
     changes[key] = checked.value;
   }
@@ -187,7 +210,7 @@ export function checkSuggestion(input) {
   if (clean(input.sourceUrl) && !sourceUrl) return {error: "Джерело — адреса сторінки, що починається з https://."};
   const common = commentAndAuthor(input);
   if (common.error) return common;
-  return {suggestion: {gameId, changes, ...(sourceUrl ? {sourceUrl} : {}), ...common.value}};
+  return {suggestion: {...(developer ? {kind: "developer"} : {}), [recordKey]: subject, changes, ...(sourceUrl ? {sourceUrl} : {}), ...common.value}};
 }
 
 /** The comment (moderator only) and the optional signature (thanks, statistics), shared by every suggestion. */
@@ -198,6 +221,85 @@ function commentAndAuthor(input) {
   if (author.length > suggestionLimits.author || /https?:|www\.|[<>]/i.test(author))
     return {error: `Підпис — до ${suggestionLimits.author} символів, без посилань.`};
   return {value: {...(comment ? {comment} : {}), ...(author ? {author} : {})}};
+}
+
+/**
+ * News of a game: a post of a Telegram channel of the game or its developers (https://t.me/<channel>/<number>).
+ * The moderator reads it and writes the title and the text in the news editor, so nobody can put words in it.
+ */
+function checkNews(input) {
+  const gameId = clean(input.gameId);
+  if (!recordId(gameId)) return {error: "Невідома гра."};
+  const post = parseTelegramPost(input.url);
+  if (!post) return {error: "Допис — адреса виду https://t.me/канал/123."};
+  const common = commentAndAuthor(input);
+  if (common.error) return common;
+  return {suggestion: {kind: "news", gameId, url: post.url, ...common.value}};
+}
+
+/**
+ * Claims the catalog collects by itself (languages and the Russian region from Steam, the curator's reviews): not a
+ * visitor's to add. The same set as the standards marked verifiedFact in scripts/warning-claims-core.mjs (a test
+ * keeps them in step).
+ */
+export const automaticClaimReasons = ["ru_localization", "uk_localization", "ru_region_available", "ru_region_unavailable",
+  "curator_positive", "curator_neutral", "curator_negative"];
+export const claimLimits = {description: 500, statement: 300, dispute: 1000};
+const reasonId = value => typeof value === "string" && /^[a-z0-9_-]{1,80}$/.test(value);
+// «Not later than today» wherever the visitor is: a day ahead of UTC is still today east of it.
+const today = () => new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+
+/** The record a claim or a dispute is about: a game or a developer of the catalog. */
+function claimSubject(input) {
+  const kind = input.subjectKind === "developer" ? "developer" : input.subjectKind === "game" ? "game" : null;
+  const id = clean(input.subjectId);
+  return kind && recordId(id) ? {subjectKind: kind, subjectId: id} : null;
+}
+
+/**
+ * A visitor's claim about a game or a developer: a standard claim (or «other», for the moderator to classify), the
+ * page that shows it, what exactly it shows and when it was seen. Like every suggestion, the moderator decides.
+ */
+function checkClaim(input) {
+  const subject = claimSubject(input);
+  if (!subject) return {error: "Невідомий запис."};
+  const reason = clean(input.reason);
+  if (!reasonId(reason) || automaticClaimReasons.includes(reason)) return {error: "Обери твердження зі списку."};
+  const sourceUrl = clean(input.sourceUrl);
+  const issue = blockedUrlIssue(sourceUrl, {allowForum: true});
+  if (issue || sourceUrl.length > suggestionLimits.sourceUrl) return {error: `Джерело: ${issue ?? "адреса задовга."}`};
+  const description = cleanLongText(input.description);
+  if (description.length < 10) return {error: "Опиши, що саме видно в джерелі."};
+  if (description.length > claimLimits.description) return {error: `Опис — не довше ${claimLimits.description} символів.`};
+  const observedOn = clean(input.observedOn);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(observedOn) || !isValidPartialDate(observedOn) || observedOn > today())
+    return {error: "Коли це помічено — дата не пізніше сьогодні."};
+  const common = commentAndAuthor(input);
+  if (common.error) return common;
+  return {suggestion: {kind: "claim", ...subject, reason, sourceUrl, description, observedOn, ...common.value}};
+}
+
+/**
+ * A visitor's dispute of a claim shown on the page of a game or a developer: which claim, what is wrong with it and,
+ * if there is one, a page that shows it. The moderator checks it, then corrects or removes the claim.
+ */
+function checkDispute(input) {
+  const subject = claimSubject(input);
+  if (!subject) return {error: "Невідомий запис."};
+  const reason = clean(input.reason);
+  if (!reasonId(reason)) return {error: "Невідоме твердження."};
+  const statement = clean(input.statement).replace(/\s+/g, " ").slice(0, claimLimits.statement);
+  const text = cleanLongText(input.text);
+  if (text.length < 10) return {error: "Поясни, що не так із твердженням."};
+  if (text.length > claimLimits.dispute) return {error: `Пояснення — не довше ${claimLimits.dispute} символів.`};
+  const sourceUrl = clean(input.sourceUrl);
+  if (sourceUrl) {
+    const issue = blockedUrlIssue(sourceUrl, {allowForum: true});
+    if (issue || sourceUrl.length > suggestionLimits.sourceUrl) return {error: `Джерело: ${issue ?? "адреса задовга."}`};
+  }
+  const common = commentAndAuthor(input);
+  if (common.error) return common;
+  return {suggestion: {kind: "dispute", ...subject, reason, ...(statement ? {statement} : {}), text, ...(sourceUrl ? {sourceUrl} : {}), ...common.value}};
 }
 
 /** How long the proof that the developer is from Ukraine may be: a few links and a line or two about them. */

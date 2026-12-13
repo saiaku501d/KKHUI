@@ -112,8 +112,12 @@ const warFacts = war?.note ? [{ label: 'Війна', value: war.note }] : [];
 
 <BaseLayout title={developer.name} description={`${developer.name} — ${typeLabel.toLocaleLowerCase('uk')}: ігри в каталозі (${relatedGames.length}), учасники, офіційні ресурси й матеріали.`}>
   <main class="developer-page">
-    <PageToolbar kind="developer" id={developer.id} updatedAt={recordTimestamp.updatedAt} createdAt={recordTimestamp.createdAt} />
-    <EditHistory rows={history} kind="developer" id={developer.id} />
+    <PageToolbar kind="developer" id={developer.id} updatedAt={recordTimestamp.updatedAt} createdAt={recordTimestamp.createdAt} editable />
+    {/* Everything a visitor can change about the developer starts in its side panel. */}
+    <EditHistory rows={history} kind="developer" id={developer.id} actions={[
+      { href: `/developers/${developer.slug}/suggest/`, label: '✎ Запропонувати правку' },
+      { href: `/suggest-claim/?${new URLSearchParams({ kind: 'developer', id: developer.id })}`, label: '+ Додати твердження' },
+    ]} />
 
     <div class="layout">
       <div class="main-column">
@@ -191,7 +195,7 @@ const warFacts = war?.note ? [{ label: 'Війна', value: war.note }] : [];
         )}
 
         <GameMaterials developerId={developer.id} />
-        <WarningStatements mode="details" rating={rating} />
+        <WarningStatements mode="details" rating={rating} subject={{ kind: 'developer', id: developer.id }} />
       </div>
 
       <PageSidebar

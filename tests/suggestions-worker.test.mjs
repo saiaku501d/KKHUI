@@ -122,6 +122,77 @@ test('нова гра: адреса за правилами посилань, п
   assert.equal(suggestionNote({ id, suggestion: checkSuggestion(game).suggestion, origin: site }), `Нова гра ${id}: Steam\nПідпис: Тарас\nЄ коментар\n${site}/edits/?ref=${id}`);
 });
 
+test('правка розробника: назва, країна, тип, посилання, опис і описи з джерел; воєнний контекст і аватар — ні', async () => {
+  const { developerSuggestionFields } = await import('../worker/suggestions.js');
+  assert.deepEqual(Object.keys(developerSuggestionFields), ['name', 'country', 'type', 'links', 'about', 'sourceDescriptions']);
+  const input = { kind: 'developer', developerId: 'Voytsik-003', changes: { country: 'Україна', type: 'studio', about: 'Студія з Києва.' }, author: 'Тарас' };
+  assert.deepEqual(checkSuggestion(input).suggestion, { kind: 'developer', developerId: 'Voytsik-003', changes: input.changes, author: 'Тарас' });
+  const error = changes => checkSuggestion({ ...input, changes }).error;
+  assert.match(error({ war: 'military' }), /не можна/);
+  assert.match(error({ avatar: '/avatars/x.png' }), /не можна/);
+  assert.match(error({ type: 'unknown' }), /Тип: обери/);
+  assert.match(error({ name: '' }), /Назва: вкажи/);
+  assert.match(error({ about: 'An indie studio.' }), /лише українською/);
+  assert.match(error({ about: 'Студія. '.repeat(700) }), /не довше 5000/);
+  assert.match(checkSuggestion({ ...input, developerId: '../x' }).error, /Невідомий розробник/);
+  const environment = env();
+  const { id } = await (await call(post({ ...input, subjectTitle: 'Voytsik', turnstileToken: 'ok' }), environment)).json();
+  const [listed] = (await (await call(new Request(`${site}/api/suggestions/public`), environment)).json()).suggestions;
+  assert.deepEqual({ ...listed, createdAt: undefined }, { ref: id, kind: 'developer', developerId: 'Voytsik-003', fields: ['country', 'type', 'about'], status: 'new', createdAt: undefined });
+  const { suggestionNote } = await import('../worker/telegram.js');
+  assert.equal(suggestionNote({ id, suggestion: checkSuggestion(input).suggestion, title: 'Voytsik', origin: site }),
+    `Нова пропозиція ${id}\nРозробник: Voytsik (Voytsik-003)\nПоля: Країна, Тип, Опис каталогу\nПідпис: Тарас\n${site}/edits/?ref=${id}`);
+});
+
+test('новина: гра й допис Telegram-каналу; публічно — лише гра; у Telegram — «Нова новина»', async () => {
+  const input = { kind: 'news', gameId: 'game-cradle', url: 'https://t.me/s/DevChannel/497/', comment: 'Реліз', author: 'Тарас' };
+  assert.deepEqual(checkSuggestion(input).suggestion, { kind: 'news', gameId: 'game-cradle', url: 'https://t.me/DevChannel/497', comment: 'Реліз', author: 'Тарас' });
+  for (const url of ['https://t.me/DevChannel', 'https://example.org/DevChannel/497', 'http://t.me/DevChannel/497', 'https://t.me/joinchat/abc'])
+    assert.match(checkSuggestion({ ...input, url }).error, /https:\/\/t\.me\/канал\/123/, url);
+  assert.match(checkSuggestion({ ...input, gameId: '../x' }).error, /Невідома гра/);
+  const environment = env();
+  const { id } = await (await call(post({ ...input, subjectTitle: 'Cradle', turnstileToken: 'ok' }), environment)).json();
+  const [listed] = (await (await call(new Request(`${site}/api/suggestions/public`), environment)).json()).suggestions;
+  assert.deepEqual({ ...listed, createdAt: undefined }, { ref: id, kind: 'news', gameId: 'game-cradle', fields: [], status: 'new', createdAt: undefined });
+  assert.doesNotMatch(JSON.stringify(listed), /DevChannel/);
+  const { suggestionNote } = await import('../worker/telegram.js');
+  assert.equal(suggestionNote({ id, suggestion: checkSuggestion(input).suggestion, title: 'Cradle', origin: site }),
+    `Нова новина ${id}: Cradle (game-cradle)\nПідпис: Тарас\nЄ коментар\n${site}/edits/?ref=${id}`);
+});
+
+test('твердження й оскарження: одне джерело, опис, дата; автоматичних тверджень відвідувач не додає; публічно — лише що є', async () => {
+  const claim = { kind: 'claim', subjectKind: 'developer', subjectId: 'Voytsik-003', reason: 'anti_ukrainian_stance', sourceUrl: 'https://f95zone.to/threads/x.1/post-2',
+    description: 'Розробник написав у своїй темі…', observedOn: '2026-12-01', author: 'Тарас' };
+  assert.deepEqual(checkSuggestion(claim).suggestion, { ...claim }, 'критичне — з одним джерелом, як усе інше; допис на форумі — можна');
+  const error = extra => checkSuggestion({ ...claim, ...extra }).error;
+  assert.match(error({ reason: 'ru_region_available' }), /Обери твердження/);
+  assert.match(error({ reason: 'curator_negative' }), /Обери твердження/);
+  assert.match(error({ sourceUrl: '' }), /Джерело/);
+  assert.match(error({ sourceUrl: 'https://vk.ru/x' }), /Російські/);
+  assert.match(error({ description: 'Погано' }), /Опиши/);
+  assert.match(error({ observedOn: '2999-01-01' }), /не пізніше сьогодні/);
+  assert.match(error({ subjectKind: 'studio' }), /Невідомий запис/);
+  const dispute = { kind: 'dispute', subjectKind: 'game', subjectId: 'game-cradle', reason: 'ru_localization', statement: 'Російська  локалізація після 24.02',
+    text: 'Російську прибрали в оновленні 1.2.' };
+  assert.deepEqual(checkSuggestion(dispute).suggestion, { ...dispute, statement: 'Російська локалізація після 24.02' }, 'оскаржити можна й автоматичне');
+  assert.match(checkSuggestion({ ...dispute, text: 'Ні' }).error, /Поясни/);
+  const environment = env();
+  for (const input of [claim, dispute]) await call(post({ ...input, turnstileToken: 'ok' }), environment);
+  const listed = (await (await call(new Request(`${site}/api/suggestions/public`), environment)).json()).suggestions;
+  assert.deepEqual(listed.map(item => [item.kind, item.subjectKind, item.subjectId, item.fields]).toSorted(),
+    [['claim', 'developer', 'Voytsik-003', []], ['dispute', 'game', 'game-cradle', []]]);
+  assert.doesNotMatch(JSON.stringify(listed), /anti_ukrainian|f95zone|Розробник написав|прибрали|Тарас/, 'ні типу, ні тексту, ні джерела');
+  const { suggestionNote } = await import('../worker/telegram.js');
+  assert.match(suggestionNote({ id: 'X', suggestion: checkSuggestion(claim).suggestion, title: 'Voytsik', origin: site }), /^Нове твердження X: Voytsik\n/);
+  assert.match(suggestionNote({ id: 'X', suggestion: checkSuggestion(dispute).suggestion, title: 'Cradle', origin: site }), /^Оскарження твердження X: Cradle\n/);
+});
+
+test('автоматичні твердження у Worker\'і — ті самі, що позначені «перевірений факт» у редакторі тверджень', async () => {
+  const { automaticClaimReasons } = await import('../worker/suggestions.js');
+  const { standardRules } = await import('../scripts/warning-claims-core.mjs');
+  assert.deepEqual([...automaticClaimReasons].sort(), Object.entries(standardRules).filter(([, rule]) => rule.verifiedFact).map(([id]) => id).sort());
+});
+
 test('API: пропозиція зберігається з номером; IP не зберігається; модератор забирає й позначає взятими', async () => {
   const environment = env();
   const created = await call(post(good), environment, { now: new Date('2026-12-11T10:00:00Z') });

@@ -88,7 +88,23 @@ function groupedList(items, assessmentOf, render) {
   }).join("");
 }
 
-function fieldsForm(target, claim, token, standards, preferredReason) {
+/** A visitor's claim from the queue link: only well-formed values, cut to the form's limits. */
+function claimPrefill(params) {
+  const text = (name, max) => (params.get(name) ?? "").slice(0, max);
+  const sourceUrl = text("sourceUrl", 1800);
+  const observedOn = text("observedOn", 10);
+  return {
+    sourceUrl: /^https:\/\//.test(sourceUrl) ? sourceUrl : "",
+    description: text("description", 2000),
+    observedOn: /^\d{4}-\d{2}-\d{2}$/.test(observedOn) ? observedOn : "",
+  };
+}
+
+/**
+ * The fields of a claim. `prefill` — what a visitor's claim says (from the review queue): its source, text and date,
+ * for a new claim only; the editor checks and saves it as any other.
+ */
+function fieldsForm(target, claim, token, standards, preferredReason, prefill = {}) {
   const reasons = standards.filter(item => !standardRule(item.id)?.kind || standardRule(item.id).kind === target.kind);
   const currentReason = claim?.reason ?? (reasons.some(item => item.id === preferredReason) ? preferredReason : "");
   const currentPoints = claim?.reason === "other" ? claim.points ?? defaultClaimPoints[claim.assessment] : "";
@@ -112,11 +128,11 @@ function fieldsForm(target, claim, token, standards, preferredReason) {
     </details>
     <label>Короткий підпис <input name="summary" maxlength="180" value="${esc(claim?.summary)}">
       <small>Для стандартного твердження можна залишити поле порожнім. Тоді використовується назва зі списку.</small></label>
-    <label>Пояснення <textarea name="description" maxlength="2000" required>${esc(claim?.description)}</textarea></label>
+    <label>Пояснення <textarea name="description" maxlength="2000" required>${esc(claim?.description ?? prefill.description)}</textarea></label>
     <label class="checkbox"><input type="checkbox" name="unproven" value="1"${claim?.unproven ? " checked" : ""}> ${unprovenLabel}
       <small>Твердження показується на сайті з позначкою «${unprovenLabel}» і дає 0 балів. Зніми позначку, коли знайдеш доказ.</small></label>
-    <label>Посилання на джерело <input name="sourceUrl" type="url" maxlength="1800" required value="${esc(claim?.sourceUrl)}"></label>
-    <label>Дата спостереження <input name="observedOn" type="date" required value="${esc(claim?.observedOn)}"></label>
+    <label>Посилання на джерело <input name="sourceUrl" type="url" maxlength="1800" required value="${esc(claim?.sourceUrl ?? prefill.sourceUrl)}"></label>
+    <label>Дата спостереження <input name="observedOn" type="date" required value="${esc(claim?.observedOn ?? prefill.observedOn)}"></label>
     <button type="submit">${claim ? "Зберегти зміни" : "Створити твердження"}</button>
   </form>`;
 }
@@ -165,7 +181,7 @@ export async function renderWarningClaims(url, token, styles) {
           · <time datetime="${esc(selected.review.at)}">${esc(selected.review.at.slice(0,10))}</time>
           ${selected.review.note ? ` — ${esc(selected.review.note)}` : ""}</p>` : ""}
         ${reviewForm(target,selected,token)}` : ""}
-      ${fieldsForm(target,selected,token,standards,url.searchParams.get("reason"))}`;
+      ${fieldsForm(target,selected,token,standards,url.searchParams.get("reason"),claimPrefill(url.searchParams))}`;
   return frame("Твердження", `<section class="panel"><h2 class="panel-title">Записи (${scoped.length})</h2>
     <form method="get" action="/warning-claims" class="filters target-picker" data-target-picker>
       <label hidden>Пошук гри або розробника <input type="search" data-target-search placeholder="Назва або псевдонім" autocomplete="off"></label>
