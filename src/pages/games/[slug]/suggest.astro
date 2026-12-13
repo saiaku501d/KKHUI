@@ -81,7 +81,7 @@ const fields = Object.entries(suggestionFields).map(([key, field]) => {
   const date = field.kind === 'date' ? dateOf(key) : null;
   // What the form compares with: text as it is, a choice by its key, developers and dates as JSON.
   const raw = field.kind === 'description' ? catalogText : field.kind === 'descriptions' ? '[]'
-    : field.kind === 'links' ? JSON.stringify({ added: [], marked: [] }) : field.kind === 'developers' ? JSON.stringify(game.developerIds)
+    : field.kind === 'links' ? JSON.stringify({ added: [], marked: [], removed: [] }) : field.kind === 'developers' ? JSON.stringify(game.developerIds)
     : date ? JSON.stringify(date.raw) : field.kind === 'choice' ? currentKeys[key] ?? '' : currentValues[key]?.trim() ?? '';
   const rawLabel = field.kind === 'description' ? catalogText : field.kind === 'links' || field.kind === 'descriptions' ? '' : field.kind === 'developers' ? game.developerIds.map(developerName).join(', ') : date ? date.label : currentValues[key]?.trim() ?? '';
   return {

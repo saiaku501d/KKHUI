@@ -43,7 +43,7 @@ const descriptionSources = sourceChoices(developer, 'developer')
   });
 const fields = Object.entries(developerSuggestionFields).map(([key, field]) => ({
   hint: hints[key], key, label: field.label, kind: field.kind, max: field.max,
-  raw: field.kind === 'descriptions' ? '[]' : field.kind === 'links' ? JSON.stringify({ added: [], marked: [] })
+  raw: field.kind === 'descriptions' ? '[]' : field.kind === 'links' ? JSON.stringify({ added: [], marked: [], removed: [] })
     : field.kind === 'aliases' ? JSON.stringify({ added: [], removed: [] })
     : field.kind === 'choice' ? currentKeys[key] ?? '' : currentValues[key] ?? '',
   rawLabel: ['links', 'descriptions', 'aliases'].includes(field.kind) ? '' : currentValues[key] ?? '',

@@ -119,6 +119,21 @@ test('описи: опис каталогу — окрема правка з т�
   assert.deepEqual(suggestionDecisions(store, {}), { '7K2MXQ4P': 'accepted' }, 'прийнято хоч одну — пропозицію прийнято');
 });
 
+test('прибране посилання йде разом з описом і регіональною доступністю; приховане не прибирається; нове може бути непрацюючим', () => {
+  const full = { ...game, links: [
+    { id: 'wrong', platform: 'website', label: 'Сайт', url: 'https://wrong.example/', roles: ['official'], public: true },
+    { id: 'hidden', platform: 'website', label: 'Сайт', url: 'https://hidden.example/', roles: ['official'], public: false },
+  ], sourceDescriptions: [{ linkId: 'wrong', language: 'en', text: 'x', observedOn: '2026-01-01' }], regionalAvailability: [{ linkId: 'wrong' }] };
+  const { edit } = suggestionToQueue({ ...suggestion('links', { added: [{ url: 'https://old.example/', distribution: false, inactive: { since: '2025' } }], marked: [], removed: ['wrong', 'hidden'] }) }, [full], []);
+  const after = Object.fromEntries(edit.changes.map(change => [change.field, change.after]));
+  assert.deepEqual(after.links.map(link => [link.url, link.inactive ?? null]), [['https://hidden.example/', null], ['https://old.example/', { since: '2025' }]]);
+  assert.equal(after.sourceDescriptions, undefined);
+  assert.deepEqual(after.regionalAvailability, []);
+  const form = file('src/components/SuggestForm.astro');
+  assert.match(form, /<input type="checkbox" data-link-remove \/> Прибрати — помилкове чи чуже/);
+  assert.match(form, /deadCheck\.append\(dead, ' Вже не працює'\);/);
+});
+
 test('нова гра — повідомлення в черзі з адресою й підтвердженням; гра, що вже є, — так і сказано; форма нової гри з посиланням', async () => {
   const proposal = { id: '9P4QZS6R', kind: 'game', url: 'https://newdev.itch.io/new-game/', proof: 'Допис розробника: https://x.com/dev/1', author: 'Тарас', createdAt: '2026-12-12T10:00:00.000Z' };
   const { message } = suggestionToQueue(proposal, [game], []);

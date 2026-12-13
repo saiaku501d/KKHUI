@@ -74,7 +74,7 @@ test('перевірка посилань: нові — лише за прави
   });
   for (const url of ['https://mega.nz/file/x', 'https://f95zone.to/threads/game.1/', 'https://game.ru/', 'https://x.torrent.example/', 'http://dev.example/', 'javascript:alert(1)'])
     assert.ok(links({ added: [{ url }] }).error, url);
-  assert.match(links({}).error, /додай посилання або познач наявне/);
+  assert.match(links({}).error, /додай посилання, познач чи прибери наявне/);
   assert.match(links({ added: Array.from({ length: 6 }, (_, i) => ({ url: `https://dev${i}.example/` })) }).error, /до 5 нових/);
   assert.match(links({ added: [{ url: 'https://dev.example/' }, { url: 'https://dev.example/' }] }).error, /уже є серед нових/);
   assert.match(links({ marked: [{ id: 'link-1', inactive: { since: 'грудень' } }] }).error, /з якого часу/);
@@ -237,6 +237,16 @@ test('новий розробник: назва, сторінка й підтв�
   assert.doesNotMatch(JSON.stringify(listed), /Студія|newstudio|Україна|Тарас/);
   const { suggestionNote } = await import('../worker/telegram.js');
   assert.match(suggestionNote({ id, suggestion: checkSuggestion(input).suggestion, origin: site }), new RegExp(`^Новий розробник ${id}: Нова Студія \\(itch\\.io\\)\\n`));
+});
+
+test('посилання: нове може бути одразу «вже не працює»; помилкове наявне можна прибрати', () => {
+  const links = value => checkSuggestion({ gameId: 'game-cradle', changes: { links: value } });
+  assert.deepEqual(links({ added: [{ url: 'https://www.virtualgirlfriend.uk/', inactive: { since: '2025', note: ' Сайт  закрито ' } }] }).suggestion.changes.links,
+    { added: [{ url: 'https://www.virtualgirlfriend.uk/', distribution: false, inactive: { since: '2025', note: 'Сайт закрито' } }], marked: [] });
+  assert.match(links({ added: [{ url: 'https://x.example/', inactive: { since: 'колись' } }] }).error, /з якого часу/);
+  assert.deepEqual(links({ removed: ['link-1'] }).suggestion.changes.links, { added: [], marked: [], removed: ['link-1'] });
+  assert.match(links({ marked: [{ id: 'link-1', inactive: null }], removed: ['link-1'] }).error, /Неправильне значення/, 'або позначити, або прибрати');
+  assert.match(links({ removed: ['../x'] }).error, /Неправильне значення/);
 });
 
 test('API: пропозиція зберігається з номером; IP не зберігається; модератор забирає й позначає взятими', async () => {
