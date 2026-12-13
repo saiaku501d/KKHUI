@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ShortSuggestForm from '../components/ShortSuggestForm.astro';
+import games from '../data/games.json';
+import developers from '../data/developers.json';
+import standardsData from '../data/warning-standards.json';
+import { automaticClaimReasons, claimLimits, suggestionLimits } from '../../worker/suggestions.js';
+import { claimPolarities, polarityOf, standardRule } from '../../scripts/warning-claims-core.mjs';
+
+/**
+ * A visitor's claim about a game or a developer (/suggest-claim/?kind=game&id=…, from the side panel of its page):
+ * a standard claim or «other», one source, what it shows and when it was seen. The moderator decides, as for any
+ * suggestion. Not the claims the catalog collects by itself (languages and region from Steam, the curator).
+ */
+const records = Object.fromEntries([
+  ...games.map(game => [`game:${game.id}`, { name: game.title || game.originalTitle, href: `/games/${game.slug}/` }]),
+  ...developers.map(developer => [`developer:${developer.id}`, { name: developer.name, href: `/developers/${developer.slug}/` }]),
+]);
+type Standard = { id: string; label: string; description: string; assessment: string };
+const standards = (standardsData as Standard[]).filter(item => !automaticClaimReasons.includes(item.id))
+  .map(item => ({ id: item.id, label: item.label, description: item.description.split(/\r?\n/)[0], polarity: polarityOf(item.assessment),
+    kind: standardRule(item.id)?.kind ?? null }));
+---
+<BaseLayout title="Додати твердження" description="Запропонувати твердження про гру чи розробника." noindex>
+  <ShortSuggestForm title="Додати твердження" hook="data-claim-form">
+    <p class="lead" slot="lead">
+      Твердження — факт про гру чи розробника з джерелом: мова соцмереж, позиція щодо війни тощо. Від них залежать
+      застереження й бали, тож модератор перевіряє кожне особливо уважно. <a href="/warnings/">Як це працює</a>.
+    </p>
+    <p class="hint" data-subject>Відкрий цю сторінку з бічної панелі гри чи розробника — «Редагування й історія змін».</p>
+
+    <label for="reason">Твердження</label>
+    <select id="reason" name="reason" required>
+      <option value="">— обери —</option>
+      {Object.entries(claimPolarities).map(([polarity, label]) => standards.some(item => item.polarity === polarity) && (
+        <optgroup label={label}>
+          {standards.filter(item => item.polarity === polarity).map(item => <option value={item.id} data-kind={item.kind ?? undefined}>{item.label}</option>)}
+        </optgroup>
+      ))}
+      <option value="other">Інше — опишу сам</option>
+    </select>
+    <small class="hint" data-reason-note>Опис обраного твердження з’явиться тут.</small>
+
+    <label for="source">Джерело</label>
+    <input id="source" name="sourceUrl" type="url" maxlength={suggestionLimits.sourceUrl} placeholder="https://…" inputmode="url" required />
+    <small class="hint">Сторінка, де це видно: допис, профіль, сторінка гри. Не файлообмінники й не російські ресурси.</small>
+
+    <label for="description">Що видно в джерелі</label>
+    <textarea id="description" name="description" rows="3" maxlength={claimLimits.description} required></textarea>
+    <small class="hint">Лише факт, нейтрально, без здогадок і без особистих даних.</small>
+
+    <label for="observed">Коли помічено</label>
+    <input id="observed" name="observedOn" type="date" required />
+    <script is:inline type="application/json" data-claim-data set:html={JSON.stringify({ records, standards }).replaceAll('<', '\\u003c')} />
+  </ShortSuggestForm>
+</BaseLayout>
+
+<script>
+  import { sendSuggestion } from '../lib/send-suggestion';
+
+  type Data = { records: Record<string, { name: string; href: string }>; standards: { id: string; description: string; kind: string | null }[] };
+  const form = document.querySelector<HTMLFormElement>('[data-claim-form]');
+  if (form) {
+    const data: Data = JSON.parse(form.querySelector('[data-claim-data]')?.textContent || '{}');
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const params = new URLSearchParams(location.search);
+    const kind = params.get('kind') === 'developer' ? 'developer' : 'game';
+    const id = params.get('id') ?? '';
+    const record = data.records[`${kind}:${id}`];
+    // The record the claim is about: from the address, as the side panel of its page gives it.
+    if (record) {
+      form.querySelector('[data-subject]')!.replaceChildren(`Про ${kind === 'game' ? 'гру' : 'розробника'}: `,
+        Object.assign(document.createElement('a'), { href: record.href, textContent: record.name }));
+      const back = document.querySelector<HTMLAnchorElement>('[data-back]')!;
+      back.href = record.href;
+      back.querySelector('[data-back-label]')!.textContent = record.name;
+    }
+    // Claims of one kind of record only (e.g. a developer's stance) are not offered for the other.
+    const reason = form.querySelector<HTMLSelectElement>('#reason')!;
+    for (const option of reason.querySelectorAll<HTMLOptionElement>('option[data-kind]')) option.hidden = option.dataset.kind !== kind;
+    const note = form.querySelector<HTMLElement>('[data-reason-note]')!;
+    reason.addEventListener('change', () => {
+      note.textContent = reason.value === 'other' ? 'Опиши суть у полі нижче — тип визначить модератор.'
+        : data.standards.find(item => item.id === reason.value)?.description ?? '';
+    });
+    const observed = form.querySelector<HTMLInputElement>('#observed')!;
+    const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    observed.value = today();
+    observed.max = today();
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (!record) { status.dataset.tone = 'error'; status.textContent = 'Невідомо, про який запис твердження: відкрий форму зі сторінки гри чи розробника.'; return; }
+      const values = new FormData(form);
+      const sent = await sendSuggestion(form, {
+        kind: 'claim', subjectKind: kind, subjectId: id, subjectTitle: record.name, reason: reason.value, sourceUrl: values.get('sourceUrl'),
+        description: values.get('description'), observedOn: values.get('observedOn'), comment: values.get('comment'), author: values.get('author'),
+      }, status);
+      if (sent) observed.value = today();
+    });
+  }
+</script>

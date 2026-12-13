@@ -160,6 +160,39 @@ test('новина: гра й допис Telegram-каналу; публічно
     `Нова новина ${id}: Cradle (game-cradle)\nПідпис: Тарас\nЄ коментар\n${site}/edits/?ref=${id}`);
 });
 
+test('твердження й оскарження: одне джерело, опис, дата; автоматичних тверджень відвідувач не додає; публічно — лише що є', async () => {
+  const claim = { kind: 'claim', subjectKind: 'developer', subjectId: 'Voytsik-003', reason: 'anti_ukrainian_stance', sourceUrl: 'https://f95zone.to/threads/x.1/post-2',
+    description: 'Розробник написав у своїй темі…', observedOn: '2026-12-01', author: 'Тарас' };
+  assert.deepEqual(checkSuggestion(claim).suggestion, { ...claim }, 'критичне — з одним джерелом, як усе інше; допис на форумі — можна');
+  const error = extra => checkSuggestion({ ...claim, ...extra }).error;
+  assert.match(error({ reason: 'ru_region_available' }), /Обери твердження/);
+  assert.match(error({ reason: 'curator_negative' }), /Обери твердження/);
+  assert.match(error({ sourceUrl: '' }), /Джерело/);
+  assert.match(error({ sourceUrl: 'https://vk.ru/x' }), /Російські/);
+  assert.match(error({ description: 'Погано' }), /Опиши/);
+  assert.match(error({ observedOn: '2999-01-01' }), /не пізніше сьогодні/);
+  assert.match(error({ subjectKind: 'studio' }), /Невідомий запис/);
+  const dispute = { kind: 'dispute', subjectKind: 'game', subjectId: 'game-cradle', reason: 'ru_localization', statement: 'Російська  локалізація після 24.02',
+    text: 'Російську прибрали в оновленні 1.2.' };
+  assert.deepEqual(checkSuggestion(dispute).suggestion, { ...dispute, statement: 'Російська локалізація після 24.02' }, 'оскаржити можна й автоматичне');
+  assert.match(checkSuggestion({ ...dispute, text: 'Ні' }).error, /Поясни/);
+  const environment = env();
+  for (const input of [claim, dispute]) await call(post({ ...input, turnstileToken: 'ok' }), environment);
+  const listed = (await (await call(new Request(`${site}/api/suggestions/public`), environment)).json()).suggestions;
+  assert.deepEqual(listed.map(item => [item.kind, item.subjectKind, item.subjectId, item.fields]).toSorted(),
+    [['claim', 'developer', 'Voytsik-003', []], ['dispute', 'game', 'game-cradle', []]]);
+  assert.doesNotMatch(JSON.stringify(listed), /anti_ukrainian|f95zone|Розробник написав|прибрали|Тарас/, 'ні типу, ні тексту, ні джерела');
+  const { suggestionNote } = await import('../worker/telegram.js');
+  assert.match(suggestionNote({ id: 'X', suggestion: checkSuggestion(claim).suggestion, title: 'Voytsik', origin: site }), /^Нове твердження X: Voytsik\n/);
+  assert.match(suggestionNote({ id: 'X', suggestion: checkSuggestion(dispute).suggestion, title: 'Cradle', origin: site }), /^Оскарження твердження X: Cradle\n/);
+});
+
+test('автоматичні твердження у Worker\'і — ті самі, що позначені «перевірений факт» у редакторі тверджень', async () => {
+  const { automaticClaimReasons } = await import('../worker/suggestions.js');
+  const { standardRules } = await import('../scripts/warning-claims-core.mjs');
+  assert.deepEqual([...automaticClaimReasons].sort(), Object.entries(standardRules).filter(([, rule]) => rule.verifiedFact).map(([id]) => id).sort());
+});
+
 test('API: пропозиція зберігається з номером; IP не зберігається; модератор забирає й позначає взятими', async () => {
   const environment = env();
   const created = await call(post(good), environment, { now: new Date('2026-12-11T10:00:00Z') });

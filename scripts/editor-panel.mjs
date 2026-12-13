@@ -358,6 +358,10 @@ function detailHtml(item) {
     }
   } else if (item.origin === "community") {
     compare = `<h3>Повідомлення</h3><p class="summary">${escapeHtml(d.message ?? item.summary)}</p>`;
+    // A visitor's claim or dispute: the claims editor (for a claim, with everything it says filled in).
+    if (["claim", "claim_dispute"].includes(d.type) && typeof d.editor === "string" && d.editor.startsWith("/warning-claims?")) {
+      compare += `<p><a class="button" href="${escapeHtml(d.editor)}">${d.type === "claim" ? "Відкрити в редакторі тверджень" : "Відкрити твердження запису"}</a></p>`;
+    }
     // A visitor's news: the news editor with the game and the post already there.
     if (d.type === "news" && item.gameId && sourceHref(d.sourceUrls?.[0])) {
       compare += `<p><a class="button" href="/news-editor?${escapeHtml(new URLSearchParams({ game: item.gameId, url: d.sourceUrls[0] }).toString())}">Відкрити в редакторі новин</a></p>`;

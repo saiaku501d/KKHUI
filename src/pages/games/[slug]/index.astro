@@ -98,6 +98,7 @@ const releaseYear = fullMilestone?.kind === 'full_release'
       { href: `/games/${game.slug}/suggest/`, label: '✎ Запропонувати правку' },
       // News only from the channels of the game and its people (the link policy): a game without one has nothing to offer.
       ...(allowedChannels(game, developers, participationData).size ? [{ href: `/games/${game.slug}/suggest-news/`, label: '+ Запропонувати новину' }] : []),
+      { href: `/suggest-claim/?${new URLSearchParams({ kind: 'game', id: game.id })}`, label: '+ Додати твердження' },
     ]} />
 
     <div class="page-columns">
@@ -154,7 +155,7 @@ const releaseYear = fullMilestone?.kind === 'full_release'
         <GameContributorCards gameId={game.id} />
         <GameNews game={game as any} steamAppId={game.steam?.appId} />
         <GameMaterials gameId={game.id} />
-        <WarningStatements mode="details" rating={rating} />
+        <WarningStatements mode="details" rating={rating} subject={{ kind: 'game', id: game.id }} />
         <EvidenceList gameId={game.id} />
       </article>
 

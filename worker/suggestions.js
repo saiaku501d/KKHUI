@@ -189,6 +189,8 @@ export function checkSuggestion(input) {
   if (!input || typeof input !== "object") return {error: "Порожня пропозиція."};
   if (input.kind === "game") return checkNewGame(input);
   if (input.kind === "news") return checkNews(input);
+  if (input.kind === "claim") return checkClaim(input);
+  if (input.kind === "dispute") return checkDispute(input);
   // A developer's edit: the same rules over the developer's fields.
   const developer = input.kind === "developer";
   const fields = developer ? developerSuggestionFields : suggestionFields;
@@ -233,6 +235,71 @@ function checkNews(input) {
   const common = commentAndAuthor(input);
   if (common.error) return common;
   return {suggestion: {kind: "news", gameId, url: post.url, ...common.value}};
+}
+
+/**
+ * Claims the catalog collects by itself (languages and the Russian region from Steam, the curator's reviews): not a
+ * visitor's to add. The same set as the standards marked verifiedFact in scripts/warning-claims-core.mjs (a test
+ * keeps them in step).
+ */
+export const automaticClaimReasons = ["ru_localization", "uk_localization", "ru_region_available", "ru_region_unavailable",
+  "curator_positive", "curator_neutral", "curator_negative"];
+export const claimLimits = {description: 500, statement: 300, dispute: 1000};
+const reasonId = value => typeof value === "string" && /^[a-z0-9_-]{1,80}$/.test(value);
+// «Not later than today» wherever the visitor is: a day ahead of UTC is still today east of it.
+const today = () => new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+
+/** The record a claim or a dispute is about: a game or a developer of the catalog. */
+function claimSubject(input) {
+  const kind = input.subjectKind === "developer" ? "developer" : input.subjectKind === "game" ? "game" : null;
+  const id = clean(input.subjectId);
+  return kind && recordId(id) ? {subjectKind: kind, subjectId: id} : null;
+}
+
+/**
+ * A visitor's claim about a game or a developer: a standard claim (or «other», for the moderator to classify), the
+ * page that shows it, what exactly it shows and when it was seen. Like every suggestion, the moderator decides.
+ */
+function checkClaim(input) {
+  const subject = claimSubject(input);
+  if (!subject) return {error: "Невідомий запис."};
+  const reason = clean(input.reason);
+  if (!reasonId(reason) || automaticClaimReasons.includes(reason)) return {error: "Обери твердження зі списку."};
+  const sourceUrl = clean(input.sourceUrl);
+  const issue = blockedUrlIssue(sourceUrl, {allowForum: true});
+  if (issue || sourceUrl.length > suggestionLimits.sourceUrl) return {error: `Джерело: ${issue ?? "адреса задовга."}`};
+  const description = cleanLongText(input.description);
+  if (description.length < 10) return {error: "Опиши, що саме видно в джерелі."};
+  if (description.length > claimLimits.description) return {error: `Опис — не довше ${claimLimits.description} символів.`};
+  const observedOn = clean(input.observedOn);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(observedOn) || !isValidPartialDate(observedOn) || observedOn > today())
+    return {error: "Коли це помічено — дата не пізніше сьогодні."};
+  const common = commentAndAuthor(input);
+  if (common.error) return common;
+  return {suggestion: {kind: "claim", ...subject, reason, sourceUrl, description, observedOn, ...common.value}};
+}
+
+/**
+ * A visitor's dispute of a claim shown on the page of a game or a developer: which claim, what is wrong with it and,
+ * if there is one, a page that shows it. The moderator checks it, then corrects or removes the claim.
+ */
+function checkDispute(input) {
+  const subject = claimSubject(input);
+  if (!subject) return {error: "Невідомий запис."};
+  const reason = clean(input.reason);
+  if (!reasonId(reason)) return {error: "Невідоме твердження."};
+  const statement = clean(input.statement).replace(/\s+/g, " ").slice(0, claimLimits.statement);
+  const text = cleanLongText(input.text);
+  if (text.length < 10) return {error: "Поясни, що не так із твердженням."};
+  if (text.length > claimLimits.dispute) return {error: `Пояснення — не довше ${claimLimits.dispute} символів.`};
+  const sourceUrl = clean(input.sourceUrl);
+  if (sourceUrl) {
+    const issue = blockedUrlIssue(sourceUrl, {allowForum: true});
+    if (issue || sourceUrl.length > suggestionLimits.sourceUrl) return {error: `Джерело: ${issue ?? "адреса задовга."}`};
+  }
+  const common = commentAndAuthor(input);
+  if (common.error) return common;
+  return {suggestion: {kind: "dispute", ...subject, reason, ...(statement ? {statement} : {}), text, ...(sourceUrl ? {sourceUrl} : {}), ...common.value}};
 }
 
 /** How long the proof that the developer is from Ukraine may be: a few links and a line or two about them. */

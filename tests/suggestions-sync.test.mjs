@@ -176,7 +176,7 @@ test('форма розробника — та сама, що й гри; у бі
   assert.deepEqual(grouped.toSorted(), Object.keys(developerSuggestionFields).toSorted(), 'кожне поле — рівно в одному блоці');
   assert.match(page, /linkItems = sortLinks\(\(developer\.links as DeveloperLink\[\]\)\.filter\(link => link\.public\)\)/);
   const developerPage = file('src/pages/developers/[slug].astro');
-  assert.match(developerPage, /actions=\{\[\{ href: `\/developers\/\$\{developer\.slug\}\/suggest\/`, label: '✎ Запропонувати правку' \}\]\}/);
+  assert.match(developerPage, /actions=\{\[\s*\{ href: `\/developers\/\$\{developer\.slug\}\/suggest\/`, label: '✎ Запропонувати правку' \},/);
   assert.match(file('src/components/SuggestForm.astro'), /\{ kind: 'developer', developerId: form\.dataset\.subjectId \}/);
 });
 
@@ -190,13 +190,56 @@ test('новина — повідомлення в черзі з дописом;
   assert.match(suggestionToQueue({ ...proposal, url: 'https://t.me/Other/1' }, [withChannel], [], {}, context).message.message, /^Канал не серед посилань гри/);
   assert.match(suggestionToQueue(proposal, [withChannel], [], {}, { ...context, news: [{ url: 'https://t.me/DevChannel/497' }] }).message.message, /^Цей допис уже є серед новин гри\./);
   assert.match(file('scripts/editor-panel.mjs'), /d\.type === "news" && item\.gameId/);
-  assert.match(file('scripts/review-queue.mjs'), /"correction", "news", "other"/);
+  assert.match(file('scripts/review-queue.mjs'), /"correction", "news", "claim", "claim_dispute", "other"/);
   const { renderNewsEditor } = await import('../scripts/news-editor.mjs');
   assert.match(await renderNewsEditor('token', { gameId: 'game-001', url: 'https://t.me/DevChannel/497' }), /name="url" type="url" required placeholder="https:\/\/t\.me\/канал\/123" value="https:\/\/t\.me\/DevChannel\/497"/);
   const page = file('src/pages/games/[slug]/suggest-news.astro');
   assert.match(page, /allowedChannels\(game, developers, participation\)\.size \? \[/, 'сторінка — лише в гри з каналами');
   assert.match(page, /Цей канал не серед посилань гри чи її розробників/);
   assert.match(page, /kind: 'news', gameId: form\.dataset\.gameId/);
+});
+
+test('твердження — повідомлення з посиланням у редактор тверджень з усім заповненим; критичне — позначене; оскарження — твердження запису', async () => {
+  const standards = [{ id: 'anti_ukrainian_stance', label: 'Антиукраїнська позиція', assessment: 'critical' }, { id: 'ru_social_language', label: 'Російська мова в соцмережах', assessment: 'warning' }];
+  const developer = { id: 'dev-a', name: 'Студія А', links: [] };
+  const claim = { id: '3K5MNP7Q', kind: 'claim', subjectKind: 'developer', subjectId: 'dev-a', reason: 'anti_ukrainian_stance', sourceUrl: 'https://x.com/a/1',
+    description: 'Пише, що…', observedOn: '2026-12-01', createdAt: '2026-12-13T10:00:00.000Z' };
+  const { message } = suggestionToQueue(claim, [game], [developer], {}, { standards });
+  assert.deepEqual([message.type, message.developerId, message.sourceUrls], ['claim', 'dev-a', ['https://x.com/a/1']]);
+  assert.match(message.message, /^Критичне твердження — перевір джерело особливо уважно\.\nТвердження: Антиукраїнська позиція\nЩо видно в джерелі: Пише, що…\nПомічено: 2026-12-01/);
+  const editor = new URL(message.editor, 'http://127.0.0.1');
+  assert.deepEqual(Object.fromEntries(editor.searchParams), { target: 'developer:dev-a', reason: 'anti_ukrainian_stance', sourceUrl: 'https://x.com/a/1', description: 'Пише, що…', observedOn: '2026-12-01' });
+  assert.match(suggestionToQueue({ ...claim, reason: 'other' }, [game], [developer], {}, { standards }).message.message, /^Твердження: Інше \(тип — на розсуд модератора\)/);
+  const dispute = suggestionToQueue({ id: '4L6NPQ8R', kind: 'dispute', subjectKind: 'game', subjectId: 'game-cradle', reason: 'ru_localization', statement: 'Російська локалізація', text: 'Прибрали.' }, [game], [], {}, { standards }).message;
+  assert.equal(dispute.type, 'claim_dispute');
+  assert.equal(dispute.editor, '/warning-claims?target=game%3Agame-cradle');
+  assert.match(dispute.message, /^Оскаржене твердження: Російська локалізація\nЩо не так: Прибрали\./);
+  // The claims editor takes what the visitor's claim says, only well-formed.
+  const panel = file('scripts/editor-panel.mjs');
+  assert.match(panel, /\["claim", "claim_dispute"\]\.includes\(d\.type\) && typeof d\.editor === "string" && d\.editor\.startsWith\("\/warning-claims\?"\)/);
+  assert.match(file('scripts/warning-claims-editor.mjs'), /sourceUrl: \/\^https:\\\/\\\/\/\.test\(sourceUrl\) \? sourceUrl : ""/);
+});
+
+test('твердження на сторінках: «Додати твердження» в бічній панелі, «Оскаржити» під твердженням запису; на «Долучитися» — без типу', () => {
+  for (const page of ['src/pages/games/[slug]/index.astro', 'src/pages/developers/[slug].astro']) assert.match(file(page), /label: '\+ Додати твердження'/, page);
+  const statements = file('src/components/WarningStatements.astro');
+  assert.match(statements, /\{subject && <p class="dispute"><a href=\{disputeHref\(row\)\}>Оскаржити<\/a><\/p>\}/);
+  assert.match(statements, /\/dispute-claim\/\?\$\{new URLSearchParams\(\{ kind: subject\.kind, id: subject\.id, reason: row\.reason, statement: row\.summary \}\)/);
+  const hub = file('src/pages/edits/index.astro');
+  assert.match(hub, /item\.kind === 'claim' \? \['Твердження'\] : item\.kind === 'dispute' \? \['Оскарження твердження'\]/);
+  assert.match(hub, /class="action feedback" href=\{feedbackHref\}/);
+  assert.match(hub, /const feedbackHref = 'https:\/\/t\.me\/name26626\/66';/);
+  const claim = file('src/pages/suggest-claim.astro');
+  assert.match(claim, /filter\(item => !automaticClaimReasons\.includes\(item\.id\)\)/, 'автоматичних тверджень у списку немає');
+  assert.match(claim, /<option value="other">Інше — опишу сам<\/option>/);
+});
+
+test('повідомлення відвідувача в публічному «На перевірці» має номер — без типу й тексту', async () => {
+  const { publicPendingEdits } = await import('../scripts/pending-edits.mjs');
+  const [row] = publicPendingEdits([{ id: 'community:3K5MNP7Q', origin: 'community', status: 'needs_review', developerId: 'dev-a', observedAt: '2026-12-13T10:00:00.000Z',
+    details: { id: '3K5MNP7Q', type: 'claim', message: 'Критичне твердження…' } }]);
+  assert.deepEqual([row.action, row.ref, row.fields], ['message', '3K5MNP7Q', []]);
+  assert.doesNotMatch(JSON.stringify(row), /Критичне|claim/);
 });
 
 test('пропозиція без змін чи до невідомої гри — повідомлення в черзі, а не правка', () => {

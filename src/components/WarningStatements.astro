@@ -6,8 +6,13 @@ import { claimPolarities, polarityOf } from '../../scripts/warning-claims-core.m
 interface Props {
   rating?: WarningRating;
   mode: 'summary' | 'details';
+  /** The record whose page this is: its own claims can be disputed from here. */
+  subject?: { kind: 'game' | 'developer'; id: string };
 }
-const { rating, mode } = Astro.props;
+const { rating, mode, subject } = Astro.props;
+// «Оскаржити» under a claim of the record: the dispute form with the record and the claim's words.
+const disputeHref = (row: WarningRow) => subject
+  ? `/dispute-claim/?${new URLSearchParams({ kind: subject.kind, id: subject.id, reason: row.reason, statement: row.summary })}` : '';
 const severity = rating?.severity ?? null;
 const title = severity ? severityLabels[severity] : 'Твердження';
 type Polarity = keyof typeof claimPolarities;
@@ -106,6 +111,7 @@ const balance = rating && (rating.balance < 0 ? `−${-rating.balance}` : rating
                       ))}
                     </div>
                   ))}
+                  {subject && <p class="dispute"><a href={disputeHref(row)}>Оскаржити</a></p>}
                 </div>
               </details>
             )}
@@ -168,6 +174,9 @@ const balance = rating && (rating.balance < 0 ? `−${-rating.balance}` : rating
   .totals div{display:flex;align-items:baseline;gap:7px;padding:4px 8px;border-radius:6px;background:var(--surface,#283346);color:var(--tone,#eef4fd)}
   .totals dt{font-size:.82rem}
   .totals dd,.points{font-variant-numeric:tabular-nums;font-weight:700;margin:0}
+  .dispute{margin:6px 0 0;font-size:.78rem}
+  .dispute a{color:#9fb0c6}
+  .dispute a:hover{color:#ffd0c0}
   .statement-list{display:grid;list-style:none;margin:0;padding:2px 12px;border:1px solid #2c3442;border-radius:8px}
   .statement-list li+li{border-top:1px solid #262d39}
   .row-heading{display:flex;align-items:baseline;gap:10px;padding:7px 0}

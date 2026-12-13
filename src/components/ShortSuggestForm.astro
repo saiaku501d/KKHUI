@@ -1,0 +1,73 @@
+---
+import { turnstileSiteKey } from '../lib/turnstile';
+import { suggestionLimits } from '../../worker/suggestions.js';
+
+/**
+ * The frame of a short suggestion (a claim, a dispute of one): the back link, the title and the lead, the page's own
+ * fields (the default slot), then what every suggestion has — the signature, the trap for bots, Turnstile, the
+ * button and the answer. The page's script sends it (src/lib/send-suggestion.ts).
+ */
+interface Props {
+  title: string;
+  /** Where «←» leads, and what it says; filled in by the page's script when the record comes from the address. */
+  backHref?: string;
+  backLabel?: string;
+  /** The form's hook for the page's script, e.g. "data-claim-form". */
+  hook: string;
+  /** The comment field: not for a dispute, whose explanation is the text itself. */
+  comment?: boolean;
+}
+const { title, backHref = '/edits/', backLabel = 'Долучитися', hook, comment = true } = Astro.props;
+const siteKey = turnstileSiteKey;
+---
+<main class="short-form">
+  <a class="back" href={backHref} data-back>← <span data-back-label>{backLabel}</span></a>
+  <h1>{title}</h1>
+  <slot name="lead" />
+  <form class="form" {...{ [hook]: '' }} novalidate>
+    <slot />
+    {comment && (
+      <>
+        <label for="comment">Коментар <span>(необов'язково)</span></label>
+        <textarea id="comment" name="comment" rows="2" maxlength={suggestionLimits.comment}></textarea>
+      </>
+    )}
+    <label for="author">Підпис <span>(необов'язково)</span></label>
+    <input id="author" name="author" type="text" maxlength={suggestionLimits.author} autocomplete="nickname" />
+    {/* Only bots fill this in: people do not see it. */}
+    <div class="trap" aria-hidden="true"><label>Сайт <input name="website" type="text" tabindex="-1" autocomplete="off" /></label></div>
+    {import.meta.env.DEV && <p class="dev-note">Локальний перегляд: надсилання працює лише на опублікованому сайті.</p>}
+    <div class="cf-turnstile" data-sitekey={siteKey} data-language="uk" data-theme="dark"></div>
+    <button type="submit">Надіслати</button>
+    <p class="status" data-status role="status" aria-live="polite"></p>
+  </form>
+  <slot name="after" />
+</main>
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+<style>
+  .short-form{width:min(100% - 32px, 720px);margin:30px auto 54px}
+  .back{display:inline-block;margin-bottom:14px;font-size:.88rem;color:#aec4ff;text-decoration:none}
+  .back:hover{text-decoration:underline}
+  h1{margin:0 0 12px;line-height:1.2}
+  .short-form :global(.lead){margin:0 0 22px;padding:2px 0 2px 16px;border-left:3px solid #4a6aa8;color:#dbe3f1;line-height:1.6}
+  .short-form :global(.lead a),.short-form :global(.hint a){color:#aec4ff}
+  .form{display:flex;flex-direction:column;gap:6px}
+  .form :global(label){margin-top:12px;font-weight:600;font-size:.9rem;color:#e3e8f2}
+  .form :global(label span){font-weight:400;color:#9fadc3}
+  .form :global(:is(input,textarea,select)){box-sizing:border-box;width:100%;padding:10px 12px;background:#141a23;color:#eff3fa;border:1px solid #46536a;border-radius:8px;font:inherit}
+  .form :global(:is(input,textarea,select):focus){outline:2px solid #7088d6;outline-offset:1px}
+  .form :global(textarea){resize:vertical}
+  .form :global(.hint){font-size:.8rem;color:#98a7ba;line-height:1.45}
+  .form :global(.quote){margin:4px 0 0;padding:8px 12px;border-left:3px solid #5d6b82;background:#151b25;border-radius:0 8px 8px 0;color:#dbe3f1}
+  .trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+  .cf-turnstile{margin-top:16px;min-height:65px}
+  button{align-self:flex-start;margin-top:12px;height:44px;padding:0 18px;border:0;border-radius:8px;background:#5266a8;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+  button:hover{background:#657bc0}
+  button:disabled{opacity:.6;cursor:wait}
+  .status{min-height:1.4em;margin:10px 0 0;line-height:1.5}
+  .status[data-tone='ok']{color:#bdf0d2}
+  .status[data-tone='error']{color:#ffc2c8}
+  .status :global(a){color:#aec4ff}
+  .dev-note{margin:14px 0 0;color:#f5dc9d;font-size:.85rem}
+</style>

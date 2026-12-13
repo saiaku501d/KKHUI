@@ -184,6 +184,7 @@ export function suggestionToQueue(suggestion, games, developers, descriptions = 
   if (suggestion.kind === "game") return newGameMessage(suggestion, games);
   if (suggestion.kind === "developer") return developerToQueue(suggestion, developers);
   if (suggestion.kind === "news") return newsMessage(suggestion, games, developers, options);
+  if (suggestion.kind === "claim" || suggestion.kind === "dispute") return claimMessage(suggestion, games, developers, options);
   const game = games.find(item => item.id === suggestion.gameId);
   const title = game ? game.title || game.originalTitle || game.id : suggestion.gameId;
   const changes = suggestedChanges(suggestion);
@@ -237,6 +238,40 @@ function newsMessage(suggestion, games, developers, {participation, news = []}) 
       `Допис: ${suggestion.url}`, `Підпис: ${suggestion.author || "—"}`, suggestion.comment,
     ].filter(Boolean).join("\n"),
     sourceUrls: [suggestion.url], submittedAt: suggestion.createdAt,
+  }};
+}
+
+/**
+ * A visitor's claim or dispute as a message of the queue (type claim / claim_dispute), with a link to the claims
+ * editor: for a claim, the editor with the record, the claim, its source, text and date filled in; for a dispute,
+ * the claims of the record. A critical claim says so at the top.
+ */
+function claimMessage(suggestion, games, developers, {standards = []}) {
+  const record = suggestion.subjectKind === "developer"
+    ? developers?.find(item => item.id === suggestion.subjectId) : games.find(item => item.id === suggestion.subjectId);
+  const name = record ? record.name ?? (record.title || record.originalTitle) : suggestion.subjectId;
+  const standard = standards.find(item => item.id === suggestion.reason);
+  const label = suggestion.reason === "other" ? "Інше (тип — на розсуд модератора)" : standard?.label ?? suggestion.reason;
+  const target = `${suggestion.subjectKind}:${suggestion.subjectId}`;
+  const claim = suggestion.kind === "claim";
+  const editor = claim
+    ? `/warning-claims?${new URLSearchParams({target, ...(suggestion.reason !== "other" ? {reason: suggestion.reason} : {}),
+      sourceUrl: suggestion.sourceUrl, description: suggestion.description, observedOn: suggestion.observedOn})}`
+    : `/warning-claims?${new URLSearchParams({target})}`;
+  return {message: {
+    id: suggestion.id, type: claim ? "claim" : "claim_dispute",
+    ...(suggestion.subjectKind === "developer" ? {developerId: record?.id ?? null} : {gameId: record?.id ?? null}),
+    title: `${name}: ${claim ? "твердження" : "оскарження твердження"} від відвідувача`,
+    message: [
+      ...(!record ? ["Запису не знайдено в каталозі."] : []),
+      ...(claim && standard?.assessment === "critical" ? ["Критичне твердження — перевір джерело особливо уважно."] : []),
+      claim ? `Твердження: ${label}` : `Оскаржене твердження: ${suggestion.statement || label}`,
+      claim ? `Що видно в джерелі: ${suggestion.description}` : `Що не так: ${suggestion.text}`,
+      ...(claim ? [`Помічено: ${suggestion.observedOn}`] : []),
+      `Підпис: ${suggestion.author || "—"}`, suggestion.comment,
+    ].filter(Boolean).join("\n"),
+    sourceUrls: suggestion.sourceUrl ? [suggestion.sourceUrl] : [], submittedAt: suggestion.createdAt,
+    editor,
   }};
 }
 
@@ -296,6 +331,7 @@ export async function syncSuggestions({settings, fetcher = fetch, games, develop
   const context = {
     participation: JSON.parse(await readFile(at("src/data/participation.json"), "utf8")),
     news: JSON.parse(await readFile(at("src/data/game-news-manual.json"), "utf8")),
+    standards: JSON.parse(await readFile(at("src/data/warning-standards.json"), "utf8")),
   };
   const edits = new Map();
   const messages = [];
