@@ -82,7 +82,7 @@ test('«Про каталог»: окрема сторінка з посилан
   assert.match(layout, /href="\/about\/"[^>]*>Про каталог</);
   assert.doesNotMatch(layout, /Каталог не продає/);
   const about = file('src/pages/about.astro');
-  for (const heading of ['Звідки відомості', 'Посилання', 'Вміст ігор', 'Застереження', "Зв'язок"])
+  for (const heading of ['Звідки відомості', 'Посилання', 'Вміст ігор', 'Застереження', 'Подяки', "Зв'язок"])
     assert.ok(about.includes(`<h2>${heading}</h2>`), heading);
   assert.match(about, /За зміст сторонніх матеріалів каталог не відповідає/);
   // A general rule for forums, without naming sites.
@@ -92,6 +92,11 @@ test('«Про каталог»: окрема сторінка з посилан
   assert.match(about, /href="\/rights-holders\/"/);
   // The content levels come from the same texts as the badge hints.
   assert.match(about, /Object\.entries\(adultContentDescriptions\)/);
+  // Thanks: projects whose open data the catalog uses, said to be one-sided, with the shared contact.
+  for (const url of ['https://store.steampowered.com/curator/45100494/', 'https://kuli.com.ua/', 'https://prystanok.com.ua/'])
+    assert.ok(about.includes(`url: '${url}'`), url);
+  assert.match(about, /Домовленостей з ними\s+немає/);
+  assert.match(about, /href=\{projectContact\.url\}/);
 });
 test('сторінка 404 у стилі сайту, з пошуком гри; без тестових адрес ігор', () => {
   const page = file('src/pages/404.astro');
