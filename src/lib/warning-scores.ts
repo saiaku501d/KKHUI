@@ -68,6 +68,10 @@ export type CuratorReview = {
   /** The full review, when the curator links one; it is also visible without a Steam login. */
   reviewUrl?: string;
 };
+/** A game's page in КУЛІ (the catalog of Ukrainian localizations) the site shows; see src/lib/kuli.ts. */
+type KuliPage = { url: string; summary: string };
+type KuliPages = { checkedAt?: string | null; entries: Record<string, KuliPage> };
+
 const curatorStatements = {
   recommended: { reason: 'curator_positive', assessment: 'positive' },
   informational: { reason: 'curator_neutral', assessment: 'neutral' },
@@ -192,6 +196,7 @@ function languageFact(game: Game, language: Language, snapshot: SteamFact | unde
 
 function automaticClaims(
   game: Game, snapshot: SteamFact | undefined, evidence: Evidence[], review?: CuratorReview, curatorCheckedAt?: string | null,
+  kuli?: KuliPage, kuliCheckedAt?: string | null,
 ): ClaimContent[] {
   const claims: ClaimContent[] = [];
   // The curator's review counts only while it is about the game's current Steam app.
@@ -211,6 +216,15 @@ function automaticClaims(
       reason: `${language}_localization`, assessment: language === 'uk' ? 'positive' : 'warning',
       description: `Підтверджено підтримку мови. Джерело · ${fact.provider}.`,
       sourceUrl: fact.sourceUrl, observedOn: fact.observedOn, origin: 'automatic',
+    });
+  }
+  // КУЛІ adds a second source to the same statement and says more about the translation; it confirms only
+  // a localization the catalog already has.
+  if (kuli && kuliCheckedAt && game.localization?.uk === 'available') {
+    claims.push({
+      reason: 'uk_localization', assessment: 'positive',
+      description: `${kuli.summary}. Джерело · КУЛІ.`,
+      sourceUrl: kuli.url, observedOn: kuliCheckedAt.slice(0, 10), origin: 'automatic',
     });
   }
   for (const region of game.regionalAvailability ?? []) {
@@ -281,6 +295,7 @@ export function scoreWarnings(
   evidence: Evidence[] = [],
   memberships: Membership[] = [],
   curator: { checkedAt?: string | null; entries: Record<string, CuratorReview> } = { entries: {} },
+  kuli: KuliPages = { entries: {} },
 ) {
   const standardById = new Map(standards.map(standard => [standard.id, standard]));
   const confirmed = new Map<string, Claim[]>();
@@ -362,7 +377,10 @@ export function scoreWarnings(
   for (const game of games) {
     const manual = confirmed.get(`game:${game.id}`) ?? [];
     const review = Object.hasOwn(curator.entries, game.id) ? curator.entries[game.id] : undefined;
-    const facts = automaticClaims(game, steam[game.id], evidenceByGame.get(game.id) ?? [], review, curator.checkedAt);
+    const kuliPage = Object.hasOwn(kuli.entries, game.id) ? kuli.entries[game.id] : undefined;
+    const facts = automaticClaims(
+      game, steam[game.id], evidenceByGame.get(game.id) ?? [], review, curator.checkedAt, kuliPage, kuli.checkedAt,
+    );
     const statements = [...manual, ...facts];
     confirmedGameReasons.set(game.id, new Set(statements.map(row => row.reason)));
     const russianCounts = countsRussianLocalization(game);

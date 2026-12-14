@@ -384,3 +384,18 @@ test('російська локалізація рахується для гри
   assert.deepEqual(rating.rows.map(row => row.reason), ['ru_localization']);
   assert.equal(rating.severity, 'warning');
 });
+
+test('КУЛІ — друге джерело автоматичного твердження про українську локалізацію', () => {
+  const kuli = {checkedAt:'2026-12-14T10:00:00Z', entries:{a:{url:'https://kuli.com.ua/a',summary:'Офіційна · текст · переклад людьми'}}};
+  const run = uk => scoreWarnings([{...game('a'),steam:{appId:123},localization:{uk}}],[],[],standards,{a:steam('listed')},[],[],{entries:{}},kuli).byGame.get('a');
+
+  const row = run('available').rows.find(item => item.reason === 'uk_localization');
+  assert.equal(row.points,1,'друге джерело не додає балів');
+  assert.deepEqual(row.sources.map(source => source.url),[steamUrl,'https://kuli.com.ua/a']);
+  assert.deepEqual(row.sources[1].observations,[{
+    summary:undefined, description:'Офіційна · текст · переклад людьми. Джерело · КУЛІ.', observedOn:'2026-12-14', origin:'automatic',
+  }]);
+
+  // КУЛІ лише доповнює локалізацію, яку каталог уже має.
+  assert.equal(run('not_collected').rows.some(item => item.reason === 'uk_localization'),false);
+});

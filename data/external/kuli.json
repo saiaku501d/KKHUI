@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-14T16:04:38.051Z",
+  "entries": {
+    "game-raid-496c17c2efdb8f93": {
+      "appId": "1239470",
+      "url": "https://kuli.com.ua/raid",
+      "name": "Raid",
+      "kind": "official",
+      "parts": [
+        "text"
+      ],
+      "translation": "human",
+      "adultOnly": false,
+      "origin": "ukrainian"
+    },
+    "game-sand-story-1f4eb384413c81dc": {
+      "appId": "1749420",
+      "url": "https://kuli.com.ua/sand-story",
+      "name": "Sand Story",
+      "kind": "official",
+      "parts": [
+        "text"
+      ],
+      "translation": "human",
+      "adultOnly": true,
+      "origin": "ukrainian"
+    },
+    "game-charming-blood-cf137ae76cfcdd78": {
+      "appId": "2055060",
+      "url": "https://kuli.com.ua/charming-blood",
+      "name": "Charming Blood",
+      "kind": "official",
+      "parts": [
+        "text"
+      ],
+      "translation": "human",
+      "adultOnly": true,
+      "origin": "ukrainian"
+    },
+    "game-cradle-c9d5ff1d35711dea": {
+      "appId": "361550",
+      "url": "https://kuli.com.ua/cradle",
+      "name": "Cradle",
+      "kind": "official",
+      "parts": [
+        "text",
+        "audio"
+      ],
+      "translation": "human",
+      "adultOnly": false,
+      "origin": "ukrainian"
+    },
+    "game-conflux-prologue-3bca40aa2f64d449": {
+      "appId": "2849430",
+      "url": "https://kuli.com.ua/conflux-prologue",
+      "name": "Conflux: Prologue",
+      "kind": "official",
+      "parts": [
+        "text"
+      ],
+      "translation": "machine",
+      "adultOnly": false,
+      "origin": "unknown"
+    }
+  }
+}

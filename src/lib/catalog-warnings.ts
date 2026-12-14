@@ -9,6 +9,7 @@ import curatorReviews from '../../data/external/steam-curator.json';
 import { curatorSnapshotSchema } from '../../scripts/steam-curator-core.mjs';
 import { standardsIssues, warningClaimSchemaFor, warningStandardSchema } from '../../scripts/warning-claims-core.mjs';
 import { scoreWarnings } from './warning-scores';
+import { kuliPages } from './kuli';
 import { pageMemberships } from './participation';
 import type { CuratorReview } from './warning-scores';
 
@@ -21,4 +22,5 @@ export const catalogWarnings = scoreWarnings(
   games, developers, validatedClaims, warningStandards, steam.entries, evidence, pageMemberships(),
   // The schema checks the ratings against the curator's review types.
   curatorSnapshotSchema.parse(curatorReviews) as { checkedAt: string | null; entries: Record<string, CuratorReview> },
+  kuliPages,
 );
