@@ -44,20 +44,25 @@ const sameAddress = (a, b) => addressKey(a) === addressKey(b);
  * already has is skipped) and links marked as (not) working. A new link's ID follows from the suggestion and the
  * address, so taking the same suggestion twice gives the same edit.
  */
-function withLinks(links, {added = [], marked = []}, suggestionId, kind = "game") {
-  const next = links.map(link => {
-    // Only links the site shows can be marked: a hidden one is not the visitor's to see.
-    const mark = link.public ? marked.find(item => item.id === link.id) : null;
-    if (!mark) return link;
-    const {inactive, ...rest} = link;
+function withLinks(links, {added = [], marked = [], removed = [], relabeled = []}, suggestionId, kind = "game") {
+  // A wrong link the visitor asks to remove goes (only one the site shows); the rest may be marked and renamed.
+  const next = links.filter(link => !(link.public && removed.includes(link.id))).map(link => {
+    // Only links the site shows can be changed: a hidden one is not the visitor's to see.
+    if (!link.public) return link;
+    const label = relabeled.find(item => item.id === link.id)?.label;
+    const named = label ? {...link, label} : link;
+    const mark = marked.find(item => item.id === link.id);
+    if (!mark) return named;
+    const {inactive, ...rest} = named;
     return mark.inactive ? {...rest, inactive: mark.inactive} : rest;
   });
-  for (const {url, distribution} of added) {
+  for (const {url, distribution, inactive, label} of added) {
     if (next.some(link => sameAddress(link.url, url))) continue;
     const hash = createHash("sha256").update(`${suggestionId}:${url}`).digest("hex");
     const platform = platformFromUrl(url) ?? "website";
     next.push({id: `link-${hash.slice(0, 8)}-${hash.slice(8, 12)}-${hash.slice(12, 16)}-${hash.slice(16, 20)}-${hash.slice(20, 32)}`,
-      platform, label: platformName(platform), url, roles: linkRoles(platform, kind === "game" ? distribution : undefined), public: true});
+      platform, label: label || platformName(platform), url, roles: linkRoles(platform, kind === "game" ? distribution : undefined), public: true,
+      ...(inactive ? {inactive} : {})});
   }
   return next;
 }
@@ -89,6 +94,21 @@ function withDescriptions(game, entries, developers, observedOn, kind = "game") 
   return next.sort((a, b) => order.indexOf(a.linkId) - order.indexOf(b.linkId));
 }
 
+/**
+ * What still cites the links a suggestion removes goes with them: their descriptions from the source and, for a
+ * game, their regional availability (the moderator sees both in the edit).
+ */
+function dropCited(record, before) {
+  const left = new Set((record.links ?? []).map(link => link.id));
+  const gone = new Set((before ?? []).map(link => link.id).filter(id => !left.has(id)));
+  if (!gone.size) return;
+  if (record.sourceDescriptions) {
+    record.sourceDescriptions = record.sourceDescriptions.filter(entry => !gone.has(entry.linkId));
+    if (!record.sourceDescriptions.length) delete record.sourceDescriptions;
+  }
+  if (Array.isArray(record.regionalAvailability)) record.regionalAvailability = record.regionalAvailability.filter(entry => !gone.has(entry.linkId));
+}
+
 /** The suggested fields, links first: a description may cite a link the same suggestion adds. */
 const linksFirst = changes => Object.entries(changes).sort(([a], [b]) => Number(b === "links") - Number(a === "links"));
 
@@ -112,7 +132,9 @@ function withSuggestion(game, changes, {games = [], developers = [], suggestionI
       if (!next.sourceDescriptions.length) delete next.sourceDescriptions;
     }
     else if (spec.field === "links") {
+      const before = next.links;
       next.links = withLinks(next.links ?? [], value, suggestionId);
+      dropCited(next, before);
       // As in the editor: a game without a Steam AppID takes it from its new Steam page.
       if (next.steam?.appId == null) {
         const appId = steamAppIdFromLinks(next.links, games, next.id);
@@ -136,7 +158,9 @@ function describe(key, value, developers) {
   if (key === "sourceDescriptions" && Array.isArray(value)) return value.map(entry => `${entry.linkId ?? entry.url}: ${entry.text.slice(0, 200)}${entry.text.length > 200 ? "…" : ""}`).join("; ");
   if (key === "catalogDescription" || key === "about") return `${value.slice(0, 200)}${value.length > 200 ? "…" : ""}`;
   if (key === "links" && value && typeof value === "object") return [
-    ...(value.added ?? []).map(link => `+ ${link.url}${link.distribution ? " (тут можна отримати гру)" : ""}`),
+    ...(value.added ?? []).map(link => `+ ${link.url}${link.distribution ? " (тут можна отримати гру)" : ""}${link.inactive ? ` (не працює ${inactiveSinceText(link.inactive.since)})` : ""}`),
+    ...(value.removed ?? []).map(id => `− ${id}`),
+    ...(value.relabeled ?? []).map(item => `${item.id}: підпис «${item.label}»`),
     ...(value.marked ?? []).map(mark => `${mark.id}: ${mark.inactive ? `не працює ${inactiveSinceText(mark.inactive.since)}${mark.inactive.note ? `, ${mark.inactive.note}` : ""}` : "знову працює"}`),
   ].join("; ");
   if (value && typeof value === "object") return `${value.date}, ${DATE_TYPES[key]?.[value.kind] ?? value.kind} — ${value.sourceUrl}`;
@@ -154,7 +178,11 @@ function withDeveloperSuggestion(developer, changes, {suggestionId, observedOn})
   for (const [key, value] of linksFirst(changes)) {
     const spec = developerSuggestionFields[key];
     if (!spec) continue;
-    if (spec.field === "links") next.links = withLinks(next.links ?? [], value, suggestionId, "developer");
+    if (spec.field === "links") {
+      const before = next.links;
+      next.links = withLinks(next.links ?? [], value, suggestionId, "developer");
+      dropCited(next, before);
+    }
     else if (spec.field === "profile") next.profile = {...next.profile, about: value};
     else if (spec.field === "aliases") {
       // Other names: the removed ones go (by name), new ones come with the page that shows them.

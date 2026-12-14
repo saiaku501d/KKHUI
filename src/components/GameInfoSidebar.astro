@@ -6,6 +6,7 @@ import { adultContentDescriptions, adultContentLabels, adultUnconfirmedDescripti
 import PlatformLabel from './PlatformLabel.astro';
 import { ratingGroupOf, ratingMinimum } from '../lib/game-ratings';
 import type { GameRating } from '../lib/game-ratings';
+import type { KuliPage } from '../lib/kuli';
 
 interface Props {
   dates?: GameDates | null;
@@ -14,14 +15,18 @@ interface Props {
   ukStatus: string;
   adultContent?: { level: string; unconfirmed?: true } | null;
   rating?: GameRating | null;
+  /** The game's page in КУЛІ, the catalog of Ukrainian localizations. */
+  kuli?: KuliPage | null;
 }
 
-const { dates, releaseStatus, year, ukStatus, adultContent, rating } = Astro.props;
+const { dates, releaseStatus, year, ukStatus, adultContent, rating, kuli } = Astro.props;
 // Enough reviews and ratings for one figure to mean something; otherwise only what each source says.
 const overall = rating?.overall && rating.overall.count >= ratingMinimum ? rating.overall : null;
 const tone = overall ? ratingGroupOf(rating ?? null) : 'none';
 const ukLabel = availabilityLabels[ukStatus] ?? 'Невідомо';
 const ukTone = ukStatus === 'available' ? 'available' : 'neutral';
+// КУЛІ only adds details to a localization the catalog has.
+const kuliPage = ukStatus === 'available' ? kuli : null;
 
 interface TimelineRow {
   title: string;
@@ -70,7 +75,12 @@ const showLegacyYear = !dates?.releaseMilestone && releaseStatus === 'released' 
     <span class="info-label">Українська локалізація</span>
     <div class="info-value">
       <span class="localization-badge" data-tone={ukTone}>{ukLabel}</span>
+      {kuliPage && (
+        <a class="kuli-badge" href={kuliPage.url} target="_blank" rel="noopener noreferrer"
+          title="Сторінка гри в КУЛІ — каталозі української локалізації ігор">КУЛІ</a>
+      )}
     </div>
+    {kuliPage && <small class="localization-details">{kuliPage.summary}</small>}
   </div>
 
   <div class="dates-group">
@@ -130,6 +140,11 @@ const showLegacyYear = !dates?.releaseMilestone && releaseStatus === 'released' 
   .content-badge[data-unconfirmed]{background:transparent;border:1px dashed #8a96aa;color:#c8d1df;font-weight:600}
   .localization-badge{display:inline-flex;align-items:center;border-radius:6px;padding:0 8px;background:#343d4d;color:#e6eaf2;font-size:.75rem;font-weight:700;overflow-wrap:anywhere}
   .localization-badge[data-tone='available']{background:#205a42;color:#d8ffe8}
+  /* The colours of the КУЛІ logo. */
+  .kuli-badge{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;height:27px;border-radius:6px;padding:0 9px;
+    background:#2e53ac;color:#eef3ff;font-size:.75rem;font-weight:800;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+  .kuli-badge:hover,.kuli-badge:focus-visible{background:#4174d9}
+  .localization-details{text-align:right}
   .dates-group{padding-top:12px}
   h3{font-size:.86rem;margin:0 0 10px;color:#e5ebf7}
   .dates-list{display:grid;gap:0;margin:0}

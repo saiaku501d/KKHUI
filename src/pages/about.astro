@@ -1,7 +1,50 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PlatformLabel from '../components/PlatformLabel.astro';
 import { adultContentDescriptions, adultContentLabels, adultUnconfirmedDescription, adultUnconfirmedLabel } from '../lib/labels';
 import { projectContact } from '../lib/project-contact';
+import { criticalPoints, severityLabels } from '../lib/warning-scores';
+import { developerTracker } from '../lib/developer-tracker';
+
+// Line icons (24×24, drawn with the text colour) for the privacy tiles.
+const icons = {
+  cookie: 'M12 3a9 9 0 1 0 9 9 3 3 0 0 1-3-3 3 3 0 0 1-3-3 3 3 0 0 1-3-3ZM8.5 11.5h.01M15 15.5h.01M10 16h.01M4 4l16 16',
+  chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+  person: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 12.5-6.6M17 17l4 4m0-4-4 4',
+  browser: 'M3 5h18v14H3zM3 9h18M7 7h.01M10 7h.01M9.5 14.5l2 2 3.5-4',
+  inbox: 'M4 13h4l1.5 2.5h5L16 13h4M5.5 5h13L20 13v6H4v-6Z',
+  print: 'M12 11v4M8.5 7.5a5 5 0 0 1 8.5 3.5c0 3-.5 5.5-1.5 7.5M7 11c0 2.5-.5 4.5-1.5 6M12 3a8 8 0 0 1 8 8c0 1.5-.1 3-.4 4.4M4 11a8 8 0 0 1 1.4-4.5',
+};
+
+const privacy = [
+  { icon: 'cookie', title: 'Без cookies', text: 'Без реклами й без стеження між сайтами.' },
+  { icon: 'chart', title: 'Лише загальні відвідування', text: 'Які сторінки переглядають, звідки переходять, з яких пристроїв — через Cloudflare Web Analytics.' },
+  { icon: 'person', title: 'Особистих даних не збираємо', text: 'І нікому їх не передаємо.' },
+  { icon: 'browser', title: '18+ — лише у вашому браузері', text: 'Вибір на екрані 18+ нікуди не надсилається.' },
+  { icon: 'inbox', title: 'Пропозиції бачить модератор', text: 'Після прийняття в історії змін видно нове значення й ваш підпис.' },
+  { icon: 'print', title: 'IP-адресу не зберігаємо', text: 'Лише її незворотний відбиток, щоб обмежити кількість пропозицій поспіль.' },
+] as const;
+
+const linksTo = ['Крамниці', 'Сайти розробників', 'Сторінки підтримки', 'Соцмережі', 'Огляди й відео', "Інтерв'ю", 'Неофіційні вікі й спільноти'];
+const linksNot = ['Завантаження', 'Файлообмінники', 'Зламані версії', 'Російські ресурси', 'Російськомовні матеріали'];
+
+const assessments = [
+  { polarity: 'positive', mark: '+', label: 'Позитивне', text: 'може додати бали' },
+  { polarity: 'neutral', mark: '0', label: 'Нейтральне', text: 'лише інформація' },
+  { polarity: 'negative', mark: '−', label: 'Застереження', text: 'може відняти бали' },
+];
+
+// Projects whose open data the catalog uses. One-sided: there is no agreement with them.
+const thanks: { name: string; url: string; platform?: string; kind: string; use: string; more?: { url: string; label: string } }[] = [
+  { name: 'ПОГРАЙ/НЕ ГРАЙ', url: developerTracker.url, kind: 'Розширення для браузера: розробники Steam з України',
+    use: 'Частину ігор каталогу додано на основі його бази даних.', more: { url: developerTracker.postUrl, label: 'Допис про це' } },
+  { name: 'Кривавий GameDev', url: 'https://store.steampowered.com/curator/45100494/', platform: 'steam', kind: 'Куратор Steam',
+    use: 'Його відгуки стають автоматичними твердженнями на сторінках ігор.' },
+  { name: 'КУЛІ', url: 'https://kuli.com.ua/', kind: 'Каталог української локалізації ігор',
+    use: 'Посилання й подробиці перекладу поруч з українською локалізацією гри.' },
+  { name: 'Ігровий пристанок', url: 'https://prystanok.com.ua/', kind: 'Сервіс про українські ігри',
+    use: 'Через його відкрите API каталог отримує дані КУЛІ.' },
+];
 ---
 
 <BaseLayout
@@ -15,18 +58,74 @@ import { projectContact } from '../lib/project-contact';
       українська локалізація, де їх шукати й що про них пишуть.
     </p>
 
+    <h2>Зв'язок</h2>
+    <div class="contacts">
+      {projectContact && (
+        <a class="contact" href={projectContact.url} target="_blank" rel="noopener noreferrer">
+          <PlatformLabel platform="telegram" label={projectContact.label} />
+          <span>Помилки, доповнення й пропозиції; проєктам із «Подяк» нижче — щоб щось змінити</span>
+        </a>
+      )}
+      <a class="contact" href="/rights-holders/">
+        <strong>«Правовласникам»</strong>
+        <span>Розробникам і правовласникам</span>
+      </a>
+    </div>
+
     <h2>Звідки відомості</h2>
-    <ul>
-      <li>З відкритих джерел: сторінок ігор у крамницях (Steam, itch.io та інших), сайтів і дописів самих розробників.</li>
-      <li>Частина даних оновлюється автоматично зі Steam, itch.io та інших джерел (<a href="/data-sources/">що саме</a>); решту вносить і перевіряє редакція, зокрема з <a href="/guide/">пропозицій відвідувачів</a>.</li>
-      <li>Відомості можуть бути неповними. Кожна зміна видна в історії змін на сторінці гри чи розробника.</li>
+    <ol class="flow">
+      <li>
+        <strong>Відкриті джерела</strong>
+        <span class="flow-sources"><PlatformLabel platform="steam" /><PlatformLabel platform="itch" /></span>
+        <span>інші крамниці, сайти й дописи розробників</span>
+      </li>
+      <li>
+        <strong>Збирання</strong>
+        <span><a href="/data-sources/">Синхронізації</a> оновлюють частину даних самі</span>
+        <span><a href="/guide/">Пропозиції відвідувачів</a> — решту</span>
+      </li>
+      <li>
+        <strong>Перевірка</strong>
+        <span>Редакція приймає чи відхиляє зміни; новини й оцінки оновлюються напряму</span>
+      </li>
+      <li>
+        <strong>Сторінка гри</strong>
+        <span>З посиланнями на джерела й історією змін</span>
+      </li>
+    </ol>
+    <p class="note">Відомості можуть бути неповними. Кожна зміна видна в історії змін на сторінці гри чи розробника.</p>
+
+    <h2>Подяки</h2>
+    <p>
+      Каталог спирається на роботу українських спільнот і користується їхніми відкритими даними. Домовленостей з ними
+      немає, і вони не відповідають за те, що пише каталог.
+    </p>
+    <ul class="thanks">
+      {thanks.map(item => (
+        <li>
+          <a class="thanks-name" href={item.url} target="_blank" rel="noopener noreferrer">
+            {item.platform ? <PlatformLabel platform={item.platform} label={item.name} /> : item.name}
+          </a>
+          <span class="thanks-kind">{item.kind}</span>
+          <span>{item.use}</span>
+          {item.more && <a class="thanks-more" href={item.more.url} target="_blank" rel="noopener noreferrer">{item.more.label}</a>}
+        </li>
+      ))}
     </ul>
 
     <h2>Посилання</h2>
-    <ul>
+    <div class="link-rules">
+      <section data-rule="yes" aria-label="Куди ведуть посилання">
+        <h3><span aria-hidden="true">✓</span> Ведуть на</h3>
+        <ul class="chips">{linksTo.map(item => <li>{item}</li>)}</ul>
+      </section>
+      <section data-rule="no" aria-label="Чого не додаємо">
+        <h3><span aria-hidden="true">✕</span> Не додаємо</h3>
+        <ul class="chips">{linksNot.map(item => <li>{item}</li>)}</ul>
+      </section>
+    </div>
+    <ul class="notes">
       <li>Каталог не продає, не поширює й не зберігає ігри чи їхні файли.</li>
-      <li>Посилання ведуть на офіційні ресурси розробників — крамниці, сайти, сторінки підтримки, соцмережі — і на публікації про ігри: огляди, відео, інтерв'ю, неофіційні вікі й спільноти.</li>
-      <li>Не додаємо завантажень, файлообмінників, зламаних версій, російських ресурсів і російськомовних матеріалів.</li>
       <li>Посилання на форуми й спільноти ведуть лише на профілі та дописи самих розробників або на теми без завантажень.</li>
       <li>За зміст сторонніх матеріалів каталог не відповідає: вони належать своїм авторам.</li>
     </ul>
@@ -35,46 +134,119 @@ import { projectContact } from '../lib/project-contact';
     <p>Кожна гра позначена за тим, що вона показує, і за тим, наскільки це в центрі гри:</p>
     <dl class="levels">
       {Object.entries(adultContentDescriptions).map(([level, text]) => (
-        <div><dt>{adultContentLabels[level]}</dt><dd>{text}</dd></div>
+        <div data-level={level}><dt>{adultContentLabels[level]}</dt><dd>{text}</dd></div>
       ))}
-      <div><dt>{adultUnconfirmedLabel}</dt><dd>{adultUnconfirmedDescription}</dd></div>
+      <div data-unconfirmed><dt>{adultUnconfirmedLabel}</dt><dd>{adultUnconfirmedDescription}</dd></div>
     </dl>
 
     <h2>Застереження</h2>
+    <ul class="assessments">
+      {assessments.map(item => (
+        <li data-polarity={item.polarity}><span class="mark" aria-hidden="true">{item.mark}</span><strong>{item.label}</strong><span>{item.text}</span></li>
+      ))}
+    </ul>
     <p>
-      Біля деяких ігор і розробників є застереження — зібрані твердження з джерелами, які допомагають скласти власну
-      думку. Як вони працюють і як рахуються бали — на сторінці <a href="/warnings/">«Як працюють застереження»</a>.
+      Кожне твердження — з джерелом. Будь-яке застереження — «{severityLabels.warning}», від {criticalPoints} негативних
+      балів — «{severityLabels.critical}». Докладніше — на сторінці <a href="/warnings/">«Як працюють застереження»</a>.
     </p>
 
     <h2>Статистика відвідувань</h2>
-    <ul>
-      <li>Рахуємо лише загальні відвідування — які сторінки переглядають, звідки переходять, з яких пристроїв — через Cloudflare Web Analytics.</li>
-      <li>Без cookies, без реклами й без стеження між сайтами; особистих даних не збираємо і нікому не передаємо.</li>
-      <li>Вибір на екрані 18+ зберігається лише у вашому браузері й нікуди не надсилається.</li>
-      <li>Пропозицію правки бачить лише модератор; після прийняття в історії змін видно нове значення й ваш підпис. IP-адресу не зберігаємо — лише її незворотний відбиток, щоб обмежити кількість пропозицій поспіль.</li>
+    <ul class="tiles">
+      {privacy.map(item => (
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[item.icon]} /></svg>
+          <strong>{item.title}</strong>
+          <span>{item.text}</span>
+        </li>
+      ))}
     </ul>
 
-    <h2>Зв'язок</h2>
-    <p>
-      {projectContact ? (
-        <>Помилки, доповнення й пропозиції — у <a href={projectContact.url} target="_blank" rel="noopener noreferrer">{projectContact.label}</a>. </>
-      ) : null}
-      Розробникам і правовласникам — сторінка <a href="/rights-holders/">«Правовласникам»</a>.
-    </p>
   </main>
 </BaseLayout>
 
 <style>
-  .about-page{width:min(100% - 32px, 760px);margin:36px auto 54px}
+  .about-page{width:min(100% - 32px, 820px);margin:36px auto 54px}
   h1{margin:0 0 14px;line-height:1.2}
-  h2{margin:30px 0 10px;font-size:1.28rem}
+  h2{margin:34px 0 12px;font-size:1.28rem}
+  h3{margin:0 0 10px;font-size:.95rem}
   p,li,dd{line-height:1.6}
   .lead{margin:0 0 22px;padding:2px 0 2px 16px;border-left:3px solid #4a6aa8;color:#dbe3f1}
-  ul{padding-left:23px}
-  li+li{margin-top:8px}
   a{color:#aec4ff}
+  ul,ol{margin:0;padding:0;list-style:none}
+  .note{margin:10px 0 0;font-size:.88rem;color:#aab5c7}
+
+  /* Where the data comes from: steps with arrows between them, across on wide screens and down on narrow ones. */
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;counter-reset:step}
+  .flow li{position:relative;display:flex;flex-direction:column;gap:6px;padding:12px 14px;border:1px solid #303948;border-radius:10px;background:#181c25;
+    font-size:.86rem;color:#c4ccda;counter-increment:step}
+  .flow strong{display:flex;align-items:center;gap:8px;color:#eef2fa;font-size:.92rem}
+  .flow strong::before{content:counter(step);display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;
+    background:#2b3a5c;color:#cfdcff;font-size:.75rem}
+  .flow li+li::before{content:'→';position:absolute;left:-21px;top:50%;transform:translateY(-50%);color:#7f93b8;font-weight:700}
+  .flow-sources{display:flex;flex-wrap:wrap;gap:4px 12px;color:#e5ebf7;font-weight:600}
+  @media (max-width:720px){
+    .flow{grid-template-columns:1fr;gap:22px}
+    .flow li+li::before{content:'↓';left:50%;top:-20px;transform:translateX(-50%)}
+  }
+
+  /* Links: what they lead to and what is never added. */
+  .link-rules{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .link-rules section{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+  .link-rules [data-rule='yes']{--tone:#a1e5be;--surface:#1a2a26;--line:#355a4c}
+  .link-rules [data-rule='no']{--tone:#ffc2aa;--surface:#2e2324;--line:#5f4241}
+  .link-rules h3{color:var(--tone)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{padding:3px 10px;border:1px solid var(--line);border-radius:999px;font-size:.82rem;color:#e5ebf7;line-height:1.5}
+  .notes{margin-top:12px;display:grid;gap:6px;font-size:.88rem;color:#c4ccda}
+  .notes li{padding-left:18px;position:relative}
+  .notes li::before{content:'';position:absolute;left:4px;top:.72em;width:6px;height:6px;border-radius:50%;background:#55627a}
+  @media (max-width:620px){ .link-rules{grid-template-columns:1fr} }
+
+  /* Content levels in the colours of the badges on game pages. */
   .levels{display:grid;gap:10px;margin:0}
-  .levels div{padding:10px 14px;border:1px solid #303948;border-radius:9px;background:#181c25}
-  .levels dt{font-weight:700}
-  .levels dd{margin:3px 0 0;color:#c4ccda}
+  .levels div{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:start;padding:10px 14px;border:1px solid #303948;border-radius:9px;background:#181c25}
+  .levels dt{justify-self:start;padding:3px 9px;border-radius:6px;font-size:.8rem;font-weight:700;background:#4a2a35;color:#ffd5dd}
+  .levels [data-level='erotic'] dt{background:#4a3a1e;color:#ffe2b0}
+  .levels [data-unconfirmed] dt{background:transparent;border:1px dashed #8a96aa;color:#c8d1df;font-weight:600}
+  .levels dd{margin:0;color:#c4ccda;font-size:.9rem}
+  @media (max-width:560px){ .levels div{grid-template-columns:1fr;gap:6px} }
+
+  /* Statement types, coloured as in the statement lists. */
+  .assessments{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+  .assessments li{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;padding:10px 12px;
+    border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:.84rem;color:#c4ccda}
+  .assessments .mark{grid-row:span 2;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;
+    background:#00000033;color:var(--tone);font-weight:800;font-size:1rem}
+  .assessments strong{color:var(--tone)}
+  [data-polarity='positive']{--tone:#a1e5be;--surface:#1d302c;--line:#416a59}
+  [data-polarity='neutral']{--tone:#bccbe2;--surface:#262e3c;--line:#3d4a5f}
+  [data-polarity='negative']{--tone:#ffc2aa;--surface:#3a2a2b;--line:#744d4b}
+  @media (max-width:620px){ .assessments{grid-template-columns:1fr} }
+
+  /* Privacy at a glance. */
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .tiles li{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid #303948;border-radius:10px;background:#181c25;
+    font-size:.84rem;color:#b9c3d4;line-height:1.5}
+  .tiles svg{width:22px;height:22px;margin-bottom:4px;fill:none;stroke:#9fb6ec;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .tiles strong{color:#eef2fa;font-size:.9rem}
+  @media (max-width:720px){ .tiles{grid-template-columns:1fr 1fr} }
+  @media (max-width:460px){ .tiles{grid-template-columns:1fr} }
+
+  /* Thanks. */
+  .thanks{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .thanks li{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid #303948;border-radius:10px;background:#181c25;
+    font-size:.84rem;color:#c4ccda;line-height:1.5}
+  .thanks-name{font-weight:700;font-size:.95rem;text-decoration:none}
+  .thanks-name:hover,.thanks-name:focus-visible{text-decoration:underline}
+  .thanks-kind{font-size:.76rem;color:#93a2b8}
+  .thanks-more{margin-top:auto;padding-top:2px;font-size:.8rem}
+  @media (max-width:720px){ .thanks{grid-template-columns:1fr} }
+
+  /* Contact. */
+  .contacts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .contact{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid #303948;border-radius:10px;background:#181c25;
+    text-decoration:none;color:#c4ccda;font-size:.84rem}
+  .contact :global(.platform-label),.contact strong{color:#eef2fa;font-weight:700;font-size:.95rem}
+  .contact:hover,.contact:focus-visible{border-color:#4a6aa8;background:#1c2230}
+  @media (max-width:560px){ .contacts{grid-template-columns:1fr} }
 </style>

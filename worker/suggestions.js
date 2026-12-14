@@ -26,9 +26,10 @@ const dateField = slot => field(`dates.${slot}`, {kind: "date", optional: true, 
  * Fields of a game a visitor may suggest, in the order of the form. `kind` text: a line of text (`optional` — may be
  * suggested empty, to remove it); choice: one of `options`; developers: the catalog's developers of the game, by ID
  * (`max` of them); date: `{date, kind, sourceUrl}` — a date of the game with what happened (one of `options`) and the
- * page that shows it, or "" to remove it; links: `{added: [{url, distribution}], marked: [{id, inactive}]}` — new links of
- * the game (`distribution`: the game can be got there) and the game's links marked as no longer working
- * (`inactive`: `{since, note?}`) or working again (null); description: the catalog's own text of the game, in
+ * page that shows it, or "" to remove it; links: `{added: [{url, distribution, inactive?}], marked: [{id, inactive}],
+ * removed?: [id]}` — new links of the game (`distribution`: the game can be got there; `inactive`: one that already
+ * does not work, kept as history), the game's links marked as no longer working (`inactive`: `{since, note?}`) or
+ * working again (null), and wrong links to remove; description: the catalog's own text of the game, in
  * Ukrainian; descriptions: `[{linkId, text}]` — a description taken from a link of the game or its developer, new or
  * corrected (`max` at once). `field` is the editable field the value goes to.
  */
@@ -76,6 +77,7 @@ export const developerSuggestionFields = {
 };
 
 /** How many links one suggestion may mark: a game has a few dozen at most. */
+export const linkLabelLimit = 200;
 const markedLimit = 50;
 
 export const suggestionLimits = {comment: 2000, author: 60, sourceUrl: 500, linkNote: 200};
@@ -195,11 +197,25 @@ function checkAliases(field, raw) {
 /** New links and links marked as (not) working; each new address within the catalog's link policy. */
 function checkLinks(field, raw) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {error: "Неправильне значення."};
-  const {added = [], marked = []} = raw;
-  if (!Array.isArray(added) || !Array.isArray(marked)) return {error: "Неправильне значення."};
-  if (!added.length && !marked.length) return {error: `${field.label}: додай посилання або познач наявне.`};
+  const {added = [], marked = [], removed = [], relabeled = []} = raw;
+  if (!Array.isArray(added) || !Array.isArray(marked) || !Array.isArray(removed) || !Array.isArray(relabeled)) return {error: "Неправильне значення."};
+  if (!added.length && !marked.length && !removed.length && !relabeled.length) return {error: `${field.label}: додай посилання, познач, підпиши чи прибери наявне.`};
   if (added.length > (field.max ?? 5)) return {error: `${field.label}: до ${field.max} нових за раз.`};
-  if (marked.length > markedLimit) return {error: "Неправильне значення."};
+  if (marked.length > markedLimit || removed.length > markedLimit) return {error: "Неправильне значення."};
+  // «Не працює з …»: for a link of the record, or for a new one that already does not work (it stays as history).
+  const inactiveOf = value => {
+    const since = clean(value?.since);
+    const note = clean(value?.note).replace(/\s+/g, " ");
+    if (!isValidPartialDate(since)) return {error: `${field.label}: з якого часу не працює — рік, рік-місяць або повна дата.`};
+    if (note.length > suggestionLimits.linkNote) return {error: `${field.label}: примітка — до ${suggestionLimits.linkNote} символів.`};
+    return {value: {since, ...(note ? {note} : {})}};
+  };
+  // A link's own name, to tell apart links of one platform (the developer's Discord server and profile): plain text.
+  const labelOf = value => {
+    const label = clean(value).replace(/\s+/g, " ");
+    if (label.length > linkLabelLimit || /https?:|www\.|[<>]/i.test(label)) return {error: `${field.label}: підпис — до ${linkLabelLimit} символів, без адрес.`};
+    return {value: label};
+  };
   const links = [];
   for (const item of added) {
     if (!item || typeof item !== "object") return {error: "Неправильне значення."};
@@ -208,20 +224,37 @@ function checkLinks(field, raw) {
     const issue = blockedUrlIssue(url);
     if (issue) return {error: `${field.label}: ${url || "порожня адреса"} — ${issue}`};
     if (links.some(link => link.url === url)) return {error: `${field.label}: ${url} — уже є серед нових.`};
-    links.push({url, distribution: item.distribution === true});
+    const inactive = item.inactive ? inactiveOf(item.inactive) : null;
+    if (inactive?.error) return inactive;
+    const label = labelOf(item.label);
+    if (label.error) return label;
+    links.push({url, distribution: item.distribution === true, ...(label.value ? {label: label.value} : {}), ...(inactive ? {inactive: inactive.value} : {})});
   }
+  const isId = value => typeof value === "string" && /^[A-Za-z0-9_-]{1,120}$/.test(value);
   const marks = [];
   for (const item of marked) {
-    if (!item || typeof item !== "object" || typeof item.id !== "string" || !/^[A-Za-z0-9_-]{1,120}$/.test(item.id)
-      || marks.some(mark => mark.id === item.id)) return {error: "Неправильне значення."};
+    if (!item || typeof item !== "object" || !isId(item.id) || marks.some(mark => mark.id === item.id)) return {error: "Неправильне значення."};
     if (item.inactive === null) { marks.push({id: item.id, inactive: null}); continue; }
-    const since = clean(item.inactive?.since);
-    const note = clean(item.inactive?.note).replace(/\s+/g, " ");
-    if (!isValidPartialDate(since)) return {error: `${field.label}: з якого часу не працює — рік, рік-місяць або повна дата.`};
-    if (note.length > suggestionLimits.linkNote) return {error: `${field.label}: примітка — до ${suggestionLimits.linkNote} символів.`};
-    marks.push({id: item.id, inactive: {since, ...(note ? {note} : {})}});
+    const inactive = inactiveOf(item.inactive);
+    if (inactive.error) return inactive;
+    marks.push({id: item.id, inactive: inactive.value});
   }
-  return {value: {added: links, marked: marks}};
+  // A wrong or someone else's link of the record, to remove (one that only stopped working is marked instead).
+  const gone = [];
+  for (const id of removed) {
+    if (!isId(id) || gone.includes(id) || marks.some(mark => mark.id === id)) return {error: "Неправильне значення."};
+    gone.push(id);
+  }
+  // New names of the record's links (not of one removed).
+  const names = [];
+  for (const item of relabeled) {
+    if (!item || typeof item !== "object" || !isId(item.id) || gone.includes(item.id) || names.some(entry => entry.id === item.id)) return {error: "Неправильне значення."};
+    const label = labelOf(item.label);
+    if (label.error) return label;
+    if (!label.value) return {error: `${field.label}: підпис не може бути порожнім.`};
+    names.push({id: item.id, label: label.value});
+  }
+  return {value: {added: links, marked: marks, ...(gone.length ? {removed: gone} : {}), ...(names.length ? {relabeled: names} : {})}};
 }
 
 /**
