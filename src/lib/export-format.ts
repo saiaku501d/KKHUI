@@ -52,7 +52,7 @@ export type ExportProfile = { id: ExportProfileId; label: string; description: s
 
 export const exportProfiles: ExportProfile[] = [
   { id: 'minimal', label: 'Мінімальний', skipSteam: true,
-    description: 'Назва, розробники й посилання. Решту дає сторінка Steam, тож для ігор у Steam її не повторюємо.' },
+    description: 'Назва, розробники й посилання.' },
   { id: 'raw', label: 'Сирі дані', skipSteam: false,
     description: 'Факти з джерел — крамниць і сторінок розробників — без того, що додає каталог.' },
   { id: 'catalog', label: 'Каталог', skipSteam: false,

@@ -169,11 +169,7 @@ const displayCards = catalogGames.map(game => {
     </div>
 
     <aside id="catalog-facets" class="facets" aria-label="Фільтри каталогу">
-      <div class="facets-heading">
-        <h2>Фільтри</h2><span>Кілька значень у кожній групі</span>
-        {/* The same filters and more fields: the export starts from what is chosen here. */}
-        <a id="catalog-export" class="export-link" href="/export/">Вивантажити ці ігри — експорт даних</a>
-      </div>
+      <div class="facets-heading"><h2>Фільтри</h2><span>Кілька значень у кожній групі</span></div>
       <details open>
         <summary>Жанри <span>{allGenres.length}</span></summary>
         <fieldset data-filter-group="genre">
@@ -241,6 +237,8 @@ const displayCards = catalogGames.map(game => {
           {allDevelopers.map(dev => <label class="option"><input type="checkbox" name="developer" value={dev.id}/><span>{dev.name}</span></label>)}
         </fieldset>
       </details>
+      {/* The same filters and more fields: the export starts from what is chosen here. */}
+      <a id="catalog-export" class="export-link" href="/export/">Вивантажити ці ігри — експорт даних</a>
     </aside>
   </div>
 </main>
@@ -386,7 +384,7 @@ const displayCards = catalogGames.map(game => {
   /* Фільтри лишаються на екрані під закріпленою шапкою; довгий список прокручується всередині. */
   .facets{position:sticky;top:calc(var(--header-height) + 12px);max-height:calc(100vh - var(--header-height) - 24px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;min-width:0;padding:14px;background:#1b2029;border:1px solid #303c4c;border-radius:10px}
   .facets-heading{margin-bottom:10px}.facets-heading h2{font-size:1.05rem;margin:0 0 3px}.facets-heading span{font-size:.69rem;color:#9aaac0}
-  .export-link{display:block;margin-top:8px;font-size:.76rem;color:#aec4ff}
+  .export-link{display:block;padding-top:10px;border-top:1px solid #354051;font-size:.76rem;color:#aec4ff}
   details{border-top:1px solid #354051;padding:10px 0}
   summary{cursor:pointer;display:flex;justify-content:space-between;gap:10px;font-size:.87rem;font-weight:650}
   summary span{font-weight:400;color:#9daabe}
