@@ -10,7 +10,7 @@ const escape = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&l
 
 export const GET: APIRoute = ({ site }) => {
   const pages: { path: string; lastmod?: string }[] = [
-    { path: '/' }, { path: '/games/' }, { path: '/developers/' }, { path: '/news/' }, { path: '/about/' }, { path: '/warnings/' }, { path: '/rights-holders/' }, ...systemPages.map(name => ({ path: `/${name}/` })),
+    { path: '/' }, { path: '/games/' }, { path: '/developers/' }, { path: '/news/' }, { path: '/about/' }, { path: '/warnings/' }, { path: '/rights-holders/' }, { path: '/export/' }, ...systemPages.map(name => ({ path: `/${name}/` })),
     ...(news as { slug: string; date: string; updatedAt?: string; draft?: boolean }[]).filter(item => !item.draft)
       .map(item => ({ path: `/news/${item.slug}/`, lastmod: item.updatedAt?.slice(0, 10) ?? item.date })),
     ...(games as { slug: string; updatedAt?: string; createdAt?: string }[]).map(game => ({ path: `/games/${game.slug}/`, lastmod: game.updatedAt ?? game.createdAt })),

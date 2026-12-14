@@ -1,0 +1,305 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { exportEntities } from '../lib/catalog-export';
+import { exportProfiles } from '../lib/export-format';
+import { siteName } from '../lib/site';
+
+const entities = exportEntities();
+const sectionsOf = (fields: (typeof entities)[number]['fields']) =>
+  [...new Set(fields.map(field => field.section))].map(section => ({ section, fields: fields.filter(field => field.section === section) }));
+const payload = JSON.stringify({ entities, source: siteName }).replaceAll('<', '\\u003c');
+---
+
+<BaseLayout
+  title="Експорт даних"
+  description="Вивантаження відомостей каталогу хтивих українських ігор у CSV чи JSON: ігри й розробники, профілі полів і фільтри."
+>
+  <main class="export-page" data-export>
+    <h1>Експорт даних</h1>
+
+    <section class="step">
+      <h2><span class="num">1</span>Що вивантажити</h2>
+      <div class="segmented">
+        {entities.map((entity, index) => (
+          <label><input type="radio" name="entity" value={entity.key} checked={index === 0} />{entity.label} <small>{entity.rows.length}</small></label>
+        ))}
+      </div>
+    </section>
+
+    <section class="step">
+      <h2><span class="num">2</span>Профіль</h2>
+      <div class="profiles">
+        {exportProfiles.map(profile => (
+          <button type="button" class="profile" data-profile={profile.id} aria-pressed="false">
+            <strong>{profile.label}</strong><span>{profile.description}</span>
+          </button>
+        ))}
+      </div>
+      <label class="toggle" data-steam-option>
+        <input type="checkbox" data-skip-steam />
+        Не повторювати те, що дає сторінка Steam <small>— для ігор у Steam такі поля лишаються порожніми</small>
+      </label>
+    </section>
+
+    <section class="step">
+      <h2><span class="num">3</span>Поля <small class="count" data-field-count></small></h2>
+      <p class="legend">
+        <span class="tag" data-origin="catalog">каталог</span> додає сам каталог;
+        <span class="tag" data-steam>Steam</span> є на сторінці гри в Steam. Решта — факти з джерел.
+      </p>
+      {entities.map((entity, index) => (
+        <div class="field-groups" data-fields={entity.key} hidden={index > 0}>
+          {sectionsOf(entity.fields).map(({ section, fields }) => (
+            <fieldset>
+              <legend>{section} <button type="button" class="link-button" data-section-toggle>усі / жодного</button></legend>
+              {fields.map(field => (
+                <label class="field" title={field.hint}>
+                  <input type="checkbox" value={field.id} />
+                  <span>{field.label}</span>
+                  {field.origin === 'catalog' && <span class="tag" data-origin="catalog">каталог</span>}
+                  {field.steam && <span class="tag" data-steam>Steam</span>}
+                </label>
+              ))}
+            </fieldset>
+          ))}
+        </div>
+      ))}
+    </section>
+
+    <section class="step">
+      <h2><span class="num">4</span>Фільтри <button type="button" class="link-button" data-reset-filters>скинути</button></h2>
+      <p class="legend">
+        Без позначок — усі записи. У групі — будь-яке з обраного; групи діють разом. З каталогу ігор сюди веде
+        «Вивантажити ці ігри» — з уже обраними там фільтрами.
+      </p>
+      {entities.map((entity, index) => (
+        <div class="filters" data-filters={entity.key} hidden={index > 0}>
+          <label class="date">Пошук <input type="search" data-query placeholder={entity.key === 'games' ? 'Назва, розробник, тег…' : 'Назва розробника…'} /></label>
+          {entity.filters.filter(group => group.options.length > 1).map(group => (
+            <details class="filter" open={!group.long}>
+              <summary>{group.label}</summary>
+              <div class="chips">
+                {group.options.map(option => (
+                  <label class="chip"><input type="checkbox" data-group={group.id} value={option.value} />{option.label} <small>{option.count}</small></label>
+                ))}
+              </div>
+            </details>
+          ))}
+          <label class="date">Змінено не раніше <input type="date" data-changed-since /></label>
+        </div>
+      ))}
+    </section>
+
+    <section class="step">
+      <h2><span class="num">5</span>Файл</h2>
+      <div class="format">
+        <div class="segmented">
+          <label><input type="radio" name="format" value="csv" checked />CSV <small>таблиці</small></label>
+          <label><input type="radio" name="format" value="json" />JSON <small>програми</small></label>
+        </div>
+        <div class="segmented" data-headers>
+          <label><input type="radio" name="headers" value="labels" checked />Заголовки — назви</label>
+          <label><input type="radio" name="headers" value="keys" />Заголовки — ключі</label>
+        </div>
+      </div>
+      <p class="summary" data-summary aria-live="polite"></p>
+      <button type="button" class="download" data-download>Завантажити</button>
+      <details class="preview">
+        <summary>Попередній перегляд — перші 5 записів</summary>
+        <div class="table-wrap"><table data-preview></table></div>
+      </details>
+    </section>
+  </main>
+  <script is:inline type="application/json" id="export-data" set:html={payload} />
+</BaseLayout>
+
+<script>
+  import { cellText, exportProfiles, filterRows, profileFields, rowCells, toCsv, toJson } from '../lib/export-format';
+  import type { ExportEntity, ExportProfileId } from '../lib/export-format';
+
+  const data = JSON.parse(document.getElementById('export-data')!.textContent!) as { entities: ExportEntity[]; source: string };
+  const page = document.querySelector<HTMLElement>('[data-export]')!;
+  const all = <T extends Element>(selector: string, root: ParentNode = page) => [...root.querySelectorAll<T>(selector)];
+  const skipSteam = page.querySelector<HTMLInputElement>('[data-skip-steam]')!;
+  const summary = page.querySelector<HTMLElement>('[data-summary]')!;
+  const preview = page.querySelector<HTMLTableElement>('[data-preview]')!;
+
+  const entityKey = () => page.querySelector<HTMLInputElement>('input[name="entity"]:checked')!.value;
+  const entity = () => data.entities.find(item => item.key === entityKey())!;
+  const fieldBoxes = () => all<HTMLInputElement>(`[data-fields="${entityKey()}"] .field input`);
+  const filterBoxes = () => all<HTMLInputElement>(`[data-filters="${entityKey()}"] [data-group]`);
+  const changedSince = () => page.querySelector<HTMLInputElement>(`[data-filters="${entityKey()}"] [data-changed-since]`)!;
+  const query = () => page.querySelector<HTMLInputElement>(`[data-filters="${entityKey()}"] [data-query]`)!;
+  const choice = (name: string) => page.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)!.value;
+
+  function selection() {
+    const current = entity();
+    const picked = new Set(fieldBoxes().filter(box => box.checked).map(box => box.value));
+    const fields = current.fields.filter(field => picked.has(field.id));
+    const groups: Record<string, string[]> = {};
+    for (const box of filterBoxes()) if (box.checked) (groups[box.dataset.group!] ??= []).push(box.value);
+    const rows = filterRows(current.rows, { groups, changedSince: changedSince().value || undefined, query: query().value });
+    return { current, fields, rows, options: { fields, skipSteam: current.key === 'games' && skipSteam.checked, origin: location.origin } };
+  }
+
+  function applyProfile(id: ExportProfileId) {
+    const profile = exportProfiles.find(item => item.id === id)!;
+    const picked = new Set(profileFields(id, entity().fields));
+    for (const box of fieldBoxes()) box.checked = picked.has(box.value);
+    skipSteam.checked = profile.skipSteam;
+    update();
+  }
+
+  const plural = (count: number, forms: [string, string, string]) => {
+    const tens = count % 100, units = count % 10;
+    return forms[tens >= 11 && tens <= 14 ? 2 : units === 1 ? 0 : units >= 2 && units <= 4 ? 1 : 2];
+  };
+
+  function update() {
+    const { current, fields, rows, options } = selection();
+    const isGames = current.key === 'games';
+    for (const key of ['fields', 'filters']) for (const block of all<HTMLElement>(`[data-${key}]`)) block.hidden = block.dataset[key] !== current.key;
+    page.querySelector<HTMLElement>('[data-steam-option]')!.hidden = !isGames;
+    page.querySelector<HTMLElement>('[data-headers]')!.hidden = choice('format') !== 'csv';
+    page.querySelector<HTMLElement>('[data-field-count]')!.textContent = `${fields.length} з ${current.fields.length}`;
+    // The profile button is pressed while the fields and the Steam option are exactly what it sets.
+    const picked = fields.map(field => field.id).join();
+    for (const button of all<HTMLButtonElement>('[data-profile]')) {
+      const id = button.dataset.profile as ExportProfileId;
+      const profile = exportProfiles.find(item => item.id === id)!;
+      const same = profileFields(id, current.fields).join() === picked && (!isGames || profile.skipSteam === skipSteam.checked);
+      button.setAttribute('aria-pressed', String(same));
+    }
+    const nouns: [string, string, string] = isGames ? ['гра', 'гри', 'ігор'] : ['розробник', 'розробники', 'розробників'];
+    summary.textContent = fields.length
+      ? `${rows.length} ${plural(rows.length, nouns)} з ${current.rows.length} · ${fields.length} ${plural(fields.length, ['поле', 'поля', 'полів'])}`
+      : 'Обери хоча б одне поле.';
+    page.querySelector<HTMLButtonElement>('[data-download]')!.disabled = !fields.length || !rows.length;
+
+    preview.replaceChildren();
+    if (!fields.length) return;
+    const head = preview.createTHead().insertRow();
+    for (const field of fields) head.appendChild(Object.assign(document.createElement('th'), { textContent: field.label }));
+    const body = preview.createTBody();
+    for (const row of rows.slice(0, 5)) {
+      const tr = body.insertRow();
+      for (const value of rowCells(row, options)) {
+        const text = cellText(value);
+        tr.insertCell().textContent = text.length > 140 ? `${text.slice(0, 140)}…` : text;
+      }
+    }
+  }
+
+  function download() {
+    const { current, rows, options } = selection();
+    const date = new Date().toISOString().slice(0, 10);
+    const csv = choice('format') === 'csv';
+    const text = csv
+      ? toCsv(rows, options, choice('headers') as 'labels' | 'keys')
+      : toJson(rows, options, { source: data.source, entity: current.key, exportedAt: new Date().toISOString() });
+    const url = URL.createObjectURL(new Blob([text], { type: csv ? 'text/csv;charset=utf-8' : 'application/json' }));
+    const link = Object.assign(document.createElement('a'), { href: url, download: `khtyva-ihroteka-${current.key}-${date}.${csv ? 'csv' : 'json'}` });
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  page.addEventListener('input', event => {
+    if ((event.target as HTMLElement).matches('[data-query]')) update();
+  });
+  page.addEventListener('change', event => {
+    const target = event.target as HTMLInputElement;
+    if (target.name === 'entity') {
+      // A new kind of record starts from the profile that was pressed, or from «Сирі дані».
+      const pressed = page.querySelector<HTMLElement>('[data-profile][aria-pressed="true"]')?.dataset.profile as ExportProfileId | undefined;
+      applyProfile(pressed ?? 'raw');
+      return;
+    }
+    update();
+  });
+  page.addEventListener('click', event => {
+    const target = (event.target as HTMLElement).closest<HTMLElement>('[data-profile], [data-section-toggle], [data-reset-filters], [data-download]');
+    if (!target) return;
+    if (target.dataset.profile) applyProfile(target.dataset.profile as ExportProfileId);
+    else if (target.hasAttribute('data-section-toggle')) {
+      const boxes = all<HTMLInputElement>('input', target.closest('fieldset')!);
+      const on = !boxes.every(box => box.checked);
+      for (const box of boxes) box.checked = on;
+      update();
+    } else if (target.hasAttribute('data-reset-filters')) {
+      for (const box of filterBoxes()) box.checked = false;
+      changedSince().value = '';
+      query().value = '';
+      update();
+    } else download();
+  });
+  // The catalog's «Вивантажити ці ігри» opens the export with its filters and search (the same parameter names).
+  function readUrl() {
+    const params = new URLSearchParams(location.search);
+    const entityParam = params.get('entity');
+    const radio = page.querySelector<HTMLInputElement>(`input[name="entity"][value="${CSS.escape(entityParam ?? '')}"]`);
+    if (radio) radio.checked = true;
+    for (const box of filterBoxes()) {
+      box.checked = params.getAll(box.dataset.group!).includes(box.value);
+      if (box.checked) box.closest('details')!.open = true;
+    }
+    query().value = params.get('q') ?? '';
+  }
+  readUrl();
+  applyProfile('raw');
+</script>
+
+<style>
+  .export-page{width:min(100% - 32px, 980px);margin:36px auto 60px}
+  h1{margin:0 0 18px;line-height:1.2}
+  .step{margin:0 0 14px;padding:16px 18px;border:1px solid #2c3444;border-radius:12px;background:#151a23}
+  h2{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:1.08rem}
+  h2 small{font-weight:500;color:#93a2b8;font-size:.8rem}
+  .num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#2b3a5c;color:#cfdcff;font-size:.78rem}
+  .legend{margin:0 0 12px;font-size:.84rem;color:#aab5c7}
+  .link-button{border:0;background:none;padding:0;color:#aec4ff;font:inherit;font-size:.78rem;font-weight:500;cursor:pointer;text-decoration:underline}
+  .segmented{display:inline-flex;flex-wrap:wrap;gap:6px}
+  .segmented label,.chip,.field{cursor:pointer}
+  .segmented label{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid #303948;border-radius:9px;background:#1b212c;font-weight:600}
+  .segmented label:has(input:checked){border-color:#6f86d6;background:#222c42}
+  .segmented small,.chip small{color:#93a2b8;font-weight:500}
+  .profiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+  .profile{display:flex;flex-direction:column;gap:4px;text-align:left;padding:10px 12px;border:1px solid #303948;border-radius:10px;background:#1b212c;color:#c4ccda;font:inherit;font-size:.8rem;line-height:1.45;cursor:pointer}
+  .profile strong{color:#eef2fa;font-size:.92rem}
+  .profile[aria-pressed='true']{border-color:#6f86d6;background:#222c42}
+  .profile:hover{border-color:#4a6aa8}
+  .toggle{display:flex;align-items:baseline;gap:8px;font-size:.88rem}
+  .toggle small{color:#93a2b8}
+  .field-groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+  fieldset{margin:0;padding:10px 12px 12px;border:1px solid #2c3444;border-radius:10px;background:#181d27;display:grid;gap:5px;align-content:start}
+  legend{padding:0 6px;font-weight:700;font-size:.88rem;color:#e5ebf7}
+  .field{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:.86rem;color:#d4dbe8}
+  .tag{display:inline-block;padding:0 6px;border-radius:5px;font-size:.68rem;font-weight:700;line-height:1.6}
+  .tag[data-origin='catalog']{background:#2b3a5c;color:#cfdcff}
+  .tag[data-steam]{background:#1f3242;color:#c7d5e0}
+  .filters{display:grid;gap:8px}
+  .filter{border:1px solid #2c3444;border-radius:10px;background:#181d27;padding:8px 12px}
+  .filter summary{cursor:pointer;font-weight:600;font-size:.88rem}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border:1px solid #303948;border-radius:999px;font-size:.82rem}
+  .chip:has(input:checked){border-color:#6f86d6;background:#222c42}
+  .chip input{margin:0}
+  .date{display:flex;align-items:center;gap:8px;font-size:.88rem;color:#c4ccda}
+  .date input{background:#10141b;color:#e5ebf7;border:1px solid #303948;border-radius:7px;padding:4px 8px}
+  .format{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+  .summary{margin:4px 0 10px;font-weight:600;color:#e5ebf7}
+  .download{padding:9px 18px;border:0;border-radius:9px;background:#5268b8;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+  .download:hover{background:#6278c8}
+  .download:disabled{background:#343d4d;color:#98a3b5;cursor:not-allowed}
+  .preview{margin-top:14px}
+  .preview summary{cursor:pointer;font-size:.86rem;color:#aec4ff}
+  .table-wrap{overflow:auto;max-height:340px;margin-top:8px;border:1px solid #2c3444;border-radius:8px}
+  table{border-collapse:collapse;font-size:.76rem;min-width:100%}
+  /* The preview's cells are made by the script: scoped styles do not reach them. */
+  table :global(th),table :global(td){padding:5px 8px;border-bottom:1px solid #262d3a;text-align:left;vertical-align:top;white-space:nowrap;max-width:320px;overflow:hidden;text-overflow:ellipsis}
+  table :global(th){position:sticky;top:0;background:#1d2330;color:#cfd8e6}
+  [hidden]{display:none !important}
+  @media (max-width:760px){ .profiles{grid-template-columns:1fr 1fr} }
+  @media (max-width:460px){ .profiles{grid-template-columns:1fr} }
+</style>
