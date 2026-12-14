@@ -169,7 +169,8 @@ test('«Долучитися»: кнопки дій над списками; с�
   assert.match(hub, /subject\.append\(item\.kind === 'game' \? `Нова гра · /);
   const page = file('src/pages/suggest-game.astro');
   assert.match(page, /Підтвердження, що розробник з України/);
-  assert.match(page, /POHRAI\/NE HRAI: Steam Developers Tracker/);
+  // The extension's name and address live in one place, shared with «Про каталог».
+  assert.match(page, /<a href=\{developerTracker\.url\}[^>]*>\{developerTracker\.name\}<\/a>/);
   assert.match(page, /<a href="\/data-sources\/">що саме<\/a>/);
   assert.match(page, /kind: 'game', url: data\.get\('url'\), proof: data\.get\('proof'\)/);
   assert.match(page, /noindex>/);

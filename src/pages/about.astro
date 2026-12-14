@@ -4,6 +4,7 @@ import PlatformLabel from '../components/PlatformLabel.astro';
 import { adultContentDescriptions, adultContentLabels, adultUnconfirmedDescription, adultUnconfirmedLabel } from '../lib/labels';
 import { projectContact } from '../lib/project-contact';
 import { criticalPoints, severityLabels } from '../lib/warning-scores';
+import { developerTracker } from '../lib/developer-tracker';
 
 // Line icons (24×24, drawn with the text colour) for the privacy tiles.
 const icons = {
@@ -34,7 +35,9 @@ const assessments = [
 ];
 
 // Projects whose open data the catalog uses. One-sided: there is no agreement with them.
-const thanks = [
+const thanks: { name: string; url: string; platform?: string; kind: string; use: string; more?: { url: string; label: string } }[] = [
+  { name: 'ПОГРАЙ/НЕ ГРАЙ', url: developerTracker.url, kind: 'Розширення для браузера: розробники Steam з України',
+    use: 'Частину ігор каталогу додано на основі його бази даних.', more: { url: developerTracker.postUrl, label: 'Допис про це' } },
   { name: 'Кривавий GameDev', url: 'https://store.steampowered.com/curator/45100494/', platform: 'steam', kind: 'Куратор Steam',
     use: 'Його відгуки стають автоматичними твердженнями на сторінках ігор.' },
   { name: 'КУЛІ', url: 'https://kuli.com.ua/', kind: 'Каталог української локалізації ігор',
@@ -54,6 +57,20 @@ const thanks = [
       Незалежний довідник українських ігор для дорослих (18+) та їхніх розробників: що це за ігри, хто їх робить, чи є
       українська локалізація, де їх шукати й що про них пишуть.
     </p>
+
+    <h2>Зв'язок</h2>
+    <div class="contacts">
+      {projectContact && (
+        <a class="contact" href={projectContact.url} target="_blank" rel="noopener noreferrer">
+          <PlatformLabel platform="telegram" label={projectContact.label} />
+          <span>Помилки, доповнення й пропозиції; проєктам із «Подяк» нижче — щоб щось змінити</span>
+        </a>
+      )}
+      <a class="contact" href="/rights-holders/">
+        <strong>«Правовласникам»</strong>
+        <span>Розробникам і правовласникам</span>
+      </a>
+    </div>
 
     <h2>Звідки відомості</h2>
     <ol class="flow">
@@ -77,6 +94,24 @@ const thanks = [
       </li>
     </ol>
     <p class="note">Відомості можуть бути неповними. Кожна зміна видна в історії змін на сторінці гри чи розробника.</p>
+
+    <h2>Подяки</h2>
+    <p>
+      Каталог спирається на роботу українських спільнот і користується їхніми відкритими даними. Домовленостей з ними
+      немає, і вони не відповідають за те, що пише каталог.
+    </p>
+    <ul class="thanks">
+      {thanks.map(item => (
+        <li>
+          <a class="thanks-name" href={item.url} target="_blank" rel="noopener noreferrer">
+            {item.platform ? <PlatformLabel platform={item.platform} label={item.name} /> : item.name}
+          </a>
+          <span class="thanks-kind">{item.kind}</span>
+          <span>{item.use}</span>
+          {item.more && <a class="thanks-more" href={item.more.url} target="_blank" rel="noopener noreferrer">{item.more.label}</a>}
+        </li>
+      ))}
+    </ul>
 
     <h2>Посилання</h2>
     <div class="link-rules">
@@ -126,36 +161,6 @@ const thanks = [
       ))}
     </ul>
 
-    <h2>Подяки</h2>
-    <p>
-      Каталог спирається на роботу українських спільнот і користується їхніми відкритими даними. Домовленостей з ними
-      немає, і вони не відповідають за те, що пише каталог.
-    </p>
-    <ul class="thanks">
-      {thanks.map(item => (
-        <li>
-          <a class="thanks-name" href={item.url} target="_blank" rel="noopener noreferrer">
-            {item.platform ? <PlatformLabel platform={item.platform} label={item.name} /> : item.name}
-          </a>
-          <span class="thanks-kind">{item.kind}</span>
-          <span>{item.use}</span>
-        </li>
-      ))}
-    </ul>
-
-    <h2>Зв'язок</h2>
-    <div class="contacts">
-      {projectContact && (
-        <a class="contact" href={projectContact.url} target="_blank" rel="noopener noreferrer">
-          <PlatformLabel platform="telegram" label={projectContact.label} />
-          <span>Помилки, доповнення й пропозиції; проєктам із «Подяк» — щоб щось змінити</span>
-        </a>
-      )}
-      <a class="contact" href="/rights-holders/">
-        <strong>«Правовласникам»</strong>
-        <span>Розробникам і правовласникам</span>
-      </a>
-    </div>
   </main>
 </BaseLayout>
 
@@ -228,12 +233,13 @@ const thanks = [
   @media (max-width:460px){ .tiles{grid-template-columns:1fr} }
 
   /* Thanks. */
-  .thanks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .thanks{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
   .thanks li{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid #303948;border-radius:10px;background:#181c25;
     font-size:.84rem;color:#c4ccda;line-height:1.5}
   .thanks-name{font-weight:700;font-size:.95rem;text-decoration:none}
   .thanks-name:hover,.thanks-name:focus-visible{text-decoration:underline}
   .thanks-kind{font-size:.76rem;color:#93a2b8}
+  .thanks-more{margin-top:auto;padding-top:2px;font-size:.8rem}
   @media (max-width:720px){ .thanks{grid-template-columns:1fr} }
 
   /* Contact. */

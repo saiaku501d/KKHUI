@@ -1,4 +1,5 @@
 ---
+import { developerTracker } from '../lib/developer-tracker';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ShortSuggestForm from '../components/ShortSuggestForm.astro';
 import developers from '../data/developers.json';
@@ -15,7 +16,6 @@ const known = developers.map(developer => ({
   names: [developer.name, ...developer.aliases.map(alias => alias.name)].map(name => name.toLocaleLowerCase('uk')),
   keys: developer.links.map(link => addressKey(link.url)),
 }));
-const tracker = 'https://chromewebstore.google.com/detail/pohraine-hrai-steam-devel/mcmmldkegalnagpcokhkppcpjecfcfje';
 ---
 <BaseLayout title="Запропонувати розробника" description="Запропонувати українського розробника для каталогу." noindex>
   <ShortSuggestForm title="Запропонувати розробника" hook="data-developer-form">
@@ -34,7 +34,7 @@ const tracker = 'https://chromewebstore.google.com/detail/pohraine-hrai-steam-de
     <label for="proof">Підтвердження, що розробник з України</label>
     <textarea id="proof" name="proof" rows="3" maxlength={proofLimits.max} required></textarea>
     <small class="hint">Хоча б одне: країна в профілі, допис розробника чи запис в іншій базі — наприклад, у розширенні{' '}
-      <a href={tracker} target="_blank" rel="noopener noreferrer">POHRAI/NE HRAI: Steam Developers Tracker</a>.</small>
+      <a href={developerTracker.url} target="_blank" rel="noopener noreferrer">{developerTracker.name}</a>.</small>
     <script is:inline type="application/json" data-known-developers set:html={JSON.stringify(known).replaceAll('<', '\\u003c')} />
 
     <section class="next" slot="after" aria-labelledby="next-title">

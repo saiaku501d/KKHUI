@@ -96,6 +96,11 @@ test('«Про каталог»: окрема сторінка з посилан
   for (const url of ['https://store.steampowered.com/curator/45100494/', 'https://kuli.com.ua/', 'https://prystanok.com.ua/'])
     assert.ok(about.includes(`url: '${url}'`), url);
   assert.match(about, /Домовленостей з ними\s+немає/);
+  assert.match(about, /url: developerTracker\.url/);
+  assert.match(about, /developerTracker\.postUrl/);
+  // Contact comes first; thanks right before the link rules.
+  const order = ["Зв'язок", 'Звідки відомості', 'Подяки', 'Посилання'].map(heading => about.indexOf(`<h2>${heading}</h2>`));
+  assert.deepEqual([...order].sort((a, b) => a - b), order);
   assert.match(about, /href=\{projectContact\.url\}/);
 });
 test('сторінка 404 у стилі сайту, з пошуком гри; без тестових адрес ігор', () => {

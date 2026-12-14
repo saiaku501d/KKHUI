@@ -1,4 +1,5 @@
 ---
+import { developerTracker } from '../lib/developer-tracker';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import games from '../data/games.json';
 import { turnstileSiteKey } from '../lib/turnstile';
@@ -18,7 +19,6 @@ const known = games.flatMap(game => {
     ...game.links.map(link => ({ ...target, key: addressKey(link.url), appId: steamAppOfUrl(link.url) })),
   ];
 });
-const tracker = 'https://chromewebstore.google.com/detail/pohraine-hrai-steam-devel/mcmmldkegalnagpcokhkppcpjecfcfje';
 ---
 <BaseLayout title="Запропонувати гру" description="Запропонувати українську гру для каталогу." noindex>
   <main class="suggest-game">
@@ -34,7 +34,7 @@ const tracker = 'https://chromewebstore.google.com/detail/pohraine-hrai-steam-de
       <label for="proof">Підтвердження, що розробник з України</label>
       <textarea id="proof" name="proof" rows="3" maxlength={proofLimits.max} required></textarea>
       <small class="hint">Хоча б одне: країна в профілі, допис розробника чи запис в іншій базі — наприклад, у розширенні{' '}
-        <a href={tracker} target="_blank" rel="noopener noreferrer">POHRAI/NE HRAI: Steam Developers Tracker</a>.</small>
+        <a href={developerTracker.url} target="_blank" rel="noopener noreferrer">{developerTracker.name}</a>.</small>
 
       <label for="comment">Коментар <span>(необов'язково)</span></label>
       <textarea id="comment" name="comment" rows="2" maxlength={suggestionLimits.comment}></textarea>
