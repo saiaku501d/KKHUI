@@ -12,6 +12,7 @@ import { getUkrainianLocalization, severityLabels } from './warning-scores';
 import type { WarningRating } from './warning-scores';
 import { ratingGroupOf, ratingGroups, ratingMinimum, ratingOfGame } from './game-ratings';
 import { kuliPageOf } from './kuli';
+import { curatorName, curatorRatingLabels, curatorReviewOf } from './steam-curator';
 import { materialsOf, resourcesOf } from './game-materials';
 import { participation, rolesText } from './participation';
 import { siteAvatarUrl, siteCoverCandidates } from './covers';
@@ -118,6 +119,7 @@ export const gameFields: ExportField[] = [
   { id: 'ratingPercent', label: 'Оцінка, %', section: S.ratings, origin: 'catalog', hint: 'Середнє всіх джерел за кількістю оцінок.' },
   { id: 'ratingCount', label: 'Кількість оцінок', section: S.ratings, origin: 'catalog' },
   { id: 'ratingSources', label: 'Оцінки за джерелами', section: S.ratings, origin: 'raw' },
+  { id: 'curatorReview', label: 'Відгук «Кривавого GameDev»', section: S.ratings, origin: 'raw', hint: 'Вид відгуку куратора Steam, його текст і посилання.' },
   { id: 'severity', label: 'Позначка застереження', section: S.statements, origin: 'catalog' },
   { id: 'balance', label: 'Баланс балів', section: S.statements, origin: 'catalog' },
   { id: 'positivePoints', label: 'Позитивні бали', section: S.statements, origin: 'catalog' },
@@ -151,6 +153,7 @@ function gameRow(game: Game): ExportRow {
     return [{ text: `${link.label || platformName(link.platform)}: ${regionalStatusLabels[status] ?? status}`, ...(isSteam(link) ? { steam: true as const } : {}) }];
   }));
   const milestone = game.dates?.releaseMilestone;
+  const review = curatorReviewOf(game);
   const cover = siteCoverCandidates(game.covers)[0];
   const tags = getGameDisplayTags(game.id);
   const own = game.developerIds.map(id => developerById.get(id)).filter((item): item is Developer => Boolean(item));
@@ -193,6 +196,10 @@ function gameRow(game: Game): ExportRow {
       text: `${item.label ?? platformName(item.source)}: ${item.text}`, ...(item.url ? { url: item.url } : {}),
       ...(item.source === 'steam' && !item.label ? { steam: true as const } : {}),
     }))),
+    curatorReview: review ? [{
+      text: `${curatorRatingLabels[review.rating]}${review.text ? `: ${review.text.replace(/\s+/g, ' ').trim()}` : ''}`,
+      url: review.reviewUrl ?? review.sourceUrl,
+    }] : null,
     ...statementFields(warnings),
     catalogDescription: Object.hasOwn(descriptions, game.id) ? descriptions[game.id] : null,
     sourceDescriptions: list((game.sourceDescriptions ?? []).flatMap(entry => {
@@ -208,18 +215,22 @@ function gameRow(game: Game): ExportRow {
   const ratingGroup = ratingGroupOf(rating);
   return {
     values,
+    // What the catalog's search looks in, so that its «q» finds the same games here.
+    search: [game.title, game.originalTitle, game.titleTranslation ?? '', ...own.map(item => item.name), ...tags.map(tag => tag.label), game.engine ?? '']
+      .join(' ').toLocaleLowerCase('uk-UA'),
     hasSteam: Boolean(appId),
     changed: changedOf(game),
     facets: {
       status: [game.releaseStatus],
-      content: game.adultContent ? [game.adultContent.level] : [],
-      contentCheck: [game.adultContent?.unconfirmed ? 'unconfirmed' : 'confirmed'],
+      adult: game.adultContent ? [game.adultContent.level] : [],
+      adultCheck: [game.adultContent?.unconfirmed ? 'unconfirmed' : 'confirmed'],
       uk: [uk === 'available' || uk === 'unavailable' ? uk : 'not_collected'],
       engine: game.engine?.trim() ? [game.engine.trim()] : [],
-      stores: [...new Set(working.filter(link => has(link, 'distribution')).map(link => platformKey(link.platform)))],
-      tags: tags.map(tag => tag.id),
-      developers: game.developerIds,
+      store: [...new Set(working.filter(link => has(link, 'distribution')).map(link => platformKey(link.platform)))],
+      tag: tags.map(tag => tag.id),
+      developer: game.developerIds,
       rating: [ratingGroup],
+      curator: [review?.rating ?? 'none'],
       steam: [appId ? 'yes' : 'no'],
       warnings: [warnings?.severity ?? 'none'],
     },
@@ -302,6 +313,7 @@ function developerRow(developer: Developer): ExportRow {
   };
   return {
     values,
+    search: [developer.name, ...developer.aliases.map(alias => alias.name)].join(' ').toLocaleLowerCase('uk-UA'),
     hasSteam: false,
     changed: changedOf(developer),
     facets: {
@@ -328,22 +340,23 @@ const yesNo = (yes: string, no: string) => ({ yes, no });
 export function exportEntities(): ExportEntity[] {
   const gameRows = allGames.map(gameRow);
   const engines = Object.fromEntries(gameRows.flatMap(row => row.facets.engine).map(value => [value, value]));
-  const stores = Object.fromEntries(gameRows.flatMap(row => row.facets.stores).map(value => [value, platformName(value)]));
+  const stores = Object.fromEntries(gameRows.flatMap(row => row.facets.store).map(value => [value, platformName(value)]));
   const tagLabels = Object.fromEntries(getAvailableTagDefinitions(allGames.map(game => game.id)).map(tag => [tag.id, tag.label]));
   const developerLabels = Object.fromEntries(allDevelopers.map(item => [item.id, item.name]));
   const ratingLabels = Object.fromEntries(Object.entries(ratingGroups).map(([key, label]) => [key, label]));
   const gameFilters: FilterGroup[] = [
     { id: 'status', label: 'Статус', options: options(gameRows, 'status', releaseLabels) },
-    { id: 'content', label: 'Вміст', options: options(gameRows, 'content', adultContentLabels) },
-    { id: 'contentCheck', label: 'Підтвердження вмісту', options: options(gameRows, 'contentCheck', { confirmed: 'Підтверджено', unconfirmed: adultUnconfirmedLabel }) },
+    { id: 'adult', label: 'Вміст', options: options(gameRows, 'adult', adultContentLabels) },
+    { id: 'adultCheck', label: 'Підтвердження вмісту', options: options(gameRows, 'adultCheck', { confirmed: 'Підтверджено', unconfirmed: adultUnconfirmedLabel }) },
     { id: 'uk', label: 'Українська локалізація', options: options(gameRows, 'uk', { available: 'Є', unavailable: 'Немає', not_collected: 'Не перевірено' }) },
     { id: 'steam', label: 'Сторінка в Steam', options: options(gameRows, 'steam', yesNo('Є', 'Немає')) },
-    { id: 'stores', label: 'Майданчики', options: options(gameRows, 'stores', stores, false) },
+    { id: 'store', label: 'Майданчики', options: options(gameRows, 'store', stores, false) },
     { id: 'engine', label: 'Рушій', options: options(gameRows, 'engine', engines, false) },
     { id: 'rating', label: 'Оцінки', options: options(gameRows, 'rating', ratingLabels) },
+    { id: 'curator', label: curatorName, options: options(gameRows, 'curator', curatorRatingLabels) },
     { id: 'warnings', label: 'Застереження', options: options(gameRows, 'warnings', warningLabels) },
-    { id: 'tags', label: 'Теги', options: options(gameRows, 'tags', tagLabels, false), long: true },
-    { id: 'developers', label: 'Розробники', options: options(gameRows, 'developers', developerLabels, false), long: true },
+    { id: 'tag', label: 'Теги', options: options(gameRows, 'tag', tagLabels, false), long: true },
+    { id: 'developer', label: 'Розробники', options: options(gameRows, 'developer', developerLabels, false), long: true },
   ];
   const developerRows = allDevelopers.map(developerRow);
   const countries = Object.fromEntries(developerRows.flatMap(row => row.facets.country).map(value => [value, value]));

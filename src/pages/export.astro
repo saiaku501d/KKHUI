@@ -72,9 +72,13 @@ const payload = JSON.stringify({ entities, source: siteName }).replaceAll('<', '
 
     <section class="step">
       <h2><span class="num">4</span>Фільтри <button type="button" class="link-button" data-reset-filters>скинути</button></h2>
-      <p class="legend">Без позначок — усі записи. У групі — будь-яке з обраного; групи діють разом.</p>
+      <p class="legend">
+        Без позначок — усі записи. У групі — будь-яке з обраного; групи діють разом. З каталогу ігор сюди веде
+        «Вивантажити ці ігри» — з уже обраними там фільтрами.
+      </p>
       {entities.map((entity, index) => (
         <div class="filters" data-filters={entity.key} hidden={index > 0}>
+          <label class="date">Пошук <input type="search" data-query placeholder={entity.key === 'games' ? 'Назва, розробник, тег…' : 'Назва розробника…'} /></label>
           {entity.filters.filter(group => group.options.length > 1).map(group => (
             <details class="filter" open={!group.long}>
               <summary>{group.label}</summary>
@@ -129,6 +133,7 @@ const payload = JSON.stringify({ entities, source: siteName }).replaceAll('<', '
   const fieldBoxes = () => all<HTMLInputElement>(`[data-fields="${entityKey()}"] .field input`);
   const filterBoxes = () => all<HTMLInputElement>(`[data-filters="${entityKey()}"] [data-group]`);
   const changedSince = () => page.querySelector<HTMLInputElement>(`[data-filters="${entityKey()}"] [data-changed-since]`)!;
+  const query = () => page.querySelector<HTMLInputElement>(`[data-filters="${entityKey()}"] [data-query]`)!;
   const choice = (name: string) => page.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)!.value;
 
   function selection() {
@@ -137,7 +142,7 @@ const payload = JSON.stringify({ entities, source: siteName }).replaceAll('<', '
     const fields = current.fields.filter(field => picked.has(field.id));
     const groups: Record<string, string[]> = {};
     for (const box of filterBoxes()) if (box.checked) (groups[box.dataset.group!] ??= []).push(box.value);
-    const rows = filterRows(current.rows, { groups, changedSince: changedSince().value || undefined });
+    const rows = filterRows(current.rows, { groups, changedSince: changedSince().value || undefined, query: query().value });
     return { current, fields, rows, options: { fields, skipSteam: current.key === 'games' && skipSteam.checked, origin: location.origin } };
   }
 
@@ -204,6 +209,9 @@ const payload = JSON.stringify({ entities, source: siteName }).replaceAll('<', '
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
+  page.addEventListener('input', event => {
+    if ((event.target as HTMLElement).matches('[data-query]')) update();
+  });
   page.addEventListener('change', event => {
     const target = event.target as HTMLInputElement;
     if (target.name === 'entity') {
@@ -226,9 +234,23 @@ const payload = JSON.stringify({ entities, source: siteName }).replaceAll('<', '
     } else if (target.hasAttribute('data-reset-filters')) {
       for (const box of filterBoxes()) box.checked = false;
       changedSince().value = '';
+      query().value = '';
       update();
     } else download();
   });
+  // The catalog's «Вивантажити ці ігри» opens the export with its filters and search (the same parameter names).
+  function readUrl() {
+    const params = new URLSearchParams(location.search);
+    const entityParam = params.get('entity');
+    const radio = page.querySelector<HTMLInputElement>(`input[name="entity"][value="${CSS.escape(entityParam ?? '')}"]`);
+    if (radio) radio.checked = true;
+    for (const box of filterBoxes()) {
+      box.checked = params.getAll(box.dataset.group!).includes(box.value);
+      if (box.checked) box.closest('details')!.open = true;
+    }
+    query().value = params.get('q') ?? '';
+  }
+  readUrl();
   applyProfile('raw');
 </script>
 

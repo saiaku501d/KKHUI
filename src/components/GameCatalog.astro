@@ -10,6 +10,7 @@ import { compareCatalogCards, defaultCatalogSort, ratingRank, showBalancePoints 
 import { ratingGroupOf, ratingGroups, ratingOfGame } from '../lib/game-ratings';
 import type { RatingGroup } from '../lib/game-ratings';
 import { platformKey, platformName, sortLinks } from '../lib/platforms';
+import { curatorFilterValue, curatorName, curatorRatingLabels } from '../lib/steam-curator';
 
 type CatalogGame = {
   id: string; slug: string; title: string; originalTitle: string;
@@ -20,6 +21,7 @@ type CatalogGame = {
   dates?: {releaseMilestone?: {date:string;kind:string}|null}|null;
   updatedAt?: string; createdAt?: string;
   adultContent?: { level: string; unconfirmed?: true };
+  steam?: { appId?: string | number | null } | null;
 };
 // JSON-імпорт TS іноді визначає порожні масиви як never[].
 // Структуру JSON окремо перевіряє npm run validate:data.
@@ -63,6 +65,8 @@ const allAdultChecks = (Object.keys(adultChecks) as (keyof typeof adultChecks)[]
 const ratingByGame = new Map(catalogGames.map(game => [game.id, ratingOfGame(game)]));
 const ratingGroupByGame = new Map(catalogGames.map(game => [game.id, ratingGroupOf(ratingByGame.get(game.id) ?? null)]));
 const allRatingGroups = (Object.keys(ratingGroups) as RatingGroup[]).filter(group => [...ratingGroupByGame.values()].includes(group));
+// The curator «Кривавий GameDev»: the kind of its review of the game, or none.
+const allCuratorValues = Object.keys(curatorRatingLabels).filter(value => catalogGames.some(game => curatorFilterValue(game) === value));
 const allGenres = [...new Set(catalogGames.flatMap(g => g.genres))].sort((a,b) => a.localeCompare(b,'uk'));
 const allStatuses = [...new Set(catalogGames.map(g => g.releaseStatus))]
   .sort((a,b) => (releaseLabels[a] ?? a).localeCompare(releaseLabels[b] ?? b, 'uk'));
@@ -97,6 +101,7 @@ const displayCards = catalogGames.map(game => {
     adult: JSON.stringify(game.adultContent ? [game.adultContent.level] : []),
     adultCheck: JSON.stringify([adultCheckOf(game)]),
     rating: JSON.stringify([ratingGroupByGame.get(game.id) ?? 'none']),
+    curator: JSON.stringify([curatorFilterValue(game)]),
     ratingRank: ['good', 'mixed', 'poor'].includes(ratingGroupByGame.get(game.id) ?? 'none')
       ? ratingRank(ratingByGame.get(game.id)!.overall!.percent, ratingByGame.get(game.id)!.overall!.count) : -1,
     ratingCount: ratingByGame.get(game.id)?.overall?.count ?? 0,
@@ -152,6 +157,7 @@ const displayCards = catalogGames.map(game => {
             data-adult={card.adult}
             data-adult-check={card.adultCheck}
             data-rating={card.rating}
+            data-curator={card.curator}
             data-rating-rank={card.ratingRank}
             data-rating-count={card.ratingCount}
           >
@@ -163,7 +169,11 @@ const displayCards = catalogGames.map(game => {
     </div>
 
     <aside id="catalog-facets" class="facets" aria-label="Фільтри каталогу">
-      <div class="facets-heading"><h2>Фільтри</h2><span>Кілька значень у кожній групі</span></div>
+      <div class="facets-heading">
+        <h2>Фільтри</h2><span>Кілька значень у кожній групі</span>
+        {/* The same filters and more fields: the export starts from what is chosen here. */}
+        <a id="catalog-export" class="export-link" href="/export/">Вивантажити ці ігри — експорт даних</a>
+      </div>
       <details open>
         <summary>Жанри <span>{allGenres.length}</span></summary>
         <fieldset data-filter-group="genre">
@@ -219,6 +229,12 @@ const displayCards = catalogGames.map(game => {
           {allRatingGroups.map(group => <label class="option"><input type="checkbox" name="rating" value={group}/><span>{ratingGroups[group]}</span></label>)}
         </fieldset>
       </details>}
+      {allCuratorValues.length > 1 && <details>
+        <summary>{curatorName} <span>{allCuratorValues.length}</span></summary>
+        <fieldset data-filter-group="curator"><legend class="sr-only">Відгук куратора Steam «{curatorName}»</legend>
+          {allCuratorValues.map(value => <label class="option"><input type="checkbox" name="curator" value={value}/><span>{curatorRatingLabels[value as keyof typeof curatorRatingLabels]}</span></label>)}
+        </fieldset>
+      </details>}
       <details>
         <summary>Розробники <span>{allDevelopers.length}</span></summary>
         <fieldset data-filter-group="developer"><legend class="sr-only">Розробники</legend>
@@ -235,7 +251,7 @@ const displayCards = catalogGames.map(game => {
   const root = document.getElementById('game-catalog');
   if (root) {
     const catalogState = root.dataset;
-    const filterNames = ['genre','tag','status','adult','adultCheck','rating','engine','store','uk','developer'] as const;
+    const filterNames = ['genre','tag','status','adult','adultCheck','rating','curator','engine','store','uk','developer'] as const;
     type FilterName = typeof filterNames[number];
     const facets = root.querySelector<HTMLElement>('#catalog-facets');
     const inputs = [...root.querySelectorAll<HTMLInputElement>('input[type="checkbox"][name]')];
@@ -258,6 +274,7 @@ const displayCards = catalogGames.map(game => {
     const selectedBar = root.querySelector<HTMLElement>('#catalog-selected-bar')!;
     const selectedChips = root.querySelector<HTMLElement>('#catalog-selected-chips')!;
     const mobileButton = root.querySelector<HTMLButtonElement>('#catalog-mobile-filters')!;
+    const exportLink = root.querySelector<HTMLAnchorElement>('#catalog-export')!;
     const labels = new Map(inputs.map(input => [input.name + '\0' + input.value, input.nextElementSibling?.textContent?.trim() ?? input.value]));
     const normalize = (s: string) => s.toLocaleLowerCase('uk-UA').trim();
     const parseList = (s?: string) => { try { const value = JSON.parse(s ?? '[]'); return Array.isArray(value) ? value.map(String) : []; } catch { return []; } };
@@ -320,6 +337,11 @@ const displayCards = catalogGames.map(game => {
         selectedChips.append(chip);
       }
       if (updateUrl) writeUrl(sel);
+      // The export opens with the same filters and search.
+      const exportUrl = new URL('/export/', location.origin);
+      for (const name of filterNames) for (const value of sel[name]) exportUrl.searchParams.append(name, value);
+      if (search.value.trim()) exportUrl.searchParams.set('q', search.value.trim());
+      exportLink.href = `${exportUrl.pathname}${exportUrl.search}`;
     }
     for (const input of inputs) input.addEventListener('change', () => draw());
     search.addEventListener('input', () => draw());
@@ -364,6 +386,7 @@ const displayCards = catalogGames.map(game => {
   /* Фільтри лишаються на екрані під закріпленою шапкою; довгий список прокручується всередині. */
   .facets{position:sticky;top:calc(var(--header-height) + 12px);max-height:calc(100vh - var(--header-height) - 24px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;min-width:0;padding:14px;background:#1b2029;border:1px solid #303c4c;border-radius:10px}
   .facets-heading{margin-bottom:10px}.facets-heading h2{font-size:1.05rem;margin:0 0 3px}.facets-heading span{font-size:.69rem;color:#9aaac0}
+  .export-link{display:block;margin-top:8px;font-size:.76rem;color:#aec4ff}
   details{border-top:1px solid #354051;padding:10px 0}
   summary{cursor:pointer;display:flex;justify-content:space-between;gap:10px;font-size:.87rem;font-weight:650}
   summary span{font-weight:400;color:#9daabe}

@@ -28,6 +28,8 @@ export type ExportRow = {
   values: Record<string, ExportValue>;
   /** Values the filters look at: group id → the row's values in it. */
   facets: Record<string, string[]>;
+  /** Lower-case text the search looks in: names, developers, tags. */
+  search?: string;
   /** When the record last changed (ISO date or time), for «Змінено після». */
   changed: string;
   /** The game has a Steam page: what Steam says can be left out. */
@@ -69,13 +71,15 @@ export function profileFields(profile: ExportProfileId, fields: ExportField[]): 
   return picked.map(field => field.id);
 }
 
-export type ExportFilter = { groups: Record<string, string[]>; changedSince?: string };
+export type ExportFilter = { groups: Record<string, string[]>; changedSince?: string; query?: string };
 
 /** Rows that pass every filter group with something chosen (any of its chosen values) and the date. */
 export function filterRows(rows: ExportRow[], filter: ExportFilter): ExportRow[] {
   const groups = Object.entries(filter.groups).filter(([, values]) => values.length);
+  const query = filter.query?.toLocaleLowerCase('uk-UA').trim();
   return rows.filter(row => groups.every(([id, values]) => (row.facets[id] ?? []).some(value => values.includes(value)))
-    && (!filter.changedSince || row.changed.slice(0, 10) >= filter.changedSince));
+    && (!filter.changedSince || row.changed.slice(0, 10) >= filter.changedSince)
+    && (!query || (row.search ?? '').includes(query)));
 }
 
 const isItems = (value: ExportValue): value is ExportItem[] =>
