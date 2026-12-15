@@ -402,7 +402,8 @@ function newGameMessage(suggestion, games) {
   }};
 }
 
-async function addToInbox(messages, path) {
+/** Adds messages to the queue's inbox; one already there (by ID) is kept as it is. */
+export async function addToInbox(messages, path) {
   if (!messages.length) return;
   const current = await readFile(path, "utf8").then(JSON.parse, error => error.code === "ENOENT" ? [] : Promise.reject(error));
   const known = new Set(current.map(item => item.id));

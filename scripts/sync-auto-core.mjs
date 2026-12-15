@@ -20,6 +20,8 @@ export const syncSteps = [
   {id: "ratings-dlsite", label: "DLsite: оцінки", args: ["scripts/sync-ratings.mjs", "--source", "dlsite"], where: ["local"], minutes: 10},
   {id: "ratings-f95", label: "F95zone: оцінки", args: ["scripts/sync-ratings.mjs", "--source", "f95zone"], where: ["local"], minutes: 15},
   {id: "links", label: "Перевірка посилань", args: ["scripts/check-links.mjs"], where: ["ci", "local"], minutes: 30},
+  // New games of the catalog's developers into this computer's queue: Steam needs the login (STEAM_LOGIN_SECURE).
+  {id: "discovery", label: "Нові ігри відомих розробників", args: ["scripts/discover-games.mjs"], where: ["local"], minutes: 30},
   {id: "suggestions", label: "Пропозиції відвідувачів", args: ["scripts/suggestions-sync.mjs"], where: ["local"], minutes: 5},
   {id: "queue", label: "Редакторська черга", args: ["scripts/review-queue.mjs", "build"], where: ["local"], minutes: 5},
 ];

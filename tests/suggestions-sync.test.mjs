@@ -155,7 +155,8 @@ test('нова гра — повідомлення в черзі з адресо
   assert.match(suggestionToQueue(proposal, [steam], []).message.message, /^Ця гра вже є в каталозі: Cradle\./);
   assert.equal(suggestionToQueue({ ...proposal, url: 'https://store.steampowered.com/app/777/' }, [steam], []).message.gameId, 'game-cradle', 'за AppID Steam');
   const panel = file('scripts/editor-panel.mjs');
-  assert.match(panel, /d\.type === "new_game" && !item\.gameId/);
+  // A visitor's new game only without a catalog game; a found game also next to a similar one (a version's page).
+  assert.match(panel, /\(d\.type === "new_game" \|\| d\.type === "discovered_game"\) && \(!item\.gameId \|\| d\.type === "discovered_game"\)/);
   assert.match(panel, /href="\/game-editor\/new\?\$\{escapeHtml\(new URLSearchParams\(\{ link: d\.sourceUrls\[0\] \}\)/);
   const { renderNewGame } = await import('../scripts/game-editor.mjs');
   const html = await renderNewGame('token', { link: 'https://store.steampowered.com/app/123456/Game/' });
@@ -233,7 +234,7 @@ test('новина — повідомлення в черзі з дописом;
   assert.match(suggestionToQueue({ ...proposal, url: 'https://t.me/Other/1' }, [withChannel], [], {}, context).message.message, /^Канал не серед посилань гри/);
   assert.match(suggestionToQueue(proposal, [withChannel], [], {}, { ...context, news: [{ url: 'https://t.me/DevChannel/497' }] }).message.message, /^Цей допис уже є серед новин гри\./);
   assert.match(file('scripts/editor-panel.mjs'), /d\.type === "news" && item\.gameId/);
-  assert.match(file('scripts/review-queue.mjs'), /"correction", "news", "claim", "claim_dispute", "material", "new_developer", "other"/);
+  assert.match(file('scripts/review-queue.mjs'), /"correction", "news", "claim", "claim_dispute", "material", "new_developer", "discovered_game", "other"/);
   const { renderNewsEditor } = await import('../scripts/news-editor.mjs');
   assert.match(await renderNewsEditor('token', { gameId: 'game-001', url: 'https://t.me/DevChannel/497' }), /name="url" type="url" required placeholder="https:\/\/t\.me\/канал\/123" value="https:\/\/t\.me\/DevChannel\/497"/);
   const page = file('src/pages/games/[slug]/suggest-news.astro');
