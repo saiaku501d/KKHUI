@@ -1,6 +1,7 @@
-// Finding new games of the catalog's developers (npm run discover:games): their itch.io profiles and Steam pages are
-// read, games the catalog has and those already looked at are left out, and new games for adults go to the review
-// queue as «Можлива нова гра». The register of what was looked at (data/discovery/seen.json) keeps only addresses
+// Finding new games (npm run discover:games): the catalog developers' itch.io profiles and Steam pages, and the Steam
+// bundles of the catalog's games (through «Ігровий пристанок», which also says which games are for adults and which
+// look Ukrainian). Games the catalog has and those already looked at are left out; new games for adults with a sign
+// of Ukrainian origin go to the review queue as «Можлива нова гра». The register of what was looked at (data/discovery/seen.json) keeps only addresses
 // and decisions, not the games' data: a rejected game does not come back, a game without signs of adult content is
 // looked at again after a while.
 import {parseFragment} from "parse5";
@@ -178,6 +179,66 @@ export function parseSteamApp(data) {
   };
 }
 
+// ── «Ігровий пристанок»: whether a game is for adults and looks Ukrainian, and the Steam bundles it is in. ───────
+
+/** The Steam curator «Українські ігри»: its review marks a Ukrainian game. */
+export const ukrainianGamesCurator = 43011665;
+const flagSet = value => new Set(String(value ?? "").split(",").map(item => item.trim()).filter(Boolean));
+
+/** The catalog's developers by every name of theirs, for the names Steam gives a game. */
+export function developerNames(developers) {
+  const names = new Map();
+  for (const developer of developers) {
+    for (const name of [developer.name, ...(developer.aliases ?? []).map(alias => alias.name ?? alias)]) if (name) names.set(nameKey(name), developer);
+  }
+  return names;
+}
+
+/**
+ * What «Ігровий пристанок» says about a Steam app: its type and name, Steam's «adult only» mark, signs of Ukrainian
+ * origin (a developer the catalog has, КУЛІ, the curator «Українські ігри», a Ukrainian game sold in the Russian
+ * region, a developer with Ukrainian games) and the bundles it is in. Null when it does not know the app.
+ */
+export function prystanokApp(answer, names = new Map()) {
+  const steam = answer?.SteamGame;
+  if (!steam) return null;
+  const developers = (steam.Metadata?.Developers ?? []).map(clean).filter(Boolean);
+  const known = [...new Map(developers.map(name => names.get(nameKey(name))).filter(Boolean).map(item => [item.id, item])).values()];
+  const reviews = answer.SteamCuratorReviews ?? answer.CuratorReviews ?? [];
+  const ukrainianVendors = (steam.Vendors ?? []).filter(vendor => developers.some(name => nameKey(name) === nameKey(vendor.Name))
+    && (vendor.UkrainianGamesDeveloped ?? 0) + (vendor.UkrainianGamesPublished ?? 0) > 0);
+  const origin = [
+    ...(known.length ? [`розробник уже в каталозі (${known.map(item => item.name).join(", ")})`] : []),
+    ...(answer.KuliGame?.Origin === "Ukrainian" ? ["КУЛІ: українська гра"] : []),
+    ...(reviews.some(review => Number(review.CuratorId) === ukrainianGamesCurator) ? ["відгук куратора «Українські ігри»"] : []),
+    ...((answer.SteamBloodyGame ?? answer.BloodyGame) ? ["«Ігровий пристанок»: українська гра (продається в рос. регіоні)"] : []),
+    ...(ukrainianVendors.length ? [`«Ігровий пристанок»: у розробника є українські ігри (${ukrainianVendors.map(vendor => `${clean(vendor.Name)} — ${vendor.UkrainianGamesDeveloped + vendor.UkrainianGamesPublished}`).join(", ")})`] : []),
+  ];
+  const localization = flagSet(steam.Localization);
+  return {
+    type: String(steam.Type ?? ""), title: clean(steam.Name) || null, developers, developerId: known[0]?.id ?? null, origin,
+    signs: flagSet(steam.Descriptor).has("AdultOnly") ? ["Steam: лише для дорослих"] : [],
+    ukrainian: localization.has("Text") || localization.has("Audio"),
+    bundles: (steam.Bundles ?? []).map(bundle => ({id: bundle.Id, name: clean(bundle.Name), appIds: (bundle.IncludedAppIds ?? []).map(String)})),
+  };
+}
+
+/** Apps of the Steam bundles of the catalog's games that the catalog does not have: app ID → where it was found. */
+export function bundleSeeds(answers, games, known) {
+  const seeds = new Map();
+  for (const game of games) {
+    const appId = game.steam?.appId == null ? null : String(game.steam.appId);
+    const app = appId ? prystanokApp(answers.get(appId)) : null;
+    for (const bundle of app?.bundles ?? []) {
+      for (const id of bundle.appIds) {
+        if (known.has(`steam:${id}`) || seeds.has(id)) continue;
+        seeds.set(id, `комплект Steam «${bundle.name}» разом із «${game.title || game.originalTitle}» — https://store.steampowered.com/bundle/${bundle.id}/`);
+      }
+    }
+  }
+  return seeds;
+}
+
 // ── The register and the queue. ─────────────────────────────────────────────────────────────────────────────────
 
 /** Whether a game of a source is to be looked at now: new, or without signs of adult content long enough ago. */
@@ -187,14 +248,17 @@ export function dueForCheck(entry, now = new Date()) {
   return Date.parse(entry.checkedAt) + recheckDays * 86400000 <= now.getTime();
 }
 
-/** The register's entry of a looked-at game. Candidates keep their date of being found. */
-export function seenEntry(previous, {url, title, developerId, signs, ukrainian, skip}, checkedAt) {
-  const candidate = !skip && signs.length > 0;
+/**
+ * The register's entry of a looked-at game. A candidate has signs of adult content (signs) and of Ukrainian origin
+ * (origin: a developer the catalog has counts); candidates keep their date of being found.
+ */
+export function seenEntry(previous, {url, title, developerId, developers, via, signs = [], origin = [], ukrainian, skip}, checkedAt) {
+  const candidate = !skip && signs.length > 0 && origin.length > 0;
   return {
-    url, title, developerId, checkedAt,
+    url, title, ...(developerId ? {developerId} : {}), ...(developers?.length ? {developers} : {}), ...(via ? {via} : {}), checkedAt,
     // Not a game (a soundtrack, a demo, a DLC, a program): not looked at again.
     ...(skip ? {skip} : {}),
-    ...(candidate ? {candidate: true, signs, foundAt: previous?.foundAt ?? checkedAt.slice(0, 10)} : {}),
+    ...(candidate ? {candidate: true, signs, origin, foundAt: previous?.foundAt ?? checkedAt.slice(0, 10)} : {}),
     ...(ukrainian ? {ukrainian: true} : {}),
     ...(previous?.decision ? {decision: previous.decision} : {}),
   };
@@ -223,21 +287,22 @@ export function relatedGame(title, developerId, games) {
 export const messageId = key => `discovery:${key}`;
 
 /** The queue's message about a candidate: «Створити гру» opens the form with its address. */
-export function discoveryMessage(key, entry, developerName, sourceUrl, related = null) {
+export function discoveryMessage(key, entry, {developerName = null, related = null} = {}) {
   const platform = key.startsWith("steam:") ? "Steam" : "itch.io";
   const relatedName = related ? related.title || related.originalTitle : null;
   return {
-    id: messageId(key), type: inboxType, gameId: related?.id ?? null, developerId: entry.developerId,
+    id: messageId(key), type: inboxType, gameId: related?.id ?? null, developerId: entry.developerId ?? null,
     title: related ? `Інша сторінка гри «${relatedName}»? (${platform}): ${entry.title ?? entry.url}`
       : `Можлива нова гра (${platform}): ${entry.title ?? entry.url}`,
     message: [
-      `Розробник у каталозі: ${developerName}.`,
+      developerName ? `Розробник у каталозі: ${developerName}.` : `Розробник: ${entry.developers?.join(", ") || "невідомо"}.`,
       `Ознаки вмісту для дорослих: ${entry.signs.join("; ")}.`,
+      `Ознаки українського походження: ${entry.origin.join("; ")}.`,
       ...(entry.ukrainian ? ["У грі є українська мова."] : []),
-      `Знайдено на сторінці розробника: ${sourceUrl}`,
+      ...(entry.via ? [`Звідки: ${entry.via}`] : []),
       related
         ? `Назва збігається з грою каталогу «${relatedName}» — схоже, це інша її сторінка (версія чи збірка). Та сама гра — додай посилання в «Редагувати картку гри»; окрема — «Створити гру з цим посиланням»; не підходить — відхили.`
-        : "Підходить — «Створити гру з цим посиланням»; ні — відхили, і гра більше не з'явиться.",
+        : `Підходить — «Створити гру з цим посиланням» (підтвердження, що розробник з України, — як для пропозицій${developerName ? "; розробник уже в каталозі" : ""}); ні — відхили, і гра більше не з'явиться.`,
     ].join("\n"),
     sourceUrls: [entry.url], submittedAt: `${entry.foundAt}T00:00:00.000Z`,
   };

@@ -1,0 +1,469 @@
+{
+  "schemaVersion": 1,
+  "entries": {
+    "steam:1205950": {
+      "url": "https://store.steampowered.com/app/1205950/",
+      "title": "Seeds of Chaos",
+      "developers": [
+        "Venus Noire"
+      ],
+      "via": "комплект Steam «TinyHat Rogues & Romance» разом із «Our Red String» — https://store.steampowered.com/bundle/56063/",
+      "checkedAt": "2026-12-15T20:29:18.141Z"
+    },
+    "steam:1243420": {
+      "url": "https://store.steampowered.com/app/1243420/",
+      "title": "Sanguine Rose",
+      "developers": [
+        "Dusky Hallows"
+      ],
+      "via": "комплект Steam «TinyHat Rogues & Romance» разом із «Our Red String» — https://store.steampowered.com/bundle/56063/",
+      "checkedAt": "2026-12-15T20:29:18.141Z"
+    },
+    "steam:1603200": {
+      "url": "https://store.steampowered.com/app/1603200/",
+      "title": "Hitler On The Moon",
+      "developers": [
+        "Who We Are Games"
+      ],
+      "via": "комплект Steam «Ukraine Memes Games» разом із «HENTAI: NAZI GIRL» — https://store.steampowered.com/bundle/28568/",
+      "checkedAt": "2026-12-15T20:29:18.141Z",
+      "candidate": true,
+      "signs": [
+        "Steam: лише для дорослих"
+      ],
+      "origin": [
+        "«Ігровий пристанок»: у розробника є українські ігри (Who We Are Games — 2)"
+      ],
+      "foundAt": "2026-12-15"
+    },
+    "steam:1929420": {
+      "url": "https://store.steampowered.com/app/1929420/",
+      "title": "Hentai Mission Ukraine",
+      "developers": [
+        "Who We Are Games"
+      ],
+      "via": "комплект Steam «Ukraine Memes Games» разом із «HENTAI: NAZI GIRL» — https://store.steampowered.com/bundle/28568/",
+      "checkedAt": "2026-12-15T20:29:18.141Z",
+      "candidate": true,
+      "signs": [
+        "Steam: лише для дорослих"
+      ],
+      "origin": [
+        "«Ігровий пристанок»: у розробника є українські ігри (Who We Are Games — 2)"
+      ],
+      "foundAt": "2026-12-15"
+    },
+    "steam:2102000": {
+      "url": "https://store.steampowered.com/app/2102000/",
+      "title": "Hentai Fantasy World",
+      "developers": [
+        "Who We Are Games"
+      ],
+      "via": "комплект Steam «Ukraine Memes Games» разом із «HENTAI: NAZI GIRL» — https://store.steampowered.com/bundle/28568/",
+      "checkedAt": "2026-12-15T20:29:18.141Z",
+      "candidate": true,
+      "signs": [
+        "Steam: лише для дорослих"
+      ],
+      "origin": [
+        "«Ігровий пристанок»: у розробника є українські ігри (Who We Are Games — 2)"
+      ],
+      "foundAt": "2026-12-15"
+    },
+    "steam:2178930": {
+      "url": "https://store.steampowered.com/app/2178930/",
+      "title": "Sexbot",
+      "developers": [
+        "Llamamann Games"
+      ],
+      "via": "комплект Steam «Twisted Tales Bundle» разом із «Shut Up and Dance» — https://store.steampowered.com/bundle/48813/",
+      "checkedAt": "2026-12-15T20:29:18.141Z"
+    },
+    "steam:2183850": {
+      "url": "https://store.steampowered.com/app/2183850/",
+      "title": "The Knight of the Crimson Tower – The Hunter's Moon",
+      "developerId": "dev-ikuku-1fdfdd76d3d39c15",
+      "developers": [
+        "Ikuku"
+      ],
+      "via": "комплект Steam «Darkness and Hope» разом із «The Knight of the Crimson Tower» — https://store.steampowered.com/bundle/40385/",
+      "checkedAt": "2026-12-15T20:29:18.141Z",
+      "skip": "not_game:dlc",
+      "ukrainian": true
+    },
+    "steam:2192980": {
+      "url": "https://store.steampowered.com/app/2192980/",
+      "title": "The Knight of the Crimson Tower – Guests at the Threshold",
+      "developerId": "dev-ikuku-1fdfdd76d3d39c15",
+      "developers": [
+        "Ikuku"
+      ],
+      "via": "комплект Steam «Darkness and Hope» разом із «The Knight of the Crimson Tower» — https://store.steampowered.com/bundle/40385/",
+      "checkedAt": "2026-12-15T20:29:18.141Z",
+      "skip": "not_game:dlc",
+      "ukrainian": true
+    },
+    "steam:2198830": {
+      "url": "https://store.steampowered.com/app/2198830/",
+      "title": "Wet Sand",
+      "developers": [
+        "Likho Games"
+      ],
+      "via": "комплект Steam «TinyHat Rogues & Romance» разом із «Our Red String» — https://store.steampowered.com/bundle/56063/",
+      "checkedAt": "2026-12-15T20:29:18.141Z"
+    },
+    "steam:2271560": {
+      "url": "https://store.steampowered.com/app/2271560/",
+      "title": "HENTAI: MISSION BOMBASS",
+      "developers": [
+        "Who We Are Games"
+      ],
+      "via": "комплект Steam «Ukraine Memes Games» разом із «HENTAI: NAZI GIRL» — https://store.steampowered.com/bundle/28568/",
+      "checkedAt": "2026-12-15T20:29:18.141Z",
+      "candidate": true,
+      "signs": [
+        "Steam: лише для дорослих"
+      ],
+      "origin": [
+        "«Ігровий пристанок»: у розробника є українські ігри (Who We Are Games — 2)"
+      ],
+      "foundAt": "2026-12-15",
+      "ukrainian": true
+    },
+    "steam:2435960": {
+      "url": "https://store.steampowered.com/app/2435960/",
+      "title": "Hitler Waifu",
+      "developers": [
+        "Who We Are Games"
+      ],
+      "via": "комплект Steam «Ukraine Memes Games» разом із «HENTAI: NAZI GIRL» — https://store.steampowered.com/bundle/28568/",
+      "checkedAt": "2026-12-15T20:29:18.141Z",
+      "ukrainian": true
+    },
+    "steam:2484170": {
+      "url": "https://store.steampowered.com/app/2484170/",
+      "title": "Carnal Contract",
+      "developers": [
+        "Dotty Diaries"
+      ],
+      "via": "комплект Steam «Autumn Grand Sale 1 2026» разом із «Shut Up and Dance» — https://store.steampowered.com/bundle/88354/",
+      "checkedAt": "2026-12-15T20:29:18.141Z"
+    },
+    "steam:2526840": {
+      "url": "https://store.steampowered.com/app/2526840/",
+      "title": "Lifesigns - The Monster",
+      "developerId": "dev-ikuku-1fdfdd76d3d39c15",
+      "developers": [
+        "Ikuku"
+      ],
+      "via": "комплект Steam «Ikuku Presents» разом із «The Knight of the Crimson Tower» — https://store.steampowered.com/bundle/40386/",
+      "checkedAt": "2026-12-15T20:29:18.141Z",
+      "skip": "not_game:dlc"
+    },
+    "steam:2595860": {
+      "url": "https://store.steampowered.com/app/2595860/",
+      "title": "Гітлер - моя любов",
+      "developerId": "dev-darklight-studio-feb104d58f2cbe06",
+      "developers": [
+        "DarkLight Studio"
+      ],
+      "via": "комплект Steam «Ukraine Memes Games» разом із «HENTAI: NAZI GIRL» — https://store.steampowered.com/bundle/28568/",
+      "checkedAt": "2026-12-15T20:29:18.141Z",
+      "ukrainian": true
+    },
+    "steam:2655960": {
+      "url": "https://store.steampowered.com/app/2655960/",
+      "title": "Lust Academy - Season 3",
+      "developers": [
+        "Bear in the Night"
+      ],
+      "via": "комплект Steam «Twisted Tales Bundle» разом із «Shut Up and Dance» — https://store.steampowered.com/bundle/48813/",
+      "checkedAt": "2026-12-15T20:29:18.141Z"
+    },
+    "steam:2674580": {
+      "url": "https://store.steampowered.com/app/2674580/",
+      "title": "Гітлер мій друг",
+      "developers": [
+        "Who We Are Games"
+      ],
+      "via": "комплект Steam «Ukraine Memes Games» разом із «HENTAI: NAZI GIRL» — https://store.steampowered.com/bundle/28568/",
+      "checkedAt": "2026-12-15T20:29:18.141Z",
+      "ukrainian": true
+    },
+    "steam:2692280": {
+      "url": "https://store.steampowered.com/app/2692280/",
+      "title": "My Ex-Future Family Season 2",
+      "developers": [
+        "tremmiGames",
+        "f1r1f0 Games"
+      ],
+      "via": "комплект Steam «October Adult Party 2026» разом із «Краща угода» — https://store.steampowered.com/bundle/92070/",
+      "checkedAt": "2026-12-15T20:29:18.141Z"
+    },
+    "steam:2927880": {
+      "url": "https://store.steampowered.com/app/2927880/",
+      "title": "H.E.N.T.A.L.K.E.R.",
+      "developers": [
+        "Who We Are Games"
+      ],
+      "via": "комплект Steam «Hentai Games» разом із «HENTAI: NAZI GIRL» — https://store.steampowered.com/bundle/30457/",
+      "checkedAt": "2026-12-15T20:29:18.141Z",
+      "candidate": true,
+      "signs": [
+        "Steam: лише для дорослих"
+      ],
+      "origin": [
+        "«Ігровий пристанок»: у розробника є українські ігри (Who We Are Games — 2)"
+      ],
+      "foundAt": "2026-12-15",
+      "ukrainian": true
+    },
+    "steam:3129600": {
+      "url": "https://store.steampowered.com/app/3129600/",
+      "title": "Гітлер - моя любов - вміст для дорослих 18+",
+      "developerId": "dev-darklight-studio-feb104d58f2cbe06",
+      "developers": [
+        "DarkLight Studio"
+      ],
+      "via": "комплект Steam «Ukraine Memes Games» разом із «HENTAI: NAZI GIRL» — https://store.steampowered.com/bundle/28568/",
+      "checkedAt": "2026-12-15T20:29:18.141Z",
+      "skip": "not_game:dlc",
+      "ukrainian": true
+    },
+    "steam:3159680": {
+      "url": "https://store.steampowered.com/app/3159680/",
+      "title": "Hentai USSR",
+      "developers": [
+        "Who We Are Games"
+      ],
+      "via": "комплект Steam «Hentai Games» разом із «HENTAI: NAZI GIRL» — https://store.steampowered.com/bundle/30457/",
+      "checkedAt": "2026-12-15T20:29:18.141Z",
+      "candidate": true,
+      "signs": [
+        "Steam: лише для дорослих"
+      ],
+      "origin": [
+        "«Ігровий пристанок»: у розробника є українські ігри (Who We Are Games — 2)"
+      ],
+      "foundAt": "2026-12-15",
+      "ukrainian": true
+    },
+    "steam:3161510": {
+      "url": "https://store.steampowered.com/app/3161510/",
+      "title": "Гітлер - моє кохання: Любов та Фашизм",
+      "developerId": "dev-darklight-studio-feb104d58f2cbe06",
+      "developers": [
+        "DarkLight Studio"
+      ],
+      "via": "комплект Steam «Hentai Games» разом із «HENTAI: NAZI GIRL» — https://store.steampowered.com/bundle/30457/",
+      "checkedAt": "2026-12-15T20:29:18.141Z",
+      "ukrainian": true
+    },
+    "steam:3338030": {
+      "url": "https://store.steampowered.com/app/3338030/",
+      "title": "Virtual Girlfriend Lia - School Dress",
+      "developerId": "dev-soergamestudio-f8d2a9184c4de64d",
+      "developers": [
+        "Soer Game Sudio"
+      ],
+      "via": "комплект Steam «Silver Edition» разом із «Virtual Girlfriend Lia» — https://store.steampowered.com/bundle/47216/",
+      "checkedAt": "2026-12-15T20:29:18.141Z",
+      "skip": "not_game:dlc",
+      "ukrainian": true
+    },
+    "steam:3339120": {
+      "url": "https://store.steampowered.com/app/3339120/",
+      "title": "Virtual Girlfriend Lia - Nurse Suit",
+      "developerId": "dev-soergamestudio-f8d2a9184c4de64d",
+      "developers": [
+        "Soer Game Sudio"
+      ],
+      "via": "комплект Steam «Silver Edition» разом із «Virtual Girlfriend Lia» — https://store.steampowered.com/bundle/47216/",
+      "checkedAt": "2026-12-15T20:29:18.141Z",
+      "skip": "not_game:dlc",
+      "ukrainian": true
+    },
+    "steam:3340840": {
+      "url": "https://store.steampowered.com/app/3340840/",
+      "title": "Virtual Girlfriend Lia - Cheerleader Girl",
+      "developerId": "dev-soergamestudio-f8d2a9184c4de64d",
+      "developers": [
+        "Soer Game Sudio"
+      ],
+      "via": "комплект Steam «Silver Edition» разом із «Virtual Girlfriend Lia» — https://store.steampowered.com/bundle/47216/",
+      "checkedAt": "2026-12-15T20:29:18.141Z",
+      "skip": "not_game:dlc",
+      "ukrainian": true
+    },
+    "steam:3340950": {
+      "url": "https://store.steampowered.com/app/3340950/",
+      "title": "Virtual Girlfriend Lia - Overalls",
+      "developerId": "dev-soergamestudio-f8d2a9184c4de64d",
+      "developers": [
+        "Soer Game Sudio"
+      ],
+      "via": "комплект Steam «Deluxe Edition» разом із «Virtual Girlfriend Lia» — https://store.steampowered.com/bundle/48646/",
+      "checkedAt": "2026-12-15T20:29:18.141Z",
+      "skip": "not_game:dlc",
+      "ukrainian": true
+    },
+    "steam:3341720": {
+      "url": "https://store.steampowered.com/app/3341720/",
+      "title": "Virtual Girlfriend Lia - Home Wear",
+      "developerId": "dev-soergamestudio-f8d2a9184c4de64d",
+      "developers": [
+        "Soer Game Sudio"
+      ],
+      "via": "комплект Steam «Deluxe Edition» разом із «Virtual Girlfriend Lia» — https://store.steampowered.com/bundle/48646/",
+      "checkedAt": "2026-12-15T20:29:18.141Z",
+      "skip": "not_game:dlc",
+      "ukrainian": true
+    },
+    "steam:3341770": {
+      "url": "https://store.steampowered.com/app/3341770/",
+      "title": "Virtual Girlfriend Lia - Urban Chic",
+      "developerId": "dev-soergamestudio-f8d2a9184c4de64d",
+      "developers": [
+        "Soer Game Sudio"
+      ],
+      "via": "комплект Steam «Deluxe Edition» разом із «Virtual Girlfriend Lia» — https://store.steampowered.com/bundle/48646/",
+      "checkedAt": "2026-12-15T20:29:18.141Z",
+      "skip": "not_game:dlc",
+      "ukrainian": true
+    },
+    "steam:3412500": {
+      "url": "https://store.steampowered.com/app/3412500/",
+      "title": "Virtual Girlfriend Lia - Sporty Girl",
+      "developerId": "dev-soergamestudio-f8d2a9184c4de64d",
+      "developers": [
+        "Soer Game Sudio"
+      ],
+      "via": "комплект Steam «Deluxe Edition» разом із «Virtual Girlfriend Lia» — https://store.steampowered.com/bundle/48646/",
+      "checkedAt": "2026-12-15T20:29:18.141Z",
+      "skip": "not_game:dlc",
+      "ukrainian": true
+    },
+    "steam:3412570": {
+      "url": "https://store.steampowered.com/app/3412570/",
+      "title": "Virtual Girlfriend Lia - Teacher's Outfit",
+      "developerId": "dev-soergamestudio-f8d2a9184c4de64d",
+      "developers": [
+        "Soer Game Sudio"
+      ],
+      "via": "комплект Steam «Deluxe Edition» разом із «Virtual Girlfriend Lia» — https://store.steampowered.com/bundle/48646/",
+      "checkedAt": "2026-12-15T20:29:18.141Z",
+      "skip": "not_game:dlc",
+      "ukrainian": true
+    },
+    "steam:3413450": {
+      "url": "https://store.steampowered.com/app/3413450/",
+      "title": "Virtual Girlfriend Lia - Nerd Girl",
+      "developerId": "dev-soergamestudio-f8d2a9184c4de64d",
+      "developers": [
+        "Soer Game Sudio"
+      ],
+      "via": "комплект Steam «Deluxe Edition» разом із «Virtual Girlfriend Lia» — https://store.steampowered.com/bundle/48646/",
+      "checkedAt": "2026-12-15T20:29:18.141Z",
+      "skip": "not_game:dlc",
+      "ukrainian": true
+    },
+    "steam:3558200": {
+      "url": "https://store.steampowered.com/app/3558200/",
+      "title": "JNZ: Anchor Archetype",
+      "developers": [
+        "Forbidden Dreams"
+      ],
+      "via": "комплект Steam «TinyHat New Arrivals» разом із «Our Red String» — https://store.steampowered.com/bundle/65769/",
+      "checkedAt": "2026-12-15T20:29:18.141Z"
+    },
+    "steam:3710990": {
+      "url": "https://store.steampowered.com/app/3710990/",
+      "title": "NO LOGIC INC.",
+      "developerId": "dev-darklight-studio-feb104d58f2cbe06",
+      "developers": [
+        "DarkLight Studio"
+      ],
+      "via": "комплект Steam «Ukraine Memes Games» разом із «HENTAI: NAZI GIRL» — https://store.steampowered.com/bundle/28568/",
+      "checkedAt": "2026-12-15T20:29:18.141Z",
+      "ukrainian": true
+    },
+    "steam:3712210": {
+      "url": "https://store.steampowered.com/app/3712210/",
+      "title": "Virtual Girlfriend: Fashion & Style Expansion",
+      "developerId": "dev-soergamestudio-f8d2a9184c4de64d",
+      "developers": [
+        "SoerGameStudio"
+      ],
+      "via": "комплект Steam «Golden Edition» разом із «Virtual Girlfriend» — https://store.steampowered.com/bundle/63882/",
+      "checkedAt": "2026-12-15T20:29:18.141Z",
+      "skip": "not_game:dlc",
+      "ukrainian": true
+    },
+    "steam:3982450": {
+      "url": "https://store.steampowered.com/app/3982450/",
+      "title": "HITLER WAIFU 2",
+      "developers": [
+        "Who We Are Games"
+      ],
+      "via": "комплект Steam «Ukraine Memes Games» разом із «HENTAI: NAZI GIRL» — https://store.steampowered.com/bundle/28568/",
+      "checkedAt": "2026-12-15T20:29:18.141Z",
+      "ukrainian": true
+    },
+    "steam:4162200": {
+      "url": "https://store.steampowered.com/app/4162200/",
+      "title": "Virtual Girlfriend: Sci-Fi Girl Expansion",
+      "developerId": "dev-soergamestudio-f8d2a9184c4de64d",
+      "developers": [
+        "SoerGameStudio"
+      ],
+      "via": "комплект Steam «Golden Edition» разом із «Virtual Girlfriend» — https://store.steampowered.com/bundle/63882/",
+      "checkedAt": "2026-12-15T20:29:18.141Z",
+      "skip": "not_game:dlc",
+      "ukrainian": true
+    },
+    "steam:4162210": {
+      "url": "https://store.steampowered.com/app/4162210/",
+      "title": "Virtual Girlfriend - Warrior Girls",
+      "developerId": "dev-soergamestudio-f8d2a9184c4de64d",
+      "developers": [
+        "SoerGameStudio",
+        "SoerGameStudio"
+      ],
+      "via": "комплект Steam «Golden Edition» разом із «Virtual Girlfriend» — https://store.steampowered.com/bundle/63882/",
+      "checkedAt": "2026-12-15T20:29:18.141Z",
+      "skip": "not_game:dlc",
+      "ukrainian": true
+    },
+    "steam:4341260": {
+      "url": "https://store.steampowered.com/app/4341260/",
+      "title": "WebCam: Behind The Screen",
+      "developers": [
+        "Cream Corp."
+      ],
+      "via": "комплект Steam «Two Ways to Play: Adult Games Bundle» разом із «Shut Up and Dance» — https://store.steampowered.com/bundle/88282/",
+      "checkedAt": "2026-12-15T20:29:18.141Z"
+    },
+    "steam:4425110": {
+      "url": "https://store.steampowered.com/app/4425110/",
+      "title": "Virtual Girlfriend: Demoness Bikini Expansion",
+      "developers": [
+        "SoerGameSthttps://partner.steamgames.com/creatorhome/udio"
+      ],
+      "via": "комплект Steam «Ultimate Edition» разом із «Virtual Girlfriend» — https://store.steampowered.com/bundle/69969/",
+      "checkedAt": "2026-12-15T20:29:18.141Z",
+      "skip": "not_game:dlc",
+      "ukrainian": true
+    },
+    "steam:5345910": {
+      "url": "https://store.steampowered.com/app/5345910/",
+      "title": "HITLER WAIFU 2 - Adult Content 18+",
+      "developers": [
+        "Who We Are Games"
+      ],
+      "via": "комплект Steam «Ukraine Memes Games» разом із «HENTAI: NAZI GIRL» — https://store.steampowered.com/bundle/28568/",
+      "checkedAt": "2026-12-15T20:29:18.141Z",
+      "skip": "not_game:dlc",
+      "ukrainian": true
+    }
+  }
+}
