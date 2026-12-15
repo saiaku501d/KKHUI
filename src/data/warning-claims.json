@@ -825,5 +825,24 @@
       "at": "2026-12-09T21:04:33.348Z",
       "note": ""
     }
+  },
+  {
+    "id": "3abee90e-ade8-4f8e-ac2c-6bf418601e03",
+    "kind": "game",
+    "subjectId": "game-conflux-prologue-3bca40aa2f64d449",
+    "reason": "other",
+    "assessment": "warning",
+    "points": 1,
+    "summary": "Низькоякісний переклад",
+    "description": "Машинний нередагований переклад",
+    "sourceUrl": "https://kuli.com.ua/conflux-prologue",
+    "observedOn": "2026-12-14",
+    "origin": "manual",
+    "status": "confirmed",
+    "review": {
+      "by": "editor",
+      "at": "2026-12-14T20:09:25.024Z",
+      "note": ""
+    }
   }
 ]

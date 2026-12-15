@@ -192,6 +192,30 @@
       ],
       "former": true,
       "sourceUrl": "https://tinaynox.com/ua/articles/space-pressure-3d-prelude-facts-and-materials/"
+    },
+    {
+      "id": "mbr-9f78f44c-89d3-4516-a20b-cc164da7fa2a",
+      "personId": "dev-xiatelly-7fe61eb0a1a622f7",
+      "organizationId": "dev-maze-team-cbe840ad29564ba7",
+      "roles": [
+        "Не встановлена"
+      ],
+      "note": "Зазначена як частина команди в Discord",
+      "sourceUrl": "https://discord.com/invite/FsvGV588XY"
+    },
+    {
+      "id": "mbr-b917d019-1a49-41ec-9e1c-8b2d31859786",
+      "person": {
+        "name": "Rasvyet",
+        "country": "США",
+        "url": "https://rasvyet.carrd.co/"
+      },
+      "organizationId": "dev-maze-team-cbe840ad29564ba7",
+      "roles": [
+        "Підтверджень внесків не знайдено"
+      ],
+      "note": "Зазначений як частина команди в Discord",
+      "sourceUrl": "https://discord.com/invite/FsvGV588XY"
     }
   ],
   "credits": [
