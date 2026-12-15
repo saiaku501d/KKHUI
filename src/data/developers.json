@@ -699,6 +699,16 @@
         "public": true
       },
       {
+        "id": "link-f1bef8a2-d0cc-7467-250a-668779cfd246",
+        "platform": "itch",
+        "label": "itch.io",
+        "url": "https://meowgical-games.itch.io/",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      },
+      {
         "id": "link-89f03f0d-e6ab-4275-82a7-8a037676756a",
         "platform": "discord",
         "label": "Discord",
@@ -760,7 +770,7 @@
         "observedOn": "2026-12-10"
       }
     ],
-    "updatedAt": "2026-12-10"
+    "updatedAt": "2026-12-14"
   },
   {
     "id": "dev-milk-poison-b25b7bc1175abf8f",
@@ -798,8 +808,8 @@
     "id": "dev-soergamestudio-f8d2a9184c4de64d",
     "slug": "soergamestudio",
     "name": "SoerGameStudio",
-    "type": "studio",
-    "country": "Не встановлено",
+    "type": "person",
+    "country": "Україна",
     "aliases": [
       {
         "name": "Soer Game Sudio",
@@ -819,6 +829,36 @@
         "public": true
       },
       {
+        "id": "link-f8f0e09f-6b6d-caaa-bdf2-2506b479ea85",
+        "platform": "website",
+        "label": "Офіційний сайт",
+        "url": "https://dev.epicgames.com/community/profile/QKLld/SoerGame",
+        "roles": [
+          "official"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-1e539883-192c-1c4d-d121-abc7c67dce54",
+        "platform": "website",
+        "label": "Офіційний сайт",
+        "url": "https://soergamestudios.com/",
+        "roles": [
+          "official"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-29fffc30-ec3b-9562-cbed-ba7e5856843d",
+        "platform": "website",
+        "label": "Офіційний сайт",
+        "url": "https://www.fab.com/sellers/SoerGame",
+        "roles": [
+          "official"
+        ],
+        "public": true
+      },
+      {
         "id": "link-d899dd3b-3b46-4ae5-a149-4f0c025afc55",
         "platform": "website",
         "label": "Офіційний сайт",
@@ -826,11 +866,45 @@
         "roles": [
           "official"
         ],
+        "public": true,
+        "inactive": {
+          "since": "2026-12",
+          "note": "Website Expired"
+        }
+      },
+      {
+        "id": "link-ec90f2bf-e15f-668e-147e-896119c0293e",
+        "platform": "patreon",
+        "label": "Patreon",
+        "url": "https://www.patreon.com/cw/SoerGame",
+        "roles": [
+          "support"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-263cb74b-1727-844a-1bdc-953af44184a8",
+        "platform": "youtube",
+        "label": "YouTube",
+        "url": "https://www.youtube.com/@vgstudio2715",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-646ec5a9-bd05-278f-86b3-669b1d8bb5b2",
+        "platform": "youtube",
+        "label": "YouTube",
+        "url": "https://www.youtube.com/channel/UC_CMJWO4w-qRyxiZ3OYpluQ",
+        "roles": [
+          "other"
+        ],
         "public": true
       }
     ],
     "avatar": "/avatars/soergamestudio-b0146a4014.png",
-    "updatedAt": "2026-11-26"
+    "updatedAt": "2026-12-13"
   },
   {
     "id": "dev-spacepine-development-215048ab57960974",
@@ -2340,5 +2414,97 @@
       }
     ],
     "updatedAt": "2026-12-12"
+  },
+  {
+    "id": "dev-xiatelly-7fe61eb0a1a622f7",
+    "slug": "xiatelly",
+    "name": "Xiatelly",
+    "country": "Україна",
+    "type": "person",
+    "aliases": [
+      {
+        "name": "Марина Носова",
+        "platform": "соцмережі",
+        "sourceUrl": "https://www.facebook.com/xiatelly"
+      },
+      {
+        "name": "wandering_light",
+        "platform": "twitch",
+        "sourceUrl": "https://www.twitch.tv/wandering_light"
+      }
+    ],
+    "links": [
+      {
+        "id": "link-bae1a03f-b181-47ca-95f7-ef72f394e48d",
+        "platform": "discord",
+        "label": "Discord (особистий)",
+        "url": "https://discord.com/users/325617510970032138",
+        "roles": [
+          "community"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-0ac55d8b-6f3c-439f-85af-b30eb0ede695",
+        "platform": "instagram",
+        "label": "Instagram",
+        "url": "https://www.instagram.com/xiatelly/",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-3385d46e-015f-43db-a341-e4d707a773e4",
+        "platform": "youtube",
+        "label": "YouTube",
+        "url": "https://www.youtube.com/@xiatelly",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-e88194e1-8847-4235-8ce3-153bdc3e4ae5",
+        "platform": "twitch",
+        "label": "Twitch",
+        "url": "https://www.twitch.tv/wandering_light",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-f5017b5c-3493-462f-b09a-92cfedca97db",
+        "platform": "facebook",
+        "label": "Facebook",
+        "url": "https://www.facebook.com/xiatelly",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-1913b40e-b44f-491e-b82b-d8a4486d4138",
+        "platform": "other",
+        "label": "Threads",
+        "url": "https://www.threads.com/@xiatelly",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      }
+    ],
+    "avatar": "/avatars/xiatelly-498dc4ba6e.jpg",
+    "createdAt": "2026-12-15",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-e88194e1-8847-4235-8ce3-153bdc3e4ae5",
+        "language": "en",
+        "text": "Gamer girl from Ukraine",
+        "observedOn": "2026-12-15"
+      }
+    ],
+    "updatedAt": "2026-12-15"
   }
 ]
