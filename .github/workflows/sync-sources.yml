@@ -1,0 +1,102 @@
+# The scheduled check of the sources: on Mondays and Thursdays (and by hand: Actions → «Перевірка джерел» → Run
+# workflow) the syncs that work from GitHub's servers run (scripts/sync-auto-core.mjs, «ci»), then the data checks,
+# tests and the build. If anything beyond the dates of reading changed, the branch sync/sources is rebuilt from main
+# and its pull request opened or updated; nothing reaches main without a merge. A short note goes to Telegram.
+# Secrets of the repository (Settings → Secrets and variables → Actions → Repository secrets): TELEGRAM_BOT_TOKEN,
+# TELEGRAM_CHAT_ID and, for a topic of a group, TELEGRAM_THREAD_ID. Settings → Actions → General → Workflow
+# permissions: «Read and write permissions» and «Allow GitHub Actions to create and approve pull requests».
+name: Перевірка джерел
+
+on:
+  schedule:
+    # 06:23 UTC: 08:23 in Kyiv in winter, 09:23 in summer.
+    - cron: '23 6 * * 1,4'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-sources
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      BRANCH: sync/sources
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - name: Залежності
+        run: npm ci --no-audit --no-fund
+
+      - name: Синхронізації
+        run: node scripts/sync-auto.mjs --ci --json "$RUNNER_TEMP/run.json"
+
+      - name: Перевірка даних
+        id: data
+        continue-on-error: true
+        run: npm run validate:data
+
+      - name: Тести
+        id: tests
+        continue-on-error: true
+        run: npm test
+
+      - name: Збірка
+        id: build
+        continue-on-error: true
+        run: npm run build
+
+      - name: Pull request
+        id: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECKS: Дані=${{ steps.data.outcome }},Тести=${{ steps.tests.outcome }},Збірка=${{ steps.build.outcome }}
+        run: |
+          if [ "$(node -p "require(process.env.RUNNER_TEMP + '/run.json').news")" != "true" ]; then
+            echo "Нового немає: pull request не потрібен."
+            exit 0
+          fi
+          today=$(date -u +%F)
+          node scripts/sync-notify.mjs --json "$RUNNER_TEMP/run.json" --checks "$CHECKS" --body "$RUNNER_TEMP/body.md" --run "$RUN_URL"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$BRANCH"
+          git add -- data
+          git commit -m "Перевірка джерел $today"
+          git push --force origin "$BRANCH"
+          url=$(gh pr list --head "$BRANCH" --state open --json url --jq '.[0].url // empty')
+          if [ -n "$url" ]; then
+            gh pr edit "$url" --title "Перевірка джерел $today" --body-file "$RUNNER_TEMP/body.md"
+          else
+            url=$(gh pr create --base main --head "$BRANCH" --title "Перевірка джерел $today" --body-file "$RUNNER_TEMP/body.md")
+          fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+      - name: Telegram
+        if: always()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_THREAD_ID: ${{ secrets.TELEGRAM_THREAD_ID }}
+          PR_URL: ${{ steps.publish.outputs.url }}
+          CHECKS: Дані=${{ steps.data.outcome }},Тести=${{ steps.tests.outcome }},Збірка=${{ steps.build.outcome }}
+          PUBLISHED: ${{ steps.publish.outcome }}
+        run: |
+          if [ ! -f "$RUNNER_TEMP/run.json" ] || [ "$PUBLISHED" = "failure" ]; then
+            node scripts/sync-notify.mjs --failed --send --run "$RUN_URL"
+          else
+            node scripts/sync-notify.mjs --json "$RUNNER_TEMP/run.json" --checks "$CHECKS" --send --pr "$PR_URL" --run "$RUN_URL"
+          fi
