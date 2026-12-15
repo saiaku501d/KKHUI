@@ -6,6 +6,7 @@ import {spawn, spawnSync} from "node:child_process";
 import {readFile, writeFile, appendFile} from "node:fs/promises";
 import {fileURLToPath} from "node:url";
 import {deadCandidates, linkCheckPath} from "./link-check-core.mjs";
+import {stampSync} from "./sync-stamp.mjs";
 import {hasNews, onlyCheckDates, porcelainPaths, sortChanges, stepsFor, summaryMarkdown} from "./sync-auto-core.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -77,3 +78,13 @@ const jsonPath = option("--json");
 if (summaryPath) await writeFile(summaryPath, markdown);
 if (jsonPath) await writeFile(jsonPath, JSON.stringify(run, null, 2));
 if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, markdown);
+
+// A local run tells the site when the sources were checked (on GitHub a step of the workflow does it).
+if (where === "local") {
+  try { process.loadEnvFile(fileURLToPath(new URL("../.env", import.meta.url))); }
+  catch (error) { if (error.code !== "ENOENT") throw error; }
+  try {
+    const saved = await stampSync();
+    if (saved) console.log(`Час перевірки передано на сайт: ${saved}.`);
+  } catch (error) { console.error(error.message); }
+}

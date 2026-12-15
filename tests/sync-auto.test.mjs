@@ -66,9 +66,32 @@ test('розклад на GitHub: пн і чт, лише data/ у гілці syn
   assert.match(workflow, /gh pr create --base main/);
   assert.doesNotMatch(workflow, /gh pr merge|git push[^\n]*\bmain\b/);
   // Secrets reach only the step that sends, through its environment.
-  assert.equal(workflow.match(/secrets\./g).length, 3);
+  assert.equal(workflow.match(/secrets\./g).length, 4);
+  assert.match(workflow, /SUGGESTIONS_TOKEN: \$\{\{ secrets\.SUGGESTIONS_TOKEN \}\}/);
+  assert.match(workflow, /node scripts\/sync-stamp\.mjs/);
   assert.match(workflow, /TELEGRAM_BOT_TOKEN: \$\{\{ secrets\.TELEGRAM_BOT_TOKEN \}\}/);
   // Values of steps go to the scripts through the environment, not into the script text.
   assert.doesNotMatch(workflow, /run: [^\n]*\$\{\{/);
   assert.match(file('package.json'), /"sync:local": "node scripts\/sync-auto\.mjs --local"/);
+});
+
+test('час перевірки на сайт: лише з адресою й ключем, час — сайту', async () => {
+  const { stampSync } = await import('../scripts/sync-stamp.mjs');
+  const calls = [];
+  const fetcher = async (url, init) => { calls.push({ url, init }); return Response.json({ checkedAt: '2026-12-15T06:31:00.000Z' }); };
+  assert.equal(await stampSync({}, fetcher), null);
+  assert.equal(calls.length, 0);
+  assert.equal(await stampSync({ SUGGESTIONS_URL: 'https://site.example/', SUGGESTIONS_TOKEN: 't' }, fetcher), '2026-12-15T06:31:00.000Z');
+  assert.equal(calls[0].url, 'https://site.example/api/sync-status');
+  assert.equal(calls[0].init.headers.authorization, 'Bearer t');
+  assert.equal(calls[0].init.body, undefined);
+  await assert.rejects(stampSync({ SUGGESTIONS_URL: 'https://site.example', SUGGESTIONS_TOKEN: 't' }, async () => new Response('', { status: 401 })), /SUGGESTIONS_TOKEN/);
+});
+
+test('«Долучитися»: час останньої перевірки джерел від Worker\'а, без нього — зі збірки', () => {
+  const page = file('src/pages/edits/index.astro');
+  assert.match(page, /data-sync-status data-checked-at=\{builtCheckedAt\} hidden/);
+  assert.match(page, /fetch\('\/api\/sync-status'/);
+  assert.match(page, /timeZone: 'Europe\/Kyiv'/);
+  assert.match(page, /\.catch\(\(\) => show\(built\)\)/);
 });

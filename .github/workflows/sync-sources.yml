@@ -3,7 +3,8 @@
 # tests and the build. If anything beyond the dates of reading changed, the branch sync/sources is rebuilt from main
 # and its pull request opened or updated; nothing reaches main without a merge. A short note goes to Telegram.
 # Secrets of the repository (Settings → Secrets and variables → Actions → Repository secrets): TELEGRAM_BOT_TOKEN,
-# TELEGRAM_CHAT_ID and, for a topic of a group, TELEGRAM_THREAD_ID. Settings → Actions → General → Workflow
+# TELEGRAM_CHAT_ID and, for a topic of a group, TELEGRAM_THREAD_ID; SUGGESTIONS_TOKEN (the Worker's secret) for the
+# time of the check on «Долучитися». Settings → Actions → General → Workflow
 # permissions: «Read and write permissions» and «Allow GitHub Actions to create and approve pull requests».
 name: Перевірка джерел
 
@@ -84,6 +85,16 @@ jobs:
             url=$(gh pr create --base main --head "$BRANCH" --title "Перевірка джерел $today" --body-file "$RUNNER_TEMP/body.md")
           fi
           echo "url=$url" >> "$GITHUB_OUTPUT"
+
+      # «Долучитися» shows when the sources were last checked, also when nothing changed.
+      - name: Час перевірки на сайті
+        if: always()
+        continue-on-error: true
+        env:
+          SUGGESTIONS_URL: https://khtyva-ihroteka.saik0.workers.dev
+          SUGGESTIONS_TOKEN: ${{ secrets.SUGGESTIONS_TOKEN }}
+        run: |
+          if [ -f "$RUNNER_TEMP/run.json" ]; then node scripts/sync-stamp.mjs; fi
 
       - name: Telegram
         if: always()

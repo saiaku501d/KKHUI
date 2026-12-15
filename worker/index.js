@@ -71,6 +71,8 @@ async function ensureSchema(db) {
     db.prepare("CREATE TABLE IF NOT EXISTS suggestions (id TEXT PRIMARY KEY, created_at TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'new', payload TEXT NOT NULL)"),
     db.prepare("CREATE INDEX IF NOT EXISTS suggestions_status ON suggestions (status, created_at)"),
     db.prepare("CREATE TABLE IF NOT EXISTS rate_limits (key TEXT NOT NULL, period TEXT NOT NULL, count INTEGER NOT NULL, PRIMARY KEY (key, period))"),
+    // When the sources were last checked (the scheduled run on GitHub or npm run sync:local): one row.
+    db.prepare("CREATE TABLE IF NOT EXISTS sync_status (id INTEGER PRIMARY KEY CHECK (id = 1), checked_at TEXT NOT NULL)"),
   ]);
   schemaReady.add(db);
 }
@@ -119,6 +121,21 @@ async function turnstileCheck(env, token, ip, fetcher = fetch) {
 export async function handleApi(request, env, url, {now = new Date(), fetcher = fetch, waitUntil = promise => promise} = {}) {
   if (!env.SUGGESTIONS) return json({error: "Пропозиції тимчасово недоступні."}, 503);
   const db = env.SUGGESTIONS;
+
+  // ── When the sources were last checked: «Долучитися» shows it, so that the catalog does not look abandoned between
+  // edits. The check reports itself with the moderator's token; the time is the Worker's own.
+  if (url.pathname === "/api/sync-status" && request.method === "GET") {
+    await ensureSchema(db);
+    const {results} = await db.prepare("SELECT checked_at FROM sync_status WHERE id = 1").all();
+    return json({checkedAt: results[0]?.checked_at ?? null});
+  }
+  if (url.pathname === "/api/sync-status" && request.method === "POST") {
+    if (!isModerator(request, env)) return json({error: "Немає доступу."}, 401);
+    await ensureSchema(db);
+    const checkedAt = now.toISOString();
+    await db.prepare("INSERT INTO sync_status (id, checked_at) VALUES (1, ?1) ON CONFLICT (id) DO UPDATE SET checked_at = ?1").bind(checkedAt).run();
+    return json({checkedAt});
+  }
 
   if (url.pathname === "/api/suggestions" && request.method === "POST") {
     if (!env.TURNSTILE_SECRET || !env.SUGGESTIONS_TOKEN) return json({error: "Пропозиції тимчасово недоступні."}, 503);
