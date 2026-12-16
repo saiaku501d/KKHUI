@@ -101,10 +101,13 @@ test('без R2 (COVERS_WITHOUT_R2=1): локальна обкладинка н�
   assert.deepEqual(siteCoverCandidates({ local: '/covers/a.png' }, '', true).map(item => item.url), ['/covers/a.png']);
 });
 
-test('збірка на Cloudflare Pages: без R2 і без COVERS_WITHOUT_R2 — зупинка з поясненням; Node — з .node-version', async () => {
+test('збірка на Cloudflare без PUBLIC_COVERS_BASE бере /images (бакет через Worker, і в гілках); COVERS_WITHOUT_R2=1 — без локальних; Node — з .node-version', async () => {
   const { readFileSync } = await import('node:fs');
   const source = readFileSync(new URL('../src/lib/covers.ts', import.meta.url), 'utf8');
-  assert.match(source, /buildEnv\.COVERS_WITHOUT_R2 !== '1'\)\s*throw new Error/);
+  assert.match(source, /import\.meta\.env\?\.PUBLIC_COVERS_BASE\s*\|\| \(onCloudflare && buildEnv\.COVERS_WITHOUT_R2 !== '1' \? defaultCloudflareBase : ''\)/);
+  assert.doesNotMatch(source, /throw new Error\('Збірка на Cloudflare/);
+  // The bucket is bound for branch builds too, so /images works there.
+  assert.match(readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8'), /"previews": \{\s*"r2_buckets": \[\{ "binding": "IMAGES"/);
   const pinned = readFileSync(new URL('../.node-version', import.meta.url), 'utf8').trim();
   const engines = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).engines.node.replace('>=', '');
   const value = version => version.split('.').map(Number).reduce((sum, part) => sum * 1000 + part, 0);

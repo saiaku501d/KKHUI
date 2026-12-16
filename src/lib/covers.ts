@@ -32,16 +32,16 @@ export function coverUrl(cover: string | null | undefined, base: string): string
   return `${base}/${encodeKey(cover.slice(1))}`;
 }
 
-const configured = coversBase(import.meta.env?.PUBLIC_COVERS_BASE);
 const buildEnv = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env ?? {};
 // Cloudflare builds (Workers Builds: WORKERS_CI, or Pages: CF_PAGES) have no public/covers/ or public/avatars/: these
-// images come from the bucket. Until it is set up, COVERS_WITHOUT_R2=1 leaves them out on purpose (those games show
-// another source or the title placeholder); with neither, the build stops rather than publish empty images unnoticed.
+// images come from the bucket, which the site's Worker serves at /images (binding IMAGES in wrangler.jsonc, for
+// branch builds too). So a Cloudflare build without PUBLIC_COVERS_BASE takes /images: build variables set for one
+// branch only no longer stop the others. COVERS_WITHOUT_R2=1 leaves those images out on purpose.
 const onCloudflare = Boolean(buildEnv.WORKERS_CI || buildEnv.CF_PAGES);
+export const defaultCloudflareBase = '/images';
+const configured = coversBase(import.meta.env?.PUBLIC_COVERS_BASE
+  || (onCloudflare && buildEnv.COVERS_WITHOUT_R2 !== '1' ? defaultCloudflareBase : ''));
 const withoutBucket = !configured && (onCloudflare || buildEnv.COVERS_WITHOUT_R2 === '1');
-if (withoutBucket && buildEnv.COVERS_WITHOUT_R2 !== '1')
-  throw new Error('Збірка на Cloudflare: задай змінну збірки PUBLIC_COVERS_BASE=/images (зображення з бакета R2 через Worker сайту, прив\'язка IMAGES) ' +
-    'або, поки R2 не налаштовано, COVERS_WITHOUT_R2=1 — тоді локальних обкладинок на сайті не буде.');
 /** Whether local covers and avatars are shown on this build: not on Cloudflare without the bucket. */
 export const localCoversShown = !withoutBucket;
 

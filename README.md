@@ -194,7 +194,7 @@
 6. **API token** — лиши «Create new token»: Cloudflare сам створить ключ, яким система збірки розгортає Worker.
 7. **Variables** (змінні збірки, без Encrypt — вони не секретні):
    - `SITE_URL` = повна адреса з кроку 1, наприклад `https://khtyva-ihroteka.<субдомен>.workers.dev` — канонічні адреси, `robots.txt`, `sitemap.xml`;
-   - `PUBLIC_COVERS_BASE` = `/images`;
+   - `PUBLIC_COVERS_BASE` — можна не задавати: збірка на Cloudflare й так бере `/images` (бакет R2 через Worker сайту, і для тестових збірок гілок). Задай, лише якщо в бакета власний домен; `COVERS_WITHOUT_R2=1` — збірка без власних обкладинок і аватарів;
    - якщо збірка поскаржиться на версію Node — `NODE_VERSION` = `22`.
 8. **Deploy.** Бакет R2 прив'язується з `wrangler.jsonc` (`bucket_name` — назва бакета, як у `R2_BUCKET`); окремо в панелі нічого прив'язувати не треба.
 9. **Перевірка:** головна й каталог, екран 18+, гра з обкладинкою Steam і з локальною (Noble Seed), сторінка розробника з аватаром (адреса зображення — `/images/avatars/…`), `/news/`, `/robots.txt`, `/sitemap.xml`, неіснуюча адреса — сторінка 404.
@@ -246,7 +246,7 @@
 4. **`.env`.** Скопіюй `.env.example` у `.env` і заповни `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` (назва бакета, не адреса). `PUBLIC_COVERS_BASE` у `.env` лиши порожнім: локально зображення йдуть з `public/`. Ключі — лише в `.env`, нікому не пересилай.
 5. **Вивантаження.** `npm run avatars:download` (аватари з i.postimg.cc → `public/avatars/`), закомить `developers.json`, далі `npm run covers:upload -- --dry-run` і `npm run covers:upload`.
 6. **Назва бакета в `wrangler.jsonc`:** `r2_buckets[0].bucket_name` має бути назвою твого бакета (як `R2_BUCKET`).
-7. **Змінна збірки** `PUBLIC_COVERS_BASE` = `/images` — під час створення Worker'а (README, «Публікація»).
+7. **Змінна збірки** `PUBLIC_COVERS_BASE` не потрібна: збірка на Cloudflare сама бере `/images` (для будь-якої гілки).
 8. **Перевірка.** Після розгортання відкрий сторінку розробника з аватаром і гру з локальною обкладинкою (наприклад, Noble Seed); адреса зображення — `…/images/…`. 404 — файлу немає в бакеті (виклади), 500 з «binding IMAGES is missing» — бакет не прив'язано (крок 6).
 
 Якщо колись з'явиться власний домен: бакет → Settings → Custom Domains, і `PUBLIC_COVERS_BASE` = `https://<піддомен>`.
