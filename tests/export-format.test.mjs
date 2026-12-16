@@ -70,3 +70,16 @@ test('JSON: ключі полів, посилання об\'єктами, при
   assert.deepEqual(json.items[0], { page: 'https://site.example/games/a/', title: 'A', status: null, ratings: [{ text: 'itch.io' }] });
   assert.deepEqual(json.fields[1], { id: 'title', label: 'Назва' });
 });
+
+test('фільтри експорту: ✕ — без записів із цим значенням', async () => {
+  const { filterRows } = await import('../src/lib/export-format.ts');
+  const rows = [
+    { values: { title: 'A' }, facets: { tag: ['horror', 'vn'], trash: ['no'] }, changed: '', hasSteam: false },
+    { values: { title: 'B' }, facets: { tag: ['vn'], trash: ['yes'] }, changed: '', hasSteam: false },
+    { values: { title: 'C' }, facets: { tag: ['rpg'], trash: ['no'] }, changed: '', hasSteam: false },
+  ];
+  const titles = filter => filterRows(rows, filter).map(row => row.values.title);
+  assert.deepEqual(titles({ groups: {}, exclude: { tag: ['horror'] } }), ['B', 'C']);
+  assert.deepEqual(titles({ groups: { tag: ['vn'] }, exclude: { tag: ['horror'] } }), ['B']);
+  assert.deepEqual(titles({ groups: { trash: ['no'] }, exclude: { tag: ['rpg'] } }), ['A']);
+});

@@ -30,9 +30,9 @@ const updates = latestNewsOfGames(promoted, 8).map(({ game, news }) => ({
 }));
 // The latest news of the catalog itself.
 const homeNews = catalogNews.slice(0, 3);
-// Games most recently added to the catalog.
+// Games most recently added to the catalog; trash is hidden here as in the catalog by default.
 const added = games
-  .filter((game) => game.createdAt)
+  .filter((game) => game.createdAt && !(game as { trash?: true }).trash)
   .toSorted((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
   .slice(0, 6);
 ---

@@ -55,6 +55,13 @@ export const adultContentLabels: Record<string, string> = {
   explicit: 'Відверта',
   erotic: 'Еротична',
 };
+/**
+ * A game made with the least effort for hype or a quick sale (field trash): stock assets, little game, a meme or a
+ * provocation as its wrapper. The catalog keeps it, but hides it by default.
+ */
+export const trashLabel = 'Треш';
+export const trashDescription = 'Зроблена абияк — заради хайпу чи швидкого продажу: шаблонні ассети, мінімум гри, мем чи провокація замість змісту. У каталозі прихована за замовчуванням.';
+
 /** adultContent.unconfirmed: the sources do not say clearly how explicit the game is. */
 export const adultUnconfirmedLabel = 'Не підтверджено';
 

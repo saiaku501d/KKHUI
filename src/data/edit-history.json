@@ -13071,5 +13071,1542 @@
         ]
       }
     ]
+  },
+  {
+    "id": "history-e2d3e0ff-e226-442c-a1a8-fd5e7a86b344",
+    "proposalId": "catalog:ba0e246f-8049-47ef-acf2-e4db8df3d4e7",
+    "subject": {
+      "kind": "game",
+      "id": "game-the-silver-lining-8dbc0ae9842322b0"
+    },
+    "appliedAt": "2026-12-12T01:29:38.948Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-32113850-ce04-4242-950f-8905d4ee0c81",
+            "language": "en",
+            "text": "Silver Lining is a game set in a fictionalized version of 1940s America which will tell a story of a young refugee girl and her family fleeing the great war who gets entangled in a web of intrigue while trying to make ends meets in a completly foreign country. Love and heartbreak are guranteed, will your ending be sweet or bittersweet is up to you!",
+            "observedOn": "2026-12-12"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-3dd5dcb8-a33d-4369-838d-95a588b2edda",
+    "proposalId": "community:RZBGPVYG",
+    "subject": {
+      "kind": "game",
+      "id": "game-the-silver-lining-8dbc0ae9842322b0"
+    },
+    "appliedAt": "2026-12-12T10:48:15.848Z",
+    "origin": "community",
+    "action": "updated",
+    "ref": "RZBGPVYG",
+    "changes": [
+      {
+        "field": "dates.firstKnown",
+        "after": {
+          "date": "2023-06-25",
+          "kind": "first_playable",
+          "sourceUrl": "https://www.patreon.com/BlueDahilaGames/posts/silver-lining-0-85069990"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-68ed4c9b-9f78-4648-93ae-787ef6ed865e",
+    "proposalId": "community:E6U7W2XU",
+    "subject": {
+      "kind": "game",
+      "id": "game-virtual-girlfriend-25dbb009421347d3"
+    },
+    "appliedAt": "2026-12-13T16:46:09.683Z",
+    "origin": "community",
+    "action": "updated",
+    "ref": "E6U7W2XU",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-aff809196d4dd4284269c7db",
+            "platform": "steam",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/3710450/",
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-aff809196d4dd4284269c7db",
+            "platform": "steam",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/3710450/",
+            "public": true
+          },
+          {
+            "id": "link-f86c8a28-fd9d-53e4-5bab-3454ff0882c8",
+            "platform": "website",
+            "label": "Офіційний сайт",
+            "url": "https://www.virtualgirlfriend.uk/",
+            "roles": [
+              "official"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-d0e65de2-205c-4923-ab0d-cac8bb4daeb2",
+    "proposalId": "community:HYGHK7DX",
+    "subject": {
+      "kind": "game",
+      "id": "game-lustful-beauties-forbidden-pleasures-03a50720370b30e3"
+    },
+    "appliedAt": "2026-12-13T16:46:14.273Z",
+    "origin": "community",
+    "action": "updated",
+    "ref": "HYGHK7DX",
+    "changes": [
+      {
+        "field": "titleTranslation",
+        "after": "Хтиві красуні: заборонені насолоди"
+      }
+    ]
+  },
+  {
+    "id": "history-7bdaedcf-925c-4d97-b555-d92e566ef8b3",
+    "proposalId": "community:G69NE5H7",
+    "subject": {
+      "kind": "game",
+      "id": "game-high-pressure-2c6751feaf1331af"
+    },
+    "appliedAt": "2026-12-13T16:46:17.949Z",
+    "origin": "community",
+    "action": "updated",
+    "ref": "G69NE5H7",
+    "changes": [
+      {
+        "field": "dates.firstKnown",
+        "after": {
+          "date": "2019-10-15",
+          "kind": "first_public_mention",
+          "sourceUrl": "https://peter-snayde.itch.io/high-pressure/devlog/104731/thanks-and-bugfixed-version-soon"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-1fafd631-2631-4888-8b54-a5cabc383a04",
+    "proposalId": "community:UVNLJPWS",
+    "subject": {
+      "kind": "game",
+      "id": "game-high-pressure-2c6751feaf1331af"
+    },
+    "appliedAt": "2026-12-13T16:46:21.454Z",
+    "origin": "community",
+    "action": "updated",
+    "ref": "UVNLJPWS",
+    "changes": [
+      {
+        "field": "dates.lastActivity",
+        "after": {
+          "date": "2022-02-12",
+          "kind": "game_update",
+          "sourceUrl": "https://peter-snayde.itch.io/high-pressure/devlog/346457/v61b"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-5a15d105-7dec-4627-9283-1131cf56d410",
+    "proposalId": "community:K59KMESA",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-soergamestudio-f8d2a9184c4de64d"
+    },
+    "appliedAt": "2026-12-13T17:15:07.888Z",
+    "origin": "community",
+    "action": "updated",
+    "ref": "K59KMESA",
+    "changes": [
+      {
+        "field": "country",
+        "before": "Не встановлено",
+        "after": "Україна"
+      },
+      {
+        "field": "type",
+        "before": "studio",
+        "after": "person"
+      },
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-46724839-0e94-4be9-be68-280afcf931a1",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/curator/45722912",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-d899dd3b-3b46-4ae5-a149-4f0c025afc55",
+            "platform": "website",
+            "label": "Офіційний сайт",
+            "url": "https://www.virtualgirlfriend.uk/",
+            "roles": [
+              "official"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-46724839-0e94-4be9-be68-280afcf931a1",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/curator/45722912",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-d899dd3b-3b46-4ae5-a149-4f0c025afc55",
+            "platform": "website",
+            "label": "Офіційний сайт",
+            "url": "https://www.virtualgirlfriend.uk/",
+            "roles": [
+              "official"
+            ],
+            "public": true,
+            "inactive": {
+              "since": "2026-12",
+              "note": "Website Expired"
+            }
+          },
+          {
+            "id": "link-ec90f2bf-e15f-668e-147e-896119c0293e",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/SoerGame",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-646ec5a9-bd05-278f-86b3-669b1d8bb5b2",
+            "platform": "youtube",
+            "label": "YouTube",
+            "url": "https://www.youtube.com/channel/UC_CMJWO4w-qRyxiZ3OYpluQ",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-29fffc30-ec3b-9562-cbed-ba7e5856843d",
+            "platform": "website",
+            "label": "Офіційний сайт",
+            "url": "https://www.fab.com/sellers/SoerGame",
+            "roles": [
+              "official"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-f8f0e09f-6b6d-caaa-bdf2-2506b479ea85",
+            "platform": "website",
+            "label": "Офіційний сайт",
+            "url": "https://dev.epicgames.com/community/profile/QKLld/SoerGame",
+            "roles": [
+              "official"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-263cb74b-1727-844a-1bdc-953af44184a8",
+            "platform": "youtube",
+            "label": "YouTube",
+            "url": "https://www.youtube.com/@vgstudio2715",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-38e02d66-da63-4ade-8fed-ea8dab4060a9",
+    "proposalId": "community:CHL7JAWM",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-soergamestudio-f8d2a9184c4de64d"
+    },
+    "appliedAt": "2026-12-13T17:16:19.038Z",
+    "origin": "community",
+    "action": "updated",
+    "ref": "CHL7JAWM",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-46724839-0e94-4be9-be68-280afcf931a1",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/curator/45722912",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-f8f0e09f-6b6d-caaa-bdf2-2506b479ea85",
+            "platform": "website",
+            "label": "Офіційний сайт",
+            "url": "https://dev.epicgames.com/community/profile/QKLld/SoerGame",
+            "roles": [
+              "official"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-29fffc30-ec3b-9562-cbed-ba7e5856843d",
+            "platform": "website",
+            "label": "Офіційний сайт",
+            "url": "https://www.fab.com/sellers/SoerGame",
+            "roles": [
+              "official"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-d899dd3b-3b46-4ae5-a149-4f0c025afc55",
+            "platform": "website",
+            "label": "Офіційний сайт",
+            "url": "https://www.virtualgirlfriend.uk/",
+            "roles": [
+              "official"
+            ],
+            "public": true,
+            "inactive": {
+              "since": "2026-12",
+              "note": "Website Expired"
+            }
+          },
+          {
+            "id": "link-ec90f2bf-e15f-668e-147e-896119c0293e",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/SoerGame",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-263cb74b-1727-844a-1bdc-953af44184a8",
+            "platform": "youtube",
+            "label": "YouTube",
+            "url": "https://www.youtube.com/@vgstudio2715",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-646ec5a9-bd05-278f-86b3-669b1d8bb5b2",
+            "platform": "youtube",
+            "label": "YouTube",
+            "url": "https://www.youtube.com/channel/UC_CMJWO4w-qRyxiZ3OYpluQ",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-46724839-0e94-4be9-be68-280afcf931a1",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/curator/45722912",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-f8f0e09f-6b6d-caaa-bdf2-2506b479ea85",
+            "platform": "website",
+            "label": "Офіційний сайт",
+            "url": "https://dev.epicgames.com/community/profile/QKLld/SoerGame",
+            "roles": [
+              "official"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-29fffc30-ec3b-9562-cbed-ba7e5856843d",
+            "platform": "website",
+            "label": "Офіційний сайт",
+            "url": "https://www.fab.com/sellers/SoerGame",
+            "roles": [
+              "official"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-d899dd3b-3b46-4ae5-a149-4f0c025afc55",
+            "platform": "website",
+            "label": "Офіційний сайт",
+            "url": "https://www.virtualgirlfriend.uk/",
+            "roles": [
+              "official"
+            ],
+            "public": true,
+            "inactive": {
+              "since": "2026-12",
+              "note": "Website Expired"
+            }
+          },
+          {
+            "id": "link-ec90f2bf-e15f-668e-147e-896119c0293e",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/SoerGame",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-263cb74b-1727-844a-1bdc-953af44184a8",
+            "platform": "youtube",
+            "label": "YouTube",
+            "url": "https://www.youtube.com/@vgstudio2715",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-646ec5a9-bd05-278f-86b3-669b1d8bb5b2",
+            "platform": "youtube",
+            "label": "YouTube",
+            "url": "https://www.youtube.com/channel/UC_CMJWO4w-qRyxiZ3OYpluQ",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-1e539883-192c-1c4d-d121-abc7c67dce54",
+            "platform": "website",
+            "label": "Офіційний сайт",
+            "url": "https://soergamestudios.com/",
+            "roles": [
+              "official"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-5cfebc29-1c64-4b01-9310-ff6965b226a5",
+    "proposalId": "community:DXATZFSN",
+    "subject": {
+      "kind": "game",
+      "id": "game-sand-story-1f4eb384413c81dc"
+    },
+    "appliedAt": "2026-12-14T20:02:04.626Z",
+    "origin": "community",
+    "action": "updated",
+    "ref": "DXATZFSN",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-4bde7dcdba7b9ef101287d24",
+            "platform": "steam",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/1749420/",
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-4bde7dcdba7b9ef101287d24",
+            "platform": "steam",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/1749420/",
+            "public": true
+          },
+          {
+            "id": "link-bb033ee1-3812-0947-76da-95a4f9a2d58e",
+            "platform": "itch",
+            "label": "itch.io",
+            "url": "https://meowgical-games.itch.io/sand-story",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-03ae584a-757e-48aa-a2a0-3480734365e1",
+    "proposalId": "community:6QL3ZF4K",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-meowgical-games-ff821124bfd610f5"
+    },
+    "appliedAt": "2026-12-14T20:02:09.814Z",
+    "origin": "community",
+    "action": "updated",
+    "ref": "6QL3ZF4K",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-a3195a92-e593-45a2-9129-f9724998b9c2",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/curator/41161771",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-89f03f0d-e6ab-4275-82a7-8a037676756a",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/mgwDaqaCWT",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-58338436-070c-416d-8b66-55dbf8a893ae",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/MeowgicalGames",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-119fe73f-7fb2-4c14-99fc-99f7fa79bff9",
+            "platform": "facebook",
+            "label": "Facebook",
+            "url": "https://www.facebook.com/MeowgicalGames",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-53fe6401-3b75-4a19-851b-da622ed87b0d",
+            "platform": "other",
+            "label": "Куток",
+            "url": "https://kutok.io/meowgical-games",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-a3195a92-e593-45a2-9129-f9724998b9c2",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/curator/41161771",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-89f03f0d-e6ab-4275-82a7-8a037676756a",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/mgwDaqaCWT",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-58338436-070c-416d-8b66-55dbf8a893ae",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/MeowgicalGames",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-119fe73f-7fb2-4c14-99fc-99f7fa79bff9",
+            "platform": "facebook",
+            "label": "Facebook",
+            "url": "https://www.facebook.com/MeowgicalGames",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-53fe6401-3b75-4a19-851b-da622ed87b0d",
+            "platform": "other",
+            "label": "Куток",
+            "url": "https://kutok.io/meowgical-games",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-f1bef8a2-d0cc-7467-250a-668779cfd246",
+            "platform": "itch",
+            "label": "itch.io",
+            "url": "https://meowgical-games.itch.io/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-5fd363aa-fc33-4e28-85b6-95d30f5c8834",
+    "proposalId": "catalog:8f193b03-52d2-483d-b40f-1256bae35626",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-xiatelly-7fe61eb0a1a622f7"
+    },
+    "appliedAt": "2026-12-15T13:05:43.437Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "name",
+        "after": "Xiatelly"
+      },
+      {
+        "field": "country",
+        "after": "Україна"
+      },
+      {
+        "field": "type",
+        "after": "person"
+      },
+      {
+        "field": "aliases",
+        "after": [
+          {
+            "name": "Марина Носова",
+            "platform": "соцмережі",
+            "sourceUrl": "https://www.facebook.com/xiatelly"
+          },
+          {
+            "name": "wandering_light",
+            "platform": "twitch",
+            "sourceUrl": "https://www.twitch.tv/wandering_light"
+          }
+        ]
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-e88194e1-8847-4235-8ce3-153bdc3e4ae5",
+            "platform": "twitch",
+            "label": "Twitch",
+            "url": "https://www.twitch.tv/wandering_light",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-1913b40e-b44f-491e-b82b-d8a4486d4138",
+            "platform": "other",
+            "label": "Threads",
+            "url": "https://www.threads.com/@xiatelly",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-0ac55d8b-6f3c-439f-85af-b30eb0ede695",
+            "platform": "instagram",
+            "label": "Instagram",
+            "url": "https://www.instagram.com/xiatelly/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-3385d46e-015f-43db-a341-e4d707a773e4",
+            "platform": "youtube",
+            "label": "YouTube",
+            "url": "https://www.youtube.com/@xiatelly",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-bae1a03f-b181-47ca-95f7-ef72f394e48d",
+            "platform": "discord",
+            "label": "Discord (особистий)",
+            "url": "https://discord.com/users/325617510970032138",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "avatar",
+        "after": "/avatars/xiatelly-498dc4ba6e.jpg"
+      },
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-e88194e1-8847-4235-8ce3-153bdc3e4ae5",
+            "language": "en",
+            "text": "Gamer girl from Ukraine",
+            "observedOn": "2026-12-15"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-25526ab7-cd63-4415-be9e-502e4590fafb",
+    "proposalId": "catalog:8a7ea6f2-8832-4b24-91d3-1a720c25f29b",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-xiatelly-7fe61eb0a1a622f7"
+    },
+    "appliedAt": "2026-12-15T17:48:27.064Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "links",
+        "before": [
+          {
+            "id": "link-bae1a03f-b181-47ca-95f7-ef72f394e48d",
+            "platform": "discord",
+            "label": "Discord (особистий)",
+            "url": "https://discord.com/users/325617510970032138",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-0ac55d8b-6f3c-439f-85af-b30eb0ede695",
+            "platform": "instagram",
+            "label": "Instagram",
+            "url": "https://www.instagram.com/xiatelly/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-3385d46e-015f-43db-a341-e4d707a773e4",
+            "platform": "youtube",
+            "label": "YouTube",
+            "url": "https://www.youtube.com/@xiatelly",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-e88194e1-8847-4235-8ce3-153bdc3e4ae5",
+            "platform": "twitch",
+            "label": "Twitch",
+            "url": "https://www.twitch.tv/wandering_light",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-1913b40e-b44f-491e-b82b-d8a4486d4138",
+            "platform": "other",
+            "label": "Threads",
+            "url": "https://www.threads.com/@xiatelly",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-bae1a03f-b181-47ca-95f7-ef72f394e48d",
+            "platform": "discord",
+            "label": "Discord (особистий)",
+            "url": "https://discord.com/users/325617510970032138",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-0ac55d8b-6f3c-439f-85af-b30eb0ede695",
+            "platform": "instagram",
+            "label": "Instagram",
+            "url": "https://www.instagram.com/xiatelly/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-3385d46e-015f-43db-a341-e4d707a773e4",
+            "platform": "youtube",
+            "label": "YouTube",
+            "url": "https://www.youtube.com/@xiatelly",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-e88194e1-8847-4235-8ce3-153bdc3e4ae5",
+            "platform": "twitch",
+            "label": "Twitch",
+            "url": "https://www.twitch.tv/wandering_light",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-1913b40e-b44f-491e-b82b-d8a4486d4138",
+            "platform": "other",
+            "label": "Threads",
+            "url": "https://www.threads.com/@xiatelly",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-f5017b5c-3493-462f-b09a-92cfedca97db",
+            "platform": "facebook",
+            "label": "Facebook",
+            "url": "https://www.facebook.com/xiatelly",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-b2fa0941-68e4-42db-8c37-f6129e1382f8",
+    "proposalId": "catalog:d54360c2-2791-46e2-b686-6c1ae5fb7a86",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-angel-smite-the-nazis-3e4511c258dc3ed6"
+    },
+    "appliedAt": "2026-12-16T14:18:15.152Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "trash",
+        "after": true
+      }
+    ]
+  },
+  {
+    "id": "history-2d007191-4e42-4b3a-9e65-d24cb0b4d550",
+    "proposalId": "catalog:8503e5c1-a049-4644-96c6-f924bff31664",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-secrets-82a396856e8a0e0d"
+    },
+    "appliedAt": "2026-12-16T14:20:03.982Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "trash",
+        "after": true
+      }
+    ]
+  },
+  {
+    "id": "history-65b5e363-8dec-4858-a359-af5355d97d36",
+    "proposalId": "catalog:1397bc26-5699-4b7f-88b0-b4f63f34731c",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-nazi-girl-c18157d3e2746c65"
+    },
+    "appliedAt": "2026-12-16T14:20:24.164Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "engine",
+        "after": null
+      },
+      {
+        "field": "trash",
+        "after": true
+      }
+    ]
+  },
+  {
+    "id": "history-364e9d60-89e9-4343-975c-2aa4d7f5b624",
+    "proposalId": "catalog:0d392cba-a17c-4212-bc85-0f3eb8733edc",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-who-we-are-games-cd7f6ced022c0a87"
+    },
+    "appliedAt": "2026-12-16T14:22:29.793Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "name",
+        "after": "Who We Are Games"
+      },
+      {
+        "field": "country",
+        "after": "Україна"
+      },
+      {
+        "field": "type",
+        "after": "studio"
+      },
+      {
+        "field": "aliases",
+        "after": [
+          {
+            "name": "WWAGames",
+            "platform": "steam",
+            "sourceUrl": "https://store.steampowered.com/publisher/WWAGames"
+          }
+        ]
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-51b0ce89-b052-470b-8600-addaf21b06bb",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/whowear22701559",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-01e44d55-f830-4d62-84ca-6e8268a2a3c5",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/publisher/WWAGames",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "avatar",
+        "after": "/avatars/who-we-are-games-a978997344.jpg"
+      },
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-51b0ce89-b052-470b-8600-addaf21b06bb",
+            "language": "en",
+            "text": "A small team of game developers from Ukraine",
+            "observedOn": "2026-12-16"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-0789392d-43b8-4127-8fb0-e49db9a04fab",
+    "proposalId": "catalog:5224d8b0-4141-4d66-a858-1c9f4f4a1565",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-ussr-1a3ed0749259f4b2"
+    },
+    "appliedAt": "2026-12-16T14:25:18.290Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "title",
+        "after": ""
+      },
+      {
+        "field": "originalTitle",
+        "after": "Hentai USSR"
+      },
+      {
+        "field": "developerIds",
+        "after": [
+          "dev-who-we-are-games-cd7f6ced022c0a87"
+        ]
+      },
+      {
+        "field": "releaseStatus",
+        "after": "released"
+      },
+      {
+        "field": "engine",
+        "after": null
+      },
+      {
+        "field": "year",
+        "after": null
+      },
+      {
+        "field": "genres",
+        "after": []
+      },
+      {
+        "field": "adultContent",
+        "after": {
+          "level": "explicit"
+        }
+      },
+      {
+        "field": "trash",
+        "after": true
+      },
+      {
+        "field": "localization.uk",
+        "after": "available"
+      },
+      {
+        "field": "localization.ru",
+        "after": "available"
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-6d850c9b-7643-4587-963a-16cf33c18c99",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/3159680/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "regionalAvailability",
+        "after": []
+      },
+      {
+        "field": "steam",
+        "after": {
+          "appId": "3159680",
+          "listingStatus": "unknown"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-3958727c-2dd8-4632-8492-4dbbc980aa3b",
+    "proposalId": "catalog:6e61a735-d9cb-40d4-92da-a1e0c8576622",
+    "subject": {
+      "kind": "game",
+      "id": "game-hitler-on-the-moon-7f2cfea5057970c7"
+    },
+    "appliedAt": "2026-12-16T14:28:51.898Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "title",
+        "after": ""
+      },
+      {
+        "field": "originalTitle",
+        "after": "Hitler On The Moon"
+      },
+      {
+        "field": "developerIds",
+        "after": [
+          "dev-who-we-are-games-cd7f6ced022c0a87"
+        ]
+      },
+      {
+        "field": "releaseStatus",
+        "after": "released"
+      },
+      {
+        "field": "engine",
+        "after": null
+      },
+      {
+        "field": "year",
+        "after": null
+      },
+      {
+        "field": "genres",
+        "after": []
+      },
+      {
+        "field": "adultContent",
+        "after": {
+          "level": "erotic"
+        }
+      },
+      {
+        "field": "trash",
+        "after": true
+      },
+      {
+        "field": "localization.uk",
+        "after": "unavailable"
+      },
+      {
+        "field": "localization.ru",
+        "after": "unavailable"
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-51cdfeea-8a6a-439e-bab7-9b0364b6d4de",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/1603200/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "regionalAvailability",
+        "after": []
+      },
+      {
+        "field": "steam",
+        "after": {
+          "appId": "1603200",
+          "listingStatus": "unknown"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-c0599756-e1a4-4aeb-815d-c1045757f966",
+    "proposalId": "catalog:a40ac1ea-5a40-408a-9199-a546ec0c378e",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-mission-ukraine-a02aeb5f27233c77"
+    },
+    "appliedAt": "2026-12-16T14:30:01.607Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "title",
+        "after": ""
+      },
+      {
+        "field": "originalTitle",
+        "after": "Hentai Mission Ukraine"
+      },
+      {
+        "field": "developerIds",
+        "after": [
+          "dev-who-we-are-games-cd7f6ced022c0a87"
+        ]
+      },
+      {
+        "field": "releaseStatus",
+        "after": "released"
+      },
+      {
+        "field": "engine",
+        "after": null
+      },
+      {
+        "field": "year",
+        "after": null
+      },
+      {
+        "field": "genres",
+        "after": []
+      },
+      {
+        "field": "adultContent",
+        "after": {
+          "level": "erotic"
+        }
+      },
+      {
+        "field": "trash",
+        "after": true
+      },
+      {
+        "field": "localization.uk",
+        "after": "unavailable"
+      },
+      {
+        "field": "localization.ru",
+        "after": "unavailable"
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-77387aa6-c3a4-454f-959e-fa87a8527c03",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/1929420/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "regionalAvailability",
+        "after": []
+      },
+      {
+        "field": "steam",
+        "after": {
+          "appId": "1929420",
+          "listingStatus": "unknown"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-43257562-ac69-4579-a2f0-a0d6deae340c",
+    "proposalId": "catalog:dd9d5082-f084-4103-926a-c3ffbcdd26f2",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-fantasy-world-eefe15c9fbadf842"
+    },
+    "appliedAt": "2026-12-16T14:32:45.574Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "title",
+        "after": ""
+      },
+      {
+        "field": "originalTitle",
+        "after": "Hentai Fantasy World"
+      },
+      {
+        "field": "developerIds",
+        "after": [
+          "dev-who-we-are-games-cd7f6ced022c0a87"
+        ]
+      },
+      {
+        "field": "releaseStatus",
+        "after": "released"
+      },
+      {
+        "field": "engine",
+        "after": null
+      },
+      {
+        "field": "year",
+        "after": null
+      },
+      {
+        "field": "genres",
+        "after": []
+      },
+      {
+        "field": "adultContent",
+        "after": {
+          "level": "erotic"
+        }
+      },
+      {
+        "field": "trash",
+        "after": true
+      },
+      {
+        "field": "localization.uk",
+        "after": "unavailable"
+      },
+      {
+        "field": "localization.ru",
+        "after": "unavailable"
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-06824e4e-63cc-4539-bd07-51e04c931f66",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/2102000/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "regionalAvailability",
+        "after": []
+      },
+      {
+        "field": "steam",
+        "after": {
+          "appId": "2102000",
+          "listingStatus": "unknown"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-06779e9e-2cdb-4e54-b715-2b331ee5c60d",
+    "proposalId": "catalog:0680f427-eb11-4353-bd17-f79eb8e2db4a",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-mission-bombass-2ccabcae1c388bde"
+    },
+    "appliedAt": "2026-12-16T14:33:50.669Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "title",
+        "after": ""
+      },
+      {
+        "field": "originalTitle",
+        "after": "HENTAI: MISSION BOMBASS"
+      },
+      {
+        "field": "developerIds",
+        "after": [
+          "dev-who-we-are-games-cd7f6ced022c0a87"
+        ]
+      },
+      {
+        "field": "releaseStatus",
+        "after": "released"
+      },
+      {
+        "field": "engine",
+        "after": null
+      },
+      {
+        "field": "year",
+        "after": null
+      },
+      {
+        "field": "genres",
+        "after": []
+      },
+      {
+        "field": "adultContent",
+        "after": {
+          "level": "erotic"
+        }
+      },
+      {
+        "field": "trash",
+        "after": true
+      },
+      {
+        "field": "localization.uk",
+        "after": "available"
+      },
+      {
+        "field": "localization.ru",
+        "after": "available"
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-f9b246dc-b359-4ac5-8ff4-1bf8199fe301",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/2271560/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "regionalAvailability",
+        "after": []
+      },
+      {
+        "field": "steam",
+        "after": {
+          "appId": "2271560",
+          "listingStatus": "unknown"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-c20f6106-3399-46b5-bb90-ae1c7182c9f4",
+    "proposalId": "catalog:61bfe022-94f8-49f1-bb16-ff92d37d6a34",
+    "subject": {
+      "kind": "game",
+      "id": "game-h-e-n-t-a-l-k-e-r-30b23525a878db78"
+    },
+    "appliedAt": "2026-12-16T14:34:36.168Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "title",
+        "after": ""
+      },
+      {
+        "field": "originalTitle",
+        "after": "H.E.N.T.A.L.K.E.R."
+      },
+      {
+        "field": "developerIds",
+        "after": [
+          "dev-who-we-are-games-cd7f6ced022c0a87"
+        ]
+      },
+      {
+        "field": "releaseStatus",
+        "after": "released"
+      },
+      {
+        "field": "engine",
+        "after": null
+      },
+      {
+        "field": "year",
+        "after": null
+      },
+      {
+        "field": "genres",
+        "after": []
+      },
+      {
+        "field": "adultContent",
+        "after": {
+          "level": "erotic"
+        }
+      },
+      {
+        "field": "trash",
+        "after": true
+      },
+      {
+        "field": "localization.uk",
+        "after": "available"
+      },
+      {
+        "field": "localization.ru",
+        "after": "available"
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-db8c220f-563b-4ad7-9902-fdf78978ffee",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/2927880/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "regionalAvailability",
+        "after": []
+      },
+      {
+        "field": "steam",
+        "after": {
+          "appId": "2927880",
+          "listingStatus": "unknown"
+        }
+      }
+    ]
   }
 ]

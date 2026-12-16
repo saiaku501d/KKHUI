@@ -69,8 +69,8 @@ const payload = JSON.stringify({ entities, source: siteName }).replaceAll('<', '
     <section class="step">
       <h2><span class="num">4</span>Фільтри <button type="button" class="link-button" data-reset-filters>скинути</button></h2>
       <p class="legend">
-        Без позначок — усі записи. У групі — будь-яке з обраного; групи діють разом. З каталогу ігор сюди веде
-        «Вивантажити ці ігри» — з уже обраними там фільтрами.
+        Без позначок — усі записи. Клік — ✓ лише це, ще клік — ✕ без цього, третій — скинути. У групі — будь-яке з ✓;
+        групи діють разом. З каталогу ігор сюди веде «Вивантажити ці ігри» — з уже обраними там фільтрами.
       </p>
       {entities.map((entity, index) => (
         <div class="filters" data-filters={entity.key} hidden={index > 0}>
@@ -130,6 +130,9 @@ const payload = JSON.stringify({ entities, source: siteName }).replaceAll('<', '
   const filterBoxes = () => all<HTMLInputElement>(`[data-filters="${entityKey()}"] [data-group]`);
   const changedSince = () => page.querySelector<HTMLInputElement>(`[data-filters="${entityKey()}"] [data-changed-since]`)!;
   const query = () => page.querySelector<HTMLInputElement>(`[data-filters="${entityKey()}"] [data-query]`)!;
+  // A filter goes round, as in the catalog: off → ✓ only this → ✕ without this → off.
+  const states = ['', 'include', 'exclude'];
+  const setState = (box: HTMLInputElement, state: string) => { box.dataset.state = state; box.checked = state !== ''; };
   const choice = (name: string) => page.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)!.value;
 
   function selection() {
@@ -137,8 +140,12 @@ const payload = JSON.stringify({ entities, source: siteName }).replaceAll('<', '
     const picked = new Set(fieldBoxes().filter(box => box.checked).map(box => box.value));
     const fields = current.fields.filter(field => picked.has(field.id));
     const groups: Record<string, string[]> = {};
-    for (const box of filterBoxes()) if (box.checked) (groups[box.dataset.group!] ??= []).push(box.value);
-    const rows = filterRows(current.rows, { groups, changedSince: changedSince().value || undefined, query: query().value });
+    const exclude: Record<string, string[]> = {};
+    for (const box of filterBoxes()) {
+      if (box.dataset.state === 'include') (groups[box.dataset.group!] ??= []).push(box.value);
+      else if (box.dataset.state === 'exclude') (exclude[box.dataset.group!] ??= []).push(box.value);
+    }
+    const rows = filterRows(current.rows, { groups, exclude, changedSince: changedSince().value || undefined, query: query().value });
     return { current, fields, rows, options: { fields, skipSteam: current.key === 'games' && skipSteam.checked, origin: location.origin } };
   }
 
@@ -208,6 +215,10 @@ const payload = JSON.stringify({ entities, source: siteName }).replaceAll('<', '
   page.addEventListener('input', event => {
     if ((event.target as HTMLElement).matches('[data-query]')) update();
   });
+  page.addEventListener('click', event => {
+    const box = (event.target as HTMLElement).closest<HTMLInputElement>('input[data-group]');
+    if (box) setState(box, states[(states.indexOf(box.dataset.state ?? '') + 1) % states.length]);
+  }, true);
   page.addEventListener('change', event => {
     const target = event.target as HTMLInputElement;
     if (target.name === 'entity') {
@@ -228,7 +239,7 @@ const payload = JSON.stringify({ entities, source: siteName }).replaceAll('<', '
       for (const box of boxes) box.checked = on;
       update();
     } else if (target.hasAttribute('data-reset-filters')) {
-      for (const box of filterBoxes()) box.checked = false;
+      for (const box of filterBoxes()) setState(box, '');
       changedSince().value = '';
       query().value = '';
       update();
@@ -241,7 +252,8 @@ const payload = JSON.stringify({ entities, source: siteName }).replaceAll('<', '
     const radio = page.querySelector<HTMLInputElement>(`input[name="entity"][value="${CSS.escape(entityParam ?? '')}"]`);
     if (radio) radio.checked = true;
     for (const box of filterBoxes()) {
-      box.checked = params.getAll(box.dataset.group!).includes(box.value);
+      setState(box, params.getAll(box.dataset.group!).includes(box.value) ? 'include'
+        : params.getAll(`not-${box.dataset.group}`).includes(box.value) ? 'exclude' : '');
       if (box.checked) box.closest('details')!.open = true;
     }
     query().value = params.get('q') ?? '';
@@ -283,7 +295,9 @@ const payload = JSON.stringify({ entities, source: siteName }).replaceAll('<', '
   .filter summary{cursor:pointer;font-weight:600;font-size:.88rem}
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
   .chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border:1px solid #303948;border-radius:999px;font-size:.82rem}
-  .chip:has(input:checked){border-color:#6f86d6;background:#222c42}
+  .chip:has(input[data-state='include']){border-color:#6f86d6;background:#222c42}
+  .chip:has(input[data-state='exclude']){border-color:#b0707a;background:#3d262b;color:#ffd9de}
+  .chip:has(input[data-state='exclude'])::before{content:'✕'}
   .chip input{margin:0}
   .date{display:flex;align-items:center;gap:8px;font-size:.88rem;color:#c4ccda}
   .date input{background:#10141b;color:#e5ebf7;border:1px solid #303948;border-radius:7px;padding:4px 8px}

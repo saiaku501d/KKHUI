@@ -375,7 +375,8 @@ function detailHtml(item) {
       compare += `<p><a class="button" href="/news-editor?${escapeHtml(new URLSearchParams({ game: item.gameId, url: d.sourceUrls[0] }).toString())}">Відкрити в редакторі новин</a></p>`;
     }
     // A visitor's new game: the form of a new game with its link already there.
-    if (d.type === "new_game" && !item.gameId && sourceHref(d.sourceUrls?.[0])) {
+    // A new game, or a game found on a known developer's page (one like a catalog game links «Редагувати картку гри» too).
+    if ((d.type === "new_game" || d.type === "discovered_game") && (!item.gameId || d.type === "discovered_game") && sourceHref(d.sourceUrls?.[0])) {
       compare += `<p><a class="button" href="/game-editor/new?${escapeHtml(new URLSearchParams({ link: d.sourceUrls[0] }).toString())}">Створити гру з цим посиланням</a></p>`;
     }
     if (Array.isArray(d.sourceUrls)) {

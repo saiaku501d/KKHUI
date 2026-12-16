@@ -5,6 +5,9 @@ import developers from '../../data/developers.json';
 import { developerSuggestionFields, suggestionFields } from '../../../worker/suggestions.js';
 import { platformChoices } from '../../lib/platforms';
 import { projectContact } from '../../lib/project-contact';
+import ratingsSnapshot from '../../../data/external/game-ratings.json';
+import kuliSnapshot from '../../../data/external/kuli.json';
+import curatorSnapshot from '../../../data/external/steam-curator.json';
 import {
   allHistory, editPagePath, fieldsSummary, formatHistoryTime, historyDetail, originLabel, pendingEdits, pendingTitle, statusLabels,
 } from '../../lib/edit-history';
@@ -26,6 +29,14 @@ const subjectOf = (subject: { kind: 'game' | 'developer'; id: string } | null) =
   return developer ? { name: developer.name, href: `/developers/${developer.slug}/` } : null;
 };
 const newSubject = { game: 'Нова гра', developer: 'Новий розробник' } as const;
+
+// When the sources were last checked. The Worker keeps the time of the latest check (/api/sync-status), also of one
+// that changed nothing; until it answers, the page shows the latest reading in the data it was built with.
+const readings = [
+  kuliSnapshot.checkedAt, curatorSnapshot.checkedAt,
+  ...Object.values(ratingsSnapshot.entries as Record<string, Record<string, { checkedAt?: string }>>).flatMap(entry => Object.values(entry).map(source => source.checkedAt)),
+].filter((value): value is string => typeof value === 'string');
+const builtCheckedAt = readings.sort().at(-1) ?? null;
 
 const waiting = pendingEdits().map(edit => ({
   edit, subject: subjectOf(edit.subject),
@@ -50,6 +61,10 @@ const live = {
     <p class="lead">
       Каталог тримається на перевірених відомостях — і на тих, хто ними ділиться. Кожна пропозиція проходить перевірку;
       свою шукай нижче за номером, отриманим після надсилання.
+    </p>
+    {/* A sign of life between edits: when the stores and other sources were last checked. */}
+    <p class="sync-status" data-sync-status data-checked-at={builtCheckedAt} hidden>
+      <span aria-hidden="true">↻</span> Джерела перевірено <time></time>
     </p>
 
     {/* The ways to help, as buttons; the lists of edits follow. */}
@@ -115,6 +130,28 @@ const live = {
     </section>
   </main>
 </BaseLayout>
+
+<script>
+  // The time of the latest check of the sources: the Worker's, or the one of the build when it does not answer.
+  const status = document.querySelector<HTMLElement>('[data-sync-status]');
+  if (status) {
+    const show = (value: string | null | undefined) => {
+      const date = value ? new Date(value) : null;
+      if (!date || Number.isNaN(date.getTime())) return;
+      const time = status.querySelector('time')!;
+      time.dateTime = date.toISOString();
+      time.textContent = new Intl.DateTimeFormat('uk-UA', {
+        day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Kyiv',
+      }).format(date);
+      status.hidden = false;
+    };
+    const built = status.dataset.checkedAt;
+    fetch('/api/sync-status', { headers: { accept: 'application/json' } })
+      .then(response => (response.ok ? response.json() : null))
+      .then((answer: { checkedAt?: string | null } | null) => show([answer?.checkedAt, built].filter(Boolean).sort().at(-1)))
+      .catch(() => show(built));
+  }
+</script>
 
 <script>
   // As formatHistoryTime in lib/edit-history (not imported: it would bring the history's data into the script).
@@ -213,6 +250,8 @@ const live = {
 </script>
 
 <style>
+  .sync-status{display:flex;align-items:center;gap:6px;margin:-6px 0 16px;color:#9faec4;font-size:.82rem}
+  .sync-status time{color:#cfd8e6}
   .edits-page{width:min(100% - 32px, 900px);margin:36px auto 54px}
   h1{margin:0 0 14px;line-height:1.2}
   .actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:0 0 10px}

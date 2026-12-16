@@ -809,7 +809,7 @@
     ],
     "createdAt": "2026-11-21",
     "engine": "RPGM",
-    "updatedAt": "2026-12-07",
+    "updatedAt": "2026-12-13",
     "sourceDescriptions": [
       {
         "linkId": "link-9c1d07e6-426b-404c-83d2-acfcbc263840",
@@ -823,7 +823,19 @@
         "text": "Adelina Steinmeyer is heir to a small noble house that has fallen on hard times. Working as a journalist for the “Small Times” an independent publishing house in the capital of the Endar Empire.\n\nOpportunity knocks at her door as the head of the office intends to retire, offering her a chance to inherit the newspapers by taking part in a contest.\n\nWith the winds of rebellions and dissatisfaction brewing in the distant colonies of the empire. She must travel to the regions of conflict and write the best stories she can in hopes of earning her prize and restoring her house to its former glory.\n\nHer missions is easier said than done. The pressure to censor the events in favor of the Empire. The potential to use her writing to rally the Rebels. Or remain truly impartial and report the events as they happen. And adding to her troubles a string of robberies in the colony leave her with just the clothes on her back.\n\nWhich road will she walk? What will she be willing to do in order to claim her prize? And what misadventures await her?",
         "observedOn": "2026-12-07"
       }
-    ]
+    ],
+    "dates": {
+      "firstKnown": {
+        "date": "2019-10-15",
+        "kind": "first_public_mention",
+        "sourceUrl": "https://peter-snayde.itch.io/high-pressure/devlog/104731/thanks-and-bugfixed-version-soon"
+      },
+      "lastActivity": {
+        "date": "2022-02-12",
+        "kind": "game_update",
+        "sourceUrl": "https://peter-snayde.itch.io/high-pressure/devlog/346457/v61b"
+      }
+    }
   },
   {
     "id": "game-routes-into-the-tomorrow-600fb863329cefe9",
@@ -1088,8 +1100,21 @@
         "date": "2025-04-04",
         "kind": "game_update",
         "sourceUrl": "https://www.patreon.com/BlueDahilaGames/posts/silver-lining-0-125952549"
+      },
+      "firstKnown": {
+        "date": "2023-06-25",
+        "kind": "first_playable",
+        "sourceUrl": "https://www.patreon.com/BlueDahilaGames/posts/silver-lining-0-85069990"
       }
-    }
+    },
+    "sourceDescriptions": [
+      {
+        "linkId": "link-32113850-ce04-4242-950f-8905d4ee0c81",
+        "language": "en",
+        "text": "Silver Lining is a game set in a fictionalized version of 1940s America which will tell a story of a young refugee girl and her family fleeing the great war who gets entangled in a web of intrigue while trying to make ends meets in a completly foreign country. Love and heartbreak are guranteed, will your ending be sweet or bittersweet is up to you!",
+        "observedOn": "2026-12-12"
+      }
+    ]
   },
   {
     "id": "game-our-red-string-f3ca82a2dc3cdf89",
@@ -1697,7 +1722,7 @@
       }
     ],
     "createdAt": "2026-11-21",
-    "updatedAt": "2026-12-05",
+    "updatedAt": "2026-12-16",
     "dates": {
       "releaseMilestone": {
         "date": "2022-09-27",
@@ -1705,7 +1730,9 @@
         "sourceUrl": "https://store.steampowered.com/app/2084520/"
       }
     },
-    "year": 2022
+    "year": 2022,
+    "engine": null,
+    "trash": true
   },
   {
     "id": "game-hentai-secrets-82a396856e8a0e0d",
@@ -1756,7 +1783,7 @@
       }
     ],
     "createdAt": "2026-11-21",
-    "updatedAt": "2026-12-06",
+    "updatedAt": "2026-12-16",
     "dates": {
       "releaseMilestone": {
         "date": "2023-03-20",
@@ -1765,7 +1792,8 @@
       }
     },
     "year": 2023,
-    "engine": null
+    "engine": null,
+    "trash": true
   },
   {
     "id": "game-hentai-angel-smite-the-nazis-3e4511c258dc3ed6",
@@ -1816,7 +1844,7 @@
       }
     ],
     "createdAt": "2026-11-21",
-    "updatedAt": "2026-12-05",
+    "updatedAt": "2026-12-16",
     "engine": null,
     "dates": {
       "lastActivity": {
@@ -1829,7 +1857,8 @@
         "sourceUrl": "https://store.steampowered.com/app/2380590/"
       }
     },
-    "year": 2023
+    "year": 2023,
+    "trash": true
   },
   {
     "id": "game-st-maria-village-6019b853e56f3191",
@@ -2253,10 +2282,20 @@
         "label": "Steam",
         "url": "https://store.steampowered.com/app/1749420/",
         "public": true
+      },
+      {
+        "id": "link-bb033ee1-3812-0947-76da-95a4f9a2d58e",
+        "platform": "itch",
+        "label": "itch.io",
+        "url": "https://meowgical-games.itch.io/sand-story",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
       }
     ],
     "createdAt": "2026-11-21",
-    "updatedAt": "2026-12-10",
+    "updatedAt": "2026-12-14",
     "dates": {
       "releaseMilestone": {
         "date": "2021-10-27",
@@ -3082,10 +3121,20 @@
         "label": "Steam",
         "url": "https://store.steampowered.com/app/3710450/",
         "public": true
+      },
+      {
+        "id": "link-f86c8a28-fd9d-53e4-5bab-3454ff0882c8",
+        "platform": "website",
+        "label": "Офіційний сайт",
+        "url": "https://www.virtualgirlfriend.uk/",
+        "roles": [
+          "official"
+        ],
+        "public": true
       }
     ],
     "createdAt": "2026-11-21",
-    "updatedAt": "2026-12-05",
+    "updatedAt": "2026-12-13",
     "engine": null,
     "dates": {
       "releaseMilestone": {
@@ -3145,14 +3194,15 @@
       }
     ],
     "createdAt": "2026-11-21",
-    "updatedAt": "2026-12-05",
+    "updatedAt": "2026-12-13",
     "engine": null,
     "dates": {
       "releaseMilestone": {
         "date": "2026-11-12",
         "kind": "full_release"
       }
-    }
+    },
+    "titleTranslation": "Хтиві красуні: заборонені насолоди"
   },
   {
     "id": "game-desktop-companion-alt-girl-1753fe7a3fb36f59",
@@ -4232,5 +4282,245 @@
     "covers": {
       "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3395180/baf5159b5f4a39d53933ed05e19e732403ef3109/library_600x900_2x.jpg?t=1791825734"
     }
+  },
+  {
+    "id": "game-hentai-ussr-1a3ed0749259f4b2",
+    "slug": "hentai-ussr",
+    "title": "",
+    "originalTitle": "Hentai USSR",
+    "developerIds": [
+      "dev-who-we-are-games-cd7f6ced022c0a87"
+    ],
+    "releaseStatus": "released",
+    "engine": null,
+    "year": null,
+    "genres": [],
+    "localization": {
+      "uk": "available",
+      "ru": "available"
+    },
+    "adultContent": {
+      "level": "explicit"
+    },
+    "trash": true,
+    "regionalAvailability": [],
+    "steam": {
+      "appId": "3159680",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-6d850c9b-7643-4587-963a-16cf33c18c99",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/3159680/",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      }
+    ],
+    "createdAt": "2026-12-16",
+    "updatedAt": "2026-12-16"
+  },
+  {
+    "id": "game-hitler-on-the-moon-7f2cfea5057970c7",
+    "slug": "hitler-on-the-moon",
+    "title": "",
+    "originalTitle": "Hitler On The Moon",
+    "developerIds": [
+      "dev-who-we-are-games-cd7f6ced022c0a87"
+    ],
+    "releaseStatus": "released",
+    "engine": null,
+    "year": null,
+    "genres": [],
+    "localization": {
+      "uk": "unavailable",
+      "ru": "unavailable"
+    },
+    "adultContent": {
+      "level": "erotic"
+    },
+    "trash": true,
+    "regionalAvailability": [],
+    "steam": {
+      "appId": "1603200",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-51cdfeea-8a6a-439e-bab7-9b0364b6d4de",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/1603200/",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      }
+    ],
+    "createdAt": "2026-12-16",
+    "updatedAt": "2026-12-16"
+  },
+  {
+    "id": "game-hentai-mission-ukraine-a02aeb5f27233c77",
+    "slug": "hentai-mission-ukraine",
+    "title": "",
+    "originalTitle": "Hentai Mission Ukraine",
+    "developerIds": [
+      "dev-who-we-are-games-cd7f6ced022c0a87"
+    ],
+    "releaseStatus": "released",
+    "engine": null,
+    "year": null,
+    "genres": [],
+    "localization": {
+      "uk": "unavailable",
+      "ru": "unavailable"
+    },
+    "adultContent": {
+      "level": "erotic"
+    },
+    "trash": true,
+    "regionalAvailability": [],
+    "steam": {
+      "appId": "1929420",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-77387aa6-c3a4-454f-959e-fa87a8527c03",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/1929420/",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      }
+    ],
+    "createdAt": "2026-12-16",
+    "updatedAt": "2026-12-16"
+  },
+  {
+    "id": "game-hentai-fantasy-world-eefe15c9fbadf842",
+    "slug": "hentai-fantasy-world",
+    "title": "",
+    "originalTitle": "Hentai Fantasy World",
+    "developerIds": [
+      "dev-who-we-are-games-cd7f6ced022c0a87"
+    ],
+    "releaseStatus": "released",
+    "engine": null,
+    "year": null,
+    "genres": [],
+    "localization": {
+      "uk": "unavailable",
+      "ru": "unavailable"
+    },
+    "adultContent": {
+      "level": "erotic"
+    },
+    "trash": true,
+    "regionalAvailability": [],
+    "steam": {
+      "appId": "2102000",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-06824e4e-63cc-4539-bd07-51e04c931f66",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/2102000/",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      }
+    ],
+    "createdAt": "2026-12-16",
+    "updatedAt": "2026-12-16"
+  },
+  {
+    "id": "game-hentai-mission-bombass-2ccabcae1c388bde",
+    "slug": "hentai-mission-bombass",
+    "title": "",
+    "originalTitle": "HENTAI: MISSION BOMBASS",
+    "developerIds": [
+      "dev-who-we-are-games-cd7f6ced022c0a87"
+    ],
+    "releaseStatus": "released",
+    "engine": null,
+    "year": null,
+    "genres": [],
+    "localization": {
+      "uk": "available",
+      "ru": "available"
+    },
+    "adultContent": {
+      "level": "erotic"
+    },
+    "trash": true,
+    "regionalAvailability": [],
+    "steam": {
+      "appId": "2271560",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-f9b246dc-b359-4ac5-8ff4-1bf8199fe301",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/2271560/",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      }
+    ],
+    "createdAt": "2026-12-16",
+    "updatedAt": "2026-12-16"
+  },
+  {
+    "id": "game-h-e-n-t-a-l-k-e-r-30b23525a878db78",
+    "slug": "h-e-n-t-a-l-k-e-r",
+    "title": "",
+    "originalTitle": "H.E.N.T.A.L.K.E.R.",
+    "developerIds": [
+      "dev-who-we-are-games-cd7f6ced022c0a87"
+    ],
+    "releaseStatus": "released",
+    "engine": null,
+    "year": null,
+    "genres": [],
+    "localization": {
+      "uk": "available",
+      "ru": "available"
+    },
+    "adultContent": {
+      "level": "erotic"
+    },
+    "trash": true,
+    "regionalAvailability": [],
+    "steam": {
+      "appId": "2927880",
+      "listingStatus": "unknown"
+    },
+    "links": [
+      {
+        "id": "link-db8c220f-563b-4ad7-9902-fdf78978ffee",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/2927880/",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      }
+    ],
+    "createdAt": "2026-12-16",
+    "updatedAt": "2026-12-16"
   }
 ]

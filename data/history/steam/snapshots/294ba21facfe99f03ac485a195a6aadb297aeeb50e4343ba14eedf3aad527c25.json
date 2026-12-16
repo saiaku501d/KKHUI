@@ -1,0 +1,27 @@
+{
+  "sha256": "294ba21facfe99f03ac485a195a6aadb297aeeb50e4343ba14eedf3aad527c25",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-hentai-mission-bombass-2ccabcae1c388bde",
+    "appId": "2271560",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "HENTAI: MISSION BOMBASS",
+      "developers": [
+        "Who We Are Games"
+      ],
+      "publishers": [
+        "Who We Are Games"
+      ],
+      "supportedLanguagesRaw": "English<strong>*</strong>, Russian<strong>*</strong>, Ukrainian<strong>*</strong>, Traditional Chinese<br><strong>*</strong>languages with full audio support",
+      "isFree": false,
+      "releaseDate": "Jul 14, 2023",
+      "comingSoon": false,
+      "isEarlyAccess": false
+    }
+  }
+}

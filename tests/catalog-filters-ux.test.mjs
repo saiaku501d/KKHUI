@@ -30,7 +30,7 @@ test('Мультивибір: обидві нові групи включено 
   assert.match(catalog, /data-uk=\{card\.uk\}/);
   assert.match(catalog, /name="store" value=\{store\}/);
   assert.match(catalog, /name="uk" value=\{status\}/);
-  assert.match(catalog, /url\.searchParams\.append\(name, value\)/);
+  assert.match(catalog, /url\.searchParams\.append\(input\.name, input\.value\)/);
   assert.match(catalog, /params\.getAll\(input\.name\)/);
 });
 
@@ -62,10 +62,10 @@ test('На вузьких екранах картки заповнюють ко�
   assert.match(card, /\.cover-link\{[^}]*width:100%;height:auto;aspect-ratio:2\/3;/);
 });
 
-test('Оцінки: фільтр за групами загальної оцінки, як колір бейджа на сторінці гри', async () => {
-  assert.match(catalog, /const filterNames = \[[^\]]*'rating'/);
-  assert.match(catalog, /data-rating=\{card\.rating\}/);
-  assert.match(catalog, /name="rating" value=\{group\}/);
+test('Оцінки: групи загальної оцінки — для кольору бейджа на сторінці гри й сортування; фільтра в каталозі немає', async () => {
+  assert.doesNotMatch(catalog, /const filterNames = \[[^\]]*'rating'/);
+  assert.doesNotMatch(catalog, /name="rating"/);
+  assert.match(catalog, /<option value="rating">За оцінкою гравців<\/option>/);
   const { ratingGroupOf, ratingGroups } = await import('../src/lib/game-ratings.ts');
   const of = (percent, count) => ratingGroupOf({ overall: { percent, count }, sources: [] });
   assert.equal(of(70, 10), 'good');
@@ -77,4 +77,19 @@ test('Оцінки: фільтр за групами загальної оцін
   assert.deepEqual(Object.keys(ratingGroups), ['good', 'mixed', 'poor', 'few', 'none']);
   // The page's badge colour comes from the same groups.
   assert.match(readFileSync(new URL('../src/components/GameInfoSidebar.astro', import.meta.url), 'utf8'), /ratingGroupOf\(/);
+});
+
+test('фільтри по колу: ✓ лише це → ✕ без цього → скинути; ✕ в адресі як not-назва; порядок груп', () => {
+  assert.match(catalog, /const states: FilterState\[\] = \['', 'include', 'exclude'\];/);
+  assert.match(catalog, /setState\(input, states\[\(states\.indexOf\(stateOf\(input\)\) \+ 1\) % states\.length\]\)/);
+  assert.match(catalog, /!sel\.exclude\[name\]\.some\(val => own\[name\]\.includes\(val\)\)/);
+  assert.match(catalog, /url\.searchParams\.append\(`not-\$\{input\.name\}`, input\.value\)/);
+  assert.match(catalog, /params\.getAll\(`not-\$\{input\.name\}`\)/);
+  // An exclusion chip has the same text, its colour tells it apart; screen readers hear «без цього».
+  assert.doesNotMatch(catalog, /`не: /);
+  assert.match(catalog, /if \(state === 'exclude'\) chip\.dataset\.exclude = '';/);
+  // Status, then the Ukrainian localization, then the engine; tags folded by default.
+  const order = ['status', 'uk', 'engine', 'adult'].map(name => catalog.indexOf(`data-filter-group="${name}"`));
+  assert.deepEqual([...order].sort((a, b) => a - b), order);
+  assert.match(catalog, /\{allTags\.length > 0 && <details>\s*<summary>Теги/);
 });

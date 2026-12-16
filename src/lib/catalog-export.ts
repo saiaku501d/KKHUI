@@ -29,7 +29,7 @@ type Link = { id: string; platform: string; label?: string; url: string; roles?:
 type Game = {
   id: string; slug: string; title: string; originalTitle: string; titleTranslation?: string; developerIds: string[];
   releaseStatus: string; engine?: string | null; dates?: GameDates | null; covers?: Covers;
-  adultContent?: { level: string; unconfirmed?: true }; localization: { uk?: string; ru?: string };
+  adultContent?: { level: string; unconfirmed?: true }; trash?: true; localization: { uk?: string; ru?: string };
   regionalAvailability?: { linkId: string; regions: { ru: { access: string; purchase: string } } }[];
   steam?: { appId: number | string | null } | null; links: Link[];
   sourceDescriptions?: { linkId: string; language: string; text: string }[];
@@ -102,6 +102,7 @@ export const gameFields: ExportField[] = [
   { id: 'tags', label: 'Теги', section: S.main, origin: 'catalog', hint: 'За словником каталогу.' },
   { id: 'content', label: 'Вміст', section: S.main, origin: 'catalog', hint: 'Класифікація каталогу: відверта чи еротична.' },
   { id: 'contentConfirmed', label: 'Вміст підтверджено', section: S.main, origin: 'catalog' },
+  { id: 'trash', label: 'Треш', section: S.main, origin: 'catalog', hint: 'Позначка каталогу: гра зроблена абияк заради хайпу чи продажу.' },
   { id: 'ukLocalization', label: 'Українська локалізація', section: S.languages, origin: 'raw', steam: true },
   { id: 'kuliLocalization', label: 'КУЛІ: локалізація', section: S.languages, origin: 'raw', hint: 'Чия, що перекладено й як — за КУЛІ.' },
   { id: 'kuliPage', label: 'КУЛІ: сторінка', section: S.languages, origin: 'raw', url: true },
@@ -174,6 +175,7 @@ function gameRow(game: Game): ExportRow {
     tags: list(tags.map(tag => tag.label)),
     content: game.adultContent ? adultContentLabels[game.adultContent.level] ?? game.adultContent.level : null,
     contentConfirmed: game.adultContent ? !game.adultContent.unconfirmed : null,
+    trash: game.trash === true,
     ukLocalization: availabilityLabels[uk] ?? uk,
     kuliLocalization: kuli?.summary ?? null,
     kuliPage: kuli?.url ?? null,
@@ -231,6 +233,7 @@ function gameRow(game: Game): ExportRow {
       developer: game.developerIds,
       rating: [ratingGroup],
       curator: [review?.rating ?? 'none'],
+      trash: [game.trash ? 'yes' : 'no'],
       steam: [appId ? 'yes' : 'no'],
       warnings: [warnings?.severity ?? 'none'],
     },
@@ -353,6 +356,7 @@ export function exportEntities(): ExportEntity[] {
     { id: 'store', label: 'Майданчики', options: options(gameRows, 'store', stores, false) },
     { id: 'engine', label: 'Рушій', options: options(gameRows, 'engine', engines, false) },
     { id: 'rating', label: 'Оцінки', options: options(gameRows, 'rating', ratingLabels) },
+    { id: 'trash', label: 'Треш', options: options(gameRows, 'trash', { no: 'Без трешу', yes: 'Лише треш' }) },
     { id: 'curator', label: curatorName, options: options(gameRows, 'curator', curatorRatingLabels) },
     { id: 'warnings', label: 'Застереження', options: options(gameRows, 'warnings', warningLabels) },
     { id: 'tag', label: 'Теги', options: options(gameRows, 'tag', tagLabels, false), long: true },

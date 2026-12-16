@@ -1,0 +1,27 @@
+{
+  "sha256": "cacef486311be3583e438a6e0051f39817fdd620067059806747513fd700e389",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-h-e-n-t-a-l-k-e-r-30b23525a878db78",
+    "appId": "2927880",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "H.E.N.T.A.L.K.E.R.",
+      "developers": [
+        "Who We Are Games"
+      ],
+      "publishers": [
+        "Who We Are Games"
+      ],
+      "supportedLanguagesRaw": "English<strong>*</strong>, Simplified Chinese, Russian, Ukrainian<br><strong>*</strong>languages with full audio support",
+      "isFree": false,
+      "releaseDate": "Jun 17, 2024",
+      "comingSoon": false,
+      "isEarlyAccess": false
+    }
+  }
+}

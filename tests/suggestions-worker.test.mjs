@@ -373,3 +373,17 @@ test('сповіщення в Telegram: номер, гра, назви полі�
   assert.equal((await call(post(good), environment, { fetcher: refusing, waitUntil })).status, 201);
   assert.deepEqual(await Promise.all(pending.splice(0)), [false, true, false]);
 });
+
+test('API: час останньої перевірки джерел — записує лише модератор, читає будь-хто', async () => {
+  const environment = env();
+  const at = (method, headers = {}) => new Request(`${site}/api/sync-status`, { method, headers });
+  assert.deepEqual(await (await call(at('GET'), environment)).json(), { checkedAt: null });
+  assert.equal((await call(at('POST'), environment)).status, 401);
+  assert.equal((await call(at('POST', { authorization: 'Bearer wrong' }), environment)).status, 401);
+  const now = new Date('2026-12-15T06:31:00.000Z');
+  const saved = await call(at('POST', { authorization: 'Bearer moderator-token' }), environment, { now });
+  assert.deepEqual(await saved.json(), { checkedAt: '2026-12-15T06:31:00.000Z' });
+  await call(at('POST', { authorization: 'Bearer moderator-token' }), environment, { now: new Date('2026-12-18T06:30:00.000Z') });
+  assert.deepEqual(await (await call(at('GET'), environment)).json(), { checkedAt: '2026-12-18T06:30:00.000Z' });
+  assert.equal(environment.SUGGESTIONS.db.prepare('SELECT * FROM sync_status').all().length, 1);
+});
