@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PlatformLabel from '../components/PlatformLabel.astro';
-import { adultContentDescriptions, adultContentLabels, adultUnconfirmedDescription, adultUnconfirmedLabel } from '../lib/labels';
+import { adultContentDescriptions, adultContentLabels, adultUnconfirmedDescription, adultUnconfirmedLabel, trashDescription, trashLabel } from '../lib/labels';
 import { projectContact } from '../lib/project-contact';
 import { criticalPoints, severityLabels } from '../lib/warning-scores';
 import { developerTracker } from '../lib/developer-tracker';
@@ -140,6 +140,7 @@ const thanks: { name: string; url: string; platform?: string; kind: string; use:
         <div data-level={level}><dt>{adultContentLabels[level]}</dt><dd>{text}</dd></div>
       ))}
       <div data-unconfirmed><dt>{adultUnconfirmedLabel}</dt><dd>{adultUnconfirmedDescription}</dd></div>
+      <div data-trash><dt>{trashLabel}</dt><dd>{trashDescription}</dd></div>
     </dl>
 
     <h2>Застереження</h2>
@@ -210,6 +211,7 @@ const thanks: { name: string; url: string; platform?: string; kind: string; use:
   .levels div{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:start;padding:10px 14px;border:1px solid #303948;border-radius:9px;background:#181c25}
   .levels dt{justify-self:start;padding:3px 9px;border-radius:6px;font-size:.8rem;font-weight:700;background:#4a2a35;color:#ffd5dd}
   .levels [data-level='erotic'] dt{background:#4a3a1e;color:#ffe2b0}
+  .levels [data-trash] dt{background:#5a4a35;color:#f3e6d0}
   .levels [data-unconfirmed] dt{background:transparent;border:1px dashed #8a96aa;color:#c8d1df;font-weight:600}
   .levels dd{margin:0;color:#c4ccda;font-size:.9rem}
   @media (max-width:560px){ .levels div{grid-template-columns:1fr;gap:6px} }

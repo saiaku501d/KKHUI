@@ -77,6 +77,7 @@ export function formatHistoryValue(field: string, value: unknown, context: Histo
   if (field === 'war' && isObject(value)) {
     return [warStatusLabels[value.status] ?? value.status, value.unconfirmed ? 'не підтверджено' : '', value.note, value.sourceUrl].filter(Boolean).join(' · ');
   }
+  if (field === 'trash') return value === true ? 'Так' : '—';
   if (field === 'adultContent' && isObject(value)) {
     return `${adultContentLabels[value.level] ?? value.level}${value.unconfirmed ? ` (${adultUnconfirmedLabel.toLocaleLowerCase('uk')})` : ''}`;
   }

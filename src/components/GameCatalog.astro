@@ -2,7 +2,7 @@
 import games from '../data/games.json';
 import developers from '../data/developers.json';
 import GameCard from './GameCard.astro';
-import { adultContentDescriptions, adultContentLabels, releaseLabels } from '../lib/labels';
+import { adultContentDescriptions, adultContentLabels, releaseLabels, trashDescription } from '../lib/labels';
 import { getAvailableTagDefinitions, getGameTagIds, getGameDisplayTags } from '../lib/catalog-tags';
 import { catalogWarnings } from '../lib/catalog-warnings';
 import { getUkrainianLocalization } from '../lib/warning-scores';
@@ -22,6 +22,7 @@ type CatalogGame = {
   updatedAt?: string; createdAt?: string;
   adultContent?: { level: string; unconfirmed?: true };
   steam?: { appId?: string | number | null } | null;
+  trash?: true;
 };
 // JSON-імпорт TS іноді визначає порожні масиви як never[].
 // Структуру JSON окремо перевіряє npm run validate:data.
@@ -65,6 +66,8 @@ const allAdultChecks = (Object.keys(adultChecks) as (keyof typeof adultChecks)[]
 const ratingByGame = new Map(catalogGames.map(game => [game.id, ratingOfGame(game)]));
 const ratingGroupByGame = new Map(catalogGames.map(game => [game.id, ratingGroupOf(ratingByGame.get(game.id) ?? null)]));
 const allRatingGroups = (Object.keys(ratingGroups) as RatingGroup[]).filter(group => [...ratingGroupByGame.values()].includes(group));
+// Games marked as trash are hidden until «Показати треш» is on.
+const trashCount = catalogGames.filter(game => game.trash).length;
 // The curator «Кривавий GameDev»: the kind of its review of the game, or none.
 const allCuratorValues = Object.keys(curatorRatingLabels).filter(value => catalogGames.some(game => curatorFilterValue(game) === value));
 const allGenres = [...new Set(catalogGames.flatMap(g => g.genres))].sort((a,b) => a.localeCompare(b,'uk'));
@@ -158,6 +161,7 @@ const displayCards = catalogGames.map(game => {
             data-adult-check={card.adultCheck}
             data-rating={card.rating}
             data-curator={card.curator}
+            data-trash={card.game.trash ? '' : undefined}
             data-rating-rank={card.ratingRank}
             data-rating-count={card.ratingCount}
           >
@@ -170,6 +174,11 @@ const displayCards = catalogGames.map(game => {
 
     <aside id="catalog-facets" class="facets" aria-label="Фільтри каталогу">
       <div class="facets-heading"><h2>Фільтри</h2><span>Кілька значень у кожній групі</span></div>
+      {trashCount > 0 && (
+        <label class="option trash-toggle" title={trashDescription}>
+          <input id="catalog-show-trash" type="checkbox" /><span>Показати треш-ігри <small>({trashCount})</small></span>
+        </label>
+      )}
       <details open>
         <summary>Жанри <span>{allGenres.length}</span></summary>
         <fieldset data-filter-group="genre">
@@ -273,6 +282,8 @@ const displayCards = catalogGames.map(game => {
     const selectedChips = root.querySelector<HTMLElement>('#catalog-selected-chips')!;
     const mobileButton = root.querySelector<HTMLButtonElement>('#catalog-mobile-filters')!;
     const exportLink = root.querySelector<HTMLAnchorElement>('#catalog-export')!;
+    // Trash is hidden by default; «?trash=show» keeps it shown in a shared address.
+    const showTrash = root.querySelector<HTMLInputElement>('#catalog-show-trash');
     const labels = new Map(inputs.map(input => [input.name + '\0' + input.value, input.nextElementSibling?.textContent?.trim() ?? input.value]));
     const normalize = (s: string) => s.toLocaleLowerCase('uk-UA').trim();
     const parseList = (s?: string) => { try { const value = JSON.parse(s ?? '[]'); return Array.isArray(value) ? value.map(String) : []; } catch { return []; } };
@@ -289,12 +300,14 @@ const displayCards = catalogGames.map(game => {
         if (group.querySelector('input:checked')) group.open = true;
       }
       search.value = params.get('q') ?? '';
+      if (showTrash) showTrash.checked = params.get('trash') === 'show';
       sort.value = getCatalogSort(params.get('sort'));
       draw(false);
     }
     function writeUrl(sel: Record<FilterName,string[]>) {
       const url = new URL(location.href);
-      for (const name of [...filterNames,'q','sort']) url.searchParams.delete(name);
+      for (const name of [...filterNames,'q','sort','trash']) url.searchParams.delete(name);
+      if (showTrash?.checked) url.searchParams.set('trash', 'show');
       for (const name of filterNames) for (const value of sel[name]) url.searchParams.append(name, value);
       if (search.value.trim()) url.searchParams.set('q', search.value.trim());
       if (sort.value !== defaultCatalogSort) url.searchParams.set('sort', sort.value);
@@ -312,7 +325,8 @@ const displayCards = catalogGames.map(game => {
         const facetsForCard = data.get(card)!;
         const matchesFilters = filterNames.every(name => !sel[name].length || sel[name].some(val => facetsForCard[name].includes(val)));
         const matchesSearch = !query || normalize(card.dataset.search ?? '').includes(query);
-        card.hidden = !(matchesFilters && matchesSearch);
+        const trashShown = showTrash?.checked || card.dataset.trash === undefined;
+        card.hidden = !(matchesFilters && matchesSearch && trashShown);
         if (!card.hidden) count++;
       }
       counter.textContent = `Знайдено: ${count} із ${cards.length}`;
@@ -339,10 +353,12 @@ const displayCards = catalogGames.map(game => {
       const exportUrl = new URL('/export/', location.origin);
       for (const name of filterNames) for (const value of sel[name]) exportUrl.searchParams.append(name, value);
       if (search.value.trim()) exportUrl.searchParams.set('q', search.value.trim());
+      if (!showTrash?.checked) exportUrl.searchParams.set('trash', 'no');
       exportLink.href = `${exportUrl.pathname}${exportUrl.search}`;
     }
     for (const input of inputs) input.addEventListener('change', () => draw());
     search.addEventListener('input', () => draw());
+    showTrash?.addEventListener('change', () => draw());
     sort.addEventListener('change', () => draw());
     root.querySelector('#catalog-clear')?.addEventListener('click', () => {
       for (const input of inputs) input.checked = false;
@@ -384,6 +400,7 @@ const displayCards = catalogGames.map(game => {
   /* Фільтри лишаються на екрані під закріпленою шапкою; довгий список прокручується всередині. */
   .facets{position:sticky;top:calc(var(--header-height) + 12px);max-height:calc(100vh - var(--header-height) - 24px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;min-width:0;padding:14px;background:#1b2029;border:1px solid #303c4c;border-radius:10px}
   .facets-heading{margin-bottom:10px}.facets-heading h2{font-size:1.05rem;margin:0 0 3px}.facets-heading span{font-size:.69rem;color:#9aaac0}
+  .trash-toggle{margin:0 0 6px;font-size:.8rem}.trash-toggle small{color:#9daabe}
   .export-link{display:block;padding-top:10px;border-top:1px solid #354051;font-size:.76rem;color:#aec4ff}
   details{border-top:1px solid #354051;padding:10px 0}
   summary{cursor:pointer;display:flex;justify-content:space-between;gap:10px;font-size:.87rem;font-weight:650}

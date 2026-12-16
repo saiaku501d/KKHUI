@@ -2,7 +2,7 @@
 import GameCover from './GameCover.astro';
 import type { Covers } from '../lib/covers';
 import developers from '../data/developers.json';
-import { releaseLabels } from '../lib/labels';
+import { releaseLabels, trashDescription, trashLabel } from '../lib/labels';
 import { getGameTitles } from '../lib/game-titles';
 import { getEngineBadge } from '../lib/game-engines';
 import { getCardDate } from '../lib/game-dates';
@@ -27,6 +27,7 @@ interface Game {
   engine?: string | null;
   dates?: GameDates | null;
   localization: { uk: string };
+  trash?: true;
 }
 interface Props { game: Game; developerNames?: string[]; showBalance?: boolean; }
 const { game, developerNames = [], showBalance = false } = Astro.props;
@@ -66,6 +67,7 @@ const developerTitle = devs.map(dev => dev.name).join(', ') || 'Розробни
           {updatedAfterRelease && <span class="update-indicator" title="Є підтверджене оновлення гри після релізу"></span>}
         </span>
       )}
+      {game.trash && <span class="trash-badge" title={trashDescription}>{trashLabel}</span>}
     </div>
     {severity && (
       <span class="warning-badge" data-severity={severity} aria-hidden="true" title={warningLabel}>!</span>
@@ -93,10 +95,12 @@ const developerTitle = devs.map(dev => dev.name).join(', ') || 'Розробни
   .cover-link{position:relative;display:block;text-decoration:none;flex:none;width:100%;height:auto;aspect-ratio:2/3;overflow:hidden;background:#282d39;isolation:isolate;border:1px solid #303541;border-radius:10px;box-sizing:border-box;transition:border-color .2s,transform .2s}
   .cover-link:hover{border-color:#7788b0;transform:translateY(-2px)}
   .cover-link::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(to bottom,#10162088,transparent 22%,transparent 62%,#10162099)}
-  .cover-top-left{position:absolute;z-index:1;left:8px;top:8px;display:flex;align-items:flex-start;gap:5px;max-width:calc(100% - 52px)}
+  .cover-top-left{position:absolute;z-index:1;left:8px;top:8px;display:flex;flex-wrap:wrap;align-items:flex-start;gap:5px;max-width:calc(100% - 52px)}
   .status-badge,.date-badge,.engine-badge{display:inline-flex;align-items:center;max-width:100%;gap:5px;min-height:23px;padding:4px 7px;border-radius:5px;font-size:.66rem;line-height:1.25;font-weight:750;box-shadow:0 1px 5px #0007;white-space:nowrap;overflow:hidden}
   .status-badge{color:var(--badge-fg);background:var(--badge-bg)}
   .date-badge{color:#eff4fd;background:#141b28dd}
+  .trash-badge{display:inline-flex;align-items:center;min-height:23px;padding:4px 7px;border-radius:5px;font-size:.66rem;line-height:1.25;font-weight:750;white-space:nowrap;
+    color:#f3e6d0;background:#5a4a35ee;box-shadow:0 1px 5px #0007}
   .date-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .update-indicator{flex:0 0 7px;width:7px;height:7px;border-radius:50%;background:#5be2ab;box-shadow:0 0 0 2px #245942}
   .warning-badge{position:absolute;top:8px;right:8px;z-index:2;width:29px;height:29px;display:grid;place-items:center;border-radius:7px;background:#93611b;color:#fff;font-size:1rem;font-weight:800;box-shadow:0 1px 6px #0008}
