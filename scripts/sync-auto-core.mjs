@@ -14,7 +14,8 @@ export const syncSteps = [
   {id: "curator", label: "Куратор «Кривавий GameDev»", args: ["scripts/sync-steam-curator.mjs"], where: ["ci", "local"], minutes: 15,
     note: "На серверах — лише публічний список: відгуки на ігри для дорослих потребують входу в Steam (STEAM_LOGIN_SECURE у .env)."},
   {id: "kuli", label: "КУЛІ через «Ігровий пристанок»", args: ["scripts/sync-kuli.mjs"], where: ["ci", "local"], minutes: 5},
-  {id: "gravk", label: "GRAVK: сторінки ігор і розробників", args: ["scripts/sync-gravk.mjs"], where: ["ci", "local"], minutes: 15},
+  // GRAVK turns GitHub's servers away (HTTP 403): only on the editor's computer.
+  {id: "gravk", label: "GRAVK: сторінки ігор і розробників", args: ["scripts/sync-gravk.mjs"], where: ["local"], minutes: 15},
   {id: "itch-descriptions", label: "itch.io: описи", args: ["scripts/sync-itch-descriptions.mjs"], where: ["ci", "local"], minutes: 20, optional: true},
   {id: "news-itch", label: "itch.io: девлоги", args: ["scripts/sync-game-news.mjs", "--source", "itch"], where: ["ci", "local"], minutes: 20, optional: true},
   {id: "ratings-itch", label: "itch.io: оцінки", args: ["scripts/sync-ratings.mjs", "--source", "itch"], where: ["ci", "local"], minutes: 20, optional: true},

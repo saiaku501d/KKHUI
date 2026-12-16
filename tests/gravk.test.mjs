@@ -69,10 +69,13 @@ test('GRAVK на сайті: «Неофіційні ресурси» гри й �
   assert.equal(exportSource.match(/\{ id: 'gravk', label: 'GRAVK', options:/g).length, 2);
   assert.match(exportSource, /gravk: \[gravkPageOf\(\{ gameId: game\.id \}\) \? 'yes' : 'no'\]/);
   assert.match(file('src/pages/about.astro'), /name: 'GRAVK', url: 'https:\/\/gravk\.com\/'/);
-  assert.match(file('scripts/sync-auto-core.mjs'), /id: "gravk"[^\n]*where: \["ci", "local"\]/);
+  // GRAVK turns GitHub's servers away: only the local run.
+  assert.match(file('scripts/sync-auto-core.mjs'), /id: "gravk"[^\n]*where: \["local"\]/);
   // Light on GRAVK: a pause before each request, at most 30 games a run, a 429 stops the run.
   const sync = file('scripts/sync-gravk.mjs');
   assert.match(sync, /if \(requests\+\+\) await pause\(1000\);/);
   assert.match(sync, /\.slice\(0, gamesPerRun\)/);
   assert.match(sync, /response\.status === 429/);
+  // A 403 stops at once instead of asking about every game.
+  assert.match(sync, /if \(response\.status === 403\) throw new Stop\(/);
 });

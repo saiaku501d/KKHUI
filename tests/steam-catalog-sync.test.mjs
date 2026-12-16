@@ -16,7 +16,7 @@ test('Steam catalog sync keeps useful snapshots through incomplete and blocked r
     'scripts/review-queue.mjs','scripts/steam-cover-pipeline.mjs','scripts/steam-cover-lib.mjs',
     'scripts/catalog-edits.mjs','scripts/edit-fields.mjs','scripts/pending-edits.mjs','scripts/edit-history.mjs','scripts/catalog-import-edits.mjs','scripts/game-dates.mjs','scripts/itch-cover-lib.mjs','scripts/covers-core.mjs',
     'scripts/warning-claims-core.mjs','src/lib/warning-scores.ts','src/lib/labels.ts','src/lib/platforms.ts',
-    'scripts/check-steam-regions.mjs','scripts/steam-regions-core.mjs',
+    'scripts/check-steam-regions.mjs','scripts/steam-regions-core.mjs','scripts/steam-curator-core.mjs',
   ];
   for (const dir of ['scripts','src/lib','src/data','data/external','data/derived']) {
     await mkdir(join(fixture,dir),{recursive:true});
