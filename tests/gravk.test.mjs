@@ -63,6 +63,11 @@ test('розробник: зі знайденої гри без запитів, 
 test('GRAVK на сайті: «Неофіційні ресурси» гри й розробника, експорт, «Подяки», крок перевірки джерел', () => {
   assert.match(file('src/components/GameResources.astro'), /const gravk = gravkPageOf\(subject\);/);
   assert.match(file('src/lib/catalog-export.ts'), /\{ text: 'GRAVK — gravk\.com', url: gravk \}/);
+  // Its own field and filter in the export, for games and developers.
+  const exportSource = file('src/lib/catalog-export.ts');
+  assert.equal(exportSource.match(/\{ id: 'gravk', label: 'GRAVK', section: S\.links/g).length, 2);
+  assert.equal(exportSource.match(/\{ id: 'gravk', label: 'GRAVK', options:/g).length, 2);
+  assert.match(exportSource, /gravk: \[gravkPageOf\(\{ gameId: game\.id \}\) \? 'yes' : 'no'\]/);
   assert.match(file('src/pages/about.astro'), /name: 'GRAVK', url: 'https:\/\/gravk\.com\/'/);
   assert.match(file('scripts/sync-auto-core.mjs'), /id: "gravk"[^\n]*where: \["ci", "local"\]/);
   // Light on GRAVK: a pause before each request, at most 30 games a run, a 429 stops the run.
