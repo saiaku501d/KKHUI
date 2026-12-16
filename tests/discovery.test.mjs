@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  catalogKeys, developerSources, discoveryMessage, dueForCheck, gameKey, parseItchGame, parseItchProfile, parseSteamApp, parseSteamList,
-  relatedGame, seenEntry, steamListUrl, steamNameSources, titleStem, withDecisions,
+  bundleSeeds, catalogKeys, developerNames, developerSources, discoveryMessage, dueForCheck, gameKey, parseItchGame, parseItchProfile, parseSteamApp,
+  parseSteamList, prystanokApp, relatedGame, seenEntry, steamListUrl, steamNameSources, titleStem, withDecisions,
 } from '../scripts/discovery-core.mjs';
 
 const file = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
@@ -58,10 +58,12 @@ test('розбір сторінок: профіль і гра itch.io, спис�
   assert.deepEqual(parseSteamApp({ type: 'dlc', name: 'Y' }).signs, []);
 });
 
-test('реєстр: кандидат лишається, без ознак — повторна перевірка через 30 днів, відхилене не повертається', () => {
+test('реєстр: кандидат — для дорослих і з ознакою українськості; без ознак — повторна перевірка через 30 днів; відхилене не повертається', () => {
   const now = new Date('2026-12-15T10:00:00Z');
-  const candidate = seenEntry(undefined, { url: 'u', title: 'T', developerId: 'd', signs: ['теги: Adult'] }, now.toISOString());
+  const candidate = seenEntry(undefined, { url: 'u', title: 'T', developerId: 'd', signs: ['теги: Adult'], origin: ['розробник уже в каталозі'] }, now.toISOString());
   assert.equal(candidate.candidate, true);
+  // For adults, but nothing says it is Ukrainian: not a candidate.
+  assert.equal(seenEntry(undefined, { url: 'u', signs: ['Steam: лише для дорослих'], origin: [] }, now.toISOString()).candidate, undefined);
   assert.equal(candidate.foundAt, '2026-12-15');
   assert.equal(dueForCheck(candidate, now), false);
   const plain = seenEntry(undefined, { url: 'u', title: 'T', developerId: 'd', signs: [] }, '2026-11-01T00:00:00Z');
@@ -82,14 +84,20 @@ test('повідомлення в черзі: нова гра чи інша ст
   const games = [{ id: 'g', title: '', originalTitle: 'Call of Beyond', developerIds: ['d'] }];
   assert.equal(relatedGame('Call Of Beyond 0.8', 'd', games).id, 'g');
   assert.equal(relatedGame('Call Of Beyond 0.8', 'other', games), null);
-  const entry = { url: 'https://d.itch.io/cob-08', title: 'Call Of Beyond 0.8', developerId: 'd', signs: ['теги: Adult'], foundAt: '2026-12-15', ukrainian: true };
-  const fresh = discoveryMessage('itch:d.itch.io/cob-08', entry, 'Dev', 'https://d.itch.io/');
+  const entry = { url: 'https://d.itch.io/cob-08', title: 'Call Of Beyond 0.8', developerId: 'd', signs: ['теги: Adult'], origin: ['розробник уже в каталозі (Dev)'],
+    via: 'профіль itch.io https://d.itch.io/', foundAt: '2026-12-15', ukrainian: true };
+  const fresh = discoveryMessage('itch:d.itch.io/cob-08', entry, { developerName: 'Dev' });
   assert.equal(fresh.id, 'discovery:itch:d.itch.io/cob-08');
   assert.equal(fresh.type, 'discovered_game');
   assert.equal(fresh.gameId, null);
   assert.match(fresh.title, /^Можлива нова гра \(itch\.io\): Call Of Beyond 0\.8$/);
   assert.match(fresh.message, /українська мова/);
-  const version = discoveryMessage('itch:d.itch.io/cob-08', entry, 'Dev', 'https://d.itch.io/', games[0]);
+  assert.match(fresh.message, /Ознаки українського походження: розробник уже в каталозі \(Dev\)/);
+  assert.match(fresh.message, /Звідки: профіль itch\.io/);
+  const stranger = discoveryMessage('steam:9', { ...entry, developerId: undefined, developers: ['New Studio'], origin: ['КУЛІ: українська гра'] });
+  assert.match(stranger.message, /^Розробник: New Studio\./);
+  assert.equal(stranger.developerId, null);
+  const version = discoveryMessage('itch:d.itch.io/cob-08', entry, { developerName: 'Dev', related: games[0] });
   assert.equal(version.gameId, 'g');
   assert.match(version.title, /Інша сторінка гри «Call of Beyond»\?/);
 });
@@ -98,4 +106,33 @@ test('черга й панель знають «Можливу нову гру»
   assert.match(file('scripts/review-queue.mjs'), /"new_developer", "discovered_game", "other"/);
   assert.match(file('scripts/editor-panel.mjs'), /d\.type === "new_game" \|\| d\.type === "discovered_game"/);
   assert.match(file('scripts/sync-auto-core.mjs'), /id: "discovery"[^\n]*where: \["local"\]/);
+});
+
+test('«Ігровий пристанок»: лише для дорослих, ознаки українськості, комплекти', () => {
+  const names = developerNames([{ id: 'dl', name: 'DarkLight Studio', aliases: [{ name: 'Dark Light' }] }]);
+  const answer = (extra = {}, steam = {}) => ({
+    KuliGame: null, SteamCuratorReviews: [], SteamBloodyGame: null, ...extra,
+    SteamGame: { Type: 'Game', Name: 'X', Descriptor: 'AgeGated, AdultOnly', Localization: 'Text', Metadata: { Developers: ['New Studio'] },
+      Vendors: [{ Name: 'New Studio', UkrainianGamesDeveloped: 0, UkrainianGamesPublished: 0 }], Bundles: [], ...steam },
+  });
+  const plain = prystanokApp(answer(), names);
+  assert.deepEqual([plain.type, plain.title, plain.signs, plain.origin, plain.ukrainian], ['Game', 'X', ['Steam: лише для дорослих'], [], true]);
+  assert.deepEqual(prystanokApp(answer({}, { Descriptor: 'None' }), names).signs, []);
+  const signs = prystanokApp(answer({ KuliGame: { Origin: 'Ukrainian' }, SteamCuratorReviews: [{ CuratorId: 43011665 }], SteamBloodyGame: { AppId: 1 } },
+    { Vendors: [{ Name: 'New Studio', UkrainianGamesDeveloped: 2, UkrainianGamesPublished: 0 }] }), names).origin;
+  assert.equal(signs.length, 4);
+  const knownDev = prystanokApp(answer({}, { Metadata: { Developers: ['Dark Light'] } }), names);
+  assert.equal(knownDev.developerId, 'dl');
+  assert.match(knownDev.origin[0], /розробник уже в каталозі \(DarkLight Studio\)/);
+  assert.equal(prystanokApp({ SteamGame: null }), null);
+  assert.equal(prystanokApp(undefined), null);
+
+  const games = [{ id: 'g', title: 'Гра', steam: { appId: 1 } }, { id: 'h', title: 'Друга', steam: { appId: 2 } }];
+  const answers = new Map([
+    ['1', answer({}, { Bundles: [{ Id: 7, Name: 'Комплект', IncludedAppIds: [1, 2, 3, 4] }] })],
+    ['2', answer({}, { Bundles: [{ Id: 8, Name: 'Інший', IncludedAppIds: [4, 5] }] })],
+  ]);
+  const seeds = bundleSeeds(answers, games, catalogKeys(games));
+  assert.deepEqual([...seeds.keys()], ['3', '4', '5']);
+  assert.match(seeds.get('3'), /комплект Steam «Комплект» разом із «Гра» — https:\/\/store\.steampowered\.com\/bundle\/7\//);
 });
