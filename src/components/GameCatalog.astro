@@ -7,8 +7,7 @@ import { getAvailableTagDefinitions, getGameTagIds, getGameDisplayTags } from '.
 import { catalogWarnings } from '../lib/catalog-warnings';
 import { getUkrainianLocalization } from '../lib/warning-scores';
 import { compareCatalogCards, defaultCatalogSort, ratingRank, showBalancePoints } from '../lib/catalog-sort';
-import { ratingGroupOf, ratingGroups, ratingOfGame } from '../lib/game-ratings';
-import type { RatingGroup } from '../lib/game-ratings';
+import { ratingGroupOf, ratingOfGame } from '../lib/game-ratings';
 import { platformKey, platformName, sortLinks } from '../lib/platforms';
 import { curatorFilterValue, curatorName, curatorRatingLabels } from '../lib/steam-curator';
 
@@ -65,7 +64,6 @@ const allAdultChecks = (Object.keys(adultChecks) as (keyof typeof adultChecks)[]
 // Rating groups that occur in the catalog, in the order of ratingGroups.
 const ratingByGame = new Map(catalogGames.map(game => [game.id, ratingOfGame(game)]));
 const ratingGroupByGame = new Map(catalogGames.map(game => [game.id, ratingGroupOf(ratingByGame.get(game.id) ?? null)]));
-const allRatingGroups = (Object.keys(ratingGroups) as RatingGroup[]).filter(group => [...ratingGroupByGame.values()].includes(group));
 // Games marked as trash are hidden until «Показати треш» is on.
 const trashCount = catalogGames.filter(game => game.trash).length;
 // The curator «Кривавий GameDev»: the kind of its review of the game, or none.
@@ -103,8 +101,8 @@ const displayCards = catalogGames.map(game => {
     uk: JSON.stringify([ukByGame.get(game.id) ?? 'not_collected']),
     adult: JSON.stringify(game.adultContent ? [game.adultContent.level] : []),
     adultCheck: JSON.stringify([adultCheckOf(game)]),
-    rating: JSON.stringify([ratingGroupByGame.get(game.id) ?? 'none']),
     curator: JSON.stringify([curatorFilterValue(game)]),
+    trash: JSON.stringify(game.trash ? ['yes'] : []),
     ratingRank: ['good', 'mixed', 'poor'].includes(ratingGroupByGame.get(game.id) ?? 'none')
       ? ratingRank(ratingByGame.get(game.id)!.overall!.percent, ratingByGame.get(game.id)!.overall!.count) : -1,
     ratingCount: ratingByGame.get(game.id)?.overall?.count ?? 0,
@@ -159,9 +157,8 @@ const displayCards = catalogGames.map(game => {
             data-uk={card.uk}
             data-adult={card.adult}
             data-adult-check={card.adultCheck}
-            data-rating={card.rating}
             data-curator={card.curator}
-            data-trash={card.game.trash ? '' : undefined}
+            data-trash={card.trash}
             data-rating-rank={card.ratingRank}
             data-rating-count={card.ratingCount}
           >
@@ -173,31 +170,25 @@ const displayCards = catalogGames.map(game => {
     </div>
 
     <aside id="catalog-facets" class="facets" aria-label="Фільтри каталогу">
-      <div class="facets-heading"><h2>Фільтри</h2><span>Кілька значень у кожній групі</span></div>
-      {trashCount > 0 && (
-        <label class="option trash-toggle" title={trashDescription}>
-          <input id="catalog-show-trash" type="checkbox" /><span>Показати треш-ігри <small>({trashCount})</small></span>
-        </label>
-      )}
-      <details open>
-        <summary>Жанри <span>{allGenres.length}</span></summary>
-        <fieldset data-filter-group="genre">
-          <legend class="sr-only">Жанри</legend>
-          {allGenres.map(genre => <label class="option"><input type="checkbox" name="genre" value={genre}/><span>{genre}</span></label>)}
-        </fieldset>
-      </details>
-      {allTags.length > 0 && <details open>
-        <summary>Теги <span>{allTags.length}</span></summary>
-        <fieldset data-filter-group="tag"><legend class="sr-only">Теги</legend>
-          {allTags.map(tag => <label class="option"><input type="checkbox" name="tag" value={tag.id}/><span>{tag.label}</span></label>)}
-        </fieldset>
-      </details>}
+      <div class="facets-heading"><h2>Фільтри</h2><span>Клік — ✓ лише це, ще клік — ✕ без цього, третій — скинути. У групі — будь-яке з ✓.</span></div>
       <details open>
         <summary>Статус <span>{allStatuses.length}</span></summary>
         <fieldset data-filter-group="status"><legend class="sr-only">Статус</legend>
           {allStatuses.map(status => <label class="option"><input type="checkbox" name="status" value={status}/><span>{releaseLabels[status] ?? status}</span></label>)}
         </fieldset>
       </details>
+      <details open>
+        <summary>Українська локалізація <span>{allUkStatuses.length}</span></summary>
+        <fieldset data-filter-group="uk"><legend class="sr-only">Наявність української локалізації</legend>
+          {allUkStatuses.map(status => <label class="option"><input type="checkbox" name="uk" value={status}/><span>{ukLabels[status] ?? status}</span></label>)}
+        </fieldset>
+      </details>
+      {allEngines.length > 0 && <details open>
+        <summary>Рушій <span>{allEngines.length}</span></summary>
+        <fieldset data-filter-group="engine"><legend class="sr-only">Рушій</legend>
+          {allEngines.map(engine => <label class="option"><input type="checkbox" name="engine" value={engine}/><span>{engine}</span></label>)}
+        </fieldset>
+      </details>}
       <details open>
         <summary>Вміст <span>{adultLevels.length}</span></summary>
         <fieldset data-filter-group="adult"><legend class="sr-only">Вміст для дорослих</legend>
@@ -210,28 +201,23 @@ const displayCards = catalogGames.map(game => {
           {allAdultChecks.map(check => <label class="option"><input type="checkbox" name="adultCheck" value={check}/><span>{adultChecks[check]}</span></label>)}
         </fieldset>
       </details>}
-      {allEngines.length > 0 && <details open>
-        <summary>Рушій <span>{allEngines.length}</span></summary>
-        <fieldset data-filter-group="engine"><legend class="sr-only">Рушій</legend>
-          {allEngines.map(engine => <label class="option"><input type="checkbox" name="engine" value={engine}/><span>{engine}</span></label>)}
+      {allTags.length > 0 && <details>
+        <summary>Теги <span>{allTags.length}</span></summary>
+        <fieldset data-filter-group="tag"><legend class="sr-only">Теги</legend>
+          {allTags.map(tag => <label class="option"><input type="checkbox" name="tag" value={tag.id}/><span>{tag.label}</span></label>)}
+        </fieldset>
+      </details>}
+      {allGenres.length > 0 && <details>
+        <summary>Жанри <span>{allGenres.length}</span></summary>
+        <fieldset data-filter-group="genre">
+          <legend class="sr-only">Жанри</legend>
+          {allGenres.map(genre => <label class="option"><input type="checkbox" name="genre" value={genre}/><span>{genre}</span></label>)}
         </fieldset>
       </details>}
       {allStores.length > 0 && <details>
         <summary>Майданчики <span>{allStores.length}</span></summary>
         <fieldset data-filter-group="store"><legend class="sr-only">Майданчики розповсюдження</legend>
           {allStores.map(store => <label class="option"><input type="checkbox" name="store" value={store}/><span>{platformName(store)}</span></label>)}
-        </fieldset>
-      </details>}
-      <details open>
-        <summary>Українська локалізація <span>{allUkStatuses.length}</span></summary>
-        <fieldset data-filter-group="uk"><legend class="sr-only">Наявність української локалізації</legend>
-          {allUkStatuses.map(status => <label class="option"><input type="checkbox" name="uk" value={status}/><span>{ukLabels[status] ?? status}</span></label>)}
-        </fieldset>
-      </details>
-      {allRatingGroups.length > 1 && <details>
-        <summary>Оцінки <span>{allRatingGroups.length}</span></summary>
-        <fieldset data-filter-group="rating"><legend class="sr-only">Оцінки гравців у Steam та itch.io</legend>
-          {allRatingGroups.map(group => <label class="option"><input type="checkbox" name="rating" value={group}/><span>{ratingGroups[group]}</span></label>)}
         </fieldset>
       </details>}
       {allCuratorValues.length > 1 && <details>
@@ -246,6 +232,13 @@ const displayCards = catalogGames.map(game => {
           {allDevelopers.map(dev => <label class="option"><input type="checkbox" name="developer" value={dev.id}/><span>{dev.name}</span></label>)}
         </fieldset>
       </details>
+      {/* Trash: excluded (✕) by default, so the catalog opens without it. */}
+      {trashCount > 0 && <details open>
+        <summary>Треш <span>{trashCount}</span></summary>
+        <fieldset data-filter-group="trash"><legend class="sr-only">Треш-ігри</legend>
+          <label class="option" title={trashDescription}><input type="checkbox" name="trash" value="yes" data-default="exclude"/><span>Треш-ігри</span></label>
+        </fieldset>
+      </details>}
       {/* The same filters and more fields: the export starts from what is chosen here. */}
       <a id="catalog-export" class="export-link" href="/export/">Вивантажити ці ігри — експорт даних</a>
     </aside>
@@ -258,8 +251,11 @@ const displayCards = catalogGames.map(game => {
   const root = document.getElementById('game-catalog');
   if (root) {
     const catalogState = root.dataset;
-    const filterNames = ['genre','tag','status','adult','adultCheck','rating','curator','engine','store','uk','developer'] as const;
+    const filterNames = ['genre','tag','status','adult','adultCheck','curator','engine','store','uk','developer','trash'] as const;
     type FilterName = typeof filterNames[number];
+    // A filter goes round: off → ✓ include (only games with it) → ✕ exclude (games without it) → off.
+    type FilterState = '' | 'include' | 'exclude';
+    const states: FilterState[] = ['', 'include', 'exclude'];
     const facets = root.querySelector<HTMLElement>('#catalog-facets');
     const inputs = [...root.querySelectorAll<HTMLInputElement>('input[type="checkbox"][name]')];
     const search = root.querySelector<HTMLInputElement>('#catalog-search')!;
@@ -282,33 +278,64 @@ const displayCards = catalogGames.map(game => {
     const selectedChips = root.querySelector<HTMLElement>('#catalog-selected-chips')!;
     const mobileButton = root.querySelector<HTMLButtonElement>('#catalog-mobile-filters')!;
     const exportLink = root.querySelector<HTMLAnchorElement>('#catalog-export')!;
-    // Trash is hidden by default; «?trash=show» keeps it shown in a shared address.
-    const showTrash = root.querySelector<HTMLInputElement>('#catalog-show-trash');
     const labels = new Map(inputs.map(input => [input.name + '\0' + input.value, input.nextElementSibling?.textContent?.trim() ?? input.value]));
+    const labelOf = (input: HTMLInputElement) => labels.get(input.name + '\0' + input.value) ?? input.value;
     const normalize = (s: string) => s.toLocaleLowerCase('uk-UA').trim();
     const parseList = (s?: string) => { try { const value = JSON.parse(s ?? '[]'); return Array.isArray(value) ? value.map(String) : []; } catch { return []; } };
     const data = new Map(cards.map(card => [card, Object.fromEntries(filterNames.map(n => [n, parseList(card.dataset[n])])) as Record<FilterName,string[]>]));
 
-    function selected(): Record<FilterName, string[]> {
-      return Object.fromEntries(filterNames.map(n => [n,inputs.filter(x => x.name === n && x.checked).map(x => x.value)])) as Record<FilterName,string[]>;
+    const stateOf = (input: HTMLInputElement) => (input.dataset.state ?? '') as FilterState;
+    /** The state a filter has when nothing in the address says otherwise (trash: excluded). */
+    const defaultOf = (input: HTMLInputElement) => (input.dataset.default ?? '') as FilterState;
+    function setState(input: HTMLInputElement, state: FilterState) {
+      input.dataset.state = state;
+      input.checked = state !== '';
+      input.setAttribute('aria-label', `${labelOf(input)}${state === 'include' ? ' — лише це' : state === 'exclude' ? ' — без цього' : ''}`);
     }
+    function selected() {
+      const pick = (state: FilterState) => Object.fromEntries(filterNames.map(n => [n, inputs.filter(x => x.name === n && stateOf(x) === state).map(x => x.value)])) as Record<FilterName,string[]>;
+      return { include: pick('include'), exclude: pick('exclude') };
+    }
+    // In the address: «name=value» for ✓, «not-name=value» for ✕. A filter with a default state (trash) writes
+    // only a change from it: «trash=show» (off) or «trash=yes» (only trash).
     function readUrl() {
       const params = new URLSearchParams(location.search);
-      for (const input of inputs) input.checked = params.getAll(input.name).includes(input.value);
-      // Згорнута група відкривається, якщо в ній уже вибрано фільтр.
+      for (const input of inputs) {
+        if (input.dataset.default) {
+          const value = params.get(input.name);
+          setState(input, value === 'show' ? '' : value === input.value ? 'include' : defaultOf(input));
+          continue;
+        }
+        setState(input, params.getAll(input.name).includes(input.value) ? 'include'
+          : params.getAll(`not-${input.name}`).includes(input.value) ? 'exclude' : '');
+      }
+      // A folded group opens when something in it differs from its default.
       for (const group of facets?.querySelectorAll<HTMLDetailsElement>('details') ?? []) {
-        if (group.querySelector('input:checked')) group.open = true;
+        if ([...group.querySelectorAll<HTMLInputElement>('input')].some(input => stateOf(input) !== defaultOf(input))) group.open = true;
       }
       search.value = params.get('q') ?? '';
-      if (showTrash) showTrash.checked = params.get('trash') === 'show';
       sort.value = getCatalogSort(params.get('sort'));
       draw(false);
     }
-    function writeUrl(sel: Record<FilterName,string[]>) {
+    function writeFilters(url: URL, forExport = false) {
+      for (const input of inputs) {
+        const state = stateOf(input);
+        if (input.dataset.default) {
+          // The export has «trash=yes|no»; the catalog keeps its default out of the address.
+          if (forExport) {
+            if (state === 'include') url.searchParams.append(input.name, 'yes');
+            else if (state === 'exclude') url.searchParams.append(input.name, 'no');
+          } else if (state !== defaultOf(input)) url.searchParams.set(input.name, state === '' ? 'show' : input.value);
+          continue;
+        }
+        if (state === 'include') url.searchParams.append(input.name, input.value);
+        else if (state === 'exclude') url.searchParams.append(`not-${input.name}`, input.value);
+      }
+    }
+    function writeUrl() {
       const url = new URL(location.href);
-      for (const name of [...filterNames,'q','sort','trash']) url.searchParams.delete(name);
-      if (showTrash?.checked) url.searchParams.set('trash', 'show');
-      for (const name of filterNames) for (const value of sel[name]) url.searchParams.append(name, value);
+      for (const name of [...filterNames, ...filterNames.map(name => `not-${name}`), 'q', 'sort']) url.searchParams.delete(name);
+      writeFilters(url);
       if (search.value.trim()) url.searchParams.set('q', search.value.trim());
       if (sort.value !== defaultCatalogSort) url.searchParams.set('sort', sort.value);
       history.replaceState(null,'',url);
@@ -322,46 +349,49 @@ const displayCards = catalogGames.map(game => {
       container.replaceChildren(...ordered);
       let count = 0;
       for (const card of ordered) {
-        const facetsForCard = data.get(card)!;
-        const matchesFilters = filterNames.every(name => !sel[name].length || sel[name].some(val => facetsForCard[name].includes(val)));
+        const own = data.get(card)!;
+        // In a group: any of the ✓ values, and none of the ✕ ones. Groups apply together.
+        const matchesFilters = filterNames.every(name =>
+          (!sel.include[name].length || sel.include[name].some(val => own[name].includes(val)))
+          && !sel.exclude[name].some(val => own[name].includes(val)));
         const matchesSearch = !query || normalize(card.dataset.search ?? '').includes(query);
-        const trashShown = showTrash?.checked || card.dataset.trash === undefined;
-        card.hidden = !(matchesFilters && matchesSearch && trashShown);
+        card.hidden = !(matchesFilters && matchesSearch);
         if (!card.hidden) count++;
       }
       counter.textContent = `Знайдено: ${count} із ${cards.length}`;
       titleCounter.textContent = `(${count})`;
       empty.hidden = count !== 0;
       selectedChips.replaceChildren();
-      const chips = filterNames.flatMap(name => sel[name].map(value => ({name,value})));
-      selectedBar.hidden = chips.length === 0 && !search.value.trim();
-      for (const {name,value} of chips) {
+      // Chips for what differs from the defaults; a click puts the filter back to its default.
+      const changed = inputs.filter(input => stateOf(input) !== defaultOf(input));
+      selectedBar.hidden = changed.length === 0 && !search.value.trim();
+      for (const input of changed) {
+        const state = stateOf(input);
+        const text = input.dataset.default && state === '' ? `з: ${labelOf(input)}` : state === 'exclude' ? `не: ${labelOf(input)}` : labelOf(input);
         const chip = document.createElement('button');
         chip.type = 'button';
         chip.className = 'active-chip';
-        chip.textContent = `${labels.get(name + '\0' + value) ?? value} ×`;
-        chip.setAttribute('aria-label',`Прибрати фільтр ${labels.get(name + '\0' + value) ?? value}`);
-        chip.addEventListener('click', () => {
-          const input = inputs.find(x => x.name === name && x.value === value);
-          if (input) input.checked = false;
-          draw();
-        });
+        if (state === 'exclude') chip.dataset.exclude = '';
+        chip.textContent = `${text} ×`;
+        chip.setAttribute('aria-label', `Прибрати фільтр ${text}`);
+        chip.addEventListener('click', () => { setState(input, defaultOf(input)); draw(); });
         selectedChips.append(chip);
       }
-      if (updateUrl) writeUrl(sel);
+      if (updateUrl) writeUrl();
       // The export opens with the same filters and search.
       const exportUrl = new URL('/export/', location.origin);
-      for (const name of filterNames) for (const value of sel[name]) exportUrl.searchParams.append(name, value);
+      writeFilters(exportUrl, true);
       if (search.value.trim()) exportUrl.searchParams.set('q', search.value.trim());
-      if (!showTrash?.checked) exportUrl.searchParams.set('trash', 'no');
       exportLink.href = `${exportUrl.pathname}${exportUrl.search}`;
     }
-    for (const input of inputs) input.addEventListener('change', () => draw());
+    for (const input of inputs) input.addEventListener('click', () => {
+      setState(input, states[(states.indexOf(stateOf(input)) + 1) % states.length]);
+      draw();
+    });
     search.addEventListener('input', () => draw());
-    showTrash?.addEventListener('change', () => draw());
     sort.addEventListener('change', () => draw());
     root.querySelector('#catalog-clear')?.addEventListener('click', () => {
-      for (const input of inputs) input.checked = false;
+      for (const input of inputs) setState(input, defaultOf(input));
       search.value = '';
       draw();
     });
@@ -400,7 +430,6 @@ const displayCards = catalogGames.map(game => {
   /* Фільтри лишаються на екрані під закріпленою шапкою; довгий список прокручується всередині. */
   .facets{position:sticky;top:calc(var(--header-height) + 12px);max-height:calc(100vh - var(--header-height) - 24px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;min-width:0;padding:14px;background:#1b2029;border:1px solid #303c4c;border-radius:10px}
   .facets-heading{margin-bottom:10px}.facets-heading h2{font-size:1.05rem;margin:0 0 3px}.facets-heading span{font-size:.69rem;color:#9aaac0}
-  .trash-toggle{margin:0 0 6px;font-size:.8rem}.trash-toggle small{color:#9daabe}
   .export-link{display:block;padding-top:10px;border-top:1px solid #354051;font-size:.76rem;color:#aec4ff}
   details{border-top:1px solid #354051;padding:10px 0}
   summary{cursor:pointer;display:flex;justify-content:space-between;gap:10px;font-size:.87rem;font-weight:650}
@@ -409,9 +438,13 @@ const displayCards = catalogGames.map(game => {
   .option{position:relative;cursor:pointer}.option input{position:absolute;opacity:0;inset:0;cursor:pointer}
   .option span{display:block;border:1px solid #445067;border-radius:7px;padding:6px 9px;background:#242c38;color:#cdd9eb;font-size:.76rem;line-height:1.2;max-width:240px;overflow-wrap:anywhere}
   .option input:checked + span{background:#2b5b77;border-color:#70a5c0;color:white}
+  .option input[data-state='include'] + span::before{content:'✓ '}
+  .option input[data-state='exclude'] + span{background:#4a2a30;border-color:#b0707a;color:#ffd9de}
+  .option input[data-state='exclude'] + span::before{content:'✕ '}
   .option input:focus-visible + span{outline:2px solid #b4d3ff;outline-offset:3px}
   .selected-bar{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:14px 0}
   .selected-chips{display:flex;flex-wrap:wrap;gap:7px}
+  :global(.active-chip[data-exclude]){border-color:#8a5560;background:#3d262b;color:#ffd9de}
   :global(.active-chip),.clear-button{border:1px solid #526785;background:#253c57;color:#d9eaff;border-radius:6px;padding:6px 9px;cursor:pointer;font:inherit;font-size:.75rem}
   .clear-button{background:transparent;white-space:nowrap}
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

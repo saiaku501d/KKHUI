@@ -19,13 +19,16 @@ test('треш: поле гри — лише true або нічого; пере�
   assert.equal(formatHistoryValue('trash', undefined, context), '—');
 });
 
-test('треш у каталозі прихований за замовчуванням, «Показати треш-ігри» й ?trash=show; експорт — з тим самим', () => {
+test('треш у каталозі — група в самому низу, ✕ за замовчуванням; ?trash=show і ?trash=yes; експорт — з тим самим', () => {
   const catalog = file('src/components/GameCatalog.astro');
-  assert.match(catalog, /data-trash=\{card\.game\.trash \? '' : undefined\}/);
-  assert.match(catalog, /<input id="catalog-show-trash" type="checkbox" \/>/);
-  assert.match(catalog, /const trashShown = showTrash\?\.checked \|\| card\.dataset\.trash === undefined;/);
-  assert.match(catalog, /showTrash\.checked = params\.get\('trash'\) === 'show'/);
-  assert.match(catalog, /if \(!showTrash\?\.checked\) exportUrl\.searchParams\.set\('trash', 'no'\)/);
+  assert.match(catalog, /trash: JSON\.stringify\(game\.trash \? \['yes'\] : \[\]\)/);
+  assert.match(catalog, /data-trash=\{card\.trash\}/);
+  assert.match(catalog, /<input type="checkbox" name="trash" value="yes" data-default="exclude"\/>/);
+  // The last group of the filters, before the link to the export.
+  assert.ok(catalog.indexOf('data-filter-group="trash"') > catalog.indexOf('data-filter-group="developer"'));
+  assert.ok(catalog.indexOf('data-filter-group="trash"') < catalog.indexOf('id="catalog-export"'));
+  assert.match(catalog, /setState\(input, value === 'show' \? '' : value === input\.value \? 'include' : defaultOf\(input\)\)/);
+  assert.match(catalog, /else if \(state === 'exclude'\) url\.searchParams\.append\(input\.name, 'no'\)/);
   const exportSource = file('src/lib/catalog-export.ts');
   assert.match(exportSource, /trash: \[game\.trash \? 'yes' : 'no'\]/);
   assert.match(exportSource, /\{ id: 'trash', label: 'Треш', options:/);

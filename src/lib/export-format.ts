@@ -71,13 +71,16 @@ export function profileFields(profile: ExportProfileId, fields: ExportField[]): 
   return picked.map(field => field.id);
 }
 
-export type ExportFilter = { groups: Record<string, string[]>; changedSince?: string; query?: string };
+/** groups: in each, any of these values (✓); exclude: none of these (✕). */
+export type ExportFilter = { groups: Record<string, string[]>; exclude?: Record<string, string[]>; changedSince?: string; query?: string };
 
 /** Rows that pass every filter group with something chosen (any of its chosen values) and the date. */
 export function filterRows(rows: ExportRow[], filter: ExportFilter): ExportRow[] {
   const groups = Object.entries(filter.groups).filter(([, values]) => values.length);
+  const excluded = Object.entries(filter.exclude ?? {}).filter(([, values]) => values.length);
   const query = filter.query?.toLocaleLowerCase('uk-UA').trim();
   return rows.filter(row => groups.every(([id, values]) => (row.facets[id] ?? []).some(value => values.includes(value)))
+    && excluded.every(([id, values]) => !(row.facets[id] ?? []).some(value => values.includes(value)))
     && (!filter.changedSince || row.changed.slice(0, 10) >= filter.changedSince)
     && (!query || (row.search ?? '').includes(query)));
 }
