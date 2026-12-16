@@ -85,7 +85,9 @@ test('фільтри по колу: ✓ лише це → ✕ без цього 
   assert.match(catalog, /!sel\.exclude\[name\]\.some\(val => own\[name\]\.includes\(val\)\)/);
   assert.match(catalog, /url\.searchParams\.append\(`not-\$\{input\.name\}`, input\.value\)/);
   assert.match(catalog, /params\.getAll\(`not-\$\{input\.name\}`\)/);
-  assert.match(catalog, /`не: \$\{labelOf\(input\)\}`/);
+  // An exclusion chip has the same text, its colour tells it apart; screen readers hear «без цього».
+  assert.doesNotMatch(catalog, /`не: /);
+  assert.match(catalog, /if \(state === 'exclude'\) chip\.dataset\.exclude = '';/);
   // Status, then the Ukrainian localization, then the engine; tags folded by default.
   const order = ['status', 'uk', 'engine', 'adult'].map(name => catalog.indexOf(`data-filter-group="${name}"`));
   assert.deepEqual([...order].sort((a, b) => a - b), order);

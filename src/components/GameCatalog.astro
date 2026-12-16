@@ -367,13 +367,14 @@ const displayCards = catalogGames.map(game => {
       selectedBar.hidden = changed.length === 0 && !search.value.trim();
       for (const input of changed) {
         const state = stateOf(input);
-        const text = input.dataset.default && state === '' ? `з: ${labelOf(input)}` : state === 'exclude' ? `не: ${labelOf(input)}` : labelOf(input);
+        // An exclusion is told by its colour; a default exclusion turned off (trash shown) says so.
+        const text = input.dataset.default && state === '' ? `з: ${labelOf(input)}` : labelOf(input);
         const chip = document.createElement('button');
         chip.type = 'button';
         chip.className = 'active-chip';
         if (state === 'exclude') chip.dataset.exclude = '';
         chip.textContent = `${text} ×`;
-        chip.setAttribute('aria-label', `Прибрати фільтр ${text}`);
+        chip.setAttribute('aria-label', `Прибрати фільтр ${text}${state === 'exclude' ? ' (без цього)' : ''}`);
         chip.addEventListener('click', () => { setState(input, defaultOf(input)); draw(); });
         selectedChips.append(chip);
       }
