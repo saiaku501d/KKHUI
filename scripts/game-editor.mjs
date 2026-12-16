@@ -1,4 +1,4 @@
-import { adultContentDescriptions, adultContentLabels, availabilityLabels as allAvailabilityLabels, releaseLabels } from "../src/lib/labels.ts";
+import { adultContentDescriptions, adultContentLabels, availabilityLabels as allAvailabilityLabels, releaseLabels, trashDescription, trashLabel } from "../src/lib/labels.ts";
 import { renderGameDateFields, readGameDatesFromForm, resolveReleaseYear } from "./game-dates.mjs";
 import { readFile } from "node:fs/promises";
 import { submitCatalogEdit } from "./catalog-edits.mjs";
@@ -35,6 +35,11 @@ const adultContentFields = (adult = { level: "explicit" }) => `
           <small>${Object.entries(adultContentDescriptions).map(([level, text]) => `«${esc(adultContentLabels[level])}» — ${esc(text)}`).join("<br>")}
             Спершу дивись на те, що гра показує (у Steam — «Adult Only Sexual Content» чи «Nudity or Sexual Content»), потім — наскільки це в центрі гри.</small>
           <label class="check-label"><input type="checkbox" name="adultUnconfirmed" value="1"${adult.unconfirmed ? " checked" : ""}> Не підтверджено: джерела не кажуть однозначно</label></div>`;
+// Треш: зроблена абияк заради хайпу чи продажу. Гра лишається в каталозі, але прихована за замовчуванням.
+const trashField = (checked = false) => `
+        <div class="field"><label class="check-label"><input type="checkbox" name="trash" value="1"${checked ? " checked" : ""}> ${esc(trashLabel)}</label>
+          <small>${esc(trashDescription)}</small></div>`;
+const readTrash = form => form.getAll("trash").includes("1");
 function readAdultContent(form) {
   const level = exactlyOne(form, "adultLevel");
   if (!Object.hasOwn(adultLevelLabels, level)) throw problem("Невідомий рівень вмісту.");
@@ -302,7 +307,7 @@ export async function renderGameEditor(id, csrfToken, notice = "") {
         <div class="field"><label for="releaseStatus">Статус релізу</label><select id="releaseStatus" name="releaseStatus">${options(releaseLabels,game.releaseStatus)}</select></div>
         <div class="field"><label for="engine">Рушій (якщо встановлено)</label><input id="engine" name="engine" list="engine-presets" maxlength="80" value="${esc(game.engine ?? '')}" placeholder="Ren'Py, Unity, Godot…"></div>
         <div class="field"><label for="uk">Українська локалізація</label><select id="uk" name="uk">${options(availabilityLabels,availabilityValue(game.localization.uk))}</select></div>
-        <div class="field"><label for="ru">Російська локалізація</label><select id="ru" name="ru">${options(availabilityLabels,availabilityValue(game.localization.ru))}</select></div>${adultContentFields(game.adultContent)}
+        <div class="field"><label for="ru">Російська локалізація</label><select id="ru" name="ru">${options(availabilityLabels,availabilityValue(game.localization.ru))}</select></div>${adultContentFields(game.adultContent)}${trashField(game.trash === true)}
       </div>
       <p class="muted">Вибір «Є» оновлює відомості про гру. Щоб нарахувати бал, потрібна збережена перевірка Steam або підтвердження з джерелом у редакторі тверджень.
         <a href="/warning-claims?${esc(new URLSearchParams({target:`game:${game.id}`,reason:"uk_localization"}))}">Підтвердити українську</a> ·
@@ -482,6 +487,7 @@ export async function saveGameFromForm(form) {
     covers,
     localization: { ...original.localization, uk, ru },
     adultContent: readAdultContent(form),
+    trash: readTrash(form) || undefined,
     links,
     regionalAvailability,
     steam,
@@ -490,6 +496,7 @@ export async function saveGameFromForm(form) {
   };
   if (!nextGame.sourceDescriptions.length) delete nextGame.sourceDescriptions;
   if (!nextGame.titleTranslation) delete nextGame.titleTranslation;
+  if (!nextGame.trash) delete nextGame.trash;
   if (!nextGame.ratings.length) delete nextGame.ratings;
 
   const gameOutcome = await submitCatalogEdit("game", original, nextGame);
@@ -535,7 +542,7 @@ export async function renderNewGame(csrfToken, { link = "" } = {}) {
         <div class="field"><label for="releaseStatus">Статус релізу</label><select id="releaseStatus" name="releaseStatus">${options(releaseLabels,"not_collected")}</select></div>
         <div class="field"><label for="engine">Рушій (якщо встановлено)</label><input id="engine" name="engine" list="engine-presets" maxlength="80" placeholder="Ren'Py, Unity, Godot…"></div>
         <div class="field"><label for="uk">Українська локалізація</label><select id="uk" name="uk">${options(availabilityLabels,"not_collected")}</select></div>
-        <div class="field"><label for="ru">Російська локалізація</label><select id="ru" name="ru">${options(availabilityLabels,"not_collected")}</select></div>${adultContentFields()}
+        <div class="field"><label for="ru">Російська локалізація</label><select id="ru" name="ru">${options(availabilityLabels,"not_collected")}</select></div>${adultContentFields()}${trashField()}
       </div>
       <div class="field"><label for="genres">Жанри (по одному в рядку)</label><textarea id="genres" name="genres" rows="3"></textarea></div>
     </section>
@@ -634,6 +641,7 @@ export async function createGameFromForm(form) {
     ...(covers ? { covers } : {}),
     localization: { uk, ru },
     adultContent: readAdultContent(form),
+    ...(readTrash(form) ? { trash: true } : {}),
     regionalAvailability,
     steam: { appId: steamId || null, listingStatus: steamId ? "unknown" : "not_collected" },
     links,

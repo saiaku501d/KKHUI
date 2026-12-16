@@ -172,6 +172,8 @@ const gameSchema = z.strictObject({
         level: z.enum(Object.keys(adultContentLabels)),
         unconfirmed: z.literal(true).optional(),
     }),
+    // Треш: зроблена абияк заради хайпу чи продажу; у каталозі прихована за замовчуванням.
+    trash: z.literal(true).optional(),
 
     localization: z.strictObject({
         uk: availability,

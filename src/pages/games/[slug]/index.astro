@@ -169,6 +169,7 @@ const releaseYear = fullMilestone?.kind === 'full_release'
           year={game.year}
           ukStatus={ukrainian.status}
           adultContent={(game as any).adultContent}
+          trash={(game as { trash?: true }).trash === true}
           rating={ratingOfGame(game)}
           kuli={kuliPageOf(game.id)}
         />
