@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T21:36:28.534Z",
+  "generatedAt": "2026-12-16T15:09:21.398Z",
   "entries": [
     {
       "gameId": "game-001",
@@ -184,7 +184,7 @@
     },
     {
       "gameId": "game-sand-story-1f4eb384413c81dc",
-      "title": "Sand Story",
+      "title": "Пляжна історія",
       "appId": 1749420,
       "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1749420/library_600x900_2x.jpg?t=1705672149",
       "recordFingerprint": "6b1a4f00429b8e9dc0cd67ed1f22150173de845e378aa8c408a23a758cb86196",
@@ -366,89 +366,149 @@
       "gameId": "game-charming-blood-cf137ae76cfcdd78",
       "title": "Чаруюча кров",
       "appId": 2055060,
-      "currentCover": null,
-      "recordFingerprint": "5251e3c7add9e35e137fdb29d4b36842f6bd9b5419e5194854ad8e03e938fc0e",
+      "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2055060/33162997c2abdef72aa85e545502f57aca975b93/library_600x900_2x.jpg?t=1754738166",
+      "recordFingerprint": "63cd5c34db5b728d3adbbf87b928bb40d8962768774d358c58a0f878645cd7d9",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2055060/33162997c2abdef72aa85e545502f57aca975b93/library_600x900_2x.jpg?t=1754738166",
       "assetKey": "library_capsule_2x",
-      "status": "ready"
+      "status": "unchanged"
     },
     {
       "gameId": "game-cradle-c9d5ff1d35711dea",
       "title": "Cradle",
       "appId": 361550,
-      "currentCover": null,
-      "recordFingerprint": "bea62a40e243c1b4939a627e2fd9d7cdcfe00e7626a1f705271466f29638e476",
+      "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/361550/library_600x900_2x.jpg?t=1748364096",
+      "recordFingerprint": "4cc4f79ba9ef3644dcf09d20a02b935f53af21490213b780beb9a1f2e88b6079",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/361550/library_600x900_2x.jpg?t=1748364096",
       "assetKey": "library_capsule_2x",
-      "status": "ready"
+      "status": "unchanged"
     },
     {
       "gameId": "game-starcult-night-twisted-age-6b138103c4862235",
       "title": "STARCULT Night Twisted Age",
       "appId": 4517570,
-      "currentCover": null,
-      "recordFingerprint": "cf5f8c2e05a3466ab84d1ebc1636e2b756bc1c05c0d75276af1392e95dee70a0",
-      "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4517570/399f1f8ca029009ef03ecac16c774d8ed950e7a1/library_capsule_2x.jpg?t=1796808283",
+      "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4517570/399f1f8ca029009ef03ecac16c774d8ed950e7a1/library_capsule_2x.jpg?t=1796808283",
+      "recordFingerprint": "32c95f610df5cfcd7c37ba0f78089b003c065633f922d799f52c43611edd14a8",
+      "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4517570/399f1f8ca029009ef03ecac16c774d8ed950e7a1/library_capsule_2x.jpg?t=1797349602",
       "assetKey": "library_capsule_2x",
-      "status": "ready"
+      "status": "unchanged"
     },
     {
       "gameId": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d",
       "title": "Космічний Тиск 3D: Прелюдія",
       "appId": 1864190,
-      "currentCover": null,
-      "recordFingerprint": "2a07329076380b1e6fbd3a443016abb62bab89028809b38f49b6fbe218bf1cee",
+      "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1864190/library_600x900_2x.jpg?t=1762512628",
+      "recordFingerprint": "eed0adfd79b65818a1a8a6542055b197172e79f3302339162f00a600a5dfb185",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1864190/library_600x900_2x.jpg?t=1762512628",
       "assetKey": "library_capsule_2x",
-      "status": "ready"
+      "status": "unchanged"
     },
     {
       "gameId": "game-the-soul-box-fb62739e0db674f8",
       "title": "The Soul Box",
       "appId": 1854910,
-      "currentCover": null,
-      "recordFingerprint": "d86e851da13da73a4a2ce5302a8d5618e6703e605b09e497191307b9ff571dbf",
+      "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1854910/library_600x900_2x.jpg?t=1796427301",
+      "recordFingerprint": "13e7d9e18ab153270a516e43e97dc03079234b9d674c7afbd7f26e6ed998b086",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1854910/library_600x900_2x.jpg?t=1796427301",
       "assetKey": "library_capsule_2x",
-      "status": "ready"
+      "status": "unchanged"
     },
     {
       "gameId": "game-shadow-of-the-moonlight-c63d836e462cdf8b",
       "title": "Shadow of the Moonlight",
       "appId": 3967330,
-      "currentCover": null,
-      "recordFingerprint": "ce6676a54ffa57183c6e8b52b8fc8a1baa0e74a32c061b9a1bb1d6f719fbd3ab",
+      "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3967330/cc8206ee499264fc5c979b3023a0fa30a617b020/library_capsule_2x.jpg?t=1795456476",
+      "recordFingerprint": "7717180eed10c7d758555bf704b462e0e78c51ee0b98cf771d77af399d8f9b7f",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3967330/cc8206ee499264fc5c979b3023a0fa30a617b020/library_capsule_2x.jpg?t=1795456476",
       "assetKey": "library_capsule_2x",
-      "status": "ready"
+      "status": "unchanged"
     },
     {
       "gameId": "game-conflux-prologue-3bca40aa2f64d449",
       "title": "Conflux: Prologue",
       "appId": 2849430,
-      "currentCover": null,
-      "recordFingerprint": "54bbb8a6d095155528fa0beefd626f273951d88928389e7b2d110d12e29583e6",
+      "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2849430/library_600x900_2x.jpg?t=1725461474",
+      "recordFingerprint": "9dadb270d557028f5a7f4f6d6ee8bb3900a3719b56fb8b68c310c4779df629b1",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2849430/library_600x900_2x.jpg?t=1725461474",
       "assetKey": "library_capsule_2x",
-      "status": "ready"
+      "status": "unchanged"
     },
     {
       "gameId": "game-conflux-09b42390568dbb98",
       "title": "Conflux",
       "appId": 2179610,
-      "currentCover": null,
-      "recordFingerprint": "81932d891f75cbac900d075ec6f66a2686dd9635747e98c01bd2d2dc77a01fa3",
+      "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2179610/library_600x900_2x.jpg?t=1716152285",
+      "recordFingerprint": "8dfe701d0b7875d2127793eca6b059e7b3dbe5401c480ce4cd8776872d32d784",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2179610/library_600x900_2x.jpg?t=1716152285",
       "assetKey": "library_capsule_2x",
-      "status": "ready"
+      "status": "unchanged"
     },
     {
       "gameId": "game-rose-in-the-mist-c718886029ffdcf1",
       "title": "Троянда в Тумані",
       "appId": 3395180,
-      "currentCover": null,
-      "recordFingerprint": "e7dff006a09fc97dcd57090acb0b5029ae1ee55f7f377ea7a5e950e495ee2231",
+      "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3395180/baf5159b5f4a39d53933ed05e19e732403ef3109/library_600x900_2x.jpg?t=1791825734",
+      "recordFingerprint": "9683f1b0980545f48ab367e4e422f5c9699e93addb1e460dbe47afbaa337ae95",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3395180/baf5159b5f4a39d53933ed05e19e732403ef3109/library_600x900_2x.jpg?t=1791825734",
+      "assetKey": "library_capsule_2x",
+      "status": "unchanged"
+    },
+    {
+      "gameId": "game-hentai-ussr-1a3ed0749259f4b2",
+      "title": "Hentai USSR",
+      "appId": 3159680,
+      "currentCover": null,
+      "recordFingerprint": "7d860224b6f39a790fc7c79bc20b0bf890e724d01b6cf3db3b75e1ca2371043e",
+      "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3159680/44bc4d058ddd3f00ca1e3611c8b2460d916168a2/library_600x900_2x.jpg?t=1738027192",
+      "assetKey": "library_capsule_2x",
+      "status": "ready"
+    },
+    {
+      "gameId": "game-hitler-on-the-moon-7f2cfea5057970c7",
+      "title": "Hitler On The Moon",
+      "appId": 1603200,
+      "currentCover": null,
+      "recordFingerprint": "dcf71a81a20968c45cb48e1108c0f61146530fb40676cbdf2691212c7490485a",
+      "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1603200/library_600x900_2x.jpg?t=1664659814",
+      "assetKey": "library_capsule_2x",
+      "status": "ready"
+    },
+    {
+      "gameId": "game-hentai-mission-ukraine-a02aeb5f27233c77",
+      "title": "Hentai Mission Ukraine",
+      "appId": 1929420,
+      "currentCover": null,
+      "recordFingerprint": "5b2e56fb9a06c848be6193fdce41d90dc9c07627d6f259a6fef6b11411f010f3",
+      "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1929420/library_600x900_2x.jpg?t=1668981127",
+      "assetKey": "library_capsule_2x",
+      "status": "ready"
+    },
+    {
+      "gameId": "game-hentai-fantasy-world-eefe15c9fbadf842",
+      "title": "Hentai Fantasy World",
+      "appId": 2102000,
+      "currentCover": null,
+      "recordFingerprint": "3f933ac52275131c224fdbbcb0761fbfff4f9cf6a0ab9fa7c29a7e011b69ffe3",
+      "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2102000/library_600x900_2x.jpg?t=1672865496",
+      "assetKey": "library_capsule_2x",
+      "status": "ready"
+    },
+    {
+      "gameId": "game-hentai-mission-bombass-2ccabcae1c388bde",
+      "title": "HENTAI: MISSION BOMBASS",
+      "appId": 2271560,
+      "currentCover": null,
+      "recordFingerprint": "70017fdb050adef73f9ba036c40d6e7291d5dc8fd2953ae9f5fa517f9f823d46",
+      "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2271560/library_600x900_2x.jpg?t=1689332649",
+      "assetKey": "library_capsule_2x",
+      "status": "ready"
+    },
+    {
+      "gameId": "game-h-e-n-t-a-l-k-e-r-30b23525a878db78",
+      "title": "H.E.N.T.A.L.K.E.R.",
+      "appId": 2927880,
+      "currentCover": null,
+      "recordFingerprint": "4b51332565ef24435b7945bd7dad61b6f9bcf188e15929489041064c3cac1f5c",
+      "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2927880/library_600x900_2x.jpg?t=1718630928",
       "assetKey": "library_capsule_2x",
       "status": "ready"
     }

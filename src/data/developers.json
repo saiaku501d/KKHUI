@@ -2506,5 +2506,52 @@
       }
     ],
     "updatedAt": "2026-12-15"
+  },
+  {
+    "id": "dev-who-we-are-games-cd7f6ced022c0a87",
+    "slug": "who-we-are-games",
+    "name": "Who We Are Games",
+    "country": "Україна",
+    "type": "studio",
+    "aliases": [
+      {
+        "name": "WWAGames",
+        "platform": "steam",
+        "sourceUrl": "https://store.steampowered.com/publisher/WWAGames"
+      }
+    ],
+    "links": [
+      {
+        "id": "link-01e44d55-f830-4d62-84ca-6e8268a2a3c5",
+        "platform": "steam",
+        "label": "Steam",
+        "url": "https://store.steampowered.com/publisher/WWAGames",
+        "roles": [
+          "distribution"
+        ],
+        "public": true
+      },
+      {
+        "id": "link-51b0ce89-b052-470b-8600-addaf21b06bb",
+        "platform": "twitter",
+        "label": "Twitter",
+        "url": "https://x.com/whowear22701559",
+        "roles": [
+          "other"
+        ],
+        "public": true
+      }
+    ],
+    "avatar": "/avatars/who-we-are-games-a978997344.jpg",
+    "createdAt": "2026-12-16",
+    "sourceDescriptions": [
+      {
+        "linkId": "link-51b0ce89-b052-470b-8600-addaf21b06bb",
+        "language": "en",
+        "text": "A small team of game developers from Ukraine",
+        "observedOn": "2026-12-16"
+      }
+    ],
+    "updatedAt": "2026-12-16"
   }
 ]

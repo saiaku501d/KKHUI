@@ -13956,5 +13956,657 @@
         ]
       }
     ]
+  },
+  {
+    "id": "history-b2fa0941-68e4-42db-8c37-f6129e1382f8",
+    "proposalId": "catalog:d54360c2-2791-46e2-b686-6c1ae5fb7a86",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-angel-smite-the-nazis-3e4511c258dc3ed6"
+    },
+    "appliedAt": "2026-12-16T14:18:15.152Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "trash",
+        "after": true
+      }
+    ]
+  },
+  {
+    "id": "history-2d007191-4e42-4b3a-9e65-d24cb0b4d550",
+    "proposalId": "catalog:8503e5c1-a049-4644-96c6-f924bff31664",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-secrets-82a396856e8a0e0d"
+    },
+    "appliedAt": "2026-12-16T14:20:03.982Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "trash",
+        "after": true
+      }
+    ]
+  },
+  {
+    "id": "history-65b5e363-8dec-4858-a359-af5355d97d36",
+    "proposalId": "catalog:1397bc26-5699-4b7f-88b0-b4f63f34731c",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-nazi-girl-c18157d3e2746c65"
+    },
+    "appliedAt": "2026-12-16T14:20:24.164Z",
+    "origin": "editor",
+    "action": "updated",
+    "changes": [
+      {
+        "field": "engine",
+        "after": null
+      },
+      {
+        "field": "trash",
+        "after": true
+      }
+    ]
+  },
+  {
+    "id": "history-364e9d60-89e9-4343-975c-2aa4d7f5b624",
+    "proposalId": "catalog:0d392cba-a17c-4212-bc85-0f3eb8733edc",
+    "subject": {
+      "kind": "developer",
+      "id": "dev-who-we-are-games-cd7f6ced022c0a87"
+    },
+    "appliedAt": "2026-12-16T14:22:29.793Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "name",
+        "after": "Who We Are Games"
+      },
+      {
+        "field": "country",
+        "after": "Україна"
+      },
+      {
+        "field": "type",
+        "after": "studio"
+      },
+      {
+        "field": "aliases",
+        "after": [
+          {
+            "name": "WWAGames",
+            "platform": "steam",
+            "sourceUrl": "https://store.steampowered.com/publisher/WWAGames"
+          }
+        ]
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-51b0ce89-b052-470b-8600-addaf21b06bb",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/whowear22701559",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-01e44d55-f830-4d62-84ca-6e8268a2a3c5",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/publisher/WWAGames",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "avatar",
+        "after": "/avatars/who-we-are-games-a978997344.jpg"
+      },
+      {
+        "field": "sourceDescriptions",
+        "after": [
+          {
+            "linkId": "link-51b0ce89-b052-470b-8600-addaf21b06bb",
+            "language": "en",
+            "text": "A small team of game developers from Ukraine",
+            "observedOn": "2026-12-16"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-0789392d-43b8-4127-8fb0-e49db9a04fab",
+    "proposalId": "catalog:5224d8b0-4141-4d66-a858-1c9f4f4a1565",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-ussr-1a3ed0749259f4b2"
+    },
+    "appliedAt": "2026-12-16T14:25:18.290Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "title",
+        "after": ""
+      },
+      {
+        "field": "originalTitle",
+        "after": "Hentai USSR"
+      },
+      {
+        "field": "developerIds",
+        "after": [
+          "dev-who-we-are-games-cd7f6ced022c0a87"
+        ]
+      },
+      {
+        "field": "releaseStatus",
+        "after": "released"
+      },
+      {
+        "field": "engine",
+        "after": null
+      },
+      {
+        "field": "year",
+        "after": null
+      },
+      {
+        "field": "genres",
+        "after": []
+      },
+      {
+        "field": "adultContent",
+        "after": {
+          "level": "explicit"
+        }
+      },
+      {
+        "field": "trash",
+        "after": true
+      },
+      {
+        "field": "localization.uk",
+        "after": "available"
+      },
+      {
+        "field": "localization.ru",
+        "after": "available"
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-6d850c9b-7643-4587-963a-16cf33c18c99",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/3159680/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "regionalAvailability",
+        "after": []
+      },
+      {
+        "field": "steam",
+        "after": {
+          "appId": "3159680",
+          "listingStatus": "unknown"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-3958727c-2dd8-4632-8492-4dbbc980aa3b",
+    "proposalId": "catalog:6e61a735-d9cb-40d4-92da-a1e0c8576622",
+    "subject": {
+      "kind": "game",
+      "id": "game-hitler-on-the-moon-7f2cfea5057970c7"
+    },
+    "appliedAt": "2026-12-16T14:28:51.898Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "title",
+        "after": ""
+      },
+      {
+        "field": "originalTitle",
+        "after": "Hitler On The Moon"
+      },
+      {
+        "field": "developerIds",
+        "after": [
+          "dev-who-we-are-games-cd7f6ced022c0a87"
+        ]
+      },
+      {
+        "field": "releaseStatus",
+        "after": "released"
+      },
+      {
+        "field": "engine",
+        "after": null
+      },
+      {
+        "field": "year",
+        "after": null
+      },
+      {
+        "field": "genres",
+        "after": []
+      },
+      {
+        "field": "adultContent",
+        "after": {
+          "level": "erotic"
+        }
+      },
+      {
+        "field": "trash",
+        "after": true
+      },
+      {
+        "field": "localization.uk",
+        "after": "unavailable"
+      },
+      {
+        "field": "localization.ru",
+        "after": "unavailable"
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-51cdfeea-8a6a-439e-bab7-9b0364b6d4de",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/1603200/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "regionalAvailability",
+        "after": []
+      },
+      {
+        "field": "steam",
+        "after": {
+          "appId": "1603200",
+          "listingStatus": "unknown"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-c0599756-e1a4-4aeb-815d-c1045757f966",
+    "proposalId": "catalog:a40ac1ea-5a40-408a-9199-a546ec0c378e",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-mission-ukraine-a02aeb5f27233c77"
+    },
+    "appliedAt": "2026-12-16T14:30:01.607Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "title",
+        "after": ""
+      },
+      {
+        "field": "originalTitle",
+        "after": "Hentai Mission Ukraine"
+      },
+      {
+        "field": "developerIds",
+        "after": [
+          "dev-who-we-are-games-cd7f6ced022c0a87"
+        ]
+      },
+      {
+        "field": "releaseStatus",
+        "after": "released"
+      },
+      {
+        "field": "engine",
+        "after": null
+      },
+      {
+        "field": "year",
+        "after": null
+      },
+      {
+        "field": "genres",
+        "after": []
+      },
+      {
+        "field": "adultContent",
+        "after": {
+          "level": "erotic"
+        }
+      },
+      {
+        "field": "trash",
+        "after": true
+      },
+      {
+        "field": "localization.uk",
+        "after": "unavailable"
+      },
+      {
+        "field": "localization.ru",
+        "after": "unavailable"
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-77387aa6-c3a4-454f-959e-fa87a8527c03",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/1929420/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "regionalAvailability",
+        "after": []
+      },
+      {
+        "field": "steam",
+        "after": {
+          "appId": "1929420",
+          "listingStatus": "unknown"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-43257562-ac69-4579-a2f0-a0d6deae340c",
+    "proposalId": "catalog:dd9d5082-f084-4103-926a-c3ffbcdd26f2",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-fantasy-world-eefe15c9fbadf842"
+    },
+    "appliedAt": "2026-12-16T14:32:45.574Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "title",
+        "after": ""
+      },
+      {
+        "field": "originalTitle",
+        "after": "Hentai Fantasy World"
+      },
+      {
+        "field": "developerIds",
+        "after": [
+          "dev-who-we-are-games-cd7f6ced022c0a87"
+        ]
+      },
+      {
+        "field": "releaseStatus",
+        "after": "released"
+      },
+      {
+        "field": "engine",
+        "after": null
+      },
+      {
+        "field": "year",
+        "after": null
+      },
+      {
+        "field": "genres",
+        "after": []
+      },
+      {
+        "field": "adultContent",
+        "after": {
+          "level": "erotic"
+        }
+      },
+      {
+        "field": "trash",
+        "after": true
+      },
+      {
+        "field": "localization.uk",
+        "after": "unavailable"
+      },
+      {
+        "field": "localization.ru",
+        "after": "unavailable"
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-06824e4e-63cc-4539-bd07-51e04c931f66",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/2102000/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "regionalAvailability",
+        "after": []
+      },
+      {
+        "field": "steam",
+        "after": {
+          "appId": "2102000",
+          "listingStatus": "unknown"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-06779e9e-2cdb-4e54-b715-2b331ee5c60d",
+    "proposalId": "catalog:0680f427-eb11-4353-bd17-f79eb8e2db4a",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-mission-bombass-2ccabcae1c388bde"
+    },
+    "appliedAt": "2026-12-16T14:33:50.669Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "title",
+        "after": ""
+      },
+      {
+        "field": "originalTitle",
+        "after": "HENTAI: MISSION BOMBASS"
+      },
+      {
+        "field": "developerIds",
+        "after": [
+          "dev-who-we-are-games-cd7f6ced022c0a87"
+        ]
+      },
+      {
+        "field": "releaseStatus",
+        "after": "released"
+      },
+      {
+        "field": "engine",
+        "after": null
+      },
+      {
+        "field": "year",
+        "after": null
+      },
+      {
+        "field": "genres",
+        "after": []
+      },
+      {
+        "field": "adultContent",
+        "after": {
+          "level": "erotic"
+        }
+      },
+      {
+        "field": "trash",
+        "after": true
+      },
+      {
+        "field": "localization.uk",
+        "after": "available"
+      },
+      {
+        "field": "localization.ru",
+        "after": "available"
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-f9b246dc-b359-4ac5-8ff4-1bf8199fe301",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/2271560/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "regionalAvailability",
+        "after": []
+      },
+      {
+        "field": "steam",
+        "after": {
+          "appId": "2271560",
+          "listingStatus": "unknown"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-c20f6106-3399-46b5-bb90-ae1c7182c9f4",
+    "proposalId": "catalog:61bfe022-94f8-49f1-bb16-ff92d37d6a34",
+    "subject": {
+      "kind": "game",
+      "id": "game-h-e-n-t-a-l-k-e-r-30b23525a878db78"
+    },
+    "appliedAt": "2026-12-16T14:34:36.168Z",
+    "origin": "editor",
+    "action": "created",
+    "changes": [
+      {
+        "field": "title",
+        "after": ""
+      },
+      {
+        "field": "originalTitle",
+        "after": "H.E.N.T.A.L.K.E.R."
+      },
+      {
+        "field": "developerIds",
+        "after": [
+          "dev-who-we-are-games-cd7f6ced022c0a87"
+        ]
+      },
+      {
+        "field": "releaseStatus",
+        "after": "released"
+      },
+      {
+        "field": "engine",
+        "after": null
+      },
+      {
+        "field": "year",
+        "after": null
+      },
+      {
+        "field": "genres",
+        "after": []
+      },
+      {
+        "field": "adultContent",
+        "after": {
+          "level": "erotic"
+        }
+      },
+      {
+        "field": "trash",
+        "after": true
+      },
+      {
+        "field": "localization.uk",
+        "after": "available"
+      },
+      {
+        "field": "localization.ru",
+        "after": "available"
+      },
+      {
+        "field": "links",
+        "after": [
+          {
+            "id": "link-db8c220f-563b-4ad7-9902-fdf78978ffee",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/2927880/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ]
+      },
+      {
+        "field": "regionalAvailability",
+        "after": []
+      },
+      {
+        "field": "steam",
+        "after": {
+          "appId": "2927880",
+          "listingStatus": "unknown"
+        }
+      }
+    ]
   }
 ]

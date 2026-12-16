@@ -1,6 +1,29 @@
 {
   "schemaVersion": 1,
   "entries": {
+    "itch:call-of-beyond-team.itch.io/call-of-beyond-08": {
+      "url": "https://call-of-beyond-team.itch.io/call-of-beyond-08",
+      "title": "Call Of Beyond 0.8",
+      "developerId": "dev-call-of-beyond-team-8b68683f5eaf2845",
+      "via": "профіль itch.io https://call-of-beyond-team.itch.io/",
+      "checkedAt": "2026-12-16T13:02:08.020Z",
+      "candidate": true,
+      "signs": [
+        "позначка 18+ на itch.io",
+        "теги: Adult, Erotic"
+      ],
+      "origin": [
+        "розробник уже в каталозі (Call of Beyond Team)"
+      ],
+      "foundAt": "2026-12-16"
+    },
+    "itch:voytsik.itch.io/attralyzer": {
+      "url": "https://voytsik.itch.io/attralyzer",
+      "title": "Attralyzer",
+      "developerId": "Voytsik-003",
+      "via": "профіль itch.io https://voytsik.itch.io/",
+      "checkedAt": "2026-12-16T13:02:08.020Z"
+    },
     "steam:1205950": {
       "url": "https://store.steampowered.com/app/1205950/",
       "title": "Seeds of Chaos",
@@ -53,6 +76,18 @@
       ],
       "foundAt": "2026-12-15"
     },
+    "steam:2055150": {
+      "url": "https://store.steampowered.com/app/2055150/",
+      "title": "Чаруюча кров (Демо)",
+      "developerId": "dev-meowgical-games-ff821124bfd610f5",
+      "developers": [
+        "Meowgical Games"
+      ],
+      "via": "сторінка розробника в Steam https://store.steampowered.com/curator/41161771",
+      "checkedAt": "2026-12-16T13:02:08.020Z",
+      "skip": "not_game:demo",
+      "ukrainian": true
+    },
     "steam:2102000": {
       "url": "https://store.steampowered.com/app/2102000/",
       "title": "Hentai Fantasy World",
@@ -91,6 +126,18 @@
       "skip": "not_game:dlc",
       "ukrainian": true
     },
+    "steam:2186590": {
+      "url": "https://store.steampowered.com/app/2186590/",
+      "title": "The Knight of the Crimson Tower – Wolfheart",
+      "developerId": "dev-ikuku-1fdfdd76d3d39c15",
+      "developers": [
+        "Ikuku"
+      ],
+      "via": "сторінка розробника в Steam https://store.steampowered.com/search/?developer=Ikuku",
+      "checkedAt": "2026-12-16T13:02:08.020Z",
+      "skip": "not_game:dlc",
+      "ukrainian": true
+    },
     "steam:2192980": {
       "url": "https://store.steampowered.com/app/2192980/",
       "title": "The Knight of the Crimson Tower – Guests at the Threshold",
@@ -112,6 +159,17 @@
       "via": "комплект Steam «TinyHat Rogues & Romance» разом із «Our Red String» — https://store.steampowered.com/bundle/56063/",
       "checkedAt": "2026-12-15T20:29:18.141Z"
     },
+    "steam:2260730": {
+      "url": "https://store.steampowered.com/app/2260730/",
+      "title": "The Soul Box Soundtrack",
+      "developerId": "dev-ikuku-1fdfdd76d3d39c15",
+      "developers": [
+        "Ikuku"
+      ],
+      "via": "сторінка розробника в Steam https://store.steampowered.com/search/?developer=Ikuku",
+      "checkedAt": "2026-12-16T13:02:08.020Z",
+      "skip": "not_game:music"
+    },
     "steam:2271560": {
       "url": "https://store.steampowered.com/app/2271560/",
       "title": "HENTAI: MISSION BOMBASS",
@@ -129,6 +187,39 @@
       ],
       "foundAt": "2026-12-15",
       "ukrainian": true
+    },
+    "steam:2331380": {
+      "url": "https://store.steampowered.com/app/2331380/",
+      "title": "Raid Soundtrack",
+      "developerId": "dev-ikuku-1fdfdd76d3d39c15",
+      "developers": [
+        "Ikuku"
+      ],
+      "via": "сторінка розробника в Steam https://store.steampowered.com/search/?developer=Ikuku",
+      "checkedAt": "2026-12-16T13:02:08.020Z",
+      "skip": "not_game:music"
+    },
+    "steam:2432130": {
+      "url": "https://store.steampowered.com/app/2432130/",
+      "title": "The Soul Box – Don Quixotes of Tomorrow",
+      "developerId": "dev-ikuku-1fdfdd76d3d39c15",
+      "developers": [
+        "Ikuku"
+      ],
+      "via": "сторінка розробника в Steam https://store.steampowered.com/search/?developer=Ikuku",
+      "checkedAt": "2026-12-16T13:02:08.020Z",
+      "skip": "not_game:dlc"
+    },
+    "steam:2432610": {
+      "url": "https://store.steampowered.com/app/2432610/",
+      "title": "Lifesigns Soundtrack",
+      "developerId": "dev-ikuku-1fdfdd76d3d39c15",
+      "developers": [
+        "Ikuku"
+      ],
+      "via": "сторінка розробника в Steam https://store.steampowered.com/search/?developer=Ikuku",
+      "checkedAt": "2026-12-16T13:02:08.020Z",
+      "skip": "not_game:music"
     },
     "steam:2435960": {
       "url": "https://store.steampowered.com/app/2435960/",
@@ -148,6 +239,17 @@
       ],
       "via": "комплект Steam «Autumn Grand Sale 1 2026» разом із «Shut Up and Dance» — https://store.steampowered.com/bundle/88354/",
       "checkedAt": "2026-12-15T20:29:18.141Z"
+    },
+    "steam:2526660": {
+      "url": "https://store.steampowered.com/app/2526660/",
+      "title": "The Knight of the Crimson Tower - An Unhelpful Guide",
+      "developerId": "dev-ikuku-1fdfdd76d3d39c15",
+      "developers": [
+        "Ikuku"
+      ],
+      "via": "сторінка розробника в Steam https://store.steampowered.com/search/?developer=Ikuku",
+      "checkedAt": "2026-12-16T13:02:08.020Z",
+      "skip": "not_game:dlc"
     },
     "steam:2526840": {
       "url": "https://store.steampowered.com/app/2526840/",
@@ -200,6 +302,17 @@
       "via": "комплект Steam «October Adult Party 2026» разом із «Краща угода» — https://store.steampowered.com/bundle/92070/",
       "checkedAt": "2026-12-15T20:29:18.141Z"
     },
+    "steam:2768010": {
+      "url": "https://store.steampowered.com/app/2768010/",
+      "title": "Dizzy Fight",
+      "developerId": "dev-soergamestudio-f8d2a9184c4de64d",
+      "developers": [
+        "SoerGameStudio"
+      ],
+      "via": "сторінка розробника в Steam https://store.steampowered.com/curator/45722912",
+      "checkedAt": "2026-12-16T13:02:08.020Z",
+      "ukrainian": true
+    },
     "steam:2927880": {
       "url": "https://store.steampowered.com/app/2927880/",
       "title": "H.E.N.T.A.L.K.E.R.",
@@ -217,6 +330,17 @@
       ],
       "foundAt": "2026-12-15",
       "ukrainian": true
+    },
+    "steam:3007060": {
+      "url": "https://store.steampowered.com/app/3007060/",
+      "title": "Conflux: Prologue Soundtrack",
+      "developerId": "dev-berry-games-3d5b4834c500a53f",
+      "developers": [
+        "BERRY games"
+      ],
+      "via": "сторінка розробника в Steam https://store.steampowered.com/search/?developer=BERRY%20games",
+      "checkedAt": "2026-12-16T13:02:08.020Z",
+      "skip": "not_game:music"
     },
     "steam:3129600": {
       "url": "https://store.steampowered.com/app/3129600/",
@@ -257,7 +381,8 @@
       ],
       "via": "комплект Steam «Hentai Games» разом із «HENTAI: NAZI GIRL» — https://store.steampowered.com/bundle/30457/",
       "checkedAt": "2026-12-15T20:29:18.141Z",
-      "ukrainian": true
+      "ukrainian": true,
+      "decision": "rejected"
     },
     "steam:3338030": {
       "url": "https://store.steampowered.com/app/3338030/",
@@ -367,6 +492,17 @@
       "skip": "not_game:dlc",
       "ukrainian": true
     },
+    "steam:3535740": {
+      "url": "https://store.steampowered.com/app/3535740/",
+      "title": "Velvet's Veil Demo",
+      "developerId": "dev-theaesthetik-9abffe252ed57906",
+      "developers": [
+        "TheAesthetik"
+      ],
+      "via": "сторінка розробника в Steam https://store.steampowered.com/search/?hwtype=0&developer=TheAesthetik",
+      "checkedAt": "2026-12-16T13:02:08.020Z",
+      "skip": "not_game:demo"
+    },
     "steam:3558200": {
       "url": "https://store.steampowered.com/app/3558200/",
       "title": "JNZ: Anchor Archetype",
@@ -399,6 +535,50 @@
       "skip": "not_game:dlc",
       "ukrainian": true
     },
+    "steam:3724790": {
+      "url": "https://store.steampowered.com/app/3724790/",
+      "title": "NO LOGIC INC. Demo",
+      "developerId": "dev-darklight-studio-feb104d58f2cbe06",
+      "developers": [
+        "DarkLight Studio"
+      ],
+      "via": "сторінка розробника в Steam https://store.steampowered.com/curator/28933497-Dark-Light-Studio/",
+      "checkedAt": "2026-12-16T13:02:08.020Z",
+      "skip": "not_game:demo"
+    },
+    "steam:380710": {
+      "url": "https://store.steampowered.com/app/380710/",
+      "title": "Cradle - Soundtrack & Artbook",
+      "developerId": "dev-flying-cafe-for-semianimals-27b067cd4e093c32",
+      "developers": [
+        "Flying Cafe for Semianimals"
+      ],
+      "via": "сторінка розробника в Steam https://store.steampowered.com/search/?hwtype=0&developer=Flying+Cafe+for+Semianimals",
+      "checkedAt": "2026-12-16T13:02:08.020Z",
+      "skip": "not_game:dlc",
+      "ukrainian": true
+    },
+    "steam:3925410": {
+      "url": "https://store.steampowered.com/app/3925410/",
+      "title": "The Evelyn Game",
+      "developerId": "dev-soergamestudio-f8d2a9184c4de64d",
+      "developers": [
+        "SoerGameStudio"
+      ],
+      "via": "сторінка розробника в Steam https://store.steampowered.com/curator/45722912",
+      "checkedAt": "2026-12-16T13:02:08.020Z",
+      "ukrainian": true
+    },
+    "steam:3956600": {
+      "url": "https://store.steampowered.com/app/3956600/",
+      "title": "They won't get our eggs!",
+      "developerId": "dev-spacepine-development-215048ab57960974",
+      "developers": [
+        "SpacePine Development"
+      ],
+      "via": "сторінка розробника в Steam https://store.steampowered.com/curator/45981182-SpacePine-Development/",
+      "checkedAt": "2026-12-16T13:02:08.020Z"
+    },
     "steam:3982450": {
       "url": "https://store.steampowered.com/app/3982450/",
       "title": "HITLER WAIFU 2",
@@ -408,6 +588,27 @@
       "via": "комплект Steam «Ukraine Memes Games» разом із «HENTAI: NAZI GIRL» — https://store.steampowered.com/bundle/28568/",
       "checkedAt": "2026-12-15T20:29:18.141Z",
       "ukrainian": true
+    },
+    "steam:4005150": {
+      "url": "https://store.steampowered.com/app/4005150/",
+      "title": "Melted Kingdoms",
+      "developerId": "dev-maze-team-cbe840ad29564ba7",
+      "developers": [
+        "Maze Team"
+      ],
+      "via": "сторінка розробника в Steam https://store.steampowered.com/search/?developer=Maze%20Team",
+      "checkedAt": "2026-12-16T13:02:08.020Z",
+      "ukrainian": true
+    },
+    "steam:4050460": {
+      "url": "https://store.steampowered.com/app/4050460/",
+      "title": "Bookbound",
+      "developerId": "dev-soergamestudio-f8d2a9184c4de64d",
+      "developers": [
+        "SoerGameStudio"
+      ],
+      "via": "сторінка розробника в Steam https://store.steampowered.com/curator/45722912",
+      "checkedAt": "2026-12-16T13:02:08.020Z"
     },
     "steam:4162200": {
       "url": "https://store.steampowered.com/app/4162200/",
@@ -434,6 +635,17 @@
       "skip": "not_game:dlc",
       "ukrainian": true
     },
+    "steam:4326090": {
+      "url": "https://store.steampowered.com/app/4326090/",
+      "title": "Godcraft Simulator",
+      "developerId": "dev-spacepine-development-215048ab57960974",
+      "developers": [
+        "SpacePine Development"
+      ],
+      "via": "сторінка розробника в Steam https://store.steampowered.com/curator/45981182-SpacePine-Development/",
+      "checkedAt": "2026-12-16T13:02:08.020Z",
+      "ukrainian": true
+    },
     "steam:4341260": {
       "url": "https://store.steampowered.com/app/4341260/",
       "title": "WebCam: Behind The Screen",
@@ -442,6 +654,18 @@
       ],
       "via": "комплект Steam «Two Ways to Play: Adult Games Bundle» разом із «Shut Up and Dance» — https://store.steampowered.com/bundle/88282/",
       "checkedAt": "2026-12-15T20:29:18.141Z"
+    },
+    "steam:4353010": {
+      "url": "https://store.steampowered.com/app/4353010/",
+      "title": "Гітлер - моя любов - Шанхайське кохання",
+      "developerId": "dev-darklight-studio-feb104d58f2cbe06",
+      "developers": [
+        "DarkLight Studio"
+      ],
+      "via": "сторінка розробника в Steam https://store.steampowered.com/curator/28933497-Dark-Light-Studio/",
+      "checkedAt": "2026-12-16T13:02:08.020Z",
+      "skip": "not_game:dlc",
+      "ukrainian": true
     },
     "steam:4425110": {
       "url": "https://store.steampowered.com/app/4425110/",
@@ -454,6 +678,122 @@
       "skip": "not_game:dlc",
       "ukrainian": true
     },
+    "steam:4580320": {
+      "url": "https://store.steampowered.com/app/4580320/",
+      "title": "Godcraft Simulator - Digital Artbook",
+      "developerId": "dev-spacepine-development-215048ab57960974",
+      "developers": [
+        "SpacePine Development"
+      ],
+      "via": "сторінка розробника в Steam https://store.steampowered.com/curator/45981182-SpacePine-Development/",
+      "checkedAt": "2026-12-16T13:02:08.020Z",
+      "skip": "not_game:dlc",
+      "ukrainian": true
+    },
+    "steam:4590200": {
+      "url": "https://store.steampowered.com/app/4590200/",
+      "title": "Creepy Scary",
+      "developerId": "dev-soergamestudio-f8d2a9184c4de64d",
+      "developers": [
+        "SoerGameStudio"
+      ],
+      "via": "сторінка розробника в Steam https://store.steampowered.com/curator/45722912",
+      "checkedAt": "2026-12-16T13:02:08.020Z"
+    },
+    "steam:4606370": {
+      "url": "https://store.steampowered.com/app/4606370/",
+      "title": "Creepy Scary - Premium Edition",
+      "developerId": "dev-soergamestudio-f8d2a9184c4de64d",
+      "developers": [
+        "SoerGameStudio"
+      ],
+      "via": "сторінка розробника в Steam https://store.steampowered.com/curator/45722912",
+      "checkedAt": "2026-12-16T13:02:08.020Z",
+      "skip": "not_game:dlc"
+    },
+    "steam:4646520": {
+      "url": "https://store.steampowered.com/app/4646520/",
+      "title": "STARCULT Night Twisted Age Demo",
+      "developerId": "dev-not-a-cat-studios-aaad811fd1be1130",
+      "developers": [
+        "NOT A CAT STUDIOS"
+      ],
+      "via": "сторінка розробника в Steam https://store.steampowered.com/curator/46151286-NotACats/",
+      "checkedAt": "2026-12-16T13:02:08.020Z",
+      "skip": "not_game:demo",
+      "ukrainian": true
+    },
+    "steam:4871850": {
+      "url": "https://store.steampowered.com/app/4871850/",
+      "title": "Гітлер - моя любов - Six Seven 67",
+      "developerId": "dev-darklight-studio-feb104d58f2cbe06",
+      "developers": [
+        "DarkLight Studio"
+      ],
+      "via": "сторінка розробника в Steam https://store.steampowered.com/curator/28933497-Dark-Light-Studio/",
+      "checkedAt": "2026-12-16T13:02:08.020Z",
+      "skip": "not_game:dlc",
+      "ukrainian": true
+    },
+    "steam:5036700": {
+      "url": "https://store.steampowered.com/app/5036700/",
+      "title": "Pixel Coloring World",
+      "developerId": "dev-milk-poison-b25b7bc1175abf8f",
+      "developers": [
+        "Milk Poison"
+      ],
+      "via": "сторінка розробника в Steam https://store.steampowered.com/publisher/milk-poison",
+      "checkedAt": "2026-12-16T13:02:08.020Z",
+      "ukrainian": true
+    },
+    "steam:5216800": {
+      "url": "https://store.steampowered.com/app/5216800/",
+      "title": "Pixel Coloring World Demo",
+      "developerId": "dev-milk-poison-b25b7bc1175abf8f",
+      "developers": [
+        "Milk Poison"
+      ],
+      "via": "сторінка розробника в Steam https://store.steampowered.com/publisher/milk-poison",
+      "checkedAt": "2026-12-16T13:02:08.020Z",
+      "skip": "not_game:demo",
+      "ukrainian": true
+    },
+    "steam:5312600": {
+      "url": "https://store.steampowered.com/app/5312600/",
+      "title": "Pixel Coloring World – Colorful Stories Vol. 1",
+      "developerId": "dev-milk-poison-b25b7bc1175abf8f",
+      "developers": [
+        "Milk Poison"
+      ],
+      "via": "сторінка розробника в Steam https://store.steampowered.com/publisher/milk-poison",
+      "checkedAt": "2026-12-16T13:02:08.020Z",
+      "skip": "not_game:dlc",
+      "ukrainian": true
+    },
+    "steam:5312610": {
+      "url": "https://store.steampowered.com/app/5312610/",
+      "title": "Pixel Coloring World – Pixel Adventures Vol. 2",
+      "developerId": "dev-milk-poison-b25b7bc1175abf8f",
+      "developers": [
+        "Milk Poison"
+      ],
+      "via": "сторінка розробника в Steam https://store.steampowered.com/publisher/milk-poison",
+      "checkedAt": "2026-12-16T13:02:08.020Z",
+      "skip": "not_game:dlc",
+      "ukrainian": true
+    },
+    "steam:5313060": {
+      "url": "https://store.steampowered.com/app/5313060/",
+      "title": "Pixel Coloring World – Tropical Adventures Vol. 3",
+      "developerId": "dev-milk-poison-b25b7bc1175abf8f",
+      "developers": [
+        "Milk Poison"
+      ],
+      "via": "сторінка розробника в Steam https://store.steampowered.com/publisher/milk-poison",
+      "checkedAt": "2026-12-16T13:02:08.020Z",
+      "skip": "not_game:dlc",
+      "ukrainian": true
+    },
     "steam:5345910": {
       "url": "https://store.steampowered.com/app/5345910/",
       "title": "HITLER WAIFU 2 - Adult Content 18+",
@@ -463,6 +803,30 @@
       "via": "комплект Steam «Ukraine Memes Games» разом із «HENTAI: NAZI GIRL» — https://store.steampowered.com/bundle/28568/",
       "checkedAt": "2026-12-15T20:29:18.141Z",
       "skip": "not_game:dlc",
+      "ukrainian": true
+    },
+    "steam:5363150": {
+      "url": "https://store.steampowered.com/app/5363150/",
+      "title": "Rose in the Mist Demo",
+      "developerId": "dev-kostiantyn-l-2f342927b2bb1561",
+      "developers": [
+        "KOSTIANTYN L"
+      ],
+      "via": "сторінка розробника в Steam https://store.steampowered.com/search/?developer=KOSTIANTYN%20L",
+      "checkedAt": "2026-12-16T13:02:08.020Z",
+      "skip": "not_game:demo",
+      "ukrainian": true
+    },
+    "steam:5623230": {
+      "url": "https://store.steampowered.com/app/5623230/",
+      "title": "Desktop Doodle",
+      "developerId": "dev-spacepine-development-215048ab57960974",
+      "developers": [
+        "SpacePineDevelopment",
+        "VellumGames"
+      ],
+      "via": "сторінка розробника в Steam https://store.steampowered.com/curator/45981182-SpacePine-Development/",
+      "checkedAt": "2026-12-16T13:02:08.020Z",
       "ukrainian": true
     }
   }
