@@ -136,3 +136,25 @@ test('«Ігровий пристанок»: лише для дорослих, �
   assert.deepEqual([...seeds.keys()], ['3', '4', '5']);
   assert.match(seeds.get('3'), /комплект Steam «Комплект» разом із «Гра» — https:\/\/store\.steampowered\.com\/bundle\/7\//);
 });
+
+test('реєстр із конфліктом злиття git: обидві версії об\'єднуються, рішення й кандидати важать більше', async () => {
+  const { readRegister } = await import('../scripts/discovery-core.mjs');
+  const clean = JSON.stringify({ schemaVersion: 1, entries: { a: { checkedAt: '2026-12-01' } } });
+  assert.deepEqual(readRegister(clean), { register: JSON.parse(clean), merged: false });
+  const conflicted = [
+    '{', '  "schemaVersion": 1,', '  "entries": {',
+    '<<<<<<< HEAD',
+    '    "itch:a.itch.io/x": {"url": "x", "checkedAt": "2026-12-15T10:00:00Z"},',
+    '    "steam:1": {"url": "1", "checkedAt": "2026-12-16T10:00:00Z"}',
+    '=======',
+    '    "steam:1": {"url": "1", "checkedAt": "2026-12-15T10:00:00Z", "candidate": true},',
+    '    "steam:2": {"url": "2", "checkedAt": "2026-12-15T10:00:00Z", "decision": "rejected"}',
+    '>>>>>>> aaedc89 (Пошук нових ігор)',
+    '  }', '}',
+  ].join('\r\n');
+  const { register, merged } = readRegister(conflicted);
+  assert.equal(merged, true);
+  assert.deepEqual(Object.keys(register.entries).sort(), ['itch:a.itch.io/x', 'steam:1', 'steam:2']);
+  assert.equal(register.entries['steam:1'].candidate, true);
+  assert.equal(register.entries['steam:2'].decision, 'rejected');
+});

@@ -283,6 +283,41 @@ export function relatedGame(title, developerId, games) {
     && [game.title, game.originalTitle].some(name => name && titleStem(name) === stem)) ?? null;
 }
 
+/** Which of two entries of the same game to keep: a decision, then a candidate, then the later check. */
+function betterEntry(a, b) {
+  if (!a) return b;
+  if (!b) return a;
+  if (Boolean(a.decision) !== Boolean(b.decision)) return a.decision ? a : b;
+  if (Boolean(a.candidate) !== Boolean(b.candidate)) return a.candidate ? a : b;
+  return String(a.checkedAt ?? "") >= String(b.checkedAt ?? "") ? a : b;
+}
+
+/**
+ * The register as text: a version git left with conflict markers (the register changed on two computers, or a local
+ * run and a pull met) is merged entry by entry instead of failing. Returns {register, merged}.
+ */
+export function readRegister(text) {
+  const source = String(text ?? "");
+  if (!/^<{7}( |$)/m.test(source)) return {register: JSON.parse(source), merged: false};
+  const sides = [[], []];
+  let state = "both";
+  for (const line of source.split(/\r?\n/)) {
+    if (/^<{7}( |$)/.test(line)) state = "ours";
+    else if (/^\|{7}( |$)/.test(line)) state = "base";
+    else if (/^={7}$/.test(line)) state = "theirs";
+    else if (/^>{7}( |$)/.test(line)) state = "both";
+    else if (state === "both") { sides[0].push(line); sides[1].push(line); }
+    else if (state === "ours") sides[0].push(line);
+    else if (state === "theirs") sides[1].push(line);
+  }
+  const [ours, theirs] = sides.map(lines => JSON.parse(lines.join("\n")));
+  const entries = {};
+  for (const key of new Set([...Object.keys(ours.entries ?? {}), ...Object.keys(theirs.entries ?? {})])) {
+    entries[key] = betterEntry(ours.entries?.[key], theirs.entries?.[key]);
+  }
+  return {register: {schemaVersion: 1, entries}, merged: true};
+}
+
 /** The ID of a candidate's message in the queue (its item is «community:<this>»). */
 export const messageId = key => `discovery:${key}`;
 

@@ -12,7 +12,7 @@ import {dirname} from "node:path";
 import {setTimeout as pause} from "node:timers/promises";
 import {fileURLToPath} from "node:url";
 import {
-  bundleSeeds, catalogKeys, developerNames, developerSources, discoveryMessage, dueForCheck, parseItchGame, parseItchProfile,
+  bundleSeeds, catalogKeys, readRegister, developerNames, developerSources, discoveryMessage, dueForCheck, parseItchGame, parseItchProfile,
   parseSteamApp, parseSteamList, prystanokApp, relatedGame, seenEntry, seenPath, steamListUrl, steamNameSources, withDecisions,
 } from "./discovery-core.mjs";
 import {ItchRateLimit, fetchItchPage} from "./itch-descriptions-core.mjs";
@@ -36,10 +36,14 @@ if (args.length && !(args.length === 2 && parts.includes(only))) {
 }
 const wanted = name => !only || only === name;
 
-const [games, developers, steamSnapshot, register, queueDecisions] = await Promise.all([
+const [games, developers, steamSnapshot, registerText, queueDecisions] = await Promise.all([
   read("src/data/games.json"), read("src/data/developers.json"), read("data/external/steam.json", {entries: {}}),
-  read(seenPath, {schemaVersion: 1, entries: {}}), read("data/review/queue-decisions.json", {decisions: {}}),
+  readFile(at(seenPath), "utf8").catch(error => (error.code === "ENOENT" ? null : Promise.reject(error))),
+  read("data/review/queue-decisions.json", {decisions: {}}),
 ]);
+// The register changed here and in the branch at once: git leaves both versions in the file. They are merged.
+const {register, merged} = registerText === null ? {register: {schemaVersion: 1, entries: {}}, merged: false} : readRegister(registerText);
+if (merged) console.log(`Реєстр ${seenPath} мав конфлікт злиття git — обидві версії об'єднано. Після запуску: git add ${seenPath} і заверши злиття (git commit).`);
 const seen = withDecisions(register.entries, queueDecisions.decisions);
 const known = catalogKeys(games);
 const names = developerNames(developers);
