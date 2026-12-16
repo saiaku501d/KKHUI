@@ -21,6 +21,7 @@
     "sync:game-news": "node scripts/sync-game-news.mjs",
     "sync:ratings": "node scripts/sync-ratings.mjs",
     "sync:kuli": "node scripts/sync-kuli.mjs",
+    "sync:gravk": "node scripts/sync-gravk.mjs",
     "sync:auto": "node scripts/sync-auto.mjs",
     "sync:local": "node scripts/sync-auto.mjs --local",
     "check:links": "node scripts/check-links.mjs",

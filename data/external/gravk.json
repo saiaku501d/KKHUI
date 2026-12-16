@@ -1,0 +1,460 @@
+{
+  "schemaVersion": 1,
+  "games": {
+    "game-001": {
+      "key": "steam:4546480|along the lonely shadows|вздовж самотніх тіней",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "game-002": {
+      "key": "steam:3333940|virtual girlfriend lia|",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "game-animal-wish-d6f71fece5e514bf": {
+      "key": "steam:2056970|animal wish|",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "game-c7ce2fb0-65bc-417a-b420-453376c7b615": {
+      "key": "steam:5200360|the better deal|краща угода",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "game-for-ever-melancholia-a4c792d498b1badd": {
+      "key": "steam:2812800|for ever melancholia|",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "game-hentai-angel-smite-the-nazis-3e4511c258dc3ed6": {
+      "key": "steam:2380590|hentai angel smite the nazis|",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "game-hentai-barmaid-b028b0b5b4089f62": {
+      "key": "steam:4188460|hentai barmaid|",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "game-hentai-cowgirl-a7906a61e6d0484c": {
+      "key": "steam:4188100|hentai cowgirl|",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "game-hentai-nazi-girl-c18157d3e2746c65": {
+      "key": "steam:2084520|hentai nazi girl|",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "game-hentai-pop-star-966435f5d1dc4ec3": {
+      "key": "steam:4219490|hentai pop star|",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "game-hentai-secrets-82a396856e8a0e0d": {
+      "key": "steam:2301040|hentai secrets|",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "game-hentai-shinobi-d1fdf8c9a37d3166": {
+      "key": "steam:4186830|hentai shinobi|",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "game-isekai-hero-86790cccaa1fcc71": {
+      "key": "steam:2587950|isekai hero|",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "game-lewd-massage-027320f782322637": {
+      "key": "steam:4373950|lewd massage|",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "game-lifesigns-576d7de7f319ad8d": {
+      "key": "steam:1383620|lifesigns|",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "game-milf-city-8b0d57aff86f0893": {
+      "key": "steam:1706820|milf city|",
+      "slug": "milf-city",
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 0
+    },
+    "game-milf-hunter-50663ac809db3081": {
+      "key": "steam:1854970|milf hunter|",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "game-office-love-affair-c8a163e28d8ae2ca": {
+      "key": "steam:1597430|office love affair|",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "game-our-red-string-f3ca82a2dc3cdf89": {
+      "key": "steam:3669040|our red string|",
+      "slug": "our-red-string",
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 0
+    },
+    "game-parasite-echo-ddebf6ade16924b3": {
+      "key": "steam:3645530|parasite echo|",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "game-phantoms-68a6602cc8feab89": {
+      "key": "steam:3393580|phantoms|",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "game-raid-496c17c2efdb8f93": {
+      "key": "steam:1239470|raid|",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "game-sand-story-1f4eb384413c81dc": {
+      "key": "steam:1749420|sand story|пляжна історія",
+      "slug": "sand-story",
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 0
+    },
+    "game-shut-up-and-dance-ed486ae5f9829f55": {
+      "key": "steam:2218930|shut up and dance|",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "game-sister-wish-cf8a45a619236197": {
+      "key": "steam:2251510|sister wish|",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "game-st-maria-village-6019b853e56f3191": {
+      "key": "steam:2900860|st maria village|",
+      "slug": "st-maria-village",
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 0
+    },
+    "game-the-ark-sci-fi-adult-game-9a04ec974026090e": {
+      "key": "steam:2940250|the ark sci fi adult game|",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "game-the-knight-of-the-crimson-tower-064bd31ef2b74d07": {
+      "key": "steam:1187190|the knight of the crimson tower|",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "game-velvets-veil-ea02e8bff1225991": {
+      "key": "steam:3350440|velvet s veil|",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "game-yokais-wish-aa58e89fd4b20a52": {
+      "key": "steam:2151700|yokai s wish|",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    }
+  },
+  "developers": {
+    "dev-6e13f46e-0219-4e10-b646-7e6c30ddb2d5": {
+      "key": "сфен|sphenodaile",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "dev-alex-horn-ed51045be26a6555": {
+      "key": "alex horn|horn",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "dev-berry-games-3d5b4834c500a53f": {
+      "key": "berry games",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "dev-blue-dahlia-games-7c7e89be5be31882": {
+      "key": "blue dahlia games|namuswill",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "dev-boring-games-d08a86651c18efdb": {
+      "key": "boring games",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "dev-call-of-beyond-team-8b68683f5eaf2845": {
+      "key": "call of beyond team",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "dev-darklight-studio-feb104d58f2cbe06": {
+      "key": "darklight studio",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "dev-ecclesia-feriae-42a294f95881816f": {
+      "key": "ecclesia feriae|ecclesiaferiae|ecclesia",
+      "slug": "ecclesia-feriae",
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 0,
+      "via": "game"
+    },
+    "dev-eva-kiss-098ef9b8b70b8d88": {
+      "key": "eva kiss",
+      "slug": "eva-kiss",
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 0,
+      "via": "game"
+    },
+    "dev-flying-cafe-for-semianimals-27b067cd4e093c32": {
+      "key": "flying cafe for semianimals",
+      "slug": "flying-cafe-for-semianimals",
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 0,
+      "via": "search"
+    },
+    "dev-frazunk-69bfca5458f95be4": {
+      "key": "frazunk",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "dev-great-chicken-studio-edca38b47a7de8c4": {
+      "key": "great chicken studio",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "dev-honhonmaid-8519cfa311ef06e1": {
+      "key": "honhonmaid|hon hon chan|hitsuhon",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "dev-ikuku-1fdfdd76d3d39c15": {
+      "key": "ikuku|krasavitsa ikoekoe|красавіца ікуку",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "dev-kitsuneyin-858449a92d5709a5": {
+      "key": "kitsuneyin",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "dev-kostiantyn-l-2f342927b2bb1561": {
+      "key": "kostiantyn l|limonov k art",
+      "slug": "kostiantyn-l",
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 0,
+      "via": "search"
+    },
+    "dev-ludvig-5e0bccae0e3104a8": {
+      "key": "людвіг|ludvig",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "dev-maze-team-cbe840ad29564ba7": {
+      "key": "maze team",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "dev-meowgical-games-ff821124bfd610f5": {
+      "key": "meowgical games",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "dev-milk-poison-b25b7bc1175abf8f": {
+      "key": "milk poison",
+      "slug": "milk-poison",
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 0,
+      "via": "game"
+    },
+    "dev-mrstarraccoon-e2f1141ebd41af24": {
+      "key": "mrstarraccoon",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "dev-nd-ferret-studio-b41081e2c696d9da": {
+      "key": "nd ferret studio",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "dev-not-a-cat-studios-aaad811fd1be1130": {
+      "key": "not a cat studios|notacats",
+      "slug": "not-a-cat-studios",
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 0,
+      "via": "search"
+    },
+    "dev-oleksandr-vyshnevskyy-c6dc93c48040f501": {
+      "key": "олександр вишневський|sasha vishnevsky",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "dev-orest-kwitka-c2d350afb7839cae": {
+      "key": "orest kwitka",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "dev-p-s-y-c-h-o-e8ca7b07481c29a4": {
+      "key": "p s y c h o",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "dev-peter-snayde-ec650269a2e44b1f": {
+      "key": "peter snayde|phablo snayde",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "dev-road-foster-6410a0a841065208": {
+      "key": "road foster|роад фостер",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "dev-sirene-facadf166294530b": {
+      "key": "sirene",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "dev-soergamestudio-f8d2a9184c4de64d": {
+      "key": "soergamestudio|soer game sudio",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "dev-spacepine-development-215048ab57960974": {
+      "key": "spacepine development",
+      "slug": "spacepine-development",
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 0,
+      "via": "search"
+    },
+    "dev-steamup-18067cefc69c5f54": {
+      "key": "steamup",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "dev-sweetdosya-51334e216199ef2d": {
+      "key": "sweetdosya",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "dev-theaesthetik-9abffe252ed57906": {
+      "key": "theaesthetik",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "dev-tinaynox-ad6e01f63d2c0c37": {
+      "key": "tinaynox|dmytro nosov",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "dev-tinelis-3b5829f66902964b": {
+      "key": "tinelis",
+      "slug": "tinelis",
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 0,
+      "via": "search"
+    },
+    "dev-viktor-black-223e45452a39d35f": {
+      "key": "viktor black|viktor black production",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "dev-who-we-are-games-cd7f6ced022c0a87": {
+      "key": "who we are games|wwagames",
+      "slug": "who-we-are-games",
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 0,
+      "via": "search"
+    },
+    "dev-xiatelly-7fe61eb0a1a622f7": {
+      "key": "xiatelly|марина носова|wandering light",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "dev-yoroi-2648517f9d3c389f": {
+      "key": "yoroi",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "studio-001": {
+      "key": "s and l interplanetary trading company",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "studio-002": {
+      "key": "тестова студія 2",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "studio-8dc75abe-9005-4b3d-b30f-8a42611aaad3": {
+      "key": "zegamez|ze gam ez",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    },
+    "Voytsik-003": {
+      "key": "voytsik",
+      "slug": null,
+      "checkedAt": "2026-12-16T18:15:10.699Z",
+      "misses": 1
+    }
+  }
+}

@@ -12,6 +12,7 @@ import { getUkrainianLocalization, severityLabels } from './warning-scores';
 import type { WarningRating } from './warning-scores';
 import { ratingGroupOf, ratingGroups, ratingMinimum, ratingOfGame } from './game-ratings';
 import { kuliPageOf } from './kuli';
+import { gravkPageOf } from './gravk';
 import { curatorName, curatorRatingLabels, curatorReviewOf } from './steam-curator';
 import { materialsOf, resourcesOf } from './game-materials';
 import { participation, rolesText } from './participation';
@@ -78,8 +79,11 @@ const materialItems = (subject: { gameId?: string; developerId?: string }) => {
   const { videos, articles } = materialsOf(subject);
   return list([...videos, ...articles].map(item => ({ text: `${item.title} — ${item.site}`, url: item.url })));
 };
-const resourceItems = (subject: { gameId?: string; developerId?: string }) =>
-  list(resourcesOf(subject).map(item => ({ text: `${item.title} — ${item.site}`, url: item.url })));
+const resourceItems = (subject: { gameId?: string; developerId?: string }) => {
+  const gravk = gravkPageOf(subject);
+  return list([...resourcesOf(subject).map(item => ({ text: `${item.title} — ${item.site}`, url: item.url })),
+    ...(gravk ? [{ text: 'GRAVK — gravk.com', url: gravk }] : [])]);
+};
 
 // Sections, in the order of the page.
 const S = { main: 'Основне', languages: 'Мови й доступність', links: 'Посилання', ratings: 'Оцінки', statements: 'Твердження',

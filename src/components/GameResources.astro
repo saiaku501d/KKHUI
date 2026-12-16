@@ -1,6 +1,7 @@
 ---
 import { platformColor, platformFromUrl, platformHasIcon, platformIcon, platformName } from '../lib/platforms';
 import { resourceTypes, resourcesOf } from '../lib/game-materials';
+import { gravkPageOf } from '../lib/gravk';
 
 /**
  * Unofficial resources of a game or a developer (a fan wiki, a community, a fan-art thread): apart from the official
@@ -8,12 +9,21 @@ import { resourceTypes, resourcesOf } from '../lib/game-materials';
  * it is and where (not the address). Added in the local panel «Матеріали» as the kind «Ресурс».
  */
 interface Props { gameId?: string; developerId?: string }
-const items = resourcesOf({ gameId: Astro.props.gameId, developerId: Astro.props.developerId }).map(item => {
+const subject = { gameId: Astro.props.gameId, developerId: Astro.props.developerId };
+const items = resourcesOf(subject).map(item => {
   const platform = platformFromUrl(item.url) ?? 'website';
   // A platform without an icon of its own shows its first letter, as in the lists of links.
   const letter = platform !== 'website' && !platformHasIcon(platform) ? platformName(platform).charAt(0).toUpperCase() : null;
   return { ...item, icon: platformIcon(platform), color: platformColor(platform), letter };
 });
+// GRAVK, the Ukrainian service for tracking games: found by npm run sync:gravk, after the resources added by hand.
+const gravk = gravkPageOf(subject);
+if (gravk) {
+  items.push({
+    url: gravk, title: 'GRAVK', type: 'database', site: 'gravk.com', note: 'Український сервіс трекінгу ігор: оцінки, рецензії, списки',
+    icon: 'link', color: '#f2c230', letter: 'G',
+  } as (typeof items)[number]);
+}
 ---
 {items.length > 0 && (
   <section class="side-panel game-resources" aria-labelledby="game-resources-title">
