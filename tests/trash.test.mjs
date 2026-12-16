@@ -36,5 +36,6 @@ test('треш у каталозі — група в самому низу, ✕ 
   assert.match(file('src/components/GameCard.astro'), /\{game\.trash && <span class="trash-badge"/);
   assert.match(file('src/components/GameInfoSidebar.astro'), /\{trash && <span class="content-badge" data-trash/);
   assert.match(file('src/pages/about.astro'), /<dt>\{trashLabel\}<\/dt><dd>\{trashDescription\}<\/dd>/);
-  assert.match(file('src/pages/index.astro'), /!\(game as \{ trash\?: true \}\)\.trash/);
+  // Neither among the recently added nor among the games' updates on the home page.
+  assert.equal(file('src/pages/index.astro').match(/!\(game as \{ trash\?: true \}\)\.trash/g).length, 2);
 });

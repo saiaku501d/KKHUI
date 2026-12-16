@@ -21,10 +21,11 @@ const plural = (count: number, [one, few, many]: [string, string, string]) => {
   return `${count} ${word}`;
 };
 
-// The latest news of the developers, one per game. Games with a balance of −3 or lower get no promotion here;
-// their news stay on their own pages.
+// The latest news of the developers, one per game. Games with a balance of −3 or lower and trash get no promotion
+// here (as trash is hidden in the catalog by default); their news stay on their own pages.
 const homeNewsMinBalance = -2;
-const promoted = games.filter((game) => (catalogWarnings.byGame.get(game.id)?.balance ?? 0) >= homeNewsMinBalance);
+const promoted = games.filter((game) => (catalogWarnings.byGame.get(game.id)?.balance ?? 0) >= homeNewsMinBalance
+  && !(game as { trash?: true }).trash);
 const updates = latestNewsOfGames(promoted, 8).map(({ game, news }) => ({
   game, news, title: getGameTitles(game).primary,
 }));
