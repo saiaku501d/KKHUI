@@ -4,6 +4,13 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { setTimeout as pause } from "node:timers/promises";
 import { archiveSteamHistory, writeAtomic } from "./archive-steam.mjs";
+import { retrying } from "./steam-curator-core.mjs";
+
+// Steam now and then answers 500–504 or 429 for a moment: such a request is tried again after a pause, so that one
+// bad answer does not fail the whole sync.
+const steamFetch = retrying(fetch, {
+    onRetry: (url, reason, wait, attempt) => console.log(`Steam: ${reason}, повтор ${attempt} за ${wait / 1000} с…`),
+});
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 
@@ -60,7 +67,7 @@ if (targets.length === 0) {
             url.searchParams.set("l", "english");
             url.searchParams.set("cc", "us");
 
-            const response = await fetch(url, {
+            const response = await steamFetch(url, {
                 headers: { Accept: "application/json" },
                 signal: AbortSignal.timeout(15000),
             });

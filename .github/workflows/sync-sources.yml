@@ -101,7 +101,9 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          TELEGRAM_THREAD_ID: ${{ secrets.TELEGRAM_THREAD_ID }}
+          # The topic's number is not a secret: as a variable it is not masked in the logs (a secret of one or two
+          # digits turns every such digit of the log into ***).
+          TELEGRAM_THREAD_ID: ${{ vars.TELEGRAM_THREAD_ID || secrets.TELEGRAM_THREAD_ID }}
           PR_URL: ${{ steps.publish.outputs.url }}
           CHECKS: Дані=${{ steps.data.outcome }},Тести=${{ steps.tests.outcome }},Збірка=${{ steps.build.outcome }}
           PUBLISHED: ${{ steps.publish.outcome }}

@@ -25,6 +25,8 @@ async function api(path, params = {}) {
   for (const [name, value] of Object.entries(params)) url.searchParams.set(name, String(value));
   const response = await fetch(url, {headers: {accept: "application/json"}, signal: AbortSignal.timeout(20000)});
   if (response.status === 404) return null;
+  // 403: GRAVK's protection turns this machine away (it does so to GitHub's servers) — no use asking further.
+  if (response.status === 403) throw new Stop("GRAVK відмовив (HTTP 403): схоже, його захист не пускає цей комп'ютер чи сервер. Запусти на своєму комп'ютері: npm run sync:gravk.");
   if (response.status === 429 || response.status >= 500) throw new Stop(`GRAVK відповів HTTP ${response.status}: решту перевіримо наступного разу.`);
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   return response.json();
@@ -112,7 +114,10 @@ const count = entries => Object.values(entries).filter(item => item.slug).length
 const waiting = games.filter(game => game.steam?.appId != null && !next.games[game.id]).length;
 console.log(`GRAVK: запитів — ${requests}, переглянуто ігор — ${looked}. Знайдено: ігор — ${count(next.games)}, розробників — ${count(next.developers)}.` +
   (waiting ? ` Ще не переглянуто ігор: ${waiting} — наступного запуску.` : ""));
-if (stopped) console.error(stopped);
+if (stopped) {
+  console.error(stopped);
+  process.exitCode = 1;
+}
 if (problems.length) {
   console.error(`Не вдалося (${problems.length}):`);
   for (const line of problems) console.error(`  ${line}`);
