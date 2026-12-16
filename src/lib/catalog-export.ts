@@ -12,6 +12,7 @@ import { getUkrainianLocalization, severityLabels } from './warning-scores';
 import type { WarningRating } from './warning-scores';
 import { ratingGroupOf, ratingGroups, ratingMinimum, ratingOfGame } from './game-ratings';
 import { kuliPageOf } from './kuli';
+import { gravkPageOf } from './gravk';
 import { curatorName, curatorRatingLabels, curatorReviewOf } from './steam-curator';
 import { materialsOf, resourcesOf } from './game-materials';
 import { participation, rolesText } from './participation';
@@ -78,8 +79,11 @@ const materialItems = (subject: { gameId?: string; developerId?: string }) => {
   const { videos, articles } = materialsOf(subject);
   return list([...videos, ...articles].map(item => ({ text: `${item.title} — ${item.site}`, url: item.url })));
 };
-const resourceItems = (subject: { gameId?: string; developerId?: string }) =>
-  list(resourcesOf(subject).map(item => ({ text: `${item.title} — ${item.site}`, url: item.url })));
+const resourceItems = (subject: { gameId?: string; developerId?: string }) => {
+  const gravk = gravkPageOf(subject);
+  return list([...resourcesOf(subject).map(item => ({ text: `${item.title} — ${item.site}`, url: item.url })),
+    ...(gravk ? [{ text: 'GRAVK — gravk.com', url: gravk }] : [])]);
+};
 
 // Sections, in the order of the page.
 const S = { main: 'Основне', languages: 'Мови й доступність', links: 'Посилання', ratings: 'Оцінки', statements: 'Твердження',
@@ -130,6 +134,7 @@ export const gameFields: ExportField[] = [
   { id: 'sourceDescriptions', label: 'Описи з джерел', section: S.descriptions, origin: 'raw', hint: 'Лише посилання: тексти належать розробникам.' },
   { id: 'materials', label: 'Матеріали про гру', section: S.descriptions, origin: 'catalog' },
   { id: 'resources', label: 'Неофіційні ресурси', section: S.descriptions, origin: 'catalog' },
+  { id: 'gravk', label: 'GRAVK', section: S.links, origin: 'raw', url: true, hint: 'Сторінка на GRAVK — українському сервісі трекінгу ігор.' },
   { id: 'cover', label: 'Обкладинка', section: S.images, origin: 'raw' },
   { id: 'createdAt', label: 'Додано в каталог', section: S.service, origin: 'catalog' },
   { id: 'updatedAt', label: 'Змінено', section: S.service, origin: 'catalog', hint: 'Для оновлення лише нового.' },
@@ -210,6 +215,7 @@ function gameRow(game: Game): ExportRow {
     })),
     materials: materialItems({ gameId: game.id }),
     resources: resourceItems({ gameId: game.id }),
+    gravk: gravkPageOf({ gameId: game.id }),
     cover: cover ? [{ text: cover.source === 'local' ? 'Каталог' : platformName(cover.source), url: cover.url, ...(cover.source === 'steam' ? { steam: true as const } : {}) }] : null,
     createdAt: game.createdAt ?? null,
     updatedAt: game.updatedAt ?? null,
@@ -233,6 +239,7 @@ function gameRow(game: Game): ExportRow {
       developer: game.developerIds,
       rating: [ratingGroup],
       curator: [review?.rating ?? 'none'],
+      gravk: [gravkPageOf({ gameId: game.id }) ? 'yes' : 'no'],
       trash: [game.trash ? 'yes' : 'no'],
       steam: [appId ? 'yes' : 'no'],
       warnings: [warnings?.severity ?? 'none'],
@@ -264,6 +271,7 @@ export const developerFields: ExportField[] = [
   { id: 'statements', label: 'Твердження', section: S.statements, origin: 'catalog', hint: 'Власні твердження запису: назва, бали й перше джерело. Бали вище враховують і пов\'язані записи.' },
   { id: 'materials', label: 'Матеріали про розробника', section: S.descriptions, origin: 'catalog' },
   { id: 'resources', label: 'Неофіційні ресурси', section: S.descriptions, origin: 'catalog' },
+  { id: 'gravk', label: 'GRAVK', section: S.links, origin: 'raw', url: true, hint: 'Сторінка на GRAVK — українському сервісі трекінгу ігор.' },
   { id: 'avatar', label: 'Аватар', section: S.images, origin: 'raw', url: true },
   { id: 'createdAt', label: 'Додано в каталог', section: S.service, origin: 'catalog' },
   { id: 'updatedAt', label: 'Змінено', section: S.service, origin: 'catalog', hint: 'Для оновлення лише нового.' },
@@ -310,6 +318,7 @@ function developerRow(developer: Developer): ExportRow {
     ...statementFields(warnings),
     materials: materialItems({ developerId: developer.id }),
     resources: resourceItems({ developerId: developer.id }),
+    gravk: gravkPageOf({ developerId: developer.id }),
     avatar: siteAvatarUrl(developer.avatar),
     createdAt: developer.createdAt ?? null,
     updatedAt: developer.updatedAt ?? null,
@@ -323,6 +332,7 @@ function developerRow(developer: Developer): ExportRow {
       type: [developer.type],
       country: [developer.country],
       games: [own.length ? 'yes' : 'no'],
+      gravk: [gravkPageOf({ developerId: developer.id }) ? 'yes' : 'no'],
       warnings: [warnings?.severity ?? 'none'],
     },
   };
@@ -358,6 +368,7 @@ export function exportEntities(): ExportEntity[] {
     { id: 'rating', label: 'Оцінки', options: options(gameRows, 'rating', ratingLabels) },
     { id: 'trash', label: 'Треш', options: options(gameRows, 'trash', { no: 'Без трешу', yes: 'Лише треш' }) },
     { id: 'curator', label: curatorName, options: options(gameRows, 'curator', curatorRatingLabels) },
+    { id: 'gravk', label: 'GRAVK', options: options(gameRows, 'gravk', yesNo('Є сторінка', 'Немає сторінки')) },
     { id: 'warnings', label: 'Застереження', options: options(gameRows, 'warnings', warningLabels) },
     { id: 'tag', label: 'Теги', options: options(gameRows, 'tag', tagLabels, false), long: true },
     { id: 'developer', label: 'Розробники', options: options(gameRows, 'developer', developerLabels, false), long: true },
@@ -368,6 +379,7 @@ export function exportEntities(): ExportEntity[] {
     { id: 'type', label: 'Тип', options: options(developerRows, 'type', developerTypeLabels) },
     { id: 'country', label: 'Країна', options: options(developerRows, 'country', countries, false) },
     { id: 'games', label: 'Ігри в каталозі', options: options(developerRows, 'games', yesNo('Є', 'Немає')) },
+    { id: 'gravk', label: 'GRAVK', options: options(developerRows, 'gravk', yesNo('Є сторінка', 'Немає сторінки')) },
     { id: 'warnings', label: 'Застереження', options: options(developerRows, 'warnings', warningLabels) },
   ];
   return [

@@ -27,7 +27,8 @@ interface Game {
   engine?: string | null;
   dates?: GameDates | null;
   localization: { uk: string };
-  trash?: true;
+  // In the data it is only ever true, but JSON imports read it as a boolean.
+  trash?: boolean;
 }
 interface Props { game: Game; developerNames?: string[]; showBalance?: boolean; }
 const { game, developerNames = [], showBalance = false } = Astro.props;

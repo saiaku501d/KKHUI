@@ -14,6 +14,7 @@ export const syncSteps = [
   {id: "curator", label: "Куратор «Кривавий GameDev»", args: ["scripts/sync-steam-curator.mjs"], where: ["ci", "local"], minutes: 15,
     note: "На серверах — лише публічний список: відгуки на ігри для дорослих потребують входу в Steam (STEAM_LOGIN_SECURE у .env)."},
   {id: "kuli", label: "КУЛІ через «Ігровий пристанок»", args: ["scripts/sync-kuli.mjs"], where: ["ci", "local"], minutes: 5},
+  {id: "gravk", label: "GRAVK: сторінки ігор і розробників", args: ["scripts/sync-gravk.mjs"], where: ["ci", "local"], minutes: 15},
   {id: "itch-descriptions", label: "itch.io: описи", args: ["scripts/sync-itch-descriptions.mjs"], where: ["ci", "local"], minutes: 20, optional: true},
   {id: "news-itch", label: "itch.io: девлоги", args: ["scripts/sync-game-news.mjs", "--source", "itch"], where: ["ci", "local"], minutes: 20, optional: true},
   {id: "ratings-itch", label: "itch.io: оцінки", args: ["scripts/sync-ratings.mjs", "--source", "itch"], where: ["ci", "local"], minutes: 20, optional: true},
@@ -31,6 +32,7 @@ export const stepsFor = where => syncSteps.filter(step => step.where.includes(wh
 /** Files a run may change and how they reach the site: directly after the merge, or through the editor's queue. */
 const direct = [
   "data/external/game-news.json", "data/external/game-ratings.json", "data/external/kuli.json", "data/external/steam-curator.json",
+  "data/external/gravk.json",
 ];
 const report = ["data/reports/link-check.json"];
 
