@@ -1,0 +1,27 @@
+{
+  "sha256": "b4da60a558a5a6665f9a17412676884f08e81300f0bb959ea6c8e92fb160b86b",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-hitler-on-the-moon-7f2cfea5057970c7",
+    "appId": "1603200",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "Hitler On The Moon",
+      "developers": [
+        "Who We Are Games"
+      ],
+      "publishers": [
+        "Who We Are Games"
+      ],
+      "supportedLanguagesRaw": "English<strong>*</strong><br><strong>*</strong>languages with full audio support",
+      "isFree": false,
+      "releaseDate": "Aug 31, 2021",
+      "comingSoon": false,
+      "isEarlyAccess": false
+    }
+  }
+}

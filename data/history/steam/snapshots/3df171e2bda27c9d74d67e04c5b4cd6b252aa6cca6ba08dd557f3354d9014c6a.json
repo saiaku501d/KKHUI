@@ -1,0 +1,27 @@
+{
+  "sha256": "3df171e2bda27c9d74d67e04c5b4cd6b252aa6cca6ba08dd557f3354d9014c6a",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-hentai-mission-ukraine-a02aeb5f27233c77",
+    "appId": "1929420",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "Hentai Mission Ukraine",
+      "developers": [
+        "Who We Are Games"
+      ],
+      "publishers": [
+        "Who We Are Games"
+      ],
+      "supportedLanguagesRaw": "English<strong>*</strong><br><strong>*</strong>languages with full audio support",
+      "isFree": false,
+      "releaseDate": "May 2, 2022",
+      "comingSoon": false,
+      "isEarlyAccess": false
+    }
+  }
+}

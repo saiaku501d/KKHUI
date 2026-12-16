@@ -1,0 +1,27 @@
+{
+  "sha256": "46a08990bd715430f916dd7ee87e90c74acf3901452ba190b152bc235d2b3983",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-hentai-fantasy-world-eefe15c9fbadf842",
+    "appId": "2102000",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "Hentai Fantasy World",
+      "developers": [
+        "Who We Are Games"
+      ],
+      "publishers": [
+        "Who We Are Games"
+      ],
+      "supportedLanguagesRaw": "English<strong>*</strong><br><strong>*</strong>languages with full audio support",
+      "isFree": false,
+      "releaseDate": "Nov 30, 2022",
+      "comingSoon": false,
+      "isEarlyAccess": false
+    }
+  }
+}

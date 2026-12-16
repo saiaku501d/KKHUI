@@ -1,0 +1,27 @@
+{
+  "sha256": "3673c22373cabc4d7ce182c411fa0f8b924562ab2f82086d42c1c3c0410f5c59",
+  "payload": {
+    "version": 1,
+    "provider": "steam",
+    "gameId": "game-hentai-ussr-1a3ed0749259f4b2",
+    "appId": "3159680",
+    "query": {
+      "cc": "us",
+      "l": "english"
+    },
+    "data": {
+      "name": "Hentai USSR",
+      "developers": [
+        "Who We Are Games"
+      ],
+      "publishers": [
+        "Who We Are Games"
+      ],
+      "supportedLanguagesRaw": "English<strong>*</strong>, Russian, Ukrainian, Simplified Chinese<br><strong>*</strong>languages with full audio support",
+      "isFree": false,
+      "releaseDate": "Jan 27, 2025",
+      "comingSoon": false,
+      "isEarlyAccess": false
+    }
+  }
+}
