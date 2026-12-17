@@ -1,0 +1,3850 @@
+{
+  "schemaVersion": 1,
+  "entries": {
+    "http://flying-cafe.com/": {
+      "result": "unsure",
+      "note": "Помилка з'єднання (UND_ERR_CONNECT_TIMEOUT)",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-flying-cafe-for-semianimals-27b067cd4e093c32",
+          "name": "Flying Cafe for Semianimals",
+          "label": "Офіційний сайт"
+        }
+      ]
+    },
+    "http://imdb.com/title/tt39778389": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-call-of-beyond-14de4fe8ff0f6956",
+          "name": "Call of Beyond",
+          "label": "IMDB"
+        }
+      ]
+    },
+    "http://patreon.com/cw/zegamez": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-c7ce2fb0-65bc-417a-b420-453376c7b615",
+          "name": "Краща угода",
+          "label": "Patreon"
+        }
+      ]
+    },
+    "http://sphenodaile.bsky.social/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-6e13f46e-0219-4e10-b646-7e6c30ddb2d5",
+          "name": "Сфен",
+          "label": "BlueSky"
+        }
+      ]
+    },
+    "https://boring-games.itch.io/shut-up-and-dance": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-shut-up-and-dance-ed486ae5f9829f55",
+          "name": "Shut Up and Dance",
+          "label": "Itch"
+        }
+      ]
+    },
+    "https://bsky.app/profile/ecclesiaferiae.bsky.social": {
+      "result": "skipped",
+      "note": "Bluesky віддає сторінку й для неіснуючих профілів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-ecclesia-feriae-42a294f95881816f",
+          "name": "Ecclesia Feriae",
+          "label": "BlueSky"
+        }
+      ]
+    },
+    "https://bsky.app/profile/penguinludvig.bsky.social": {
+      "result": "skipped",
+      "note": "Bluesky віддає сторінку й для неіснуючих профілів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-ludvig-5e0bccae0e3104a8",
+          "name": "Людвіг",
+          "label": "Bluesky"
+        }
+      ]
+    },
+    "https://bsky.app/profile/roadfoster3d.bsky.social": {
+      "result": "skipped",
+      "note": "Bluesky віддає сторінку й для неіснуючих профілів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-road-foster-6410a0a841065208",
+          "name": "Road Foster",
+          "label": "Bluesky"
+        }
+      ]
+    },
+    "https://bsky.app/profile/tinaynox.bsky.social": {
+      "result": "skipped",
+      "note": "Bluesky віддає сторінку й для неіснуючих профілів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-tinaynox-ad6e01f63d2c0c37",
+          "name": "Tinaynox",
+          "label": "Bluesky"
+        }
+      ]
+    },
+    "https://buymeacoffee.com/mrstarraccoon": {
+      "result": "unsure",
+      "note": "HTTP 403",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-mrstarraccoon-e2f1141ebd41af24",
+          "name": "MrStarRaccoon",
+          "label": "Buy Me a Coffee"
+        }
+      ]
+    },
+    "https://call-of-beyond-team.itch.io/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-call-of-beyond-team-8b68683f5eaf2845",
+          "name": "Call of Beyond Team",
+          "label": "Itch"
+        }
+      ]
+    },
+    "https://call-of-beyond-team.itch.io/call-of-beyond-07": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-call-of-beyond-14de4fe8ff0f6956",
+          "name": "Call of Beyond",
+          "label": "Itch"
+        }
+      ]
+    },
+    "https://cradle.fandom.com/uk/wiki/Cradle_%D0%B2%D1%96%D0%BA%D1%96": {
+      "result": "unsure",
+      "note": "HTTP 403",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "material",
+          "id": "material-d202301b-9763-408f-930e-615248a29294",
+          "label": "Cradle вікі",
+          "name": "Cradle"
+        }
+      ]
+    },
+    "https://cradle.fandom.com/uk/wiki/Flying_Cafe_for_Semianimals": {
+      "result": "unsure",
+      "note": "HTTP 403",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "material",
+          "id": "material-4edf9780-9cee-4062-bc83-d9f47bd8fcf9",
+          "label": "Стаття на вікі",
+          "name": "Flying Cafe for Semianimals"
+        }
+      ]
+    },
+    "https://cults3d.com/en/users/RoadFoster/3d-models": {
+      "result": "unsure",
+      "note": "HTTP 403",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-road-foster-6410a0a841065208",
+          "name": "Road Foster",
+          "label": "Cults."
+        }
+      ]
+    },
+    "https://dev.epicgames.com/community/profile/QKLld/SoerGame": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-soergamestudio-f8d2a9184c4de64d",
+          "name": "SoerGameStudio",
+          "label": "Офіційний сайт"
+        }
+      ]
+    },
+    "https://discord.com/channels/1403352716100767814/1403354935126659206": {
+      "result": "skipped",
+      "note": "Профіль Discord видно лише після входу",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-tinelis-3b5829f66902964b",
+          "name": "Tinelis",
+          "label": "Discord"
+        }
+      ]
+    },
+    "https://discord.com/invite/3P3CkmS": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-shut-up-and-dance-ed486ae5f9829f55",
+          "name": "Shut Up and Dance",
+          "label": "Discord"
+        }
+      ]
+    },
+    "https://discord.com/invite/46WWGPa": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-gates-motel-c6a1d5d9281da2aa",
+          "name": "Gates Motel",
+          "label": "Discord"
+        }
+      ]
+    },
+    "https://discord.com/invite/b9jAJAGdEu": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-yuna-reborn-5ac72d2dbf3e096f",
+          "name": "Yuna: Reborn",
+          "label": "Discord"
+        }
+      ]
+    },
+    "https://discord.com/invite/Be78KC4FQE": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-spacepine-development-215048ab57960974",
+          "name": "SpacePine Development",
+          "label": "Discord"
+        }
+      ]
+    },
+    "https://discord.com/invite/DEYye9u": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-glimpses-of-the-past-619fc079d297087f",
+          "name": "Glimpses of the Past",
+          "label": "Discord"
+        }
+      ]
+    },
+    "https://discord.com/invite/fdHGEyA": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-the-last-barbarian-rebirth-f591746094c76992",
+          "name": "The Last Barbarian Rebirth",
+          "label": "Discord"
+        }
+      ]
+    },
+    "https://discord.com/invite/FsvGV588XY": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-maze-team-cbe840ad29564ba7",
+          "name": "Maze Team",
+          "label": "Discord"
+        }
+      ]
+    },
+    "https://discord.com/invite/mdj99HFPbn": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-nd-ferret-studio-b41081e2c696d9da",
+          "name": "ND Ferret Studio",
+          "label": "Discord"
+        }
+      ]
+    },
+    "https://discord.com/invite/mgwDaqaCWT": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-meowgical-games-ff821124bfd610f5",
+          "name": "Meowgical Games",
+          "label": "Discord"
+        }
+      ]
+    },
+    "https://discord.com/invite/QtRYCsA": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-eva-kiss-098ef9b8b70b8d88",
+          "name": "Eva Kiss",
+          "label": "Discord"
+        }
+      ]
+    },
+    "https://discord.com/invite/QtYfkD8": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-great-chicken-studio-edca38b47a7de8c4",
+          "name": "Great Chicken Studio",
+          "label": "Discord"
+        }
+      ]
+    },
+    "https://discord.com/invite/sey64Kx": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-steamup-18067cefc69c5f54",
+          "name": "SteamUP",
+          "label": "Discord"
+        }
+      ]
+    },
+    "https://discord.com/invite/sxnhHaTmAc": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-call-of-beyond-14de4fe8ff0f6956",
+          "name": "Call of Beyond",
+          "label": "Discord"
+        }
+      ]
+    },
+    "https://discord.com/users/1104700524684656720": {
+      "result": "skipped",
+      "note": "Профіль Discord видно лише після входу",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-orest-kwitka-c2d350afb7839cae",
+          "name": "Orest Kwitka",
+          "label": "Discord"
+        }
+      ]
+    },
+    "https://discord.com/users/1339603594219094076": {
+      "result": "skipped",
+      "note": "Профіль Discord видно лише після входу",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-spacepine-development-215048ab57960974",
+          "name": "SpacePine Development",
+          "label": "Discord (особистий)"
+        }
+      ]
+    },
+    "https://discord.com/users/165608560682598400": {
+      "result": "skipped",
+      "note": "Профіль Discord видно лише після входу",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-honhonmaid-8519cfa311ef06e1",
+          "name": "HonHonMaid",
+          "label": "Discord (особистий)"
+        }
+      ]
+    },
+    "https://discord.com/users/325617510970032138": {
+      "result": "skipped",
+      "note": "Профіль Discord видно лише після входу",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-xiatelly-7fe61eb0a1a622f7",
+          "name": "Xiatelly",
+          "label": "Discord (особистий)"
+        }
+      ]
+    },
+    "https://discord.com/users/326678052048470017": {
+      "result": "skipped",
+      "note": "Профіль Discord видно лише після входу",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-tinaynox-ad6e01f63d2c0c37",
+          "name": "Tinaynox",
+          "label": "Discord (особистий)"
+        }
+      ]
+    },
+    "https://discord.com/users/395277816326782978": {
+      "result": "skipped",
+      "note": "Профіль Discord видно лише після входу",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-yoroi-2648517f9d3c389f",
+          "name": "Yoroi",
+          "label": "Discord"
+        }
+      ]
+    },
+    "https://discord.com/users/398239749145493535": {
+      "result": "skipped",
+      "note": "Профіль Discord видно лише після входу",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-peter-snayde-ec650269a2e44b1f",
+          "name": "Peter Snayde",
+          "label": "Discord"
+        }
+      ]
+    },
+    "https://discord.com/users/405104388680712202": {
+      "result": "skipped",
+      "note": "Профіль Discord видно лише після входу",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "Voytsik-003",
+          "name": "Voytsik",
+          "label": "Discord"
+        }
+      ]
+    },
+    "https://discord.com/users/474357701347115010": {
+      "result": "skipped",
+      "note": "Профіль Discord видно лише після входу",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-kitsuneyin-858449a92d5709a5",
+          "name": "KitsuneYin",
+          "label": "Discord (особистий)"
+        }
+      ]
+    },
+    "https://discord.com/users/807671269482168330": {
+      "result": "skipped",
+      "note": "Профіль Discord видно лише після входу",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-alex-horn-ed51045be26a6555",
+          "name": "Alex Horn",
+          "label": "Discord"
+        }
+      ]
+    },
+    "https://discord.com/users/965304059793899550": {
+      "result": "skipped",
+      "note": "Профіль Discord видно лише після входу",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-sirene-facadf166294530b",
+          "name": "Sirene",
+          "label": "Discord"
+        }
+      ]
+    },
+    "https://discord.gg/m8bmnEZUWh": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-routes-into-the-tomorrow-600fb863329cefe9",
+          "name": "Routes into the Tomorrow",
+          "label": "Discord"
+        }
+      ]
+    },
+    "https://discord.gg/sxnhHaTmAc": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-call-of-beyond-team-8b68683f5eaf2845",
+          "name": "Call of Beyond Team",
+          "label": "Discord"
+        }
+      ]
+    },
+    "https://drive.google.com/file/d/1VDfs4B-JHhaexvB3y2MXZpNzeMrpwbOj/view": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d",
+          "name": "Космічний Тиск 3D: Прелюдія",
+          "label": "Google Disk"
+        }
+      ]
+    },
+    "https://ecclesia-feriae.carrd.co/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-ecclesia-feriae-42a294f95881816f",
+          "name": "Ecclesia Feriae",
+          "label": "Fur Affinity"
+        }
+      ]
+    },
+    "https://ecclesia-feriae.itch.io/": {
+      "result": "unsure",
+      "note": "HTTP 429",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-ecclesia-feriae-42a294f95881816f",
+          "name": "Ecclesia Feriae",
+          "label": "Itch"
+        }
+      ]
+    },
+    "https://ecclesia-feriae.itch.io/st-maria-village": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-st-maria-village-6019b853e56f3191",
+          "name": "St. Maria Village",
+          "label": "Itch"
+        }
+      ]
+    },
+    "https://erobits.com/games/visual-novels/beauty-and-the-thug.html": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-beauty-and-the-thug-7153058a1a9d9eff",
+          "name": "Beauty and the Thug",
+          "label": "EroBits"
+        }
+      ]
+    },
+    "https://eva-kiss.itch.io/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-eva-kiss-098ef9b8b70b8d88",
+          "name": "Eva Kiss",
+          "label": "Itch"
+        }
+      ]
+    },
+    "https://eva-kiss.itch.io/good-girl-gone-bad": {
+      "result": "unsure",
+      "note": "HTTP 429",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-good-girl-gone-bad-e51e3e9b27aa90eb",
+          "name": "Good Girl Gone Bad",
+          "label": "Itch"
+        }
+      ]
+    },
+    "https://eva-kiss.itch.io/our-red-string": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-our-red-string-f3ca82a2dc3cdf89",
+          "name": "Our Red String",
+          "label": "Itch"
+        }
+      ]
+    },
+    "https://f95zone.to/members/alex_horn.3450305/": {
+      "result": "skipped",
+      "note": "F95zone перевіряє відвідувачів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-alex-horn-ed51045be26a6555",
+          "name": "Alex Horn",
+          "label": "F95Zone"
+        }
+      ]
+    },
+    "https://f95zone.to/members/mrstarraccoon.1716464/": {
+      "result": "skipped",
+      "note": "F95zone перевіряє відвідувачів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-mrstarraccoon-e2f1141ebd41af24",
+          "name": "MrStarRaccoon",
+          "label": "F95Zone"
+        }
+      ]
+    },
+    "https://f95zone.to/members/namuswill.4998269/": {
+      "result": "skipped",
+      "note": "F95zone перевіряє відвідувачів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-blue-dahlia-games-7c7e89be5be31882",
+          "name": "Blue Dahlia Games",
+          "label": "F95Zone"
+        }
+      ]
+    },
+    "https://f95zone.to/members/nd-ferret-studio.2210729/": {
+      "result": "skipped",
+      "note": "F95zone перевіряє відвідувачів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-nd-ferret-studio-b41081e2c696d9da",
+          "name": "ND Ferret Studio",
+          "label": "F95Zone"
+        }
+      ]
+    },
+    "https://f95zone.to/members/the_aesthetik.5027917/": {
+      "result": "skipped",
+      "note": "F95zone перевіряє відвідувачів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-theaesthetik-9abffe252ed57906",
+          "name": "TheAesthetik",
+          "label": "F95Zone"
+        }
+      ]
+    },
+    "https://f95zone.to/members/viktor-black.684288/": {
+      "result": "skipped",
+      "note": "F95zone перевіряє відвідувачів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-viktor-black-223e45452a39d35f",
+          "name": "Viktor Black",
+          "label": "F95Zone"
+        }
+      ]
+    },
+    "https://f95zone.to/members/voytsik.2795178/": {
+      "result": "skipped",
+      "note": "F95zone перевіряє відвідувачів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "Voytsik-003",
+          "name": "Voytsik",
+          "label": "F95Zone"
+        }
+      ]
+    },
+    "https://f95zone.to/threads/glimpses-of-the-past-v0-4-0-mrstarraccoon.39395/": {
+      "result": "skipped",
+      "note": "F95zone перевіряє відвідувачів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-glimpses-of-the-past-619fc079d297087f",
+          "name": "Glimpses of the Past",
+          "label": "F95Zone"
+        }
+      ]
+    },
+    "https://f95zone.to/threads/routes-into-the-tomorrow-v0-1-1-voytsik.158336/": {
+      "result": "skipped",
+      "note": "F95zone перевіряє відвідувачів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-routes-into-the-tomorrow-600fb863329cefe9",
+          "name": "Routes into the Tomorrow",
+          "label": "F95Zone"
+        }
+      ]
+    },
+    "https://f95zone.to/threads/the-bloodriver-saga-retransmitter-v0-07-hotfix-nd-ferret-studio.55066/": {
+      "result": "skipped",
+      "note": "F95zone перевіряє відвідувачів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-bd99ae9d-a3ed-4b9e-8914-e5950d84d4cd",
+          "name": "The BloodRiver Saga: Retransmitter",
+          "label": "F95Zone"
+        }
+      ]
+    },
+    "https://f95zone.to/threads/the-last-barbarian-v0-9-39-viktor-black.14637/": {
+      "result": "skipped",
+      "note": "F95zone перевіряє відвідувачів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-the-last-barbarian-rebirth-f591746094c76992",
+          "name": "The Last Barbarian Rebirth",
+          "label": "F95Zone"
+        }
+      ]
+    },
+    "https://f95zone.to/threads/the-silver-lining-v0-9-namuswill.165063/": {
+      "result": "skipped",
+      "note": "F95zone перевіряє відвідувачів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-the-silver-lining-8dbc0ae9842322b0",
+          "name": "The Silver Lining",
+          "label": "F95Zone"
+        }
+      ]
+    },
+    "https://f95zone.to/threads/yuna-reborn-v0-4-70731a-horn.84356/": {
+      "result": "skipped",
+      "note": "F95zone перевіряє відвідувачів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-yuna-reborn-5ac72d2dbf3e096f",
+          "name": "Yuna: Reborn",
+          "label": "F95Zone"
+        }
+      ]
+    },
+    "https://frazunk.itch.io/night-adventure-uncensored": {
+      "result": "unsure",
+      "note": "HTTP 429",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-night-adventure-13599ca892f78632",
+          "name": "Night Adventure",
+          "label": "Itch"
+        }
+      ]
+    },
+    "https://games.gabrielmcs.pt/games/charming-blood": {
+      "result": "unsure",
+      "note": "HTTP 403",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "material",
+          "id": "material-a97fd9ec-aafa-4e24-9c1b-3c93fb1ead2f",
+          "label": "Сторінка на GabrielMCS Games",
+          "name": "Чаруюча кров"
+        }
+      ]
+    },
+    "https://greatchikenstudio.itch.io/manuscript-another-way": {
+      "result": "unsure",
+      "note": "HTTP 429",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-manuscript-another-way-a4e00f485a50622d",
+          "name": "Manuscript: Another Way",
+          "label": "Itch"
+        }
+      ]
+    },
+    "https://greatchikenstudio.itch.io/wands-and-witches": {
+      "result": "unsure",
+      "note": "HTTP 429",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-wands-and-witches-2dedd44ac029d065",
+          "name": "Wands and Witches",
+          "label": "Itch"
+        }
+      ]
+    },
+    "https://honhonmaid.itch.io/amber-quest": {
+      "result": "unsure",
+      "note": "HTTP 429",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-ambers-breeding-quest-89fb125954721ad7",
+          "name": "Amber's Breeding Quest",
+          "label": "Itch"
+        }
+      ]
+    },
+    "https://indiecup.net/ukraine/participants/charming-blood/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "material",
+          "id": "material-44b91e9d-31d1-4c68-890b-7d83cadcaa07",
+          "label": "Сторінка на Indie Cup",
+          "name": "Чаруюча кров"
+        }
+      ]
+    },
+    "https://itch.io/profile/frazunk": {
+      "result": "unsure",
+      "note": "HTTP 429",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-frazunk-69bfca5458f95be4",
+          "name": "Frazunk",
+          "label": "Itch"
+        }
+      ]
+    },
+    "https://itch.io/profile/greatchikenstudio": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-great-chicken-studio-edca38b47a7de8c4",
+          "name": "Great Chicken Studio",
+          "label": "Itch"
+        }
+      ]
+    },
+    "https://itch.io/profile/ndferretstudio": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-nd-ferret-studio-b41081e2c696d9da",
+          "name": "ND Ferret Studio",
+          "label": "Itch"
+        }
+      ]
+    },
+    "https://itch.io/profile/penguinludvig": {
+      "result": "unsure",
+      "note": "HTTP 429",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-ludvig-5e0bccae0e3104a8",
+          "name": "Людвіг",
+          "label": "Itch"
+        }
+      ]
+    },
+    "https://itch.io/profile/peter-snayde": {
+      "result": "unsure",
+      "note": "HTTP 429",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-peter-snayde-ec650269a2e44b1f",
+          "name": "Peter Snayde",
+          "label": "itch.io"
+        }
+      ]
+    },
+    "https://itch.io/profile/sweetdosya": {
+      "result": "unsure",
+      "note": "HTTP 429",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-sweetdosya-51334e216199ef2d",
+          "name": "SweetDosya",
+          "label": "Itch"
+        }
+      ]
+    },
+    "https://ko-fi.com/petersnayde": {
+      "result": "unsure",
+      "note": "HTTP 403",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-peter-snayde-ec650269a2e44b1f",
+          "name": "Peter Snayde",
+          "label": "Ko-fi"
+        }
+      ]
+    },
+    "https://kotaku.com/games/charming-blood": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "material",
+          "id": "material-bc060e12-79d8-4391-9f7a-676258bac506",
+          "label": "Сторінка на Kotaku",
+          "name": "Чаруюча кров"
+        }
+      ]
+    },
+    "https://kutok.io/meowgical-games": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-meowgical-games-ff821124bfd610f5",
+          "name": "Meowgical Games",
+          "label": "Куток"
+        }
+      ]
+    },
+    "https://kutok.io/meowgical-games/charming_blood_koly_kohannya_maye_ikla_abo_yak_ce_buty_vampirom_u_21_stolitti_-4hig": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "material",
+          "id": "material-e17efa6a-0ddd-4c20-83a8-88a3001bda5d",
+          "label": "Коли кохання має ікла або як це: бути вампіром у 21 столітті?",
+          "name": "Чаруюча кров"
+        }
+      ]
+    },
+    "https://kutok.io/meowgical-games/vizualna_novela_plyazhna_istoriya_litnya_romantychna_pryhoda_-kc0": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "material",
+          "id": "material-587033dd-bcb8-4894-8bd5-813e9a293dd5",
+          "label": "Візуальна новела Пляжна історія – літня романтична пригода",
+          "name": "Пляжна історія"
+        }
+      ]
+    },
+    "https://linktr.ee/ecclesiaferiae": {
+      "result": "unsure",
+      "note": "HTTP 406",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-ecclesia-feriae-42a294f95881816f",
+          "name": "Ecclesia Feriae",
+          "label": "LinkTree"
+        }
+      ]
+    },
+    "https://linktr.ee/penguinludvig": {
+      "result": "unsure",
+      "note": "HTTP 406",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-ludvig-5e0bccae0e3104a8",
+          "name": "Людвіг",
+          "label": "LinkTree"
+        }
+      ]
+    },
+    "https://linktr.ee/sphenodaile": {
+      "result": "unsure",
+      "note": "HTTP 406",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-6e13f46e-0219-4e10-b646-7e6c30ddb2d5",
+          "name": "Сфен",
+          "label": "LinkTree"
+        }
+      ]
+    },
+    "https://linktr.ee/zegamez": {
+      "result": "unsure",
+      "note": "HTTP 406",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-c7ce2fb0-65bc-417a-b420-453376c7b615",
+          "name": "Краща угода",
+          "label": "LinkTree"
+        }
+      ]
+    },
+    "https://meowgical-games.itch.io/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-meowgical-games-ff821124bfd610f5",
+          "name": "Meowgical Games",
+          "label": "itch.io"
+        }
+      ]
+    },
+    "https://meowgical-games.itch.io/sand-story": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-sand-story-1f4eb384413c81dc",
+          "name": "Пляжна історія",
+          "label": "itch.io"
+        }
+      ]
+    },
+    "https://mezha.ua/2024/11/27/ukrainska-vizualna-novela-charming-blood/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "material",
+          "id": "material-112f4e7f-184b-4732-8670-9411bc970ae2",
+          "label": "Візуальна новела \"Чаруюча кров\" вийшла у Steam",
+          "name": "Чаруюча кров"
+        }
+      ]
+    },
+    "https://ndferretstudio.itch.io/the-bloodriver-saga-retransmitter": {
+      "result": "unsure",
+      "note": "HTTP 429",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-bd99ae9d-a3ed-4b9e-8914-e5950d84d4cd",
+          "name": "The BloodRiver Saga: Retransmitter",
+          "label": "Itch"
+        }
+      ]
+    },
+    "https://peter-snayde.itch.io/high-pressure": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-high-pressure-2c6751feaf1331af",
+          "name": "High Pressure",
+          "label": "Itch"
+        }
+      ]
+    },
+    "https://picarto.tv/hitsuhon/profile": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-honhonmaid-8519cfa311ef06e1",
+          "name": "HonHonMaid",
+          "label": "Picarto"
+        }
+      ]
+    },
+    "https://playua.net/cradle-interv-yu-z-rozrobnykamy/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "material",
+          "id": "material-7bd88401-274a-4531-8a67-63839a4ca855",
+          "label": "Cradle — інтерв'ю з розробниками",
+          "name": "Cradle"
+        }
+      ]
+    },
+    "https://shmups.wiki/library/Space_Pressure_3D:_Prelude": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "material",
+          "id": "material-fdcbf39c-ca0a-4762-8334-020d62163153",
+          "label": "Про гру на вікі",
+          "name": "Космічний Тиск 3D: Прелюдія"
+        }
+      ]
+    },
+    "https://soergamestudios.com/": {
+      "result": "dead",
+      "note": "HTTP 404",
+      "failures": 1,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-soergamestudio-f8d2a9184c4de64d",
+          "name": "SoerGameStudio",
+          "label": "Офіційний сайт"
+        }
+      ]
+    },
+    "https://space-pressure-3d.fandom.com/wiki/Space_Pressure_3D_Wiki": {
+      "result": "unsure",
+      "note": "HTTP 403",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "material",
+          "id": "material-9b840bf7-6efe-49a6-88ea-30b51033729a",
+          "label": "Вікі по грі",
+          "name": "Космічний Тиск 3D: Прелюдія"
+        }
+      ]
+    },
+    "https://sphenodaile.newgrounds.com/": {
+      "result": "unsure",
+      "note": "HTTP 403",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-6e13f46e-0219-4e10-b646-7e6c30ddb2d5",
+          "name": "Сфен",
+          "label": "Newgrounds"
+        }
+      ]
+    },
+    "https://steamcommunity.com/groups/SpacePine": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-spacepine-development-215048ab57960974",
+          "name": "SpacePine Development",
+          "label": "Steam (група)"
+        }
+      ]
+    },
+    "https://store.onstove.com/ko/games/3363": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d",
+          "name": "Космічний Тиск 3D: Прелюдія",
+          "label": "OnStove"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/1187190/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-the-knight-of-the-crimson-tower-064bd31ef2b74d07",
+          "name": "The Knight of the Crimson Tower",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/1239470/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-raid-496c17c2efdb8f93",
+          "name": "Raid",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/1383620/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-lifesigns-576d7de7f319ad8d",
+          "name": "Lifesigns",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/1597430/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-office-love-affair-c8a163e28d8ae2ca",
+          "name": "Office Love Affair",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/1602920/The_Last_Barbarian/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-the-last-barbarian-rebirth-f591746094c76992",
+          "name": "The Last Barbarian Rebirth",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/1603200/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-hitler-on-the-moon-7f2cfea5057970c7",
+          "name": "Hitler On The Moon",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/1706820/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-milf-city-8b0d57aff86f0893",
+          "name": "Milf City",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/1749420/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-sand-story-1f4eb384413c81dc",
+          "name": "Пляжна історія",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/1854910/The_Soul_Box/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-the-soul-box-fb62739e0db674f8",
+          "name": "The Soul Box",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/1854970/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-milf-hunter-50663ac809db3081",
+          "name": "MILF HUNTER",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/1864190/Space_Pressure_3D_Prelude/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d",
+          "name": "Космічний Тиск 3D: Прелюдія",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/1929420/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-hentai-mission-ukraine-a02aeb5f27233c77",
+          "name": "Hentai Mission Ukraine",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/2055060/Charming_Blood": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-charming-blood-cf137ae76cfcdd78",
+          "name": "Чаруюча кров",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/2056970/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-animal-wish-d6f71fece5e514bf",
+          "name": "Animal Wish",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/2084520/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-hentai-nazi-girl-c18157d3e2746c65",
+          "name": "HENTAI: NAZI GIRL",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/2102000/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-hentai-fantasy-world-eefe15c9fbadf842",
+          "name": "Hentai Fantasy World",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/2151700/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-yokais-wish-aa58e89fd4b20a52",
+          "name": "Yokai's Wish",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/2179610/Conflux/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-conflux-09b42390568dbb98",
+          "name": "Conflux",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/2218930/Shut_Up_and_Dance_Special_Edition/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-shut-up-and-dance-ed486ae5f9829f55",
+          "name": "Shut Up and Dance",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/2251510/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-sister-wish-cf8a45a619236197",
+          "name": "Sister Wish",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/2271560/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-hentai-mission-bombass-2ccabcae1c388bde",
+          "name": "HENTAI: MISSION BOMBASS",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/2301040/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-hentai-secrets-82a396856e8a0e0d",
+          "name": "Hentai Secrets",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/2380590/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-hentai-angel-smite-the-nazis-3e4511c258dc3ed6",
+          "name": "Hentai Angel: Smite the Nazis",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/2587950/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-isekai-hero-86790cccaa1fcc71",
+          "name": "Isekai Hero",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/2812800/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-for-ever-melancholia-a4c792d498b1badd",
+          "name": "For Ever Melancholia",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/2849430/Conflux_Prologue/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-conflux-prologue-3bca40aa2f64d449",
+          "name": "Conflux: Prologue",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/2900860/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-st-maria-village-6019b853e56f3191",
+          "name": "St. Maria Village",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/2927880/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-h-e-n-t-a-l-k-e-r-30b23525a878db78",
+          "name": "H.E.N.T.A.L.K.E.R.",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/2940250/The_Ark_Adult_Game/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-the-ark-sci-fi-adult-game-9a04ec974026090e",
+          "name": "The Ark: Sci-Fi Adult Game",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/3159680/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-hentai-ussr-1a3ed0749259f4b2",
+          "name": "Hentai USSR",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/3333940/Virtual_Girlfriend_Lia": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-002",
+          "name": "Virtual Girlfriend Lia",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/3350440/Velvets_Veil/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-velvets-veil-ea02e8bff1225991",
+          "name": "Velvet's Veil",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/3393580/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-phantoms-68a6602cc8feab89",
+          "name": "Phantoms",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/3395180/Rose_in_the_Mist/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-rose-in-the-mist-c718886029ffdcf1",
+          "name": "Троянда в Тумані",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/361550/Cradle/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-cradle-c9d5ff1d35711dea",
+          "name": "Cradle",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/3645530/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-parasite-echo-ddebf6ade16924b3",
+          "name": "Parasite Echo",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/3669040/Our_Red_String/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-our-red-string-f3ca82a2dc3cdf89",
+          "name": "Our Red String",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/3710450/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-virtual-girlfriend-25dbb009421347d3",
+          "name": "Virtual Girlfriend",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/3967330/Shadow_of_the_Moonlight/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-shadow-of-the-moonlight-c63d836e462cdf8b",
+          "name": "Shadow of the Moonlight",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/4186830/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-hentai-shinobi-d1fdf8c9a37d3166",
+          "name": "Hentai Shinobi",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/4188100/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-hentai-cowgirl-a7906a61e6d0484c",
+          "name": "Hentai Cowgirl",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/4188460/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-hentai-barmaid-b028b0b5b4089f62",
+          "name": "Hentai Barmaid",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/4219490/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-hentai-pop-star-966435f5d1dc4ec3",
+          "name": "Hentai Pop Star",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/4220470/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-hentai-spacegirl-ab8f443e0722b3d1",
+          "name": "Hentai Spacegirl",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/4220540/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-hentai-archer-be658618ab9256b9",
+          "name": "Hentai Archer",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/4373950/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-lewd-massage-027320f782322637",
+          "name": "Lewd Massage",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/4517570/STARCULT_Night_Twisted_Age/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-starcult-night-twisted-age-6b138103c4862235",
+          "name": "STARCULT Night Twisted Age",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/4546480/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-001",
+          "name": "Вздовж самотніх тіней",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/4596020/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-lustful-beauties-forbidden-pleasures-03a50720370b30e3",
+          "name": "Lustful Beauties: Forbidden Pleasures",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/4977520/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-desktop-companion-alt-girl-1753fe7a3fb36f59",
+          "name": "Desktop Companion: Alt Girl",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/app/5200360/The_Better_Deal_Complete_Story/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-c7ce2fb0-65bc-417a-b420-453376c7b615",
+          "name": "Краща угода",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/curator/28933497-Dark-Light-Studio/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-darklight-studio-feb104d58f2cbe06",
+          "name": "DarkLight Studio",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/curator/41161771": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-meowgical-games-ff821124bfd610f5",
+          "name": "Meowgical Games",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/curator/45722912": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-soergamestudio-f8d2a9184c4de64d",
+          "name": "SoerGameStudio",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/curator/45981182-SpacePine-Development/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-spacepine-development-215048ab57960974",
+          "name": "SpacePine Development",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/curator/46151286-NotACats/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-not-a-cat-studios-aaad811fd1be1130",
+          "name": "NOT A CAT STUDIOS",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/developer/SnL_itc": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "studio-001",
+          "name": "S and L Interplanetary Trading Company",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/developer/tinelis": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-tinelis-3b5829f66902964b",
+          "name": "Tinelis",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/publisher/milk-poison": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-milk-poison-b25b7bc1175abf8f",
+          "name": "Milk Poison",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/publisher/WWAGames": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-who-we-are-games-cd7f6ced022c0a87",
+          "name": "Who We Are Games",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/search/?developer=BERRY%20games": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-berry-games-3d5b4834c500a53f",
+          "name": "BERRY games",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/search/?developer=KOSTIANTYN%20L": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-kostiantyn-l-2f342927b2bb1561",
+          "name": "KOSTIANTYN L",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/search/?developer=Maze%20Team": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-maze-team-cbe840ad29564ba7",
+          "name": "Maze Team",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/search/?developer=Viktor%20Black": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-viktor-black-223e45452a39d35f",
+          "name": "Viktor Black",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/search/?hwtype=0&developer=Flying+Cafe+for+Semianimals": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-flying-cafe-for-semianimals-27b067cd4e093c32",
+          "name": "Flying Cafe for Semianimals",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://store.steampowered.com/search/?hwtype=0&developer=TheAesthetik": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-theaesthetik-9abffe252ed57906",
+          "name": "TheAesthetik",
+          "label": "Steam"
+        }
+      ]
+    },
+    "https://subscribestar.adult/boring-games": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-boring-games-d08a86651c18efdb",
+          "name": "Boring Games",
+          "label": "SubscribeStar"
+        }
+      ]
+    },
+    "https://subscribestar.adult/MrStarRaccoon": {
+      "result": "dead",
+      "note": "HTTP 404",
+      "failures": 1,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-mrstarraccoon-e2f1141ebd41af24",
+          "name": "MrStarRaccoon",
+          "label": "SubscribeStar"
+        }
+      ]
+    },
+    "https://subscribestar.adult/p_s_y_c_h_o": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-p-s-y-c-h-o-e8ca7b07481c29a4",
+          "name": "P_S_Y_C_H_O",
+          "label": "SubscribeStar"
+        }
+      ]
+    },
+    "https://subscribestar.adult/steamup": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-steamup-18067cefc69c5f54",
+          "name": "SteamUP",
+          "label": "SubscribeStar"
+        }
+      ]
+    },
+    "https://subscribestar.adult/theaesthetik": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-theaesthetik-9abffe252ed57906",
+          "name": "TheAesthetik",
+          "label": "SubscribeStar"
+        }
+      ]
+    },
+    "https://subscribestar.adult/viktorblack": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-viktor-black-223e45452a39d35f",
+          "name": "Viktor Black",
+          "label": "SubscribeStar"
+        }
+      ]
+    },
+    "https://subscribestar.adult/zegamez": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-c7ce2fb0-65bc-417a-b420-453376c7b615",
+          "name": "Краща угода",
+          "label": "SubscribeStar"
+        }
+      ]
+    },
+    "https://t.me/milkpoison": {
+      "result": "skipped",
+      "note": "Telegram віддає сторінку й для неіснуючих каналів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-milk-poison-b25b7bc1175abf8f",
+          "name": "Milk Poison",
+          "label": "Telegram"
+        }
+      ]
+    },
+    "https://t.me/RoadFoster_3dArt": {
+      "result": "skipped",
+      "note": "Telegram віддає сторінку й для неіснуючих каналів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-road-foster-6410a0a841065208",
+          "name": "Road Foster",
+          "label": "Telegram"
+        }
+      ]
+    },
+    "https://t.me/RoadFoster_3dArt/5": {
+      "result": "skipped",
+      "note": "Telegram віддає сторінку й для неіснуючих каналів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-tavern-of-lust-eae2a7cd9469d06e",
+          "name": "Tavern Of Lust",
+          "label": "Telegram"
+        }
+      ]
+    },
+    "https://t.me/sphenodaileNSFW": {
+      "result": "skipped",
+      "note": "Telegram віддає сторінку й для неіснуючих каналів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-6e13f46e-0219-4e10-b646-7e6c30ddb2d5",
+          "name": "Сфен",
+          "label": "Telegram"
+        }
+      ]
+    },
+    "https://t.me/voytsik": {
+      "result": "skipped",
+      "note": "Telegram віддає сторінку й для неіснуючих каналів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "Voytsik-003",
+          "name": "Voytsik",
+          "label": "Telegram"
+        }
+      ]
+    },
+    "https://tailsbythefoxfire.com/demo-den/starcult-night-twisted-age-preview/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "material",
+          "id": "material-4999dccb-7b43-467d-bbbe-c1b55c664559",
+          "label": "STARCULT. Night: Twisted Age Preview - Tails by the Foxfire",
+          "name": "STARCULT Night Twisted Age"
+        }
+      ]
+    },
+    "https://theaesthetik.itch.io/the-ark": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-the-ark-sci-fi-adult-game-9a04ec974026090e",
+          "name": "The Ark: Sci-Fi Adult Game",
+          "label": "Itch"
+        }
+      ]
+    },
+    "https://tinaynox.com/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-tinaynox-ad6e01f63d2c0c37",
+          "name": "Tinaynox",
+          "label": "Офіційний сайт"
+        }
+      ]
+    },
+    "https://tinaynox.com/ua/projects/space-pressure-3d/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d",
+          "name": "Космічний Тиск 3D: Прелюдія",
+          "label": "Офіційний сайт"
+        }
+      ]
+    },
+    "https://tinaynox.com/ua/projects/space-pressure-3d/build/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d",
+          "name": "Космічний Тиск 3D: Прелюдія",
+          "label": "Веббілд"
+        }
+      ]
+    },
+    "https://tinaynox.itch.io/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-tinaynox-ad6e01f63d2c0c37",
+          "name": "Tinaynox",
+          "label": "itch.io"
+        }
+      ]
+    },
+    "https://tinaynox.itch.io/space-pressure-3d-prelude": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d",
+          "name": "Космічний Тиск 3D: Прелюдія",
+          "label": "itch.io"
+        }
+      ]
+    },
+    "https://tinelis.itch.io/": {
+      "result": "unsure",
+      "note": "HTTP 429",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-tinelis-3b5829f66902964b",
+          "name": "Tinelis",
+          "label": "itch.io"
+        }
+      ]
+    },
+    "https://tinelis.itch.io/shadow-of-the-moonlight": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-shadow-of-the-moonlight-c63d836e462cdf8b",
+          "name": "Shadow of the Moonlight",
+          "label": "itch.io"
+        }
+      ]
+    },
+    "https://uk.everybodywiki.com/Flying_Cafe_for_Semianimals": {
+      "result": "unsure",
+      "note": "HTTP 403",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "material",
+          "id": "material-8ad4e794-752f-42f1-940b-bb5f1b45d18e",
+          "label": "Стаття на вікі",
+          "name": "Flying Cafe for Semianimals"
+        }
+      ]
+    },
+    "https://uk.wikipedia.org/wiki/Cradle_(%D0%B2%D1%96%D0%B4%D0%B5%D0%BE%D0%B3%D1%80%D0%B0)": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "material",
+          "id": "material-53fa57bb-33bd-4327-98a4-7d73e1bdac10",
+          "label": "Сторінка на вікі",
+          "name": "Cradle"
+        }
+      ]
+    },
+    "https://vgen.co/RoadFoster": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-road-foster-6410a0a841065208",
+          "name": "Road Foster",
+          "label": "VGen"
+        }
+      ]
+    },
+    "https://viktor.black/": {
+      "result": "dead",
+      "note": "Домену не існує",
+      "failures": 1,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-viktor-black-223e45452a39d35f",
+          "name": "Viktor Black",
+          "label": "Офіційний сайт"
+        }
+      ]
+    },
+    "https://vk.ru/b.ikuku": {
+      "result": "skipped",
+      "note": "VK вимагає входу",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-ikuku-1fdfdd76d3d39c15",
+          "name": "Ikuku",
+          "label": "VK"
+        }
+      ]
+    },
+    "https://vk.ru/beautyikuku": {
+      "result": "skipped",
+      "note": "VK вимагає входу",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-ikuku-1fdfdd76d3d39c15",
+          "name": "Ikuku",
+          "label": "VK Група"
+        }
+      ]
+    },
+    "https://vk.ru/tinaynox": {
+      "result": "skipped",
+      "note": "VK вимагає входу",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-tinaynox-ad6e01f63d2c0c37",
+          "name": "Tinaynox",
+          "label": "VK"
+        }
+      ]
+    },
+    "https://vk.ru/tinaynoxdev": {
+      "result": "skipped",
+      "note": "VK вимагає входу",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-maze-team-cbe840ad29564ba7",
+          "name": "Maze Team",
+          "label": "VK"
+        }
+      ]
+    },
+    "https://voytsik.itch.io/": {
+      "result": "unsure",
+      "note": "HTTP 429",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "Voytsik-003",
+          "name": "Voytsik",
+          "label": "Itch"
+        }
+      ]
+    },
+    "https://voytsik.itch.io/be-the-girl": {
+      "result": "unsure",
+      "note": "HTTP 429",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "Be The Girl-003",
+          "name": "Be The Girl",
+          "label": "Itch"
+        }
+      ]
+    },
+    "https://voytsik.itch.io/routes-into-the-tomorrow": {
+      "result": "unsure",
+      "note": "HTTP 429",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-routes-into-the-tomorrow-600fb863329cefe9",
+          "name": "Routes into the Tomorrow",
+          "label": "Itch"
+        }
+      ]
+    },
+    "https://web.archive.org/web/20151029204133/http://sashavishnevsky.deviantart.com/gallery/": {
+      "result": "unsure",
+      "note": "HTTP 429",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-oleksandr-vyshnevskyy-c6dc93c48040f501",
+          "name": "Олександр Вишневський",
+          "label": "DeviantArt"
+        }
+      ]
+    },
+    "https://witchsreviewcorner.com/2025/03/05/charming-blood-preview-days-1-4/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "material",
+          "id": "material-27585fc3-54b2-44cf-a343-b534469add26",
+          "label": "Charming Blood Preview (Days 1-4)",
+          "name": "Чаруюча кров"
+        }
+      ]
+    },
+    "https://www.artstation.com/road_foster": {
+      "result": "unsure",
+      "note": "HTTP 403",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-road-foster-6410a0a841065208",
+          "name": "Road Foster",
+          "label": "ArtStation"
+        }
+      ]
+    },
+    "https://www.artstation.com/sashavishnevsky/followers": {
+      "result": "unsure",
+      "note": "HTTP 403",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-oleksandr-vyshnevskyy-c6dc93c48040f501",
+          "name": "Олександр Вишневський",
+          "label": "ArtStation"
+        }
+      ]
+    },
+    "https://www.artstation.com/tinaynox": {
+      "result": "unsure",
+      "note": "HTTP 403",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-tinaynox-ad6e01f63d2c0c37",
+          "name": "Tinaynox",
+          "label": "ArtStation"
+        }
+      ]
+    },
+    "https://www.deviantart.com/kitsuneyin": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-kitsuneyin-858449a92d5709a5",
+          "name": "KitsuneYin",
+          "label": "DeviantArt"
+        }
+      ]
+    },
+    "https://www.dlsite.com/maniax/circle/profile/=/maker_id/RG72148.html": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-frazunk-69bfca5458f95be4",
+          "name": "Frazunk",
+          "label": "DLsite"
+        }
+      ]
+    },
+    "https://www.dlsite.com/maniax/work/=/product_id/RJ01011132.html": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-new-life-with-aunt-5ebc4be95dd35fa3",
+          "name": "New Life with Aunt",
+          "label": "DLsite"
+        }
+      ]
+    },
+    "https://www.dlsite.com/maniax/work/=/product_id/RJ01065643.html": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-night-adventure-13599ca892f78632",
+          "name": "Night Adventure",
+          "label": "DLsite"
+        }
+      ]
+    },
+    "https://www.fab.com/sellers/SoerGame": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-soergamestudio-f8d2a9184c4de64d",
+          "name": "SoerGameStudio",
+          "label": "Офіційний сайт"
+        }
+      ]
+    },
+    "https://www.facebook.com/MeowgicalGames": {
+      "result": "skipped",
+      "note": "Facebook вимагає входу",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-meowgical-games-ff821124bfd610f5",
+          "name": "Meowgical Games",
+          "label": "Facebook"
+        }
+      ]
+    },
+    "https://www.facebook.com/xiatelly": {
+      "result": "skipped",
+      "note": "Facebook вимагає входу",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-xiatelly-7fe61eb0a1a622f7",
+          "name": "Xiatelly",
+          "label": "Facebook"
+        }
+      ]
+    },
+    "https://www.furaffinity.net/user/ecclesia": {
+      "result": "unsure",
+      "note": "HTTP 403",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-ecclesia-feriae-42a294f95881816f",
+          "name": "Ecclesia Feriae",
+          "label": "Furaffinity"
+        }
+      ]
+    },
+    "https://www.furaffinity.net/user/kitsuneyin/": {
+      "result": "unsure",
+      "note": "HTTP 403",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-kitsuneyin-858449a92d5709a5",
+          "name": "KitsuneYin",
+          "label": "Fur Affinity"
+        }
+      ]
+    },
+    "https://www.gog.com/dreamlist/game/the-better-deal-2024": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-c7ce2fb0-65bc-417a-b420-453376c7b615",
+          "name": "Краща угода",
+          "label": "GOG"
+        }
+      ]
+    },
+    "https://www.instagram.com/limonov_k_art/": {
+      "result": "skipped",
+      "note": "Instagram вимагає входу",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-kostiantyn-l-2f342927b2bb1561",
+          "name": "KOSTIANTYN L",
+          "label": "Instagram"
+        }
+      ]
+    },
+    "https://www.instagram.com/roadfoster_artist3d": {
+      "result": "skipped",
+      "note": "Instagram вимагає входу",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-road-foster-6410a0a841065208",
+          "name": "Road Foster",
+          "label": "Instagram"
+        }
+      ]
+    },
+    "https://www.instagram.com/sphenodaile_nsfw/": {
+      "result": "skipped",
+      "note": "Instagram вимагає входу",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-6e13f46e-0219-4e10-b646-7e6c30ddb2d5",
+          "name": "Сфен",
+          "label": "Instagram"
+        }
+      ]
+    },
+    "https://www.instagram.com/xiatelly/": {
+      "result": "skipped",
+      "note": "Instagram вимагає входу",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-xiatelly-7fe61eb0a1a622f7",
+          "name": "Xiatelly",
+          "label": "Instagram"
+        }
+      ]
+    },
+    "https://www.kickstarter.com/profile/roadfoster": {
+      "result": "unsure",
+      "note": "HTTP 403",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-road-foster-6410a0a841065208",
+          "name": "Road Foster",
+          "label": "KickStarter"
+        }
+      ]
+    },
+    "https://www.notacatstudios.com/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-not-a-cat-studios-aaad811fd1be1130",
+          "name": "NOT A CAT STUDIOS",
+          "label": "Офіційний сайт"
+        }
+      ]
+    },
+    "https://www.patreon.com/ambersquest": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-honhonmaid-8519cfa311ef06e1",
+          "name": "HonHonMaid",
+          "label": "Patreon"
+        }
+      ]
+    },
+    "https://www.patreon.com/cw/AlexHorner": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-alex-horn-ed51045be26a6555",
+          "name": "Alex Horn",
+          "label": "Patreon"
+        }
+      ]
+    },
+    "https://www.patreon.com/cw/BlueDahilaGames": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-blue-dahlia-games-7c7e89be5be31882",
+          "name": "Blue Dahlia Games",
+          "label": "Patreon"
+        }
+      ]
+    },
+    "https://www.patreon.com/cw/boringgames": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-boring-games-d08a86651c18efdb",
+          "name": "Boring Games",
+          "label": "Patreon"
+        }
+      ]
+    },
+    "https://www.patreon.com/cw/callofbeyond": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-call-of-beyond-14de4fe8ff0f6956",
+          "name": "Call of Beyond",
+          "label": "Patreon"
+        }
+      ]
+    },
+    "https://www.patreon.com/cw/EcclesiaFeriae": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-ecclesia-feriae-42a294f95881816f",
+          "name": "Ecclesia Feriae",
+          "label": "Patreon"
+        }
+      ]
+    },
+    "https://www.patreon.com/cw/Evakiss": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-eva-kiss-098ef9b8b70b8d88",
+          "name": "Eva Kiss",
+          "label": "Patreon"
+        }
+      ]
+    },
+    "https://www.patreon.com/cw/GreatChicken": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-great-chicken-studio-edca38b47a7de8c4",
+          "name": "Great Chicken Studio",
+          "label": "Patreon"
+        }
+      ]
+    },
+    "https://www.patreon.com/cw/KitsuneYin": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-kitsuneyin-858449a92d5709a5",
+          "name": "KitsuneYin",
+          "label": "Patreon"
+        }
+      ]
+    },
+    "https://www.patreon.com/cw/MrStarRaccoon": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-mrstarraccoon-e2f1141ebd41af24",
+          "name": "MrStarRaccoon",
+          "label": "Patreon"
+        }
+      ]
+    },
+    "https://www.patreon.com/cw/NDFerretStudio": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-nd-ferret-studio-b41081e2c696d9da",
+          "name": "ND Ferret Studio",
+          "label": "Patreon"
+        }
+      ]
+    },
+    "https://www.patreon.com/cw/P_S_Y_C_H_O": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-p-s-y-c-h-o-e8ca7b07481c29a4",
+          "name": "P_S_Y_C_H_O",
+          "label": "Patreon"
+        }
+      ]
+    },
+    "https://www.patreon.com/cw/SoerGame": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-soergamestudio-f8d2a9184c4de64d",
+          "name": "SoerGameStudio",
+          "label": "Patreon"
+        }
+      ]
+    },
+    "https://www.patreon.com/cw/TheAesthetik": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-theaesthetik-9abffe252ed57906",
+          "name": "TheAesthetik",
+          "label": "Patreon"
+        }
+      ]
+    },
+    "https://www.patreon.com/cw/thelastbarbarian": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-the-last-barbarian-rebirth-f591746094c76992",
+          "name": "The Last Barbarian Rebirth",
+          "label": "Patreon"
+        }
+      ]
+    },
+    "https://www.patreon.com/cw/tinaynox": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-tinaynox-ad6e01f63d2c0c37",
+          "name": "Tinaynox",
+          "label": "Patreon"
+        }
+      ]
+    },
+    "https://www.patreon.com/cw/Tinelis": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-tinelis-3b5829f66902964b",
+          "name": "Tinelis",
+          "label": "Patreon"
+        }
+      ]
+    },
+    "https://www.patreon.com/cw/VBPRODEV": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-viktor-black-223e45452a39d35f",
+          "name": "Viktor Black",
+          "label": "Patreon"
+        }
+      ]
+    },
+    "https://www.patreon.com/cw/zegamez": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "studio-8dc75abe-9005-4b3d-b30f-8a42611aaad3",
+          "name": "zegamez",
+          "label": "Patreon"
+        }
+      ]
+    },
+    "https://www.patreon.com/RoadFoster_Artist3D": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-road-foster-6410a0a841065208",
+          "name": "Road Foster",
+          "label": "Patreon"
+        }
+      ]
+    },
+    "https://www.patreon.com/sphenodaile": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-6e13f46e-0219-4e10-b646-7e6c30ddb2d5",
+          "name": "Сфен",
+          "label": "Patreon"
+        }
+      ]
+    },
+    "https://www.patreon.com/SteamUP": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-steamup-18067cefc69c5f54",
+          "name": "SteamUP",
+          "label": "Patreon"
+        }
+      ]
+    },
+    "https://www.pixiv.net/en/users/39855865": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-frazunk-69bfca5458f95be4",
+          "name": "Frazunk",
+          "label": "Pixiv"
+        }
+      ]
+    },
+    "https://www.pixiv.net/en/users/94080299": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-6e13f46e-0219-4e10-b646-7e6c30ddb2d5",
+          "name": "Сфен",
+          "label": "Pixiv"
+        }
+      ]
+    },
+    "https://www.playin.gg/games/charming-blood": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "material",
+          "id": "material-ab4fd7de-7a9c-4133-bc14-fce547b319a0",
+          "label": "PlayinGG",
+          "name": "Чаруюча кров"
+        }
+      ]
+    },
+    "https://www.redbubble.com/people/sphenodaile/shop?asc=u": {
+      "result": "unsure",
+      "note": "HTTP 403",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-6e13f46e-0219-4e10-b646-7e6c30ddb2d5",
+          "name": "Сфен",
+          "label": "Мерч"
+        }
+      ]
+    },
+    "https://www.reddit.com/user/Peter_Snayde/": {
+      "result": "unsure",
+      "note": "HTTP 403",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-peter-snayde-ec650269a2e44b1f",
+          "name": "Peter Snayde",
+          "label": "Reddit"
+        }
+      ]
+    },
+    "https://www.reddit.com/user/Tinaynox/": {
+      "result": "unsure",
+      "note": "HTTP 403",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-tinaynox-ad6e01f63d2c0c37",
+          "name": "Tinaynox",
+          "label": "Reddit (особистий)"
+        }
+      ]
+    },
+    "https://www.threads.com/@xiatelly": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-xiatelly-7fe61eb0a1a622f7",
+          "name": "Xiatelly",
+          "label": "Threads"
+        }
+      ]
+    },
+    "https://www.twitch.tv/wandering_light": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-xiatelly-7fe61eb0a1a622f7",
+          "name": "Xiatelly",
+          "label": "Twitch"
+        }
+      ]
+    },
+    "https://www.virtualgirlfriend.uk/": {
+      "result": "dead",
+      "note": "HTTP 404",
+      "failures": 1,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-virtual-girlfriend-25dbb009421347d3",
+          "name": "Virtual Girlfriend",
+          "label": "Офіційний сайт"
+        }
+      ]
+    },
+    "https://www.youtube.com/@hon-honchan1339": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-honhonmaid-8519cfa311ef06e1",
+          "name": "HonHonMaid",
+          "label": "YouTube"
+        }
+      ]
+    },
+    "https://www.youtube.com/@Sphenodaile": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-6e13f46e-0219-4e10-b646-7e6c30ddb2d5",
+          "name": "Сфен",
+          "label": "YouTube"
+        }
+      ]
+    },
+    "https://www.youtube.com/@Tinelis": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-tinelis-3b5829f66902964b",
+          "name": "Tinelis",
+          "label": "YouTube"
+        }
+      ]
+    },
+    "https://www.youtube.com/@vgstudio2715": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-soergamestudio-f8d2a9184c4de64d",
+          "name": "SoerGameStudio",
+          "label": "YouTube"
+        }
+      ]
+    },
+    "https://www.youtube.com/@xiatelly": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-xiatelly-7fe61eb0a1a622f7",
+          "name": "Xiatelly",
+          "label": "YouTube"
+        }
+      ]
+    },
+    "https://www.youtube.com/c/ViktorBlack": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-viktor-black-223e45452a39d35f",
+          "name": "Viktor Black",
+          "label": "YouTube"
+        }
+      ]
+    },
+    "https://www.youtube.com/channel/UC_CMJWO4w-qRyxiZ3OYpluQ": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-soergamestudio-f8d2a9184c4de64d",
+          "name": "SoerGameStudio",
+          "label": "YouTube"
+        }
+      ]
+    },
+    "https://www.youtube.com/channel/UCbRFC47udtQTsCVfX35q9UA": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-tinaynox-ad6e01f63d2c0c37",
+          "name": "Tinaynox",
+          "label": "YouTube"
+        }
+      ]
+    },
+    "https://www.youtube.com/watch?v=4OCzhEwe-jo": {
+      "result": "unsure",
+      "note": "HTTP 429",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "material",
+          "id": "material-ba4b301b-8b8a-4fbe-a3c0-6baf88369d50",
+          "label": "Amber's Breeding Quest Walkthroug - Mr NootNoot",
+          "name": "Amber's Breeding Quest"
+        }
+      ]
+    },
+    "https://www.youtube.com/watch?v=8cEmIaxGbxk": {
+      "result": "unsure",
+      "note": "HTTP 429",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "material",
+          "id": "material-c9357c05-cef1-4a95-8f48-b585af52c3bc",
+          "label": "Trailer #1",
+          "name": "Космічний Тиск 3D: Прелюдія"
+        }
+      ]
+    },
+    "https://www.youtube.com/watch?v=DqoQMzyI0a0": {
+      "result": "unsure",
+      "note": "HTTP 429",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "material",
+          "id": "material-6c9d5b60-e8ec-41b9-b481-3c314c5bce1d",
+          "label": "Фрагмент проходження",
+          "name": "Чаруюча кров"
+        }
+      ]
+    },
+    "https://www.youtube.com/watch?v=eMjS0B3yDHA": {
+      "result": "unsure",
+      "note": "HTTP 429",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "material",
+          "id": "material-9e9efc73-77c1-4720-9222-4fea6d7f0f85",
+          "label": "Amber's Breeding Quest: Mysterious Disappearance of Men Promo",
+          "name": "Amber's Breeding Quest"
+        }
+      ]
+    },
+    "https://www.youtube.com/watch?v=Qftno8TjOSc": {
+      "result": "unsure",
+      "note": "HTTP 429",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "material",
+          "id": "material-77caa973-b5ca-45e6-bbe5-ce404366abda",
+          "label": "BreedingHunt Village in progress",
+          "name": "Breeding Hunt"
+        }
+      ]
+    },
+    "https://www.youtube.com/watch?v=t56mey7jxds": {
+      "result": "unsure",
+      "note": "HTTP 429",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "material",
+          "id": "material-e57003ff-1ed8-4368-a5e1-47454fcee174",
+          "label": "Animated Character Sprite Test",
+          "name": "Breeding Hunt"
+        }
+      ]
+    },
+    "https://www.youtube.com/watch?v=TFsWqG_w7-Y": {
+      "result": "unsure",
+      "note": "HTTP 429",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "material",
+          "id": "material-cf179e81-c57c-4f40-b90d-cf51a7c3ff1f",
+          "label": "Title screen development upd",
+          "name": "Breeding Hunt"
+        }
+      ]
+    },
+    "https://x.com/BlueDah1ia": {
+      "result": "skipped",
+      "note": "X віддає сторінку й для неіснуючих профілів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-blue-dahlia-games-7c7e89be5be31882",
+          "name": "Blue Dahlia Games",
+          "label": "Twitter"
+        }
+      ]
+    },
+    "https://x.com/CharmingBlood": {
+      "result": "skipped",
+      "note": "X віддає сторінку й для неіснуючих профілів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-charming-blood-cf137ae76cfcdd78",
+          "name": "Чаруюча кров",
+          "label": "Twitter"
+        }
+      ]
+    },
+    "https://x.com/Conflux_CCG": {
+      "result": "skipped",
+      "note": "X віддає сторінку й для неіснуючих профілів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-conflux-prologue-3bca40aa2f64d449",
+          "name": "Conflux: Prologue",
+          "label": "Twitter"
+        }
+      ]
+    },
+    "https://x.com/darklightstudi2": {
+      "result": "skipped",
+      "note": "X віддає сторінку й для неіснуючих профілів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-darklight-studio-feb104d58f2cbe06",
+          "name": "DarkLight Studio",
+          "label": "Twitter"
+        }
+      ]
+    },
+    "https://x.com/EcclesiaFeriae": {
+      "result": "skipped",
+      "note": "X віддає сторінку й для неіснуючих профілів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-ecclesia-feriae-42a294f95881816f",
+          "name": "Ecclesia Feriae",
+          "label": "Twitter"
+        }
+      ]
+    },
+    "https://x.com/fr4zunk": {
+      "result": "skipped",
+      "note": "X віддає сторінку й для неіснуючих профілів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-frazunk-69bfca5458f95be4",
+          "name": "Frazunk",
+          "label": "Twitter"
+        }
+      ]
+    },
+    "https://x.com/hitsuhon": {
+      "result": "skipped",
+      "note": "X віддає сторінку й для неіснуючих профілів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-honhonmaid-8519cfa311ef06e1",
+          "name": "HonHonMaid",
+          "label": "Twitter (неактивний)"
+        }
+      ]
+    },
+    "https://x.com/honmaid": {
+      "result": "skipped",
+      "note": "X віддає сторінку й для неіснуючих профілів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-honhonmaid-8519cfa311ef06e1",
+          "name": "HonHonMaid",
+          "label": "Twitter"
+        }
+      ]
+    },
+    "https://x.com/MeowgicalGames": {
+      "result": "skipped",
+      "note": "X віддає сторінку й для неіснуючих профілів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-meowgical-games-ff821124bfd610f5",
+          "name": "Meowgical Games",
+          "label": "Twitter"
+        }
+      ]
+    },
+    "https://x.com/MrBoringGames": {
+      "result": "skipped",
+      "note": "X віддає сторінку й для неіснуючих профілів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-boring-games-d08a86651c18efdb",
+          "name": "Boring Games",
+          "label": "Twitter"
+        }
+      ]
+    },
+    "https://x.com/NDFerretStudio": {
+      "result": "skipped",
+      "note": "X віддає сторінку й для неіснуючих профілів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-nd-ferret-studio-b41081e2c696d9da",
+          "name": "ND Ferret Studio",
+          "label": "Twitter"
+        }
+      ]
+    },
+    "https://x.com/PenguinLudvig": {
+      "result": "skipped",
+      "note": "X віддає сторінку й для неіснуючих профілів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-ludvig-5e0bccae0e3104a8",
+          "name": "Людвіг",
+          "label": "Twitter"
+        }
+      ]
+    },
+    "https://x.com/PSnayde": {
+      "result": "skipped",
+      "note": "X віддає сторінку й для неіснуючих профілів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-peter-snayde-ec650269a2e44b1f",
+          "name": "Peter Snayde",
+          "label": "Twitter"
+        }
+      ]
+    },
+    "https://x.com/raccon_star": {
+      "result": "skipped",
+      "note": "X віддає сторінку й для неіснуючих профілів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-mrstarraccoon-e2f1141ebd41af24",
+          "name": "MrStarRaccoon",
+          "label": "Twitter"
+        }
+      ]
+    },
+    "https://x.com/Roadfoster_3D": {
+      "result": "skipped",
+      "note": "X віддає сторінку й для неіснуючих профілів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-road-foster-6410a0a841065208",
+          "name": "Road Foster",
+          "label": "Twitter"
+        }
+      ]
+    },
+    "https://x.com/sphenodaile": {
+      "result": "skipped",
+      "note": "X віддає сторінку й для неіснуючих профілів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-6e13f46e-0219-4e10-b646-7e6c30ddb2d5",
+          "name": "Сфен",
+          "label": "Twitter (NSFW)"
+        }
+      ]
+    },
+    "https://x.com/sphenodaile_dew": {
+      "result": "skipped",
+      "note": "X віддає сторінку й для неіснуючих профілів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-6e13f46e-0219-4e10-b646-7e6c30ddb2d5",
+          "name": "Сфен",
+          "label": "Twitter"
+        }
+      ]
+    },
+    "https://x.com/Tinaynox": {
+      "result": "skipped",
+      "note": "X віддає сторінку й для неіснуючих профілів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-tinaynox-ad6e01f63d2c0c37",
+          "name": "Tinaynox",
+          "label": "Twitter"
+        }
+      ]
+    },
+    "https://x.com/ViktorBarbarian": {
+      "result": "skipped",
+      "note": "X віддає сторінку й для неіснуючих профілів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-viktor-black-223e45452a39d35f",
+          "name": "Viktor Black",
+          "label": "Twitter"
+        }
+      ]
+    },
+    "https://x.com/whowear22701559": {
+      "result": "skipped",
+      "note": "X віддає сторінку й для неіснуючих профілів",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-who-we-are-games-cd7f6ced022c0a87",
+          "name": "Who We Are Games",
+          "label": "Twitter"
+        }
+      ]
+    },
+    "https://ych.commishes.com/user/RoadFoster/": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "developer",
+          "id": "dev-road-foster-6410a0a841065208",
+          "name": "Road Foster",
+          "label": "YCH.commishes"
+        }
+      ]
+    },
+    "https://zegamez.com/?page_id=1014": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-beauty-and-the-thug-7153058a1a9d9eff",
+          "name": "Beauty and the Thug",
+          "label": "Офіційний сайт"
+        }
+      ]
+    },
+    "https://zegamez.com/?page_id=2674": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-c7ce2fb0-65bc-417a-b420-453376c7b615",
+          "name": "Краща угода",
+          "label": "Офіційний сайт"
+        }
+      ]
+    },
+    "https://zegamez.itch.io/beauty-and-the-thug": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-17",
+      "where": [
+        {
+          "kind": "game",
+          "id": "game-beauty-and-the-thug-7153058a1a9d9eff",
+          "name": "Beauty and the Thug",
+          "label": "Itch"
+        }
+      ]
+    }
+  }
+}
