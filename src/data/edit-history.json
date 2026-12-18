@@ -14608,5 +14608,702 @@
         }
       }
     ]
+  },
+  {
+    "id": "history-86a87a6a-642e-4925-9af4-d3c2034a71b3",
+    "proposalId": "steam-cover:game-h-e-n-t-a-l-k-e-r-30b23525a878db78",
+    "subject": {
+      "kind": "game",
+      "id": "game-h-e-n-t-a-l-k-e-r-30b23525a878db78"
+    },
+    "appliedAt": "2026-12-16T16:38:24.451Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/2927880/",
+    "changes": [
+      {
+        "field": "covers",
+        "after": {
+          "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2927880/library_600x900_2x.jpg?t=1718630928"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-a19c27d7-8e72-43ea-8dff-0381b6e00515",
+    "proposalId": "steam-cover:game-hentai-fantasy-world-eefe15c9fbadf842",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-fantasy-world-eefe15c9fbadf842"
+    },
+    "appliedAt": "2026-12-16T16:38:30.972Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/2102000/",
+    "changes": [
+      {
+        "field": "covers",
+        "after": {
+          "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2102000/library_600x900_2x.jpg?t=1672865496"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-2e3e9ce8-3927-48dd-ae5b-43c59142424c",
+    "proposalId": "steam-cover:game-hentai-mission-bombass-2ccabcae1c388bde",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-mission-bombass-2ccabcae1c388bde"
+    },
+    "appliedAt": "2026-12-16T16:38:33.126Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/2271560/",
+    "changes": [
+      {
+        "field": "covers",
+        "after": {
+          "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2271560/library_600x900_2x.jpg?t=1689332649"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-833738b8-40ed-43bb-a263-c711e13fca4d",
+    "proposalId": "steam-cover:game-hentai-mission-ukraine-a02aeb5f27233c77",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-mission-ukraine-a02aeb5f27233c77"
+    },
+    "appliedAt": "2026-12-16T16:38:35.232Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/1929420/",
+    "changes": [
+      {
+        "field": "covers",
+        "after": {
+          "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1929420/library_600x900_2x.jpg?t=1668981127"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-aa1c1967-d743-4f5e-97d7-5f27fd3ee53c",
+    "proposalId": "steam-cover:game-hentai-ussr-1a3ed0749259f4b2",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-ussr-1a3ed0749259f4b2"
+    },
+    "appliedAt": "2026-12-16T16:38:37.243Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/3159680/",
+    "changes": [
+      {
+        "field": "covers",
+        "after": {
+          "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3159680/44bc4d058ddd3f00ca1e3611c8b2460d916168a2/library_600x900_2x.jpg?t=1738027192"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-bde01f9c-b7d8-4d2d-a603-25b779099b34",
+    "proposalId": "steam-cover:game-hitler-on-the-moon-7f2cfea5057970c7",
+    "subject": {
+      "kind": "game",
+      "id": "game-hitler-on-the-moon-7f2cfea5057970c7"
+    },
+    "appliedAt": "2026-12-16T16:38:47.493Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/1603200/",
+    "changes": [
+      {
+        "field": "covers",
+        "after": {
+          "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1603200/library_600x900_2x.jpg?t=1664659814"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-a0e12c8d-0f49-4f20-880a-d20899728239",
+    "proposalId": "steam-region:game-h-e-n-t-a-l-k-e-r-30b23525a878db78",
+    "subject": {
+      "kind": "game",
+      "id": "game-h-e-n-t-a-l-k-e-r-30b23525a878db78"
+    },
+    "appliedAt": "2026-12-16T16:38:50.857Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/2927880/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-db8c220f-563b-4ad7-9902-fdf78978ffee",
+            "accessModel": "purchase",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "available"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-5aba069a-1dd2-48c9-b4d9-2d0b535fa3a1",
+    "proposalId": "steam-region:game-hentai-fantasy-world-eefe15c9fbadf842",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-fantasy-world-eefe15c9fbadf842"
+    },
+    "appliedAt": "2026-12-16T16:38:53.285Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/2102000/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-06824e4e-63cc-4539-bd07-51e04c931f66",
+            "accessModel": "purchase",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "available"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-3c447db6-3f75-4a6c-b97e-57d1d37de812",
+    "proposalId": "steam-region:game-hentai-mission-bombass-2ccabcae1c388bde",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-mission-bombass-2ccabcae1c388bde"
+    },
+    "appliedAt": "2026-12-16T16:38:55.955Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/2271560/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-f9b246dc-b359-4ac5-8ff4-1bf8199fe301",
+            "accessModel": "unknown",
+            "regions": {
+              "ru": {
+                "access": "unavailable",
+                "purchase": "unavailable"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-21c14985-234c-4a0a-9960-874e78c024af",
+    "proposalId": "steam-region:game-hentai-ussr-1a3ed0749259f4b2",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-ussr-1a3ed0749259f4b2"
+    },
+    "appliedAt": "2026-12-16T16:39:24.083Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/3159680/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-6d850c9b-7643-4587-963a-16cf33c18c99",
+            "accessModel": "purchase",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "available"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-df670a20-c426-4a03-84b3-ab79a855e604",
+    "proposalId": "steam-region:game-hitler-on-the-moon-7f2cfea5057970c7",
+    "subject": {
+      "kind": "game",
+      "id": "game-hitler-on-the-moon-7f2cfea5057970c7"
+    },
+    "appliedAt": "2026-12-16T16:39:27.116Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/1603200/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-51cdfeea-8a6a-439e-bab7-9b0364b6d4de",
+            "accessModel": "purchase",
+            "regions": {
+              "ru": {
+                "access": "available",
+                "purchase": "available"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-106821e5-8101-4ca0-825f-7be875992d42",
+    "proposalId": "steam-release:game-h-e-n-t-a-l-k-e-r-30b23525a878db78",
+    "subject": {
+      "kind": "game",
+      "id": "game-h-e-n-t-a-l-k-e-r-30b23525a878db78"
+    },
+    "appliedAt": "2026-12-16T16:39:34.083Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/2927880/",
+    "changes": [
+      {
+        "field": "year",
+        "before": null,
+        "after": 2024
+      },
+      {
+        "field": "dates.releaseMilestone",
+        "after": {
+          "date": "2024-06-17",
+          "kind": "full_release",
+          "sourceUrl": "https://store.steampowered.com/app/2927880/"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-ec53c458-2935-4f4d-8d60-2330332a7998",
+    "proposalId": "steam-release:game-hentai-mission-bombass-2ccabcae1c388bde",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-mission-bombass-2ccabcae1c388bde"
+    },
+    "appliedAt": "2026-12-16T17:01:14.025Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/2271560/",
+    "changes": [
+      {
+        "field": "year",
+        "before": null,
+        "after": 2023
+      },
+      {
+        "field": "dates.releaseMilestone",
+        "after": {
+          "date": "2023-07-14",
+          "kind": "full_release",
+          "sourceUrl": "https://store.steampowered.com/app/2271560/"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-20c78486-6acb-4495-8e46-1357a2608887",
+    "proposalId": "steam-region:game-hentai-mission-ukraine-a02aeb5f27233c77",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-mission-ukraine-a02aeb5f27233c77"
+    },
+    "appliedAt": "2026-12-16T17:01:24.118Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/1929420/",
+    "changes": [
+      {
+        "field": "regionalAvailability",
+        "before": [],
+        "after": [
+          {
+            "linkId": "link-77387aa6-c3a4-454f-959e-fa87a8527c03",
+            "accessModel": "unknown",
+            "regions": {
+              "ru": {
+                "access": "unavailable",
+                "purchase": "unavailable"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-ddc7a2aa-68ef-4074-bff9-d21d770ff201",
+    "proposalId": "steam-release:game-hentai-fantasy-world-eefe15c9fbadf842",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-fantasy-world-eefe15c9fbadf842"
+    },
+    "appliedAt": "2026-12-16T17:01:25.889Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/2102000/",
+    "changes": [
+      {
+        "field": "year",
+        "before": null,
+        "after": 2022
+      },
+      {
+        "field": "dates.releaseMilestone",
+        "after": {
+          "date": "2022-11-30",
+          "kind": "full_release",
+          "sourceUrl": "https://store.steampowered.com/app/2102000/"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-b91e6a4c-b950-4ade-99ff-a02555ca31f7",
+    "proposalId": "steam-release:game-hentai-mission-ukraine-a02aeb5f27233c77",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-mission-ukraine-a02aeb5f27233c77"
+    },
+    "appliedAt": "2026-12-16T17:01:27.514Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/1929420/",
+    "changes": [
+      {
+        "field": "year",
+        "before": null,
+        "after": 2022
+      },
+      {
+        "field": "dates.releaseMilestone",
+        "after": {
+          "date": "2022-05-02",
+          "kind": "full_release",
+          "sourceUrl": "https://store.steampowered.com/app/1929420/"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-26354a79-fcc6-48d2-b968-c6f5a69e8800",
+    "proposalId": "steam-release:game-hitler-on-the-moon-7f2cfea5057970c7",
+    "subject": {
+      "kind": "game",
+      "id": "game-hitler-on-the-moon-7f2cfea5057970c7"
+    },
+    "appliedAt": "2026-12-16T17:01:28.900Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/1603200/",
+    "changes": [
+      {
+        "field": "year",
+        "before": null,
+        "after": 2021
+      },
+      {
+        "field": "dates.releaseMilestone",
+        "after": {
+          "date": "2021-08-31",
+          "kind": "full_release",
+          "sourceUrl": "https://store.steampowered.com/app/1603200/"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-66d67d33-e950-40da-8b7c-f64f056e130b",
+    "proposalId": "steam-release:game-hentai-ussr-1a3ed0749259f4b2",
+    "subject": {
+      "kind": "game",
+      "id": "game-hentai-ussr-1a3ed0749259f4b2"
+    },
+    "appliedAt": "2026-12-16T17:01:37.114Z",
+    "origin": "steam",
+    "action": "updated",
+    "sourceUrl": "https://store.steampowered.com/app/3159680/",
+    "changes": [
+      {
+        "field": "year",
+        "before": null,
+        "after": 2025
+      },
+      {
+        "field": "dates.releaseMilestone",
+        "after": {
+          "date": "2025-01-27",
+          "kind": "full_release",
+          "sourceUrl": "https://store.steampowered.com/app/3159680/"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-e678f8ec-99cf-4538-b630-5c5057408154",
+    "proposalId": "community:KV8RXJY3",
+    "subject": {
+      "kind": "game",
+      "id": "game-001"
+    },
+    "appliedAt": "2026-12-16T17:53:44.718Z",
+    "origin": "community",
+    "action": "updated",
+    "ref": "KV8RXJY3",
+    "changes": [
+      {
+        "field": "engine",
+        "before": "Ren'Py",
+        "after": "Unity"
+      }
+    ]
+  },
+  {
+    "id": "history-faa76dfe-af2f-43c4-ab2a-aebd7617a9df",
+    "proposalId": "itch-cover:game-the-ark-sci-fi-adult-game-9a04ec974026090e",
+    "subject": {
+      "kind": "game",
+      "id": "game-the-ark-sci-fi-adult-game-9a04ec974026090e"
+    },
+    "appliedAt": "2026-12-16T20:29:26.587Z",
+    "origin": "itch",
+    "action": "updated",
+    "sourceUrl": "https://theaesthetik.itch.io/the-ark",
+    "changes": [
+      {
+        "field": "covers",
+        "before": {
+          "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2940250/library_600x900_2x.jpg?t=1719573249"
+        },
+        "after": {
+          "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2940250/library_600x900_2x.jpg?t=1719573249",
+          "itch": "https://img.itch.zone/aW1nLzkyMjg4NzEucG5n/original/vCgtoW.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-f134f2ef-9d07-4407-9fbf-c7bf392d423f",
+    "proposalId": "itch-cover:Be The Girl-003",
+    "subject": {
+      "kind": "game",
+      "id": "Be The Girl-003"
+    },
+    "appliedAt": "2026-12-16T20:29:33.737Z",
+    "origin": "itch",
+    "action": "updated",
+    "sourceUrl": "https://voytsik.itch.io/be-the-girl",
+    "changes": [
+      {
+        "field": "covers",
+        "before": {
+          "local": "/covers/poster-be-the-girl.webp"
+        },
+        "after": {
+          "local": "/covers/poster-be-the-girl.webp",
+          "itch": "https://img.itch.zone/aW1nLzk0MDA3MDMucG5n/original/Tm10eq.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-7564ca0d-94c6-4dbf-95bd-eb6ea4e02557",
+    "proposalId": "itch-cover:game-manuscript-another-way-a4e00f485a50622d",
+    "subject": {
+      "kind": "game",
+      "id": "game-manuscript-another-way-a4e00f485a50622d"
+    },
+    "appliedAt": "2026-12-16T20:29:37.385Z",
+    "origin": "itch",
+    "action": "updated",
+    "sourceUrl": "https://greatchikenstudio.itch.io/manuscript-another-way",
+    "changes": [
+      {
+        "field": "covers",
+        "before": {
+          "local": "/covers/Manuscript Another Way.png"
+        },
+        "after": {
+          "local": "/covers/Manuscript Another Way.png",
+          "itch": "https://img.itch.zone/aW1hZ2UvOTY5NjkvNDUzMzYxLnBuZw==/original/Pnfx4O.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-420a7219-462c-42f8-99de-335b57efa1db",
+    "proposalId": "itch-cover:game-our-red-string-f3ca82a2dc3cdf89",
+    "subject": {
+      "kind": "game",
+      "id": "game-our-red-string-f3ca82a2dc3cdf89"
+    },
+    "appliedAt": "2026-12-16T20:29:40.087Z",
+    "origin": "itch",
+    "action": "updated",
+    "sourceUrl": "https://eva-kiss.itch.io/our-red-string",
+    "changes": [
+      {
+        "field": "covers",
+        "before": {
+          "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3669040/d2259bd7560f390080d0b66fc881fbeeb817c7ea/library_600x900_2x.jpg?t=1785122012"
+        },
+        "after": {
+          "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3669040/d2259bd7560f390080d0b66fc881fbeeb817c7ea/library_600x900_2x.jpg?t=1785122012",
+          "itch": "https://img.itch.zone/aW1nLzUzMDkxNDMuanBn/original/puAFWv.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-b1b8bfb7-8ee7-423e-9b0a-06493c25959b",
+    "proposalId": "itch-cover:game-sand-story-1f4eb384413c81dc",
+    "subject": {
+      "kind": "game",
+      "id": "game-sand-story-1f4eb384413c81dc"
+    },
+    "appliedAt": "2026-12-16T20:29:42.839Z",
+    "origin": "itch",
+    "action": "updated",
+    "sourceUrl": "https://meowgical-games.itch.io/sand-story",
+    "changes": [
+      {
+        "field": "covers",
+        "before": {
+          "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1749420/library_600x900_2x.jpg?t=1705672149"
+        },
+        "after": {
+          "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1749420/library_600x900_2x.jpg?t=1705672149",
+          "itch": "https://img.itch.zone/aW1nLzY5NzA3NzEuanBn/original/wxcIIg.jpg"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-f632b5fc-95c2-41e5-9e62-63e3adb18ecc",
+    "proposalId": "itch-cover:game-shadow-of-the-moonlight-c63d836e462cdf8b",
+    "subject": {
+      "kind": "game",
+      "id": "game-shadow-of-the-moonlight-c63d836e462cdf8b"
+    },
+    "appliedAt": "2026-12-16T20:29:50.854Z",
+    "origin": "itch",
+    "action": "updated",
+    "sourceUrl": "https://tinelis.itch.io/shadow-of-the-moonlight",
+    "changes": [
+      {
+        "field": "covers",
+        "before": {
+          "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3967330/cc8206ee499264fc5c979b3023a0fa30a617b020/library_capsule_2x.jpg?t=1795456476"
+        },
+        "after": {
+          "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3967330/cc8206ee499264fc5c979b3023a0fa30a617b020/library_capsule_2x.jpg?t=1795456476",
+          "itch": "https://img.itch.zone/aW1nLzI0MTMxMzc3LnBuZw==/original/2h16jS.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-59222e18-b78d-42c2-a754-0e8f59a33eb1",
+    "proposalId": "itch-cover:game-shut-up-and-dance-ed486ae5f9829f55",
+    "subject": {
+      "kind": "game",
+      "id": "game-shut-up-and-dance-ed486ae5f9829f55"
+    },
+    "appliedAt": "2026-12-16T20:29:55.154Z",
+    "origin": "itch",
+    "action": "updated",
+    "sourceUrl": "https://boring-games.itch.io/shut-up-and-dance",
+    "changes": [
+      {
+        "field": "covers",
+        "before": {
+          "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2218930/library_600x900.jpg?t=1792156398"
+        },
+        "after": {
+          "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2218930/library_600x900.jpg?t=1792156398",
+          "itch": "https://img.itch.zone/aW1nLzQ2NjkwNDAucG5n/original/BErNVt.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-097521eb-d22d-4bb2-94ed-41d5f52d7c76",
+    "proposalId": "itch-cover:game-space-pressure-3d-prelude-2fb0c9d6a2697e3d",
+    "subject": {
+      "kind": "game",
+      "id": "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d"
+    },
+    "appliedAt": "2026-12-16T20:29:57.909Z",
+    "origin": "itch",
+    "action": "updated",
+    "sourceUrl": "https://tinaynox.itch.io/space-pressure-3d-prelude",
+    "changes": [
+      {
+        "field": "covers",
+        "before": {
+          "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1864190/library_600x900_2x.jpg?t=1762512628"
+        },
+        "after": {
+          "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1864190/library_600x900_2x.jpg?t=1762512628",
+          "itch": "https://img.itch.zone/aW1nLzkxMTczMDgucG5n/original/Rkh0v3.png"
+        }
+      }
+    ]
+  },
+  {
+    "id": "history-f97eeb8f-f756-413b-92ae-eb8a50a9ed1d",
+    "proposalId": "itch-cover:game-st-maria-village-6019b853e56f3191",
+    "subject": {
+      "kind": "game",
+      "id": "game-st-maria-village-6019b853e56f3191"
+    },
+    "appliedAt": "2026-12-16T20:30:00.205Z",
+    "origin": "itch",
+    "action": "updated",
+    "sourceUrl": "https://ecclesia-feriae.itch.io/st-maria-village",
+    "changes": [
+      {
+        "field": "covers",
+        "before": {
+          "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2900860/library_600x900_2x.jpg?t=1724268212"
+        },
+        "after": {
+          "steam": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2900860/library_600x900_2x.jpg?t=1724268212",
+          "itch": "https://img.itch.zone/aW1nLzEyMzY3NDAyLnBuZw==/original/aG8fCl.png"
+        }
+      }
+    ]
   }
 ]
