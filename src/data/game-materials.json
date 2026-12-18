@@ -297,5 +297,29 @@
     "date": "2024-02-22",
     "language": "uk",
     "addedAt": "2026-12-10T01:25:20.081Z"
+  },
+  {
+    "id": "material-6c5337c2-3f8e-47cb-872a-2248c26f2e45",
+    "gameId": "game-good-girl-gone-bad-e51e3e9b27aa90eb",
+    "kind": "resource",
+    "type": "database",
+    "url": "https://gravk.com/game/good-girl-gone-bad",
+    "title": "GRAVK",
+    "site": "GRAVK",
+    "date": "2026-12-16",
+    "language": "uk",
+    "addedAt": "2026-12-16T18:39:31.230Z"
+  },
+  {
+    "id": "material-8c37ff45-d87a-43dd-be86-fe172217d50c",
+    "gameId": "game-good-girl-gone-bad-e51e3e9b27aa90eb",
+    "kind": "resource",
+    "type": "database",
+    "url": "https://howlongtobeat.com/game/100084",
+    "title": "HowLongToBeat",
+    "site": "HowLongToBeat",
+    "date": "2026-12-16",
+    "language": "en",
+    "addedAt": "2026-12-16T18:53:27.805Z"
   }
 ]
