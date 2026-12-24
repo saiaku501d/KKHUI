@@ -3,13 +3,13 @@
   "entries": {
     "game-001": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": []
       }
     },
     "game-002": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": [
           {
             "title": null,
@@ -25,7 +25,7 @@
     },
     "game-c7ce2fb0-65bc-417a-b420-453376c7b615": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": [
           {
             "title": null,
@@ -68,7 +68,7 @@
     },
     "game-our-red-string-f3ca82a2dc3cdf89": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": [
           {
             "title": null,
@@ -100,7 +100,7 @@
         ]
       },
       "itch": {
-        "checkedAt": "2026-12-07T18:15:36.293Z",
+        "checkedAt": "2026-12-24T14:07:46.327Z",
         "items": [
           {
             "title": "Our Red String - Chapter 15.2.3 is out!",
@@ -142,8 +142,16 @@
     },
     "game-shut-up-and-dance-ed486ae5f9829f55": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": [
+          {
+            "title": null,
+            "version": null,
+            "date": "2026-12-23",
+            "url": "https://store.steampowered.com/news/app/2218930/view/430820323235989079",
+            "excerpt": null,
+            "adult": true
+          },
           {
             "title": null,
             "version": null,
@@ -175,19 +183,11 @@
             "url": "https://store.steampowered.com/news/app/2218930/view/704411368981267802",
             "excerpt": null,
             "adult": true
-          },
-          {
-            "title": null,
-            "version": null,
-            "date": "2026-11-18",
-            "url": "https://store.steampowered.com/news/app/2218930/view/696529526775088094",
-            "excerpt": null,
-            "adult": true
           }
         ]
       },
       "itch": {
-        "checkedAt": "2026-12-07T18:15:36.293Z",
+        "checkedAt": "2026-12-24T14:07:46.327Z",
         "items": [
           {
             "title": "Episode 11 is Live on Itch!",
@@ -229,13 +229,13 @@
     },
     "game-lewd-massage-027320f782322637": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": []
       }
     },
     "game-parasite-echo-ddebf6ade16924b3": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": [
           {
             "title": null,
@@ -282,7 +282,7 @@
     },
     "game-the-ark-sci-fi-adult-game-9a04ec974026090e": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": [
           {
             "title": null,
@@ -295,7 +295,7 @@
         ]
       },
       "itch": {
-        "checkedAt": "2026-12-07T18:15:36.293Z",
+        "checkedAt": "2026-12-24T14:07:46.327Z",
         "items": [
           {
             "title": "Lewd Massage 💦🔞available on Steam",
@@ -337,13 +337,13 @@
     },
     "game-velvets-veil-ea02e8bff1225991": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": []
       }
     },
     "game-hentai-nazi-girl-c18157d3e2746c65": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": [
           {
             "title": "Update #1: Added achievements",
@@ -359,7 +359,7 @@
     },
     "game-hentai-secrets-82a396856e8a0e0d": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": [
           {
             "title": "Update #1: Spring came",
@@ -375,7 +375,7 @@
     },
     "game-hentai-angel-smite-the-nazis-3e4511c258dc3ed6": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": [
           {
             "title": "А ось і реліз",
@@ -426,11 +426,11 @@
     },
     "game-st-maria-village-6019b853e56f3191": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": []
       },
       "itch": {
-        "checkedAt": "2026-12-07T18:15:36.293Z",
+        "checkedAt": "2026-12-24T14:07:46.327Z",
         "items": [
           {
             "title": "A Question and Some Appreciation!",
@@ -472,7 +472,7 @@
     },
     "game-the-knight-of-the-crimson-tower-064bd31ef2b74d07": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": [
           {
             "title": "Артбук по світу \"Лицаря багряної вежі\" — таємниці минулого та майбутнього",
@@ -506,7 +506,7 @@
     },
     "game-raid-496c17c2efdb8f93": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": [
           {
             "title": "Українська локалізація Рейду!",
@@ -522,7 +522,7 @@
     },
     "game-lifesigns-576d7de7f319ad8d": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": [
           {
             "title": null,
@@ -555,13 +555,13 @@
     },
     "game-for-ever-melancholia-a4c792d498b1badd": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": []
       }
     },
     "game-phantoms-68a6602cc8feab89": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": [
           {
             "title": null,
@@ -577,7 +577,7 @@
     },
     "game-sand-story-1f4eb384413c81dc": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": [
           {
             "title": null,
@@ -598,11 +598,15 @@
             "adult": true
           }
         ]
+      },
+      "itch": {
+        "checkedAt": "2026-12-24T14:07:46.327Z",
+        "items": []
       }
     },
     "game-office-love-affair-c8a163e28d8ae2ca": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": [
           {
             "title": "03.02.22 Update",
@@ -618,7 +622,7 @@
     },
     "game-milf-city-8b0d57aff86f0893": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": [
           {
             "title": null,
@@ -641,13 +645,13 @@
     },
     "game-milf-hunter-50663ac809db3081": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": []
       }
     },
     "game-animal-wish-d6f71fece5e514bf": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": [
           {
             "title": "Animal wish available in Steam Store",
@@ -670,7 +674,7 @@
     },
     "game-yokais-wish-aa58e89fd4b20a52": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": [
           {
             "title": "Yokai`s Wish add to your wishlist!",
@@ -693,7 +697,7 @@
     },
     "game-sister-wish-cf8a45a619236197": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": [
           {
             "title": "Sister Wish - Giveaway - 10x5$",
@@ -708,7 +712,7 @@
     },
     "game-isekai-hero-86790cccaa1fcc71": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": [
           {
             "title": null,
@@ -749,43 +753,43 @@
     },
     "game-hentai-shinobi-d1fdf8c9a37d3166": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": []
       }
     },
     "game-hentai-cowgirl-a7906a61e6d0484c": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": []
       }
     },
     "game-hentai-barmaid-b028b0b5b4089f62": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": []
       }
     },
     "game-hentai-pop-star-966435f5d1dc4ec3": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": []
       }
     },
     "game-hentai-spacegirl-ab8f443e0722b3d1": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": []
       }
     },
     "game-hentai-archer-be658618ab9256b9": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": []
       }
     },
     "game-virtual-girlfriend-25dbb009421347d3": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": [
           {
             "title": null,
@@ -836,8 +840,16 @@
     },
     "game-lustful-beauties-forbidden-pleasures-03a50720370b30e3": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": [
+          {
+            "title": null,
+            "version": "2.0",
+            "date": "2026-12-20",
+            "url": "https://store.steampowered.com/news/app/4596020/view/392539724814746696",
+            "excerpt": null,
+            "adult": true
+          },
           {
             "title": null,
             "version": null,
@@ -875,28 +887,19 @@
     },
     "game-desktop-companion-alt-girl-1753fe7a3fb36f59": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
-        "items": [
-          {
-            "title": null,
-            "version": null,
-            "date": "2026-09-01",
-            "url": "https://store.steampowered.com/news/app/4977520/view/706655554637923451",
-            "excerpt": null,
-            "adult": true
-          }
-        ]
+        "checkedAt": "2026-12-24T14:05:23.336Z",
+        "items": []
       }
     },
     "game-the-last-barbarian-rebirth-f591746094c76992": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": []
       }
     },
     "Be The Girl-003": {
       "itch": {
-        "checkedAt": "2026-12-17T13:27:55.921Z",
+        "checkedAt": "2026-12-24T14:07:46.327Z",
         "items": [
           {
             "title": "Be The Girl 1.0 Release and other plans",
@@ -910,7 +913,7 @@
     },
     "game-bd99ae9d-a3ed-4b9e-8914-e5950d84d4cd": {
       "itch": {
-        "checkedAt": "2026-12-17T13:27:55.921Z",
+        "checkedAt": "2026-12-24T14:07:46.327Z",
         "items": [
           {
             "title": "OUR COMEBACK IS GETTING CLOSER!!!",
@@ -952,7 +955,7 @@
     },
     "game-ambers-breeding-quest-89fb125954721ad7": {
       "itch": {
-        "checkedAt": "2026-12-17T13:27:55.921Z",
+        "checkedAt": "2026-12-24T14:07:46.327Z",
         "items": [
           {
             "title": "January update",
@@ -973,8 +976,15 @@
     },
     "game-beauty-and-the-thug-7153058a1a9d9eff": {
       "itch": {
-        "checkedAt": "2026-12-17T13:27:55.921Z",
+        "checkedAt": "2026-12-24T14:07:46.327Z",
         "items": [
+          {
+            "title": "Lewdverse 2026 is here!",
+            "version": null,
+            "date": "2026-12-21",
+            "url": "https://zegamez.itch.io/beauty-and-the-thug/devlog/1890281/lewdverse-2026-is-here",
+            "excerpt": "Beauty and the Thug is joining Lewdverse 2026! Our game is part of Lewdverse, a free festival of adult indie games, December 21-31. Eleven days, no rankings, no prizes, just games to discover: ours, a..."
+          },
           {
             "title": "Upgrades, Homemade Tools and Three New Events",
             "version": null,
@@ -1002,32 +1012,25 @@
             "date": "2026-11-16",
             "url": "https://zegamez.itch.io/beauty-and-the-thug/devlog/1782754/finally-my-rtx-5090-has-arrived",
             "excerpt": "Hooray, friends! My long-awaited ASUS ProArt RTX 5090 is finally here! Well, technically, it arrived on Friday. But installing it alongside my good old(!) RTX 4090 turned into quite an adventure. Firs..."
-          },
-          {
-            "title": "Beauty and the Thug is Updated to 0.4.8b",
-            "version": null,
-            "date": "2026-04-14",
-            "url": "https://zegamez.itch.io/beauty-and-the-thug/devlog/1489667/beauty-and-the-thug-is-updated-to-048b",
-            "excerpt": "Hey, friends! I updated Beauty and the Thug to 0.4.8b! This version is essentially a bugfix. I fixed some bugs, corrected some typos, add a choice to see twin's blowjob in case if you're at lesbian ro..."
           }
         ]
       }
     },
     "game-call-of-beyond-14de4fe8ff0f6956": {
       "itch": {
-        "checkedAt": "2026-12-17T13:27:55.921Z",
+        "checkedAt": "2026-12-24T14:07:46.327Z",
         "items": []
       }
     },
     "game-good-girl-gone-bad-e51e3e9b27aa90eb": {
       "itch": {
-        "checkedAt": "2026-12-17T13:27:55.921Z",
+        "checkedAt": "2026-12-24T14:07:46.327Z",
         "items": []
       }
     },
     "game-high-pressure-2c6751feaf1331af": {
       "itch": {
-        "checkedAt": "2026-12-17T13:27:55.921Z",
+        "checkedAt": "2026-12-24T14:07:46.327Z",
         "items": [
           {
             "title": "v6.1b",
@@ -1069,7 +1072,7 @@
     },
     "game-routes-into-the-tomorrow-600fb863329cefe9": {
       "itch": {
-        "checkedAt": "2026-12-17T13:27:55.921Z",
+        "checkedAt": "2026-12-24T14:07:46.327Z",
         "items": [
           {
             "title": "A few minor updates",
@@ -1111,7 +1114,7 @@
     },
     "game-wands-and-witches-2dedd44ac029d065": {
       "itch": {
-        "checkedAt": "2026-12-07T18:15:36.293Z",
+        "checkedAt": "2026-12-24T14:07:46.327Z",
         "items": [
           {
             "title": "Wands and Witches 1.0 Public is out!",
@@ -1153,7 +1156,7 @@
     },
     "game-manuscript-another-way-a4e00f485a50622d": {
       "itch": {
-        "checkedAt": "2026-12-07T18:15:36.293Z",
+        "checkedAt": "2026-12-24T14:07:46.327Z",
         "items": [
           {
             "title": "Manuscript:Another Way v1.0 final build",
@@ -1167,13 +1170,13 @@
     },
     "game-night-adventure-13599ca892f78632": {
       "itch": {
-        "checkedAt": "2026-12-07T18:15:36.293Z",
+        "checkedAt": "2026-12-24T14:07:46.327Z",
         "items": []
       }
     },
     "game-charming-blood-cf137ae76cfcdd78": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": [
           {
             "title": "Що далі з Charming Blood",
@@ -1223,7 +1226,7 @@
     },
     "game-cradle-c9d5ff1d35711dea": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": [
           {
             "title": "Саундтрек Cradle на музичних платформах",
@@ -1270,7 +1273,7 @@
     },
     "game-starcult-night-twisted-age-6b138103c4862235": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": [
           {
             "title": "Played STARCULT in Early Access or tried the demo? Leave us a review!",
@@ -1319,7 +1322,7 @@
     },
     "game-space-pressure-3d-prelude-2fb0c9d6a2697e3d": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": [
           {
             "title": "Оновлення 1.2.0",
@@ -1367,11 +1370,30 @@
             "language": "uk"
           }
         ]
+      },
+      "itch": {
+        "checkedAt": "2026-12-24T14:07:46.327Z",
+        "items": [
+          {
+            "title": "Released!",
+            "version": null,
+            "date": "2023-11-04",
+            "url": "https://tinaynox.itch.io/space-pressure-3d-prelude/devlog/630945/released",
+            "excerpt": "Finally released! 🥳 Now you can play Space Pressure 3D: Prelude right in your browser! (Though it's only for desktop, without gamepad support and with lower-res textures, but otherwise everything s..."
+          },
+          {
+            "title": "Space Pressure 3D: Retrowave!",
+            "version": null,
+            "date": "2022-06-16",
+            "url": "https://tinaynox.itch.io/space-pressure-3d-prelude/devlog/393823/space-pressure-3d-retrowave",
+            "excerpt": "Powerful Synthwave tracks from The Neon Droid appeared in the game !..."
+          }
+        ]
       }
     },
     "game-the-soul-box-fb62739e0db674f8": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": [
           {
             "title": "The Soul Box: \"Don Quixotes of Tomorrow\" DLC",
@@ -1405,7 +1427,7 @@
     },
     "game-shadow-of-the-moonlight-c63d836e462cdf8b": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": [
           {
             "title": "🌒 Taking Part in The Medieval Festival 2026",
@@ -1424,11 +1446,51 @@
             "language": "en"
           }
         ]
+      },
+      "itch": {
+        "checkedAt": "2026-12-24T14:07:46.327Z",
+        "items": [
+          {
+            "title": "Scene Reveal | Shadow of the Moonlight",
+            "version": null,
+            "date": "2026-03-31",
+            "url": "https://tinelis.itch.io/shadow-of-the-moonlight/devlog/1474632/scene-reveal-shadow-of-the-moonlight",
+            "excerpt": "🌒 Dear Allies, We want to share one of the atmospheric scenes from the full version of Shadow of the Moonlight with you. As we move closer and closer to release, we’d love to reveal more parts of..."
+          },
+          {
+            "title": "Demo Update: Courtyard scene & UI Improvements",
+            "version": null,
+            "date": "2026-01-03",
+            "url": "https://tinelis.itch.io/shadow-of-the-moonlight/devlog/1295778/demo-update-courtyard-scene-ui-improvements",
+            "excerpt": "🌒 Dear Allies, Long time no see. We’ve uploaded an updated demo on itch.io. Added new dialogues and interactions in the courtyard to deeper character understanding Improved UI: quickly switch you..."
+          },
+          {
+            "title": "Official Trailer + Updated Demo | Shadow of the Moonlight",
+            "version": null,
+            "date": "2025-11-08",
+            "url": "https://tinelis.itch.io/shadow-of-the-moonlight/devlog/1107782/official-trailer-updated-demo-shadow-of-the-moonlight",
+            "excerpt": "🌒 Hello, Dear Allies We’re finally ready to share the official trailer for Shadow of the Moonlight . It gives a glimpse of the story that unfolds beyond the demo. We’ve poured our hearts into i..."
+          },
+          {
+            "title": "Demo now available — the first glimpse into Shadow of the Moonlight",
+            "version": null,
+            "date": "2025-10-22",
+            "url": "https://tinelis.itch.io/shadow-of-the-moonlight/devlog/1090832/demo-now-available-the-first-glimpse-into-shadow-of-the-moonlight",
+            "excerpt": "A dark fantasy medieval visual novel in anime style with unexpected twists — Shadow of the Moonlight Hello, Dear Allies of the dark path. We’ve indeed dreamed of sharing Shadow of the Moonlight..."
+          },
+          {
+            "title": "Shadow of the Moonlight — Coming Soon page — itch.io",
+            "version": null,
+            "date": "2025-10-19",
+            "url": "https://tinelis.itch.io/shadow-of-the-moonlight/devlog/1088161/shadow-of-the-moonlight-coming-soon-page-itchio",
+            "excerpt": "Hello, Dear Allies of the dark path. We’re excited to unveil our upcoming dark fantasy medieval visual novel in anime style — Shadow of the Moonlight . The first demo is coming soon. Follow us and..."
+          }
+        ]
       }
     },
     "game-conflux-prologue-3bca40aa2f64d449": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": [
           {
             "title": "Patch Notes Update. Elizabeth's Voice. Tutorial localization issues.",
@@ -1452,19 +1514,19 @@
     },
     "game-conflux-09b42390568dbb98": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": []
       }
     },
     "game-rose-in-the-mist-c718886029ffdcf1": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": []
       }
     },
     "game-hentai-ussr-1a3ed0749259f4b2": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": [
           {
             "title": null,
@@ -1480,13 +1542,13 @@
     },
     "game-hitler-on-the-moon-7f2cfea5057970c7": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": []
       }
     },
     "game-hentai-mission-ukraine-a02aeb5f27233c77": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": [
           {
             "title": "Звіт з продажу",
@@ -1526,7 +1588,7 @@
     },
     "game-hentai-fantasy-world-eefe15c9fbadf842": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": [
           {
             "title": "Update #3: Achievements Hurray!",
@@ -1560,7 +1622,7 @@
     },
     "game-hentai-mission-bombass-2ccabcae1c388bde": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": [
           {
             "title": "Оновлення №2: Ну що по сидру та до Акул?",
@@ -1585,7 +1647,7 @@
     },
     "game-h-e-n-t-a-l-k-e-r-30b23525a878db78": {
       "steam": {
-        "checkedAt": "2026-12-17T13:26:34.260Z",
+        "checkedAt": "2026-12-24T14:05:23.336Z",
         "items": [
           {
             "title": "Оновлення №3: Вони йдуть",

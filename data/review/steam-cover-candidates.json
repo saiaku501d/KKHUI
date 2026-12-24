@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T15:09:21.398Z",
+  "generatedAt": "2026-12-24T14:03:09.384Z",
   "entries": [
     {
       "gameId": "game-001",
@@ -388,7 +388,7 @@
       "appId": 4517570,
       "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4517570/399f1f8ca029009ef03ecac16c774d8ed950e7a1/library_capsule_2x.jpg?t=1796808283",
       "recordFingerprint": "32c95f610df5cfcd7c37ba0f78089b003c065633f922d799f52c43611edd14a8",
-      "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4517570/399f1f8ca029009ef03ecac16c774d8ed950e7a1/library_capsule_2x.jpg?t=1797349602",
+      "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4517570/399f1f8ca029009ef03ecac16c774d8ed950e7a1/library_capsule_2x.jpg?t=1797933511",
       "assetKey": "library_capsule_2x",
       "status": "unchanged"
     },
@@ -456,61 +456,61 @@
       "gameId": "game-hentai-ussr-1a3ed0749259f4b2",
       "title": "Hentai USSR",
       "appId": 3159680,
-      "currentCover": null,
-      "recordFingerprint": "7d860224b6f39a790fc7c79bc20b0bf890e724d01b6cf3db3b75e1ca2371043e",
+      "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3159680/44bc4d058ddd3f00ca1e3611c8b2460d916168a2/library_600x900_2x.jpg?t=1738027192",
+      "recordFingerprint": "6bb59e4142e19c47a34773ea15da9e0f560f1bd746db563460384c35bbd6876f",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3159680/44bc4d058ddd3f00ca1e3611c8b2460d916168a2/library_600x900_2x.jpg?t=1738027192",
       "assetKey": "library_capsule_2x",
-      "status": "ready"
+      "status": "unchanged"
     },
     {
       "gameId": "game-hitler-on-the-moon-7f2cfea5057970c7",
       "title": "Hitler On The Moon",
       "appId": 1603200,
-      "currentCover": null,
-      "recordFingerprint": "dcf71a81a20968c45cb48e1108c0f61146530fb40676cbdf2691212c7490485a",
+      "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1603200/library_600x900_2x.jpg?t=1664659814",
+      "recordFingerprint": "04612f1ceb6fef708deb8e639a4cf58f469fccf07bfd82bb2eb42b514aaf1d06",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1603200/library_600x900_2x.jpg?t=1664659814",
       "assetKey": "library_capsule_2x",
-      "status": "ready"
+      "status": "unchanged"
     },
     {
       "gameId": "game-hentai-mission-ukraine-a02aeb5f27233c77",
       "title": "Hentai Mission Ukraine",
       "appId": 1929420,
-      "currentCover": null,
-      "recordFingerprint": "5b2e56fb9a06c848be6193fdce41d90dc9c07627d6f259a6fef6b11411f010f3",
+      "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1929420/library_600x900_2x.jpg?t=1668981127",
+      "recordFingerprint": "00d841b830df31f54622f4a20de2b688f54d063e78987ae44295e309b7e5d272",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1929420/library_600x900_2x.jpg?t=1668981127",
       "assetKey": "library_capsule_2x",
-      "status": "ready"
+      "status": "unchanged"
     },
     {
       "gameId": "game-hentai-fantasy-world-eefe15c9fbadf842",
       "title": "Hentai Fantasy World",
       "appId": 2102000,
-      "currentCover": null,
-      "recordFingerprint": "3f933ac52275131c224fdbbcb0761fbfff4f9cf6a0ab9fa7c29a7e011b69ffe3",
+      "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2102000/library_600x900_2x.jpg?t=1672865496",
+      "recordFingerprint": "dc59472ba47ee0a294b97f8f9d201a06c0aa3b18bdb4cd016bba217f5d65b884",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2102000/library_600x900_2x.jpg?t=1672865496",
       "assetKey": "library_capsule_2x",
-      "status": "ready"
+      "status": "unchanged"
     },
     {
       "gameId": "game-hentai-mission-bombass-2ccabcae1c388bde",
       "title": "HENTAI: MISSION BOMBASS",
       "appId": 2271560,
-      "currentCover": null,
-      "recordFingerprint": "70017fdb050adef73f9ba036c40d6e7291d5dc8fd2953ae9f5fa517f9f823d46",
+      "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2271560/library_600x900_2x.jpg?t=1689332649",
+      "recordFingerprint": "457cd37648b5fffbcbfe5244930c4cee1dbc9cbc19a03a97ac08b7e76b0a0bd2",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2271560/library_600x900_2x.jpg?t=1689332649",
       "assetKey": "library_capsule_2x",
-      "status": "ready"
+      "status": "unchanged"
     },
     {
       "gameId": "game-h-e-n-t-a-l-k-e-r-30b23525a878db78",
       "title": "H.E.N.T.A.L.K.E.R.",
       "appId": 2927880,
-      "currentCover": null,
-      "recordFingerprint": "4b51332565ef24435b7945bd7dad61b6f9bcf188e15929489041064c3cac1f5c",
+      "currentCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2927880/library_600x900_2x.jpg?t=1718630928",
+      "recordFingerprint": "99daa7ffc7ba482d93cf2f9d4cb76f9314f8bd2813750d1795328fcd952d0660",
       "sourceUrl": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2927880/library_600x900_2x.jpg?t=1718630928",
       "assetKey": "library_capsule_2x",
-      "status": "ready"
+      "status": "unchanged"
     }
   ]
 }

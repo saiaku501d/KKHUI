@@ -29,9 +29,10 @@
       ]
     },
     "http://patreon.com/cw/zegamez": {
-      "result": "ok",
+      "result": "unsure",
+      "note": "HTTP 403",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "game",
@@ -608,10 +609,9 @@
       ]
     },
     "https://ecclesia-feriae.itch.io/": {
-      "result": "unsure",
-      "note": "HTTP 429",
+      "result": "ok",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "developer",
@@ -661,10 +661,9 @@
       ]
     },
     "https://eva-kiss.itch.io/good-girl-gone-bad": {
-      "result": "unsure",
-      "note": "HTTP 429",
+      "result": "ok",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "game",
@@ -870,10 +869,9 @@
       ]
     },
     "https://frazunk.itch.io/night-adventure-uncensored": {
-      "result": "unsure",
-      "note": "HTTP 429",
+      "result": "ok",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "game",
@@ -897,11 +895,24 @@
         }
       ]
     },
-    "https://greatchikenstudio.itch.io/manuscript-another-way": {
+    "https://gravk.com/game/good-girl-gone-bad": {
       "result": "unsure",
-      "note": "HTTP 429",
+      "note": "HTTP 403",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
+      "where": [
+        {
+          "kind": "material",
+          "id": "material-6c5337c2-3f8e-47cb-872a-2248c26f2e45",
+          "label": "GRAVK",
+          "name": "Good Girl Gone Bad"
+        }
+      ]
+    },
+    "https://greatchikenstudio.itch.io/manuscript-another-way": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "game",
@@ -912,10 +923,9 @@
       ]
     },
     "https://greatchikenstudio.itch.io/wands-and-witches": {
-      "result": "unsure",
-      "note": "HTTP 429",
+      "result": "ok",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "game",
@@ -926,16 +936,28 @@
       ]
     },
     "https://honhonmaid.itch.io/amber-quest": {
-      "result": "unsure",
-      "note": "HTTP 429",
+      "result": "ok",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "game",
           "id": "game-ambers-breeding-quest-89fb125954721ad7",
           "name": "Amber's Breeding Quest",
           "label": "Itch"
+        }
+      ]
+    },
+    "https://howlongtobeat.com/game/100084": {
+      "result": "ok",
+      "failures": 0,
+      "since": "2026-12-24",
+      "where": [
+        {
+          "kind": "material",
+          "id": "material-8c37ff45-d87a-43dd-be86-fe172217d50c",
+          "label": "HowLongToBeat",
+          "name": "Good Girl Gone Bad"
         }
       ]
     },
@@ -953,10 +975,9 @@
       ]
     },
     "https://itch.io/profile/frazunk": {
-      "result": "unsure",
-      "note": "HTTP 429",
+      "result": "ok",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "developer",
@@ -993,10 +1014,9 @@
       ]
     },
     "https://itch.io/profile/penguinludvig": {
-      "result": "unsure",
-      "note": "HTTP 429",
+      "result": "ok",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "developer",
@@ -1007,10 +1027,9 @@
       ]
     },
     "https://itch.io/profile/peter-snayde": {
-      "result": "unsure",
-      "note": "HTTP 429",
+      "result": "ok",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "developer",
@@ -1021,10 +1040,9 @@
       ]
     },
     "https://itch.io/profile/sweetdosya": {
-      "result": "unsure",
-      "note": "HTTP 429",
+      "result": "ok",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "developer",
@@ -1035,10 +1053,9 @@
       ]
     },
     "https://ko-fi.com/petersnayde": {
-      "result": "unsure",
-      "note": "HTTP 403",
+      "result": "ok",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "developer",
@@ -1183,9 +1200,10 @@
       ]
     },
     "https://mezha.ua/2024/11/27/ukrainska-vizualna-novela-charming-blood/": {
-      "result": "ok",
+      "result": "unsure",
+      "note": "HTTP 403",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "material",
@@ -1196,10 +1214,9 @@
       ]
     },
     "https://ndferretstudio.itch.io/the-bloodriver-saga-retransmitter": {
-      "result": "unsure",
-      "note": "HTTP 429",
+      "result": "ok",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "game",
@@ -1264,7 +1281,7 @@
     "https://soergamestudios.com/": {
       "result": "dead",
       "note": "HTTP 404",
-      "failures": 1,
+      "failures": 2,
       "since": "2026-12-17",
       "where": [
         {
@@ -2203,7 +2220,7 @@
     "https://subscribestar.adult/MrStarRaccoon": {
       "result": "dead",
       "note": "HTTP 404",
-      "failures": 1,
+      "failures": 2,
       "since": "2026-12-17",
       "where": [
         {
@@ -2441,10 +2458,9 @@
       ]
     },
     "https://tinelis.itch.io/": {
-      "result": "unsure",
-      "note": "HTTP 429",
+      "result": "ok",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "developer",
@@ -2510,7 +2526,7 @@
     "https://viktor.black/": {
       "result": "dead",
       "note": "Домену не існує",
-      "failures": 1,
+      "failures": 2,
       "since": "2026-12-17",
       "where": [
         {
@@ -2578,10 +2594,9 @@
       ]
     },
     "https://voytsik.itch.io/": {
-      "result": "unsure",
-      "note": "HTTP 429",
+      "result": "ok",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "developer",
@@ -2592,10 +2607,9 @@
       ]
     },
     "https://voytsik.itch.io/be-the-girl": {
-      "result": "unsure",
-      "note": "HTTP 429",
+      "result": "ok",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "game",
@@ -2606,10 +2620,9 @@
       ]
     },
     "https://voytsik.itch.io/routes-into-the-tomorrow": {
-      "result": "unsure",
-      "note": "HTTP 429",
+      "result": "ok",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "game",
@@ -2689,9 +2702,10 @@
       ]
     },
     "https://www.deviantart.com/kitsuneyin": {
-      "result": "ok",
+      "result": "unsure",
+      "note": "HTTP 403",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "developer",
@@ -2906,9 +2920,10 @@
       ]
     },
     "https://www.patreon.com/ambersquest": {
-      "result": "ok",
+      "result": "unsure",
+      "note": "HTTP 403",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "developer",
@@ -2919,9 +2934,10 @@
       ]
     },
     "https://www.patreon.com/cw/AlexHorner": {
-      "result": "ok",
+      "result": "unsure",
+      "note": "HTTP 403",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "developer",
@@ -2932,9 +2948,10 @@
       ]
     },
     "https://www.patreon.com/cw/BlueDahilaGames": {
-      "result": "ok",
+      "result": "unsure",
+      "note": "HTTP 403",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "developer",
@@ -2945,9 +2962,10 @@
       ]
     },
     "https://www.patreon.com/cw/boringgames": {
-      "result": "ok",
+      "result": "unsure",
+      "note": "HTTP 403",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "developer",
@@ -2958,9 +2976,10 @@
       ]
     },
     "https://www.patreon.com/cw/callofbeyond": {
-      "result": "ok",
+      "result": "unsure",
+      "note": "HTTP 403",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "game",
@@ -2971,9 +2990,10 @@
       ]
     },
     "https://www.patreon.com/cw/EcclesiaFeriae": {
-      "result": "ok",
+      "result": "unsure",
+      "note": "HTTP 403",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "developer",
@@ -2984,9 +3004,10 @@
       ]
     },
     "https://www.patreon.com/cw/Evakiss": {
-      "result": "ok",
+      "result": "unsure",
+      "note": "HTTP 403",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "developer",
@@ -2997,9 +3018,10 @@
       ]
     },
     "https://www.patreon.com/cw/GreatChicken": {
-      "result": "ok",
+      "result": "unsure",
+      "note": "HTTP 403",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "developer",
@@ -3010,9 +3032,10 @@
       ]
     },
     "https://www.patreon.com/cw/KitsuneYin": {
-      "result": "ok",
+      "result": "unsure",
+      "note": "HTTP 403",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "developer",
@@ -3023,9 +3046,10 @@
       ]
     },
     "https://www.patreon.com/cw/MrStarRaccoon": {
-      "result": "ok",
+      "result": "unsure",
+      "note": "HTTP 403",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "developer",
@@ -3036,9 +3060,10 @@
       ]
     },
     "https://www.patreon.com/cw/NDFerretStudio": {
-      "result": "ok",
+      "result": "unsure",
+      "note": "HTTP 403",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "developer",
@@ -3049,9 +3074,10 @@
       ]
     },
     "https://www.patreon.com/cw/P_S_Y_C_H_O": {
-      "result": "ok",
+      "result": "unsure",
+      "note": "HTTP 403",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "developer",
@@ -3062,9 +3088,10 @@
       ]
     },
     "https://www.patreon.com/cw/SoerGame": {
-      "result": "ok",
+      "result": "unsure",
+      "note": "HTTP 403",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "developer",
@@ -3075,9 +3102,10 @@
       ]
     },
     "https://www.patreon.com/cw/TheAesthetik": {
-      "result": "ok",
+      "result": "unsure",
+      "note": "HTTP 403",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "developer",
@@ -3088,9 +3116,10 @@
       ]
     },
     "https://www.patreon.com/cw/thelastbarbarian": {
-      "result": "ok",
+      "result": "unsure",
+      "note": "HTTP 403",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "game",
@@ -3101,9 +3130,10 @@
       ]
     },
     "https://www.patreon.com/cw/tinaynox": {
-      "result": "ok",
+      "result": "unsure",
+      "note": "HTTP 403",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "developer",
@@ -3114,9 +3144,10 @@
       ]
     },
     "https://www.patreon.com/cw/Tinelis": {
-      "result": "ok",
+      "result": "unsure",
+      "note": "HTTP 403",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "developer",
@@ -3127,9 +3158,10 @@
       ]
     },
     "https://www.patreon.com/cw/VBPRODEV": {
-      "result": "ok",
+      "result": "unsure",
+      "note": "HTTP 403",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "developer",
@@ -3140,9 +3172,10 @@
       ]
     },
     "https://www.patreon.com/cw/zegamez": {
-      "result": "ok",
+      "result": "unsure",
+      "note": "HTTP 403",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "developer",
@@ -3153,9 +3186,10 @@
       ]
     },
     "https://www.patreon.com/RoadFoster_Artist3D": {
-      "result": "ok",
+      "result": "unsure",
+      "note": "HTTP 403",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "developer",
@@ -3166,9 +3200,10 @@
       ]
     },
     "https://www.patreon.com/sphenodaile": {
-      "result": "ok",
+      "result": "unsure",
+      "note": "HTTP 403",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "developer",
@@ -3179,9 +3214,10 @@
       ]
     },
     "https://www.patreon.com/SteamUP": {
-      "result": "ok",
+      "result": "unsure",
+      "note": "HTTP 403",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "developer",
@@ -3301,7 +3337,7 @@
     "https://www.virtualgirlfriend.uk/": {
       "result": "dead",
       "note": "HTTP 404",
-      "failures": 1,
+      "failures": 2,
       "since": "2026-12-17",
       "where": [
         {
@@ -3378,9 +3414,10 @@
       ]
     },
     "https://www.youtube.com/c/ViktorBlack": {
-      "result": "ok",
-      "failures": 0,
-      "since": "2026-12-17",
+      "result": "dead",
+      "note": "HTTP 404",
+      "failures": 1,
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "developer",
@@ -3417,10 +3454,9 @@
       ]
     },
     "https://www.youtube.com/watch?v=4OCzhEwe-jo": {
-      "result": "unsure",
-      "note": "HTTP 429",
+      "result": "ok",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "material",
@@ -3431,10 +3467,9 @@
       ]
     },
     "https://www.youtube.com/watch?v=8cEmIaxGbxk": {
-      "result": "unsure",
-      "note": "HTTP 429",
+      "result": "ok",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "material",
@@ -3445,10 +3480,9 @@
       ]
     },
     "https://www.youtube.com/watch?v=DqoQMzyI0a0": {
-      "result": "unsure",
-      "note": "HTTP 429",
+      "result": "ok",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "material",
@@ -3459,10 +3493,9 @@
       ]
     },
     "https://www.youtube.com/watch?v=eMjS0B3yDHA": {
-      "result": "unsure",
-      "note": "HTTP 429",
+      "result": "ok",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "material",
@@ -3473,10 +3506,9 @@
       ]
     },
     "https://www.youtube.com/watch?v=Qftno8TjOSc": {
-      "result": "unsure",
-      "note": "HTTP 429",
+      "result": "ok",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "material",
@@ -3487,10 +3519,9 @@
       ]
     },
     "https://www.youtube.com/watch?v=t56mey7jxds": {
-      "result": "unsure",
-      "note": "HTTP 429",
+      "result": "ok",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "material",
@@ -3501,10 +3532,9 @@
       ]
     },
     "https://www.youtube.com/watch?v=TFsWqG_w7-Y": {
-      "result": "unsure",
-      "note": "HTTP 429",
+      "result": "ok",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-24",
       "where": [
         {
           "kind": "material",
