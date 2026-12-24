@@ -103,6 +103,13 @@ const live = {
       <script is:inline type="application/json" data-live-suggestions set:html={JSON.stringify(live).replaceAll('<', '\\u003c')} />
     </section>
 
+    {/* Decided suggestions of the last 30 days, apart from those waiting: their authors see what became of them. */}
+    <section aria-labelledby="decided-title" data-decided-section hidden>
+      <h2 id="decided-title">Рішення щодо пропозицій <span data-decided-count>0</span></h2>
+      <p class="note">За останні 30 днів. Прийняте твердження, матеріал чи новину модератор додає окремо — у записі воно з'являється з власною датою.</p>
+      <ul class="rows" data-decided></ul>
+    </section>
+
     <section aria-labelledby="applied-title">
       <h2 id="applied-title">Прийняті <span>{applied.length}</span></h2>
       {applied.length > appliedShown && (
@@ -176,6 +183,13 @@ const live = {
     accepted: { label: 'Прийнято, з’явиться після оновлення сайту', tone: 'applying' },
     rejected: { label: 'Відхилено', tone: 'rejected' },
   };
+  // Suggestions the moderator answers by adding a record of their own (a new game or developer, a news item, a claim
+  // or a dispute, a material): accepting one is the end of it — no edit of the suggestion is published later.
+  const messageKinds = new Set(['game', 'new_developer', 'news', 'claim', 'dispute', 'material']);
+  const stateOf = (item: Suggestion) => item.status === 'accepted' && messageKinds.has(item.kind ?? '')
+    ? { label: 'Прийнято', tone: 'accepted' } : states[item.status] ?? states.taken;
+  /** Decided: rejected, or accepted with nothing more to wait for. */
+  const isDecided = (item: Suggestion) => item.status === 'rejected' || (item.status === 'accepted' && messageKinds.has(item.kind ?? ''));
 
   const list = document.querySelector<HTMLElement>('[data-waiting]');
   const data = document.querySelector('[data-live-suggestions]')?.textContent;
@@ -199,7 +213,7 @@ const live = {
   };
 
   const row = (item: Suggestion, live: Live) => {
-    const state = states[item.status] ?? states.taken;
+    const state = stateOf(item);
     const li = make('li');
     li.dataset.status = state.tone;
     li.dataset.ref = item.ref;
@@ -236,12 +250,21 @@ const live = {
         // A suggestion already on the page (waiting or applied) is not repeated.
         const fresh = (answer?.suggestions ?? []).filter(item => /^[0-9A-Z]{8}$/.test(item.ref) && !known.has(item.ref));
         if (!fresh.length) return;
-        // Newest first, before the queue's own rows.
-        list.prepend(...fresh.map(item => row(item, live)));
-        const count = document.querySelector('[data-waiting-count]');
-        // A rejected suggestion stays listed for its author to see, but no longer waits.
-        if (count) count.textContent = String(list.querySelectorAll(':scope > li:not([data-status="rejected"])').length);
-        document.querySelector<HTMLElement>('[data-waiting-empty]')?.setAttribute('hidden', '');
+        // Waiting ones first in «На перевірці», newest first, before the queue's own rows; decided ones apart.
+        const waiting = fresh.filter(item => !isDecided(item));
+        const decided = fresh.filter(isDecided);
+        if (waiting.length) {
+          list.prepend(...waiting.map(item => row(item, live)));
+          const count = document.querySelector('[data-waiting-count]');
+          if (count) count.textContent = String(list.querySelectorAll(':scope > li').length);
+          document.querySelector<HTMLElement>('[data-waiting-empty]')?.setAttribute('hidden', '');
+        }
+        const decidedList = document.querySelector<HTMLElement>('[data-decided]');
+        if (decided.length && decidedList) {
+          decidedList.append(...decided.map(item => row(item, live)));
+          document.querySelector<HTMLElement>('[data-decided-section]')!.hidden = false;
+          document.querySelector('[data-decided-count]')!.textContent = String(decided.length);
+        }
         if (!found) highlight();
       })
       // Locally (astro dev / preview) there is no Worker: the page stays as built.
@@ -280,6 +303,7 @@ const live = {
   [data-status='pending'] .status{background:#3d3218;color:#f5dc9d}
   [data-status='applying'] .status{background:#1e3050;color:#c3d7ff}
   [data-status='rejected'] .status{background:#2d2f36;color:#b9c0cc}
+  [data-status='accepted'] .status{background:#1d3a2c;color:#bdf0d2}
   /* The suggestion the visitor came for (/edits/?ref=…). */
   .rows li.wanted{margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:8px;background:#1c2638;outline:1px solid #4a6aa8}
 </style>
