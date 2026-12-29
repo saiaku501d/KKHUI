@@ -63,6 +63,14 @@ const isObject = (value: unknown): value is Record<string, any> => typeof value 
 export function formatHistoryValue(field: string, value: unknown, context: HistoryContext): string {
   if (value === undefined || value === null || value === '' || (Array.isArray(value) && !value.length)) return '—';
   if (field.startsWith('localization.')) return availabilityLabels[String(value)] ?? String(value);
+  // Early edits changed both languages, or all the dates, as one field.
+  if (field === 'localization' && isObject(value)) {
+    return [['uk', 'Українська'], ['ru', 'Російська']].filter(([key]) => value[key] !== undefined)
+      .map(([key, name]) => `${name}: ${availabilityLabels[String(value[key])] ?? String(value[key])}`).join('\n') || '—';
+  }
+  if (field === 'dates' && isObject(value)) {
+    return Object.entries(value).map(([slot, item]) => `${fieldLabel(`dates.${slot}`)}: ${formatHistoryValue(`dates.${slot}`, item, context)}`).join('\n') || '—';
+  }
   if (field === 'releaseStatus') return releaseLabels[String(value)] ?? String(value);
   if (field === 'developerIds' && Array.isArray(value)) return value.map(id => context.developers.get(id) ?? id).join(', ');
   if ((field === 'genres') && Array.isArray(value)) return value.join(', ');

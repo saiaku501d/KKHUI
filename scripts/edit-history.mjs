@@ -53,6 +53,9 @@ export async function readHistory(path = historyPath) {
   }
 }
 
+/** Writes the whole history (as it is given: the caller keeps its order). */
+export const saveHistory = (entries, path = historyPath) => writeHistory(entries, path);
+
 async function writeHistory(entries, path) {
   const tmp = `${path}.${randomUUID()}.tmp`;
   try {
