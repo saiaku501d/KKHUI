@@ -32,6 +32,8 @@ export type HistoryEntry = {
   fieldsOnly?: true;
   /** The edits of one form of the editor (a visitor's suggestion is grouped by `ref`). */
   group?: string;
+  /** Accepted with changes: the moderator changed the proposed values before applying them. */
+  adjusted?: true;
   /** An early edit whose «after» comes from a later copy of the file: it may include later changes. */
   valuesApproximate?: true;
   changes: Change[];
@@ -159,9 +161,9 @@ export function originDetail(sourceUrl?: string): string | undefined {
   } catch { return undefined; }
 }
 
-export type HistoryStatus = 'applied' | 'pending' | 'applying' | 'rejected';
+export type HistoryStatus = 'applied' | 'adjusted' | 'pending' | 'applying' | 'rejected';
 export const statusLabels: Record<HistoryStatus, string> = {
-  applied: 'Застосовано', pending: 'На перевірці', applying: 'Застосовується', rejected: 'Відхилено',
+  applied: 'Застосовано', adjusted: 'Застосовано зі змінами', pending: 'На перевірці', applying: 'Застосовується', rejected: 'Відхилено',
 };
 
 /**
@@ -212,7 +214,7 @@ export const historyDetail = (entry: Pick<HistoryEntry, 'author' | 'sourceUrl'>)
 function appliedRow(entry: HistoryEntry): HistoryRow {
   return {
     // When the edit was made, as «Долучитися» shows it; older entries know only when they were applied.
-    key: entry.id, at: entry.submittedAt ?? entry.appliedAt, status: 'applied', origin: originLabel(entry.origin), detail: historyDetail(entry),
+    key: entry.id, at: entry.submittedAt ?? entry.appliedAt, status: entry.adjusted ? 'adjusted' : 'applied', origin: originLabel(entry.origin), detail: historyDetail(entry),
     title: entry.action === 'created' ? 'Додано до каталогу' : fieldsSummary(entry.changes.map(change => change.field)),
     href: editPagePath(entry), external: false, kind: editKindOf(entry.action, entry.changes.map(change => change.field)),
     ...(entry.explanation ? { explanation: entry.explanation } : {}), ...(milestoneFor(entry) ? { milestone: milestoneFor(entry) } : {}),
@@ -252,7 +254,7 @@ export function historyRows(kind: 'game' | 'developer', id: string, queue: Queue
   const rows = [...waiting, ...historyFor(kind, id).map(appliedRow)].sort((a, b) => b.at.localeCompare(a.at));
   // A milestone's star stands on one row: the first applied part of its suggestion, else the earliest waiting one.
   const first = new Map<Milestone, HistoryRow>();
-  const order = (row: HistoryRow) => (row.status === 'applied' ? 0 : 1);
+  const order = (row: HistoryRow) => (row.status === 'applied' || row.status === 'adjusted' ? 0 : 1);
   for (const row of rows.toSorted((a, b) => order(a) - order(b) || a.at.localeCompare(b.at))) {
     if (row.milestone && !first.has(row.milestone)) first.set(row.milestone, row);
   }

@@ -67,7 +67,7 @@ test('панель: «Пояснення для сайту» окремо від
   assert.match(panel, /<label for="explanation">Пояснення для сайту \(публічне, необов'язково\)<\/label>/);
   assert.match(panel, /\$\{item\.id\.startsWith\("community:"\) \? explanationField\(item\) : ""\}/, 'повідомлення відвідувачів');
   assert.match(panel, /<label for="note">Примітка для себе \(не публікується\)<\/label><textarea id="note" name="note" maxlength="500"><\/textarea>\n      \$\{explanationField\(item\)\}/, 'правки');
-  assert.match(panel, /decideCatalogEdit\(item\.edit,action,note,form,action === "reset" \? "" : explanation\)/);
+  assert.match(panel, /decideCatalogEdit\(item\.edit,action,note,form,action === "reset" \? "" : explanation,\{mine: form\.get\("mine"\) === "1"\}\)/);
   assert.match(panel, /`--explanation=\$\{explanation\}`/);
   assert.match(file('scripts/review-queue.mjs'), /\.\.\.\(explanation \? \{ explanation \} : \{\}\),/);
   assert.match(file('src/components/EditHistory.astro'), /\{row\.explanation && <span class="explanation">Пояснення модератора: \{row\.explanation\}<\/span>\}/);
@@ -92,4 +92,39 @@ test('дата подання: записується в історію; «npm r
   assert.equal(merged.length, 1);
   assert.equal(merged[0].submittedAt, submittedAt);
   assert.match(file('scripts/validate-data.mjs'), /submittedAt: z\.iso\.datetime\(\)\.optional\(\),/);
+});
+
+test('«прийнято зі змінами» й «це моя правка»: позначка в історії, галочка в панелі, фільтр і статус на сайті', async () => {
+  const { adjustedChanges } = await import('../scripts/catalog-edits.mjs');
+  const proposed = [{ field: 'title', before: 'A', after: 'B' }];
+  assert.equal(adjustedChanges(proposed, [{ field: 'title', before: 'A', after: 'B' }]), false);
+  assert.equal(adjustedChanges([{ field: 'title', before: 'A', after: 'C' }], proposed), true);
+  assert.equal(adjustedChanges([{ field: 'title', before: 'A', after: 'B', extra: undefined }], proposed), false, 'порожні властивості — не зміна');
+  const edit = { id: 'community:7K2MXQ4P', kind: 'game', recordId: 'g', origin: 'community', ref: '7K2MXQ4P' };
+  const changes = [{ field: 'title', before: 'A', after: 'C' }];
+  const adjusted = historyEntry(edit, { changes, appliedAt: '2026-12-29T10:00:00.000Z', adjusted: true });
+  assert.deepEqual([adjusted.origin, adjusted.adjusted], ['community', true]);
+  const mine = historyEntry(edit, { changes, appliedAt: '2026-12-29T10:00:00.000Z', mine: true });
+  assert.deepEqual([mine.origin, mine.ref, mine.adjusted], ['editor', '7K2MXQ4P', undefined], 'моя правка — редакторська, номер лишається');
+  const [fromQueue] = entriesFromQueue({ entries: { [edit.id]: { edit, decision: { verdict: 'accepted', decidedAt: '2026-12-29T10:00:00.000Z', changes, mine: true } } } });
+  assert.equal(fromQueue.origin, 'editor');
+  // The decision: the editor's own edit is never «changed»; the box only for a visitor's suggestion.
+  const core = file('scripts/catalog-edits.mjs');
+  assert.match(core, /const own = mine \|\| \(previous\?\.verdict === "applying" && previous\.mine\) \|\| edit\.origin === "editor";/);
+  assert.match(core, /const adjusted = !own && adjustedChanges\(proposed, edit\.changes\);/);
+  const panel = file('scripts/editor-panel.mjs');
+  assert.match(panel, /\$\{edit\.origin === "community" \? `<label class="check"><input type="checkbox" name="mine" value="1"> Це моя правка/);
+  assert.match(panel, /\{mine: form\.get\("mine"\) === "1"\}/);
+  assert.match(file('scripts/review-queue.mjs'), /const mine = args\.includes\("--mine"\);/);
+  const edits = file('src/pages/edits/index.astro');
+  assert.match(edits, /\{ value: 'adjusted', label: 'Прийнято зі змінами', count: applied\.filter\(entry => entry\.adjusted\)\.length \}/);
+  assert.match(edits, /data-decision=\{entry\.adjusted \? 'adjusted' : 'accepted'\}/);
+  assert.match(file('src/pages/edits/[id].astro'), /statusLabels\[entry\.adjusted \? 'adjusted' : 'applied'\]/);
+  assert.match(file('scripts/validate-data.mjs'), /adjusted: z\.literal\(true\)\.optional\(\),/);
+});
+
+test('пропозиції, надіслані редактором через публічну форму, — редакторські; відвідувачів лише дві останні', () => {
+  const history = JSON.parse(file('src/data/edit-history.json'));
+  assert.deepEqual(history.filter(entry => entry.origin === 'community').map(entry => entry.ref).sort(), ['AN7SSVCM', 'KV8RXJY3']);
+  assert.equal(history.filter(entry => entry.origin === 'editor' && entry.ref).length, 11);
 });

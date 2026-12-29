@@ -374,10 +374,17 @@ export async function queueImportedEdits(observations) {
 export const queueSteamDescriptions = queueImportedEdits;
 
 /**
+ * Whether the moderator changed the proposed values before applying: a visitor's suggestion or an import «accepted
+ * with changes». Compared as plain data, so that an untouched form (values written back as they were) is no change.
+ */
+export const adjustedChanges = (proposed, original) => JSON.stringify(plain(proposed)) !== JSON.stringify(plain(original));
+
+/**
  * The moderator's decision on an edit. `note` is the moderator's own; `explanation` is public: the history of an
  * applied edit shows it, and a visitor's suggestion carries it to «Долучитися» (scripts/decision-explanation.mjs).
+ * `mine`: an edit the editor sent through the public form — the history names it the editor's.
  */
-export async function decideCatalogEdit(edit,action,note,form,explanation = "") {
+export async function decideCatalogEdit(edit,action,note,form,explanation = "",{mine = false} = {}) {
   if (!["accept","reject","reset"].includes(action)) throw problem("Невідоме рішення.");
   const {raw,store} = await loadCatalogEdits();
   const fingerprint = catalogEditFingerprint(edit);
@@ -410,7 +417,12 @@ export async function decideCatalogEdit(edit,action,note,form,explanation = "") 
   const changes = plan?.changes ?? proposed;
   // Finishing an interrupted application keeps the explanation given when it began, unless a new one is given.
   const publicExplanation = explanation || (previous?.verdict === "applying" ? previous.explanation ?? "" : "");
-  const decision = {fingerprint,verdict:"applying",decidedAt,note,changes,...(publicExplanation ? {explanation:publicExplanation} : {})};
+  // The editor's own edit (theirs, or theirs through the public form) is never «changed»; another's is when the
+  // moderator touched its values (the engine's version split off by itself does not count).
+  const own = mine || (previous?.verdict === "applying" && previous.mine) || edit.origin === "editor";
+  const adjusted = !own && adjustedChanges(proposed, edit.changes);
+  const decision = {fingerprint,verdict:"applying",decidedAt,note,changes,...(publicExplanation ? {explanation:publicExplanation} : {}),
+    ...(own && edit.origin !== "editor" ? {mine:true} : {}),...(adjusted ? {adjusted:true} : {})};
   if (previous?.verdict === "applying") {
     decision.backup = previous.backup;
     decision.audit = previous.audit;
@@ -454,7 +466,7 @@ export async function decideCatalogEdit(edit,action,note,form,explanation = "") 
     // Публічна історія правок: що саме змінилося і звідки. Повторне застосування не дублює запис.
     if (plan) {
       const appliedAt = previous?.verdict === "applying" && previous.fingerprint === fingerprint ? previous.decidedAt : decidedAt;
-      await appendHistory([historyEntry(edit,{changes,appliedAt,explanation:publicExplanation})]);
+      await appendHistory([historyEntry(edit,{changes,appliedAt,explanation:publicExplanation,mine:decision.mine,adjusted:decision.adjusted})]);
     }
     await save(applying,{...decision,verdict:"accepted"});
   });

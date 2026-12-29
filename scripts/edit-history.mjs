@@ -21,7 +21,7 @@ export function submittedAtOf(edit) {
  * public word on the decision (why the edit was changed, say), `submittedAt` when it was made — the pages show it, so
  * that a suggestion reads at the time its author sent it. The moderator's own note is never published.
  */
-export function historyEntry(edit, {changes, appliedAt, explanation}) {
+export function historyEntry(edit, {changes, appliedAt, explanation, mine = false, adjusted = false}) {
   const submittedAt = submittedAtOf(edit);
   return {
     id: `history-${randomUUID()}`,
@@ -29,7 +29,10 @@ export function historyEntry(edit, {changes, appliedAt, explanation}) {
     subject: historySubject(edit.kind, edit.recordId),
     appliedAt,
     ...(submittedAt && submittedAt !== appliedAt ? {submittedAt} : {}),
-    origin: edit.origin ?? "editor",
+    // `mine`: the editor sent it through the public form — the editor's edit all the same.
+    origin: mine ? "editor" : edit.origin ?? "editor",
+    // Accepted with changes: the moderator changed the proposed values before applying them.
+    ...(adjusted ? {adjusted: true} : {}),
     action: edit.create ? "created" : "updated",
     ...(edit.sourceUrl ? {sourceUrl: edit.sourceUrl} : {}),
     // A visitor's signature is published with the applied edit (thanks, statistics); their comment is not.
@@ -95,7 +98,8 @@ export async function appendHistory(entries, path = historyPath) {
 export function entriesFromQueue(store) {
   return Object.values(store?.entries ?? {}).flatMap(({edit, decision}) =>
     edit && decision?.verdict === "accepted" && Array.isArray(decision.changes) && decision.changes.length
-      ? [historyEntry(edit, {changes: decision.changes, appliedAt: decision.decidedAt, explanation: decision.explanation})] : []);
+      ? [historyEntry(edit, {changes: decision.changes, appliedAt: decision.decidedAt, explanation: decision.explanation,
+        mine: decision.mine, adjusted: decision.adjusted})] : []);
 }
 
 /** Older audit logs keep only the names of changed fields; their values are lost. */

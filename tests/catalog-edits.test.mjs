@@ -351,4 +351,24 @@ test('локальна панель застосовує редаговану п
   for (const edit of pair) assert.match(await get(await review(`/?id=${encodeURIComponent(edit.id)}`,'accept')),/Правку застосовано/);
   const grouped = (await read('src/data/edit-history.json')).filter(entry=>entry.group === pair[0].group);
   assert.equal(grouped.length,2);
+
+  // A visitor's suggestion whose value the moderator changed: «accepted with changes»; the editor's own one sent
+  // through the public form (the box «Це моя правка»): the editor's, never «changed».
+  const proposeVisitorEdit = async (id,ref,titleTranslation) => {
+    const current = (await read(gameFile)).find(entry=>entry.id === game.id);
+    const store = await read(editsFile);
+    store.entries[id] = {edit:{...makeCatalogEdit({id,origin:'community',kind:'game',recordId:game.id,before:current,after:{...current,titleTranslation}}),ref}};
+    await write(editsFile,store);
+    return '/?id='+encodeURIComponent(id);
+  };
+  const visitorPage = await proposeVisitorEdit('community:7K2MXQ4P','7K2MXQ4P','Від відвідувача');
+  assert.match(await get(visitorPage),/name="mine" value="1"> Це моя правка/);
+  assert.match(await get(await review(visitorPage,'accept',{'change.0':JSON.stringify('Виправлено редактором')})),/Правку застосовано/);
+  const minePage = await proposeVisitorEdit('community:8M3NYR5Q','8M3NYR5Q','Від редактора через форму');
+  assert.match(await get(await review(minePage,'accept',{'change.0':JSON.stringify('Теж змінено'),mine:'1'})),/Правку застосовано/);
+  const finalHistory = await read('src/data/edit-history.json');
+  const byRef = ref => finalHistory.find(entry=>entry.ref === ref);
+  assert.deepEqual([byRef('7K2MXQ4P').origin,byRef('7K2MXQ4P').adjusted],['community',true]);
+  assert.deepEqual([byRef('8M3NYR5Q').origin,byRef('8M3NYR5Q').adjusted],['editor',undefined]);
+  assert.doesNotMatch(await get('/?id='+encodeURIComponent('catalog:legacy-about')),/Це моя правка/,'лише для пропозицій відвідувачів');
 });

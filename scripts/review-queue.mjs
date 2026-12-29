@@ -261,7 +261,9 @@ async function main() {
     const args = process.argv.slice(2);
     const explanation = cleanExplanation(args.find(arg => arg.startsWith("--explanation="))?.slice("--explanation=".length));
     if (explanation.length > explanationLimit) throw new Error(`Пояснення — не довше ${explanationLimit} символів.`);
-    const [command = "list", id, ...noteWords] = args.filter(arg => !arg.startsWith("--explanation="));
+    // --mine: an edit the editor sent through the public form — the history names it the editor's.
+    const mine = args.includes("--mine");
+    const [command = "list", id, ...noteWords] = args.filter(arg => !arg.startsWith("--explanation=") && arg !== "--mine");
     const { items, steamStore, queueStore } = await loadQueue();
 
     if (command === "list") {
@@ -310,7 +312,7 @@ async function main() {
     }
     if (item.origin === "steam_history") throw new Error("Історію Steam можна переглядати як довідку.");
     if (item.edit) {
-        const result = await decideCatalogEdit(item.edit,command,noteWords.join(" ") || null,undefined,explanation);
+        const result = await decideCatalogEdit(item.edit,command,noteWords.join(" ") || null,undefined,explanation,{mine});
         console.log(`${id} · ${result === "applied" ? "застосовано до каталогу" : "рішення збережено"}.`);
         return;
     }

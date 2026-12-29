@@ -99,7 +99,8 @@ const recordLine = game ? [game.originalTitle !== subjectName ? game.originalTit
 
       <h2 id="facts-title" class="side-title">Про правку</h2>
       <dl class="facts">
-        <div><dt>Статус</dt><dd><span class="status">{statusLabels.applied}</span></dd></div>
+        {/* Accepted with changes: the moderator changed the proposed values before applying them. */}
+        <div><dt>Статус</dt><dd><span class="status" data-adjusted={entry.adjusted ? '' : undefined}>{statusLabels[entry.adjusted ? 'adjusted' : 'applied']}</span></dd></div>
         {/* When it was made (sent by a visitor, saved by the editor, seen by a sync) and when it was applied. Older
             edits know only the second. */}
         {entry.submittedAt && <div><dt>Подано</dt><dd><time datetime={entry.submittedAt}>{formatHistoryTime(entry.submittedAt)}</time></dd></div>}
@@ -176,6 +177,7 @@ const recordLine = game ? [game.originalTitle !== subjectName ? game.originalTit
   dt{font-size:.72rem;color:#9cacbf;margin-bottom:2px}
   dd{margin:0;font-size:.88rem;overflow-wrap:anywhere}
   .status{display:inline-block;font-size:.75rem;font-weight:700;padding:3px 8px;border-radius:5px;background:#1d3a2c;color:#bdf0d2}
+  .status[data-adjusted]{background:#2c3a1a;color:#dcefb0}
   .resources{margin-top:20px}
   /* The other parts of the same form: each a small card — its fields as badges, its state. */
   .parts{margin-top:20px}

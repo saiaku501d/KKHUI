@@ -81,7 +81,9 @@ const historyFilters = [
     { value: 'created', label: 'Додавання запису' }, { value: 'updated', label: 'Редагування' },
   ].map(option => ({ ...option, count: count('action', option.value) })) },
   { name: 'decision', label: 'Рішення', options: [
-    { value: 'accepted', label: 'Прийнято', count: applied.length }, { value: 'rejected', label: 'Відхилено', count: 0 },
+    { value: 'accepted', label: 'Прийнято', count: applied.filter(entry => !entry.adjusted).length },
+    { value: 'adjusted', label: 'Прийнято зі змінами', count: applied.filter(entry => entry.adjusted).length },
+    { value: 'rejected', label: 'Відхилено', count: 0 },
   ] },
 ] as { name: string; label: string; options: { value: string; label: string; default?: 'exclude'; count: number }[] }[];
 // The default view, as the browser shows it before any filter is touched: without the syncs, the first page.
@@ -184,7 +186,7 @@ const live = {
             const detail = historyDetail(entry);
             return (
               <li data-status="applied" data-ref={entry.ref} data-at={madeAt(entry)} data-origin={entry.origin} data-action={entry.action}
-                data-decision="accepted" hidden={!defaultPage.has(index)}>
+                data-decision={entry.adjusted ? 'adjusted' : 'accepted'} hidden={!defaultPage.has(index)}>
                 <EditIcon kind={editKindOf(entry.action, entry.changes.map(change => change.field))} />
                 <span class="meta">
                   <time datetime={madeAt(entry)}>{formatHistoryTime(madeAt(entry))}</time>
@@ -202,7 +204,7 @@ const live = {
                   <a class="row-link" href={editPagePath(entry)}
                     aria-label={`Правка: ${subject?.name ?? 'запис'} — ${[...shown, ...rest].join(', ')}, ${formatHistoryTime(madeAt(entry))}`}></a>
                 </>); })()}
-                <span class="status">{statusLabels.applied}</span>
+                <span class="status">{statusLabels[entry.adjusted ? 'adjusted' : 'applied']}</span>
                 {entry.explanation && <span class="explanation">Пояснення модератора: {entry.explanation}</span>}
               </li>
             );
@@ -260,7 +262,7 @@ const live = {
         were last checked. On the left, out of the way of the edits. */}
     <aside class="intro" aria-labelledby="intro-title">
       <h2 id="intro-title" class="side-title">Як це працює</h2>
-      <p class="lead">Кожна пропозиція проходить перевірку. Свою шукай за номером, отриманим після надсилання.</p>
+      <p class="lead">Кожна пропозиція проходить перевірку. Свою шукай за номером, отриманим після надсилання. Якщо редактор щось уточнить, правку буде позначено «Застосовано зі змінами».</p>
       <h2 class="side-title updates-title">Оновлення</h2>
       <dl class="updates">
         {builtCheckedAt && (
@@ -774,6 +776,7 @@ const live = {
   [data-status='applying'] .status{background:#1e3050;color:#c3d7ff}
   [data-status='rejected'] .status{background:#2d2f36;color:#b9c0cc}
   [data-status='accepted'] .status{background:#1d3a2c;color:#bdf0d2}
+  [data-decision='adjusted'] .status{background:#2c3a1a;color:#dcefb0}
   .explanation{grid-column:2 / -1;grid-row:3;margin-top:3px;font-size:.8rem;line-height:1.45;color:#c4cede;white-space:pre-line;overflow-wrap:anywhere;padding-left:8px;border-left:2px solid #4a5a75}
   /* The suggestion the visitor came for (/edits/?ref=…). */
   .rows li.wanted{margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:8px;background:#1c2638;outline:1px solid #4a6aa8}

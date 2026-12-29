@@ -9,7 +9,7 @@ const page = file('src/pages/edits/index.astro');
 test('«Долучитися»: три колонки — опис і віхи ліворуч, правки посередині, кнопки праворуч; права «плаває» до кінця сторінки', () => {
   assert.match(page, /grid-template-columns:200px minmax\(0,1fr\) 250px;grid-template-rows:auto auto 1fr;\s*grid-template-areas:'intro title right' 'intro center right' 'milestones center right'/);
   // The left column scrolls with the page; the intro (two sentences and the time of the check) is in it.
-  assert.match(page, /<aside class="intro" aria-labelledby="intro-title">\s*<h2 id="intro-title" class="side-title">Як це працює<\/h2>\s*<p class="lead">Кожна пропозиція проходить перевірку\. Свою шукай за номером, отриманим після надсилання\.<\/p>/);
+  assert.match(page, /<aside class="intro" aria-labelledby="intro-title">\s*<h2 id="intro-title" class="side-title">Як це працює<\/h2>\s*<p class="lead">Кожна пропозиція проходить перевірку\. Свою шукай за номером, отриманим після надсилання\. Якщо редактор щось уточнить, правку буде позначено «Застосовано зі змінами»\.<\/p>/);
   // «Оновлення»: the check of the sources (from the Worker), the latest edit of the editor and of a visitor.
   assert.match(page, /<div class="sync-status" data-sync-status data-checked-at=\{builtCheckedAt\}>\s*<dt>Перевірка джерел<\/dt>/);
   assert.match(page, /\{ origin: 'editor', label: 'Правка редактора' \}, \{ origin: 'community', label: 'Правка відвідувача' \}/);
@@ -57,8 +57,8 @@ test('історія — усі правки: фільтри «хто» (Steam �
   assert.match(page, /\{ value: 'steam', label: 'Синхронізація Steam', default: 'exclude' \}/);
   assert.match(page, /\{ value: 'itch', label: 'Синхронізація itch\.io', default: 'exclude' \}/);
   assert.match(page, /\{ value: 'created', label: 'Додавання запису' \}, \{ value: 'updated', label: 'Редагування' \}/);
-  assert.match(page, /\{ value: 'accepted', label: 'Прийнято', count: applied\.length \}, \{ value: 'rejected', label: 'Відхилено', count: 0 \}/);
-  assert.match(page, /data-origin=\{entry\.origin\} data-action=\{entry\.action\}\s+data-decision="accepted" hidden=\{!defaultPage\.has\(index\)\}/);
+  assert.match(page, /\{ value: 'accepted', label: 'Прийнято', count: applied\.filter\(entry => !entry\.adjusted\)\.length \},\s*\{ value: 'adjusted', label: 'Прийнято зі змінами'[^}]*\},\s*\{ value: 'rejected', label: 'Відхилено', count: 0 \}/);
+  assert.match(page, /data-origin=\{entry\.origin\} data-action=\{entry\.action\}\s+data-decision=\{entry\.adjusted \? 'adjusted' : 'accepted'\} hidden=\{!defaultPage\.has\(index\)\}/);
   // Built with the default view: without Steam's syncs, the first page.
   assert.match(page, /const shownByDefault = applied\.flatMap\(\(entry, index\) => leftOut\.has\(entry\.origin\) \? \[\] : \[index\]\);/);
   // Three states by clicking, as in the catalog; the address keeps them («f» — differs from the default view).

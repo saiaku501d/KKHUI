@@ -312,6 +312,7 @@ function redirectEditor(res, outcome, path, anchor = "") {
 
 const styles = `
 .sync-note,.sync-error{padding:9px max(20px,calc((100vw - 1360px)/2));font-size:.88rem}.sync-note{background:#1e3324;color:#cdeed7}.sync-error{background:#3d2227;color:#ffd0d6}
+label.check{display:flex;align-items:center;gap:8px;margin:8px 0;font-weight:500}label.check input{width:auto}
 .resources{margin:8px 0;padding:6px 10px;border:1px solid #2c3546;border-radius:8px;background:#141a23}.resources summary{cursor:pointer;font-weight:600}.resources ul{margin:6px 0 2px;padding-left:18px;columns:2 220px}.resources li{margin:2px 0;break-inside:avoid}
 .visitor-comment{margin:8px 0;padding:8px 12px;border-left:3px solid #6279bd;background:#1d2433;color:#d3dbea;white-space:pre-line}
 :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark;background:#0e1119;color:#eff2f8}
@@ -484,6 +485,7 @@ function proposalDetail(item, link, editLink) {
       <input type="hidden" name="fingerprint" value="${escapeHtml(item.fingerprint)}">
       <label for="note">Примітка для себе (не публікується)</label><textarea id="note" name="note" maxlength="500"></textarea>
       ${explanationField(item)}
+      ${edit.origin === "community" ? `<label class="check"><input type="checkbox" name="mine" value="1"> Це моя правка — надіслана через публічну форму (в історії — «Редактор»)</label>` : ""}
       <div class="buttons"><button type="submit" name="action" value="accept">${item.applying ? "Завершити застосування" : "Прийняти й застосувати"}</button>
       ${item.applying ? "" : '<button class="danger" type="submit" name="action" value="reject">Відхилити</button><button class="secondary" type="submit" name="action" value="reset">Скинути рішення</button>'}</div>
       </aside>
@@ -870,7 +872,7 @@ const server = createServer(async (req, res) => {
         const item = items.find(entry => entry.id === id);
         if (!item || item.fingerprint !== fingerprint) return "stale";
         if (item.status === "observed") throw Object.assign(new Error("Історію Steam можна переглядати як довідку."),{status:409});
-        if (item.edit) return decideCatalogEdit(item.edit,action,note,form,action === "reset" ? "" : explanation);
+        if (item.edit) return decideCatalogEdit(item.edit,action,note,form,action === "reset" ? "" : explanation,{mine: form.get("mine") === "1"});
         await cli(action, id, ...(action !== "reset" && explanation ? [`--explanation=${explanation}`] : []), ...(action !== "reset" && note ? [note] : []));
         return action === "accept" ? "accepted" : action === "reject" ? "rejected" : "reset";
       });
