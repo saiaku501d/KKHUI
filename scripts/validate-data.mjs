@@ -34,6 +34,7 @@ import { sourceDescriptionIssues, sourceDescriptionLimit } from "./source-descri
 import { descriptionLanguages } from "./language-detect.js";
 import { engineVersionLimit, hasVersionInName } from "./engines.mjs";
 import { explanationLimit } from "./decision-explanation.mjs";
+import { addressPattern } from "./rejected-edits.mjs";
 
 // Використовуємо вже створені словники
 const releaseStatus = z.enum(Object.keys(releaseLabels));
@@ -534,6 +535,43 @@ const editHistory = loadData("src/data/edit-history.json", z.strictObject({
     changes: z.array(z.strictObject({ field: text, before: z.unknown().optional(), after: z.unknown().optional() })).min(1),
 }));
 if (editHistory) checkUnique(editHistory, "id", "edit history");
+
+// Rejected visitors' suggestions (scripts/rejected-edits.mjs): a proposed value only where the moderator published it,
+// an address in it only as its site — a whole address there is an error.
+const rejectedEdits = loadData("src/data/rejected-edits.json", z.strictObject({
+    id: z.string().regex(/^rejected-[0-9a-f-]{36}$/),
+    proposalId: text,
+    subject: z.strictObject({ kind: z.enum(["game", "developer"]), id: text }),
+    decidedAt: z.iso.datetime(),
+    submittedAt: z.iso.datetime().optional(),
+    origin: z.literal("community"),
+    action: z.enum(["created", "updated"]),
+    ref: z.string().regex(/^[0-9A-Z]{8}$/).optional(),
+    explanation: z.string().trim().min(1).max(explanationLimit).optional(),
+    group: z.string().trim().min(1).max(80).optional(),
+    changes: z.array(z.strictObject({
+        field: text,
+        before: z.unknown().optional(),
+        proposed: z.unknown().optional(),
+        // Not published: the moderator left the value unticked (or it held an address the link rules forbid).
+        hidden: z.literal(true).optional(),
+        // The moderator cleaned the value before publishing it.
+        edited: z.literal(true).optional(),
+    }).refine(change => !(change.hidden && (change.proposed !== undefined || change.edited)),
+        "Неопубліковане значення не має ні значення, ні позначки «відредаговано»")).min(1),
+}));
+if (rejectedEdits) {
+    checkUnique(rejectedEdits, "id", "src/data/rejected-edits.json");
+    checkUnique(rejectedEdits, "proposalId", "src/data/rejected-edits.json");
+    const historyIds = new Set((editHistory ?? []).map(entry => entry.id));
+    for (const entry of rejectedEdits) {
+        if (historyIds.has(entry.id)) report(`src/data/rejected-edits.json: ${entry.id} є і серед застосованих правок`);
+        for (const change of entry.changes) {
+            if (change.proposed !== undefined && new RegExp(addressPattern.source, "i").test(JSON.stringify(change.proposed)))
+                report(`src/data/rejected-edits.json: ${entry.id}, «${change.field}» — повна адреса; публікується лише сайт`);
+        }
+    }
+}
 
 // Milestones of the catalog's story among the edits (src/lib/edit-milestones.ts): a visitor's suggestion by its number,
 // or one applied edit by its ID in the history — one of the two.

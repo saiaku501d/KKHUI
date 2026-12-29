@@ -371,4 +371,32 @@ test('локальна панель застосовує редаговану п
   assert.deepEqual([byRef('7K2MXQ4P').origin,byRef('7K2MXQ4P').adjusted],['community',true]);
   assert.deepEqual([byRef('8M3NYR5Q').origin,byRef('8M3NYR5Q').adjusted],['editor',undefined]);
   assert.doesNotMatch(await get('/?id='+encodeURIComponent('catalog:legacy-about')),/Це моя правка/,'лише для пропозицій відвідувачів');
+
+  // A rejected visitor's suggestion leaves a public record: free text only when its box is ticked, as the moderator
+  // left it (an address — its site only, a forbidden one not at all); reset takes the record back.
+  const rejectedFile = 'src/data/rejected-edits.json';
+  const spamPage = await proposeVisitorEdit('community:9P4QZS6R','9P4QZS6R','Купуй тут https://mega.nz/file/abc');
+  const spamHtml = await get(spamPage);
+  assert.match(spamHtml,/name="publishChoice" value="1"/);
+  assert.match(spamHtml,/<input type="checkbox" name="publish\.0" value="1"> Публікувати це значення, якщо відхилю/,'вільний текст — без позначки');
+  const blockedForm = formData(spamHtml,'/decision');
+  blockedForm.set('action','reject');
+  blockedForm.set('publish.0','1');
+  await post('/decision',blockedForm,422);
+  assert.deepEqual(await read(rejectedFile),[],'заборонена адреса не публікується');
+  assert.match(await get(await review(spamPage,'reject',{'publish.0':'1','change.0':JSON.stringify('Переклад (див. https://example.com/x).'),explanation:'Рекламний текст.'})),/Відхилено/);
+  let [record] = await read(rejectedFile);
+  assert.equal(record.ref,'9P4QZS6R');
+  assert.equal(record.explanation,'Рекламний текст.');
+  assert.deepEqual(record.changes,[{field:'titleTranslation',before:(await read(gameFile)).find(entry=>entry.id === game.id).titleTranslation,
+    proposed:'Переклад (див. example.com).',edited:true}]);
+  await review(spamPage,'reset');
+  assert.deepEqual(await read(rejectedFile),[],'скинуте рішення забирає запис');
+  await review(spamPage,'reject');
+  [record] = await read(rejectedFile);
+  assert.deepEqual(record.changes.map(change=>[change.field,change.hidden,change.proposed]),[['titleTranslation',true,undefined]],'без позначки — без значення');
+  // The editor's own one through the form: no record.
+  await review(spamPage,'reset');
+  await review(spamPage,'reject',{mine:'1'});
+  assert.deepEqual(await read(rejectedFile),[]);
 });

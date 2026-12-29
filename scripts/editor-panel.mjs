@@ -23,6 +23,7 @@ import { renderCatalogNewsEditor, saveCatalogNews } from "./catalog-news-editor.
 import { reportDecisions, suggestionSettings, syncSuggestions } from "./suggestions-sync.mjs";
 import { decideCatalogEdit, editableFields, proposalInput } from "./catalog-edits.mjs";
 import { historyFieldName, historySubject } from "./edit-fields.mjs";
+import { safeByDefault } from "./rejected-edits.mjs";
 import { platformName, sortLinks } from "../src/lib/platforms.ts";
 import { developerLinksForGame } from "../src/lib/game-resources.ts";
 import { isActiveLink } from "./link-status.mjs";
@@ -453,12 +454,17 @@ function proposalDetail(item, link, editLink) {
   const {edit} = item;
   const applied = item.status === "accepted";
   const context = recordContext(edit);
+  // A visitor's suggestion, if rejected, leaves a public record (scripts/rejected-edits.mjs): each value goes public only
+  // when its box is ticked, as it stands in the field above it — cleaned by the moderator if needed. Values from a
+  // dictionary are ticked from the start, free text is not.
+  const publishable = edit.origin === "community" && !applied && !item.applying;
   const values = (item.appliedChanges ?? edit.changes).map((change,index) => {
     const field = editableFields[edit.kind][change.field];
     const diff = diffHtml(readable(edit, change, change.before, context), readable(edit, change, change.after, context));
+    const publish = publishable ? `<label class="check publish"><input type="checkbox" name="publish.${index}" value="1"${safeByDefault(historyFieldName(edit.kind, change.field), change.after) ? " checked" : ""}> Публікувати це значення, якщо відхилю</label>` : "";
     return `<fieldset><legend>${escapeHtml(field)}</legend>${diff}<div class="compare"><div><strong>У каталозі до правки</strong><div class="value">${escapeHtml(readable(edit, change, change.before, context))}</div></div>
       <div>${applied || item.applying ? `<strong>${applied ? "Записано" : "Значення для завершення"}</strong><div class="value">${escapeHtml(readable(edit, change, change.after, context))}</div>` :
-        proposalEditor(edit,change,index,context)}</div>
+        proposalEditor(edit,change,index,context)}${publish}</div>
     </div></fieldset>`;
   }).join("");
   // An import whose source text changed since it was last read: what changed there, to carry over into a corrected text.
@@ -486,6 +492,7 @@ function proposalDetail(item, link, editLink) {
       <label for="note">Примітка для себе (не публікується)</label><textarea id="note" name="note" maxlength="500"></textarea>
       ${explanationField(item)}
       ${edit.origin === "community" ? `<label class="check"><input type="checkbox" name="mine" value="1"> Це моя правка — надіслана через публічну форму (в історії — «Редактор»)</label>` : ""}
+      ${publishable ? `<input type="hidden" name="publishChoice" value="1"><p class="mini publish-note">Якщо відхилиш, на сайті буде запис про відхилення: поля, пояснення й значення з позначкою «Публікувати» — такі, як у полях ліворуч. Зайве почисть там: змінене буде позначено «Відредаговано редактором». Адреси — лише доменом. «Це моя правка» — без запису.</p>` : ""}
       <div class="buttons"><button type="submit" name="action" value="accept">${item.applying ? "Завершити застосування" : "Прийняти й застосувати"}</button>
       ${item.applying ? "" : '<button class="danger" type="submit" name="action" value="reject">Відхилити</button><button class="secondary" type="submit" name="action" value="reset">Скинути рішення</button>'}</div>
       </aside>

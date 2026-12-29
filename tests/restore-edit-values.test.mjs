@@ -50,7 +50,7 @@ test('давні правки: значення «було» з копії пе�
   // An approximate «after» is marked: the page of the edit says so; an exact one is not.
   assert.equal(loose.history[1].valuesApproximate, true);
   assert.equal(loose.history[0].valuesApproximate, undefined);
-  assert.match(file('src/pages/edits/[id].astro'), /\{entry\.valuesApproximate && \(/);
+  assert.match(file('src/pages/edits/[id].astro'), /\{entry\?\.valuesApproximate && \(/);
   assert.match(file('scripts/validate-data.mjs'), /valuesApproximate: z\.literal\(true\)\.optional\(\),/);
   // A copy that is not on this computer: left as it was, and which copy is told.
   const missing = await restoreValues({ history, audits, readCopy: async () => null });

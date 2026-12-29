@@ -408,7 +408,7 @@ test('публічно: на перевірці — номер без підпи
   assert.equal(entry.ref, '7K2MXQ4P', 'номер лишається в історії: за ним пропозицію знайде її автор');
   assert.doesNotMatch(JSON.stringify(entry), /Приватний/);
   assert.equal(historyDetail(entry), 'Тарас');
-  assert.match(file('src/pages/edits/[id].astro'), /\{entry\.author && <div><dt>Автор пропозиції<\/dt><dd>\{entry\.author\}<\/dd><\/div>\}/);
+  assert.match(file('src/pages/edits/[id].astro'), /\{entry\?\.author && <div><dt>Автор пропозиції<\/dt><dd>\{entry\.author\}<\/dd><\/div>\}/);
   assert.match(file('scripts/editor-panel.mjs'), /async function queueItems\(\) \{\s*await takeSuggestions\(\);/);
 });
 

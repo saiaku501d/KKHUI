@@ -2,8 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import games from '../../data/games.json';
 import developers from '../../data/developers.json';
-import { allHistory, editPagePath, fieldLabel, fieldLabels, formatHistoryTime, formatHistoryValue, originDetail, originLabel, pendingEdits, statusLabels } from '../../lib/edit-history';
-import type { HistoryEntry } from '../../lib/edit-history';
+import { allHistory, allRejected, editPagePath, fieldLabel, fieldLabels, formatHistoryTime, formatHistoryValue, originDetail, originLabel, pendingEdits, statusLabels } from '../../lib/edit-history';
+import type { HistoryEntry, RejectedEntry } from '../../lib/edit-history';
 import MilestoneBadge from '../../components/MilestoneBadge.astro';
 import EditIcon from '../../components/EditIcon.astro';
 import LinksList from '../../components/LinksList.astro';
@@ -15,39 +15,51 @@ import { editKindOf } from '../../lib/edit-kinds';
 import { milestoneFor } from '../../lib/edit-milestones';
 
 /**
- * Page of one applied edit, in three columns as «Долучитися»: the moderator's word on it on the left, what changed in the
- * middle, the facts of the edit (status, when it was made and applied, where from) and the record's own pages — to check
- * the data against them — on the right.
+ * Page of one applied edit, or of one rejected visitor's suggestion, in three columns as «Долучитися»: the moderator's
+ * word on it on the left, what changed (or was proposed) in the middle, the facts of the edit (status, when it was made
+ * and decided, where from) and the record's own pages — to check the data against them — on the right. A rejected one
+ * shows a proposed value only where the moderator published it (scripts/rejected-edits.mjs).
  */
 export function getStaticPaths() {
-  return allHistory().map(entry => ({ params: { id: entry.id }, props: { entry } }));
+  return [
+    ...allHistory().map(entry => ({ params: { id: entry.id }, props: { entry } })),
+    ...allRejected().map(rejected => ({ params: { id: rejected.id }, props: { rejected } })),
+  ];
 }
 
-const { entry } = Astro.props as { entry: HistoryEntry };
-const game = entry.subject.kind === 'game' ? games.find(item => item.id === entry.subject.id) : undefined;
-const developer = entry.subject.kind === 'developer' ? developers.find(item => item.id === entry.subject.id) : undefined;
+const { entry, rejected } = Astro.props as { entry: HistoryEntry; rejected?: undefined } | { entry?: undefined; rejected: RejectedEntry };
+// What both have: the record, the fields, where from, the number, the form, the explanation.
+const item = (entry ?? rejected)!;
+const game = item.subject.kind === 'game' ? games.find(record => record.id === item.subject.id) : undefined;
+const developer = item.subject.kind === 'developer' ? developers.find(record => record.id === item.subject.id) : undefined;
 const record = game ?? developer;
-const subjectName = game ? (game.title || game.originalTitle) : developer ? developer.name : entry.subject.id;
+const subjectName = game ? (game.title || game.originalTitle) : developer ? developer.name : item.subject.id;
 const subjectPath = game ? `/games/${game.slug}/` : developer ? `/developers/${developer.slug}/` : null;
 const context = { developers: new Map(developers.map(item => [item.id, item.name])), links: record?.links ?? [] };
-const detail = originDetail(entry.sourceUrl);
-const heading = entry.action === 'created' ? 'Додано до каталогу' : 'Правка запису';
+const detail = originDetail(entry?.sourceUrl);
+const heading = rejected ? (item.action === 'created' ? 'Відхилене додавання' : 'Відхилена правка')
+  : item.action === 'created' ? 'Додано до каталогу' : 'Правка запису';
 // A milestone's badge on the first applied part of its suggestion only.
-const firstPart = entry.ref ? allHistory().filter(item => item.ref === entry.ref).toSorted((a, b) => a.appliedAt.localeCompare(b.appliedAt))[0] : entry;
-const milestone = firstPart?.id === entry.id || milestoneFor({ id: entry.id }) ? milestoneFor(entry) : undefined;
+const firstPart = entry?.ref ? allHistory().filter(other => other.ref === entry.ref).toSorted((a, b) => a.appliedAt.localeCompare(b.appliedAt))[0] : entry;
+const milestone = entry && (firstPart?.id === entry.id || milestoneFor({ id: entry.id })) ? milestoneFor(entry) : undefined;
+const status = rejected ? 'rejected' : entry?.adjusted ? 'adjusted' : 'applied';
 // The record's links as its page shows them (public ones; those that no longer work folded apart); for a game also its
 // developers' pages that its page offers (Patreon and the like, where the game has none of its own).
 const resources = (game ? [...game.links, ...developerLinksForGame({ links: game.links, developerIds: game.developerIds as string[] }, developers)]
   : record?.links ?? []) as Parameters<typeof LinksList>[0]['links'];
-const resourcesTitle = entry.subject.kind === 'game' ? 'Ресурси гри' : 'Ресурси розробника';
-// The other parts of the same form: a visitor's suggestion by its number, the editor's form by its group. Applied ones
-// open their pages; waiting ones say so.
-const sameForm = (item: { ref?: string; group?: string }) => Boolean((entry.ref && item.ref === entry.ref) || (entry.group && item.group === entry.group));
+const resourcesTitle = item.subject.kind === 'game' ? 'Ресурси гри' : 'Ресурси розробника';
+// The other parts of the same form: a visitor's suggestion by its number, the editor's form by its group. Applied and
+// rejected ones open their pages; waiting ones say so.
+const sameForm = (other: { ref?: string; group?: string }) => Boolean((item.ref && other.ref === item.ref) || (item.group && other.group === item.group));
+const partLabels = (action: string, fields: string[]) => action === 'created' ? ['Додавання до каталогу'] : fieldLabels(fields);
 const otherParts = [
-  ...allHistory().filter(item => item.id !== entry.id && sameForm(item)).toSorted((a, b) => a.appliedAt.localeCompare(b.appliedAt))
-    .map(item => ({ key: item.id, href: editPagePath(item), labels: item.action === 'created' ? ['Додавання до каталогу'] : fieldLabels(item.changes.map(change => change.field)),
-      state: `${statusLabels.applied} · ${formatHistoryTime(item.appliedAt)}`, waiting: false })),
-  ...pendingEdits().filter(sameForm).map(item => ({ key: item.key, href: null, labels: fieldLabels(item.fields), state: statusLabels.pending, waiting: true })),
+  ...allHistory().filter(other => other.id !== item.id && sameForm(other)).toSorted((a, b) => a.appliedAt.localeCompare(b.appliedAt))
+    .map(other => ({ key: other.id, href: editPagePath(other), labels: partLabels(other.action, other.changes.map(change => change.field)),
+      state: `${statusLabels[other.adjusted ? 'adjusted' : 'applied']} · ${formatHistoryTime(other.appliedAt)}`, waiting: false })),
+  ...allRejected().filter(other => other.id !== item.id && sameForm(other))
+    .map(other => ({ key: other.id, href: editPagePath(other), labels: partLabels(other.action, other.changes.map(change => change.field)),
+      state: `${statusLabels.rejected} · ${formatHistoryTime(other.decidedAt)}`, waiting: false })),
+  ...pendingEdits().filter(sameForm).map(other => ({ key: other.key, href: null, labels: fieldLabels(other.fields), state: statusLabels.pending, waiting: true })),
 ];
 // The record the edit changed, as a card on top of the right column: its cover or avatar, its name, a line about it.
 const recordLine = game ? [game.originalTitle !== subjectName ? game.originalTitle : '', developers.filter(item => (game.developerIds as string[]).includes(item.id)).map(item => item.name).join(', ')]
@@ -57,21 +69,39 @@ const recordLine = game ? [game.originalTitle !== subjectName ? game.originalTit
   <main class="edit-page">
     <header class="title">
       {subjectPath && <a class="back" href={`${subjectPath}#edit-history`}>← Історія змін: {subjectName}</a>}
-      <h1><EditIcon kind={editKindOf(entry.action, entry.changes.map(change => change.field))} />{heading}</h1>
+      <h1><EditIcon kind={editKindOf(item.action, item.changes.map(change => change.field))} />{heading}</h1>
       {milestone && <p class="milestone-line"><MilestoneBadge milestone={milestone} /><span>{milestone.about}</span></p>}
     </header>
 
     <div class="center">
-      <h2>Змінені поля <span>{entry.changes.length}</span></h2>
+      <h2>{rejected ? 'Запропоновані зміни' : 'Змінені поля'} <span>{item.changes.length}</span></h2>
+      {/* A rejected suggestion: what was there and what was proposed, where the moderator published it. */}
+      {rejected && (<>
+        <p class="note">Пропозицію відхилено. Запропоновані значення показано лише там, де модератор їх переглянув і опублікував; адреси — лише сайтом.</p>
+        <ul class="changes">
+          {rejected.changes.map(change => (
+            <li>
+              <h3>{fieldLabel(change.field)}</h3>
+              <div class="values" data-action={rejected.action}>
+                {rejected.action === 'updated' && <div class="before"><span>Було в каталозі</span><p>{formatHistoryValue(change.field, change.before, context)}</p></div>}
+                <div class="proposed" data-hidden={change.hidden ? '' : undefined}>
+                  <span>Запропоновано{change.edited && <em class="edited">відредаговано редактором</em>}</span>
+                  <p>{change.hidden ? 'Значення не публікується' : formatHistoryValue(change.field, change.proposed, context)}</p>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </>)}
       {/* An edit from before 5 December 2026: the panel's log then kept only which fields changed, not their values. */}
-      {entry.fieldsOnly && (<>
+      {entry?.fieldsOnly && (<>
         <p class="note">Ця правка — з перших тижнів каталогу: тоді журнал панелі записував лише, які поля змінено, без значень «було» й «стало».</p>
         <ul class="field-names">{entry.changes.map(change => <li>{fieldLabel(change.field)}</li>)}</ul>
       </>)}
-      {entry.valuesApproximate && (
+      {entry?.valuesApproximate && (
         <p class="note">Значення відновлено з резервних копій перших тижнів каталогу. «Стало» взято з пізнішої копії файлу: між правкою й копією файл змінювався ще чимось, тож воно може включати й пізніші зміни.</p>
       )}
-      <ul class="changes" hidden={entry.fieldsOnly}>
+      {entry && <ul class="changes" hidden={entry.fieldsOnly}>
         {entry.changes.map(change => (
           <li>
             <h3>{fieldLabel(change.field)}</h3>
@@ -83,32 +113,34 @@ const recordLine = game ? [game.originalTitle !== subjectName ? game.originalTit
             )}
           </li>
         ))}
-      </ul>
+      </ul>}
     </div>
 
     <aside class="side right" aria-labelledby="facts-title">
       {/* The record the edit changed: a card of its own, the whole card leads to its page. */}
-      <h2 class="side-title">{entry.subject.kind === 'game' ? 'Гра' : 'Розробник'}</h2>
+      <h2 class="side-title">{item.subject.kind === 'game' ? 'Гра' : 'Розробник'}</h2>
       {subjectPath ? (
-        <a class="record" href={subjectPath} data-kind={entry.subject.kind}>
+        <a class="record" href={subjectPath} data-kind={item.subject.kind}>
           {game && <span class="record-cover" style={`aspect-ratio:${coverAspectRatio}`}><GameCover title={subjectName} covers={game.covers} /></span>}
           {developer && <DeveloperAvatar developer={developer} size={56} />}
           <span class="record-text"><strong>{subjectName}</strong>{recordLine && <small>{recordLine}</small>}</span>
         </a>
-      ) : <p class="record gone">{subjectName} <small>Запису більше не існує.</small></p>}
+      ) : <p class="record gone">{rejected && item.action === 'created' ? 'Новий запис' : subjectName} <small>{rejected && item.action === 'created' ? 'Його не додано до каталогу.' : 'Запису більше не існує.'}</small></p>}
 
       <h2 id="facts-title" class="side-title">Про правку</h2>
       <dl class="facts">
         {/* Accepted with changes: the moderator changed the proposed values before applying them. */}
-        <div><dt>Статус</dt><dd><span class="status" data-adjusted={entry.adjusted ? '' : undefined}>{statusLabels[entry.adjusted ? 'adjusted' : 'applied']}</span></dd></div>
-        {/* When it was made (sent by a visitor, saved by the editor, seen by a sync) and when it was applied. Older
+        <div><dt>Статус</dt><dd><span class="status" data-status={status}>{statusLabels[status]}</span></dd></div>
+        {/* When it was made (sent by a visitor, saved by the editor, seen by a sync) and when it was decided. Older
             edits know only the second. */}
-        {entry.submittedAt && <div><dt>Подано</dt><dd><time datetime={entry.submittedAt}>{formatHistoryTime(entry.submittedAt)}</time></dd></div>}
-        <div><dt>{entry.submittedAt ? 'Прийнято' : 'Час'}</dt><dd><time datetime={entry.appliedAt}>{formatHistoryTime(entry.appliedAt)}</time></dd></div>
-        <div><dt>Походження</dt><dd>{originLabel(entry.origin)}{detail && <> · {detail}</>}</dd></div>
-        {entry.ref && <div><dt>Номер пропозиції</dt><dd>№ {entry.ref}</dd></div>}
-        {entry.author && <div><dt>Автор пропозиції</dt><dd>{entry.author}</dd></div>}
-        {entry.sourceUrl && <div><dt>Джерело</dt><dd><a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">{entry.sourceUrl}</a></dd></div>}
+        {item.submittedAt && <div><dt>Подано</dt><dd><time datetime={item.submittedAt}>{formatHistoryTime(item.submittedAt)}</time></dd></div>}
+        {entry && <div><dt>{entry.submittedAt ? 'Прийнято' : 'Час'}</dt><dd><time datetime={entry.appliedAt}>{formatHistoryTime(entry.appliedAt)}</time></dd></div>}
+        {rejected && <div><dt>Відхилено</dt><dd><time datetime={rejected.decidedAt}>{formatHistoryTime(rejected.decidedAt)}</time></dd></div>}
+        <div><dt>Походження</dt><dd>{originLabel(item.origin)}{detail && <> · {detail}</>}</dd></div>
+        {item.ref && <div><dt>Номер пропозиції</dt><dd>№ {item.ref}</dd></div>}
+        {/* A visitor's signature goes public with an applied suggestion only. */}
+        {entry?.author && <div><dt>Автор пропозиції</dt><dd>{entry.author}</dd></div>}
+        {entry?.sourceUrl && <div><dt>Джерело</dt><dd><a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">{entry.sourceUrl}</a></dd></div>}
       </dl>
       {/* The other parts of the same form (one form may be several edits: the game's fields and its description). */}
       {otherParts.length > 0 && (
@@ -140,10 +172,10 @@ const recordLine = game ? [game.originalTitle !== subjectName ? game.originalTit
     </aside>
 
     {/* The moderator's word on the edit (why it was changed, say), apart from what changed. */}
-    {entry.explanation && (
+    {item.explanation && (
       <aside class="side left" aria-labelledby="explanation-title">
         <h2 id="explanation-title" class="side-title">Пояснення модератора</h2>
-        <p class="explanation">{entry.explanation}</p>
+        <p class="explanation">{item.explanation}</p>
       </aside>
     )}
   </main>
@@ -177,7 +209,8 @@ const recordLine = game ? [game.originalTitle !== subjectName ? game.originalTit
   dt{font-size:.72rem;color:#9cacbf;margin-bottom:2px}
   dd{margin:0;font-size:.88rem;overflow-wrap:anywhere}
   .status{display:inline-block;font-size:.75rem;font-weight:700;padding:3px 8px;border-radius:5px;background:#1d3a2c;color:#bdf0d2}
-  .status[data-adjusted]{background:#2c3a1a;color:#dcefb0}
+  .status[data-status='adjusted']{background:#2c3a1a;color:#dcefb0}
+  .status[data-status='rejected']{background:#2d2f36;color:#b9c0cc}
   .resources{margin-top:20px}
   /* The other parts of the same form: each a small card — its fields as badges, its state. */
   .parts{margin-top:20px}
@@ -219,5 +252,9 @@ const recordLine = game ? [game.originalTitle !== subjectName ? game.originalTit
   .values p{margin:0;font-size:.86rem;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
   .before{background:#2a1f24;color:#f2d3d6}
   .after{background:#1b2b24;color:#d3f2e1}
+  /* What a rejected suggestion proposed: neither red nor green — it is not in the catalog. Not published: muted. */
+  .proposed{background:#1b2230;color:#d6def0}
+  .proposed[data-hidden] p{color:#8f9db3;font-style:italic}
+  .edited{margin-left:8px;padding:1px 6px;border-radius:4px;background:#2e3446;color:#c9d4e6;font-style:normal;text-transform:none;letter-spacing:0}
   @media(max-width:640px){.values{grid-template-columns:1fr}}
 </style>

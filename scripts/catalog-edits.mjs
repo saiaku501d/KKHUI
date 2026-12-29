@@ -10,6 +10,7 @@ import {coverSourceOf, coversIssues, withCoverSource} from "./covers-core.mjs";
 import {sortLinks} from "../src/lib/platforms.ts";
 import {editableFields} from "./edit-fields.mjs";
 import {appendHistory, historyEntry} from "./edit-history.mjs";
+import {publishRejected, publishedOrigins, rejectedEntry, withdrawRejected} from "./rejected-edits.mjs";
 import {hasVersionInName, splitEngine} from "./engines.mjs";
 
 const run = promisify(execFile);
@@ -377,6 +378,15 @@ export const queueSteamDescriptions = queueImportedEdits;
  * Whether the moderator changed the proposed values before applying: a visitor's suggestion or an import «accepted
  * with changes». Compared as plain data, so that an untouched form (values written back as they were) is no change.
  */
+/**
+ * Which proposed values of a rejected suggestion go public: the panel's «Публікувати» boxes (`publish.<n>`, with the
+ * marker `publishChoice` that they were there), or the defaults without them (the command line).
+ */
+export function publishedIndexes(edit, form) {
+  if (!form?.has?.("publishChoice")) return null;
+  return new Set(edit.changes.flatMap((change, index) => form.get(`publish.${index}`) === "1" ? [index] : []));
+}
+
 export const adjustedChanges = (proposed, original) => JSON.stringify(plain(proposed)) !== JSON.stringify(plain(original));
 
 /**
@@ -397,6 +407,8 @@ export async function decideCatalogEdit(edit,action,note,form,explanation = "",{
     if (["editor", "community"].includes(edit.origin) || edit.kind === "steamDescription") store.entries[edit.id] = {edit};
     else delete store.entries[edit.id];
     await saveStore(store,raw);
+    // A reset rejection is no longer public: the suggestion waits again.
+    if (previous?.verdict === "rejected") await withdrawRejected(edit.id);
     return "reset";
   }
   const decidedAt = new Date().toISOString();
@@ -406,7 +418,13 @@ export async function decideCatalogEdit(edit,action,note,form,explanation = "",{
   };
   if (action === "reject") {
     if (previous?.verdict === "applying") throw problem("Спочатку заверши застосування цієї правки.",409);
-    await save(raw,{fingerprint,verdict:"rejected",decidedAt,note,...(explanation ? {explanation} : {})});
+    // A visitor's suggestion leaves a public record: the fields, the explanation and the values the moderator chose to
+    // publish, as they left them in the form (scripts/rejected-edits.mjs). Not the editor's own one sent through the form.
+    const record = publishedOrigins.has(edit.origin) && !mine
+      ? rejectedEntry(edit,{proposed:changesFor(edit,form),publish:publishedIndexes(edit,form),decidedAt,explanation}) : null;
+    await save(raw,{fingerprint,verdict:"rejected",decidedAt,note,...(explanation ? {explanation} : {}),...(mine && edit.origin !== "editor" ? {mine:true} : {})});
+    if (record) await publishRejected(record);
+    else if (previous?.verdict === "rejected") await withdrawRejected(edit.id);
     return "rejected";
   }
 
@@ -470,5 +488,7 @@ export async function decideCatalogEdit(edit,action,note,form,explanation = "",{
     }
     await save(applying,{...decision,verdict:"accepted"});
   });
+  // Rejected before, accepted after all: the record of the rejection goes.
+  if (previous?.verdict === "rejected") await withdrawRejected(edit.id);
   return "applied";
 }

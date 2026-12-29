@@ -57,10 +57,10 @@ test('історія — усі правки: фільтри «хто» (Steam �
   assert.match(page, /\{ value: 'steam', label: 'Синхронізація Steam', default: 'exclude' \}/);
   assert.match(page, /\{ value: 'itch', label: 'Синхронізація itch\.io', default: 'exclude' \}/);
   assert.match(page, /\{ value: 'created', label: 'Додавання запису' \}, \{ value: 'updated', label: 'Редагування' \}/);
-  assert.match(page, /\{ value: 'accepted', label: 'Прийнято', count: applied\.filter\(entry => !entry\.adjusted\)\.length \},\s*\{ value: 'adjusted', label: 'Прийнято зі змінами'[^}]*\},\s*\{ value: 'rejected', label: 'Відхилено', count: 0 \}/);
-  assert.match(page, /data-origin=\{entry\.origin\} data-action=\{entry\.action\}\s+data-decision=\{entry\.adjusted \? 'adjusted' : 'accepted'\} hidden=\{!defaultPage\.has\(index\)\}/);
+  assert.match(page, /\{ value: 'accepted', label: 'Прийнято', count: applied\.filter\(entry => !entry\.adjusted\)\.length \},\s*\{ value: 'adjusted', label: 'Прийнято зі змінами'[^}]*\},\s*\{ value: 'rejected', label: 'Відхилено', count: allRejected\(\)\.length \}/);
+  assert.match(page, /data-origin=\{entry\.origin\} data-action=\{entry\.action\}\s+data-decision=\{decision\} hidden=\{!defaultPage\.has\(index\)\}/);
   // Built with the default view: without Steam's syncs, the first page.
-  assert.match(page, /const shownByDefault = applied\.flatMap\(\(entry, index\) => leftOut\.has\(entry\.origin\) \? \[\] : \[index\]\);/);
+  assert.match(page, /const shownByDefault = decided\.flatMap\(\(\{ entry \}, index\) => leftOut\.has\(entry\.origin\) \? \[\] : \[index\]\);/);
   // Three states by clicking, as in the catalog; the address keeps them («f» — differs from the default view).
   assert.match(page, /const cycle: FilterState\[\] = \['', 'include', 'exclude'\];/);
   assert.match(page, /url\.searchParams\.set\('f', '1'\)/);
@@ -89,7 +89,7 @@ test('змінені поля — бейджами посередині рядк
 });
 
 test('«Долучитися» — за датою подання; рядок історії — одна кнопка (назва запису — своє посилання над нею)', () => {
-  assert.match(page, /const madeAt = \(entry: \{ submittedAt\?: string; appliedAt: string \}\) => entry\.submittedAt \?\? entry\.appliedAt;/);
+  assert.match(page, /const madeAt = \(entry: \{ submittedAt\?: string; appliedAt\?: string; decidedAt\?: string \}\) => entry\.submittedAt \?\? entry\.appliedAt \?\? entry\.decidedAt \?\? '';/);
   assert.match(page, /const applied = allHistory\(\)\.toSorted\(\(a, b\) => madeAt\(b\)\.localeCompare\(madeAt\(a\)\)\);/);
   assert.match(page, /<time datetime=\{madeAt\(entry\)\}>\{formatHistoryTime\(madeAt\(entry\)\)\}<\/time>/);
   assert.match(page, /<a class="row-link" href=\{editPagePath\(entry\)\}/);
@@ -103,11 +103,11 @@ test('сторінка правки: три колонки — поясненн�
   assert.match(edit, /<aside class="side right" aria-labelledby="facts-title">/);
   assert.match(edit, /<h2 id="facts-title" class="side-title">Про правку<\/h2>/);
   // The record the edit changed: a card on top of the right column, the whole card a link to its page.
-  assert.match(edit, /<a class="record" href=\{subjectPath\} data-kind=\{entry\.subject\.kind\}>/);
+  assert.match(edit, /<a class="record" href=\{subjectPath\} data-kind=\{item\.subject\.kind\}>/);
   assert.ok(edit.indexOf('class="record"') < edit.indexOf('id="facts-title"'), 'картка — над «Про правку»');
   // An early edit: the names of its fields as badges, and why there are no values.
   assert.match(edit, /<ul class="field-names">\{entry\.changes\.map\(change => <li>\{fieldLabel\(change\.field\)\}<\/li>\)\}<\/ul>/);
-  assert.match(edit, /\{entry\.submittedAt && <div><dt>Подано<\/dt>/);
+  assert.match(edit, /\{item\.submittedAt && <div><dt>Подано<\/dt>/);
   assert.match(edit, /<dt>\{entry\.submittedAt \? 'Прийнято' : 'Час'\}<\/dt>/);
   assert.match(edit, /<LinksList links=\{resources\} showTitle=\{false\} \/>/);
   assert.match(edit, /<aside class="side left" aria-labelledby="explanation-title">/);
@@ -145,6 +145,6 @@ test('частини однієї форми: група правок редак
   // The game's fields and its description of one form: one group.
   assert.match(file('scripts/game-editor.mjs'), /const group = `form-\$\{randomUUID\(\)\}`;\s*const gameOutcome = await submitCatalogEdit\("game", original, nextGame, \{ group \}\);/);
   const editPage = file('src/pages/edits/[id].astro');
-  assert.match(editPage, /const sameForm = \(item: \{ ref\?: string; group\?: string \}\) => Boolean\(\(entry\.ref && item\.ref === entry\.ref\) \|\| \(entry\.group && item\.group === entry\.group\)\);/);
+  assert.match(editPage, /const sameForm = \(other: \{ ref\?: string; group\?: string \}\) => Boolean\(\(item\.ref && other\.ref === item\.ref\) \|\| \(item\.group && other\.group === item\.group\)\);/);
   assert.match(editPage, /<h2 id="parts-title" class="side-title">Інші частини цієї форми<\/h2>/);
 });
