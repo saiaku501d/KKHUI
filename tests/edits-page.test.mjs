@@ -9,13 +9,18 @@ const page = file('src/pages/edits/index.astro');
 test('«Долучитися»: три колонки — опис і віхи ліворуч, правки посередині, кнопки праворуч; права «плаває» до кінця сторінки', () => {
   assert.match(page, /grid-template-columns:200px minmax\(0,1fr\) 250px;grid-template-rows:auto auto 1fr;\s*grid-template-areas:'intro title right' 'intro center right' 'milestones center right'/);
   // The left column scrolls with the page; the intro (two sentences and the time of the check) is in it.
-  assert.match(page, /<aside class="intro" aria-label="Про сторінку">\s*<p class="lead">Кожна пропозиція проходить перевірку\. Свою шукай за номером, отриманим після надсилання\.<\/p>\s*<p class="sync-status" data-sync-status/);
+  assert.match(page, /<aside class="intro" aria-labelledby="intro-title">\s*<h2 id="intro-title" class="side-title">Як це працює<\/h2>\s*<p class="lead">Кожна пропозиція проходить перевірку\. Свою шукай за номером, отриманим після надсилання\.<\/p>/);
+  // «Оновлення»: the check of the sources (from the Worker), the latest edit of the editor and of a visitor.
+  assert.match(page, /<div class="sync-status" data-sync-status data-checked-at=\{builtCheckedAt\} hidden>\s*<dt>Перевірка джерел<\/dt>/);
+  assert.match(page, /\{ origin: 'editor', label: 'Правка редактора' \}, \{ origin: 'community', label: 'Правка відвідувача' \}/);
+  // The newest milestone first.
+  assert.match(page, /\}\)\.toSorted\(\(a, b\) => b\.at\.localeCompare\(a\.at\)\);/);
   assert.match(page, /<aside class="milestones" aria-labelledby="milestones-title">/);
   assert.match(page, /<h1 class="title">Долучитися<\/h1>/);
   assert.match(page, /\.side\{position:sticky;top:calc\(var\(--header-height\) \+ 18px\)/);
   assert.match(page, /<aside class="side right" aria-labelledby="actions-title">\s*<h2 id="actions-title" class="side-title">Як допомогти<\/h2>/);
   // The side columns start on the line of the page's title.
-  assert.match(page, /\.intro\{grid-area:intro;padding-top:12px\}/);
+  assert.match(page, /\.intro\{grid-area:intro\}/);
   assert.match(page, /<h2 id="milestones-title" class="side-title">Віхи<\/h2>/);
   // On a phone the ways to help come first.
   assert.match(page, /grid-template-areas:'right' 'title' 'intro' 'center' 'milestones'/);
@@ -36,7 +41,7 @@ test('кнопки без описів, у групах: запропонува�
   assert.match(file('src/components/ActionIcon.astro'), /mask:url\('\/platform-icons\/telegram\.svg'\)/);
 });
 
-test('історія — усі правки: фільтри «хто» (Steam за замовчуванням ✕), «що», «рішення»; сторінки по 50; адреса', () => {
+test('історія — усі правки: фільтри «хто» (Steam та itch.io за замовчуванням ✕), «що», «рішення»; сторінки по 50; адреса', () => {
   assert.match(page, /const pageSize = 50;/);
   // The filters stand in the right column, under the buttons; on a phone the script puts them over the list.
   assert.match(page, /<div class="filters-slot" data-filters-slot="side">\s*<h2 id="filters-title" class="side-title">Фільтри історії<\/h2>\s*<form class="filters"/);
@@ -48,11 +53,12 @@ test('історія — усі правки: фільтри «хто» (Steam �
   // The bar of pages floats at the bottom of the window while the list goes on.
   assert.match(page, /\.pages\{position:sticky;bottom:0;/);
   assert.match(page, /\{ value: 'steam', label: 'Синхронізація Steam', default: 'exclude' \}/);
+  assert.match(page, /\{ value: 'itch', label: 'Синхронізація itch\.io', default: 'exclude' \}/);
   assert.match(page, /\{ value: 'created', label: 'Додавання запису' \}, \{ value: 'updated', label: 'Редагування' \}/);
   assert.match(page, /\{ value: 'accepted', label: 'Прийнято', count: applied\.length \}, \{ value: 'rejected', label: 'Відхилено', count: 0 \}/);
   assert.match(page, /data-origin=\{entry\.origin\} data-action=\{entry\.action\}\s+data-decision="accepted" hidden=\{!defaultPage\.has\(index\)\}/);
   // Built with the default view: without Steam's syncs, the first page.
-  assert.match(page, /const shownByDefault = applied\.flatMap\(\(entry, index\) => entry\.origin === 'steam' \? \[\] : \[index\]\);/);
+  assert.match(page, /const shownByDefault = applied\.flatMap\(\(entry, index\) => leftOut\.has\(entry\.origin\) \? \[\] : \[index\]\);/);
   // Three states by clicking, as in the catalog; the address keeps them («f» — differs from the default view).
   assert.match(page, /const cycle: FilterState\[\] = \['', 'include', 'exclude'\];/);
   assert.match(page, /url\.searchParams\.set\('f', '1'\)/);

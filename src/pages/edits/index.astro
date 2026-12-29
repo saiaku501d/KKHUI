@@ -50,15 +50,16 @@ const waiting = pendingEdits().map(edit => ({
 const applied = allHistory().toSorted((a, b) => b.appliedAt.localeCompare(a.appliedAt));
 
 /**
- * Filters of the history, three-state as in the catalog (✓ only these, ✕ without these). Steam's syncs are many and
- * say little to a reader: left out until asked for. `count`: rows of the value in the history as built (the Worker's
+ * Filters of the history, three-state as in the catalog (✓ only these, ✕ without these). The syncs (Steam, itch.io) are
+ * many and say little to a reader: left out until asked for. `count`: rows of the value in the history as built (the Worker's
  * decided suggestions add theirs in the browser; a value with none is hidden until then).
  */
 const count = (key: 'origin' | 'action', value: string) => applied.filter(entry => entry[key] === value).length;
 const historyFilters = [
   { name: 'origin', label: 'Хто', options: [
     { value: 'editor', label: 'Редактор' }, { value: 'community', label: 'Відвідувачі' },
-    { value: 'steam', label: 'Синхронізація Steam', default: 'exclude' }, { value: 'itch', label: 'Синхронізація itch.io' },
+    { value: 'steam', label: 'Синхронізація Steam', default: 'exclude' },
+    { value: 'itch', label: 'Синхронізація itch.io', default: 'exclude' },
     { value: 'excel', label: 'Імпорт з Excel' },
   ].map(option => ({ ...option, count: count('origin', option.value) })) },
   { name: 'action', label: 'Що', options: [
@@ -68,8 +69,9 @@ const historyFilters = [
     { value: 'accepted', label: 'Прийнято', count: applied.length }, { value: 'rejected', label: 'Відхилено', count: 0 },
   ] },
 ] as { name: string; label: string; options: { value: string; label: string; default?: 'exclude'; count: number }[] }[];
-// The default view, as the browser shows it before any filter is touched: without Steam's syncs, the first page.
-const shownByDefault = applied.flatMap((entry, index) => entry.origin === 'steam' ? [] : [index]);
+// The default view, as the browser shows it before any filter is touched: without the syncs, the first page.
+const leftOut = new Set(historyFilters[0].options.filter(option => option.default === 'exclude').map(option => option.value));
+const shownByDefault = applied.flatMap((entry, index) => leftOut.has(entry.origin) ? [] : [index]);
 const defaultPage = new Set(shownByDefault.slice(0, pageSize));
 
 // Milestones of the catalog's story, apart from the lists: far from the edits, in a column of their own. Each opens the page
@@ -81,6 +83,18 @@ const milestones = editMilestones.flatMap(milestone => {
   const at = entry?.appliedAt ?? pending?.edit.at;
   if (!subject || !at) return [];
   return [{ milestone, subject, at, href: entry ? editPagePath(entry) : subject.href }];
+}).toSorted((a, b) => b.at.localeCompare(a.at));
+
+// Signs of life between edits: the latest edit of the editor and of a visitor (the time of the check of the sources
+// comes from the Worker in the browser). Each opens its edit.
+const momentOf = (iso: string) => new Intl.DateTimeFormat('uk-UA', {
+  day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Kyiv',
+}).format(new Date(iso));
+const latest = [
+  { origin: 'editor', label: 'Правка редактора' }, { origin: 'community', label: 'Правка відвідувача' },
+].flatMap(({ origin, label }) => {
+  const entry = applied.find(item => item.origin === origin);
+  return entry ? [{ label, at: entry.appliedAt, href: editPagePath(entry) }] : [];
 });
 
 // Visitors' suggestions are fetched from the site's Worker in the browser, so a new one shows at once with where it
@@ -201,11 +215,18 @@ const live = {
 
     {/* What the page is about, in two sentences, and a sign of life between edits: when the stores and other sources
         were last checked. On the left, out of the way of the edits. */}
-    <aside class="intro" aria-label="Про сторінку">
+    <aside class="intro" aria-labelledby="intro-title">
+      <h2 id="intro-title" class="side-title">Як це працює</h2>
       <p class="lead">Кожна пропозиція проходить перевірку. Свою шукай за номером, отриманим після надсилання.</p>
-      <p class="sync-status" data-sync-status data-checked-at={builtCheckedAt} hidden>
-        <span aria-hidden="true">↻</span><span>Джерела перевірено <time></time></span>
-      </p>
+      <h2 class="side-title updates-title">Оновлення</h2>
+      <dl class="updates">
+        <div class="sync-status" data-sync-status data-checked-at={builtCheckedAt} hidden>
+          <dt>Перевірка джерел</dt><dd><time></time></dd>
+        </div>
+        {latest.map(({ label, at, href }) => (
+          <div><dt>{label}</dt><dd><a href={href}><time datetime={at}>{momentOf(at)}</time></a></dd></div>
+        ))}
+      </dl>
     </aside>
 
     {milestones.length > 0 && (
@@ -506,8 +527,14 @@ const live = {
 </script>
 
 <style>
-  .sync-status{display:flex;align-items:baseline;gap:6px;margin:0;color:#9faec4;font-size:.8rem;line-height:1.45}
-  .sync-status time{color:#cfd8e6;white-space:nowrap}
+  /* «Оновлення»: when the sources were checked, the latest edit of the editor and of a visitor. */
+  .updates{display:grid;gap:8px;margin:0}
+  .updates div{display:grid;gap:1px}
+  .updates dt{color:#8f9db3;font-size:.74rem}
+  .updates dd{margin:0;color:#dbe3f1;font-size:.84rem;font-variant-numeric:tabular-nums}
+  .updates a{color:#dbe3f1;text-decoration:none}
+  .updates a:hover{color:#aec4ff;text-decoration:underline}
+  .updates-title{padding-top:6px}
   /* Three columns on a wide screen; the side ones float along (sticky) until the page ends. On a narrower one the
      milestones go under the edits; on a phone the ways to help come first, as a row of buttons. */
   /* The title is an item of its own: on a narrower screen the intro goes under it, not over it. The intro spans the
@@ -521,7 +548,7 @@ const live = {
     scrollbar-width:thin;min-width:0}
   .right{grid-area:right}
   /* The left column scrolls with the page: nothing there is needed all the time. */
-  .intro{grid-area:intro;padding-top:12px}
+  .intro{grid-area:intro}
   .milestones{grid-area:milestones;padding-top:26px}
   @media (max-width:1180px){
     .edits-page{grid-template-columns:minmax(0,1fr) 240px;grid-template-rows:auto auto auto 1fr;
