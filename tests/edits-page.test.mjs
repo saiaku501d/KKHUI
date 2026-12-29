@@ -43,8 +43,9 @@ test('кнопки без описів, у групах: запропонува�
   assert.match(file('src/components/ActionIcon.astro'), /<svg class="action-icon brand" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d=\{telegramPath\} \/><\/svg>/);
 });
 
-test('історія — усі правки: фільтри «хто» (Steam та itch.io за замовчуванням ✕), «що», «рішення»; сторінки по 50; адреса', () => {
-  assert.match(page, /const pageSize = 50;/);
+test('історія — усі правки: фільтри «хто» (Steam та itch.io за замовчуванням ✕), «що», «рішення»; сторінки по 35; адреса', () => {
+  assert.match(page, /const pageSize = 35;/);
+  assert.doesNotMatch(page, /const pageSize = 50;/);
   // The filters stand in the right column, under the buttons; on a phone the script puts them over the list.
   assert.match(page, /<div class="filters-slot" data-filters-slot="side">\s*<h2 id="filters-title" class="side-title">Фільтри історії<\/h2>\s*<form class="filters"/);
   assert.match(page, /<div class="filters-slot" data-filters-slot="main"><\/div>/);

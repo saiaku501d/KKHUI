@@ -24,7 +24,7 @@ import '../../styles/milestone-badge.css';
  * in the local review queue. The history: every applied edit, newest first, each opening its own page with what
  * changed, with filters and pages of `pageSize` (in the browser; the page is built with the default view).
  */
-const pageSize = 50;
+const pageSize = 35;
 /**
  * The changed fields of a row as badges, in the middle of the row: most are a word or two. Past `chipsShown` the rest
  * is «+N», named on hover. An added record and a visitor's message have a badge of their own.
@@ -215,7 +215,6 @@ const live = {
                     aria-label={`Правка: ${subject?.name ?? 'запис'} — ${[...shown, ...rest].join(', ')}, ${formatHistoryTime(madeAt(entry))}`}></a>
                 </>); })()}
                 <span class="status">{statusLabels[decision === 'accepted' ? 'applied' : decision]}</span>
-                {entry.explanation && <span class="explanation">Пояснення модератора: {entry.explanation}</span>}
               </li>
             );
           })}
@@ -448,13 +447,15 @@ const live = {
     fields.append(...chips.slice(0, 4).map(label => make('span', { className: 'chip', textContent: label })));
     if (chips.length > 4) fields.append(make('span', { className: 'chip more', textContent: `+${chips.length - 4}`, title: chips.slice(4).join(', ') }));
     li.append(meta, subject, fields, make('span', { className: 'status', textContent: state.label }));
+    // The moderator's explanation stands on the page of an edit; a suggestion from the Worker has none yet (until the
+    // data with its decision is published), so its row carries it.
     if (item.reason) li.append(make('span', { className: 'explanation', textContent: `Пояснення модератора: ${item.reason}` }));
     return li;
   };
 
   // ---- The history: three-state filters (as in the catalog: ✓ only these, ✕ without these) and pages.
   type FilterState = '' | 'include' | 'exclude';
-  const pageSize = 50;
+  const pageSize = 35;
   const groups = ['origin', 'action', 'decision'] as const;
   const historyList = document.querySelector<HTMLElement>('[data-history-list]')!;
   const filters = document.querySelector<HTMLFormElement>('[data-filters]')!;

@@ -73,7 +73,8 @@ test('панель: «Пояснення для сайту» окремо від
   assert.match(file('src/components/EditHistory.astro'), /\{row\.explanation && <span class="explanation">Пояснення модератора: \{row\.explanation\}<\/span>\}/);
   assert.match(file('src/pages/edits/[id].astro'), /<h2 id="explanation-title" class="side-title">Пояснення модератора<\/h2>/);
   const edits = file('src/pages/edits/index.astro');
-  assert.match(edits, /\{entry\.explanation && <span class="explanation">Пояснення модератора: \{entry\.explanation\}<\/span>\}/);
+  // On «Долучитися» the explanation is on the edit's own page, not in its row; a row from the Worker (no page yet) keeps it.
+  assert.doesNotMatch(edits, /\{entry\.explanation && <span class="explanation">/);
   assert.match(edits, /if \(item\.reason\) li\.append\(make\('span', \{ className: 'explanation', textContent: `Пояснення модератора: \$\{item\.reason\}` \}\)\);/);
 });
 

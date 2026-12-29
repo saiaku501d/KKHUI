@@ -89,6 +89,8 @@ test('локальна панель застосовує редаговану п
   await write('src/data/edit-history.json',[]);
   // Milestones name edits of the real history: none here.
   await write('src/data/edit-milestones.json',[]);
+  // The copied records of rejected suggestions are real ones too: the test reads only its own.
+  await write('src/data/rejected-edits.json',[]);
   const releaseData = {comingSoon:false,releaseDate:'Feb 25, 2022'};
   const snapshot = (time,earlyAccess,added,missing,name) => ({
     provider:'steam',query:{cc:'us',l:'english'},entries:{
