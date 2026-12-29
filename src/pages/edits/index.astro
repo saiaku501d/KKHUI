@@ -507,10 +507,19 @@ const live = {
     history.replaceState(null, '', url);
   }
 
-  /** Page numbers to show: the first, the last and those around the current one, with «…» between. */
+  /**
+   * Page numbers to show: the first, the last and five in a row around the current one (on a phone three) — at the ends
+   * the row leans inward, so the first page offers 2–5 too. «…» stands for two pages or more; a single one is shown.
+   */
+  const narrow = matchMedia('(max-width: 480px)');
   function pageNumbers(total: number): (number | null)[] {
-    const wantedPages = [...new Set([1, total, page - 1, page, page + 1])].filter(number => number >= 1 && number <= total).sort((a, b) => a - b);
-    return wantedPages.flatMap((number, index) => index && number - wantedPages[index - 1] > 1 ? [null, number] : [number]);
+    const span = Math.min(narrow.matches ? 3 : 5, total);
+    const start = Math.max(1, Math.min(page - Math.floor(span / 2), total - span + 1));
+    const wantedPages = [...new Set([1, ...Array.from({ length: span }, (_, index) => start + index), total])].sort((a, b) => a - b);
+    return wantedPages.flatMap((number, index) => {
+      const gap = index ? number - wantedPages[index - 1] : 1;
+      return gap === 2 ? [number - 1, number] : gap > 2 ? [null, number] : [number];
+    });
   }
   function drawPages(total: number) {
     pages.hidden = total <= 1;
@@ -740,8 +749,10 @@ const live = {
 
   /* Pages of the history. */
   /* The bar of pages floats at the bottom of the window while the list goes on, and stays under it at its end. */
-  .pages{position:sticky;bottom:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:16px 0 0;padding:10px 0 12px;
-    border-top:1px solid #ffffff14;background:#111318e8;backdrop-filter:blur(6px)}
+  /* As wide as its buttons, centred under the list; its own background keeps the rows under it out of the way. */
+  .pages{position:sticky;bottom:12px;z-index:3;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;
+    width:fit-content;max-width:100%;box-sizing:border-box;margin:16px auto 0;padding:6px;
+    border:1px solid #ffffff14;border-radius:12px;background:#111318e8;backdrop-filter:blur(6px);box-shadow:0 6px 18px #0006}
   .pages :global(button){min-width:34px;height:32px;padding:0 9px;border:1px solid #344055;border-radius:7px;background:#161c26;color:#dbe3f1;font:inherit;font-size:.82rem;cursor:pointer}
   .pages :global(button:hover:not(:disabled)){border-color:#5d78c8}
   .pages :global(button[aria-current]){background:#2b5b77;border-color:#70a5c0;color:#fff;font-weight:700;cursor:default}

@@ -51,10 +51,13 @@ test('історія — усі правки: фільтри «хто» (Steam �
   assert.match(page, /<div class="filters-slot" data-filters-slot="main"><\/div>/);
   assert.match(page, /const phone = matchMedia\('\(max-width: 820px\)'\);/);
   // The pages' bar: in the middle, without «1–50 з N».
-  assert.match(page, /\.pages\{position:sticky;bottom:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;/);
+  assert.match(page, /\.pages\{position:sticky;bottom:12px;z-index:3;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;\s*width:fit-content;/);
+  // Five page numbers in a row around the current one (three on a phone), leaning inward at the ends; «…» for two or more.
+  assert.match(page, /const span = Math\.min\(narrow\.matches \? 3 : 5, total\);/);
+  assert.match(page, /return gap === 2 \? \[number - 1, number\] : gap > 2 \? \[null, number\] : \[number\];/);
   assert.doesNotMatch(page, /className: 'range'/);
   // The bar of pages floats at the bottom of the window while the list goes on.
-  assert.match(page, /\.pages\{position:sticky;bottom:0;/);
+  assert.match(page, /\.pages\{position:sticky;bottom:12px;/);
   assert.match(page, /\{ value: 'steam', label: 'Синхронізація Steam', default: 'exclude' \}/);
   assert.match(page, /\{ value: 'itch', label: 'Синхронізація itch\.io', default: 'exclude' \}/);
   assert.match(page, /\{ value: 'created', label: 'Додавання запису' \}, \{ value: 'updated', label: 'Редагування' \}/);
