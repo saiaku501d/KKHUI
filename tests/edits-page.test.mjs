@@ -66,3 +66,11 @@ test('історія — усі правки: фільтри «хто» (Steam �
   // The suggestion a visitor came for (?ref=) shows even on another page or filtered out.
   assert.match(page, /if \(row\.closest\('\[data-history-list\]'\)\) reveal\(row\);/);
 });
+
+test('ліва колонка й фільтри приглушені до наведення чи фокуса; змінені фільтри — яскраві; лише де є наведення', () => {
+  assert.match(page, /@media \(hover: hover\)\{\s*\.intro,\.milestones,\.filters-slot\[data-filters-slot='side'\]\{opacity:\.72;transition:opacity \.25s ease\}/);
+  assert.match(page, /\.intro:hover,\.intro:focus-within,\.milestones:hover,\.milestones:focus-within,/);
+  assert.match(page, /\.filters-slot:has\(\.filters\[data-changed\]\)\{opacity:1\}/);
+  assert.match(page, /filters\.toggleAttribute\('data-changed', changed\);/);
+  assert.match(page, /@media \(prefers-reduced-motion: reduce\)/);
+});

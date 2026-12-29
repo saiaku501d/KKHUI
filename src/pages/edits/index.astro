@@ -458,7 +458,10 @@ const live = {
     for (const row of rows()) row.hidden = !visible.has(row);
     document.querySelector('[data-history-count]')!.textContent = String(shown.length);
     document.querySelector<HTMLElement>('[data-history-empty]')!.hidden = shown.length > 0;
-    resetButton.hidden = inputs.every(input => stateOf(input) === defaultOf(input));
+    const changed = inputs.some(input => stateOf(input) !== defaultOf(input));
+    resetButton.hidden = !changed;
+    // Filters changed from the default view stay bright: what they hide is to be seen.
+    filters.toggleAttribute('data-changed', changed);
     drawPages(total);
     if (write) writeAddress();
   }
@@ -602,6 +605,19 @@ const live = {
   .milestones time{color:#a99c7a;font-size:.76rem}
   @media (max-width:1180px){
     .milestones ol{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+  }
+
+  /* Secondary blocks — the left column and the filters — dimmed until pointed at or focused, so that they do not draw
+     the eye from the edits and the buttons. Only where there is pointing (a phone has no hover); filters changed from the
+     default view stay bright. Dimmed, the text still reads. */
+  @media (hover: hover){
+    .intro,.milestones,.filters-slot[data-filters-slot='side']{opacity:.72;transition:opacity .25s ease}
+    .intro:hover,.intro:focus-within,.milestones:hover,.milestones:focus-within,
+    .filters-slot[data-filters-slot='side']:hover,.filters-slot[data-filters-slot='side']:focus-within,
+    .filters-slot:has(.filters[data-changed]){opacity:1}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .intro,.milestones,.filters-slot{transition:none}
   }
 
   /* Filters of the history: three-state chips as in the catalog. In the right column, under the buttons: a group under
