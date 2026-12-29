@@ -9,25 +9,45 @@
     "appliedAt": "2026-11-20T20:16:23.855Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "title"
+        "field": "title",
+        "before": "Тестова гра 1",
+        "after": "Along the Lonely Shadows"
       },
       {
-        "field": "originalTitle"
+        "field": "originalTitle",
+        "before": "Test Game 1",
+        "after": "Along the Lonely Shadows"
       },
       {
-        "field": "releaseStatus"
+        "field": "releaseStatus",
+        "before": "released",
+        "after": "announced"
       },
       {
-        "field": "year"
+        "field": "year",
+        "before": 2024,
+        "after": 2027
       },
       {
-        "field": "genres"
+        "field": "genres",
+        "before": [
+          "Пригоди",
+          "Головоломка"
+        ],
+        "after": []
       },
       {
-        "field": "localization"
+        "field": "localization",
+        "before": {
+          "uk": "available",
+          "ru": "not_collected"
+        },
+        "after": {
+          "uk": "available",
+          "ru": "unavailable"
+        }
       }
     ]
   },
@@ -41,16 +61,64 @@
     "appliedAt": "2026-11-21T13:03:56.120Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "title"
+        "field": "title",
+        "before": "Along the Lonely Shadows",
+        "after": "Вздовж самотніх тіней"
       },
       {
-        "field": "links"
+        "field": "links",
+        "before": [
+          {
+            "id": "game-001-itch",
+            "platform": "itch",
+            "roles": [
+              "distribution"
+            ],
+            "label": "itch.io",
+            "url": "https://example.com/game",
+            "public": true
+          },
+          {
+            "id": "game-001-discord",
+            "platform": "discord",
+            "roles": [
+              "community"
+            ],
+            "label": "Discord гри",
+            "url": "https://example.org/community",
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "game-001-itch",
+            "platform": "steam",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/4546480/",
+            "public": true
+          }
+        ]
       },
       {
-        "field": "regionalAvailability"
+        "field": "regionalAvailability",
+        "before": [
+          {
+            "linkId": "game-001-itch",
+            "accessModel": "free",
+            "regions": {
+              "ru": {
+                "access": "not_collected",
+                "purchase": "not_applicable"
+              }
+            }
+          }
+        ],
+        "after": []
       }
     ]
   },
@@ -64,10 +132,11 @@
     "appliedAt": "2026-11-21T13:09:33.586Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "year"
+        "field": "year",
+        "before": 2027,
+        "after": null
       }
     ]
   },
@@ -81,16 +150,90 @@
     "appliedAt": "2026-11-21T13:30:53.307Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "releaseStatus"
+        "field": "releaseStatus",
+        "before": "not_collected",
+        "after": "released"
       },
       {
-        "field": "localization"
+        "field": "localization",
+        "before": {
+          "uk": "not_collected",
+          "ru": "not_collected"
+        },
+        "after": {
+          "uk": "available",
+          "ru": "available"
+        }
       },
       {
-        "field": "links"
+        "field": "links",
+        "before": [
+          {
+            "id": "link-0db73ad6-c313-4cdf-9c3c-37b445c36853",
+            "platform": "steam",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/5200360/The_Better_Deal_Complete_Story/",
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-0db73ad6-c313-4cdf-9c3c-37b445c36853",
+            "platform": "steam",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/5200360/The_Better_Deal_Complete_Story/",
+            "public": true
+          },
+          {
+            "id": "link-879b55c0-3fda-412a-bae9-0e727afa7559",
+            "platform": "patreon",
+            "roles": [
+              "distribution",
+              "support"
+            ],
+            "label": "Patreon",
+            "url": "http://patreon.com/cw/zegamez",
+            "public": true
+          },
+          {
+            "id": "link-0b9c9a19-a106-4e05-af37-320b043c5e23",
+            "platform": "website",
+            "roles": [
+              "official"
+            ],
+            "label": "Офіційний сайт",
+            "url": "https://zegamez.com/?page_id=2674",
+            "public": true
+          },
+          {
+            "id": "link-ad66738e-dd9e-4433-8036-9a2e815a38a7",
+            "platform": "subscribestar",
+            "roles": [
+              "distribution"
+            ],
+            "label": "SubscribeStar",
+            "url": "https://subscribestar.adult/zegamez",
+            "public": true
+          },
+          {
+            "id": "link-4f038c00-f85d-49ce-9177-c8c19a0ff937",
+            "platform": "linktree",
+            "roles": [
+              "hub"
+            ],
+            "label": "LinkTree",
+            "url": "https://linktr.ee/zegamez",
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -104,10 +247,11 @@
     "appliedAt": "2026-11-21T13:31:17.171Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "year"
+        "field": "year",
+        "before": null,
+        "after": 2026
       }
     ]
   },
@@ -121,22 +265,26 @@
     "appliedAt": "2026-11-21T13:48:45.940Z",
     "origin": "editor",
     "action": "created",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "id"
+        "field": "id",
+        "after": "studio-8dc75abe-9005-4b3d-b30f-8a42611aaad3"
       },
       {
-        "field": "slug"
+        "field": "slug",
+        "after": "zegamez"
       },
       {
-        "field": "name"
+        "field": "name",
+        "after": "zegamez"
       },
       {
-        "field": "country"
+        "field": "country",
+        "after": "Україна"
       },
       {
-        "field": "links"
+        "field": "links",
+        "after": []
       }
     ]
   },
@@ -150,15 +298,40 @@
     "appliedAt": "2026-11-21T13:49:24.308Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "name"
+        "field": "name",
+        "before": "Тестова студія 1",
+        "after": "S and L Interplanetary Trading Company"
       },
       {
-        "field": "links"
+        "field": "links",
+        "before": [
+          {
+            "id": "studio-001-website",
+            "platform": "website",
+            "roles": [
+              "official"
+            ],
+            "label": "Офіційний сайт студії",
+            "url": "https://example.com",
+            "public": true
+          },
+          {
+            "id": "studio-001-patreon",
+            "platform": "patreon",
+            "roles": [
+              "support"
+            ],
+            "label": "Patreon студії",
+            "url": "https://example.org",
+            "public": true
+          }
+        ],
+        "after": []
       }
-    ]
+    ],
+    "valuesApproximate": true
   },
   {
     "id": "history-2462d598-dd7d-45c0-aa34-dae0273b6e6d",
@@ -170,13 +343,27 @@
     "appliedAt": "2026-11-21T14:43:55.176Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "type"
+        "field": "type",
+        "before": "unknown",
+        "after": "person"
       },
       {
-        "field": "links"
+        "field": "links",
+        "before": [],
+        "after": [
+          {
+            "id": "link-f6505003-6a7d-414a-a945-2197d7ba086b",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://voytsik.itch.io/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -190,13 +377,27 @@
     "appliedAt": "2026-11-21T14:49:24.317Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "type"
+        "field": "type",
+        "before": "unknown",
+        "after": "team"
       },
       {
-        "field": "links"
+        "field": "links",
+        "before": [],
+        "after": [
+          {
+            "id": "link-d0ea0742-c56a-4f97-896e-4d60cb0ccd7e",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/developer/SnL_itc",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -210,28 +411,51 @@
     "appliedAt": "2026-11-21T14:50:53.206Z",
     "origin": "editor",
     "action": "created",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "id"
+        "field": "id",
+        "after": "dev-6e13f46e-0219-4e10-b646-7e6c30ddb2d5"
       },
       {
-        "field": "slug"
+        "field": "slug",
+        "after": "sphenodaile"
       },
       {
-        "field": "name"
+        "field": "name",
+        "after": "Sphenodaile"
       },
       {
-        "field": "country"
+        "field": "country",
+        "after": "Україна"
       },
       {
-        "field": "type"
+        "field": "type",
+        "after": "person"
       },
       {
-        "field": "aliases"
+        "field": "aliases",
+        "after": [
+          {
+            "name": "Сфен",
+            "platform": "other",
+            "sourceUrl": "https://t.me/sphenodaileNSFW"
+          }
+        ]
       },
       {
-        "field": "links"
+        "field": "links",
+        "after": [
+          {
+            "id": "link-908998f8-ccd7-45f7-8245-f19bf5de78a0",
+            "platform": "linktree",
+            "label": "LinkTree",
+            "url": "https://linktr.ee/sphenodaile",
+            "roles": [
+              "hub"
+            ],
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -245,13 +469,34 @@
     "appliedAt": "2026-11-21T15:20:14.429Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "aliases"
+        "field": "aliases",
+        "before": [],
+        "after": [
+          {
+            "name": "Ze-gam-eZ",
+            "platform": "patreon",
+            "sourceUrl": "https://www.patreon.com/cw/zegamez"
+          }
+        ]
       },
       {
-        "field": "links"
+        "field": "links",
+        "before": [],
+        "after": [
+          {
+            "id": "link-092aa602-3c2f-4b0e-b451-f6fd68c64713",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/zegamez",
+            "roles": [
+              "distribution",
+              "support"
+            ],
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -265,10 +510,22 @@
     "appliedAt": "2026-11-21T15:22:11.913Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "links"
+        "field": "links",
+        "before": [],
+        "after": [
+          {
+            "id": "link-19006b36-daf3-4edd-af26-43b745b0bf06",
+            "platform": "itch",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Itch",
+            "url": "https://voytsik.itch.io/be-the-girl",
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -282,10 +539,11 @@
     "appliedAt": "2026-11-21T15:22:59.159Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "title"
+        "field": "title",
+        "before": "Be The Girl",
+        "after": ""
       }
     ]
   },
@@ -299,28 +557,40 @@
     "appliedAt": "2026-11-21T15:33:54.683Z",
     "origin": "editor",
     "action": "created",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "id"
+        "field": "id",
+        "after": "dev-ludvig-5e0bccae0e3104a8"
       },
       {
-        "field": "slug"
+        "field": "slug",
+        "after": "ludvig"
       },
       {
-        "field": "name"
+        "field": "name",
+        "after": "Ludvig"
       },
       {
-        "field": "country"
+        "field": "country",
+        "after": "Україна"
       },
       {
-        "field": "type"
+        "field": "type",
+        "after": "person"
       },
       {
-        "field": "aliases"
+        "field": "aliases",
+        "after": [
+          {
+            "name": "Людвіг",
+            "platform": "other",
+            "sourceUrl": "https://t.me/sphenodaileNSFW/497"
+          }
+        ]
       },
       {
-        "field": "links"
+        "field": "links",
+        "after": []
       }
     ]
   },
@@ -334,28 +604,43 @@
     "appliedAt": "2026-11-21T15:43:27.044Z",
     "origin": "editor",
     "action": "created",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "id"
+        "field": "id",
+        "after": "dev-sweetdosya-51334e216199ef2d"
       },
       {
-        "field": "slug"
+        "field": "slug",
+        "after": "sweetdosya"
       },
       {
-        "field": "name"
+        "field": "name",
+        "after": "SweetDosya"
       },
       {
-        "field": "country"
+        "field": "country",
+        "after": "Не встановлено"
       },
       {
-        "field": "type"
+        "field": "type",
+        "after": "unknown"
       },
       {
-        "field": "aliases"
+        "field": "aliases",
+        "after": []
       },
       {
-        "field": "links"
+        "field": "links",
+        "after": [
+          {
+            "id": "link-4d816693-adeb-40a7-9d3c-6f2f752c35ed",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://itch.io/profile/sweetdosya",
+            "roles": [],
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -369,10 +654,13 @@
     "appliedAt": "2026-11-21T15:57:04.203Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "developerIds"
+        "field": "developerIds",
+        "before": [],
+        "after": [
+          "dev-sweetdosya-51334e216199ef2d"
+        ]
       }
     ]
   },
@@ -386,28 +674,64 @@
     "appliedAt": "2026-11-21T16:05:52.677Z",
     "origin": "editor",
     "action": "created",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "id"
+        "field": "id",
+        "after": "dev-nd-ferret-studio-b41081e2c696d9da"
       },
       {
-        "field": "slug"
+        "field": "slug",
+        "after": "nd-ferret-studio"
       },
       {
-        "field": "name"
+        "field": "name",
+        "after": "ND Ferret Studio"
       },
       {
-        "field": "country"
+        "field": "country",
+        "after": "Не встановлено"
       },
       {
-        "field": "type"
+        "field": "type",
+        "after": "studio"
       },
       {
-        "field": "aliases"
+        "field": "aliases",
+        "after": []
       },
       {
-        "field": "links"
+        "field": "links",
+        "after": [
+          {
+            "id": "link-a1c7d81e-2c83-4655-9a10-57f9f5897400",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://itch.io/profile/ndferretstudio",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-486ab306-038c-4b50-a6a7-1a68a5bbc625",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/NDFerretStudio",
+            "roles": [
+              "distribution",
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-ea361754-84fc-4ffd-b861-2a619b11a1c2",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/Niroh30450868",
+            "roles": [],
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -421,12 +745,19 @@
     "appliedAt": "2026-11-21T16:06:20.004Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "developerIds"
+        "field": "developerIds",
+        "before": [
+          "dev-sweetdosya-51334e216199ef2d"
+        ],
+        "after": [
+          "dev-sweetdosya-51334e216199ef2d",
+          "dev-nd-ferret-studio-b41081e2c696d9da"
+        ]
       }
-    ]
+    ],
+    "valuesApproximate": true
   },
   {
     "id": "history-e934efe2-c45d-4630-94ea-4ebc63404f59",
@@ -438,30 +769,70 @@
     "appliedAt": "2026-11-21T16:43:09.806Z",
     "origin": "editor",
     "action": "created",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "id"
+        "field": "id",
+        "after": "dev-great-chicken-studio-edca38b47a7de8c4"
       },
       {
-        "field": "slug"
+        "field": "slug",
+        "after": "great-chicken-studio"
       },
       {
-        "field": "name"
+        "field": "name",
+        "after": "Great Chicken Studio"
       },
       {
-        "field": "country"
+        "field": "country",
+        "after": "Не встановлено"
       },
       {
-        "field": "type"
+        "field": "type",
+        "after": "studio"
       },
       {
-        "field": "aliases"
+        "field": "aliases",
+        "after": []
       },
       {
-        "field": "links"
+        "field": "links",
+        "after": [
+          {
+            "id": "link-856ce7c2-82fe-406a-bf7e-455253604b19",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://itch.io/profile/greatchikenstudio",
+            "roles": [
+              "distribution",
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-437a593f-f69c-404f-96e4-74d7217935db",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/GreatChicken",
+            "roles": [
+              "distribution",
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-213c5209-e21e-4b76-b82d-9ee8a3ee406e",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/QtYfkD8",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ]
       }
-    ]
+    ],
+    "valuesApproximate": true
   },
   {
     "id": "history-b6b8eeec-55d5-493a-9bab-3fb141e0093d",
@@ -473,10 +844,10 @@
     "appliedAt": "2026-11-21T21:36:43.283Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "engine"
+        "field": "engine",
+        "after": "Ren'Py"
       }
     ]
   },
@@ -490,10 +861,32 @@
     "appliedAt": "2026-11-21T21:42:05.043Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "links"
+        "field": "links",
+        "before": [],
+        "after": [
+          {
+            "id": "link-86ce2cc8-737a-42a9-a8a8-bd45bb305b17",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/honmaid",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-d5024bf2-c044-4d6e-9d2b-caa695a689d1",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/ambersquest",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -507,19 +900,43 @@
     "appliedAt": "2026-11-21T21:42:15.995Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "releaseStatus"
+        "field": "releaseStatus",
+        "before": "not_collected",
+        "after": "cancelled"
       },
       {
-        "field": "engine"
+        "field": "engine",
+        "after": "Unity"
       },
       {
-        "field": "localization"
+        "field": "localization",
+        "before": {
+          "uk": "not_collected",
+          "ru": "not_collected"
+        },
+        "after": {
+          "uk": "unavailable",
+          "ru": "unavailable"
+        }
       },
       {
-        "field": "links"
+        "field": "links",
+        "before": [],
+        "after": [
+          {
+            "id": "link-eb0291a0-2a49-4983-96ad-83f6d626cc30",
+            "platform": "itch",
+            "roles": [
+              "distribution",
+              "support"
+            ],
+            "label": "Itch",
+            "url": "https://honhonmaid.itch.io/amber-quest",
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -533,19 +950,63 @@
     "appliedAt": "2026-11-21T21:47:03.463Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "releaseStatus"
+        "field": "releaseStatus",
+        "before": "not_collected",
+        "after": "in_development"
       },
       {
-        "field": "engine"
+        "field": "engine",
+        "after": "Ren'Py"
       },
       {
-        "field": "localization"
+        "field": "localization",
+        "before": {
+          "uk": "not_collected",
+          "ru": "not_collected"
+        },
+        "after": {
+          "uk": "unavailable",
+          "ru": "unavailable"
+        }
       },
       {
-        "field": "links"
+        "field": "links",
+        "before": [],
+        "after": [
+          {
+            "id": "link-06337b87-662f-4d5c-ad0c-8734610be274",
+            "platform": "itch",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Itch",
+            "url": "https://zegamez.itch.io/beauty-and-the-thug",
+            "public": true
+          },
+          {
+            "id": "link-f627bc8b-558f-4b83-9add-9a6dd81c6334",
+            "platform": "erobits",
+            "roles": [
+              "distribution"
+            ],
+            "label": "EroBits",
+            "url": "https://erobits.com/games/visual-novels/beauty-and-the-thug.html",
+            "public": true
+          },
+          {
+            "id": "link-8a80f562-446e-4bec-84ec-298e4b1f226e",
+            "platform": "website",
+            "roles": [
+              "distribution",
+              "official"
+            ],
+            "label": "Офіційний сайт",
+            "url": "https://zegamez.com/?page_id=1014",
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -559,28 +1020,34 @@
     "appliedAt": "2026-11-21T21:49:06.840Z",
     "origin": "editor",
     "action": "created",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "id"
+        "field": "id",
+        "after": "dev-call-of-beyond-team-8b68683f5eaf2845"
       },
       {
-        "field": "slug"
+        "field": "slug",
+        "after": "call-of-beyond-team"
       },
       {
-        "field": "name"
+        "field": "name",
+        "after": "Call of Beyond Team"
       },
       {
-        "field": "country"
+        "field": "country",
+        "after": "Не встановлено"
       },
       {
-        "field": "type"
+        "field": "type",
+        "after": "studio"
       },
       {
-        "field": "aliases"
+        "field": "aliases",
+        "after": []
       },
       {
-        "field": "links"
+        "field": "links",
+        "after": []
       }
     ]
   },
@@ -594,13 +1061,49 @@
     "appliedAt": "2026-11-21T21:50:02.019Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "developerIds"
+        "field": "developerIds",
+        "before": [],
+        "after": [
+          "dev-call-of-beyond-team-8b68683f5eaf2845"
+        ]
       },
       {
-        "field": "links"
+        "field": "links",
+        "before": [],
+        "after": [
+          {
+            "id": "link-167065bc-4b64-4d78-bdc2-39f6e548603d",
+            "platform": "itch",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Itch",
+            "url": "https://call-of-beyond-team.itch.io/call-of-beyond-07",
+            "public": true
+          },
+          {
+            "id": "link-a7e7ed24-0125-4437-8613-c786fb7f310c",
+            "platform": "patreon",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/callofbeyond",
+            "public": true
+          },
+          {
+            "id": "link-fde70fe0-9cb8-4d70-8e10-255d72a3d531",
+            "platform": "discord",
+            "roles": [
+              "community"
+            ],
+            "label": "Discord",
+            "url": "https://discord.com/invite/sxnhHaTmAc",
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -614,28 +1117,55 @@
     "appliedAt": "2026-11-21T21:51:30.619Z",
     "origin": "editor",
     "action": "created",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "id"
+        "field": "id",
+        "after": "dev-p-s-y-c-h-o-e8ca7b07481c29a4"
       },
       {
-        "field": "slug"
+        "field": "slug",
+        "after": "p-s-y-c-h-o"
       },
       {
-        "field": "name"
+        "field": "name",
+        "after": "P_S_Y_C_H_O"
       },
       {
-        "field": "country"
+        "field": "country",
+        "after": "Не встановлено"
       },
       {
-        "field": "type"
+        "field": "type",
+        "after": "unknown"
       },
       {
-        "field": "aliases"
+        "field": "aliases",
+        "after": []
       },
       {
-        "field": "links"
+        "field": "links",
+        "after": [
+          {
+            "id": "link-e781a849-0953-415b-85c0-4c4ac06d9d9c",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/P_S_Y_C_H_O",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-fcd7c370-108c-452f-800f-fc4d3a9708c1",
+            "platform": "subscribestar",
+            "label": "SubscribeStar",
+            "url": "https://subscribestar.adult/p_s_y_c_h_o",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -649,22 +1179,49 @@
     "appliedAt": "2026-11-21T21:52:36.518Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "developerIds"
+        "field": "developerIds",
+        "before": [],
+        "after": [
+          "dev-p-s-y-c-h-o-e8ca7b07481c29a4"
+        ]
       },
       {
-        "field": "releaseStatus"
+        "field": "releaseStatus",
+        "before": "not_collected",
+        "after": "cancelled"
       },
       {
-        "field": "engine"
+        "field": "engine",
+        "after": "Ren'Py"
       },
       {
-        "field": "localization"
+        "field": "localization",
+        "before": {
+          "uk": "not_collected",
+          "ru": "not_collected"
+        },
+        "after": {
+          "uk": "unavailable",
+          "ru": "unavailable"
+        }
       },
       {
-        "field": "links"
+        "field": "links",
+        "before": [],
+        "after": [
+          {
+            "id": "link-49fdfd72-d922-4f5a-96e0-723569e0cb58",
+            "platform": "discord",
+            "roles": [
+              "community"
+            ],
+            "label": "Discord",
+            "url": "https://discord.com/invite/46WWGPa",
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -678,28 +1235,55 @@
     "appliedAt": "2026-11-21T21:54:36.786Z",
     "origin": "editor",
     "action": "created",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "id"
+        "field": "id",
+        "after": "dev-mrstarraccoon-e2f1141ebd41af24"
       },
       {
-        "field": "slug"
+        "field": "slug",
+        "after": "mrstarraccoon"
       },
       {
-        "field": "name"
+        "field": "name",
+        "after": "MrStarRaccoon"
       },
       {
-        "field": "country"
+        "field": "country",
+        "after": "Не встановлено"
       },
       {
-        "field": "type"
+        "field": "type",
+        "after": "unknown"
       },
       {
-        "field": "aliases"
+        "field": "aliases",
+        "after": []
       },
       {
-        "field": "links"
+        "field": "links",
+        "after": [
+          {
+            "id": "link-33c52568-3198-4a14-a9c7-7e8f4ea311c4",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/MrStarRaccoon",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-f4127c74-c71d-4763-b47c-31239e5c50f1",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/raccon_star",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -713,13 +1297,29 @@
     "appliedAt": "2026-11-21T21:54:55.715Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "developerIds"
+        "field": "developerIds",
+        "before": [],
+        "after": [
+          "dev-mrstarraccoon-e2f1141ebd41af24"
+        ]
       },
       {
-        "field": "links"
+        "field": "links",
+        "before": [],
+        "after": [
+          {
+            "id": "link-409362ee-3c4a-4175-b8a6-361aaac5dca5",
+            "platform": "discord",
+            "roles": [
+              "community"
+            ],
+            "label": "Discord",
+            "url": "https://discord.com/invite/DEYye9u",
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -733,28 +1333,65 @@
     "appliedAt": "2026-11-21T22:02:24.435Z",
     "origin": "editor",
     "action": "created",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "id"
+        "field": "id",
+        "after": "dev-eva-kiss-098ef9b8b70b8d88"
       },
       {
-        "field": "slug"
+        "field": "slug",
+        "after": "eva-kiss"
       },
       {
-        "field": "name"
+        "field": "name",
+        "after": "Eva Kiss"
       },
       {
-        "field": "country"
+        "field": "country",
+        "after": "Не встановлено"
       },
       {
-        "field": "type"
+        "field": "type",
+        "after": "unknown"
       },
       {
-        "field": "aliases"
+        "field": "aliases",
+        "after": []
       },
       {
-        "field": "links"
+        "field": "links",
+        "after": [
+          {
+            "id": "link-16cb1eb9-2423-4888-a45a-cf827cfb6823",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://eva-kiss.itch.io/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-ffefba3a-dcd1-4d12-8732-88c607bfded0",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/Evakiss",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-62893de3-0dfa-4cfc-900d-40041c8eb056",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/QtRYCsA",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -768,22 +1405,50 @@
     "appliedAt": "2026-11-21T22:05:01.656Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "developerIds"
+        "field": "developerIds",
+        "before": [],
+        "after": [
+          "dev-eva-kiss-098ef9b8b70b8d88"
+        ]
       },
       {
-        "field": "releaseStatus"
+        "field": "releaseStatus",
+        "before": "not_collected",
+        "after": "released"
       },
       {
-        "field": "year"
+        "field": "year",
+        "before": null,
+        "after": 2020
       },
       {
-        "field": "localization"
+        "field": "localization",
+        "before": {
+          "uk": "not_collected",
+          "ru": "not_collected"
+        },
+        "after": {
+          "uk": "unavailable",
+          "ru": "unavailable"
+        }
       },
       {
-        "field": "links"
+        "field": "links",
+        "before": [],
+        "after": [
+          {
+            "id": "link-34531d04-ef2d-4a76-83f6-596c0662b7cc",
+            "platform": "itch",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Itch",
+            "url": "https://eva-kiss.itch.io/good-girl-gone-bad",
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -797,28 +1462,101 @@
     "appliedAt": "2026-11-21T22:11:57.461Z",
     "origin": "editor",
     "action": "created",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "id"
+        "field": "id",
+        "after": "dev-steamup-18067cefc69c5f54"
       },
       {
-        "field": "slug"
+        "field": "slug",
+        "after": "steamup"
       },
       {
-        "field": "name"
+        "field": "name",
+        "after": "SteamUP"
       },
       {
-        "field": "country"
+        "field": "country",
+        "after": "Не встановлено"
       },
       {
-        "field": "type"
+        "field": "type",
+        "after": "studio"
       },
       {
-        "field": "aliases"
+        "field": "aliases",
+        "after": [
+          {
+            "name": "Peter_Snayde",
+            "platform": "itch",
+            "sourceUrl": "https://itch.io/profile/peter-snayde"
+          },
+          {
+            "name": "Phablo Snayde",
+            "platform": "twitter",
+            "sourceUrl": "https://x.com/PSnayde"
+          }
+        ]
       },
       {
-        "field": "links"
+        "field": "links",
+        "after": [
+          {
+            "id": "link-62559191-85a1-4c83-b2c2-d5de3c5d536c",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://itch.io/profile/peter-snayde",
+            "roles": [],
+            "public": true
+          },
+          {
+            "id": "link-9c1d07e6-426b-404c-83d2-acfcbc263840",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/SteamUP",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-4e9ebc90-77e9-48e5-b9e9-6c29ff97c626",
+            "platform": "subscribestar",
+            "label": "SubscribeStar",
+            "url": "https://subscribestar.adult/steamup",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-bfcca3d4-4d2f-456c-ae70-4bffc93be3c2",
+            "platform": "kofi",
+            "label": "Ko-Fi",
+            "url": "https://ko-fi.com/petersnayde",
+            "roles": [
+              "distribution",
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-7a71554d-3ce3-4688-8dd2-08bfc0c31119",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/sey64Kx",
+            "roles": [],
+            "public": true
+          },
+          {
+            "id": "link-21ff9907-aef8-495b-b1e7-734481c5e432",
+            "platform": "Twitter",
+            "label": "Twitter",
+            "url": "https://x.com/PSnayde",
+            "roles": [],
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -832,22 +1570,49 @@
     "appliedAt": "2026-11-21T22:13:29.591Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "developerIds"
+        "field": "developerIds",
+        "before": [],
+        "after": [
+          "dev-steamup-18067cefc69c5f54"
+        ]
       },
       {
-        "field": "releaseStatus"
+        "field": "releaseStatus",
+        "before": "not_collected",
+        "after": "cancelled"
       },
       {
-        "field": "engine"
+        "field": "engine",
+        "after": "RPGM"
       },
       {
-        "field": "localization"
+        "field": "localization",
+        "before": {
+          "uk": "not_collected",
+          "ru": "not_collected"
+        },
+        "after": {
+          "uk": "unavailable",
+          "ru": "unavailable"
+        }
       },
       {
-        "field": "links"
+        "field": "links",
+        "before": [],
+        "after": [
+          {
+            "id": "link-e1eb1956-52c7-4374-9858-3ddefcd2717d",
+            "platform": "itch",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Itch",
+            "url": "https://peter-snayde.itch.io/high-pressure",
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -861,28 +1626,81 @@
     "appliedAt": "2026-11-21T22:16:22.177Z",
     "origin": "editor",
     "action": "created",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "id"
+        "field": "id",
+        "after": "dev-road-foster-6410a0a841065208"
       },
       {
-        "field": "slug"
+        "field": "slug",
+        "after": "road-foster"
       },
       {
-        "field": "name"
+        "field": "name",
+        "after": "Road Foster"
       },
       {
-        "field": "country"
+        "field": "country",
+        "after": "Україна"
       },
       {
-        "field": "type"
+        "field": "type",
+        "after": "person"
       },
       {
-        "field": "aliases"
+        "field": "aliases",
+        "after": [
+          {
+            "name": "Роад Фостер",
+            "platform": "tg",
+            "sourceUrl": "https://t.me/RoadFoster_3dArt/3"
+          }
+        ]
       },
       {
-        "field": "links"
+        "field": "links",
+        "after": [
+          {
+            "id": "link-a85ab8ed-e9ec-42e7-9e07-5a37a72a0705",
+            "platform": "tg",
+            "label": "Telegram",
+            "url": "https://t.me/RoadFoster_3dArt",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-04d101b2-21bf-43a8-9235-33371a5eda05",
+            "platform": "instagram",
+            "label": "Instagram",
+            "url": "https://www.instagram.com/roadfoster_artist3d",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-813ac5b4-2ab9-4e85-a974-40faea996cd4",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/RoadFoster_Artist3D",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-ded496cb-76c0-4c56-bd86-30626d085505",
+            "platform": "vgen",
+            "label": "VGen",
+            "url": "https://vgen.co/RoadFoster",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -896,10 +1714,101 @@
     "appliedAt": "2026-11-21T22:21:17.016Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "links"
+        "field": "links",
+        "before": [
+          {
+            "id": "link-a85ab8ed-e9ec-42e7-9e07-5a37a72a0705",
+            "platform": "tg",
+            "label": "Telegram",
+            "url": "https://t.me/RoadFoster_3dArt",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-04d101b2-21bf-43a8-9235-33371a5eda05",
+            "platform": "instagram",
+            "label": "Instagram",
+            "url": "https://www.instagram.com/roadfoster_artist3d",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-813ac5b4-2ab9-4e85-a974-40faea996cd4",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/RoadFoster_Artist3D",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-ded496cb-76c0-4c56-bd86-30626d085505",
+            "platform": "vgen",
+            "label": "VGen",
+            "url": "https://vgen.co/RoadFoster",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-a85ab8ed-e9ec-42e7-9e07-5a37a72a0705",
+            "platform": "tg",
+            "label": "Telegram",
+            "url": "https://t.me/RoadFoster_3dArt",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-04d101b2-21bf-43a8-9235-33371a5eda05",
+            "platform": "instagram",
+            "label": "Instagram",
+            "url": "https://www.instagram.com/roadfoster_artist3d",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-813ac5b4-2ab9-4e85-a974-40faea996cd4",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/RoadFoster_Artist3D",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-ded496cb-76c0-4c56-bd86-30626d085505",
+            "platform": "vgen",
+            "label": "VGen",
+            "url": "https://vgen.co/RoadFoster",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-686491ae-a22f-4370-9b70-1ee3828aa1dd",
+            "platform": "kickstarter",
+            "label": "KickStarter",
+            "url": "https://www.kickstarter.com/profile/roadfoster",
+            "roles": [],
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -913,18 +1822,35 @@
     "appliedAt": "2026-11-21T22:21:51.503Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "developerIds"
+        "field": "developerIds",
+        "before": [],
+        "after": [
+          "dev-road-foster-6410a0a841065208"
+        ]
       },
       {
-        "field": "releaseStatus"
+        "field": "releaseStatus",
+        "before": "not_collected",
+        "after": "announced"
       },
       {
-        "field": "links"
+        "field": "links",
+        "before": [],
+        "after": [
+          {
+            "id": "link-6985eb5c-e328-412d-8f6b-164bd3dab673",
+            "platform": "tg",
+            "roles": [],
+            "label": "Telegram",
+            "url": "https://t.me/RoadFoster_3dArt/5",
+            "public": true
+          }
+        ]
       }
-    ]
+    ],
+    "valuesApproximate": true
   },
   {
     "id": "history-aff1ebce-22ed-40bd-b863-8562907a0b47",
@@ -936,19 +1862,57 @@
     "appliedAt": "2026-11-22T14:04:59.699Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "developerIds"
+        "field": "developerIds",
+        "before": [],
+        "after": [
+          "Voytsik-003"
+        ]
       },
       {
-        "field": "engine"
+        "field": "engine",
+        "after": "HTML"
       },
       {
-        "field": "dates"
+        "field": "dates",
+        "after": {
+          "firstKnown": {
+            "date": "2023-04-28",
+            "kind": "first_playable",
+            "sourceUrl": "https://voytsik.itch.io/routes-into-the-tomorrow/devlog/523235/routes-into-the-tomorrow-001"
+          },
+          "lastActivity": {
+            "date": "2023-11-06",
+            "kind": "game_update"
+          }
+        }
       },
       {
-        "field": "links"
+        "field": "links",
+        "before": [],
+        "after": [
+          {
+            "id": "link-31000d2c-318f-49eb-ae11-d3e190d0d830",
+            "platform": "itch",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Itch",
+            "url": "https://voytsik.itch.io/routes-into-the-tomorrow",
+            "public": true
+          },
+          {
+            "id": "link-c175bbed-5c56-4959-a3cb-6d0ff66043fc",
+            "platform": "discord",
+            "roles": [
+              "community"
+            ],
+            "label": "Discord",
+            "url": "https://discord.gg/m8bmnEZUWh",
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -962,13 +1926,43 @@
     "appliedAt": "2026-11-22T14:51:56.139Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "dates"
+        "field": "dates",
+        "before": {
+          "firstKnown": {
+            "date": "2023-04-28",
+            "kind": "first_playable",
+            "sourceUrl": "https://voytsik.itch.io/routes-into-the-tomorrow/devlog/523235/routes-into-the-tomorrow-001"
+          },
+          "lastActivity": {
+            "date": "2023-11-06",
+            "kind": "game_update"
+          }
+        },
+        "after": {
+          "firstKnown": {
+            "date": "2023-04-28",
+            "kind": "first_playable",
+            "sourceUrl": "https://voytsik.itch.io/routes-into-the-tomorrow/devlog/523235/routes-into-the-tomorrow-001"
+          },
+          "lastActivity": {
+            "date": "2023-11-06",
+            "kind": "game_update",
+            "sourceUrl": "https://voytsik.itch.io/routes-into-the-tomorrow/devlog/632047/routes-into-the-tomorrow-011"
+          }
+        }
       },
       {
-        "field": "localization"
+        "field": "localization",
+        "before": {
+          "uk": "available",
+          "ru": "not_collected"
+        },
+        "after": {
+          "uk": "available",
+          "ru": "unavailable"
+        }
       }
     ]
   },
@@ -982,10 +1976,16 @@
     "appliedAt": "2026-11-22T14:57:09.006Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "dates"
+        "field": "dates",
+        "after": {
+          "firstKnown": {
+            "date": "2026-03-18",
+            "kind": "first_public_mention",
+            "sourceUrl": "https://t.me/RoadFoster_3dArt/124"
+          }
+        }
       }
     ]
   },
@@ -999,10 +1999,11 @@
     "appliedAt": "2026-11-22T15:00:01.472Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "cover"
+        "field": "cover",
+        "before": null,
+        "after": "/covers/Tavern Of Lust.webp"
       }
     ]
   },
@@ -1016,28 +2017,101 @@
     "appliedAt": "2026-11-22T15:10:56.524Z",
     "origin": "editor",
     "action": "created",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "id"
+        "field": "id",
+        "after": "dev-viktor-black-223e45452a39d35f"
       },
       {
-        "field": "slug"
+        "field": "slug",
+        "after": "viktor-black"
       },
       {
-        "field": "name"
+        "field": "name",
+        "after": "Viktor Black"
       },
       {
-        "field": "country"
+        "field": "country",
+        "after": "Не встановлено"
       },
       {
-        "field": "type"
+        "field": "type",
+        "after": "unknown"
       },
       {
-        "field": "aliases"
+        "field": "aliases",
+        "after": [
+          {
+            "name": "Viktor Black Production",
+            "platform": "f95",
+            "sourceUrl": "https://f95zone.to/threads/the-dungeons-of-nul-prototype-viktor-black-production.175327/"
+          }
+        ]
       },
       {
-        "field": "links"
+        "field": "links",
+        "after": [
+          {
+            "id": "link-e0c1d0bf-a34c-445f-9147-24bc7f63d77d",
+            "platform": "website",
+            "label": "Офіційний сайт",
+            "url": "https://viktor.black/",
+            "roles": [
+              "official"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-2e13591c-2e33-49e2-8331-fbaa1afe3ab2",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/search/?developer=Viktor%20Black",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-b04c016c-4fe7-4cb5-bad6-091186e5bce9",
+            "platform": "youtube",
+            "label": "YouTube",
+            "url": "https://www.youtube.com/c/ViktorBlack",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-4fb79845-1951-4f04-a9a8-483ac49cb6f1",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/ViktorBarbarian",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-37292fab-0d1b-47b7-a3df-1d2f3d9b3362",
+            "platform": "subscribestar",
+            "label": "SubscribeStar",
+            "url": "https://subscribestar.adult/viktorblack",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-40b637e2-d595-48a5-8d09-c42f3b86e462",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/VBPRODEV",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -1051,10 +2125,11 @@
     "appliedAt": "2026-11-22T15:11:55.021Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "country"
+        "field": "country",
+        "before": "Не встановлено",
+        "after": "Україна"
       }
     ]
   },
@@ -1068,13 +2143,35 @@
     "appliedAt": "2026-11-22T15:12:58.031Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "developerIds"
+        "field": "developerIds",
+        "before": [],
+        "after": [
+          "dev-viktor-black-223e45452a39d35f"
+        ]
       },
       {
-        "field": "links"
+        "field": "links",
+        "before": [],
+        "after": [
+          {
+            "id": "link-a34da643-0393-4b04-8b2c-73b5bffdb913",
+            "platform": "steam",
+            "roles": [],
+            "label": "Steam",
+            "url": "https://store.steampowered.com/search/?developer=Viktor%20Black&snr=1_5_9__2000",
+            "public": true
+          },
+          {
+            "id": "link-8ddfe76d-68cc-4d66-83ee-c8eb6ba07971",
+            "platform": "discord",
+            "roles": [],
+            "label": "Discord",
+            "url": "https://discordapp.com/invite/fdHGEyA",
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -1088,13 +2185,22 @@
     "appliedAt": "2026-11-22T15:35:04.492Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "engine"
+        "field": "engine",
+        "before": null,
+        "after": "Unreal Engine"
       },
       {
-        "field": "localization"
+        "field": "localization",
+        "before": {
+          "uk": "not_collected",
+          "ru": "not_collected"
+        },
+        "after": {
+          "uk": "unavailable",
+          "ru": "unavailable"
+        }
       }
     ]
   },
@@ -1108,25 +2214,84 @@
     "appliedAt": "2026-11-22T15:42:05.251Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "developerIds"
+        "field": "developerIds",
+        "before": [],
+        "after": [
+          "dev-viktor-black-223e45452a39d35f"
+        ]
       },
       {
-        "field": "releaseStatus"
+        "field": "releaseStatus",
+        "before": "not_collected",
+        "after": "cancelled"
       },
       {
-        "field": "engine"
+        "field": "engine",
+        "after": "Unity"
       },
       {
-        "field": "dates"
+        "field": "dates",
+        "after": {
+          "firstKnown": {
+            "date": "2018-07-06",
+            "kind": "first_playable",
+            "sourceUrl": "https://f95zone.to/threads/the-last-barbarian-v0-9-39-viktor-black.14637/"
+          },
+          "lastActivity": {
+            "date": "2025-02-28",
+            "kind": "game_update",
+            "sourceUrl": "https://f95zone.to/threads/the-last-barbarian-v0-9-39-viktor-black.14637/"
+          }
+        }
       },
       {
-        "field": "localization"
+        "field": "localization",
+        "before": {
+          "uk": "not_collected",
+          "ru": "not_collected"
+        },
+        "after": {
+          "uk": "unavailable",
+          "ru": "available"
+        }
       },
       {
-        "field": "links"
+        "field": "links",
+        "before": [],
+        "after": [
+          {
+            "id": "link-ec127e81-ddec-41a2-a5ee-b5fd6a19c8e0",
+            "platform": "steam",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/1602920/The_Last_Barbarian/",
+            "public": true
+          },
+          {
+            "id": "link-a70b2546-fd38-41be-96b4-988363c63a3d",
+            "platform": "patreon",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/thelastbarbarian",
+            "public": true
+          },
+          {
+            "id": "link-fe262762-712c-4c7a-8f34-e344cb318391",
+            "platform": "discord",
+            "roles": [
+              "community"
+            ],
+            "label": "Discord",
+            "url": "https://discord.com/invite/fdHGEyA",
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -1140,31 +2305,63 @@
     "appliedAt": "2026-11-22T16:26:54.490Z",
     "origin": "editor",
     "action": "created",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "id"
+        "field": "id",
+        "after": "dev-blue-dahlia-games-7c7e89be5be31882"
       },
       {
-        "field": "slug"
+        "field": "slug",
+        "after": "blue-dahlia-games"
       },
       {
-        "field": "name"
+        "field": "name",
+        "after": "Blue Dahlia Games"
       },
       {
-        "field": "country"
+        "field": "country",
+        "after": "Не встановлено"
       },
       {
-        "field": "type"
+        "field": "type",
+        "after": "studio"
       },
       {
-        "field": "aliases"
+        "field": "aliases",
+        "after": [
+          {
+            "name": "Namuswill",
+            "platform": "f95",
+            "sourceUrl": "https://f95zone.to/threads/the-silver-lining-v0-9-namuswill.165063/"
+          }
+        ]
       },
       {
-        "field": "links"
+        "field": "links",
+        "after": [
+          {
+            "id": "link-32113850-ce04-4242-950f-8905d4ee0c81",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/BlueDahilaGames",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-da94c4d3-d2cf-41f4-825d-0d0d23b64205",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/BlueDah1ia",
+            "roles": [],
+            "public": true
+          }
+        ]
       },
       {
-        "field": "avatar"
+        "field": "avatar",
+        "after": "https://i.postimg.cc/Znw2S61H/Blue-Dahlia-Games.png"
       }
     ]
   },
@@ -1178,19 +2375,38 @@
     "appliedAt": "2026-11-22T16:31:51.215Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "developerIds"
+        "field": "developerIds",
+        "before": [],
+        "after": [
+          "dev-blue-dahlia-games-7c7e89be5be31882"
+        ]
       },
       {
-        "field": "engine"
+        "field": "engine",
+        "after": "Ren'Py"
       },
       {
-        "field": "dates"
+        "field": "dates",
+        "after": {
+          "lastActivity": {
+            "date": "2025-04-04",
+            "kind": "game_update",
+            "sourceUrl": "https://www.patreon.com/BlueDahilaGames/posts/silver-lining-0-125952549"
+          }
+        }
       },
       {
-        "field": "localization"
+        "field": "localization",
+        "before": {
+          "uk": "not_collected",
+          "ru": "not_collected"
+        },
+        "after": {
+          "uk": "unavailable",
+          "ru": "unavailable"
+        }
       }
     ]
   },
@@ -1204,13 +2420,15 @@
     "appliedAt": "2026-11-22T17:02:48.470Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "type"
+        "field": "type",
+        "before": "team",
+        "after": "studio"
       },
       {
-        "field": "avatar"
+        "field": "avatar",
+        "after": null
       }
     ]
   },
@@ -1224,10 +2442,10 @@
     "appliedAt": "2026-11-22T17:03:21.600Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "avatar"
+        "field": "avatar",
+        "after": "https://i.postimg.cc/Y2YNvmvs/Kramnicka-Sfen.jpg"
       }
     ]
   },
@@ -1241,10 +2459,11 @@
     "appliedAt": "2026-11-22T17:04:46.478Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "avatar"
+        "field": "avatar",
+        "before": null,
+        "after": "https://i.postimg.cc/15h0M82K/S-and-L-Interplanetary-Trading-Company.png"
       }
     ]
   },
@@ -1258,25 +2477,69 @@
     "appliedAt": "2026-11-22T17:16:49.163Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "developerIds"
+        "field": "developerIds",
+        "before": [],
+        "after": [
+          "dev-eva-kiss-098ef9b8b70b8d88"
+        ]
       },
       {
-        "field": "releaseStatus"
+        "field": "releaseStatus",
+        "before": "not_collected",
+        "after": "in_development"
       },
       {
-        "field": "engine"
+        "field": "engine",
+        "after": "Ren'Py"
       },
       {
-        "field": "dates"
+        "field": "dates",
+        "after": {
+          "lastActivity": {
+            "date": "2026-10-10",
+            "kind": "game_update",
+            "sourceUrl": "https://eva-kiss.itch.io/our-red-string/devlog/1700805/our-red-string-chapter-1523-is-out"
+          }
+        }
       },
       {
-        "field": "localization"
+        "field": "localization",
+        "before": {
+          "uk": "not_collected",
+          "ru": "not_collected"
+        },
+        "after": {
+          "uk": "unavailable",
+          "ru": "unavailable"
+        }
       },
       {
-        "field": "links"
+        "field": "links",
+        "before": [],
+        "after": [
+          {
+            "id": "link-5f1fa13d-9e93-404c-bd3d-378c60e88889",
+            "platform": "itch",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Itch",
+            "url": "https://eva-kiss.itch.io/our-red-string",
+            "public": true
+          },
+          {
+            "id": "link-afa3f605-b5bb-4a81-862a-e848be7eb74a",
+            "platform": "steam",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/3669040/Our_Red_String/",
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -1290,10 +2553,10 @@
     "appliedAt": "2026-11-22T17:18:56.820Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "avatar"
+        "field": "avatar",
+        "after": "https://i.postimg.cc/nrY1qZHg/Eva-Kiss.png"
       }
     ]
   },
@@ -1307,25 +2570,64 @@
     "appliedAt": "2026-11-22T17:23:10.768Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "developerIds"
+        "field": "developerIds",
+        "before": [],
+        "after": [
+          "dev-great-chicken-studio-edca38b47a7de8c4"
+        ]
       },
       {
-        "field": "engine"
+        "field": "engine",
+        "after": "Ren'Py"
       },
       {
-        "field": "year"
+        "field": "year",
+        "before": null,
+        "after": 2024
       },
       {
-        "field": "dates"
+        "field": "dates",
+        "after": {
+          "firstKnown": {
+            "date": "2017-10-28",
+            "kind": "first_playable",
+            "sourceUrl": "https://greatchikenstudio.itch.io/wands-and-witches/devlog/13572/013"
+          },
+          "releaseMilestone": {
+            "date": "2024-07-24",
+            "kind": "full_release",
+            "sourceUrl": "https://greatchikenstudio.itch.io/wands-and-witches/devlog/770364/wands-and-witches-10-public-is-out"
+          }
+        }
       },
       {
-        "field": "localization"
+        "field": "localization",
+        "before": {
+          "uk": "available",
+          "ru": "not_collected"
+        },
+        "after": {
+          "uk": "available",
+          "ru": "available"
+        }
       },
       {
-        "field": "links"
+        "field": "links",
+        "before": [],
+        "after": [
+          {
+            "id": "link-ab3a43da-5775-49b5-a492-4bf4466f0b56",
+            "platform": "itch",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Itch",
+            "url": "https://greatchikenstudio.itch.io/wands-and-witches",
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -1339,10 +2641,10 @@
     "appliedAt": "2026-11-22T17:24:13.458Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "avatar"
+        "field": "avatar",
+        "after": "https://i.postimg.cc/pTVVPJmW/Great-Chicken-Studio.png"
       }
     ]
   },
@@ -1356,31 +2658,61 @@
     "appliedAt": "2026-11-22T17:30:36.008Z",
     "origin": "editor",
     "action": "created",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "id"
+        "field": "id",
+        "after": "dev-alex-horn-ed51045be26a6555"
       },
       {
-        "field": "slug"
+        "field": "slug",
+        "after": "alex-horn"
       },
       {
-        "field": "name"
+        "field": "name",
+        "after": "Alex Horn"
       },
       {
-        "field": "country"
+        "field": "country",
+        "after": "Україна"
       },
       {
-        "field": "type"
+        "field": "type",
+        "after": "person"
       },
       {
-        "field": "aliases"
+        "field": "aliases",
+        "after": [
+          {
+            "name": "Horn",
+            "platform": "patreon",
+            "sourceUrl": "https://www.patreon.com/cw/AlexHorner"
+          }
+        ]
       },
       {
-        "field": "links"
+        "field": "links",
+        "after": [
+          {
+            "id": "link-0f3d6b60-0386-44ed-9392-00f88b23cc12",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/AlexHorner",
+            "roles": [],
+            "public": true
+          },
+          {
+            "id": "link-ae0dcfbc-fbe1-4555-a235-f2efc1a099bb",
+            "platform": "f95",
+            "label": "F95",
+            "url": "https://f95zone.to/members/alex_horn.3450305/",
+            "roles": [],
+            "public": true
+          }
+        ]
       },
       {
-        "field": "avatar"
+        "field": "avatar",
+        "after": "https://i.postimg.cc/LhKr8mxj/Alex-Horn.png"
       },
       {
         "field": "profile"
@@ -1397,28 +2729,64 @@
     "appliedAt": "2026-11-22T17:32:07.050Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "developerIds"
+        "field": "developerIds",
+        "before": [],
+        "after": [
+          "dev-alex-horn-ed51045be26a6555"
+        ]
       },
       {
-        "field": "releaseStatus"
+        "field": "releaseStatus",
+        "before": "not_collected",
+        "after": "in_development"
       },
       {
-        "field": "engine"
+        "field": "engine",
+        "after": "Unreal Engine"
       },
       {
-        "field": "dates"
+        "field": "dates",
+        "after": {
+          "lastActivity": {
+            "date": "2026-10-05",
+            "kind": "game_update",
+            "sourceUrl": "https://www.patreon.com/AlexHorner/posts/public-game-171515822"
+          }
+        }
       },
       {
-        "field": "cover"
+        "field": "cover",
+        "before": null,
+        "after": "/covers/Yuna Reborn.png"
       },
       {
-        "field": "localization"
+        "field": "localization",
+        "before": {
+          "uk": "not_collected",
+          "ru": "not_collected"
+        },
+        "after": {
+          "uk": "available",
+          "ru": "unavailable"
+        }
       },
       {
-        "field": "links"
+        "field": "links",
+        "before": [],
+        "after": [
+          {
+            "id": "link-8c165894-8707-4e30-8a89-6b41cc7c49f7",
+            "platform": "discord",
+            "roles": [
+              "community"
+            ],
+            "label": "Discord",
+            "url": "https://discord.com/invite/b9jAJAGdEu",
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -1432,13 +2800,58 @@
     "appliedAt": "2026-11-22T17:37:21.974Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "links"
+        "field": "links",
+        "before": [
+          {
+            "id": "link-f6505003-6a7d-414a-a945-2197d7ba086b",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://voytsik.itch.io/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-f6505003-6a7d-414a-a945-2197d7ba086b",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://voytsik.itch.io/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-9764faa9-7c38-4fc7-8e7b-4529ef2f0102",
+            "platform": "tg",
+            "label": "Telegram",
+            "url": "https://t.me/voytsik",
+            "roles": [
+              "community",
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-fed8e664-61b2-4526-8f48-2b4dda5435fc",
+            "platform": "f95",
+            "label": "F95",
+            "url": "https://f95zone.to/members/voytsik.2795178/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
       },
       {
-        "field": "avatar"
+        "field": "avatar",
+        "after": "https://i.postimg.cc/L6QxD9tr/Voytsik.png"
       }
     ]
   },
@@ -1452,10 +2865,10 @@
     "appliedAt": "2026-11-22T18:54:51.395Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "engine"
+        "field": "engine",
+        "after": "Ren'Py"
       }
     ]
   },
@@ -1469,10 +2882,10 @@
     "appliedAt": "2026-11-22T19:10:47.147Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "avatar"
+        "field": "avatar",
+        "after": "https://i.postimg.cc/mgNSpsmB/Road-Foster.png"
       }
     ]
   },
@@ -1486,22 +2899,83 @@
     "appliedAt": "2026-11-22T19:35:03.345Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "releaseStatus"
+        "field": "releaseStatus",
+        "before": "not_collected",
+        "after": "in_development"
       },
       {
-        "field": "engine"
+        "field": "engine",
+        "after": "Ren'Py"
       },
       {
-        "field": "dates"
+        "field": "dates",
+        "after": {
+          "lastActivity": {
+            "date": "2026-11-18",
+            "kind": "devlog",
+            "sourceUrl": "https://store.steampowered.com/news/app/2218930/view/696529526775088094"
+          }
+        }
       },
       {
-        "field": "localization"
+        "field": "localization",
+        "before": {
+          "uk": "not_collected",
+          "ru": "not_collected"
+        },
+        "after": {
+          "uk": "unavailable",
+          "ru": "available"
+        }
       },
       {
-        "field": "links"
+        "field": "links",
+        "before": [
+          {
+            "id": "link-9b2079f2a3758f422a748608",
+            "platform": "steam",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/2218930/Shut_Up_and_Dance_Special_Edition/",
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-9b2079f2a3758f422a748608",
+            "platform": "steam",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/2218930/Shut_Up_and_Dance_Special_Edition/",
+            "public": true
+          },
+          {
+            "id": "link-6e3441f1-f6f6-4124-9a77-44a8039e91db",
+            "platform": "itch",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Itch",
+            "url": "https://boring-games.itch.io/shut-up-and-dance",
+            "public": true
+          },
+          {
+            "id": "link-58f66528-6cf1-4af5-a5f8-e4c453518594",
+            "platform": "discord",
+            "roles": [
+              "community"
+            ],
+            "label": "Discord",
+            "url": "https://discord.com/invite/3P3CkmS",
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -1515,13 +2989,46 @@
     "appliedAt": "2026-11-22T19:37:46.929Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "links"
+        "field": "links",
+        "before": [],
+        "after": [
+          {
+            "id": "link-db892b1f-18bc-4f29-af26-5a059e2a38c1",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/MrBoringGames",
+            "roles": [],
+            "public": true
+          },
+          {
+            "id": "link-30dc2501-ec27-48f7-8827-bcca7c4b98cc",
+            "platform": "subscribestar",
+            "label": "SubscribeStar",
+            "url": "https://subscribestar.adult/boring-games",
+            "roles": [
+              "distribution",
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-316d5560-5926-49b3-bcfa-ef5f30363488",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/boringgames",
+            "roles": [
+              "distribution",
+              "support"
+            ],
+            "public": true
+          }
+        ]
       },
       {
-        "field": "avatar"
+        "field": "avatar",
+        "after": "https://i.postimg.cc/cCS7mccZ/Boring-Games.png"
       }
     ]
   },
@@ -1535,10 +3042,10 @@
     "appliedAt": "2026-11-22T19:47:45.707Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "avatar"
+        "field": "avatar",
+        "after": "https://i.postimg.cc/j2nVHtZj/zegamez.png"
       }
     ]
   },
@@ -1552,19 +3059,151 @@
     "appliedAt": "2026-11-22T19:49:37.015Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "developerIds"
+        "field": "developerIds",
+        "before": [],
+        "after": [
+          "studio-8dc75abe-9005-4b3d-b30f-8a42611aaad3"
+        ]
       },
       {
-        "field": "engine"
+        "field": "engine",
+        "after": "Ren'Py"
       },
       {
-        "field": "dates"
+        "field": "dates",
+        "after": {
+          "lastActivity": {
+            "date": "2026-11-06",
+            "kind": "game_update",
+            "sourceUrl": "https://store.steampowered.com/news/app/5200360/view/669507309399965905"
+          },
+          "releaseMilestone": {
+            "date": "2026-09-21",
+            "kind": "full_release",
+            "sourceUrl": "https://www.patreon.com/zegamez/posts/better-deal-is-170013743"
+          }
+        }
       },
       {
-        "field": "links"
+        "field": "links",
+        "before": [
+          {
+            "id": "link-0db73ad6-c313-4cdf-9c3c-37b445c36853",
+            "platform": "steam",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/5200360/The_Better_Deal_Complete_Story/",
+            "public": true
+          },
+          {
+            "id": "link-879b55c0-3fda-412a-bae9-0e727afa7559",
+            "platform": "patreon",
+            "roles": [
+              "distribution",
+              "support"
+            ],
+            "label": "Patreon",
+            "url": "http://patreon.com/cw/zegamez",
+            "public": true
+          },
+          {
+            "id": "link-0b9c9a19-a106-4e05-af37-320b043c5e23",
+            "platform": "website",
+            "roles": [
+              "official"
+            ],
+            "label": "Офіційний сайт",
+            "url": "https://zegamez.com/?page_id=2674",
+            "public": true
+          },
+          {
+            "id": "link-ad66738e-dd9e-4433-8036-9a2e815a38a7",
+            "platform": "subscribestar",
+            "roles": [
+              "distribution"
+            ],
+            "label": "SubscribeStar",
+            "url": "https://subscribestar.adult/zegamez",
+            "public": true
+          },
+          {
+            "id": "link-4f038c00-f85d-49ce-9177-c8c19a0ff937",
+            "platform": "linktree",
+            "roles": [
+              "hub"
+            ],
+            "label": "LinkTree",
+            "url": "https://linktr.ee/zegamez",
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-0db73ad6-c313-4cdf-9c3c-37b445c36853",
+            "platform": "steam",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/5200360/The_Better_Deal_Complete_Story/",
+            "public": true
+          },
+          {
+            "id": "link-879b55c0-3fda-412a-bae9-0e727afa7559",
+            "platform": "patreon",
+            "roles": [
+              "distribution",
+              "support"
+            ],
+            "label": "Patreon",
+            "url": "http://patreon.com/cw/zegamez",
+            "public": true
+          },
+          {
+            "id": "link-0b9c9a19-a106-4e05-af37-320b043c5e23",
+            "platform": "website",
+            "roles": [
+              "official"
+            ],
+            "label": "Офіційний сайт",
+            "url": "https://zegamez.com/?page_id=2674",
+            "public": true
+          },
+          {
+            "id": "link-ad66738e-dd9e-4433-8036-9a2e815a38a7",
+            "platform": "subscribestar",
+            "roles": [
+              "distribution"
+            ],
+            "label": "SubscribeStar",
+            "url": "https://subscribestar.adult/zegamez",
+            "public": true
+          },
+          {
+            "id": "link-4f038c00-f85d-49ce-9177-c8c19a0ff937",
+            "platform": "linktree",
+            "roles": [
+              "hub"
+            ],
+            "label": "LinkTree",
+            "url": "https://linktr.ee/zegamez",
+            "public": true
+          },
+          {
+            "id": "link-80e26d00-795b-4abe-88af-ed5b1405e6ae",
+            "platform": "gog",
+            "roles": [
+              "distribution"
+            ],
+            "label": "GOG",
+            "url": "https://www.gog.com/dreamlist/game/the-better-deal-2024",
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -1578,10 +3217,11 @@
     "appliedAt": "2026-11-22T19:49:51.397Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "type"
+        "field": "type",
+        "before": "unknown",
+        "after": "studio"
       }
     ]
   },
@@ -1595,10 +3235,10 @@
     "appliedAt": "2026-11-22T20:14:23.588Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "avatar"
+        "field": "avatar",
+        "after": "https://i.postimg.cc/RZT4gCQK/Sweet-Dosya.png"
       }
     ]
   },
@@ -1612,31 +3252,79 @@
     "appliedAt": "2026-11-22T20:19:35.500Z",
     "origin": "editor",
     "action": "created",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "id"
+        "field": "id",
+        "after": "dev-theaesthetik-9abffe252ed57906"
       },
       {
-        "field": "slug"
+        "field": "slug",
+        "after": "theaesthetik"
       },
       {
-        "field": "name"
+        "field": "name",
+        "after": "TheAesthetik"
       },
       {
-        "field": "country"
+        "field": "country",
+        "after": "Не встановлено"
       },
       {
-        "field": "type"
+        "field": "type",
+        "after": "unknown"
       },
       {
-        "field": "aliases"
+        "field": "aliases",
+        "after": []
       },
       {
-        "field": "links"
+        "field": "links",
+        "after": [
+          {
+            "id": "link-fbac5531-3b00-4e7c-a287-b8ab442fe0c4",
+            "platform": "f95",
+            "label": "F95",
+            "url": "https://f95zone.to/members/the_aesthetik.5027917/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-08b45bdd-2c4d-4356-af28-9e352a95acb8",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/TheAesthetik",
+            "roles": [
+              "distribution",
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-f8013aa2-95fb-4e94-83ed-aac533bae8e5",
+            "platform": "subscribestar",
+            "label": "SubscribeStar",
+            "url": "https://subscribestar.adult/theaesthetik",
+            "roles": [
+              "distribution",
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-4f4ad063-c89d-45d7-8be9-9ce9046c59d9",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/search/?hwtype=0&developer=TheAesthetik",
+            "roles": [],
+            "public": true
+          }
+        ]
       },
       {
-        "field": "avatar"
+        "field": "avatar",
+        "after": "https://i.postimg.cc/DzZk5rz8/The-Aesthetik.png"
       },
       {
         "field": "profile"
@@ -1653,22 +3341,42 @@
     "appliedAt": "2026-11-22T20:23:20.801Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "developerIds"
+        "field": "developerIds",
+        "before": [],
+        "after": [
+          "dev-theaesthetik-9abffe252ed57906"
+        ]
       },
       {
-        "field": "releaseStatus"
+        "field": "releaseStatus",
+        "before": "not_collected",
+        "after": "in_development"
       },
       {
-        "field": "engine"
+        "field": "engine",
+        "after": "Unreal Engine"
       },
       {
-        "field": "dates"
+        "field": "dates",
+        "after": {
+          "lastActivity": {
+            "date": "2026-08-11",
+            "kind": "game_update"
+          }
+        }
       },
       {
-        "field": "localization"
+        "field": "localization",
+        "before": {
+          "uk": "not_collected",
+          "ru": "not_collected"
+        },
+        "after": {
+          "uk": "unavailable",
+          "ru": "available"
+        }
       }
     ]
   },
@@ -1682,13 +3390,110 @@
     "appliedAt": "2026-11-22T20:41:48.961Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "links"
+        "field": "links",
+        "before": [
+          {
+            "id": "link-fbac5531-3b00-4e7c-a287-b8ab442fe0c4",
+            "platform": "f95",
+            "label": "F95",
+            "url": "https://f95zone.to/members/the_aesthetik.5027917/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-08b45bdd-2c4d-4356-af28-9e352a95acb8",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/TheAesthetik",
+            "roles": [
+              "distribution",
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-f8013aa2-95fb-4e94-83ed-aac533bae8e5",
+            "platform": "subscribestar",
+            "label": "SubscribeStar",
+            "url": "https://subscribestar.adult/theaesthetik",
+            "roles": [
+              "distribution",
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-4f4ad063-c89d-45d7-8be9-9ce9046c59d9",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/search/?hwtype=0&developer=TheAesthetik",
+            "roles": [],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-fbac5531-3b00-4e7c-a287-b8ab442fe0c4",
+            "platform": "f95",
+            "label": "F95",
+            "url": "https://f95zone.to/members/the_aesthetik.5027917/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-08b45bdd-2c4d-4356-af28-9e352a95acb8",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/TheAesthetik",
+            "roles": [
+              "distribution",
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-f8013aa2-95fb-4e94-83ed-aac533bae8e5",
+            "platform": "subscribestar",
+            "label": "SubscribeStar",
+            "url": "https://subscribestar.adult/theaesthetik",
+            "roles": [
+              "distribution",
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-4f4ad063-c89d-45d7-8be9-9ce9046c59d9",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/search/?hwtype=0&developer=TheAesthetik",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
       },
       {
-        "field": "profile"
+        "field": "profile",
+        "after": {
+          "about": "",
+          "history": "",
+          "warnings": [
+            {
+              "level": "warning",
+              "summary": "Реклама ігор (потенційно) російських розробників",
+              "description": "Сторінка студії terdened вказана у росіянина-релоканта Дєніса Тєрєхіна, як \"портфоліо\"\r\nhttps://terdened.itch.io/\r\nhttps://www.linkedin.com/in/denis-terekhin-10521496/",
+              "sourceUrl": "https://www.patreon.com/TheAesthetik/posts/check-out-dream-175135057"
+            }
+          ]
+        }
       }
     ]
   },
@@ -1702,10 +3507,33 @@
     "appliedAt": "2026-11-22T20:43:00.146Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "profile"
+        "field": "profile",
+        "before": {
+          "about": "",
+          "history": "",
+          "warnings": [
+            {
+              "level": "warning",
+              "summary": "Реклама ігор (потенційно) російських розробників",
+              "description": "Сторінка студії terdened вказана у росіянина-релоканта Дєніса Тєрєхіна, як \"портфоліо\"\r\nhttps://terdened.itch.io/\r\nhttps://www.linkedin.com/in/denis-terekhin-10521496/",
+              "sourceUrl": "https://www.patreon.com/TheAesthetik/posts/check-out-dream-175135057"
+            }
+          ]
+        },
+        "after": {
+          "about": "",
+          "history": "",
+          "warnings": [
+            {
+              "level": "warning",
+              "summary": "Реклама гри Dream Team 69 (потенційно) російських розробників",
+              "description": "Сторінка студії terdened вказана у росіянина-релоканта Дєніса Тєрєхіна, як \"портфоліо\"\r\nhttps://terdened.itch.io/\r\nhttps://www.linkedin.com/in/denis-terekhin-10521496/",
+              "sourceUrl": "https://www.patreon.com/TheAesthetik/posts/check-out-dream-175135057"
+            }
+          ]
+        }
       }
     ]
   },
@@ -1719,22 +3547,43 @@
     "appliedAt": "2026-11-22T20:51:32.379Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "developerIds"
+        "field": "developerIds",
+        "before": [],
+        "after": [
+          "dev-theaesthetik-9abffe252ed57906"
+        ]
       },
       {
-        "field": "releaseStatus"
+        "field": "releaseStatus",
+        "before": "not_collected",
+        "after": "in_development"
       },
       {
-        "field": "engine"
+        "field": "engine",
+        "after": "Unreal Engine"
       },
       {
-        "field": "dates"
+        "field": "dates",
+        "after": {
+          "lastActivity": {
+            "date": "2026-11-17",
+            "kind": "devlog",
+            "sourceUrl": "https://www.patreon.com/TheAesthetik/posts/tentacle-trap-175613698"
+          }
+        }
       },
       {
-        "field": "localization"
+        "field": "localization",
+        "before": {
+          "uk": "not_collected",
+          "ru": "not_collected"
+        },
+        "after": {
+          "uk": "unavailable",
+          "ru": "unavailable"
+        }
       }
     ]
   },
@@ -1748,22 +3597,43 @@
     "appliedAt": "2026-11-22T20:55:50.183Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "developerIds"
+        "field": "developerIds",
+        "before": [],
+        "after": [
+          "dev-theaesthetik-9abffe252ed57906"
+        ]
       },
       {
-        "field": "releaseStatus"
+        "field": "releaseStatus",
+        "before": "not_collected",
+        "after": "released"
       },
       {
-        "field": "engine"
+        "field": "engine",
+        "after": "Unity"
       },
       {
-        "field": "dates"
+        "field": "dates",
+        "after": {
+          "lastActivity": {
+            "date": "2024-06-28",
+            "kind": "game_update",
+            "sourceUrl": "https://theaesthetik.itch.io/the-ark/devlog/756448/steam-release"
+          }
+        }
       },
       {
-        "field": "localization"
+        "field": "localization",
+        "before": {
+          "uk": "not_collected",
+          "ru": "not_collected"
+        },
+        "after": {
+          "uk": "unavailable",
+          "ru": "unavailable"
+        }
       }
     ]
   },
@@ -1777,10 +3647,44 @@
     "appliedAt": "2026-11-22T20:58:12.426Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "links"
+        "field": "links",
+        "before": [
+          {
+            "id": "link-7e4ab8907a99b2bff3a74a47",
+            "platform": "steam",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/2940250/The_Ark_Adult_Game/",
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-7e4ab8907a99b2bff3a74a47",
+            "platform": "steam",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/2940250/The_Ark_Adult_Game/",
+            "public": true
+          },
+          {
+            "id": "link-391530a1-17bb-4f36-933c-68ffbff18d68",
+            "platform": "itch",
+            "roles": [
+              "distribution",
+              "support"
+            ],
+            "label": "Itch",
+            "url": "https://theaesthetik.itch.io/the-ark",
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -1794,22 +3698,42 @@
     "appliedAt": "2026-11-22T21:00:05.285Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "developerIds"
+        "field": "developerIds",
+        "before": [],
+        "after": [
+          "dev-theaesthetik-9abffe252ed57906"
+        ]
       },
       {
-        "field": "releaseStatus"
+        "field": "releaseStatus",
+        "before": "not_collected",
+        "after": "cancelled"
       },
       {
-        "field": "engine"
+        "field": "engine",
+        "after": "Unreal Engine"
       },
       {
-        "field": "dates"
+        "field": "dates",
+        "after": {
+          "lastActivity": {
+            "date": "2025-03-18",
+            "kind": "game_update"
+          }
+        }
       },
       {
-        "field": "localization"
+        "field": "localization",
+        "before": {
+          "uk": "not_collected",
+          "ru": "not_collected"
+        },
+        "after": {
+          "uk": "unavailable",
+          "ru": "unavailable"
+        }
       }
     ]
   },
@@ -1823,31 +3747,52 @@
     "appliedAt": "2026-11-22T21:04:32.003Z",
     "origin": "editor",
     "action": "created",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "id"
+        "field": "id",
+        "after": "dev-ecclesia-feriae-42a294f95881816f"
       },
       {
-        "field": "slug"
+        "field": "slug",
+        "after": "ecclesia-feriae"
       },
       {
-        "field": "name"
+        "field": "name",
+        "after": "Ecclesia Feriae"
       },
       {
-        "field": "country"
+        "field": "country",
+        "after": "Україна"
       },
       {
-        "field": "type"
+        "field": "type",
+        "after": "person"
       },
       {
-        "field": "aliases"
+        "field": "aliases",
+        "after": [
+          {
+            "name": "EcclesiaFeriae",
+            "platform": "other"
+          }
+        ]
       },
       {
-        "field": "links"
+        "field": "links",
+        "after": [
+          {
+            "id": "link-a361c1b5-9015-40e1-952f-e9599a6efd98",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://ecclesia-feriae.itch.io/",
+            "roles": [],
+            "public": true
+          }
+        ]
       },
       {
-        "field": "avatar"
+        "field": "avatar",
+        "after": "https://i.postimg.cc/t4XRFVQt/Ecclesia-Feriae.png"
       },
       {
         "field": "profile"
@@ -1864,13 +3809,108 @@
     "appliedAt": "2026-11-22T21:11:56.024Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "aliases"
+        "field": "aliases",
+        "before": [
+          {
+            "name": "EcclesiaFeriae",
+            "platform": "other"
+          }
+        ],
+        "after": [
+          {
+            "name": "EcclesiaFeriae",
+            "platform": "other"
+          },
+          {
+            "name": "Ecclesia",
+            "platform": "other"
+          }
+        ]
       },
       {
-        "field": "links"
+        "field": "links",
+        "before": [
+          {
+            "id": "link-a361c1b5-9015-40e1-952f-e9599a6efd98",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://ecclesia-feriae.itch.io/",
+            "roles": [],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-a361c1b5-9015-40e1-952f-e9599a6efd98",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://ecclesia-feriae.itch.io/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-6879792e-3f37-4c13-b690-972ec1ef75fe",
+            "platform": "furaffinity",
+            "label": "Furaffinity",
+            "url": "https://www.furaffinity.net/user/ecclesia",
+            "roles": [],
+            "public": true
+          },
+          {
+            "id": "link-ce163f97-4195-45ce-be48-767e03b5a218",
+            "platform": "carrd",
+            "label": "Fur Affinity",
+            "url": "https://ecclesia-feriae.carrd.co/",
+            "roles": [
+              "hub"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-1ccd65d1-b473-41fb-a387-8c19e4a4c718",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/EcclesiaFeriae",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-bb29ffd7-09c3-4589-a73b-c323ae241b3c",
+            "platform": "linktree",
+            "label": "LinkTree",
+            "url": "https://linktr.ee/ecclesiaferiae",
+            "roles": [
+              "hub"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-68cbde1e-5f4d-47f6-994a-000c4181de96",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/EcclesiaFeriae",
+            "roles": [
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-ed6b43cd-854f-46f2-be25-bdcaf9e870b9",
+            "platform": "bluesky",
+            "label": "BlueSky",
+            "url": "https://bsky.app/profile/ecclesiaferiae.bsky.social",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -1884,25 +3924,80 @@
     "appliedAt": "2026-11-22T21:23:59.269Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "developerIds"
+        "field": "developerIds",
+        "before": [],
+        "after": [
+          "dev-ecclesia-feriae-42a294f95881816f"
+        ]
       },
       {
-        "field": "releaseStatus"
+        "field": "releaseStatus",
+        "before": "not_collected",
+        "after": "cancelled"
       },
       {
-        "field": "engine"
+        "field": "engine",
+        "after": "Ren'Py"
       },
       {
-        "field": "dates"
+        "field": "dates",
+        "after": {
+          "lastActivity": {
+            "date": "2025-03-24",
+            "kind": "devlog",
+            "sourceUrl": "https://ecclesia-feriae.itch.io/st-maria-village/devlog/911547/a-question-and-some-appreciation"
+          }
+        }
       },
       {
-        "field": "localization"
+        "field": "localization",
+        "before": {
+          "uk": "available",
+          "ru": "not_collected"
+        },
+        "after": {
+          "uk": "available",
+          "ru": "unavailable"
+        }
       },
       {
-        "field": "links"
+        "field": "links",
+        "before": [
+          {
+            "id": "link-f7cc1e4d7f4f5cc2ba9cf47b",
+            "platform": "steam",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/2900860/",
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-f7cc1e4d7f4f5cc2ba9cf47b",
+            "platform": "steam",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/2900860/",
+            "public": true
+          },
+          {
+            "id": "link-12cbc217-9db1-4a09-8015-34a5220f6944",
+            "platform": "itch",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Itch",
+            "url": "https://ecclesia-feriae.itch.io/st-maria-village",
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -1916,12 +4011,14 @@
     "appliedAt": "2026-11-22T21:33:40.446Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "cover"
+        "field": "cover",
+        "before": null,
+        "after": "/covers/The Silver Lining.png"
       }
-    ]
+    ],
+    "valuesApproximate": true
   },
   {
     "id": "history-5f1cab82-d8cc-454f-a860-9ff7f6e59051",
@@ -1933,12 +4030,14 @@
     "appliedAt": "2026-11-22T21:37:21.700Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "cover"
+        "field": "cover",
+        "before": "/covers/test-game-1.webp",
+        "after": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4546480/17f522d0c434130ddab193b3d70fac4f8daee8f5/library_capsule_2x.jpg?t=1779820561"
       }
-    ]
+    ],
+    "valuesApproximate": true
   },
   {
     "id": "history-66ca15ec-1acd-4ac8-bf64-6a4c001a11f1",
@@ -1950,10 +4049,11 @@
     "appliedAt": "2026-11-22T21:40:10.869Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "cover"
+        "field": "cover",
+        "before": null,
+        "after": "https://img.itch.zone/aW1hZ2UvMTg4NDgwOS8xMzU3NzQwNi5qcGc=/original/s3SIUE.jpg"
       }
     ]
   },
@@ -1967,12 +4067,13 @@
     "appliedAt": "2026-11-22T21:43:15.304Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "avatar"
+        "field": "avatar",
+        "after": "https://i.postimg.cc/fWVVbPY0/Viktor-Black.png"
       }
-    ]
+    ],
+    "valuesApproximate": true
   },
   {
     "id": "history-1d323911-6a2e-4b95-9f25-11d7c3b7beb9",
@@ -1984,13 +4085,20 @@
     "appliedAt": "2026-11-22T21:45:37.714Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "dates"
+        "field": "dates",
+        "after": {
+          "lastActivity": {
+            "date": "2023-01-18",
+            "kind": "game_update"
+          }
+        }
       },
       {
-        "field": "cover"
+        "field": "cover",
+        "before": null,
+        "after": "/covers/Gates Motel.jpg"
       }
     ]
   },
@@ -2004,10 +4112,11 @@
     "appliedAt": "2026-11-22T21:46:42.011Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "cover"
+        "field": "cover",
+        "before": null,
+        "after": "https://img.itch.zone/aW1hZ2UvMTg4MTU2Lzg4MDAyMy5wbmc=/315x250%23c/A31gGn.png"
       }
     ]
   },
@@ -2021,18 +4130,46 @@
     "appliedAt": "2026-11-22T21:49:58.518Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "dates"
+        "field": "dates",
+        "after": {
+          "lastActivity": {
+            "date": "2024-05-18",
+            "kind": "game_update",
+            "sourceUrl": "https://www.patreon.com/VBPRODEV/posts/dungeons-of-nul-104481412"
+          }
+        }
       },
       {
-        "field": "cover"
+        "field": "cover",
+        "before": null,
+        "after": "/covers/The Dungeons of N’ul.jpg"
       },
       {
-        "field": "links"
+        "field": "links",
+        "before": [
+          {
+            "id": "link-a34da643-0393-4b04-8b2c-73b5bffdb913",
+            "platform": "steam",
+            "roles": [],
+            "label": "Steam",
+            "url": "https://store.steampowered.com/search/?developer=Viktor%20Black&snr=1_5_9__2000",
+            "public": true
+          },
+          {
+            "id": "link-8ddfe76d-68cc-4d66-83ee-c8eb6ba07971",
+            "platform": "discord",
+            "roles": [],
+            "label": "Discord",
+            "url": "https://discordapp.com/invite/fdHGEyA",
+            "public": true
+          }
+        ],
+        "after": []
       }
-    ]
+    ],
+    "valuesApproximate": true
   },
   {
     "id": "history-392a00d3-028d-4cd4-9d33-532416ac05c7",
@@ -2044,13 +4181,36 @@
     "appliedAt": "2026-11-23T19:47:57.176Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "links"
+        "field": "links",
+        "before": [],
+        "after": [
+          {
+            "id": "link-dec72bbe-7fa9-4765-be9a-d64dac5b7bb7",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/curator/28933497-Dark-Light-Studio/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-8626ddd2-9bde-4add-8357-e655a5a3e737",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/darklightstudi2",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
       },
       {
-        "field": "avatar"
+        "field": "avatar",
+        "after": "https://i.postimg.cc/SRcYPjhr/Dark-Light-Studio.png"
       }
     ]
   },
@@ -2064,10 +4224,10 @@
     "appliedAt": "2026-11-23T19:49:29.999Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "avatar"
+        "field": "avatar",
+        "after": "https://i.postimg.cc/9FkX5Cx3/Hon-Hon-Maid.png"
       }
     ]
   },
@@ -2081,10 +4241,10 @@
     "appliedAt": "2026-11-23T19:51:05.976Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "avatar"
+        "field": "avatar",
+        "after": "https://i.postimg.cc/cLBGXWt5/ND-Ferret-Studio.png"
       }
     ]
   },
@@ -2098,16 +4258,27 @@
     "appliedAt": "2026-11-23T19:53:06.468Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "developerIds"
+        "field": "developerIds",
+        "before": [],
+        "after": [
+          "dev-darklight-studio-feb104d58f2cbe06"
+        ]
       },
       {
-        "field": "releaseStatus"
+        "field": "releaseStatus",
+        "before": "not_collected",
+        "after": "released"
       },
       {
-        "field": "dates"
+        "field": "dates",
+        "after": {
+          "lastActivity": {
+            "date": "2023",
+            "kind": "game_update"
+          }
+        }
       }
     ]
   },
@@ -2121,13 +4292,36 @@
     "appliedAt": "2026-11-23T20:04:26.230Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "links"
+        "field": "links",
+        "before": [],
+        "after": [
+          {
+            "id": "link-57e0ac44-4863-48d5-9037-1d776f9a1a64",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/developer/milk-poison",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-bd7aeccb-a807-4743-b1bb-8cf644a67587",
+            "platform": "tg",
+            "label": "Telegram",
+            "url": "https://t.me/milkpoison",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ]
       },
       {
-        "field": "avatar"
+        "field": "avatar",
+        "after": "https://i.postimg.cc/cHVH7WVN/Milk-Poison.png"
       }
     ]
   },
@@ -2161,19 +4355,36 @@
     "appliedAt": "2026-11-23T20:08:58.595Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "releaseStatus"
+        "field": "releaseStatus",
+        "before": "not_collected",
+        "after": "released"
       },
       {
-        "field": "year"
+        "field": "year",
+        "before": null,
+        "after": 2024
       },
       {
-        "field": "dates"
+        "field": "dates",
+        "after": {
+          "releaseMilestone": {
+            "date": "2024-02-27",
+            "kind": "full_release"
+          }
+        }
       },
       {
-        "field": "localization"
+        "field": "localization",
+        "before": {
+          "uk": "not_collected",
+          "ru": "not_collected"
+        },
+        "after": {
+          "uk": "unavailable",
+          "ru": "unavailable"
+        }
       }
     ]
   },
@@ -2187,16 +4398,32 @@
     "appliedAt": "2026-11-23T20:10:21.029Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "year"
+        "field": "year",
+        "before": null,
+        "after": 2021
       },
       {
-        "field": "dates"
+        "field": "dates",
+        "after": {
+          "releaseMilestone": {
+            "date": "2021-02-11",
+            "kind": "full_release",
+            "sourceUrl": "https://store.steampowered.com/app/1383620/Lifesigns/"
+          }
+        }
       },
       {
-        "field": "localization"
+        "field": "localization",
+        "before": {
+          "uk": "not_collected",
+          "ru": "not_collected"
+        },
+        "after": {
+          "uk": "unavailable",
+          "ru": "unavailable"
+        }
       }
     ]
   },
@@ -2210,10 +4437,11 @@
     "appliedAt": "2026-11-23T20:10:37.133Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "releaseStatus"
+        "field": "releaseStatus",
+        "before": "not_collected",
+        "after": "released"
       }
     ]
   },
@@ -2253,31 +4481,81 @@
     "appliedAt": "2026-11-24T18:12:41.797Z",
     "origin": "editor",
     "action": "created",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "id"
+        "field": "id",
+        "after": "dev-frazunk-69bfca5458f95be4"
       },
       {
-        "field": "slug"
+        "field": "slug",
+        "after": "frazunk"
       },
       {
-        "field": "name"
+        "field": "name",
+        "after": "Frazunk"
       },
       {
-        "field": "country"
+        "field": "country",
+        "after": "Україна"
       },
       {
-        "field": "type"
+        "field": "type",
+        "after": "person"
       },
       {
-        "field": "aliases"
+        "field": "aliases",
+        "after": []
       },
       {
-        "field": "links"
+        "field": "links",
+        "after": [
+          {
+            "id": "link-ce197e70-5b40-4651-be5a-34814c46294a",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/fr4zunk",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-3663f8ee-28eb-4a0d-a975-89322b58a155",
+            "platform": "pixiv",
+            "label": "Pixiv",
+            "url": "https://www.pixiv.net/en/users/39855865",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-5b064d01-275d-4c6b-99a9-2147f689f993",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://itch.io/profile/frazunk",
+            "roles": [
+              "distribution",
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-6f85bd81-63ec-4c76-a75d-376a0dd3c2ab",
+            "platform": "dlsite",
+            "label": "DLsite",
+            "url": "https://www.dlsite.com/maniax/circle/profile/=/maker_id/RG72148.html",
+            "roles": [
+              "distribution",
+              "support"
+            ],
+            "public": true
+          }
+        ]
       },
       {
-        "field": "avatar"
+        "field": "avatar",
+        "after": "https://i.postimg.cc/j5BxzpMS/Frazunk.png"
       },
       {
         "field": "profile"
@@ -2294,10 +4572,81 @@
     "appliedAt": "2026-11-25T12:32:22.812Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "links"
+        "field": "links",
+        "before": [
+          {
+            "id": "link-a1c7d81e-2c83-4655-9a10-57f9f5897400",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://itch.io/profile/ndferretstudio",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-486ab306-038c-4b50-a6a7-1a68a5bbc625",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/NDFerretStudio",
+            "roles": [
+              "distribution",
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-ea361754-84fc-4ffd-b861-2a619b11a1c2",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/Niroh30450868",
+            "roles": [],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-a1c7d81e-2c83-4655-9a10-57f9f5897400",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://itch.io/profile/ndferretstudio",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-486ab306-038c-4b50-a6a7-1a68a5bbc625",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/NDFerretStudio",
+            "roles": [
+              "distribution",
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-ea361754-84fc-4ffd-b861-2a619b11a1c2",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/Niroh30450868",
+            "roles": [],
+            "public": true
+          },
+          {
+            "id": "link-987871e6-7c74-4902-973d-a1673ce1efc5",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/mdj99HFPbn",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -2311,10 +4660,91 @@
     "appliedAt": "2026-11-25T12:33:00.539Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "links"
+        "field": "links",
+        "before": [
+          {
+            "id": "link-a1c7d81e-2c83-4655-9a10-57f9f5897400",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://itch.io/profile/ndferretstudio",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-486ab306-038c-4b50-a6a7-1a68a5bbc625",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/NDFerretStudio",
+            "roles": [
+              "distribution",
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-ea361754-84fc-4ffd-b861-2a619b11a1c2",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/Niroh30450868",
+            "roles": [],
+            "public": true
+          },
+          {
+            "id": "link-987871e6-7c74-4902-973d-a1673ce1efc5",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/mdj99HFPbn",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-a1c7d81e-2c83-4655-9a10-57f9f5897400",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://itch.io/profile/ndferretstudio",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-486ab306-038c-4b50-a6a7-1a68a5bbc625",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/cw/NDFerretStudio",
+            "roles": [
+              "distribution",
+              "support"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-ea361754-84fc-4ffd-b861-2a619b11a1c2",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/NDFerretStudio",
+            "roles": [],
+            "public": true
+          },
+          {
+            "id": "link-987871e6-7c74-4902-973d-a1673ce1efc5",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/mdj99HFPbn",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -2328,10 +4758,11 @@
     "appliedAt": "2026-11-25T12:33:40.747Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "country"
+        "field": "country",
+        "before": "Не встановлено",
+        "after": "Україна"
       }
     ]
   },
@@ -2345,10 +4776,127 @@
     "appliedAt": "2026-11-25T13:01:45.006Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "links"
+        "field": "links",
+        "before": [
+          {
+            "id": "link-908998f8-ccd7-45f7-8245-f19bf5de78a0",
+            "platform": "linktree",
+            "label": "LinkTree",
+            "url": "https://linktr.ee/sphenodaile",
+            "roles": [
+              "hub"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-908998f8-ccd7-45f7-8245-f19bf5de78a0",
+            "platform": "linktree",
+            "label": "LinkTree",
+            "url": "https://linktr.ee/sphenodaile",
+            "roles": [
+              "hub"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-7e583e42-e136-4015-8a07-02e97df4e2c6",
+            "platform": "patreon",
+            "label": "Patreon",
+            "url": "https://www.patreon.com/sphenodaile",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-94deb6d3-c334-43e5-b2bf-be22903a4f4b",
+            "platform": "yt",
+            "label": "YouTube",
+            "url": "https://www.youtube.com/@Sphenodaile",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-3b8caf4f-ae51-49ff-9833-8e1ff0895651",
+            "platform": "bluesky",
+            "label": "BlueSky",
+            "url": "http://sphenodaile.bsky.social/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-24de5fcb-7359-490b-9208-d94178c6ed1b",
+            "platform": "twitter",
+            "label": "Twitter (NSFW)",
+            "url": "https://x.com/sphenodaile",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-ecac9ddf-2942-4da3-84ff-145b91f6aedf",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/sphenodaile_dew",
+            "roles": [],
+            "public": true
+          },
+          {
+            "id": "link-d9bcd0d1-0e46-4c08-8b9a-f24a0c872dd7",
+            "platform": "tg",
+            "label": "Telegram",
+            "url": "https://t.me/sphenodaileNSFW",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-e32d2258-e663-4284-ac80-d1ec3e2d22b2",
+            "platform": "pixiv",
+            "label": "Pixiv",
+            "url": "https://www.pixiv.net/en/users/94080299",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-4c688639-c77d-40a2-b255-aea4dcd27b39",
+            "platform": "newgrounds",
+            "label": "Newgrounds",
+            "url": "https://sphenodaile.newgrounds.com/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-5da3d30d-5707-4e69-b145-74e6b5ad3011",
+            "platform": "instagram",
+            "label": "Instagram",
+            "url": "https://www.instagram.com/sphenodaile_nsfw/",
+            "roles": [],
+            "public": true
+          },
+          {
+            "id": "link-e12d844f-d423-470b-b0cf-a26d9f885645",
+            "platform": "website",
+            "label": "Мерч",
+            "url": "https://www.redbubble.com/people/sphenodaile/shop?asc=u",
+            "roles": [],
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -2362,13 +4910,56 @@
     "appliedAt": "2026-11-25T13:12:07.865Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "links"
+        "field": "links",
+        "before": [],
+        "after": [
+          {
+            "id": "link-4b7298af-2441-4848-add4-12b0599bc4de",
+            "platform": "linktree",
+            "label": "LinkTree",
+            "url": "https://linktr.ee/penguinludvig",
+            "roles": [
+              "hub"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-8c3c090f-826d-48cb-aa92-3643ef6f485d",
+            "platform": "bsky",
+            "label": "Bluesky",
+            "url": "https://bsky.app/profile/penguinludvig.bsky.social",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-0d5c458d-e6b1-4e20-9136-e97f65dd7679",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://itch.io/profile/penguinludvig",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-c7762d7b-d5cb-47d0-b23b-0f7e092009a1",
+            "platform": "twitter",
+            "label": "Twitter",
+            "url": "https://x.com/PenguinLudvig",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
       },
       {
-        "field": "avatar"
+        "field": "avatar",
+        "after": "https://i.postimg.cc/5tpsWShV/Ludvig.png"
       }
     ]
   },
@@ -2382,10 +4973,17 @@
     "appliedAt": "2026-11-25T15:18:25.720Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "localization"
+        "field": "localization",
+        "before": {
+          "uk": "available",
+          "ru": "not_collected"
+        },
+        "after": {
+          "uk": "available",
+          "ru": "available"
+        }
       }
     ]
   },
@@ -2399,13 +4997,26 @@
     "appliedAt": "2026-11-25T15:23:53.166Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "links"
+        "field": "links",
+        "before": [],
+        "after": [
+          {
+            "id": "link-7fc4b6d7-016a-4fc4-be57-2a165748d247",
+            "platform": "itch",
+            "label": "Itch",
+            "url": "https://call-of-beyond-team.itch.io/",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ]
       },
       {
-        "field": "avatar"
+        "field": "avatar",
+        "after": "https://i.postimg.cc/8C4sdtYH/Call-of-Beyond-Team.png"
       }
     ]
   },
@@ -2419,10 +5030,17 @@
     "appliedAt": "2026-11-25T15:25:24.895Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "localization"
+        "field": "localization",
+        "before": {
+          "uk": "available",
+          "ru": "not_collected"
+        },
+        "after": {
+          "uk": "available",
+          "ru": "available"
+        }
       }
     ]
   },
@@ -2436,13 +5054,26 @@
     "appliedAt": "2026-11-25T15:28:15.082Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "links"
+        "field": "links",
+        "before": [],
+        "after": [
+          {
+            "id": "link-0afab318-8690-4d1c-bc1a-a881334c5f51",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/curator/45981182-SpacePine-Development/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ]
       },
       {
-        "field": "avatar"
+        "field": "avatar",
+        "after": "https://i.postimg.cc/CL41pvFP/Space-Pine-Development.png"
       }
     ]
   },
@@ -2456,10 +5087,43 @@
     "appliedAt": "2026-11-25T15:29:15.684Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "links"
+        "field": "links",
+        "before": [
+          {
+            "id": "link-0afab318-8690-4d1c-bc1a-a881334c5f51",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/curator/45981182-SpacePine-Development/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-0afab318-8690-4d1c-bc1a-a881334c5f51",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/curator/45981182-SpacePine-Development/",
+            "roles": [
+              "other"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-95070790-e411-4976-9b7a-6515dd53ed24",
+            "platform": "discord",
+            "label": "Discord",
+            "url": "https://discord.com/invite/Be78KC4FQE",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -2473,13 +5137,20 @@
     "appliedAt": "2026-11-25T15:58:23.510Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "year"
+        "field": "year",
+        "before": null,
+        "after": 2026
       },
       {
-        "field": "dates"
+        "field": "dates",
+        "after": {
+          "releaseMilestone": {
+            "date": "2026",
+            "kind": "full_release"
+          }
+        }
       }
     ]
   },
@@ -2493,16 +5164,31 @@
     "appliedAt": "2026-11-25T16:03:54.996Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "year"
+        "field": "year",
+        "before": null,
+        "after": 2026
       },
       {
-        "field": "dates"
+        "field": "dates",
+        "after": {
+          "releaseMilestone": {
+            "date": "2026-11-12",
+            "kind": "full_release"
+          }
+        }
       },
       {
-        "field": "localization"
+        "field": "localization",
+        "before": {
+          "uk": "available",
+          "ru": "not_collected"
+        },
+        "after": {
+          "uk": "available",
+          "ru": "available"
+        }
       }
     ]
   },
@@ -2516,19 +5202,37 @@
     "appliedAt": "2026-11-25T16:07:50.897Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "releaseStatus"
+        "field": "releaseStatus",
+        "before": "not_collected",
+        "after": "released"
       },
       {
-        "field": "year"
+        "field": "year",
+        "before": null,
+        "after": 2024
       },
       {
-        "field": "dates"
+        "field": "dates",
+        "after": {
+          "releaseMilestone": {
+            "date": "2024-02-27",
+            "kind": "full_release",
+            "sourceUrl": "https://store.steampowered.com/app/2812800/For_Ever_Melancholia/"
+          }
+        }
       },
       {
-        "field": "localization"
+        "field": "localization",
+        "before": {
+          "uk": "not_collected",
+          "ru": "not_collected"
+        },
+        "after": {
+          "uk": "unavailable",
+          "ru": "unavailable"
+        }
       }
     ]
   },
@@ -2542,10 +5246,10 @@
     "appliedAt": "2026-11-25T16:09:07.961Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "avatar"
+        "field": "avatar",
+        "after": "https://i.postimg.cc/XNBLLzf8/Mr-Star-Raccon.png"
       }
     ]
   },
@@ -2559,12 +5263,20 @@
     "appliedAt": "2026-11-25T16:09:41.180Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "localization"
+        "field": "localization",
+        "before": {
+          "uk": "available",
+          "ru": "not_collected"
+        },
+        "after": {
+          "uk": "available",
+          "ru": "available"
+        }
       }
-    ]
+    ],
+    "valuesApproximate": true
   },
   {
     "id": "history-71c55bcc-074f-4d85-b497-b1e9cefb64f1",
@@ -2576,13 +5288,26 @@
     "appliedAt": "2026-11-25T16:26:53.790Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "links"
+        "field": "links",
+        "before": [],
+        "after": [
+          {
+            "id": "link-8baee1a9-a62b-47b7-984e-f8b340cd7bfa",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/publisher/milk-poison",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ]
       },
       {
-        "field": "avatar"
+        "field": "avatar",
+        "after": "https://i.postimg.cc/cHVH7WVN/Milk-Poison.png"
       }
     ]
   },
@@ -2596,12 +5321,46 @@
     "appliedAt": "2026-11-25T16:29:58.025Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "links"
+        "field": "links",
+        "before": [
+          {
+            "id": "link-8baee1a9-a62b-47b7-984e-f8b340cd7bfa",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/publisher/milk-poison",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-8baee1a9-a62b-47b7-984e-f8b340cd7bfa",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/publisher/milk-poison",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-360dfbb4-0109-4ce4-8525-e86aa7e0fc6c",
+            "platform": "tg",
+            "label": "Telegram",
+            "url": "https://t.me/milkpoison",
+            "roles": [
+              "community"
+            ],
+            "public": true
+          }
+        ]
       }
-    ]
+    ],
+    "valuesApproximate": true
   },
   {
     "id": "history-81064d38-f029-4555-80ac-8a044d24b2fe",
@@ -2613,10 +5372,11 @@
     "appliedAt": "2026-11-25T19:32:29.528Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "cover"
+        "field": "cover",
+        "before": null,
+        "after": "/covers/New Life with Aunt.jpg"
       }
     ]
   },
@@ -2630,16 +5390,47 @@
     "appliedAt": "2026-11-26T20:20:02.556Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "engine"
+        "field": "engine",
+        "before": null,
+        "after": "Unreal Engine"
       },
       {
-        "field": "localization"
+        "field": "localization",
+        "before": {
+          "uk": "not_collected",
+          "ru": "not_collected"
+        },
+        "after": {
+          "uk": "unavailable",
+          "ru": "available"
+        }
       },
       {
-        "field": "links"
+        "field": "links",
+        "before": [
+          {
+            "id": "link-6d9a5cde-d49c-47ed-b472-15e774988fee",
+            "platform": "steam",
+            "roles": [],
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/1602920/The_Last_Barbarian/",
+            "public": true
+          }
+        ],
+        "after": [
+          {
+            "id": "link-6d9a5cde-d49c-47ed-b472-15e774988fee",
+            "platform": "steam",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/1602920/The_Last_Barbarian/",
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -2653,13 +5444,36 @@
     "appliedAt": "2026-11-26T20:25:40.896Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "links"
+        "field": "links",
+        "before": [],
+        "after": [
+          {
+            "id": "link-46724839-0e94-4be9-be68-280afcf931a1",
+            "platform": "steam",
+            "label": "Steam",
+            "url": "https://store.steampowered.com/curator/45722912",
+            "roles": [
+              "distribution"
+            ],
+            "public": true
+          },
+          {
+            "id": "link-d899dd3b-3b46-4ae5-a149-4f0c025afc55",
+            "platform": "website",
+            "label": "Офіційний сайт",
+            "url": "https://www.virtualgirlfriend.uk/",
+            "roles": [
+              "official"
+            ],
+            "public": true
+          }
+        ]
       },
       {
-        "field": "avatar"
+        "field": "avatar",
+        "after": "https://i.postimg.cc/CxCx7gtz/Soer-Game-Studio.png"
       }
     ]
   },
@@ -2673,16 +5487,32 @@
     "appliedAt": "2026-11-26T20:26:55.632Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "year"
+        "field": "year",
+        "before": null,
+        "after": 2025
       },
       {
-        "field": "dates"
+        "field": "dates",
+        "after": {
+          "releaseMilestone": {
+            "date": "2025-07-30",
+            "kind": "full_release",
+            "sourceUrl": "https://store.steampowered.com/app/3710450/Virtual_Girlfriend"
+          }
+        }
       },
       {
-        "field": "localization"
+        "field": "localization",
+        "before": {
+          "uk": "available",
+          "ru": "not_collected"
+        },
+        "after": {
+          "uk": "available",
+          "ru": "unavailable"
+        }
       }
     ]
   },
@@ -2696,34 +5526,79 @@
     "appliedAt": "2026-11-26T20:28:51.787Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "title"
+        "field": "title",
+        "before": "Тестова гра 2",
+        "after": ""
       },
       {
-        "field": "originalTitle"
+        "field": "originalTitle",
+        "before": "Test Game 2",
+        "after": "https://store.steampowered.com/app/3333940/Virtual_Girlfriend_Lia"
       },
       {
-        "field": "developerIds"
+        "field": "developerIds",
+        "before": [
+          "studio-002"
+        ],
+        "after": [
+          "dev-soergamestudio-f8d2a9184c4de64d"
+        ]
       },
       {
-        "field": "releaseStatus"
+        "field": "releaseStatus",
+        "before": "in_development",
+        "after": "released"
       },
       {
-        "field": "year"
+        "field": "year",
+        "before": null,
+        "after": 2025
       },
       {
-        "field": "dates"
+        "field": "dates",
+        "after": {
+          "releaseMilestone": {
+            "date": "2025-01-30",
+            "kind": "full_release",
+            "sourceUrl": "https://store.steampowered.com/app/3333940/Virtual_Girlfriend_Lia"
+          }
+        }
       },
       {
-        "field": "genres"
+        "field": "genres",
+        "before": [
+          "Стратегія"
+        ],
+        "after": []
       },
       {
-        "field": "localization"
+        "field": "localization",
+        "before": {
+          "uk": "not_collected",
+          "ru": "not_collected"
+        },
+        "after": {
+          "uk": "available",
+          "ru": "unavailable"
+        }
       },
       {
-        "field": "links"
+        "field": "links",
+        "before": [],
+        "after": [
+          {
+            "id": "link-75bcf690-27ce-46a6-9568-8d5e0ecd8b1b",
+            "platform": "steam",
+            "roles": [
+              "distribution"
+            ],
+            "label": "Steam",
+            "url": "https://store.steampowered.com/app/3333940/Virtual_Girlfriend_Lia",
+            "public": true
+          }
+        ]
       }
     ]
   },
@@ -2737,10 +5612,11 @@
     "appliedAt": "2026-11-26T20:29:07.235Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "originalTitle"
+        "field": "originalTitle",
+        "before": "https://store.steampowered.com/app/3333940/Virtual_Girlfriend_Lia",
+        "after": "Virtual Girlfriend Lia"
       }
     ]
   },
@@ -2754,12 +5630,20 @@
     "appliedAt": "2026-11-26T20:30:11.916Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "aliases"
+        "field": "aliases",
+        "before": [],
+        "after": [
+          {
+            "name": "Soer Game Sudio",
+            "platform": "steam",
+            "sourceUrl": "https://store.steampowered.com/app/3333940/Virtual_Girlfriend_Lia/"
+          }
+        ]
       }
-    ]
+    ],
+    "valuesApproximate": true
   },
   {
     "id": "history-6db21a7d-532f-4327-8725-6f026a4c4a0c",
@@ -2771,10 +5655,11 @@
     "appliedAt": "2026-11-27T12:14:53.158Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "localization.ru"
+        "field": "localization.ru",
+        "before": "not_collected",
+        "after": "available"
       }
     ]
   },
@@ -2788,10 +5673,11 @@
     "appliedAt": "2026-11-27T16:11:16.537Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "localization.ru"
+        "field": "localization.ru",
+        "before": "not_collected",
+        "after": "available"
       }
     ]
   },
@@ -2805,10 +5691,11 @@
     "appliedAt": "2026-11-27T16:12:30.320Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "localization.ru"
+        "field": "localization.ru",
+        "before": "not_collected",
+        "after": "available"
       }
     ]
   },
@@ -2822,10 +5709,11 @@
     "appliedAt": "2026-11-27T16:12:33.942Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "localization.ru"
+        "field": "localization.ru",
+        "before": "not_collected",
+        "after": "available"
       }
     ]
   },
@@ -2839,10 +5727,11 @@
     "appliedAt": "2026-11-27T16:12:35.683Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "localization.ru"
+        "field": "localization.ru",
+        "before": "not_collected",
+        "after": "available"
       }
     ]
   },
@@ -2856,10 +5745,11 @@
     "appliedAt": "2026-11-27T16:12:41.037Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "localization.ru"
+        "field": "localization.ru",
+        "before": "not_collected",
+        "after": "available"
       }
     ]
   },
@@ -2873,10 +5763,11 @@
     "appliedAt": "2026-11-27T16:12:53.581Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "localization.ru"
+        "field": "localization.ru",
+        "before": "not_collected",
+        "after": "available"
       }
     ]
   },
@@ -2890,10 +5781,11 @@
     "appliedAt": "2026-11-27T16:12:58.007Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "localization.ru"
+        "field": "localization.ru",
+        "before": "not_collected",
+        "after": "available"
       }
     ]
   },
@@ -2907,10 +5799,11 @@
     "appliedAt": "2026-11-27T16:13:13.631Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "localization.ru"
+        "field": "localization.ru",
+        "before": "not_collected",
+        "after": "available"
       }
     ]
   },
@@ -2924,10 +5817,11 @@
     "appliedAt": "2026-11-27T16:13:33.702Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "localization.ru"
+        "field": "localization.ru",
+        "before": "not_collected",
+        "after": "available"
       }
     ]
   },
@@ -2941,10 +5835,11 @@
     "appliedAt": "2026-11-27T16:13:39.026Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "localization.ru"
+        "field": "localization.ru",
+        "before": "not_collected",
+        "after": "available"
       }
     ]
   },
@@ -2958,10 +5853,11 @@
     "appliedAt": "2026-11-27T16:13:50.617Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "localization.ru"
+        "field": "localization.ru",
+        "before": "not_collected",
+        "after": "available"
       }
     ]
   },
@@ -2975,10 +5871,11 @@
     "appliedAt": "2026-11-27T16:14:07.666Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "localization.ru"
+        "field": "localization.ru",
+        "before": "not_collected",
+        "after": "available"
       }
     ]
   },
@@ -2992,13 +5889,19 @@
     "appliedAt": "2026-11-27T16:14:31.933Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "year"
+        "field": "year",
+        "before": null,
+        "after": 2026
       },
       {
-        "field": "dates.releaseMilestone"
+        "field": "dates.releaseMilestone",
+        "after": {
+          "date": "2026-02-21",
+          "kind": "full_release",
+          "sourceUrl": "https://store.steampowered.com/app/4220540/"
+        }
       }
     ]
   },
@@ -3012,13 +5915,19 @@
     "appliedAt": "2026-11-27T16:15:09.575Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "year"
+        "field": "year",
+        "before": null,
+        "after": 2026
       },
       {
-        "field": "dates.releaseMilestone"
+        "field": "dates.releaseMilestone",
+        "after": {
+          "date": "2026-02-14",
+          "kind": "full_release",
+          "sourceUrl": "https://store.steampowered.com/app/4220470/"
+        }
       }
     ]
   },
@@ -3032,13 +5941,19 @@
     "appliedAt": "2026-11-27T16:15:15.424Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "year"
+        "field": "year",
+        "before": null,
+        "after": 2026
       },
       {
-        "field": "dates.releaseMilestone"
+        "field": "dates.releaseMilestone",
+        "after": {
+          "date": "2026-02-07",
+          "kind": "full_release",
+          "sourceUrl": "https://store.steampowered.com/app/4219490/"
+        }
       }
     ]
   },
@@ -3052,13 +5967,19 @@
     "appliedAt": "2026-11-27T16:15:19.247Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "year"
+        "field": "year",
+        "before": null,
+        "after": 2026
       },
       {
-        "field": "dates.releaseMilestone"
+        "field": "dates.releaseMilestone",
+        "after": {
+          "date": "2026-01-16",
+          "kind": "full_release",
+          "sourceUrl": "https://store.steampowered.com/app/4188460/"
+        }
       }
     ]
   },
@@ -3072,13 +5993,19 @@
     "appliedAt": "2026-11-27T16:15:23.071Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "year"
+        "field": "year",
+        "before": null,
+        "after": 2026
       },
       {
-        "field": "dates.releaseMilestone"
+        "field": "dates.releaseMilestone",
+        "after": {
+          "date": "2026-01-30",
+          "kind": "full_release",
+          "sourceUrl": "https://store.steampowered.com/app/4188100/"
+        }
       }
     ]
   },
@@ -3092,13 +6019,19 @@
     "appliedAt": "2026-11-27T16:15:27.614Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "year"
+        "field": "year",
+        "before": null,
+        "after": 2026
       },
       {
-        "field": "dates.releaseMilestone"
+        "field": "dates.releaseMilestone",
+        "after": {
+          "date": "2026-01-23",
+          "kind": "full_release",
+          "sourceUrl": "https://store.steampowered.com/app/4186830/"
+        }
       }
     ]
   },
@@ -3112,13 +6045,19 @@
     "appliedAt": "2026-11-27T16:15:30.992Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "year"
+        "field": "year",
+        "before": null,
+        "after": 2024
       },
       {
-        "field": "dates.releaseMilestone"
+        "field": "dates.releaseMilestone",
+        "after": {
+          "date": "2024-04-26",
+          "kind": "full_release",
+          "sourceUrl": "https://store.steampowered.com/app/2587950/"
+        }
       }
     ]
   },
@@ -3132,13 +6071,19 @@
     "appliedAt": "2026-11-27T16:15:34.267Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "year"
+        "field": "year",
+        "before": null,
+        "after": 2023
       },
       {
-        "field": "dates.releaseMilestone"
+        "field": "dates.releaseMilestone",
+        "after": {
+          "date": "2023-03-02",
+          "kind": "full_release",
+          "sourceUrl": "https://store.steampowered.com/app/2251510/"
+        }
       }
     ]
   },
@@ -3152,13 +6097,19 @@
     "appliedAt": "2026-11-27T16:15:38.214Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "year"
+        "field": "year",
+        "before": null,
+        "after": 2022
       },
       {
-        "field": "dates.releaseMilestone"
+        "field": "dates.releaseMilestone",
+        "after": {
+          "date": "2022-12-08",
+          "kind": "full_release",
+          "sourceUrl": "https://store.steampowered.com/app/2151700/"
+        }
       }
     ]
   },
@@ -3172,13 +6123,19 @@
     "appliedAt": "2026-11-27T16:15:41.346Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "year"
+        "field": "year",
+        "before": null,
+        "after": 2022
       },
       {
-        "field": "dates.releaseMilestone"
+        "field": "dates.releaseMilestone",
+        "after": {
+          "date": "2022-09-09",
+          "kind": "full_release",
+          "sourceUrl": "https://store.steampowered.com/app/2056970/"
+        }
       }
     ]
   },
@@ -3192,13 +6149,19 @@
     "appliedAt": "2026-11-27T16:15:44.571Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "year"
+        "field": "year",
+        "before": null,
+        "after": 2022
       },
       {
-        "field": "dates.releaseMilestone"
+        "field": "dates.releaseMilestone",
+        "after": {
+          "date": "2022-04-01",
+          "kind": "full_release",
+          "sourceUrl": "https://store.steampowered.com/app/1854970/"
+        }
       }
     ]
   },
@@ -3212,13 +6175,19 @@
     "appliedAt": "2026-11-27T16:15:48.688Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "year"
+        "field": "year",
+        "before": null,
+        "after": 2021
       },
       {
-        "field": "dates.releaseMilestone"
+        "field": "dates.releaseMilestone",
+        "after": {
+          "date": "2021-10-04",
+          "kind": "full_release",
+          "sourceUrl": "https://store.steampowered.com/app/1706820/"
+        }
       }
     ]
   },
@@ -3232,13 +6201,19 @@
     "appliedAt": "2026-11-27T16:15:52.856Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "year"
+        "field": "year",
+        "before": null,
+        "after": 2021
       },
       {
-        "field": "dates.releaseMilestone"
+        "field": "dates.releaseMilestone",
+        "after": {
+          "date": "2021-06-17",
+          "kind": "full_release",
+          "sourceUrl": "https://store.steampowered.com/app/1597430/"
+        }
       }
     ]
   },
@@ -3252,16 +6227,24 @@
     "appliedAt": "2026-11-27T16:16:00.327Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "releaseStatus"
+        "field": "releaseStatus",
+        "before": "not_collected",
+        "after": "released"
       },
       {
-        "field": "year"
+        "field": "year",
+        "before": null,
+        "after": 2021
       },
       {
-        "field": "dates.releaseMilestone"
+        "field": "dates.releaseMilestone",
+        "after": {
+          "date": "2021-10-27",
+          "kind": "full_release",
+          "sourceUrl": "https://store.steampowered.com/app/1749420/"
+        }
       }
     ]
   },
@@ -3275,10 +6258,19 @@
     "appliedAt": "2026-11-27T16:16:16.249Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "dates.releaseMilestone"
+        "field": "dates.releaseMilestone",
+        "before": {
+          "date": "2021-02-11",
+          "kind": "full_release",
+          "sourceUrl": "https://store.steampowered.com/app/1383620/Lifesigns/"
+        },
+        "after": {
+          "date": "2021-02-10",
+          "kind": "full_release",
+          "sourceUrl": "https://store.steampowered.com/app/1383620/"
+        }
       }
     ]
   },
@@ -3292,16 +6284,24 @@
     "appliedAt": "2026-11-27T16:16:22.763Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "releaseStatus"
+        "field": "releaseStatus",
+        "before": "not_collected",
+        "after": "released"
       },
       {
-        "field": "year"
+        "field": "year",
+        "before": null,
+        "after": 2020
       },
       {
-        "field": "dates.releaseMilestone"
+        "field": "dates.releaseMilestone",
+        "after": {
+          "date": "2020-06-24",
+          "kind": "full_release",
+          "sourceUrl": "https://store.steampowered.com/app/1239470/"
+        }
       }
     ]
   },
@@ -3315,16 +6315,24 @@
     "appliedAt": "2026-11-27T16:16:27.949Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "releaseStatus"
+        "field": "releaseStatus",
+        "before": "not_collected",
+        "after": "released"
       },
       {
-        "field": "year"
+        "field": "year",
+        "before": null,
+        "after": 2019
       },
       {
-        "field": "dates.releaseMilestone"
+        "field": "dates.releaseMilestone",
+        "after": {
+          "date": "2019-11-20",
+          "kind": "full_release",
+          "sourceUrl": "https://store.steampowered.com/app/1187190/"
+        }
       }
     ]
   },
@@ -3338,13 +6346,19 @@
     "appliedAt": "2026-11-27T16:16:32.338Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "year"
+        "field": "year",
+        "before": null,
+        "after": 2023
       },
       {
-        "field": "dates.releaseMilestone"
+        "field": "dates.releaseMilestone",
+        "after": {
+          "date": "2023-05-25",
+          "kind": "full_release",
+          "sourceUrl": "https://store.steampowered.com/app/2380590/"
+        }
       }
     ]
   },
@@ -3358,16 +6372,24 @@
     "appliedAt": "2026-11-27T16:16:36.204Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "releaseStatus"
+        "field": "releaseStatus",
+        "before": "not_collected",
+        "after": "released"
       },
       {
-        "field": "year"
+        "field": "year",
+        "before": null,
+        "after": 2023
       },
       {
-        "field": "dates.releaseMilestone"
+        "field": "dates.releaseMilestone",
+        "after": {
+          "date": "2023-03-20",
+          "kind": "full_release",
+          "sourceUrl": "https://store.steampowered.com/app/2301040/"
+        }
       }
     ]
   },
@@ -3381,16 +6403,24 @@
     "appliedAt": "2026-11-27T16:16:40.286Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "releaseStatus"
+        "field": "releaseStatus",
+        "before": "not_collected",
+        "after": "released"
       },
       {
-        "field": "year"
+        "field": "year",
+        "before": null,
+        "after": 2022
       },
       {
-        "field": "dates.releaseMilestone"
+        "field": "dates.releaseMilestone",
+        "after": {
+          "date": "2022-09-27",
+          "kind": "full_release",
+          "sourceUrl": "https://store.steampowered.com/app/2084520/"
+        }
       }
     ]
   },
@@ -3404,18 +6434,27 @@
     "appliedAt": "2026-11-27T16:16:44.259Z",
     "origin": "editor",
     "action": "updated",
-    "fieldsOnly": true,
     "changes": [
       {
-        "field": "releaseStatus"
+        "field": "releaseStatus",
+        "before": "in_development",
+        "after": "released"
       },
       {
-        "field": "year"
+        "field": "year",
+        "before": null,
+        "after": 2026
       },
       {
-        "field": "dates.releaseMilestone"
+        "field": "dates.releaseMilestone",
+        "after": {
+          "date": "2026-10-08",
+          "kind": "full_release",
+          "sourceUrl": "https://store.steampowered.com/app/4373950/"
+        }
       }
-    ]
+    ],
+    "valuesApproximate": true
   },
   {
     "id": "history-8b04fb05-b255-4dac-84d7-f4977f8ef5bd",
