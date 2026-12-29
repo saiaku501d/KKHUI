@@ -441,7 +441,8 @@ function proposalDetail(item, link, editLink) {
   const sourceChanges = (edit.sourceChanges ?? []).map(change =>
     diffHtml(change.before, change.after, `Що змінилося на ${URL.parse(change.url)?.hostname ?? "джерелі"} з минулого разу`, true)).join("");
   // A visitor's suggestion: who signed it (published with the applied edit), its number and the comment (not published).
-  const visitor = edit.author ? `<p class="meta">Підпис: <strong>${escapeHtml(edit.author)}</strong>${edit.ref ? ` · № ${escapeHtml(edit.ref)}` : ""}</p>
+  // The comment shows without a signature too: most visitors do not sign.
+  const visitor = edit.author || edit.comment ? `<p class="meta">${edit.author ? `Підпис: <strong>${escapeHtml(edit.author)}</strong>` : "Без підпису"}${edit.ref ? ` · № ${escapeHtml(edit.ref)}` : ""}</p>
     ${edit.comment ? `<blockquote class="visitor-comment">${escapeHtml(edit.comment)}</blockquote>` : ""}` : "";
   const details = `<h2>${escapeHtml(item.title)}</h2><p class="meta">${escapeHtml(origins[item.origin])} · ${escapeHtml(item.observedAt)}</p>${visitor}
     ${link ? `<p>${link}</p>` : ""}${editLink}

@@ -445,3 +445,9 @@ test('сторінка гри веде на форму пропозиції; ф�
 test('«Скинути рішення» лишає пропозицію відвідувача в черзі (її ніхто не відновить)', () => {
   assert.match(file('scripts/catalog-edits.mjs'), /if \(\["editor", "community"\]\.includes\(edit\.origin\) \|\| edit\.kind === "steamDescription"\) store\.entries\[edit\.id\] = \{edit\};/);
 });
+
+test('панель показує коментар відвідувача й без підпису', () => {
+  const panel = file('scripts/editor-panel.mjs');
+  assert.match(panel, /const visitor = edit\.author \|\| edit\.comment \?/);
+  assert.match(panel, /\$\{edit\.author \? `Підпис: <strong>\$\{escapeHtml\(edit\.author\)\}<\/strong>` : "Без підпису"\}/);
+});
