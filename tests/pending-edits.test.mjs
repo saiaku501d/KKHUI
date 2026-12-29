@@ -59,7 +59,7 @@ test('сайт: рядки «На перевірці» без посилань; 
   assert.equal(pendingTitle(pending.find(edit => edit.action === 'message')), 'Повідомлення');
   const page = file('src/pages/edits/index.astro');
   assert.match(page, /<h2 id="waiting-title">На перевірці/);
-  assert.match(page, /<h2 id="applied-title">Прийняті/);
+  assert.match(page, /<h2 id="history-title">Історія правок/);
   assert.match(page, /noindex>/);
   assert.match(file('src/layouts/BaseLayout.astro'), /<a href="\/edits\/" aria-current=\{current\("\/edits"\)\}>Долучитися<\/a>/);
   assert.match(file('scripts/review-queue.mjs'), /await writePendingEdits\(items, at\(pendingEditsPath\)\);/);

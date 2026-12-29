@@ -271,7 +271,7 @@ test('твердження на сторінках: «Додати твердж�
   assert.match(statements, /\/dispute-claim\/\?\$\{new URLSearchParams\(\{ kind: subject\.kind, id: subject\.id, reason: row\.reason, statement: row\.summary \}\)/);
   const hub = file('src/pages/edits/index.astro');
   assert.match(hub, /item\.kind === 'claim' \? \['Твердження'\] : item\.kind === 'dispute' \? \['Оскарження твердження'\]/);
-  assert.match(hub, /class="action feedback" href=\{feedbackHref\}/);
+  assert.match(hub, /class="action contact" href=\{feedbackHref\}/);
   assert.match(hub, /const feedbackHref = projectContact\?\.url;/, 'адреса — з одного місця');
   assert.equal(JSON.parse(file('src/data/project-links.json')).find(link => link.id === 'project-telegram').url, 'https://t.me/name26626/66');
   const claim = file('src/pages/suggest-claim.astro');
@@ -309,7 +309,7 @@ test('новий розробник — повідомлення з кнопко
     assert.equal(repeated.editor, undefined, 'створювати вдруге нічого');
   }
   assert.match(file('scripts/editor-panel.mjs'), /d\.type === "new_developer" && !item\.developerId/);
-  assert.match(file('src/pages/edits/index.astro'), /<a class="action" href="\/suggest-developer\/"><strong>Запропонувати розробника<\/strong>/);
+  assert.match(file('src/pages/edits/index.astro'), /<a class="action" href="\/suggest-developer\/">Запропонувати розробника<\/a>/);
   assert.match(file('src/pages/suggest-developer.astro'), /kind: 'new_developer', name: values\.get\('name'\)/);
 });
 

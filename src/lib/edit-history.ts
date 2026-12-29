@@ -122,6 +122,13 @@ export function formatHistoryTime(iso: string): string {
   }).format(date);
 }
 
+/** The date of an edit in Kyiv time, e.g. «06.12.2026». */
+export function formatHistoryDate(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return iso;
+  return new Intl.DateTimeFormat('uk-UA', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Europe/Kyiv' }).format(date);
+}
+
 /** A short hint where the edit came from: the Steam app or the site of the source. */
 export function originDetail(sourceUrl?: string): string | undefined {
   if (!sourceUrl) return undefined;

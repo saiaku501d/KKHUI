@@ -96,11 +96,12 @@ test('«Долучитися»: час останньої перевірки д�
   assert.match(page, /\.catch\(\(\) => show\(built\)\)/);
 });
 
-test('«Долучитися»: прийняті повідомлення (твердження, матеріали, нові ігри…) й відхилене — окремо від «На перевірці»', () => {
+test('«Долучитися»: прийняті повідомлення (твердження, матеріали, нові ігри…) й відхилене — в історії, не в «На перевірці»', () => {
   const page = file('src/pages/edits/index.astro');
   assert.match(page, /const messageKinds = new Set\(\['game', 'new_developer', 'news', 'claim', 'dispute', 'material'\]\);/);
   assert.match(page, /item\.status === 'rejected' \|\| \(item\.status === 'accepted' && messageKinds\.has\(item\.kind \?\? ''\)\)/);
-  assert.match(page, /<ul class="rows" data-decided><\/ul>/);
+  assert.match(page, /for \(const item of fresh\.filter\(isDecided\)\) \{/);
+  assert.match(page, /decision: item\.status === 'rejected' \? 'rejected' : 'accepted'/);
   // An accepted edit still waits for the site's update; an accepted message does not.
   assert.match(page, /\? \{ label: 'Прийнято', tone: 'accepted' \}/);
 });
