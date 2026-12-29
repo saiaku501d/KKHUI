@@ -27,7 +27,7 @@ test('віхи в бічній панелі — зірка: у прийнято�
 test('віхи на «Долучитися» (рядки, окремий блок, рядки з Worker) і на сторінці правки — золотий бейдж', () => {
   const edits = file('src/pages/edits/index.astro');
   assert.equal(edits.match(/\{milestoneOf\((edit|entry)\.ref\) && <MilestoneBadge milestone=\{milestoneOf\(\1\.ref\)!\} \/>\}/g).length, 2);
-  assert.match(edits, /<h2 id="milestones-title">Віхи<\/h2>/);
+  assert.match(edits, /<h2 id="milestones-title" class="side-title">Віхи<\/h2>/);
   assert.match(edits, /const milestone = live\.milestones\[item\.ref\];/);
   assert.match(edits, /import '\.\.\/\.\.\/styles\/milestone-badge\.css';/);
   assert.match(file('src/pages/edits/[id].astro'), /\{milestone && <p class="milestone-line"><MilestoneBadge milestone=\{milestone\} \/><span>\{milestone\.about\}<\/span><\/p>\}/);

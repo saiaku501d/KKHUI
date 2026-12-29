@@ -309,7 +309,7 @@ test('новий розробник — повідомлення з кнопко
     assert.equal(repeated.editor, undefined, 'створювати вдруге нічого');
   }
   assert.match(file('scripts/editor-panel.mjs'), /d\.type === "new_developer" && !item\.developerId/);
-  assert.match(file('src/pages/edits/index.astro'), /<a class="action" href="\/suggest-developer\/">Запропонувати розробника<\/a>/);
+  assert.match(file('src/pages/edits/index.astro'), /<a class="action" href="\/suggest-developer\/"><ActionIcon name="user-plus" \/>Запропонувати розробника<\/a>/);
   assert.match(file('src/pages/suggest-developer.astro'), /kind: 'new_developer', name: values\.get\('name'\)/);
 });
 

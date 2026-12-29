@@ -9,7 +9,10 @@ const page = file('src/pages/edits/index.astro');
 test('«Долучитися»: три колонки — віхи ліворуч, правки посередині, кнопки праворуч; бокові «плавають» до кінця сторінки', () => {
   assert.match(page, /grid-template-columns:200px minmax\(0,1fr\) 230px;grid-template-areas:'left center right'/);
   assert.match(page, /\.side\{position:sticky;top:calc\(var\(--header-height\) \+ 18px\)/);
-  assert.match(page, /<aside class="side right" aria-label="Як допомогти">/);
+  assert.match(page, /<aside class="side right" aria-labelledby="actions-title">\s*<h2 id="actions-title" class="side-title">Як допомогти<\/h2>/);
+  // Both side titles on the line of the page's title, not lower.
+  assert.match(page, /\.right\{grid-area:right\}\n  \.left\{grid-area:left\}/);
+  assert.match(page, /<h2 id="milestones-title" class="side-title">Віхи<\/h2>/);
   assert.match(page, /<aside class="side left milestones" aria-labelledby="milestones-title">/);
   // On a phone the ways to help come first.
   assert.match(page, /grid-template-areas:'right' 'center' 'left'/);
@@ -22,12 +25,18 @@ test('кнопки без описів, у групах: запропонува�
   const actions = page.slice(page.indexOf('<nav class="actions">'), page.indexOf('</nav>', page.indexOf('<nav class="actions">')));
   const groups = actions.split('<div class="group">').slice(1).map(group => [...group.matchAll(/href="([^"]+)"/g)].map(match => match[1]));
   assert.deepEqual(groups, [['/suggest-game/', '/suggest-developer/'], ['/games/'], ['/guide/', '/data-sources/'], ['/export/']]);
-  assert.doesNotMatch(actions, /<span>/, 'без описів під кнопками');
-  assert.match(actions, /<a class="action contact" href=\{feedbackHref\}/);
+  assert.doesNotMatch(actions.slice(0, actions.indexOf('action contact')), /<span>/, 'без описів під кнопками');
+  assert.match(actions, /<a class="action contact" href=\{feedbackHref\} target="_blank" rel="noopener noreferrer">\s*<ActionIcon name="telegram" \/>/);
+  // An icon on each: plus, a person with a plus, a pencil, a book, a question mark, a download; Telegram's own logo.
+  assert.deepEqual([...actions.matchAll(/<ActionIcon name="([a-z-]+)" \/>/g)].map(match => match[1]),
+    ['plus', 'user-plus', 'pencil', 'book', 'question', 'download', 'telegram']);
+  assert.match(file('src/components/ActionIcon.astro'), /mask:url\('\/platform-icons\/telegram\.svg'\)/);
 });
 
 test('історія — усі правки: фільтри «хто» (Steam за замовчуванням ✕), «що», «рішення»; сторінки по 50; адреса', () => {
   assert.match(page, /const pageSize = 50;/);
+  // The bar of pages floats at the bottom of the window while the list goes on.
+  assert.match(page, /\.pages\{position:sticky;bottom:0;/);
   assert.match(page, /\{ value: 'steam', label: 'Синхронізація Steam', default: 'exclude' \}/);
   assert.match(page, /\{ value: 'created', label: 'Додавання запису' \}, \{ value: 'updated', label: 'Редагування' \}/);
   assert.match(page, /\{ value: 'accepted', label: 'Прийнято', count: applied\.length \}, \{ value: 'rejected', label: 'Відхилено', count: 0 \}/);

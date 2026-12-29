@@ -12,6 +12,7 @@ import {
   allHistory, editPagePath, fieldsSummary, formatHistoryDate, formatHistoryTime, historyDetail, originLabel, pendingEdits, pendingTitle, statusLabels,
 } from '../../lib/edit-history';
 import MilestoneBadge from '../../components/MilestoneBadge.astro';
+import ActionIcon from '../../components/ActionIcon.astro';
 import { editMilestones, milestoneOf } from '../../lib/edit-milestones';
 import '../../styles/milestone-badge.css';
 
@@ -175,26 +176,27 @@ const live = {
       </section>
     </div>
 
-    <aside class="side right" aria-label="Як допомогти">
+    <aside class="side right" aria-labelledby="actions-title">
+      <h2 id="actions-title" class="side-title">Як допомогти</h2>
       <nav class="actions">
         <div class="group">
-          <a class="action primary" href="/suggest-game/">Запропонувати гру</a>
-          <a class="action" href="/suggest-developer/">Запропонувати розробника</a>
+          <a class="action primary" href="/suggest-game/"><ActionIcon name="plus" />Запропонувати гру</a>
+          <a class="action" href="/suggest-developer/"><ActionIcon name="user-plus" />Запропонувати розробника</a>
         </div>
         <div class="group">
-          <a class="action" href="/games/">Виправити гру чи розробника</a>
+          <a class="action" href="/games/"><ActionIcon name="pencil" />Виправити гру чи розробника</a>
         </div>
         <div class="group">
-          <a class="action" href="/guide/">Посібник з правок</a>
-          <a class="action" href="/data-sources/">Що каталог збирає сам</a>
+          <a class="action" href="/guide/"><ActionIcon name="book" />Посібник з правок</a>
+          <a class="action" href="/data-sources/"><ActionIcon name="question" />Що каталог збирає сам</a>
         </div>
         <div class="group">
-          <a class="action" href="/export/">Експорт даних</a>
+          <a class="action" href="/export/"><ActionIcon name="download" />Експорт даних</a>
         </div>
         {/* Anything the buttons do not cover: a word to the moderator. */}
         {feedbackHref && (
           <a class="action contact" href={feedbackHref} target="_blank" rel="noopener noreferrer">
-            <small>Не знайшли потрібне?</small>Написати в {projectContact?.label}
+            <ActionIcon name="telegram" /><span><small>Не знайшли потрібне?</small>Написати в {projectContact?.label}</span>
           </a>
         )}
       </nav>
@@ -202,7 +204,7 @@ const live = {
 
     {milestones.length > 0 && (
       <aside class="side left milestones" aria-labelledby="milestones-title">
-        <h2 id="milestones-title">Віхи</h2>
+        <h2 id="milestones-title" class="side-title">Віхи</h2>
         <ol>
           {milestones.map(({ milestone, subject, at, href }) => (
             <li>
@@ -502,8 +504,8 @@ const live = {
   .center{grid-area:center;min-width:0}
   .side{position:sticky;top:calc(var(--header-height) + 18px);max-height:calc(100vh - var(--header-height) - 36px);overflow-y:auto;
     scrollbar-width:thin;min-width:0}
-  .right{grid-area:right;padding-top:4px}
-  .left{grid-area:left;padding-top:62px}
+  .right{grid-area:right}
+  .left{grid-area:left}
   @media (max-width:1180px){
     .edits-page{grid-template-columns:minmax(0,1fr) 220px;grid-template-areas:'center right' 'left right'}
     .left{position:static;max-height:none;padding-top:26px}
@@ -511,8 +513,11 @@ const live = {
   @media (max-width:820px){
     .edits-page{grid-template-columns:minmax(0,1fr);grid-template-areas:'right' 'center' 'left'}
     .right{position:static;max-height:none;margin:0 0 14px;padding:0}
+    .right .side-title{display:none}
   }
   h1{margin:0 0 14px;line-height:1.2}
+  /* The side columns' titles: small, on the line of the page's title (its first line's middle). */
+  .side-title{margin:0 0 12px;padding-top:12px;font-size:.76rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#93a3ba}
   /* Rows, groups and the pages' bar have a display of their own: hidden ones stay hidden. */
   .edits-page [hidden]{display:none !important}
 
@@ -520,13 +525,16 @@ const live = {
   .actions{display:grid;gap:12px}
   .group{display:grid;gap:6px}
   .group + .group{padding-top:12px;border-top:1px solid #ffffff12}
-  .action{display:block;padding:9px 12px;border:1px solid #2c3546;border-radius:9px;background:#141a23;color:#e6ecf7;font-size:.9rem;font-weight:600;
+  .action{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid #2c3546;border-radius:9px;background:#141a23;color:#e6ecf7;font-size:.9rem;font-weight:600;
     text-decoration:none;line-height:1.3}
   .action:hover{border-color:#5d78c8;background:#18202c}
   .action.primary{border-color:#4a6aa8;background:#1a2a48;color:#fff}
   .action.contact{margin-top:4px;border-color:#2a6f96;background:linear-gradient(135deg,#123247,#14283a);color:#d9f1ff}
   .action.contact:hover{border-color:#47a3d6}
   .action.contact small{display:block;margin-bottom:2px;color:#8fc3df;font-size:.75rem;font-weight:500}
+  .action :global(.action-icon){color:#8fa6cf}
+  .action.primary :global(.action-icon){color:#c9d8ff}
+  .action.contact :global(.action-icon){color:#5fb7ea;width:20px;height:20px}
   @media (max-width:820px){
     .actions{display:flex;flex-wrap:wrap;gap:8px}
     .group{display:contents}
@@ -537,7 +545,7 @@ const live = {
   }
 
   /* Milestones: a narrow column of small cards. */
-  .milestones h2{margin:0 0 10px;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#c9b27a}
+  .milestones .side-title{color:#c9b27a}
   .milestones ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
   .milestones li{display:grid;justify-items:start;gap:4px;padding:10px 10px 9px;border:1px solid #4a3f22;border-radius:10px;
     background:linear-gradient(160deg,#211d12,#15140f)}
@@ -566,7 +574,9 @@ const live = {
   .reset{align-self:center;border:0;background:none;padding:0;color:#aec4ff;font:inherit;font-size:.8rem;text-decoration:underline;cursor:pointer}
 
   /* Pages of the history. */
-  .pages{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:16px 0 0}
+  /* The bar of pages floats at the bottom of the window while the list goes on, and stays under it at its end. */
+  .pages{position:sticky;bottom:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:16px 0 0;padding:10px 0 12px;
+    border-top:1px solid #ffffff14;background:#111318e8;backdrop-filter:blur(6px)}
   .pages :global(button){min-width:34px;height:32px;padding:0 9px;border:1px solid #344055;border-radius:7px;background:#161c26;color:#dbe3f1;font:inherit;font-size:.82rem;cursor:pointer}
   .pages :global(button:hover:not(:disabled)){border-color:#5d78c8}
   .pages :global(button[aria-current]){background:#2b5b77;border-color:#70a5c0;color:#fff;font-weight:700;cursor:default}

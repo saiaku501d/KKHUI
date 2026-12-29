@@ -1,0 +1,25 @@
+---
+/**
+ * Small line icons for the buttons of «Долучитися»: drawn here (no icon font, no emoji), in the colour of the text.
+ * Telegram is its own logo, the same as in the footer (public/platform-icons/telegram.svg).
+ */
+interface Props { name: 'plus' | 'user-plus' | 'pencil' | 'book' | 'question' | 'download' | 'telegram'; }
+const { name } = Astro.props;
+const paths: Record<Exclude<Props['name'], 'telegram'>, string[]> = {
+  plus: ['M12 5v14', 'M5 12h14'],
+  'user-plus': ['M2.5 20.5c0-3.9 2.9-6.5 6.5-6.5s6.5 2.6 6.5 6.5', 'M9 11.5a3.75 3.75 0 1 0 0-7.5 3.75 3.75 0 0 0 0 7.5z', 'M19 8v6', 'M16 11h6'],
+  pencil: ['M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3z', 'M14.5 7.5l2 2'],
+  book: ['M3 5.5c3-1.2 6-1 9 1 3-2 6-2.2 9-1v13.5c-3-1.2-6-1-9 1-3-2-6-2.2-9-1z', 'M12 6.5v14'],
+  question: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'M9.6 9.3a2.5 2.5 0 1 1 3.4 2.6c-.6.3-1 .8-1 1.6', 'M12 16.8v.2'],
+  download: ['M12 4v11', 'M7.5 10.5 12 15l4.5-4.5', 'M5 20h14'],
+};
+---
+{name === 'telegram'
+  ? <span class="action-icon brand" aria-hidden="true"></span>
+  : <svg class="action-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor"
+      stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">{paths[name].map(d => <path d={d} />)}</svg>}
+
+<style>
+  .action-icon{flex:none;width:18px;height:18px;opacity:.9}
+  .brand{background-color:currentColor;mask:url('/platform-icons/telegram.svg') center / contain no-repeat}
+</style>
