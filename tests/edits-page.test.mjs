@@ -11,7 +11,7 @@ test('«Долучитися»: три колонки — опис і віхи �
   // The left column scrolls with the page; the intro (two sentences and the time of the check) is in it.
   assert.match(page, /<aside class="intro" aria-labelledby="intro-title">\s*<h2 id="intro-title" class="side-title">Як це працює<\/h2>\s*<p class="lead">Кожна пропозиція проходить перевірку\. Свою шукай за номером, отриманим після надсилання\.<\/p>/);
   // «Оновлення»: the check of the sources (from the Worker), the latest edit of the editor and of a visitor.
-  assert.match(page, /<div class="sync-status" data-sync-status data-checked-at=\{builtCheckedAt\} hidden>\s*<dt>Перевірка джерел<\/dt>/);
+  assert.match(page, /<div class="sync-status" data-sync-status data-checked-at=\{builtCheckedAt\}>\s*<dt>Перевірка джерел<\/dt>/);
   assert.match(page, /\{ origin: 'editor', label: 'Правка редактора' \}, \{ origin: 'community', label: 'Правка відвідувача' \}/);
   // The newest milestone first.
   assert.match(page, /\}\)\.toSorted\(\(a, b\) => b\.at\.localeCompare\(a\.at\)\);/);
@@ -38,7 +38,9 @@ test('кнопки без описів, у групах: запропонува�
   // An icon on each: plus, a person with a plus, a pencil, a book, a question mark, a download; Telegram's own logo.
   assert.deepEqual([...actions.matchAll(/<ActionIcon name="([a-z-]+)" \/>/g)].map(match => match[1]),
     ['plus', 'user-plus', 'pencil', 'book', 'question', 'download', 'telegram']);
-  assert.match(file('src/components/ActionIcon.astro'), /mask:url\('\/platform-icons\/telegram\.svg'\)/);
+  // Telegram's logo inline (read from the footer's icon at build), not a CSS mask: it shows in every browser.
+  assert.match(file('src/components/ActionIcon.astro'), /import telegramSvg from '\.\.\/\.\.\/public\/platform-icons\/telegram\.svg\?raw';/);
+  assert.match(file('src/components/ActionIcon.astro'), /<svg class="action-icon brand" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d=\{telegramPath\} \/><\/svg>/);
 });
 
 test('історія — усі правки: фільтри «хто» (Steam та itch.io за замовчуванням ✕), «що», «рішення»; сторінки по 50; адреса', () => {

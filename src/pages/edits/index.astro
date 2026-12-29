@@ -86,6 +86,17 @@ const leftOut = new Set(historyFilters[0].options.filter(option => option.defaul
 const shownByDefault = applied.flatMap((entry, index) => leftOut.has(entry.origin) ? [] : [index]);
 const defaultPage = new Set(shownByDefault.slice(0, pageSize));
 
+// A milestone's badge stands on one row: the first applied part of its suggestion (a suggestion of a game's fields and
+// its description is two edits), else the one waiting; a visitor's suggestion from the Worker only when neither is here.
+const badged = new Set<string>();
+const badgedRefs = new Set<string>();
+for (const milestone of editMilestones) {
+  if (milestone.edit) { badged.add(`entry:${milestone.edit}`); continue; }
+  const first = applied.findLast(entry => entry.ref === milestone.ref);
+  const key = first ? `entry:${first.id}` : waiting.some(({ edit }) => edit.ref === milestone.ref) ? `waiting:${milestone.ref}` : '';
+  if (key) { badged.add(key); badgedRefs.add(milestone.ref!); }
+}
+
 // Milestones of the catalog's story, apart from the lists: far from the edits, in a column of their own. Each opens the page
 // of its edit (the first applied part), or, while it waits, the page of its record.
 const milestones = editMilestones.flatMap(milestone => {
@@ -118,7 +129,7 @@ const live = {
   developers: Object.fromEntries(developers.map(developer => [developer.id, { name: developer.name, href: `/developers/${developer.slug}/` }])),
   developerFields: Object.fromEntries(Object.entries(developerSuggestionFields).map(([key, field]) => [key, field.label])),
   platforms: Object.fromEntries(platformChoices().map(item => [item.key, item.name])),
-  milestones: Object.fromEntries(editMilestones.flatMap(item => (item.ref ? [[item.ref, item]] : []))),
+  milestones: Object.fromEntries(editMilestones.flatMap(item => (item.ref && !badgedRefs.has(item.ref) ? [[item.ref, item]] : []))),
   // A suggested field by the name the history gives it, for the sign of the edit (src/lib/edit-kinds.ts).
   fieldPaths: Object.fromEntries([...Object.entries(suggestionFields), ...Object.entries(developerSuggestionFields)]
     .map(([key, field]) => [key, (field as { edit?: string }).edit === 'description' ? 'catalogDescription' : field.field])),
@@ -141,7 +152,7 @@ const live = {
                 <span class="meta">
                   {edit.at ? <time datetime={edit.at}>{formatHistoryTime(edit.at)}</time> : <span>—</span>}
                   <span>{originLabel(edit.origin)}{edit.ref && <> · № {edit.ref}</>}</span>
-                  {milestoneOf(edit.ref) && <MilestoneBadge milestone={milestoneOf(edit.ref)!} />}
+                  {badged.has(`waiting:${edit.ref}`) && <MilestoneBadge milestone={milestoneOf(edit.ref)!} />}
                 </span>
                 <span class="subject">{label ?? (subject ? <a href={subject.href}>{subject.name}</a> : 'Запис каталогу')}</span>
                 {(() => { const { shown, rest } = chipsOf(edit.action, edit.fields); return (
@@ -174,8 +185,9 @@ const live = {
                 <EditIcon kind={editKindOf(entry.action, entry.changes.map(change => change.field))} />
                 <span class="meta">
                   <time datetime={entry.appliedAt}>{formatHistoryTime(entry.appliedAt)}</time>
-                  <span>{originLabel(entry.origin)}{detail && <> · {detail}</>}</span>
-                  {milestoneFor(entry) && <MilestoneBadge milestone={milestoneFor(entry)!} />}
+                  {/* A visitor's suggestion keeps its number: its parts (a game's fields, its description) are seen as one. */}
+                  <span>{originLabel(entry.origin)}{detail && <> · {detail}</>}{entry.ref && <> · № {entry.ref}</>}</span>
+                  {badged.has(`entry:${entry.id}`) && <MilestoneBadge milestone={milestoneFor(entry)!} />}
                 </span>
                 <span class="subject">{subject ? <a href={subject.href}>{subject.name}</a> : 'Запис більше не існує'}</span>
                 {(() => { const { shown, rest } = chipsOf(entry.action, entry.changes.map(change => change.field)); return (
@@ -245,9 +257,11 @@ const live = {
       <p class="lead">Кожна пропозиція проходить перевірку. Свою шукай за номером, отриманим після надсилання.</p>
       <h2 class="side-title updates-title">Оновлення</h2>
       <dl class="updates">
-        <div class="sync-status" data-sync-status data-checked-at={builtCheckedAt} hidden>
-          <dt>Перевірка джерел</dt><dd><time></time></dd>
-        </div>
+        {builtCheckedAt && (
+          <div class="sync-status" data-sync-status data-checked-at={builtCheckedAt}>
+            <dt>Перевірка джерел</dt><dd><time datetime={builtCheckedAt}>{momentOf(builtCheckedAt)}</time></dd>
+          </div>
+        )}
         {latest.map(({ label, at, href }) => (
           <div><dt>{label}</dt><dd><a href={href}><time datetime={at}>{momentOf(at)}</time></a></dd></div>
         ))}
@@ -272,24 +286,31 @@ const live = {
 </BaseLayout>
 
 <script>
-  // The time of the latest check of the sources: the Worker's, or the one of the build when it does not answer.
+  // The time of the latest check of the sources: the page shows the one of its build; the Worker's replaces it when newer.
   const status = document.querySelector<HTMLElement>('[data-sync-status]');
   if (status) {
-    const show = (value: string | null | undefined) => {
-      const date = value ? new Date(value) : null;
-      if (!date || Number.isNaN(date.getTime())) return;
-      const time = status.querySelector('time')!;
-      time.dateTime = date.toISOString();
-      time.textContent = new Intl.DateTimeFormat('uk-UA', {
-        day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Kyiv',
-      }).format(date);
-      status.hidden = false;
+    // An older browser knows Kyiv as «Europe/Kiev».
+    const format = (date: Date) => {
+      for (const timeZone of ['Europe/Kyiv', 'Europe/Kiev']) {
+        try {
+          return new Intl.DateTimeFormat('uk-UA', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone }).format(date);
+        } catch { /* the next name */ }
+      }
+      return date.toLocaleString('uk-UA');
     };
-    const built = status.dataset.checkedAt;
+    const built = status.dataset.checkedAt ?? '';
     fetch('/api/sync-status', { headers: { accept: 'application/json' } })
       .then(response => (response.ok ? response.json() : null))
-      .then((answer: { checkedAt?: string | null } | null) => show([answer?.checkedAt, built].filter(Boolean).sort().at(-1)))
-      .catch(() => show(built));
+      .then((answer: { checkedAt?: string | null } | null) => {
+        const latest = answer?.checkedAt;
+        const date = latest ? new Date(latest) : null;
+        if (!date || Number.isNaN(date.getTime()) || latest! <= built) return;
+        const time = status.querySelector('time')!;
+        time.dateTime = date.toISOString();
+        time.textContent = format(date);
+      })
+      // Locally (astro dev / preview) there is no Worker: the time of the build stays.
+      .catch(() => {});
   }
 </script>
 
@@ -297,9 +318,15 @@ const live = {
   import { editKindOf, editKinds } from '../../lib/edit-kinds';
   import type { EditKind } from '../../lib/edit-kinds';
   // As formatHistoryTime in lib/edit-history (not imported: it would bring the history's data into the script).
-  const formatHistoryTime = (iso: string) => new Intl.DateTimeFormat('uk-UA', {
-    day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Kyiv',
-  }).format(new Date(iso));
+  const formatHistoryTime = (iso: string) => {
+    // An older browser knows Kyiv as «Europe/Kiev».
+    for (const timeZone of ['Europe/Kyiv', 'Europe/Kiev']) {
+      try {
+        return new Intl.DateTimeFormat('uk-UA', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone }).format(new Date(iso));
+      } catch { /* the next name */ }
+    }
+    return new Date(iso).toLocaleString('uk-UA');
+  };
 
   type Live = {
     known: { pending: string[]; applied: string[] };

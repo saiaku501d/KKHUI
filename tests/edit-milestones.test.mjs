@@ -32,11 +32,20 @@ test('віхи в бічній панелі — зірка: у прийнято�
 
 test('віхи на «Долучитися» (рядки, окремий блок, рядки з Worker) і на сторінці правки — золотий бейдж', () => {
   const edits = file('src/pages/edits/index.astro');
-  assert.match(edits, /\{milestoneOf\(edit\.ref\) && <MilestoneBadge milestone=\{milestoneOf\(edit\.ref\)!\} \/>\}/);
-  assert.match(edits, /\{milestoneFor\(entry\) && <MilestoneBadge milestone=\{milestoneFor\(entry\)!\} \/>\}/);
+  // One badge per milestone: the first applied part of the suggestion, else the waiting one.
+  assert.match(edits, /\{badged\.has\(`waiting:\$\{edit\.ref\}`\) && <MilestoneBadge milestone=\{milestoneOf\(edit\.ref\)!\} \/>\}/);
+  assert.match(edits, /\{badged\.has\(`entry:\$\{entry\.id\}`\) && <MilestoneBadge milestone=\{milestoneFor\(entry\)!\} \/>\}/);
+  assert.match(edits, /const first = applied\.findLast\(entry => entry\.ref === milestone\.ref\);/);
+  // Applied parts show the suggestion's number: its parts are seen as one.
+  assert.match(edits, /\{entry\.ref && <> · № \{entry\.ref\}<\/>\}/);
   assert.match(edits, /<h2 id="milestones-title" class="side-title">Віхи<\/h2>/);
   assert.match(edits, /const milestone = live\.milestones\[item\.ref\];/);
   assert.match(edits, /import '\.\.\/\.\.\/styles\/milestone-badge\.css';/);
   assert.match(file('src/pages/edits/[id].astro'), /\{milestone && <p class="milestone-line"><MilestoneBadge milestone=\{milestone\} \/><span>\{milestone\.about\}<\/span><\/p>\}/);
   assert.match(file('src/styles/milestone-badge.css'), /\.milestone-badge\{/);
+});
+
+test('бічна панель: зірка віхи — на одному рядку (перша прийнята частина пропозиції)', () => {
+  const rows = historyRows('game', 'game-yuna-reborn-5ac72d2dbf3e096f');
+  assert.equal(rows.filter(row => row.milestone).length, 1);
 });

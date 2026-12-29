@@ -230,6 +230,12 @@ export function queueRows(items: QueueItem[], kind: 'game' | 'developer', id: st
  */
 export function historyRows(kind: 'game' | 'developer', id: string, queue: QueueItem[] = []): HistoryRow[] {
   const waiting = queue.length ? queueRows(queue, kind, id) : pendingRows(kind, id);
-  return [...waiting, ...historyFor(kind, id).map(appliedRow)]
-    .sort((a, b) => b.at.localeCompare(a.at));
+  const rows = [...waiting, ...historyFor(kind, id).map(appliedRow)].sort((a, b) => b.at.localeCompare(a.at));
+  // A milestone's star stands on one row: the first applied part of its suggestion, else the earliest waiting one.
+  const first = new Map<Milestone, HistoryRow>();
+  const order = (row: HistoryRow) => (row.status === 'applied' ? 0 : 1);
+  for (const row of rows.toSorted((a, b) => order(a) - order(b) || a.at.localeCompare(b.at))) {
+    if (row.milestone && !first.has(row.milestone)) first.set(row.milestone, row);
+  }
+  return rows.map(row => (row.milestone && first.get(row.milestone) !== row ? { ...row, milestone: undefined } : row));
 }

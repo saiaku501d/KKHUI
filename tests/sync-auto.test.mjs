@@ -88,12 +88,14 @@ test('час перевірки на сайт: лише з адресою й к�
   await assert.rejects(stampSync({ SUGGESTIONS_URL: 'https://site.example', SUGGESTIONS_TOKEN: 't' }, async () => new Response('', { status: 401 })), /SUGGESTIONS_TOKEN/);
 });
 
-test('«Долучитися»: час останньої перевірки джерел від Worker\'а, без нього — зі збірки', () => {
+test('«Долучитися»: час перевірки джерел — зі збірки одразу, новіший від Worker\'а його замінює', () => {
   const page = file('src/pages/edits/index.astro');
-  assert.match(page, /data-sync-status data-checked-at=\{builtCheckedAt\} hidden/);
+  // Shown with the page, not after the script: nothing to break it.
+  assert.match(page, /<div class="sync-status" data-sync-status data-checked-at=\{builtCheckedAt\}>\s*<dt>Перевірка джерел<\/dt><dd><time datetime=\{builtCheckedAt\}>\{momentOf\(builtCheckedAt\)\}<\/time><\/dd>/);
   assert.match(page, /fetch\('\/api\/sync-status'/);
-  assert.match(page, /timeZone: 'Europe\/Kyiv'/);
-  assert.match(page, /\.catch\(\(\) => show\(built\)\)/);
+  assert.match(page, /latest! <= built\) return;/);
+  // A browser that knows Kyiv only as «Europe/Kiev».
+  assert.match(page, /for \(const timeZone of \['Europe\/Kyiv', 'Europe\/Kiev'\]\)/);
 });
 
 test('«Долучитися»: прийняті повідомлення (твердження, матеріали, нові ігри…) й відхилене — в історії, не в «На перевірці»', () => {
