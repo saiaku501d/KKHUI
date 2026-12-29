@@ -6,16 +6,19 @@ import { formatHistoryDate } from '../src/lib/edit-history.ts';
 const file = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const page = file('src/pages/edits/index.astro');
 
-test('«Долучитися»: три колонки — віхи ліворуч, правки посередині, кнопки праворуч; бокові «плавають» до кінця сторінки', () => {
-  assert.match(page, /grid-template-columns:200px minmax\(0,1fr\) 250px;grid-template-areas:'left center right'/);
+test('«Долучитися»: три колонки — опис і віхи ліворуч, правки посередині, кнопки праворуч; права «плаває» до кінця сторінки', () => {
+  assert.match(page, /grid-template-columns:200px minmax\(0,1fr\) 250px;grid-template-rows:auto auto 1fr;\s*grid-template-areas:'intro title right' 'intro center right' 'milestones center right'/);
+  // The left column scrolls with the page; the intro (two sentences and the time of the check) is in it.
+  assert.match(page, /<aside class="intro" aria-label="Про сторінку">\s*<p class="lead">Кожна пропозиція проходить перевірку\. Свою шукай за номером, отриманим після надсилання\.<\/p>\s*<p class="sync-status" data-sync-status/);
+  assert.match(page, /<aside class="milestones" aria-labelledby="milestones-title">/);
+  assert.match(page, /<h1 class="title">Долучитися<\/h1>/);
   assert.match(page, /\.side\{position:sticky;top:calc\(var\(--header-height\) \+ 18px\)/);
   assert.match(page, /<aside class="side right" aria-labelledby="actions-title">\s*<h2 id="actions-title" class="side-title">Як допомогти<\/h2>/);
-  // Both side titles on the line of the page's title, not lower.
-  assert.match(page, /\.right\{grid-area:right\}\n  \.left\{grid-area:left\}/);
+  // The side columns start on the line of the page's title.
+  assert.match(page, /\.intro\{grid-area:intro;padding-top:12px\}/);
   assert.match(page, /<h2 id="milestones-title" class="side-title">Віхи<\/h2>/);
-  assert.match(page, /<aside class="side left milestones" aria-labelledby="milestones-title">/);
   // On a phone the ways to help come first.
-  assert.match(page, /grid-template-areas:'right' 'center' 'left'/);
+  assert.match(page, /grid-template-areas:'right' 'title' 'intro' 'center' 'milestones'/);
   // Hidden rows stay hidden whatever display they have.
   assert.match(page, /\.edits-page \[hidden\]\{display:none !important\}/);
   assert.equal(formatHistoryDate('2026-12-11T23:32:54.164Z'), '12.12.2026');
