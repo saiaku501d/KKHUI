@@ -9,6 +9,8 @@ import { platformName } from './platforms.ts';
 import { inactiveSinceText } from '../../scripts/link-status.mjs';
 import { milestoneFor, milestoneOf } from './edit-milestones.ts';
 import type { Milestone } from './edit-milestones.ts';
+import { editKindOf } from './edit-kinds.ts';
+import type { EditKind } from './edit-kinds.ts';
 
 type Change = { field: string; before?: unknown; after?: unknown };
 export type HistoryEntry = {
@@ -155,6 +157,8 @@ export type HistoryRow = {
   explanation?: string;
   /** A milestone of the catalog's story (src/lib/edit-milestones.ts): a star in the side panel. */
   milestone?: Milestone;
+  /** What the edit does, at a glance (src/lib/edit-kinds.ts). */
+  kind: EditKind;
 };
 const withMilestone = (ref?: string) => { const milestone = milestoneOf(ref); return milestone ? { milestone } : {}; };
 
@@ -176,6 +180,7 @@ export function pendingRows(kind: 'game' | 'developer', id: string, edits = pend
   return edits.filter(edit => edit.subject?.kind === kind && edit.subject.id === id).map(edit => ({
     key: edit.key, at: edit.at ?? '', status: edit.applying ? 'applying' : 'pending', origin: originLabel(edit.origin),
     ...(edit.ref ? { detail: `№ ${edit.ref}` } : {}), title: pendingTitle(edit), href: '', external: false, ...withMilestone(edit.ref),
+    kind: editKindOf(edit.action, edit.fields),
   }));
 }
 
@@ -188,7 +193,7 @@ function appliedRow(entry: HistoryEntry): HistoryRow {
   return {
     key: entry.id, at: entry.appliedAt, status: 'applied', origin: originLabel(entry.origin), detail: historyDetail(entry),
     title: entry.action === 'created' ? 'Додано до каталогу' : fieldsSummary(entry.changes.map(change => change.field)),
-    href: editPagePath(entry), external: false,
+    href: editPagePath(entry), external: false, kind: editKindOf(entry.action, entry.changes.map(change => change.field)),
     ...(entry.explanation ? { explanation: entry.explanation } : {}), ...(milestoneFor(entry) ? { milestone: milestoneFor(entry) } : {}),
   };
 }
@@ -212,6 +217,7 @@ export function queueRows(items: QueueItem[], kind: 'game' | 'developer', id: st
       key: item.id, at: edit.observedAt ?? item.observedAt ?? '', status, origin: queueOrigin(edit.origin), detail: originDetail(edit.sourceUrl),
       title: edit.create ? 'Додавання до каталогу' : fieldsSummary(edit.changes.map(change => historyFieldName(edit.kind, change.field))),
       href: `${panel}/?id=${encodeURIComponent(item.id)}`, external: true, ...withMilestone(edit.ref),
+      kind: editKindOf(edit.create ? 'created' : 'updated', edit.changes.map(change => historyFieldName(edit.kind, change.field))),
     }];
   });
 }

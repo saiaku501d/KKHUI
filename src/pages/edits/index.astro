@@ -13,6 +13,8 @@ import {
 } from '../../lib/edit-history';
 import MilestoneBadge from '../../components/MilestoneBadge.astro';
 import ActionIcon from '../../components/ActionIcon.astro';
+import EditIcon from '../../components/EditIcon.astro';
+import { editKindOf } from '../../lib/edit-kinds';
 import { editMilestones, milestoneFor, milestoneOf } from '../../lib/edit-milestones';
 import '../../styles/milestone-badge.css';
 
@@ -107,6 +109,9 @@ const live = {
   developerFields: Object.fromEntries(Object.entries(developerSuggestionFields).map(([key, field]) => [key, field.label])),
   platforms: Object.fromEntries(platformChoices().map(item => [item.key, item.name])),
   milestones: Object.fromEntries(editMilestones.flatMap(item => (item.ref ? [[item.ref, item]] : []))),
+  // A suggested field by the name the history gives it, for the sign of the edit (src/lib/edit-kinds.ts).
+  fieldPaths: Object.fromEntries([...Object.entries(suggestionFields), ...Object.entries(developerSuggestionFields)]
+    .map(([key, field]) => [key, (field as { edit?: string }).edit === 'description' ? 'catalogDescription' : field.field])),
 };
 ---
 <BaseLayout title="Долучитися" description="Як допомогти каталогу: запропонувати гру чи правку; що чекає на перевірку і вся історія правок." noindex>
@@ -122,6 +127,7 @@ const live = {
         <ul class="rows" data-waiting>
             {waiting.map(({ edit, subject, label }) => (
               <li data-status={edit.applying ? 'applying' : 'pending'} data-ref={edit.ref}>
+                <EditIcon kind={editKindOf(edit.action, edit.fields)} />
                 <span class="meta">
                   {edit.at ? <time datetime={edit.at}>{formatHistoryTime(edit.at)}</time> : <span>—</span>}
                   <span>{originLabel(edit.origin)}{edit.ref && <> · № {edit.ref}</>}</span>
@@ -150,6 +156,7 @@ const live = {
             return (
               <li data-status="applied" data-ref={entry.ref} data-at={entry.appliedAt} data-origin={entry.origin} data-action={entry.action}
                 data-decision="accepted" hidden={!defaultPage.has(index)}>
+                <EditIcon kind={editKindOf(entry.action, entry.changes.map(change => change.field))} />
                 <span class="meta">
                   <time datetime={entry.appliedAt}>{formatHistoryTime(entry.appliedAt)}</time>
                   <span>{originLabel(entry.origin)}{detail && <> · {detail}</>}</span>
@@ -269,6 +276,8 @@ const live = {
 </script>
 
 <script>
+  import { editKindOf, editKinds } from '../../lib/edit-kinds';
+  import type { EditKind } from '../../lib/edit-kinds';
   // As formatHistoryTime in lib/edit-history (not imported: it would bring the history's data into the script).
   const formatHistoryTime = (iso: string) => new Intl.DateTimeFormat('uk-UA', {
     day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Kyiv',
@@ -277,6 +286,7 @@ const live = {
   type Live = {
     known: { pending: string[]; applied: string[] };
     milestones: Record<string, { label: string; about: string }>;
+    fieldPaths: Record<string, string>;
     games: Record<string, { name: string; href: string }>;
     fields: Record<string, string>;
     platforms: Record<string, string>;
@@ -330,6 +340,20 @@ const live = {
     const li = make('li');
     li.dataset.status = state.tone;
     li.dataset.ref = item.ref;
+    // The sign of what the suggestion does: a new record, a message of its kind, or what its fields change.
+    const kind: EditKind = item.kind === 'game' || item.kind === 'new_developer' ? 'added'
+      : item.kind === 'claim' || item.kind === 'dispute' || item.kind === 'material' || item.kind === 'news' ? item.kind
+      : editKindOf('updated', item.fields.map(key => live.fieldPaths[key] ?? key));
+    const icon = Object.assign(document.createElement('span'), { className: 'edit-icon', title: editKinds[kind].label });
+    icon.dataset.kind = kind;
+    icon.setAttribute('aria-hidden', 'true');
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', editKinds[kind].path);
+    svg.append(path);
+    icon.append(svg);
+    li.append(icon);
     const meta = make('span', { className: 'meta' });
     meta.append(make('time', { dateTime: item.createdAt, textContent: formatHistoryTime(item.createdAt) }),
       make('span', { textContent: `Пропозиція відвідувача · № ${item.ref}` }));
@@ -654,22 +678,24 @@ const live = {
   h2 span{color:#9fadc3;font-weight:500;font-size:.95rem;margin-left:4px}
   .empty,.note{color:#9fadc3;font-size:.9rem}
   .rows{list-style:none;margin:0;padding:0}
-  .rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;padding:10px 0;border-top:1px solid #ffffff14}
+  .rows li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:3px 12px;padding:10px 0;border-top:1px solid #ffffff14}
+  /* The sign of the edit, on the left of the row. */
+  .rows li > :global(.edit-icon){grid-column:1;grid-row:1 / span 3;align-self:start;margin-top:2px}
   .rows li:first-child{border-top:0}
-  .meta{display:flex;flex-wrap:wrap;gap:0 10px;font-size:.74rem;color:#9fb0c6}
+  .meta{grid-column:2;display:flex;flex-wrap:wrap;gap:0 10px;font-size:.74rem;color:#9fb0c6}
   time{font-variant-numeric:tabular-nums}
-  .subject{grid-column:1;font-weight:700;overflow-wrap:anywhere}
+  .subject{grid-column:2;font-weight:700;overflow-wrap:anywhere}
   .subject a{color:#eef2fb;text-decoration:none}
   .subject a:hover{color:#aec4ff;text-decoration:underline}
-  .fields{grid-column:1;font-size:.86rem;color:#c3cddc;overflow-wrap:anywhere}
+  .fields{grid-column:2;font-size:.86rem;color:#c3cddc;overflow-wrap:anywhere}
   a.fields{color:#aec4ff;text-decoration:none}
   a.fields:hover{text-decoration:underline}
-  .status{grid-column:2;grid-row:1 / span 3;align-self:center;font-size:.7rem;font-weight:700;padding:3px 8px;border-radius:5px;white-space:nowrap;background:#1d3a2c;color:#bdf0d2}
+  .status{grid-column:3;grid-row:1 / span 3;align-self:center;font-size:.7rem;font-weight:700;padding:3px 8px;border-radius:5px;white-space:nowrap;background:#1d3a2c;color:#bdf0d2}
   [data-status='pending'] .status{background:#3d3218;color:#f5dc9d}
   [data-status='applying'] .status{background:#1e3050;color:#c3d7ff}
   [data-status='rejected'] .status{background:#2d2f36;color:#b9c0cc}
   [data-status='accepted'] .status{background:#1d3a2c;color:#bdf0d2}
-  .explanation{grid-column:1 / -1;margin-top:3px;font-size:.8rem;line-height:1.45;color:#c4cede;white-space:pre-line;overflow-wrap:anywhere;padding-left:8px;border-left:2px solid #4a5a75}
+  .explanation{grid-column:2 / -1;margin-top:3px;font-size:.8rem;line-height:1.45;color:#c4cede;white-space:pre-line;overflow-wrap:anywhere;padding-left:8px;border-left:2px solid #4a5a75}
   /* The suggestion the visitor came for (/edits/?ref=…). */
   .rows li.wanted{margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:8px;background:#1c2638;outline:1px solid #4a6aa8}
 </style>

@@ -390,7 +390,10 @@ test('сторінка «Правки» підтягує свіжі пропоз
   assert.match(page, /data-ref=\{edit\.ref\}/);
   assert.match(page, /data-ref=\{entry\.ref\}/);
   assert.match(page, /new URLSearchParams\(location\.search\)\.get\('ref'\)/);
-  assert.doesNotMatch(page, /<script>\s*import/, 'дані історії не потрапляють у скрипт сторінки');
+  // The page's scripts import nothing with data: the history stays out of the browser's code (the signs of edits are only paths).
+  const scripts = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => match[1]).join('\n');
+  assert.deepEqual([...scripts.matchAll(/from '([^']+)'/g)].map(match => match[1]), ['../../lib/edit-kinds', '../../lib/edit-kinds']);
+  assert.doesNotMatch(file('src/lib/edit-kinds.ts'), /^import /m);
   assert.match(file('src/components/SuggestForm.astro'), /href: `\/edits\/\?ref=\$\{encodeURIComponent\(answer\.id\)\}`/);
 });
 

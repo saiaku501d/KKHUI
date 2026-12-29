@@ -1,0 +1,11 @@
+---
+import '../styles/edit-icon.css';
+import { editKinds } from '../lib/edit-kinds';
+import type { EditKind } from '../lib/edit-kinds';
+
+/** What an edit does, at a glance: a sign in its own colour; its name on hover (src/lib/edit-kinds.ts). */
+interface Props { kind: EditKind; small?: boolean; }
+const { kind, small = false } = Astro.props;
+const { label, path } = editKinds[kind];
+---
+<span class:list={['edit-icon', { small }]} data-kind={kind} title={label} aria-hidden="true"><svg viewBox="0 0 24 24"><path d={path} /></svg></span>

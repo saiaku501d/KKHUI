@@ -5,6 +5,8 @@ import developers from '../../data/developers.json';
 import { allHistory, fieldLabel, formatHistoryTime, formatHistoryValue, originDetail, originLabel, statusLabels } from '../../lib/edit-history';
 import type { HistoryEntry } from '../../lib/edit-history';
 import MilestoneBadge from '../../components/MilestoneBadge.astro';
+import EditIcon from '../../components/EditIcon.astro';
+import { editKindOf } from '../../lib/edit-kinds';
 import { milestoneFor } from '../../lib/edit-milestones';
 
 /** Page of one applied edit: what changed, when, where it came from. */
@@ -25,7 +27,7 @@ const milestone = milestoneFor(entry);
 <BaseLayout title={`${heading}: ${subjectName}`} noindex>
   <main class="edit-page">
     {subjectPath && <a class="back" href={`${subjectPath}#edit-history`}>← Історія змін: {subjectName}</a>}
-    <h1>{heading}</h1>
+    <h1><EditIcon kind={editKindOf(entry.action, entry.changes.map(change => change.field))} />{heading}</h1>
     {milestone && <p class="milestone-line"><MilestoneBadge milestone={milestone} /><span>{milestone.about}</span></p>}
     <p class="subject">
       {entry.subject.kind === 'game' ? 'Гра: ' : 'Розробник: '}
@@ -70,7 +72,7 @@ const milestone = milestoneFor(entry);
   :global(a){color:#aec4ff}
   .edit-page{max-width:900px;margin:0 auto;padding:20px 24px 48px;box-sizing:border-box}
   .back{display:inline-block;font-size:.85rem;margin-bottom:14px}
-  h1{margin:0 0 6px;font-size:clamp(1.4rem,2.6vw,1.9rem)}
+  h1{display:flex;align-items:center;gap:12px;margin:0 0 6px;font-size:clamp(1.4rem,2.6vw,1.9rem)}
   .subject{margin:0 0 22px;color:#aab6c8}
   .milestone-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:4px 0 10px;color:#e8d9a8;font-size:.88rem}
   .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px 20px;margin:0 0 30px;padding:14px;border:1px solid #2c3442;border-radius:10px}
