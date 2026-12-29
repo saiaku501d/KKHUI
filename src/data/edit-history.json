@@ -18363,5 +18363,64 @@
         "after": "Yuna - екшен-RPG із механіками шутера від третьої особи, з широкими можливостями розвитку та спорядження персонажа."
       }
     ]
+  },
+  {
+    "id": "history-bcc6abb8-484d-4f59-974a-0bd0e86c5268",
+    "proposalId": "catalog:941af414-5736-443f-91d9-4e81396f73ff",
+    "subject": {
+      "kind": "game",
+      "id": "game-yuna-reborn-5ac72d2dbf3e096f"
+    },
+    "appliedAt": "2026-12-29T21:29:33.764Z",
+    "submittedAt": "2026-12-29T21:29:25.524Z",
+    "origin": "editor",
+    "action": "updated",
+    "group": "form-4a0d4e03-e48d-4b83-afdb-8871dd11c105",
+    "changes": [
+      {
+        "field": "titleTranslation",
+        "after": "Юна"
+      },
+      {
+        "field": "engineVersion",
+        "after": "4.27"
+      },
+      {
+        "field": "ratings",
+        "after": [
+          {
+            "id": "rating-7497e65b-d09d-43a9-a253-ad8f34ba3718",
+            "label": "F95Zone",
+            "platform": "f95zone",
+            "observedOn": "2026-12-29",
+            "scale": "range",
+            "value": 3.9,
+            "min": 1,
+            "max": 5,
+            "count": 74
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "history-92fa6b1e-fdce-4e86-abe1-c01f1de85570",
+    "proposalId": "catalog:1e9cfab7-edf8-4793-937b-e2e65b72648f",
+    "subject": {
+      "kind": "game",
+      "id": "game-yuna-reborn-5ac72d2dbf3e096f"
+    },
+    "appliedAt": "2026-12-29T21:30:41.675Z",
+    "submittedAt": "2026-12-29T21:30:39.237Z",
+    "origin": "editor",
+    "action": "updated",
+    "group": "form-8a7e4499-40d1-4aae-b3d3-7d6bbe52209f",
+    "changes": [
+      {
+        "field": "catalogDescription",
+        "before": "Yuna - екшен-RPG із механіками шутера від третьої особи, з широкими можливостями розвитку та спорядження персонажа.",
+        "after": "Екшен-RPG із механіками шутера від третьої особи, з широкими можливостями розвитку та спорядження персонажа."
+      }
+    ]
   }
 ]
