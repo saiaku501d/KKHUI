@@ -30,6 +30,8 @@ export type HistoryEntry = {
   /** The moderator's public explanation of the decision: why the edit was changed, say. */
   explanation?: string;
   fieldsOnly?: true;
+  /** An early edit whose «after» comes from a later copy of the file: it may include later changes. */
+  valuesApproximate?: true;
   changes: Change[];
 };
 

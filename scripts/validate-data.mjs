@@ -525,6 +525,8 @@ const editHistory = loadData("src/data/edit-history.json", z.strictObject({
     // The moderator's public word on the decision: why the edit was changed, say.
     explanation: z.string().trim().min(1).max(explanationLimit).optional(),
     fieldsOnly: z.literal(true).optional(),
+    // An early edit whose «after» was restored from a later copy of the file (npm run history:restore -- --approximate).
+    valuesApproximate: z.literal(true).optional(),
     changes: z.array(z.strictObject({ field: text, before: z.unknown().optional(), after: z.unknown().optional() })).min(1),
 }));
 if (editHistory) checkUnique(editHistory, "id", "edit history");

@@ -80,7 +80,8 @@ export async function restoreValues({history, audits, readCopy, known = [], appr
     // A field the files show unchanged: they do not tell this edit — leave it as it was.
     if (entry.action === "updated" && changes.some(change => equal(change.before, change.after))) { why("за файлами поле не змінилося"); continue; }
     const {fieldsOnly, ...rest} = entry;
-    next.push({...rest, changes});
+    // An approximate «after» says so: the page of the edit tells it may include later changes of the file.
+    next.push({...rest, changes, ...(exact ? {} : {valuesApproximate: true})});
     report[exact ? "exact" : "approximate"] += 1;
   }
   return {history: next, report};

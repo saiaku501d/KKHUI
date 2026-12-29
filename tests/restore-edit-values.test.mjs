@@ -2,6 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { auditTrail, restoreValues, sha256 } from '../scripts/restore-edit-values.mjs';
 import { formatHistoryValue } from '../src/lib/edit-history.ts';
+import { readFileSync } from 'node:fs';
+
+const file = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
 const json = value => JSON.stringify(value, null, 2) + '\n';
 const games = (title, uk) => [{ id: 'g', title, localization: { uk, ru: 'unavailable' } }, { id: 'h', title: 'Інша' }];
@@ -44,6 +47,11 @@ test('давні правки: значення «було» з копії пе�
   const loose = await restoreValues({ history, audits, readCopy, approximate: true });
   assert.equal(loose.report.approximate, 1);
   assert.deepEqual(loose.history[1].changes[0], { field: 'title', before: 'Нова', after: 'Ще новіша' });
+  // An approximate «after» is marked: the page of the edit says so; an exact one is not.
+  assert.equal(loose.history[1].valuesApproximate, true);
+  assert.equal(loose.history[0].valuesApproximate, undefined);
+  assert.match(file('src/pages/edits/[id].astro'), /\{entry\.valuesApproximate && \(/);
+  assert.match(file('scripts/validate-data.mjs'), /valuesApproximate: z\.literal\(true\)\.optional\(\),/);
   // A copy that is not on this computer: left as it was, and which copy is told.
   const missing = await restoreValues({ history, audits, readCopy: async () => null });
   assert.equal(missing.report.exact, 0);
