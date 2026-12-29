@@ -15305,5 +15305,24 @@
         }
       }
     ]
+  },
+  {
+    "id": "history-4789eff5-1bbf-4609-bbcb-96bbb8f1e34a",
+    "proposalId": "community:AN7SSVCM:description",
+    "subject": {
+      "kind": "game",
+      "id": "game-yuna-reborn-5ac72d2dbf3e096f"
+    },
+    "appliedAt": "2026-12-29T14:58:26.092Z",
+    "origin": "community",
+    "action": "updated",
+    "ref": "AN7SSVCM",
+    "changes": [
+      {
+        "field": "catalogDescription",
+        "before": "",
+        "after": "Yuna - екшен-RPG із механіками шутера від третьої особи, з широкими можливостями розвитку та спорядження персонажа."
+      }
+    ]
   }
 ]
