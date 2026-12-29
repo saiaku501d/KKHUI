@@ -7,7 +7,7 @@ import { adultContentLabels, adultUnconfirmedLabel, availabilityLabels, regional
 import { dateKindLabels } from './game-dates.ts';
 import { platformName } from './platforms.ts';
 import { inactiveSinceText } from '../../scripts/link-status.mjs';
-import { milestoneOf } from './edit-milestones.ts';
+import { milestoneFor, milestoneOf } from './edit-milestones.ts';
 import type { Milestone } from './edit-milestones.ts';
 
 type Change = { field: string; before?: unknown; after?: unknown };
@@ -189,7 +189,7 @@ function appliedRow(entry: HistoryEntry): HistoryRow {
     key: entry.id, at: entry.appliedAt, status: 'applied', origin: originLabel(entry.origin), detail: historyDetail(entry),
     title: entry.action === 'created' ? 'Додано до каталогу' : fieldsSummary(entry.changes.map(change => change.field)),
     href: editPagePath(entry), external: false,
-    ...(entry.explanation ? { explanation: entry.explanation } : {}), ...withMilestone(entry.ref),
+    ...(entry.explanation ? { explanation: entry.explanation } : {}), ...(milestoneFor(entry) ? { milestone: milestoneFor(entry) } : {}),
   };
 }
 

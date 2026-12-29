@@ -87,6 +87,8 @@ test('локальна панель застосовує редаговану п
   await write(gameFile,games);
   // The copied history holds real edits; the test reads only the ones it applies.
   await write('src/data/edit-history.json',[]);
+  // Milestones name edits of the real history: none here.
+  await write('src/data/edit-milestones.json',[]);
   const releaseData = {comingSoon:false,releaseDate:'Feb 25, 2022'};
   const snapshot = (time,earlyAccess,added,missing,name) => ({
     provider:'steam',query:{cc:'us',l:'english'},entries:{

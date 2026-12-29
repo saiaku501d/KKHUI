@@ -1,14 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { editMilestones, milestoneOf } from '../src/lib/edit-milestones.ts';
+import { editMilestones, milestoneFor, milestoneOf } from '../src/lib/edit-milestones.ts';
 import { historyRows, pendingRows } from '../src/lib/edit-history.ts';
 
 const file = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
-test('віхи правок: перша публічна й перша користувацька — за номером пропозиції', () => {
-  assert.deepEqual(editMilestones.map(item => [item.ref, item.label]), [
-    ['H7YC93N3', 'Перша публічна правка'], ['AN7SSVCM', 'Перша користувацька правка']]);
+test('віхи правок: перша — за правкою з історії; перша публічна й перша користувацька — за номером пропозиції', () => {
+  assert.deepEqual(editMilestones.map(item => [item.edit ?? item.ref, item.label]), [
+    ['history-c1fadfb5-dc89-41ba-85cb-e4b922e760fa', 'Перша правка'], ['H7YC93N3', 'Перша публічна правка'], ['AN7SSVCM', 'Перша користувацька правка']]);
+  assert.equal(milestoneFor({ id: 'history-c1fadfb5-dc89-41ba-85cb-e4b922e760fa' }).label, 'Перша правка');
+  assert.equal(milestoneFor({ id: 'history-x', ref: 'H7YC93N3' }).label, 'Перша публічна правка');
+  assert.equal(milestoneFor({ id: 'history-x' }), undefined);
+  // One of the two, never both; an edit must be in the history.
+  assert.match(file('scripts/validate-data.mjs'), /\.refine\(item => Boolean\(item\.ref\) !== Boolean\(item\.edit\)/);
+  assert.match(file('scripts/validate-data.mjs'), /правки \$\{item\.edit\} немає в історії/);
   assert.equal(milestoneOf('H7YC93N3').label, 'Перша публічна правка');
   assert.equal(milestoneOf('ZZZZZZZZ'), undefined);
   assert.equal(milestoneOf(undefined), undefined);
@@ -26,7 +32,8 @@ test('віхи в бічній панелі — зірка: у прийнято�
 
 test('віхи на «Долучитися» (рядки, окремий блок, рядки з Worker) і на сторінці правки — золотий бейдж', () => {
   const edits = file('src/pages/edits/index.astro');
-  assert.equal(edits.match(/\{milestoneOf\((edit|entry)\.ref\) && <MilestoneBadge milestone=\{milestoneOf\(\1\.ref\)!\} \/>\}/g).length, 2);
+  assert.match(edits, /\{milestoneOf\(edit\.ref\) && <MilestoneBadge milestone=\{milestoneOf\(edit\.ref\)!\} \/>\}/);
+  assert.match(edits, /\{milestoneFor\(entry\) && <MilestoneBadge milestone=\{milestoneFor\(entry\)!\} \/>\}/);
   assert.match(edits, /<h2 id="milestones-title" class="side-title">Віхи<\/h2>/);
   assert.match(edits, /const milestone = live\.milestones\[item\.ref\];/);
   assert.match(edits, /import '\.\.\/\.\.\/styles\/milestone-badge\.css';/);

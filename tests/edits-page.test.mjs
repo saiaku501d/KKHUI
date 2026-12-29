@@ -7,7 +7,7 @@ const file = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'
 const page = file('src/pages/edits/index.astro');
 
 test('«Долучитися»: три колонки — віхи ліворуч, правки посередині, кнопки праворуч; бокові «плавають» до кінця сторінки', () => {
-  assert.match(page, /grid-template-columns:200px minmax\(0,1fr\) 230px;grid-template-areas:'left center right'/);
+  assert.match(page, /grid-template-columns:200px minmax\(0,1fr\) 250px;grid-template-areas:'left center right'/);
   assert.match(page, /\.side\{position:sticky;top:calc\(var\(--header-height\) \+ 18px\)/);
   assert.match(page, /<aside class="side right" aria-labelledby="actions-title">\s*<h2 id="actions-title" class="side-title">Як допомогти<\/h2>/);
   // Both side titles on the line of the page's title, not lower.
@@ -35,6 +35,13 @@ test('кнопки без описів, у групах: запропонува�
 
 test('історія — усі правки: фільтри «хто» (Steam за замовчуванням ✕), «що», «рішення»; сторінки по 50; адреса', () => {
   assert.match(page, /const pageSize = 50;/);
+  // The filters stand in the right column, under the buttons; on a phone the script puts them over the list.
+  assert.match(page, /<div class="filters-slot" data-filters-slot="side">\s*<h2 id="filters-title" class="side-title">Фільтри історії<\/h2>\s*<form class="filters"/);
+  assert.match(page, /<div class="filters-slot" data-filters-slot="main"><\/div>/);
+  assert.match(page, /const phone = matchMedia\('\(max-width: 820px\)'\);/);
+  // The pages' bar: in the middle, without «1–50 з N».
+  assert.match(page, /\.pages\{position:sticky;bottom:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;/);
+  assert.doesNotMatch(page, /className: 'range'/);
   // The bar of pages floats at the bottom of the window while the list goes on.
   assert.match(page, /\.pages\{position:sticky;bottom:0;/);
   assert.match(page, /\{ value: 'steam', label: 'Синхронізація Steam', default: 'exclude' \}/);

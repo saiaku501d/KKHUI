@@ -527,13 +527,24 @@ const editHistory = loadData("src/data/edit-history.json", z.strictObject({
 }));
 if (editHistory) checkUnique(editHistory, "id", "edit history");
 
-// Milestones of the catalog's story among the edits (src/lib/edit-milestones.ts): by a visitor's suggestion number.
+// Milestones of the catalog's story among the edits (src/lib/edit-milestones.ts): a visitor's suggestion by its number,
+// or one applied edit by its ID in the history — one of the two.
 const editMilestones = loadData("src/data/edit-milestones.json", z.strictObject({
-    ref: z.string().regex(/^[0-9A-Z]{8}$/),
+    ref: z.string().regex(/^[0-9A-Z]{8}$/).optional(),
+    edit: text.optional(),
     label: z.string().trim().min(1).max(40),
     about: z.string().trim().min(1).max(200),
-}));
-if (editMilestones) checkUnique(editMilestones, "ref", "edit milestones");
+}).refine(item => Boolean(item.ref) !== Boolean(item.edit), "Віха називає або номер пропозиції (ref), або правку з історії (edit)"));
+if (editMilestones) {
+    const historyIds = new Set((editHistory ?? []).map(entry => entry.id));
+    const seen = new Set();
+    for (const item of editMilestones) {
+        const key = item.ref ?? item.edit;
+        if (seen.has(key)) report(`src/data/edit-milestones.json: повторна віха ${key}`);
+        seen.add(key);
+        if (item.edit && editHistory && !historyIds.has(item.edit)) report(`src/data/edit-milestones.json: правки ${item.edit} немає в історії`);
+    }
+}
 
 // Hand-picked Telegram news: the schema of the panel, and each one about a known game.
 {

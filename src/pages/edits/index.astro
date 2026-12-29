@@ -13,7 +13,7 @@ import {
 } from '../../lib/edit-history';
 import MilestoneBadge from '../../components/MilestoneBadge.astro';
 import ActionIcon from '../../components/ActionIcon.astro';
-import { editMilestones, milestoneOf } from '../../lib/edit-milestones';
+import { editMilestones, milestoneFor, milestoneOf } from '../../lib/edit-milestones';
 import '../../styles/milestone-badge.css';
 
 /**
@@ -75,8 +75,8 @@ const defaultPage = new Set(shownByDefault.slice(0, pageSize));
 // Milestones of the catalog's story, apart from the lists: far from the edits, in a column of their own. Each opens the page
 // of its edit (the first applied part), or, while it waits, the page of its record.
 const milestones = editMilestones.flatMap(milestone => {
-  const entry = applied.findLast(item => item.ref === milestone.ref);
-  const pending = waiting.find(({ edit }) => edit.ref === milestone.ref);
+  const entry = milestone.edit ? applied.find(item => item.id === milestone.edit) : applied.findLast(item => item.ref === milestone.ref);
+  const pending = milestone.ref ? waiting.find(({ edit }) => edit.ref === milestone.ref) : undefined;
   const subject = subjectOf(entry?.subject ?? pending?.edit.subject ?? null);
   const at = entry?.appliedAt ?? pending?.edit.at;
   if (!subject || !at) return [];
@@ -92,7 +92,7 @@ const live = {
   developers: Object.fromEntries(developers.map(developer => [developer.id, { name: developer.name, href: `/developers/${developer.slug}/` }])),
   developerFields: Object.fromEntries(Object.entries(developerSuggestionFields).map(([key, field]) => [key, field.label])),
   platforms: Object.fromEntries(platformChoices().map(item => [item.key, item.name])),
-  milestones: Object.fromEntries(editMilestones.map(item => [item.ref, item])),
+  milestones: Object.fromEntries(editMilestones.flatMap(item => (item.ref ? [[item.ref, item]] : []))),
 };
 ---
 <BaseLayout title="Долучитися" description="Як допомогти каталогу: запропонувати гру чи правку; що чекає на перевірку і вся історія правок." noindex>
@@ -135,20 +135,8 @@ const live = {
           the Worker, in the browser). Filters and pages work in the browser; without it the list shows the default view. */}
       <section aria-labelledby="history-title" class="history" data-history>
         <h2 id="history-title">Історія правок <span data-history-count>{shownByDefault.length}</span></h2>
-        <form class="filters" data-filters aria-label="Фільтри історії">
-          {historyFilters.map(group => (
-            <fieldset data-filter-group={group.name} hidden={!group.options.some(option => option.count)}>
-              <legend>{group.label}</legend>
-              {group.options.map(option => (
-                <label class="option" hidden={!option.count}>
-                  <input type="checkbox" name={group.name} value={option.value} data-default={option.default} data-state={option.default ?? ''} checked={Boolean(option.default)} />
-                  <span>{option.label} <small data-option-count>{option.count}</small></span>
-                </label>
-              ))}
-            </fieldset>
-          ))}
-          <button type="button" class="reset" data-filters-reset hidden>Скинути фільтри</button>
-        </form>
+        {/* On a phone the filters come here, over the list (the script moves them); elsewhere they are in the right column. */}
+        <div class="filters-slot" data-filters-slot="main"></div>
         <p class="empty" data-history-empty hidden>За цими фільтрами правок немає.</p>
         <ul class="rows" data-history-list>
           {applied.map((entry, index) => {
@@ -160,7 +148,7 @@ const live = {
                 <span class="meta">
                   <time datetime={entry.appliedAt}>{formatHistoryTime(entry.appliedAt)}</time>
                   <span>{originLabel(entry.origin)}{detail && <> · {detail}</>}</span>
-                  {milestoneOf(entry.ref) && <MilestoneBadge milestone={milestoneOf(entry.ref)!} />}
+                  {milestoneFor(entry) && <MilestoneBadge milestone={milestoneFor(entry)!} />}
                 </span>
                 <span class="subject">{subject ? <a href={subject.href}>{subject.name}</a> : 'Запис більше не існує'}</span>
                 <a class="fields" href={editPagePath(entry)}>
@@ -200,6 +188,24 @@ const live = {
           </a>
         )}
       </nav>
+      {/* The filters of the history: here, with the other things to do; on a phone over the list. */}
+      <div class="filters-slot" data-filters-slot="side">
+        <h2 id="filters-title" class="side-title">Фільтри історії</h2>
+          <form class="filters" data-filters aria-labelledby="filters-title">
+            {historyFilters.map(group => (
+              <fieldset data-filter-group={group.name} hidden={!group.options.some(option => option.count)}>
+                <legend>{group.label}</legend>
+                {group.options.map(option => (
+                  <label class="option" hidden={!option.count}>
+                    <input type="checkbox" name={group.name} value={option.value} data-default={option.default} data-state={option.default ?? ''} checked={Boolean(option.default)} />
+                    <span>{option.label} <small data-option-count>{option.count}</small></span>
+                  </label>
+                ))}
+              </fieldset>
+            ))}
+            <button type="button" class="reset" data-filters-reset hidden>Скинути фільтри</button>
+          </form>
+      </div>
     </aside>
 
     {milestones.length > 0 && (
@@ -393,7 +399,7 @@ const live = {
     const wantedPages = [...new Set([1, total, page - 1, page, page + 1])].filter(number => number >= 1 && number <= total).sort((a, b) => a - b);
     return wantedPages.flatMap((number, index) => index && number - wantedPages[index - 1] > 1 ? [null, number] : [number]);
   }
-  function drawPages(total: number, count: number) {
+  function drawPages(total: number) {
     pages.hidden = total <= 1;
     if (total <= 1) return pages.replaceChildren();
     const go = (number: number) => () => { page = number; draw(); document.getElementById('history-title')?.scrollIntoView({ block: 'start' }); };
@@ -403,13 +409,12 @@ const live = {
       if (current) element.setAttribute('aria-current', 'page');
       return element;
     };
-    const from = (page - 1) * pageSize + 1;
     pages.replaceChildren(
       button('←', page - 1, 'Новіші правки'),
       ...pageNumbers(total).map(number => number === null ? make('span', { className: 'gap', textContent: '…' })
         : button(String(number), number, `Сторінка ${number}`, number === page)),
       button('→', page + 1, 'Старіші правки'),
-      make('span', { className: 'range', textContent: `${from}–${Math.min(count, page * pageSize)} з ${count}` }));
+    );
   }
 
   /** How many rows each value has; a value with none is hidden, unless it has a state of its own. */
@@ -433,7 +438,7 @@ const live = {
     document.querySelector('[data-history-count]')!.textContent = String(shown.length);
     document.querySelector<HTMLElement>('[data-history-empty]')!.hidden = shown.length > 0;
     resetButton.hidden = inputs.every(input => stateOf(input) === defaultOf(input));
-    drawPages(total, shown.length);
+    drawPages(total);
     if (write) writeAddress();
   }
 
@@ -443,6 +448,12 @@ const live = {
     page = Math.floor(rows().filter(matches).indexOf(row) / pageSize) + 1;
     draw();
   }
+
+  // The filters stand in the right column; on a phone (one column) over the list.
+  const phone = matchMedia('(max-width: 820px)');
+  const place = () => document.querySelector(`[data-filters-slot="${phone.matches ? 'main' : 'side'}"]`)?.append(filters);
+  place();
+  phone.addEventListener('change', place);
 
   const cycle: FilterState[] = ['', 'include', 'exclude'];
   filters.addEventListener('change', event => {
@@ -500,19 +511,20 @@ const live = {
   /* Three columns on a wide screen; the side ones float along (sticky) until the page ends. On a narrower one the
      milestones go under the edits; on a phone the ways to help come first, as a row of buttons. */
   .edits-page{width:min(100% - 32px, 1320px);margin:36px auto 54px;display:grid;gap:0 32px;
-    grid-template-columns:200px minmax(0,1fr) 230px;grid-template-areas:'left center right';align-items:start}
+    grid-template-columns:200px minmax(0,1fr) 250px;grid-template-areas:'left center right';align-items:start}
   .center{grid-area:center;min-width:0}
   .side{position:sticky;top:calc(var(--header-height) + 18px);max-height:calc(100vh - var(--header-height) - 36px);overflow-y:auto;
     scrollbar-width:thin;min-width:0}
   .right{grid-area:right}
   .left{grid-area:left}
   @media (max-width:1180px){
-    .edits-page{grid-template-columns:minmax(0,1fr) 220px;grid-template-areas:'center right' 'left right'}
+    .edits-page{grid-template-columns:minmax(0,1fr) 240px;grid-template-areas:'center right' 'left right'}
     .left{position:static;max-height:none;padding-top:26px}
   }
   @media (max-width:820px){
     .edits-page{grid-template-columns:minmax(0,1fr);grid-template-areas:'right' 'center' 'left'}
     .right{position:static;max-height:none;margin:0 0 14px;padding:0}
+    .right .filters-slot{display:none}
     .right .side-title{display:none}
   }
   h1{margin:0 0 14px;line-height:1.2}
@@ -525,14 +537,15 @@ const live = {
   .actions{display:grid;gap:12px}
   .group{display:grid;gap:6px}
   .group + .group{padding-top:12px;border-top:1px solid #ffffff12}
-  .action{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid #2c3546;border-radius:9px;background:#141a23;color:#e6ecf7;font-size:.9rem;font-weight:600;
+  .action{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid #2c3546;border-radius:9px;background:#141a23;color:#e6ecf7;font-size:.86rem;font-weight:600;
     text-decoration:none;line-height:1.3}
   .action:hover{border-color:#5d78c8;background:#18202c}
   .action.primary{border-color:#4a6aa8;background:#1a2a48;color:#fff}
   .action.contact{margin-top:4px;border-color:#2a6f96;background:linear-gradient(135deg,#123247,#14283a);color:#d9f1ff}
   .action.contact:hover{border-color:#47a3d6}
   .action.contact small{display:block;margin-bottom:2px;color:#8fc3df;font-size:.75rem;font-weight:500}
-  .action :global(.action-icon){color:#8fa6cf}
+  /* Lowered a little: the text's letters sit low in their line, a centred icon looks raised beside them. */
+  .action :global(.action-icon){color:#8fa6cf;position:relative;top:1px}
   .action.primary :global(.action-icon){color:#c9d8ff}
   .action.contact :global(.action-icon){color:#5fb7ea;width:20px;height:20px}
   @media (max-width:820px){
@@ -557,10 +570,14 @@ const live = {
     .milestones ol{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
   }
 
-  /* Filters of the history: three-state chips as in the catalog. */
-  .filters{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 18px;margin:0 0 6px}
+  /* Filters of the history: three-state chips as in the catalog. In the right column, under the buttons: a group under
+     its name; on a phone over the list, in a row. */
+  .filters-slot[data-filters-slot='side']{margin-top:20px;padding-top:4px;border-top:1px solid #ffffff12}
+  .filters{display:grid;gap:12px;margin:0}
   .filters fieldset{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0;padding:0;border:0;min-width:0}
-  .filters legend{float:left;margin-right:4px;color:#8f9db3;font-size:.76rem}
+  .filters legend{float:left;width:100%;margin:0 0 6px;color:#8f9db3;font-size:.76rem}
+  .filters-slot[data-filters-slot='main'] .filters{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 6px}
+  .filters-slot[data-filters-slot='main'] .filters legend{width:auto;margin:0 4px 0 0}
   .option{position:relative;cursor:pointer}
   .option input{position:absolute;opacity:0;inset:0;cursor:pointer}
   .option span{display:block;border:1px solid #445067;border-radius:7px;padding:5px 8px;background:#1d2430;color:#cdd9eb;font-size:.76rem;line-height:1.2}
@@ -571,18 +588,17 @@ const live = {
   .option input[data-state='exclude'] + span{background:#4a2a30;border-color:#b0707a;color:#ffd9de}
   .option input[data-state='exclude'] + span::before{content:'✕ '}
   .option input:focus-visible + span{outline:2px solid #b4d3ff;outline-offset:3px}
-  .reset{align-self:center;border:0;background:none;padding:0;color:#aec4ff;font:inherit;font-size:.8rem;text-decoration:underline;cursor:pointer}
+  .reset{justify-self:start;align-self:center;border:0;background:none;padding:0;color:#aec4ff;font:inherit;font-size:.8rem;text-decoration:underline;cursor:pointer}
 
   /* Pages of the history. */
   /* The bar of pages floats at the bottom of the window while the list goes on, and stays under it at its end. */
-  .pages{position:sticky;bottom:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:16px 0 0;padding:10px 0 12px;
+  .pages{position:sticky;bottom:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:16px 0 0;padding:10px 0 12px;
     border-top:1px solid #ffffff14;background:#111318e8;backdrop-filter:blur(6px)}
   .pages :global(button){min-width:34px;height:32px;padding:0 9px;border:1px solid #344055;border-radius:7px;background:#161c26;color:#dbe3f1;font:inherit;font-size:.82rem;cursor:pointer}
   .pages :global(button:hover:not(:disabled)){border-color:#5d78c8}
   .pages :global(button[aria-current]){background:#2b5b77;border-color:#70a5c0;color:#fff;font-weight:700;cursor:default}
   .pages :global(button:disabled:not([aria-current])){opacity:.4;cursor:default}
   .pages :global(.gap){color:#8f9db3;padding:0 2px}
-  .pages :global(.range){margin-left:auto;color:#8f9db3;font-size:.8rem}
   .lead{margin:0 0 20px;padding:2px 0 2px 16px;border-left:3px solid #4a6aa8;color:#dbe3f1;line-height:1.6}
   h2{margin:30px 0 10px;font-size:1.2rem}
   h2 span{color:#9fadc3;font-weight:500;font-size:.95rem;margin-left:4px}
