@@ -24,6 +24,7 @@ import { reportDecisions, suggestionSettings, syncSuggestions } from "./suggesti
 import { decideCatalogEdit, editableFields, proposalInput } from "./catalog-edits.mjs";
 import { historyFieldName, historySubject } from "./edit-fields.mjs";
 import { platformName, sortLinks } from "../src/lib/platforms.ts";
+import { developerLinksForGame } from "../src/lib/game-resources.ts";
 import { isActiveLink } from "./link-status.mjs";
 import { textDiff } from "./text-diff.mjs";
 import { descriptionLanguages } from "./language-detect.js";
@@ -159,14 +160,17 @@ function recordContext(edit) {
 }
 
 /**
- * The record's own pages (stores, site, socials) as the catalog has them now: to check an edit against them. The links
- * that no longer work and those not shown on the site are left out.
+ * The record's own pages (stores, site, socials) as the catalog has them now: to check an edit against them; for a game
+ * also its developers' pages its page offers (src/lib/game-resources.ts). The links that no longer work and those not
+ * shown on the site are left out.
  */
 function resourcesHtml(kind, id) {
   if (!id) return "";
   const read = file => JSON.parse(readFileSync(join(root, "src", "data", file), "utf8"));
-  const record = (kind === "developer" ? read("developers.json") : read("games.json")).find(item => item.id === id);
-  const links = sortLinks((record?.links ?? []).filter(link => link.public !== false && isActiveLink(link)));
+  const developers = read("developers.json");
+  const record = (kind === "developer" ? developers : read("games.json")).find(item => item.id === id);
+  const developerLinks = kind === "game" && record ? developerLinksForGame(record, developers) : [];
+  const links = sortLinks([...(record?.links ?? []), ...developerLinks].filter(link => link.public !== false && isActiveLink(link)));
   if (!links.length) return "";
   const host = url => { try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return ""; } };
   return `<details class="resources" open><summary>Ресурси ${kind === "developer" ? "розробника" : "гри"} <span class="mini">(${links.length})</span></summary>

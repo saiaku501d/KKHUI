@@ -112,3 +112,21 @@ test('сторінка правки: три колонки — поясненн�
   assert.match(edit, /<LinksList links=\{resources\} showTitle=\{false\} \/>/);
   assert.match(edit, /<aside class="side left" aria-labelledby="explanation-title">/);
 });
+
+test('ресурси гри — як на її сторінці: свої посилання й сторінки розробника там, де гри немає (Patreon тощо)', async () => {
+  const { developerLinksForGame } = await import('../src/lib/game-resources.ts');
+  const developers = [{ id: 'd', name: 'Студія', links: [
+    { id: 'p', platform: 'patreon', label: '', url: 'https://patreon.com/s', public: true },
+    { id: 'x', platform: 'x', label: '', url: 'https://x.com/s', public: true },
+    { id: 'b', platform: 'boosty', label: '', url: 'https://boosty.to/s', public: true, inactive: { since: '2026' } },
+  ] }];
+  const game = { links: [{ id: 'g', platform: 'steam', label: 'Steam', url: 'https://store.steampowered.com/app/1/', public: true }], developerIds: ['d'] };
+  assert.deepEqual(developerLinksForGame(game, developers).map(link => [link.id, link.label]), [['developer-d-p', 'Patreon · Студія']]);
+  // A game with its own working Patreon page: the developer's is not offered.
+  const own = { ...game, links: [...game.links, { id: 'gp', platform: 'patreon', label: '', url: 'https://patreon.com/g', public: true }] };
+  assert.deepEqual(developerLinksForGame(own, developers), []);
+  // The same rule on the game's page, the edit's page and in the panel.
+  assert.match(file('src/pages/games/[slug]/index.astro'), /const developerLinks = developerLinksForGame\(/);
+  assert.match(file('src/pages/edits/[id].astro'), /\.\.\.developerLinksForGame\(\{ links: game\.links, developerIds: game\.developerIds as string\[\] \}, developers\)/);
+  assert.match(file('scripts/editor-panel.mjs'), /const developerLinks = kind === "game" && record \? developerLinksForGame\(record, developers\) : \[\];/);
+});

@@ -10,6 +10,7 @@ import LinksList from '../../components/LinksList.astro';
 import GameCover from '../../components/GameCover.astro';
 import DeveloperAvatar from '../../components/DeveloperAvatar.astro';
 import { coverAspectRatio } from '../../lib/covers';
+import { developerLinksForGame } from '../../lib/game-resources';
 import { editKindOf } from '../../lib/edit-kinds';
 import { milestoneFor } from '../../lib/edit-milestones';
 
@@ -34,8 +35,10 @@ const heading = entry.action === 'created' ? 'Додано до каталогу
 // A milestone's badge on the first applied part of its suggestion only.
 const firstPart = entry.ref ? allHistory().filter(item => item.ref === entry.ref).toSorted((a, b) => a.appliedAt.localeCompare(b.appliedAt))[0] : entry;
 const milestone = firstPart?.id === entry.id || milestoneFor({ id: entry.id }) ? milestoneFor(entry) : undefined;
-// The record's links as its page shows them (public ones; those that no longer work folded apart).
-const resources = (record?.links ?? []) as Parameters<typeof LinksList>[0]['links'];
+// The record's links as its page shows them (public ones; those that no longer work folded apart); for a game also its
+// developers' pages that its page offers (Patreon and the like, where the game has none of its own).
+const resources = (game ? [...game.links, ...developerLinksForGame({ links: game.links, developerIds: game.developerIds as string[] }, developers)]
+  : record?.links ?? []) as Parameters<typeof LinksList>[0]['links'];
 const resourcesTitle = entry.subject.kind === 'game' ? 'Ресурси гри' : 'Ресурси розробника';
 // The record the edit changed, as a card on top of the right column: its cover or avatar, its name, a line about it.
 const recordLine = game ? [game.originalTitle !== subjectName ? game.originalTitle : '', developers.filter(item => (game.developerIds as string[]).includes(item.id)).map(item => item.name).join(', ')]
