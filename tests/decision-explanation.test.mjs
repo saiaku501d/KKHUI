@@ -123,8 +123,8 @@ test('«прийнято зі змінами» й «це моя правка»: 
   assert.match(file('scripts/validate-data.mjs'), /adjusted: z\.literal\(true\)\.optional\(\),/);
 });
 
-test('пропозиції, надіслані редактором через публічну форму, — редакторські; відвідувачів лише дві останні', () => {
+test('пропозиції, надіслані редактором через публічну форму, — редакторські; відвідувача лише одна', () => {
   const history = JSON.parse(file('src/data/edit-history.json'));
-  assert.deepEqual(history.filter(entry => entry.origin === 'community').map(entry => entry.ref).sort(), ['AN7SSVCM', 'KV8RXJY3']);
-  assert.equal(history.filter(entry => entry.origin === 'editor' && entry.ref).length, 11);
+  assert.deepEqual(history.filter(entry => entry.origin === 'community').map(entry => entry.ref).sort(), ['AN7SSVCM']);
+  assert.equal(history.filter(entry => entry.origin === 'editor' && entry.ref).length, 12);
 });
