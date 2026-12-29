@@ -68,3 +68,14 @@ test('старі цілісні поля читаються: обидві лок
   assert.equal(formatHistoryValue('localization', { uk: 'available', ru: 'unavailable' }, context), 'Українська: Є\nРосійська: Немає');
   assert.match(formatHistoryValue('dates', { firstKnown: { date: '2025-03', kind: 'announcement' } }, context), /^Перші відомості: /);
 });
+
+test('поля відновлених правок мають людські назви й значення: ідентифікатор, адреса, дати, тип розробника', async () => {
+  const { fieldLabel } = await import('../src/lib/edit-history.ts');
+  assert.deepEqual(['id', 'slug', 'dates', 'type'].map(fieldLabel), ['Ідентифікатор', 'Адреса сторінки', 'Дати', 'Тип']);
+  const context = { developers: new Map(), links: [] };
+  assert.equal(formatHistoryValue('type', 'person', context), 'Окремий розробник');
+  // Every field of the restored history has a name of its own.
+  const history = JSON.parse(file('src/data/edit-history.json'));
+  const unnamed = [...new Set(history.flatMap(entry => entry.changes.map(change => change.field)))].filter(field => fieldLabel(field) === field);
+  assert.deepEqual(unnamed, []);
+});

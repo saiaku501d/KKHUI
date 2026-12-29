@@ -148,6 +148,8 @@ const recordLine = game ? [game.originalTitle !== subjectName ? game.originalTit
   dd{margin:0;font-size:.88rem;overflow-wrap:anywhere}
   .status{display:inline-block;font-size:.75rem;font-weight:700;padding:3px 8px;border-radius:5px;background:#1d3a2c;color:#bdf0d2}
   .resources{margin-top:20px}
+  /* One resource a row: the names of the developers' pages («Patreon · Студія») are long for half the column. */
+  .resources :global(.links-list ul){grid-template-columns:minmax(0,1fr)}
   /* The record's card: its cover or avatar beside its name — compact, so the facts stay in sight. */
   .record{display:grid;gap:8px;margin:0 0 20px;padding:10px;border:1px solid #2c3442;border-radius:10px;background:#141a23;color:#eef2fb;
     text-decoration:none;transition:border-color .15s ease,background-color .15s ease}

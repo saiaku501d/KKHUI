@@ -3,7 +3,7 @@ import history from '../data/edit-history.json' with { type: 'json' };
 import pending from '../data/pending-edits.json' with { type: 'json' };
 import { historyFieldLabels, historyFieldName, historySubject } from '../../scripts/edit-fields.mjs';
 import { manualRatingOwnFigure } from '../../scripts/game-ratings-core.mjs';
-import { adultContentLabels, adultUnconfirmedLabel, availabilityLabels, regionalStatusLabels, releaseLabels, warStatusLabels } from './labels.ts';
+import { adultContentLabels, adultUnconfirmedLabel, availabilityLabels, developerTypeLabels, regionalStatusLabels, releaseLabels, warStatusLabels } from './labels.ts';
 import { dateKindLabels } from './game-dates.ts';
 import { platformName } from './platforms.ts';
 import { inactiveSinceText } from '../../scripts/link-status.mjs';
@@ -74,6 +74,7 @@ export function formatHistoryValue(field: string, value: unknown, context: Histo
     return Object.entries(value).map(([slot, item]) => `${fieldLabel(`dates.${slot}`)}: ${formatHistoryValue(`dates.${slot}`, item, context)}`).join('\n') || '—';
   }
   if (field === 'releaseStatus') return releaseLabels[String(value)] ?? String(value);
+  if (field === 'type' && typeof value === 'string') return developerTypeLabels[value] ?? value;
   if (field === 'developerIds' && Array.isArray(value)) return value.map(id => context.developers.get(id) ?? id).join(', ');
   if ((field === 'genres') && Array.isArray(value)) return value.join(', ');
   if (field === 'aliases' && Array.isArray(value)) return value.map(alias => alias?.name ?? '').filter(Boolean).join(', ');

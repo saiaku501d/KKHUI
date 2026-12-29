@@ -20,6 +20,8 @@ export const historyFieldLabels = {
   catalogDescription: "Опис каталогу", steamDescription: "Короткий опис Steam",
   // Before covers had three sources, a game had a single «cover».
   cover: "Обкладинка",
+  // Early edits (restored from the panel's copies): a new record's ID and address, all the dates as one field.
+  id: "Ідентифікатор", slug: "Адреса сторінки", dates: "Дати",
   // Early edits changed both localizations as one field.
   localization: "Локалізація",
 };
