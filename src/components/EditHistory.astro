@@ -53,6 +53,7 @@ const claimHref = `${panel}/warning-claims?target=${encodeURIComponent(`${kind}:
                 </span>
                 <span class="fields">{row.title}</span>
                 <span class="status">{statusLabels[row.status]}</span>
+                {row.explanation && <span class="explanation">Пояснення модератора: {row.explanation}</span>}
               </Row>
             );
           })()}
@@ -97,6 +98,7 @@ const claimHref = `${panel}/warning-claims?target=${encodeURIComponent(`${kind}:
   .meta{display:flex;flex-wrap:wrap;gap:0 8px;font-size:.72rem;color:#9fb0c6;min-width:0}
   time{font-variant-numeric:tabular-nums}
   .fields{grid-column:1;font-size:.84rem;font-weight:600;overflow-wrap:anywhere}
+  .explanation{grid-column:1 / -1;font-size:.76rem;line-height:1.45;color:#c4cede;white-space:pre-line;overflow-wrap:anywhere;padding-left:8px;border-left:2px solid #4a5a75}
   .status{grid-column:2;grid-row:1 / span 2;align-self:center;font-size:.68rem;font-weight:700;padding:3px 7px;border-radius:5px;white-space:nowrap;background:#1d3a2c;color:#bdf0d2}
   [data-status='pending'] .status{background:#3d3218;color:#f5dc9d}
   [data-status='applying'] .status{background:#1e3050;color:#c3d7ff}

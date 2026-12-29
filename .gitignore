@@ -50,3 +50,6 @@ src/data/*.before-*.json
 
 # Cloudflare wrangler cache
 .wrangler/
+
+# This computer's own record of «Керування» (npm start): when each task ran, the last log
+data/local/

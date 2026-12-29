@@ -32,6 +32,8 @@ import { steamAppIdsOfLinks } from "./steam-cover-lib.mjs";
 import { isKnownPlatform } from "../src/lib/platforms.ts";
 import { sourceDescriptionIssues, sourceDescriptionLimit } from "./source-descriptions.mjs";
 import { descriptionLanguages } from "./language-detect.js";
+import { engineVersionLimit, hasVersionInName } from "./engines.mjs";
+import { explanationLimit } from "./decision-explanation.mjs";
 
 // Використовуємо вже створені словники
 const releaseStatus = z.enum(Object.keys(releaseLabels));
@@ -159,8 +161,11 @@ const gameSchema = z.strictObject({
         .trim()
         .min(1)
         .max(80)
+        .refine(name => !hasVersionInName(name), "Версію рушія вказують окремим полем (engineVersion): «Unreal Engine» і «4.27»")
         .nullable()
         .optional(),
+    // The engine's version, when known: «4.27», «5», «MZ». Shown on the game's page, not in the filter.
+    engineVersion: z.string().trim().min(1).max(engineVersionLimit).optional(),
 
     releaseStatus,
     year: z.number().int().nullable(),
@@ -225,6 +230,7 @@ const gameSchema = z.strictObject({
         path: ["title"],
     }
 ).superRefine((game, ctx) => {
+    if (game.engineVersion && !game.engine) ctx.addIssue({ code: "custom", path: ["engineVersion"], message: "Версія рушія без рушія: вкажи рушій або прибери версію" });
     for (const message of coversIssues(game.covers, game)) ctx.addIssue({ code: "custom", path: ["covers"], message });
     for (const message of manualRatingIssues(game.ratings)) ctx.addIssue({ code: "custom", path: ["ratings"], message });
     for (const [index, rating] of (game.ratings ?? []).entries()) {
@@ -514,6 +520,8 @@ const editHistory = loadData("src/data/edit-history.json", z.strictObject({
     // A visitor's suggestion: the optional signature and the public number.
     author: z.string().trim().min(1).max(60).optional(),
     ref: z.string().regex(/^[0-9A-Z]{8}$/).optional(),
+    // The moderator's public word on the decision: why the edit was changed, say.
+    explanation: z.string().trim().min(1).max(explanationLimit).optional(),
     fieldsOnly: z.literal(true).optional(),
     changes: z.array(z.strictObject({ field: text, before: z.unknown().optional(), after: z.unknown().optional() })).min(1),
 }));

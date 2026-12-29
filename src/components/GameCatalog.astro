@@ -10,6 +10,7 @@ import { compareCatalogCards, defaultCatalogSort, ratingRank, showBalancePoints 
 import { ratingGroupOf, ratingOfGame } from '../lib/game-ratings';
 import { platformKey, platformName, sortLinks } from '../lib/platforms';
 import { curatorFilterValue, curatorName, curatorRatingLabels } from '../lib/steam-curator';
+import { engineFilterName } from '../lib/game-engines';
 
 type CatalogGame = {
   id: string; slug: string; title: string; originalTitle: string;
@@ -71,7 +72,8 @@ const allCuratorValues = Object.keys(curatorRatingLabels).filter(value => catalo
 const allGenres = [...new Set(catalogGames.flatMap(g => g.genres))].sort((a,b) => a.localeCompare(b,'uk'));
 const allStatuses = [...new Set(catalogGames.map(g => g.releaseStatus))]
   .sort((a,b) => (releaseLabels[a] ?? a).localeCompare(releaseLabels[b] ?? b, 'uk'));
-const allEngines = [...new Set(catalogGames.map(g => typeof g.engine === 'string' ? g.engine.trim() : '').filter(Boolean))]
+// One choice for each engine: its versions and spellings («UE5», «Unreal Engine») are the same engine.
+const allEngines = [...new Set(catalogGames.map(g => engineFilterName(g.engine)).filter(Boolean))]
   .sort((a,b) => a.localeCompare(b,'uk'));
 const usedDeveloperIds = new Set(catalogGames.flatMap(g => g.developerIds as string[]));
 const allDevelopers = developers.filter(d => usedDeveloperIds.has(d.id))
@@ -80,11 +82,11 @@ const allTags = getAvailableTagDefinitions(catalogGames.map(g => g.id)).sort((a,
 const displayCards = catalogGames.map(game => {
   const developerNames = game.developerIds.map(id => developerMap.get(id) ?? '');
   const tagIds = getGameTagIds(game.id);
-  const engine = typeof game.engine === 'string' ? game.engine.trim() : '';
+  const engine = engineFilterName(game.engine);
   const rating = catalogWarnings.byGame.get(game.id);
   return {
     game,
-    search: [game.title,game.originalTitle,(game as { titleTranslation?: string }).titleTranslation ?? '',...developerNames,...game.genres,...getGameDisplayTags(game.id).map(x => x.label),engine].join(' ').toLocaleLowerCase('uk-UA'),
+    search: [game.title,game.originalTitle,(game as { titleTranslation?: string }).titleTranslation ?? '',...developerNames,...game.genres,...getGameDisplayTags(game.id).map(x => x.label),engine,game.engine ?? '',(game as { engineVersion?: string }).engineVersion ?? ''].join(' ').toLocaleLowerCase('uk-UA'),
     name: (game.title || game.originalTitle).toLocaleLowerCase('uk-UA'),
     updated: game.updatedAt ?? game.createdAt ?? '',
     year: Number(game.dates?.releaseMilestone?.kind === 'full_release'

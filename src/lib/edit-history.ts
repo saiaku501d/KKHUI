@@ -21,6 +21,8 @@ export type HistoryEntry = {
   author?: string;
   /** The public number of a visitor's suggestion. */
   ref?: string;
+  /** The moderator's public explanation of the decision: why the edit was changed, say. */
+  explanation?: string;
   fieldsOnly?: true;
   changes: Change[];
 };
@@ -140,6 +142,8 @@ export const statusLabels: Record<HistoryStatus, string> = {
 export type HistoryRow = {
   key: string; at: string; status: HistoryStatus; origin: string; detail?: string;
   title: string; href: string; external: boolean;
+  /** The moderator's public explanation of the decision. */
+  explanation?: string;
 };
 
 /** An edit waiting for review as the published site knows it (scripts/pending-edits.mjs): no values. */
@@ -173,6 +177,7 @@ function appliedRow(entry: HistoryEntry): HistoryRow {
     key: entry.id, at: entry.appliedAt, status: 'applied', origin: originLabel(entry.origin), detail: historyDetail(entry),
     title: entry.action === 'created' ? 'Додано до каталогу' : fieldsSummary(entry.changes.map(change => change.field)),
     href: editPagePath(entry), external: false,
+    ...(entry.explanation ? { explanation: entry.explanation } : {}),
   };
 }
 

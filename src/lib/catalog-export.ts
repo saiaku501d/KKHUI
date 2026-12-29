@@ -24,12 +24,13 @@ import {
   adultContentLabels, adultUnconfirmedLabel, availabilityLabels, developerTypeLabels, regionalStatusLabels, releaseLabels,
 } from './labels';
 import { platformKey, platformName, sortLinks } from './platforms';
+import { engineName } from '../../scripts/engines.mjs';
 import type { ExportEntity, ExportField, ExportItem, ExportRow, FilterGroup } from './export-format';
 
 type Link = { id: string; platform: string; label?: string; url: string; roles?: string[]; public?: boolean; inactive?: { since: string; note?: string } };
 type Game = {
   id: string; slug: string; title: string; originalTitle: string; titleTranslation?: string; developerIds: string[];
-  releaseStatus: string; engine?: string | null; dates?: GameDates | null; covers?: Covers;
+  releaseStatus: string; engine?: string | null; engineVersion?: string; dates?: GameDates | null; covers?: Covers;
   adultContent?: { level: string; unconfirmed?: true }; trash?: true; localization: { uk?: string; ru?: string };
   regionalAvailability?: { linkId: string; regions: { ru: { access: string; purchase: string } } }[];
   steam?: { appId: number | string | null } | null; links: Link[];
@@ -102,7 +103,8 @@ export const gameFields: ExportField[] = [
   { id: 'releaseKind', label: 'Що вийшло', section: S.main, origin: 'raw', steam: true, hint: 'Повний реліз, версія 1.0 тощо.' },
   { id: 'firstKnown', label: 'Перші відомості', section: S.main, origin: 'raw' },
   { id: 'lastActivity', label: 'Остання активність', section: S.main, origin: 'raw' },
-  { id: 'engine', label: 'Рушій', section: S.main, origin: 'raw' },
+  { id: 'engine', label: 'Рушій', section: S.main, origin: 'raw', hint: 'Назва без версії: Unreal Engine, Ren\'Py.' },
+  { id: 'engineVersion', label: 'Версія рушія', section: S.main, origin: 'raw', hint: 'Якщо відома: 4.27, 8.2, MZ.' },
   { id: 'tags', label: 'Теги', section: S.main, origin: 'catalog', hint: 'За словником каталогу.' },
   { id: 'content', label: 'Вміст', section: S.main, origin: 'catalog', hint: 'Класифікація каталогу: відверта чи еротична.' },
   { id: 'contentConfirmed', label: 'Вміст підтверджено', section: S.main, origin: 'catalog' },
@@ -176,7 +178,8 @@ function gameRow(game: Game): ExportRow {
     releaseKind: milestone ? dateKindLabels[milestone.kind] ?? milestone.kind : null,
     firstKnown: game.dates?.firstKnown?.date ?? null,
     lastActivity: game.dates?.lastActivity?.date ?? null,
-    engine: game.engine?.trim() || null,
+    engine: engineName(game.engine),
+    engineVersion: game.engineVersion?.trim() || null,
     tags: list(tags.map(tag => tag.label)),
     content: game.adultContent ? adultContentLabels[game.adultContent.level] ?? game.adultContent.level : null,
     contentConfirmed: game.adultContent ? !game.adultContent.unconfirmed : null,
@@ -224,7 +227,7 @@ function gameRow(game: Game): ExportRow {
   return {
     values,
     // What the catalog's search looks in, so that its «q» finds the same games here.
-    search: [game.title, game.originalTitle, game.titleTranslation ?? '', ...own.map(item => item.name), ...tags.map(tag => tag.label), game.engine ?? '']
+    search: [game.title, game.originalTitle, game.titleTranslation ?? '', ...own.map(item => item.name), ...tags.map(tag => tag.label), engineName(game.engine) ?? '', game.engine ?? '', game.engineVersion ?? '']
       .join(' ').toLocaleLowerCase('uk-UA'),
     hasSteam: Boolean(appId),
     changed: changedOf(game),
@@ -233,7 +236,7 @@ function gameRow(game: Game): ExportRow {
       adult: game.adultContent ? [game.adultContent.level] : [],
       adultCheck: [game.adultContent?.unconfirmed ? 'unconfirmed' : 'confirmed'],
       uk: [uk === 'available' || uk === 'unavailable' ? uk : 'not_collected'],
-      engine: game.engine?.trim() ? [game.engine.trim()] : [],
+      engine: engineName(game.engine) ? [engineName(game.engine)!] : [],
       store: [...new Set(working.filter(link => has(link, 'distribution')).map(link => platformKey(link.platform)))],
       tag: tags.map(tag => tag.id),
       developer: game.developerIds,

@@ -1,5 +1,6 @@
 // Public edit history: every edit applied through the review queue, with what changed and where it came from.
-// Stored in src/data/edit-history.json and shown on game and developer pages. Editor notes are not published.
+// Stored in src/data/edit-history.json and shown on game and developer pages. Editor notes are not published; the
+// moderator's explanation of a decision (field «Пояснення для сайту» in the panel) is.
 import {randomUUID} from "node:crypto";
 import {readFile, rename, rm, writeFile} from "node:fs/promises";
 import {fileURLToPath} from "node:url";
@@ -9,8 +10,11 @@ export {historySubject};
 
 export const historyPath = fileURLToPath(new URL("../src/data/edit-history.json", import.meta.url));
 
-/** One history entry for an applied edit; `changes` are the values actually written. */
-export function historyEntry(edit, {changes, appliedAt}) {
+/**
+ * One history entry for an applied edit; `changes` are the values actually written, `explanation` the moderator's
+ * public word on the decision (why the edit was changed, say). The moderator's own note is never published.
+ */
+export function historyEntry(edit, {changes, appliedAt, explanation}) {
   return {
     id: `history-${randomUUID()}`,
     proposalId: edit.id,
@@ -23,6 +27,7 @@ export function historyEntry(edit, {changes, appliedAt}) {
     ...(edit.author ? {author: edit.author} : {}),
     // A visitor's suggestion keeps its public number: its author finds it in the history.
     ...(/^[0-9A-Z]{8}$/.test(edit.ref ?? "") ? {ref: edit.ref} : {}),
+    ...(explanation ? {explanation} : {}),
     changes: changes.map(({field, before, after}) => ({
       field: historyFieldName(edit.kind, field),
       ...(before === undefined ? {} : {before}),
@@ -72,7 +77,7 @@ export async function appendHistory(entries, path = historyPath) {
 export function entriesFromQueue(store) {
   return Object.values(store?.entries ?? {}).flatMap(({edit, decision}) =>
     edit && decision?.verdict === "accepted" && Array.isArray(decision.changes) && decision.changes.length
-      ? [historyEntry(edit, {changes: decision.changes, appliedAt: decision.decidedAt})] : []);
+      ? [historyEntry(edit, {changes: decision.changes, appliedAt: decision.decidedAt, explanation: decision.explanation})] : []);
 }
 
 /** Older audit logs keep only the names of changed fields; their values are lost. */

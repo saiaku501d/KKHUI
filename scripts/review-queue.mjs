@@ -5,6 +5,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {alreadyModerated, catalogEditFingerprint, decideCatalogEdit, editableFields, loadCatalogEdits} from "./catalog-edits.mjs";
 import {coverEdits, steamLanguageEdit, steamRegionEdit, steamReleaseEdit} from "./catalog-import-edits.mjs";
+import {cleanExplanation, explanationLimit} from "./decision-explanation.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const at = (path) => join(root, path);
@@ -111,7 +112,9 @@ async function loadQueue() {
         const store = item.origin === "steam_localization" ? steamStore : queueStore;
         const decision = store.decisions[item.id];
         const status = item.origin === "steam_history" ? "observed" : statusOf(item, decision);
-        items.push({ ...item, status });
+        // The public explanation of the decision, shown back in the panel.
+        const explanation = ["accepted", "rejected"].includes(status) ? decision.explanation : undefined;
+        items.push({ ...item, status, ...(explanation ? { explanation } : {}) });
     }
     function addEdit(candidate, legacy) {
         if (ids.has(candidate.id)) throw new Error(`Повторюваний ID пропозиції: ${candidate.id}`);
@@ -129,6 +132,7 @@ async function loadQueue() {
             applying:matching && decision.verdict === "applying",
             appliedChanges:matching && ["accepted","applying"].includes(decision.verdict) ? decision.changes : undefined,
             previousDecision:legacy?.verdict, note:matching ? decision.note : undefined,
+            explanation:matching ? decision.explanation : undefined,
             gameId:edit.kind === "developer" ? null : edit.recordId,
             developerId:edit.kind === "developer" ? edit.recordId : null,
             title:edit.create ? `Новий запис · ${edit.title}` : edit.title,
@@ -253,7 +257,11 @@ function shortText(value, limit = 130) {
 }
 
 async function main() {
-    const [command = "list", id, ...noteWords] = process.argv.slice(2);
+    // --explanation=<text>: the public explanation of the decision (the panel's «Пояснення для сайту»).
+    const args = process.argv.slice(2);
+    const explanation = cleanExplanation(args.find(arg => arg.startsWith("--explanation="))?.slice("--explanation=".length));
+    if (explanation.length > explanationLimit) throw new Error(`Пояснення — не довше ${explanationLimit} символів.`);
+    const [command = "list", id, ...noteWords] = args.filter(arg => !arg.startsWith("--explanation="));
     const { items, steamStore, queueStore } = await loadQueue();
 
     if (command === "list") {
@@ -302,7 +310,7 @@ async function main() {
     }
     if (item.origin === "steam_history") throw new Error("Історію Steam можна переглядати як довідку.");
     if (item.edit) {
-        const result = await decideCatalogEdit(item.edit,command,noteWords.join(" ") || null);
+        const result = await decideCatalogEdit(item.edit,command,noteWords.join(" ") || null,undefined,explanation);
         console.log(`${id} · ${result === "applied" ? "застосовано до каталогу" : "рішення збережено"}.`);
         return;
     }
@@ -320,6 +328,7 @@ async function main() {
             fingerprint: item.fingerprint,
             decidedAt: new Date().toISOString(),
             note: noteWords.join(" ") || null,
+            ...(explanation ? { explanation } : {}),
         };
     }
 

@@ -27,6 +27,7 @@ import { textDiff } from "./text-diff.mjs";
 import { descriptionLanguages } from "./language-detect.js";
 import { formatHistoryValue } from "../src/lib/edit-history.ts";
 import { DATE_TYPES } from "./game-dates.mjs";
+import { cleanExplanation, explanationLimit } from "./decision-explanation.mjs";
 import { availabilityLabels, releaseLabels } from "../src/lib/labels.ts";
 import {
   confirmLocalizations, renderLocalizationReview, renderWarningClaims, renderWarningStandards, saveWarningClaim, saveWarningStandard,
@@ -50,6 +51,8 @@ const browserScripts = {
   "/admin/language-detect.js": join(root, "scripts", "language-detect.js"),
   "/admin/cover-editor.js": join(root, "scripts", "cover-editor-ui.js"),
   "/admin/image-upload.js": join(root, "scripts", "image-upload-ui.js"),
+  "/admin/engines.mjs": join(root, "scripts", "engines.mjs"),
+  "/admin/engine-editor.js": join(root, "scripts", "engine-editor-ui.js"),
 };
 const warningClaimsUiScript = join(root, "scripts", "warning-claims-ui.js");
 const queueFile = join(root, "data", "review", "unified-queue.json");
@@ -102,6 +105,13 @@ const origins = {
 const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
 })[c]);
+
+/**
+ * The public explanation of a decision: why a suggestion or an edit was changed or rejected. The history of an applied
+ * edit shows it, and «Долучитися» shows it beside a visitor's suggestion. Prefilled with the one already given.
+ */
+const explanationField = item => `<label for="explanation">Пояснення для сайту (публічне, необов'язково)</label>
+      <textarea id="explanation" name="explanation" maxlength="${explanationLimit}" placeholder="Що змінено в правці чи чому її відхилено — видно в історії змін і на сторінці «Долучитися»">${escapeHtml(item.explanation ?? "")}</textarea>`;
 
 function sourceHref(value) {
   try {
@@ -402,8 +412,9 @@ function detailHtml(item) {
       <input type="hidden" name="token" value="${csrfToken}">
       <input type="hidden" name="id" value="${escapeHtml(item.id)}">
       <input type="hidden" name="fingerprint" value="${escapeHtml(item.fingerprint)}">
-      <label for="note">Примітка (необов'язково)</label>
+      <label for="note">Примітка для себе (не публікується)</label>
       <textarea id="note" name="note" maxlength="500" placeholder="Причина рішення або що потрібно перевірити"></textarea>
+      ${item.id.startsWith("community:") ? explanationField(item) : ""}
       <div class="buttons">
         <button type="submit" name="action" value="accept">Позначити переглянутим</button>
         <button type="submit" class="danger" name="action" value="reject">Відхилити</button>
@@ -435,7 +446,8 @@ function proposalDetail(item, link, editLink) {
   const details = `<h2>${escapeHtml(item.title)}</h2><p class="meta">${escapeHtml(origins[item.origin])} · ${escapeHtml(item.observedAt)}</p>${visitor}
     ${link ? `<p>${link}</p>` : ""}${editLink}
     ${item.previousDecision ? '<p class="mini">Попередня черга зберегла рішення окремо. Тут можна перевірити правку та застосувати її.</p>' : ""}
-    ${item.note ? `<p>${escapeHtml(item.note)}</p>` : ""}`;
+    ${item.note ? `<p>${escapeHtml(item.note)}</p>` : ""}
+    ${item.explanation ? `<p class="public-explanation"><strong>Пояснення для сайту:</strong> ${escapeHtml(item.explanation)}</p>` : ""}`;
   return `<div class="details"><span class="tag ${escapeHtml(item.status)}">${escapeHtml(itemStatus(item))}</span>${details}
     ${sourceChanges ? `<div class="proposal-values source-changes">${sourceChanges}</div>` : ""}
     ${applied ? `<div class="proposal-values">${values}</div>` :
@@ -445,7 +457,8 @@ function proposalDetail(item, link, editLink) {
       <input type="hidden" name="token" value="${csrfToken}">
       <input type="hidden" name="id" value="${escapeHtml(item.id)}">
       <input type="hidden" name="fingerprint" value="${escapeHtml(item.fingerprint)}">
-      <label for="note">Примітка (необов’язково)</label><textarea id="note" name="note" maxlength="500"></textarea>
+      <label for="note">Примітка для себе (не публікується)</label><textarea id="note" name="note" maxlength="500"></textarea>
+      ${explanationField(item)}
       <div class="buttons"><button type="submit" name="action" value="accept">${item.applying ? "Завершити застосування" : "Прийняти й застосувати"}</button>
       ${item.applying ? "" : '<button class="danger" type="submit" name="action" value="reject">Відхилити</button><button class="secondary" type="submit" name="action" value="reset">Скинути рішення</button>'}</div>
       </aside>
@@ -822,7 +835,8 @@ const server = createServer(async (req, res) => {
       const action = form.get("action") ?? "";
       const fingerprint = form.get("fingerprint") ?? "";
       const note = (form.get("note") ?? "").trim();
-      if (!id || !["accept", "reject", "reset"].includes(action) || note.length > 500) {
+      const explanation = cleanExplanation(form.get("explanation"));
+      if (!id || !["accept", "reject", "reset"].includes(action) || note.length > 500 || explanation.length > explanationLimit) {
         respond(res, 400, "Некоректні поля", "text/plain; charset=utf-8");
         return;
       }
@@ -831,8 +845,8 @@ const server = createServer(async (req, res) => {
         const item = items.find(entry => entry.id === id);
         if (!item || item.fingerprint !== fingerprint) return "stale";
         if (item.status === "observed") throw Object.assign(new Error("Історію Steam можна переглядати як довідку."),{status:409});
-        if (item.edit) return decideCatalogEdit(item.edit,action,note,form);
-        await cli(action, id, ...(action !== "reset" && note ? [note] : []));
+        if (item.edit) return decideCatalogEdit(item.edit,action,note,form,action === "reset" ? "" : explanation);
+        await cli(action, id, ...(action !== "reset" && explanation ? [`--explanation=${explanation}`] : []), ...(action !== "reset" && note ? [note] : []));
         return action === "accept" ? "accepted" : action === "reject" ? "rejected" : "reset";
       });
       redirect(res, id, result);

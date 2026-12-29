@@ -37,7 +37,7 @@ const optionLabels: Record<string, Record<string, string>> = {
   ...DATE_TYPES,
 };
 const currentValues: Record<string, string> = {
-  title: game.title, originalTitle: game.originalTitle, titleTranslation: game.titleTranslation ?? '', engine: game.engine ?? '',
+  title: game.title, originalTitle: game.originalTitle, titleTranslation: game.titleTranslation ?? '', engine: game.engine ?? '', engineVersion: (game as { engineVersion?: string }).engineVersion ?? '',
   releaseStatus: releaseLabels[game.releaseStatus] ?? game.releaseStatus,
   ukLocalization: availabilityLabels[game.localization.uk] ?? game.localization.uk,
   ruLocalization: availabilityLabels[game.localization.ru] ?? game.localization.ru,
@@ -96,7 +96,7 @@ const fields = Object.entries(suggestionFields).map(([key, field]) => {
 // exactly one group (a test checks it).
 const fieldGroups = [
   { key: 'titles', title: 'Назви', keys: ['title', 'originalTitle', 'titleTranslation'] },
-  { key: 'development', title: 'Розробка', keys: ['developerIds', 'engine'] },
+  { key: 'development', title: 'Розробка', keys: ['developerIds', 'engine', 'engineVersion'] },
   { key: 'timeline', title: 'Стан і дати', keys: ['releaseStatus', 'firstKnown', 'lastActivity', 'releaseMilestone'] },
   { key: 'content', title: 'Мови й вміст', keys: ['ukLocalization', 'ruLocalization', 'adultLevel'] },
   { key: 'links', title: 'Посилання', keys: ['links'] },

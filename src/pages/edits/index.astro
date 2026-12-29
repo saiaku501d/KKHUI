@@ -130,6 +130,7 @@ const live = {
                 {entry.action === 'created' ? 'Додано до каталогу' : fieldsSummary(entry.changes.map(change => change.field))}
               </a>
               <span class="status">{statusLabels.applied}</span>
+              {entry.explanation && <span class="explanation">Пояснення модератора: {entry.explanation}</span>}
             </li>
           );
         })}
@@ -175,7 +176,9 @@ const live = {
     developerFields: Record<string, string>;
   };
   type Suggestion = { ref: string; kind?: string; platform?: string; gameId?: string; developerId?: string; subjectKind?: string; subjectId?: string;
-    fields: string[]; status: string; createdAt: string };
+    fields: string[]; status: string; createdAt: string;
+    /** The moderator's public explanation of a decision: why it was changed or rejected. */
+    reason?: string };
   // What became of a suggestion, in the Worker's words: new — not taken by the moderator yet; taken — in the queue.
   const states: Record<string, { label: string; tone: string }> = {
     new: { label: 'Отримано', tone: 'pending' },
@@ -237,6 +240,7 @@ const live = {
       : item.kind === 'material' ? ['Матеріал'] : item.fields.map(key => labels[key] ?? key);
     li.append(meta, subject, make('span', { className: 'fields', textContent: names.join(', ') || 'Правка' }),
       make('span', { className: 'status', textContent: state.label }));
+    if (item.reason) li.append(make('span', { className: 'explanation', textContent: `Пояснення модератора: ${item.reason}` }));
     return li;
   };
 
@@ -304,6 +308,7 @@ const live = {
   [data-status='applying'] .status{background:#1e3050;color:#c3d7ff}
   [data-status='rejected'] .status{background:#2d2f36;color:#b9c0cc}
   [data-status='accepted'] .status{background:#1d3a2c;color:#bdf0d2}
+  .explanation{grid-column:1 / -1;margin-top:3px;font-size:.8rem;line-height:1.45;color:#c4cede;white-space:pre-line;overflow-wrap:anywhere;padding-left:8px;border-left:2px solid #4a5a75}
   /* The suggestion the visitor came for (/edits/?ref=…). */
   .rows li.wanted{margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:8px;background:#1c2638;outline:1px solid #4a6aa8}
 </style>

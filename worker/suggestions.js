@@ -5,6 +5,7 @@
 // changes the catalog by itself: every suggestion is an edit the moderator accepts or rejects.
 import {DATE_TYPES, isValidPartialDate} from "../scripts/game-dates.mjs";
 import {editableFields} from "../scripts/edit-fields.mjs";
+import {engineVersionLimit} from "../scripts/engines.mjs";
 import {adultContentLabels, availabilityLabels, developerTypeLabels, releaseLabels} from "../src/lib/labels.ts";
 import {blockedUrlIssue} from "../scripts/link-policy.mjs";
 import {detectLanguage} from "../scripts/language-detect.js";
@@ -40,6 +41,7 @@ export const suggestionFields = {
   titleTranslation: field("titleTranslation", {kind: "text", max: 300, optional: true}),
   developerIds: field("developerIds", {kind: "developers", max: 10}),
   engine: field("engine", {kind: "text", max: 80, optional: true}),
+  engineVersion: field("engineVersion", {kind: "text", max: engineVersionLimit, optional: true}),
   releaseStatus: field("releaseStatus", {kind: "choice", options: suggestedReleaseStatuses}),
   ukLocalization: field("localization.uk", {kind: "choice", options: localizationValues}),
   ruLocalization: field("localization.ru", {kind: "choice", options: localizationValues}),
