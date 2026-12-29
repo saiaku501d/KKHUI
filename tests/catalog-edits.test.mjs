@@ -337,4 +337,18 @@ test('локальна панель застосовує редаговану п
   await review('/?id='+encodeURIComponent('catalog:legacy-history'),'accept',{},422);
   await review('/?id='+encodeURIComponent('catalog:legacy-about'),'accept');
   assert.deepEqual((await read(developerFile)).find(item=>item.id === developerId).profile,{about:'Опис студії'});
+
+  // One form, two edits (the game's fields and its description): one group, kept in the history of both.
+  const pairForm = formData(await get(`/game-editor?id=${game.id}`),'/game-editor/save');
+  pairForm.set('titleTranslation','Переклад з парою');
+  pairForm.set('description','Опис з парою');
+  await post('/game-editor/save',pairForm);
+  const pair = Object.values((await read('data/review/catalog-edits.json')).entries)
+    .filter(entry=>!entry.decision && entry.edit.recordId === game.id).map(entry=>entry.edit);
+  assert.deepEqual(pair.map(edit=>edit.kind).sort(),['description','game']);
+  assert.match(pair[0].group,/^form-[0-9a-f-]{36}$/);
+  assert.equal(pair[0].group,pair[1].group);
+  for (const edit of pair) assert.match(await get(await review(`/?id=${encodeURIComponent(edit.id)}`,'accept')),/Правку застосовано/);
+  const grouped = (await read('src/data/edit-history.json')).filter(entry=>entry.group === pair[0].group);
+  assert.equal(grouped.length,2);
 });

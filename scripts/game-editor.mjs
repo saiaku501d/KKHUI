@@ -513,10 +513,12 @@ export async function saveGameFromForm(form) {
   if (!nextGame.trash) delete nextGame.trash;
   if (!nextGame.ratings.length) delete nextGame.ratings;
 
-  const gameOutcome = await submitCatalogEdit("game", original, nextGame);
+  // One form, one group: the game's fields and its description are two edits whose pages link to each other.
+  const group = `form-${randomUUID()}`;
+  const gameOutcome = await submitCatalogEdit("game", original, nextGame, { group });
   if (description.text === description.current) return gameOutcome;
   const descriptionOutcome = await submitCatalogEdit("description", {text: description.current}, {text: description.text},
-    {id, title: displayTitle(original)});
+    {id, title: displayTitle(original), group});
   // Якщо змінилася й гра, відкриваємо її правку: правка опису поруч у тій самій черзі.
   return gameOutcome.proposalId ? gameOutcome : descriptionOutcome;
 }

@@ -51,7 +51,11 @@ function setValue(record,field,value) {
   else record[key] = value;
 }
 
-export function makeCatalogEdit({id,origin="editor",kind,recordId,before,after,title,sourceUrl,observedAt,appId,create=false}) {
+/**
+ * One edit of the queue. `group` — the edits of one form (the game's fields and its catalog description, saved
+ * together): its pages link to each other. A visitor's suggestion is grouped by its number (`ref`).
+ */
+export function makeCatalogEdit({id,origin="editor",kind,recordId,before,after,title,sourceUrl,observedAt,appId,create=false,group}) {
   const fields = Object.keys(editableFields[kind]);
   const changes = fields.flatMap(field => {
     const old = valueOf(before,field);
@@ -59,7 +63,7 @@ export function makeCatalogEdit({id,origin="editor",kind,recordId,before,after,t
     return equal(old,next) ? [] : [{field,before:old,after:next}];
   });
   if (!changes.length && !create) return null;
-  return plain({id:id ?? `catalog:${randomUUID()}`,origin,kind,recordId,title,sourceUrl,observedAt,
+  return plain({id:id ?? `catalog:${randomUUID()}`,origin,kind,recordId,title,sourceUrl,observedAt,group,
     appId,changes,create:create ? after : undefined});
 }
 
@@ -317,10 +321,10 @@ async function withValidatedPlan(plan, action) {
   } finally { await rm(tmp,{force:true}); }
 }
 
-export async function submitCatalogEdit(kind,before,after,{id,title} = {}) {
+export async function submitCatalogEdit(kind,before,after,{id,title,group} = {}) {
   const recordId = id ?? after.id;
   const edit = makeCatalogEdit({
-    kind, recordId, before, after, title:title ?? label(after),
+    kind, recordId, before, after, title:title ?? label(after), group,
     observedAt:new Date().toISOString(),create:kind !== "description" && !before,
   });
   if (!edit) return {id:recordId,notice:"unchanged"};

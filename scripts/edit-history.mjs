@@ -37,6 +37,8 @@ export function historyEntry(edit, {changes, appliedAt, explanation}) {
     // A visitor's suggestion keeps its public number: its author finds it in the history.
     ...(/^[0-9A-Z]{8}$/.test(edit.ref ?? "") ? {ref: edit.ref} : {}),
     ...(explanation ? {explanation} : {}),
+    // The edits of one form (a visitor's suggestion is grouped by its number).
+    ...(typeof edit.group === "string" && edit.group ? {group: edit.group} : {}),
     changes: changes.map(({field, before, after}) => ({
       field: historyFieldName(edit.kind, field),
       ...(before === undefined ? {} : {before}),

@@ -130,3 +130,21 @@ test('ресурси гри — як на її сторінці: свої пос
   assert.match(file('src/pages/edits/[id].astro'), /\.\.\.developerLinksForGame\(\{ links: game\.links, developerIds: game\.developerIds as string\[\] \}, developers\)/);
   assert.match(file('scripts/editor-panel.mjs'), /const developerLinks = kind === "game" && record \? developerLinksForGame\(record, developers\) : \[\];/);
 });
+
+test('частини однієї форми: група правок редактора, номер пропозиції відвідувача; сторінка правки показує решту', async () => {
+  const { makeCatalogEdit } = await import('../scripts/catalog-edits.mjs');
+  const { historyEntry } = await import('../scripts/edit-history.mjs');
+  const { publicPendingEdits } = await import('../scripts/pending-edits.mjs');
+  const group = 'form-12345678-1234-1234-1234-123456789abc';
+  const edit = makeCatalogEdit({ kind: 'game', recordId: 'g', before: { id: 'g', title: 'A' }, after: { id: 'g', title: 'B' }, group });
+  assert.equal(edit.group, group);
+  assert.equal(historyEntry(edit, { changes: edit.changes, appliedAt: '2026-12-29T10:00:00.000Z' }).group, group);
+  const [pending] = publicPendingEdits([{ id: edit.id, origin: 'catalog_editor', status: 'needs_review', edit, observedAt: '2026-12-29T09:00:00.000Z' }]);
+  assert.equal(pending.group, group);
+  assert.equal(makeCatalogEdit({ kind: 'game', recordId: 'g', before: { id: 'g', title: 'A' }, after: { id: 'g', title: 'B' } }).group, undefined);
+  // The game's fields and its description of one form: one group.
+  assert.match(file('scripts/game-editor.mjs'), /const group = `form-\$\{randomUUID\(\)\}`;\s*const gameOutcome = await submitCatalogEdit\("game", original, nextGame, \{ group \}\);/);
+  const editPage = file('src/pages/edits/[id].astro');
+  assert.match(editPage, /const sameForm = \(item: \{ ref\?: string; group\?: string \}\) => Boolean\(\(entry\.ref && item\.ref === entry\.ref\) \|\| \(entry\.group && item\.group === entry\.group\)\);/);
+  assert.match(editPage, /<h2 id="parts-title" class="side-title">Інші частини цієї форми<\/h2>/);
+});

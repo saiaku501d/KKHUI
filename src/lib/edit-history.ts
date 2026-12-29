@@ -30,6 +30,8 @@ export type HistoryEntry = {
   /** The moderator's public explanation of the decision: why the edit was changed, say. */
   explanation?: string;
   fieldsOnly?: true;
+  /** The edits of one form of the editor (a visitor's suggestion is grouped by `ref`). */
+  group?: string;
   /** An early edit whose «after» comes from a later copy of the file: it may include later changes. */
   valuesApproximate?: true;
   changes: Change[];
@@ -184,6 +186,8 @@ export type PendingEdit = {
   fields: string[]; origin: string; at: string | null; applying?: true;
   /** A visitor's suggestion: the number they got on sending it. */
   ref?: string;
+  /** The edits of one form of the editor. */
+  group?: string;
 };
 export const pendingEdits = () => pending as PendingEdit[];
 

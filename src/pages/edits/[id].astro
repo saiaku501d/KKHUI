@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import games from '../../data/games.json';
 import developers from '../../data/developers.json';
-import { allHistory, fieldLabel, formatHistoryTime, formatHistoryValue, originDetail, originLabel, statusLabels } from '../../lib/edit-history';
+import { allHistory, editPagePath, fieldLabel, fieldLabels, formatHistoryTime, formatHistoryValue, originDetail, originLabel, pendingEdits, statusLabels } from '../../lib/edit-history';
 import type { HistoryEntry } from '../../lib/edit-history';
 import MilestoneBadge from '../../components/MilestoneBadge.astro';
 import EditIcon from '../../components/EditIcon.astro';
@@ -40,6 +40,15 @@ const milestone = firstPart?.id === entry.id || milestoneFor({ id: entry.id }) ?
 const resources = (game ? [...game.links, ...developerLinksForGame({ links: game.links, developerIds: game.developerIds as string[] }, developers)]
   : record?.links ?? []) as Parameters<typeof LinksList>[0]['links'];
 const resourcesTitle = entry.subject.kind === 'game' ? 'Ресурси гри' : 'Ресурси розробника';
+// The other parts of the same form: a visitor's suggestion by its number, the editor's form by its group. Applied ones
+// open their pages; waiting ones say so.
+const sameForm = (item: { ref?: string; group?: string }) => Boolean((entry.ref && item.ref === entry.ref) || (entry.group && item.group === entry.group));
+const otherParts = [
+  ...allHistory().filter(item => item.id !== entry.id && sameForm(item)).toSorted((a, b) => a.appliedAt.localeCompare(b.appliedAt))
+    .map(item => ({ key: item.id, href: editPagePath(item), labels: item.action === 'created' ? ['Додавання до каталогу'] : fieldLabels(item.changes.map(change => change.field)),
+      state: `${statusLabels.applied} · ${formatHistoryTime(item.appliedAt)}`, waiting: false })),
+  ...pendingEdits().filter(sameForm).map(item => ({ key: item.key, href: null, labels: fieldLabels(item.fields), state: statusLabels.pending, waiting: true })),
+];
 // The record the edit changed, as a card on top of the right column: its cover or avatar, its name, a line about it.
 const recordLine = game ? [game.originalTitle !== subjectName ? game.originalTitle : '', developers.filter(item => (game.developerIds as string[]).includes(item.id)).map(item => item.name).join(', ')]
   .filter(Boolean).join(' · ') : developer ? (developer.aliases ?? []).map((alias: { name: string }) => alias.name).slice(0, 3).join(', ') : '';
@@ -100,6 +109,26 @@ const recordLine = game ? [game.originalTitle !== subjectName ? game.originalTit
         {entry.author && <div><dt>Автор пропозиції</dt><dd>{entry.author}</dd></div>}
         {entry.sourceUrl && <div><dt>Джерело</dt><dd><a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">{entry.sourceUrl}</a></dd></div>}
       </dl>
+      {/* The other parts of the same form (one form may be several edits: the game's fields and its description). */}
+      {otherParts.length > 0 && (
+        <section class="parts" aria-labelledby="parts-title">
+          <h2 id="parts-title" class="side-title">Інші частини цієї форми</h2>
+          <ul>
+            {otherParts.map(part => {
+              const Tag = part.href ? 'a' : 'div';
+              return (
+                <li>
+                  <Tag class="part" href={part.href ?? undefined} data-waiting={part.waiting ? '' : undefined}>
+                    <span class="part-fields">{part.labels.map(label => <span class="chip">{label}</span>)}</span>
+                    <small>{part.state}</small>
+                  </Tag>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+
       {/* The record's own pages as the catalog has them now: to check the data after the edit. */}
       {resources.some(link => link.public) && (
         <section class="resources" aria-labelledby="resources-title">
@@ -148,6 +177,16 @@ const recordLine = game ? [game.originalTitle !== subjectName ? game.originalTit
   dd{margin:0;font-size:.88rem;overflow-wrap:anywhere}
   .status{display:inline-block;font-size:.75rem;font-weight:700;padding:3px 8px;border-radius:5px;background:#1d3a2c;color:#bdf0d2}
   .resources{margin-top:20px}
+  /* The other parts of the same form: each a small card — its fields as badges, its state. */
+  .parts{margin-top:20px}
+  .parts ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .part{display:grid;gap:5px;padding:9px 11px;border:1px solid #2c3442;border-radius:9px;background:#141a23;color:#dbe3f1;text-decoration:none}
+  a.part:hover{border-color:#4a6aa8;background:#18202c}
+  .part[data-waiting]{border-style:dashed}
+  .part-fields{display:flex;flex-wrap:wrap;gap:4px}
+  .chip{padding:2px 7px;border:1px solid #2f3a4d;border-radius:5px;background:#1a212d;color:#c9d4e6;font-size:.74rem;line-height:1.35}
+  .part small{color:#9cacbf;font-size:.74rem}
+  .part[data-waiting] small{color:#f5dc9d}
   /* One resource a row: the names of the developers' pages («Patreon · Студія») are long for half the column. */
   .resources :global(.links-list ul){grid-template-columns:minmax(0,1fr)}
   /* The record's card: its cover or avatar beside its name — compact, so the facts stay in sight. */
