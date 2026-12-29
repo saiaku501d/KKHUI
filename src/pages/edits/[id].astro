@@ -4,6 +4,8 @@ import games from '../../data/games.json';
 import developers from '../../data/developers.json';
 import { allHistory, fieldLabel, formatHistoryTime, formatHistoryValue, originDetail, originLabel, statusLabels } from '../../lib/edit-history';
 import type { HistoryEntry } from '../../lib/edit-history';
+import MilestoneBadge from '../../components/MilestoneBadge.astro';
+import { milestoneOf } from '../../lib/edit-milestones';
 
 /** Page of one applied edit: what changed, when, where it came from. */
 export function getStaticPaths() {
@@ -18,11 +20,13 @@ const subjectPath = game ? `/games/${game.slug}/` : developer ? `/developers/${d
 const context = { developers: new Map(developers.map(item => [item.id, item.name])), links: (game ?? developer)?.links ?? [] };
 const detail = originDetail(entry.sourceUrl);
 const heading = entry.action === 'created' ? 'Додано до каталогу' : 'Правка запису';
+const milestone = milestoneOf(entry.ref);
 ---
 <BaseLayout title={`${heading}: ${subjectName}`} noindex>
   <main class="edit-page">
     {subjectPath && <a class="back" href={`${subjectPath}#edit-history`}>← Історія змін: {subjectName}</a>}
     <h1>{heading}</h1>
+    {milestone && <p class="milestone-line"><MilestoneBadge milestone={milestone} /><span>{milestone.about}</span></p>}
     <p class="subject">
       {entry.subject.kind === 'game' ? 'Гра: ' : 'Розробник: '}
       {subjectPath ? <a href={subjectPath}>{subjectName}</a> : <span>{subjectName} (запис більше не існує)</span>}
@@ -68,6 +72,7 @@ const heading = entry.action === 'created' ? 'Додано до каталогу
   .back{display:inline-block;font-size:.85rem;margin-bottom:14px}
   h1{margin:0 0 6px;font-size:clamp(1.4rem,2.6vw,1.9rem)}
   .subject{margin:0 0 22px;color:#aab6c8}
+  .milestone-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:4px 0 10px;color:#e8d9a8;font-size:.88rem}
   .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px 20px;margin:0 0 30px;padding:14px;border:1px solid #2c3442;border-radius:10px}
   .facts div{min-width:0}
   dt{font-size:.74rem;color:#9cacbf;margin-bottom:4px}

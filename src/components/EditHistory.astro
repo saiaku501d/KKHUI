@@ -50,6 +50,7 @@ const claimHref = `${panel}/warning-claims?target=${encodeURIComponent(`${kind}:
                 <span class="meta">
                   <time datetime={row.at}>{row.at ? formatHistoryTime(row.at) : '—'}</time>
                   <span class="origin">{row.origin}{row.detail && <> · {row.detail}</>}</span>
+                  {row.milestone && <span class="milestone" title={`${row.milestone.label}. ${row.milestone.about}`} aria-label={row.milestone.label}>★</span>}
                 </span>
                 <span class="fields">{row.title}</span>
                 <span class="status">{statusLabels[row.status]}</span>
@@ -96,6 +97,8 @@ const claimHref = `${panel}/warning-claims?target=${encodeURIComponent(`${kind}:
   .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;padding:9px 10px;border-radius:7px;color:inherit;text-decoration:none}
   a.row:hover,a.row:focus-visible{background:#1c232e}
   .meta{display:flex;flex-wrap:wrap;gap:0 8px;font-size:.72rem;color:#9fb0c6;min-width:0}
+  /* A milestone of the catalog's story: a golden star, its name on hover. */
+  .milestone{color:#f3c64f;font-size:.8rem;line-height:1;text-shadow:0 0 6px #f3c64f66;cursor:help}
   time{font-variant-numeric:tabular-nums}
   .fields{grid-column:1;font-size:.84rem;font-weight:600;overflow-wrap:anywhere}
   .explanation{grid-column:1 / -1;font-size:.76rem;line-height:1.45;color:#c4cede;white-space:pre-line;overflow-wrap:anywhere;padding-left:8px;border-left:2px solid #4a5a75}

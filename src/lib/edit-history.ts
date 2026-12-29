@@ -7,6 +7,8 @@ import { adultContentLabels, adultUnconfirmedLabel, availabilityLabels, regional
 import { dateKindLabels } from './game-dates.ts';
 import { platformName } from './platforms.ts';
 import { inactiveSinceText } from '../../scripts/link-status.mjs';
+import { milestoneOf } from './edit-milestones.ts';
+import type { Milestone } from './edit-milestones.ts';
 
 type Change = { field: string; before?: unknown; after?: unknown };
 export type HistoryEntry = {
@@ -144,7 +146,10 @@ export type HistoryRow = {
   title: string; href: string; external: boolean;
   /** The moderator's public explanation of the decision. */
   explanation?: string;
+  /** A milestone of the catalog's story (src/lib/edit-milestones.ts): a star in the side panel. */
+  milestone?: Milestone;
 };
+const withMilestone = (ref?: string) => { const milestone = milestoneOf(ref); return milestone ? { milestone } : {}; };
 
 /** An edit waiting for review as the published site knows it (scripts/pending-edits.mjs): no values. */
 export type PendingEdit = {
@@ -163,7 +168,7 @@ export const pendingTitle = (edit: PendingEdit) => edit.action === 'created' ? '
 export function pendingRows(kind: 'game' | 'developer', id: string, edits = pendingEdits()): HistoryRow[] {
   return edits.filter(edit => edit.subject?.kind === kind && edit.subject.id === id).map(edit => ({
     key: edit.key, at: edit.at ?? '', status: edit.applying ? 'applying' : 'pending', origin: originLabel(edit.origin),
-    ...(edit.ref ? { detail: `№ ${edit.ref}` } : {}), title: pendingTitle(edit), href: '', external: false,
+    ...(edit.ref ? { detail: `№ ${edit.ref}` } : {}), title: pendingTitle(edit), href: '', external: false, ...withMilestone(edit.ref),
   }));
 }
 
@@ -177,13 +182,13 @@ function appliedRow(entry: HistoryEntry): HistoryRow {
     key: entry.id, at: entry.appliedAt, status: 'applied', origin: originLabel(entry.origin), detail: historyDetail(entry),
     title: entry.action === 'created' ? 'Додано до каталогу' : fieldsSummary(entry.changes.map(change => change.field)),
     href: editPagePath(entry), external: false,
-    ...(entry.explanation ? { explanation: entry.explanation } : {}),
+    ...(entry.explanation ? { explanation: entry.explanation } : {}), ...withMilestone(entry.ref),
   };
 }
 
 type QueueItem = {
   id: string; status: string; applying?: boolean; observedAt?: string;
-  edit?: { kind: string; recordId: string; origin?: string; create?: unknown; sourceUrl?: string; observedAt?: string; changes: { field: string }[] };
+  edit?: { kind: string; recordId: string; origin?: string; create?: unknown; sourceUrl?: string; observedAt?: string; ref?: string; changes: { field: string }[] };
 };
 
 const queueOrigin = (origin?: string) => originLabel(origin ?? 'editor');
@@ -199,7 +204,7 @@ export function queueRows(items: QueueItem[], kind: 'game' | 'developer', id: st
     return [{
       key: item.id, at: edit.observedAt ?? item.observedAt ?? '', status, origin: queueOrigin(edit.origin), detail: originDetail(edit.sourceUrl),
       title: edit.create ? 'Додавання до каталогу' : fieldsSummary(edit.changes.map(change => historyFieldName(edit.kind, change.field))),
-      href: `${panel}/?id=${encodeURIComponent(item.id)}`, external: true,
+      href: `${panel}/?id=${encodeURIComponent(item.id)}`, external: true, ...withMilestone(edit.ref),
     }];
   });
 }

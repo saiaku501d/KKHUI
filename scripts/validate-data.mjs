@@ -527,6 +527,14 @@ const editHistory = loadData("src/data/edit-history.json", z.strictObject({
 }));
 if (editHistory) checkUnique(editHistory, "id", "edit history");
 
+// Milestones of the catalog's story among the edits (src/lib/edit-milestones.ts): by a visitor's suggestion number.
+const editMilestones = loadData("src/data/edit-milestones.json", z.strictObject({
+    ref: z.string().regex(/^[0-9A-Z]{8}$/),
+    label: z.string().trim().min(1).max(40),
+    about: z.string().trim().min(1).max(200),
+}));
+if (editMilestones) checkUnique(editMilestones, "ref", "edit milestones");
+
 // Hand-picked Telegram news: the schema of the panel, and each one about a known game.
 {
     const file = "src/data/game-news-manual.json";
