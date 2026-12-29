@@ -172,6 +172,27 @@ test('локальна панель застосовує редаговану п
   assert.match(await get(await review(manual,'accept',{'change.0':'Назва від редактора'})),/Правку застосовано/);
   assert.equal((await read(gameFile))[gameIndex].title,'Назва від редактора');
 
+  // The engine and its version: the editor splits «Unreal Engine 4.27»; the queue splits a version typed into the
+  // engine; the public explanation of the decision goes to the history, the note for the moderator does not.
+  const engineForm = formData(await get(`/game-editor?id=${game.id}`),'/game-editor/save');
+  engineForm.set('engine','Unreal Engine 4.27');
+  const engineProposal = await post('/game-editor/save',engineForm);
+  const engineEdit = Object.values((await read('data/review/catalog-edits.json')).entries).map(entry=>entry.edit)
+    .find(edit=>edit.recordId === game.id && edit.changes.some(change=>change.field === 'engineVersion'));
+  assert.deepEqual(engineEdit.changes.map(change=>[change.field,change.after]),[['engine','Unreal Engine'],['engineVersion','4.27']]);
+  const enginePage = await get(engineProposal);
+  assert.match(enginePage,/Пояснення для сайту \(публічне, необов'язково\)/);
+  assert.match(enginePage,/Примітка для себе \(не публікується\)/);
+  assert.match(await get(await review(engineProposal,'accept',{'change.0':'Unreal Engine 5.3','change.1':'',
+    note:'Звірено з титрами',explanation:'Версію уточнено  за титрами гри.'})),/Правку застосовано/);
+  const engineGame = (await read(gameFile))[gameIndex];
+  assert.deepEqual([engineGame.engine,engineGame.engineVersion],['Unreal Engine','5.3']);
+  const engineHistory = (await read('src/data/edit-history.json')).at(-1);
+  assert.equal(engineHistory.explanation,'Версію уточнено за титрами гри.');
+  assert.deepEqual(engineHistory.changes.map(change=>change.field),game.engine === 'Unreal Engine' ? ['engineVersion'] : ['engine','engineVersion']);
+  assert.doesNotMatch(JSON.stringify(engineHistory),/Звірено з титрами/);
+  assert.match(await get(engineProposal),/Пояснення для сайту:<\/strong> Версію уточнено за титрами гри\./);
+
   // Опис каталогу редагується в основній формі гри, а в чергу йде окремою правкою.
   const editorPage = await get(`/game-editor?id=${game.id}`);
   assert.doesNotMatch(editorPage,/action="\/game-editor\/description"/);

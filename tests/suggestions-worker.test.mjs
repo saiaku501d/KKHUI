@@ -308,10 +308,19 @@ test('API: публічний перелік — номер, гра, назви 
   await decide([{ id: first, status: 'accepted' }]);
   assert.equal((await publicList()).find(item => item.ref === first).status, 'new');
   await call(new Request(`${site}/api/suggestions/taken`, { method: 'POST', headers: auth, body: JSON.stringify({ ids: [first, second] }) }), environment);
-  assert.deepEqual(await (await decide([{ id: first, status: 'accepted' }, { id: second, status: 'rejected' }])).json(), { decided: 2 });
+  assert.deepEqual(await (await decide([{ id: first, status: 'accepted' }, { id: second, status: 'rejected', reason: '  Назва вже\r\nє   в каталозі. ' }])).json(),
+    { decided: 2, reasons: true });
   assert.deepEqual((await publicList()).map(item => item.status), ['rejected', 'accepted']);
+  // The moderator's public explanation of a decision: with the decision, tidied; none for the other.
+  assert.deepEqual((await publicList()).map(item => item.reason), ['Назва вже\nє в каталозі.', undefined]);
+  assert.equal((await decide([{ id: first, status: 'accepted', reason: 'x'.repeat(501) }])).status, 400);
+  assert.equal((await decide([{ id: first, status: 'accepted', reason: 5 }])).status, 400);
   await decide([{ id: second, status: 'taken' }]);
   assert.equal((await publicList())[0].status, 'taken', 'скинуте рішення — знову на перевірці');
+  assert.equal((await publicList())[0].reason, undefined, '…і без пояснення');
+  await decide([{ id: second, status: 'rejected', reason: 'Дубль' }]);
+  await decide([{ id: second, status: 'rejected' }]);
+  assert.equal((await publicList())[0].reason, undefined, 'рішення без пояснення прибирає старе');
 });
 
 test('API: Turnstile, пастка для ботів, обмеження частоти, помилки форми й відсутні налаштування', async () => {

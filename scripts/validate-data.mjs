@@ -33,6 +33,7 @@ import { isKnownPlatform } from "../src/lib/platforms.ts";
 import { sourceDescriptionIssues, sourceDescriptionLimit } from "./source-descriptions.mjs";
 import { descriptionLanguages } from "./language-detect.js";
 import { engineVersionLimit, hasVersionInName } from "./engines.mjs";
+import { explanationLimit } from "./decision-explanation.mjs";
 
 // Використовуємо вже створені словники
 const releaseStatus = z.enum(Object.keys(releaseLabels));
@@ -519,6 +520,8 @@ const editHistory = loadData("src/data/edit-history.json", z.strictObject({
     // A visitor's suggestion: the optional signature and the public number.
     author: z.string().trim().min(1).max(60).optional(),
     ref: z.string().regex(/^[0-9A-Z]{8}$/).optional(),
+    // The moderator's public word on the decision: why the edit was changed, say.
+    explanation: z.string().trim().min(1).max(explanationLimit).optional(),
     fieldsOnly: z.literal(true).optional(),
     changes: z.array(z.strictObject({ field: text, before: z.unknown().optional(), after: z.unknown().optional() })).min(1),
 }));

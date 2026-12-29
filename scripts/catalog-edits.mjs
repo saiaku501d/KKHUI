@@ -369,7 +369,11 @@ export async function queueImportedEdits(observations) {
 
 export const queueSteamDescriptions = queueImportedEdits;
 
-export async function decideCatalogEdit(edit,action,note,form) {
+/**
+ * The moderator's decision on an edit. `note` is the moderator's own; `explanation` is public: the history of an
+ * applied edit shows it, and a visitor's suggestion carries it to «Долучитися» (scripts/decision-explanation.mjs).
+ */
+export async function decideCatalogEdit(edit,action,note,form,explanation = "") {
   if (!["accept","reject","reset"].includes(action)) throw problem("Невідоме рішення.");
   const {raw,store} = await loadCatalogEdits();
   const fingerprint = catalogEditFingerprint(edit);
@@ -391,7 +395,7 @@ export async function decideCatalogEdit(edit,action,note,form) {
   };
   if (action === "reject") {
     if (previous?.verdict === "applying") throw problem("Спочатку заверши застосування цієї правки.",409);
-    await save(raw,{fingerprint,verdict:"rejected",decidedAt,note});
+    await save(raw,{fingerprint,verdict:"rejected",decidedAt,note,...(explanation ? {explanation} : {})});
     return "rejected";
   }
 
@@ -400,7 +404,9 @@ export async function decideCatalogEdit(edit,action,note,form) {
   const plan = await editPlan(edit,proposed);
   // As applied: an engine's version in its name goes apart (engineVersionChanges).
   const changes = plan?.changes ?? proposed;
-  const decision = {fingerprint,verdict:"applying",decidedAt,note,changes};
+  // Finishing an interrupted application keeps the explanation given when it began, unless a new one is given.
+  const publicExplanation = explanation || (previous?.verdict === "applying" ? previous.explanation ?? "" : "");
+  const decision = {fingerprint,verdict:"applying",decidedAt,note,changes,...(publicExplanation ? {explanation:publicExplanation} : {})};
   if (previous?.verdict === "applying") {
     decision.backup = previous.backup;
     decision.audit = previous.audit;
@@ -444,7 +450,7 @@ export async function decideCatalogEdit(edit,action,note,form) {
     // Публічна історія правок: що саме змінилося і звідки. Повторне застосування не дублює запис.
     if (plan) {
       const appliedAt = previous?.verdict === "applying" && previous.fingerprint === fingerprint ? previous.decidedAt : decidedAt;
-      await appendHistory([historyEntry(edit,{changes,appliedAt})]);
+      await appendHistory([historyEntry(edit,{changes,appliedAt,explanation:publicExplanation})]);
     }
     await save(applying,{...decision,verdict:"accepted"});
   });
