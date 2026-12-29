@@ -9,7 +9,7 @@ import ratingsSnapshot from '../../../data/external/game-ratings.json';
 import kuliSnapshot from '../../../data/external/kuli.json';
 import curatorSnapshot from '../../../data/external/steam-curator.json';
 import {
-  allHistory, editPagePath, fieldsSummary, formatHistoryDate, formatHistoryTime, historyDetail, originLabel, pendingEdits, pendingTitle, statusLabels,
+  allHistory, editPagePath, fieldLabels, formatHistoryDate, formatHistoryTime, historyDetail, originLabel, pendingEdits, statusLabels,
 } from '../../lib/edit-history';
 import MilestoneBadge from '../../components/MilestoneBadge.astro';
 import ActionIcon from '../../components/ActionIcon.astro';
@@ -24,6 +24,16 @@ import '../../styles/milestone-badge.css';
  * changed, with filters and pages of `pageSize` (in the browser; the page is built with the default view).
  */
 const pageSize = 50;
+/**
+ * The changed fields of a row as badges, in the middle of the row: most are a word or two. Past `chipsShown` the rest
+ * is «+N», named on hover. An added record and a visitor's message have a badge of their own.
+ */
+const chipsShown = 4;
+const chipsOf = (action: string, fields: string[]) => {
+  const labels = action === 'created' ? ['Додавання до каталогу'] : action === 'message' ? ['Повідомлення']
+    : fields.length ? fieldLabels(fields) : ['Зміна запису'];
+  return { shown: labels.slice(0, chipsShown), rest: labels.slice(chipsShown) };
+};
 // Feedback on anything the forms do not cover: the project's contact (src/lib/project-contact.ts).
 const feedbackHref = projectContact?.url;
 const subjectOf = (subject: { kind: 'game' | 'developer'; id: string } | null) => {
@@ -134,7 +144,12 @@ const live = {
                   {milestoneOf(edit.ref) && <MilestoneBadge milestone={milestoneOf(edit.ref)!} />}
                 </span>
                 <span class="subject">{label ?? (subject ? <a href={subject.href}>{subject.name}</a> : 'Запис каталогу')}</span>
-                <span class="fields">{pendingTitle(edit)}</span>
+                {(() => { const { shown, rest } = chipsOf(edit.action, edit.fields); return (
+                  <span class="fields">
+                    {shown.map(label => <span class="chip">{label}</span>)}
+                    {rest.length > 0 && <span class="chip more" title={rest.join(', ')}>+{rest.length}</span>}
+                  </span>
+                ); })()}
                 <span class="status">{statusLabels[edit.applying ? 'applying' : 'pending']}</span>
               </li>
             ))}
@@ -163,9 +178,12 @@ const live = {
                   {milestoneFor(entry) && <MilestoneBadge milestone={milestoneFor(entry)!} />}
                 </span>
                 <span class="subject">{subject ? <a href={subject.href}>{subject.name}</a> : 'Запис більше не існує'}</span>
-                <a class="fields" href={editPagePath(entry)}>
-                  {entry.action === 'created' ? 'Додано до каталогу' : fieldsSummary(entry.changes.map(change => change.field))}
-                </a>
+                {(() => { const { shown, rest } = chipsOf(entry.action, entry.changes.map(change => change.field)); return (
+                  <a class="fields" href={editPagePath(entry)} aria-label={`Правка: ${[...shown, ...rest].join(', ')}`}>
+                    {shown.map(label => <span class="chip">{label}</span>)}
+                    {rest.length > 0 && <span class="chip more" title={rest.join(', ')}>+{rest.length}</span>}
+                  </a>
+                ); })()}
                 <span class="status">{statusLabels.applied}</span>
                 {entry.explanation && <span class="explanation">Пояснення модератора: {entry.explanation}</span>}
               </li>
@@ -379,8 +397,12 @@ const live = {
     const names = item.kind === 'game' || item.kind === 'new_developer' ? ['Додати до каталогу'] : item.kind === 'news' ? ['Новина з Telegram']
       : item.kind === 'claim' ? ['Твердження'] : item.kind === 'dispute' ? ['Оскарження твердження']
       : item.kind === 'material' ? ['Матеріал'] : item.fields.map(key => labels[key] ?? key);
-    li.append(meta, subject, make('span', { className: 'fields', textContent: names.join(', ') || 'Правка' }),
-      make('span', { className: 'status', textContent: state.label }));
+    // The fields as badges, as in the rows built with the page: four, then «+N».
+    const fields = make('span', { className: 'fields' });
+    const chips = names.length ? names : ['Правка'];
+    fields.append(...chips.slice(0, 4).map(label => make('span', { className: 'chip', textContent: label })));
+    if (chips.length > 4) fields.append(make('span', { className: 'chip more', textContent: `+${chips.length - 4}`, title: chips.slice(4).join(', ') }));
+    li.append(meta, subject, fields, make('span', { className: 'status', textContent: state.label }));
     if (item.reason) li.append(make('span', { className: 'explanation', textContent: `Пояснення модератора: ${item.reason}` }));
     return li;
   };
@@ -678,24 +700,35 @@ const live = {
   h2 span{color:#9fadc3;font-weight:500;font-size:.95rem;margin-left:4px}
   .empty,.note{color:#9fadc3;font-size:.9rem}
   .rows{list-style:none;margin:0;padding:0}
-  .rows li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:3px 12px;padding:10px 0;border-top:1px solid #ffffff14}
-  /* The sign of the edit, on the left of the row. */
-  .rows li > :global(.edit-icon){grid-column:1;grid-row:1 / span 3;align-self:start;margin-top:2px}
+  /* A row: the sign, then when and whose (two lines, about the sign's height), the changed fields as badges in the
+     middle, the status. On a phone the badges go under the name. */
+  .rows li{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.15fr) auto;align-items:center;gap:2px 14px;padding:10px 0;
+    border-top:1px solid #ffffff14}
+  .rows li > :global(.edit-icon){grid-column:1;grid-row:1 / span 2}
+  @media (max-width:640px){
+    .rows li{grid-template-columns:auto minmax(0,1fr) auto}
+    .rows li > :global(.edit-icon){grid-row:1 / span 3;align-self:start;margin-top:2px}
+    .rows .fields{grid-column:2;grid-row:3}
+    .rows .status{grid-column:3}
+  }
   .rows li:first-child{border-top:0}
-  .meta{grid-column:2;display:flex;flex-wrap:wrap;gap:0 10px;font-size:.74rem;color:#9fb0c6}
+  .meta{grid-column:2;grid-row:1;display:flex;flex-wrap:wrap;gap:0 10px;font-size:.74rem;color:#9fb0c6}
   time{font-variant-numeric:tabular-nums}
-  .subject{grid-column:2;font-weight:700;overflow-wrap:anywhere}
+  .subject{grid-column:2;grid-row:2;font-weight:700;overflow-wrap:anywhere}
   .subject a{color:#eef2fb;text-decoration:none}
   .subject a:hover{color:#aec4ff;text-decoration:underline}
-  .fields{grid-column:2;font-size:.86rem;color:#c3cddc;overflow-wrap:anywhere}
-  a.fields{color:#aec4ff;text-decoration:none}
-  a.fields:hover{text-decoration:underline}
-  .status{grid-column:3;grid-row:1 / span 3;align-self:center;font-size:.7rem;font-weight:700;padding:3px 8px;border-radius:5px;white-space:nowrap;background:#1d3a2c;color:#bdf0d2}
+  .fields{grid-column:3;grid-row:1 / span 2;display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0}
+  .chip{padding:2px 7px;border:1px solid #2f3a4d;border-radius:5px;background:#1a212d;color:#c9d4e6;font-size:.74rem;line-height:1.35;
+    overflow-wrap:anywhere}
+  .chip.more{border-style:dashed;color:#9fb0c6;cursor:help}
+  a.fields{text-decoration:none}
+  a.fields:hover .chip{border-color:#5d78c8;color:#e3ebfa}
+  .status{grid-column:4;grid-row:1 / span 2;align-self:center;font-size:.7rem;font-weight:700;padding:3px 8px;border-radius:5px;white-space:nowrap;background:#1d3a2c;color:#bdf0d2}
   [data-status='pending'] .status{background:#3d3218;color:#f5dc9d}
   [data-status='applying'] .status{background:#1e3050;color:#c3d7ff}
   [data-status='rejected'] .status{background:#2d2f36;color:#b9c0cc}
   [data-status='accepted'] .status{background:#1d3a2c;color:#bdf0d2}
-  .explanation{grid-column:2 / -1;margin-top:3px;font-size:.8rem;line-height:1.45;color:#c4cede;white-space:pre-line;overflow-wrap:anywhere;padding-left:8px;border-left:2px solid #4a5a75}
+  .explanation{grid-column:2 / -1;grid-row:3;margin-top:3px;font-size:.8rem;line-height:1.45;color:#c4cede;white-space:pre-line;overflow-wrap:anywhere;padding-left:8px;border-left:2px solid #4a5a75}
   /* The suggestion the visitor came for (/edits/?ref=…). */
   .rows li.wanted{margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:8px;background:#1c2638;outline:1px solid #4a6aa8}
 </style>

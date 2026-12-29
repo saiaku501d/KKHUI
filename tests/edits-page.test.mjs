@@ -74,3 +74,14 @@ test('ліва колонка й фільтри приглушені до нав
   assert.match(page, /filters\.toggleAttribute\('data-changed', changed\);/);
   assert.match(page, /@media \(prefers-reduced-motion: reduce\)/);
 });
+
+test('змінені поля — бейджами посередині рядка: чотири, далі «+N»; на телефоні — під назвою', () => {
+  assert.match(page, /const chipsShown = 4;/);
+  assert.match(page, /\{shown\.map\(label => <span class="chip">\{label\}<\/span>\)\}/);
+  assert.match(page, /\{rest\.length > 0 && <span class="chip more" title=\{rest\.join\(', '\)\}>\+\{rest\.length\}<\/span>\}/);
+  assert.match(page, /\.rows li\{display:grid;grid-template-columns:auto minmax\(0,1fr\) minmax\(0,1\.15fr\) auto;align-items:center;/);
+  assert.match(page, /\.fields\{grid-column:3;grid-row:1 \/ span 2;display:flex;flex-wrap:wrap;/);
+  assert.match(page, /@media \(max-width:640px\)\{[\s\S]*?\.rows \.fields\{grid-column:2;grid-row:3\}/);
+  // The rows the browser adds (from the Worker) have the badges too.
+  assert.match(page, /fields\.append\(\.\.\.chips\.slice\(0, 4\)\.map\(label => make\('span', \{ className: 'chip', textContent: label \}\)\)\);/);
+});

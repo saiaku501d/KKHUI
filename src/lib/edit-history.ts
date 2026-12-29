@@ -51,6 +51,8 @@ export function historyFor(kind: 'game' | 'developer', id: string): HistoryEntry
 
 export const originLabel = (origin: string) => originLabels[origin] ?? origin;
 export const fieldLabel = (field: string) => (historyFieldLabels as Record<string, string>)[field] ?? field;
+/** The names of the changed fields, each once (two fields may share a name: «Локалізація»). */
+export const fieldLabels = (fields: string[]) => [...new Set(fields.map(fieldLabel))];
 
 const linkName = (link: Link | undefined, id: string) => link ? (link.label || platformName(link.platform)) : id;
 const isObject = (value: unknown): value is Record<string, any> => typeof value === 'object' && value !== null && !Array.isArray(value);
