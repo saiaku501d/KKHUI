@@ -30,7 +30,7 @@ test('знаки правок: на «Долучитися» (зокрема з 
   assert.match(edits, /: item\.kind === 'claim' \|\| item\.kind === 'dispute' \|\| item\.kind === 'material' \|\| item\.kind === 'news' \? item\.kind/);
   assert.match(edits, /editKindOf\('updated', item\.fields\.map\(key => live\.fieldPaths\[key\] \?\? key\)\)/);
   assert.match(file('src/components/EditHistory.astro'), /<EditIcon kind=\{row\.kind\} small \/>/);
-  assert.match(file('src/pages/edits/[id].astro'), /<h1><EditIcon kind=\{editKindOf\(entry\.action, entry\.changes\.map\(change => change\.field\)\)\} \/>\{heading\}<\/h1>/);
+  assert.match(file('src/pages/edits/[id].astro'), /<h1><EditIcon kind=\{editKindOf\(item\.action, item\.changes\.map\(change => change\.field\)\)\} \/>\{heading\}<\/h1>/);
   const rows = historyRows('game', 'game-night-adventure-13599ca892f78632');
   assert.ok(rows.every(row => row.kind in editKinds));
   // Global styles: the rows the page builds in the browser carry the sign too.

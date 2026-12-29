@@ -1,6 +1,7 @@
 // Edit history of a game or developer for its public page: entries newest first and readable field values.
 import history from '../data/edit-history.json' with { type: 'json' };
 import pending from '../data/pending-edits.json' with { type: 'json' };
+import rejected from '../data/rejected-edits.json' with { type: 'json' };
 import { historyFieldLabels, historyFieldName, historySubject } from '../../scripts/edit-fields.mjs';
 import { manualRatingOwnFigure } from '../../scripts/game-ratings-core.mjs';
 import { adultContentLabels, adultUnconfirmedLabel, availabilityLabels, developerTypeLabels, regionalStatusLabels, releaseLabels, warStatusLabels } from './labels.ts';
@@ -39,6 +40,26 @@ export type HistoryEntry = {
   changes: Change[];
 };
 
+/**
+ * A rejected visitor's suggestion as it is published (scripts/rejected-edits.mjs): the proposed value of a field only
+ * where the moderator published it (`hidden` otherwise), `edited` where they cleaned it first. Addresses in it are only
+ * their sites.
+ */
+export type RejectedChange = { field: string; before?: unknown; proposed?: unknown; hidden?: true; edited?: true };
+export type RejectedEntry = {
+  id: string;
+  proposalId: string;
+  subject: { kind: 'game' | 'developer'; id: string };
+  decidedAt: string;
+  submittedAt?: string;
+  origin: string;
+  action: 'created' | 'updated';
+  ref?: string;
+  explanation?: string;
+  group?: string;
+  changes: RejectedChange[];
+};
+
 type Link = { id: string; label?: string; platform?: string; url?: string; public?: boolean; inactive?: { since: string; note?: string } };
 /** Names the values refer to: developers by ID and the record's links by ID. */
 export type HistoryContext = { developers: Map<string, string>; links: Link[] };
@@ -51,6 +72,9 @@ const languageNames: Record<string, string> = { uk: 'українська', en: 
 
 /** Every applied edit, for the pages of single edits. */
 export const allHistory = () => history as HistoryEntry[];
+
+/** Every rejected visitor's suggestion with its public record. */
+export const allRejected = () => rejected as RejectedEntry[];
 
 export function historyFor(kind: 'game' | 'developer', id: string): HistoryEntry[] {
   return (history as HistoryEntry[]).filter(entry => entry.subject.kind === kind && entry.subject.id === id)
@@ -221,6 +245,17 @@ function appliedRow(entry: HistoryEntry): HistoryRow {
   };
 }
 
+function rejectedRow(entry: RejectedEntry): HistoryRow {
+  const fields = entry.changes.map(change => change.field);
+  return {
+    key: entry.id, at: entry.submittedAt ?? entry.decidedAt, status: 'rejected', origin: originLabel(entry.origin),
+    ...(entry.ref ? { detail: `№ ${entry.ref}` } : {}),
+    title: entry.action === 'created' ? 'Додавання до каталогу' : fieldsSummary(fields),
+    href: editPagePath(entry), external: false, kind: editKindOf(entry.action, fields),
+    ...(entry.explanation ? { explanation: entry.explanation } : {}),
+  };
+}
+
 type QueueItem = {
   id: string; status: string; applying?: boolean; observedAt?: string;
   edit?: { kind: string; recordId: string; origin?: string; create?: unknown; sourceUrl?: string; observedAt?: string; ref?: string; changes: { field: string }[] };
@@ -251,7 +286,9 @@ export function queueRows(items: QueueItem[], kind: 'game' | 'developer', id: st
  */
 export function historyRows(kind: 'game' | 'developer', id: string, queue: QueueItem[] = []): HistoryRow[] {
   const waiting = queue.length ? queueRows(queue, kind, id) : pendingRows(kind, id);
-  const rows = [...waiting, ...historyFor(kind, id).map(appliedRow)].sort((a, b) => b.at.localeCompare(a.at));
+  // The rejected ones: on the published site from their public records; on the dev server the queue has them.
+  const turnedDown = queue.length ? [] : allRejected().filter(entry => entry.subject.kind === kind && entry.subject.id === id).map(rejectedRow);
+  const rows = [...waiting, ...historyFor(kind, id).map(appliedRow), ...turnedDown].sort((a, b) => b.at.localeCompare(a.at));
   // A milestone's star stands on one row: the first applied part of its suggestion, else the earliest waiting one.
   const first = new Map<Milestone, HistoryRow>();
   const order = (row: HistoryRow) => (row.status === 'applied' || row.status === 'adjusted' ? 0 : 1);

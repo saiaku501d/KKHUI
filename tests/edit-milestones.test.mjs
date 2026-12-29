@@ -34,7 +34,7 @@ test('віхи на «Долучитися» (рядки, окремий бло�
   const edits = file('src/pages/edits/index.astro');
   // One badge per milestone: the first applied part of the suggestion, else the waiting one.
   assert.match(edits, /\{badged\.has\(`waiting:\$\{edit\.ref\}`\) && <MilestoneBadge milestone=\{milestoneOf\(edit\.ref\)!\} \/>\}/);
-  assert.match(edits, /\{badged\.has\(`entry:\$\{entry\.id\}`\) && <MilestoneBadge milestone=\{milestoneFor\(entry\)!\} \/>\}/);
+  assert.match(edits, /\{!item\.rejected && badged\.has\(`entry:\$\{entry\.id\}`\) && <MilestoneBadge milestone=\{milestoneFor\(item\.entry\)!\} \/>\}/);
   assert.match(edits, /const first = applied\.findLast\(entry => entry\.ref === milestone\.ref\);/);
   // Applied parts show the suggestion's number: its parts are seen as one.
   assert.match(edits, /\{entry\.ref && <> · № \{entry\.ref\}<\/>\}/);
