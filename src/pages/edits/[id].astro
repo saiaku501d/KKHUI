@@ -7,6 +7,9 @@ import type { HistoryEntry } from '../../lib/edit-history';
 import MilestoneBadge from '../../components/MilestoneBadge.astro';
 import EditIcon from '../../components/EditIcon.astro';
 import LinksList from '../../components/LinksList.astro';
+import GameCover from '../../components/GameCover.astro';
+import DeveloperAvatar from '../../components/DeveloperAvatar.astro';
+import { coverAspectRatio } from '../../lib/covers';
 import { editKindOf } from '../../lib/edit-kinds';
 import { milestoneFor } from '../../lib/edit-milestones';
 
@@ -34,6 +37,9 @@ const milestone = firstPart?.id === entry.id || milestoneFor({ id: entry.id }) ?
 // The record's links as its page shows them (public ones; those that no longer work folded apart).
 const resources = (record?.links ?? []) as Parameters<typeof LinksList>[0]['links'];
 const resourcesTitle = entry.subject.kind === 'game' ? 'Ресурси гри' : 'Ресурси розробника';
+// The record the edit changed, as a card on top of the right column: its cover or avatar, its name, a line about it.
+const recordLine = game ? [game.originalTitle !== subjectName ? game.originalTitle : '', developers.filter(item => (game.developerIds as string[]).includes(item.id)).map(item => item.name).join(', ')]
+  .filter(Boolean).join(' · ') : developer ? (developer.aliases ?? []).map((alias: { name: string }) => alias.name).slice(0, 3).join(', ') : '';
 ---
 <BaseLayout title={`${heading}: ${subjectName}`} noindex>
   <main class="edit-page">
@@ -41,16 +47,16 @@ const resourcesTitle = entry.subject.kind === 'game' ? 'Ресурси гри' :
       {subjectPath && <a class="back" href={`${subjectPath}#edit-history`}>← Історія змін: {subjectName}</a>}
       <h1><EditIcon kind={editKindOf(entry.action, entry.changes.map(change => change.field))} />{heading}</h1>
       {milestone && <p class="milestone-line"><MilestoneBadge milestone={milestone} /><span>{milestone.about}</span></p>}
-      <p class="subject">
-        {entry.subject.kind === 'game' ? 'Гра: ' : 'Розробник: '}
-        {subjectPath ? <a href={subjectPath}>{subjectName}</a> : <span>{subjectName} (запис більше не існує)</span>}
-      </p>
     </header>
 
     <div class="center">
       <h2>Змінені поля <span>{entry.changes.length}</span></h2>
-      {entry.fieldsOnly && <p class="note">Для цієї давньої правки збереглися лише назви змінених полів.</p>}
-      <ul class="changes">
+      {/* An edit from before 5 December 2026: the panel's log then kept only which fields changed, not their values. */}
+      {entry.fieldsOnly && (<>
+        <p class="note">Ця правка — з перших тижнів каталогу: тоді журнал панелі записував лише, які поля змінено, без значень «було» й «стало».</p>
+        <ul class="field-names">{entry.changes.map(change => <li>{fieldLabel(change.field)}</li>)}</ul>
+      </>)}
+      <ul class="changes" hidden={entry.fieldsOnly}>
         {entry.changes.map(change => (
           <li>
             <h3>{fieldLabel(change.field)}</h3>
@@ -66,6 +72,16 @@ const resourcesTitle = entry.subject.kind === 'game' ? 'Ресурси гри' :
     </div>
 
     <aside class="side right" aria-labelledby="facts-title">
+      {/* The record the edit changed: a card of its own, the whole card leads to its page. */}
+      <h2 class="side-title">{entry.subject.kind === 'game' ? 'Гра' : 'Розробник'}</h2>
+      {subjectPath ? (
+        <a class="record" href={subjectPath} data-kind={entry.subject.kind}>
+          {game && <span class="record-cover" style={`aspect-ratio:${coverAspectRatio}`}><GameCover title={subjectName} covers={game.covers} /></span>}
+          {developer && <DeveloperAvatar developer={developer} size={56} />}
+          <span class="record-text"><strong>{subjectName}</strong>{recordLine && <small>{recordLine}</small>}</span>
+        </a>
+      ) : <p class="record gone">{subjectName} <small>Запису більше не існує.</small></p>}
+
       <h2 id="facts-title" class="side-title">Про правку</h2>
       <dl class="facts">
         <div><dt>Статус</dt><dd><span class="status">{statusLabels.applied}</span></dd></div>
@@ -117,8 +133,7 @@ const resourcesTitle = entry.subject.kind === 'game' ? 'Ресурси гри' :
     .right{position:static;max-height:none;margin-bottom:18px}
   }
   .back{display:inline-block;font-size:.85rem;margin-bottom:12px}
-  h1{display:flex;align-items:center;gap:12px;margin:0 0 6px;font-size:clamp(1.4rem,2.6vw,1.9rem)}
-  .subject{margin:0 0 22px;color:#aab6c8}
+  h1{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-size:clamp(1.4rem,2.6vw,1.9rem)}
   .milestone-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:4px 0 10px;color:#e8d9a8;font-size:.88rem}
   .side-title{margin:0 0 12px;padding-top:12px;font-size:.76rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#93a3ba}
   .facts{display:grid;gap:10px;margin:0;padding:12px 14px;border:1px solid #2c3442;border-radius:10px;background:#141a23}
@@ -127,12 +142,26 @@ const resourcesTitle = entry.subject.kind === 'game' ? 'Ресурси гри' :
   dd{margin:0;font-size:.88rem;overflow-wrap:anywhere}
   .status{display:inline-block;font-size:.75rem;font-weight:700;padding:3px 8px;border-radius:5px;background:#1d3a2c;color:#bdf0d2}
   .resources{margin-top:20px}
+  /* The record's card: its cover or avatar beside its name — compact, so the facts stay in sight. */
+  .record{display:grid;gap:8px;margin:0 0 20px;padding:10px;border:1px solid #2c3442;border-radius:10px;background:#141a23;color:#eef2fb;
+    text-decoration:none;transition:border-color .15s ease,background-color .15s ease}
+  .record:hover{border-color:#4a6aa8;background:#18202c}
+  .record{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px}
+  .record-cover{width:84px}
+  .record-cover{display:block;border-radius:7px;overflow:hidden}
+  .record-text{display:grid;gap:2px;min-width:0}
+  .record strong{font-size:.98rem;line-height:1.3;overflow-wrap:anywhere}
+  .record small{color:#9cacbf;font-size:.76rem;line-height:1.35;overflow-wrap:anywhere}
+  .record.gone{display:grid;color:#aab6c8}
   .explanation{margin:0;padding:10px 12px;border-left:3px solid #4a6aa8;background:#171d29;border-radius:0 8px 8px 0;font-size:.9rem;line-height:1.55;
     white-space:pre-line;overflow-wrap:anywhere}
   .center h2{font-size:1.2rem;margin:0 0 12px}
   .center h2 span{font-size:.8rem;font-weight:500;color:#9fb0c6;margin-left:6px}
   .note{color:#9fb0c6;font-size:.85rem}
   .changes{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+  .changes[hidden]{display:none}
+  .field-names{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0}
+  .field-names li{padding:4px 10px;border:1px solid #2f3a4d;border-radius:6px;background:#1a212d;color:#c9d4e6;font-size:.84rem}
   h3{font-size:.92rem;margin:0 0 8px;color:#dbe4f3}
   .values{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .values[data-action='created']{grid-template-columns:1fr}

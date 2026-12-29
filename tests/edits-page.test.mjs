@@ -100,7 +100,13 @@ test('«Долучитися» — за датою подання; рядок і
 test('сторінка правки: три колонки — пояснення ліворуч, зміни посередині, відомості й ресурси запису праворуч; обидві дати', () => {
   const edit = file('src/pages/edits/[id].astro');
   assert.match(edit, /grid-template-areas:'left title right' 'left center right'/);
-  assert.match(edit, /<aside class="side right" aria-labelledby="facts-title">\s*<h2 id="facts-title" class="side-title">Про правку<\/h2>/);
+  assert.match(edit, /<aside class="side right" aria-labelledby="facts-title">/);
+  assert.match(edit, /<h2 id="facts-title" class="side-title">Про правку<\/h2>/);
+  // The record the edit changed: a card on top of the right column, the whole card a link to its page.
+  assert.match(edit, /<a class="record" href=\{subjectPath\} data-kind=\{entry\.subject\.kind\}>/);
+  assert.ok(edit.indexOf('class="record"') < edit.indexOf('id="facts-title"'), 'картка — над «Про правку»');
+  // An early edit: the names of its fields as badges, and why there are no values.
+  assert.match(edit, /<ul class="field-names">\{entry\.changes\.map\(change => <li>\{fieldLabel\(change\.field\)\}<\/li>\)\}<\/ul>/);
   assert.match(edit, /\{entry\.submittedAt && <div><dt>Подано<\/dt>/);
   assert.match(edit, /<dt>\{entry\.submittedAt \? 'Прийнято' : 'Час'\}<\/dt>/);
   assert.match(edit, /<LinksList links=\{resources\} showTitle=\{false\} \/>/);
