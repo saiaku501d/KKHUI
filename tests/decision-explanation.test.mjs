@@ -71,8 +71,25 @@ test('панель: «Пояснення для сайту» окремо від
   assert.match(panel, /`--explanation=\$\{explanation\}`/);
   assert.match(file('scripts/review-queue.mjs'), /\.\.\.\(explanation \? \{ explanation \} : \{\}\),/);
   assert.match(file('src/components/EditHistory.astro'), /\{row\.explanation && <span class="explanation">Пояснення модератора: \{row\.explanation\}<\/span>\}/);
-  assert.match(file('src/pages/edits/[id].astro'), /<h2 id="explanation-title">Пояснення модератора<\/h2>/);
+  assert.match(file('src/pages/edits/[id].astro'), /<h2 id="explanation-title" class="side-title">Пояснення модератора<\/h2>/);
   const edits = file('src/pages/edits/index.astro');
   assert.match(edits, /\{entry\.explanation && <span class="explanation">Пояснення модератора: \{entry\.explanation\}<\/span>\}/);
   assert.match(edits, /if \(item\.reason\) li\.append\(make\('span', \{ className: 'explanation', textContent: `Пояснення модератора: \$\{item\.reason\}` \}\)\);/);
+});
+
+test('дата подання: записується в історію; «npm run history:import» доповнює нею вже прийняті правки', async () => {
+  const { mergeHistory, submittedAtOf } = await import('../scripts/edit-history.mjs');
+  const edit = { id: 'community:7K2MXQ4P', kind: 'game', recordId: 'g', origin: 'community', ref: '7K2MXQ4P', observedAt: '2026-12-29T10:03:53.254Z' };
+  const changes = [{ field: 'title', before: 'A', after: 'B' }];
+  const entry = historyEntry(edit, { changes, appliedAt: '2026-12-29T14:58:26.092Z' });
+  assert.equal(entry.submittedAt, '2026-12-29T10:03:53.254Z');
+  assert.equal(historyEntry({ ...edit, observedAt: undefined }, { changes, appliedAt: '2026-12-29T14:58:26.092Z' }).submittedAt, undefined);
+  assert.equal(historyEntry(edit, { changes, appliedAt: '2026-12-29T10:03:53.254Z' }).submittedAt, undefined, 'той самий час — не повторюється');
+  assert.equal(submittedAtOf({ observedAt: 'not a date' }), undefined);
+  // An entry already in the history takes the time it was made from the same application read again.
+  const { submittedAt, ...old } = entry;
+  const merged = mergeHistory([old], [entry]);
+  assert.equal(merged.length, 1);
+  assert.equal(merged[0].submittedAt, submittedAt);
+  assert.match(file('scripts/validate-data.mjs'), /submittedAt: z\.iso\.datetime\(\)\.optional\(\),/);
 });

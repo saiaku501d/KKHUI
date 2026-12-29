@@ -514,6 +514,8 @@ const editHistory = loadData("src/data/edit-history.json", z.strictObject({
     proposalId: text.nullable(),
     subject: z.strictObject({ kind: z.enum(["game", "developer"]), id: text }),
     appliedAt: z.iso.datetime(),
+    // When the edit was made (saved in the editor, sent by a visitor, seen by a sync), when it differs from appliedAt.
+    submittedAt: z.iso.datetime().optional(),
     origin: text,
     action: z.enum(["created", "updated"]),
     sourceUrl: z.httpUrl().optional(),

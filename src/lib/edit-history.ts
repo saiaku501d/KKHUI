@@ -18,6 +18,8 @@ export type HistoryEntry = {
   proposalId: string | null;
   subject: { kind: 'game' | 'developer'; id: string };
   appliedAt: string;
+  /** When the edit was made (saved, sent, seen by a sync), when it differs from `appliedAt`. */
+  submittedAt?: string;
   origin: string;
   action: 'created' | 'updated';
   sourceUrl?: string;
@@ -193,7 +195,8 @@ export const historyDetail = (entry: Pick<HistoryEntry, 'author' | 'sourceUrl'>)
 
 function appliedRow(entry: HistoryEntry): HistoryRow {
   return {
-    key: entry.id, at: entry.appliedAt, status: 'applied', origin: originLabel(entry.origin), detail: historyDetail(entry),
+    // When the edit was made, as «Долучитися» shows it; older entries know only when they were applied.
+    key: entry.id, at: entry.submittedAt ?? entry.appliedAt, status: 'applied', origin: originLabel(entry.origin), detail: historyDetail(entry),
     title: entry.action === 'created' ? 'Додано до каталогу' : fieldsSummary(entry.changes.map(change => change.field)),
     href: editPagePath(entry), external: false, kind: editKindOf(entry.action, entry.changes.map(change => change.field)),
     ...(entry.explanation ? { explanation: entry.explanation } : {}), ...(milestoneFor(entry) ? { milestone: milestoneFor(entry) } : {}),

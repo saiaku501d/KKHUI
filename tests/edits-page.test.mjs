@@ -87,3 +87,22 @@ test('змінені поля — бейджами посередині рядк
   // The rows the browser adds (from the Worker) have the badges too.
   assert.match(page, /fields\.append\(\.\.\.chips\.slice\(0, 4\)\.map\(label => make\('span', \{ className: 'chip', textContent: label \}\)\)\);/);
 });
+
+test('«Долучитися» — за датою подання; рядок історії — одна кнопка (назва запису — своє посилання над нею)', () => {
+  assert.match(page, /const madeAt = \(entry: \{ submittedAt\?: string; appliedAt: string \}\) => entry\.submittedAt \?\? entry\.appliedAt;/);
+  assert.match(page, /const applied = allHistory\(\)\.toSorted\(\(a, b\) => madeAt\(b\)\.localeCompare\(madeAt\(a\)\)\);/);
+  assert.match(page, /<time datetime=\{madeAt\(entry\)\}>\{formatHistoryTime\(madeAt\(entry\)\)\}<\/time>/);
+  assert.match(page, /<a class="row-link" href=\{editPagePath\(entry\)\}/);
+  assert.match(page, /\.row-link\{position:absolute;inset:0;z-index:0;/);
+  assert.match(page, /\.rows li:has\(> \.row-link\) :is\(\.subject a,\.chip\.more\)\{position:relative;z-index:1\}/);
+});
+
+test('сторінка правки: три колонки — пояснення ліворуч, зміни посередині, відомості й ресурси запису праворуч; обидві дати', () => {
+  const edit = file('src/pages/edits/[id].astro');
+  assert.match(edit, /grid-template-areas:'left title right' 'left center right'/);
+  assert.match(edit, /<aside class="side right" aria-labelledby="facts-title">\s*<h2 id="facts-title" class="side-title">Про правку<\/h2>/);
+  assert.match(edit, /\{entry\.submittedAt && <div><dt>Подано<\/dt>/);
+  assert.match(edit, /<dt>\{entry\.submittedAt \? 'Прийнято' : 'Час'\}<\/dt>/);
+  assert.match(edit, /<LinksList links=\{resources\} showTitle=\{false\} \/>/);
+  assert.match(edit, /<aside class="side left" aria-labelledby="explanation-title">/);
+});

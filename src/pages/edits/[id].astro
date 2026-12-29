@@ -6,10 +6,15 @@ import { allHistory, fieldLabel, formatHistoryTime, formatHistoryValue, originDe
 import type { HistoryEntry } from '../../lib/edit-history';
 import MilestoneBadge from '../../components/MilestoneBadge.astro';
 import EditIcon from '../../components/EditIcon.astro';
+import LinksList from '../../components/LinksList.astro';
 import { editKindOf } from '../../lib/edit-kinds';
 import { milestoneFor } from '../../lib/edit-milestones';
 
-/** Page of one applied edit: what changed, when, where it came from. */
+/**
+ * Page of one applied edit, in three columns as «Долучитися»: the moderator's word on it on the left, what changed in the
+ * middle, the facts of the edit (status, when it was made and applied, where from) and the record's own pages — to check
+ * the data against them — on the right.
+ */
 export function getStaticPaths() {
   return allHistory().map(entry => ({ params: { id: entry.id }, props: { entry } }));
 }
@@ -17,77 +22,116 @@ export function getStaticPaths() {
 const { entry } = Astro.props as { entry: HistoryEntry };
 const game = entry.subject.kind === 'game' ? games.find(item => item.id === entry.subject.id) : undefined;
 const developer = entry.subject.kind === 'developer' ? developers.find(item => item.id === entry.subject.id) : undefined;
+const record = game ?? developer;
 const subjectName = game ? (game.title || game.originalTitle) : developer ? developer.name : entry.subject.id;
 const subjectPath = game ? `/games/${game.slug}/` : developer ? `/developers/${developer.slug}/` : null;
-const context = { developers: new Map(developers.map(item => [item.id, item.name])), links: (game ?? developer)?.links ?? [] };
+const context = { developers: new Map(developers.map(item => [item.id, item.name])), links: record?.links ?? [] };
 const detail = originDetail(entry.sourceUrl);
 const heading = entry.action === 'created' ? 'Додано до каталогу' : 'Правка запису';
 // A milestone's badge on the first applied part of its suggestion only.
 const firstPart = entry.ref ? allHistory().filter(item => item.ref === entry.ref).toSorted((a, b) => a.appliedAt.localeCompare(b.appliedAt))[0] : entry;
 const milestone = firstPart?.id === entry.id || milestoneFor({ id: entry.id }) ? milestoneFor(entry) : undefined;
+// The record's links as its page shows them (public ones; those that no longer work folded apart).
+const resources = (record?.links ?? []) as Parameters<typeof LinksList>[0]['links'];
+const resourcesTitle = entry.subject.kind === 'game' ? 'Ресурси гри' : 'Ресурси розробника';
 ---
 <BaseLayout title={`${heading}: ${subjectName}`} noindex>
   <main class="edit-page">
-    {subjectPath && <a class="back" href={`${subjectPath}#edit-history`}>← Історія змін: {subjectName}</a>}
-    <h1><EditIcon kind={editKindOf(entry.action, entry.changes.map(change => change.field))} />{heading}</h1>
-    {milestone && <p class="milestone-line"><MilestoneBadge milestone={milestone} /><span>{milestone.about}</span></p>}
-    <p class="subject">
-      {entry.subject.kind === 'game' ? 'Гра: ' : 'Розробник: '}
-      {subjectPath ? <a href={subjectPath}>{subjectName}</a> : <span>{subjectName} (запис більше не існує)</span>}
-    </p>
+    <header class="title">
+      {subjectPath && <a class="back" href={`${subjectPath}#edit-history`}>← Історія змін: {subjectName}</a>}
+      <h1><EditIcon kind={editKindOf(entry.action, entry.changes.map(change => change.field))} />{heading}</h1>
+      {milestone && <p class="milestone-line"><MilestoneBadge milestone={milestone} /><span>{milestone.about}</span></p>}
+      <p class="subject">
+        {entry.subject.kind === 'game' ? 'Гра: ' : 'Розробник: '}
+        {subjectPath ? <a href={subjectPath}>{subjectName}</a> : <span>{subjectName} (запис більше не існує)</span>}
+      </p>
+    </header>
 
-    <dl class="facts">
-      <div><dt>Статус</dt><dd><span class="status">{statusLabels.applied}</span></dd></div>
-      <div><dt>Час</dt><dd><time datetime={entry.appliedAt}>{formatHistoryTime(entry.appliedAt)}</time></dd></div>
-      <div><dt>Походження</dt><dd>{originLabel(entry.origin)}{detail && <> · {detail}</>}</dd></div>
-      {entry.author && <div><dt>Автор пропозиції</dt><dd>{entry.author}</dd></div>}
-      {entry.sourceUrl && <div><dt>Джерело</dt><dd><a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">{entry.sourceUrl}</a></dd></div>}
-    </dl>
+    <div class="center">
+      <h2>Змінені поля <span>{entry.changes.length}</span></h2>
+      {entry.fieldsOnly && <p class="note">Для цієї давньої правки збереглися лише назви змінених полів.</p>}
+      <ul class="changes">
+        {entry.changes.map(change => (
+          <li>
+            <h3>{fieldLabel(change.field)}</h3>
+            {!entry.fieldsOnly && (
+              <div class="values" data-action={entry.action}>
+                {entry.action === 'updated' && <div class="before"><span>Було</span><p>{formatHistoryValue(change.field, change.before, context)}</p></div>}
+                <div class="after"><span>{entry.action === 'created' ? 'Значення' : 'Стало'}</span><p>{formatHistoryValue(change.field, change.after, context)}</p></div>
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
 
+    <aside class="side right" aria-labelledby="facts-title">
+      <h2 id="facts-title" class="side-title">Про правку</h2>
+      <dl class="facts">
+        <div><dt>Статус</dt><dd><span class="status">{statusLabels.applied}</span></dd></div>
+        {/* When it was made (sent by a visitor, saved by the editor, seen by a sync) and when it was applied. Older
+            edits know only the second. */}
+        {entry.submittedAt && <div><dt>Подано</dt><dd><time datetime={entry.submittedAt}>{formatHistoryTime(entry.submittedAt)}</time></dd></div>}
+        <div><dt>{entry.submittedAt ? 'Прийнято' : 'Час'}</dt><dd><time datetime={entry.appliedAt}>{formatHistoryTime(entry.appliedAt)}</time></dd></div>
+        <div><dt>Походження</dt><dd>{originLabel(entry.origin)}{detail && <> · {detail}</>}</dd></div>
+        {entry.ref && <div><dt>Номер пропозиції</dt><dd>№ {entry.ref}</dd></div>}
+        {entry.author && <div><dt>Автор пропозиції</dt><dd>{entry.author}</dd></div>}
+        {entry.sourceUrl && <div><dt>Джерело</dt><dd><a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">{entry.sourceUrl}</a></dd></div>}
+      </dl>
+      {/* The record's own pages as the catalog has them now: to check the data after the edit. */}
+      {resources.some(link => link.public) && (
+        <section class="resources" aria-labelledby="resources-title">
+          <h2 id="resources-title" class="side-title">{resourcesTitle}</h2>
+          <LinksList links={resources} showTitle={false} />
+        </section>
+      )}
+    </aside>
+
+    {/* The moderator's word on the edit (why it was changed, say), apart from what changed. */}
     {entry.explanation && (
-      <section class="explanation" aria-labelledby="explanation-title">
-        <h2 id="explanation-title">Пояснення модератора</h2>
-        <p>{entry.explanation}</p>
-      </section>
+      <aside class="side left" aria-labelledby="explanation-title">
+        <h2 id="explanation-title" class="side-title">Пояснення модератора</h2>
+        <p class="explanation">{entry.explanation}</p>
+      </aside>
     )}
-
-    <h2>Змінені поля <span>{entry.changes.length}</span></h2>
-    {entry.fieldsOnly && <p class="note">Для цієї давньої правки збереглися лише назви змінених полів.</p>}
-    <ul class="changes">
-      {entry.changes.map(change => (
-        <li>
-          <h3>{fieldLabel(change.field)}</h3>
-          {!entry.fieldsOnly && (
-            <div class="values" data-action={entry.action}>
-              {entry.action === 'updated' && <div class="before"><span>Було</span><p>{formatHistoryValue(change.field, change.before, context)}</p></div>}
-              <div class="after"><span>{entry.action === 'created' ? 'Значення' : 'Стало'}</span><p>{formatHistoryValue(change.field, change.after, context)}</p></div>
-            </div>
-          )}
-        </li>
-      ))}
-    </ul>
   </main>
 </BaseLayout>
 
 <style>
   :global(body){margin:0;background:#111318;color:#f1f3f8;font-family:system-ui,sans-serif}
   :global(a){color:#aec4ff}
-  .edit-page{max-width:900px;margin:0 auto;padding:20px 24px 48px;box-sizing:border-box}
-  .back{display:inline-block;font-size:.85rem;margin-bottom:14px}
+  /* Three columns as «Долучитися»; the title is an item of its own, so on a narrower screen the facts go under it. */
+  .edit-page{width:min(100% - 32px, 1320px);margin:28px auto 54px;display:grid;gap:0 32px;align-items:start;
+    grid-template-columns:220px minmax(0,1fr) 270px;grid-template-rows:auto 1fr;
+    grid-template-areas:'left title right' 'left center right'}
+  .title{grid-area:title}
+  .center{grid-area:center;min-width:0}
+  .left{grid-area:left}
+  .right{grid-area:right;position:sticky;top:calc(var(--header-height, 50px) + 18px);max-height:calc(100vh - var(--header-height, 50px) - 36px);
+    overflow-y:auto;scrollbar-width:thin}
+  @media (max-width:1100px){
+    .edit-page{grid-template-columns:minmax(0,1fr) 250px;grid-template-rows:auto auto 1fr;grid-template-areas:'title right' 'left right' 'center right'}
+  }
+  @media (max-width:760px){
+    .edit-page{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:'title' 'right' 'left' 'center'}
+    .right{position:static;max-height:none;margin-bottom:18px}
+  }
+  .back{display:inline-block;font-size:.85rem;margin-bottom:12px}
   h1{display:flex;align-items:center;gap:12px;margin:0 0 6px;font-size:clamp(1.4rem,2.6vw,1.9rem)}
   .subject{margin:0 0 22px;color:#aab6c8}
   .milestone-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:4px 0 10px;color:#e8d9a8;font-size:.88rem}
-  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px 20px;margin:0 0 30px;padding:14px;border:1px solid #2c3442;border-radius:10px}
+  .side-title{margin:0 0 12px;padding-top:12px;font-size:.76rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#93a3ba}
+  .facts{display:grid;gap:10px;margin:0;padding:12px 14px;border:1px solid #2c3442;border-radius:10px;background:#141a23}
   .facts div{min-width:0}
-  dt{font-size:.74rem;color:#9cacbf;margin-bottom:4px}
-  dd{margin:0;font-size:.9rem;overflow-wrap:anywhere}
+  dt{font-size:.72rem;color:#9cacbf;margin-bottom:2px}
+  dd{margin:0;font-size:.88rem;overflow-wrap:anywhere}
   .status{display:inline-block;font-size:.75rem;font-weight:700;padding:3px 8px;border-radius:5px;background:#1d3a2c;color:#bdf0d2}
-  h2{font-size:1.2rem;margin:0 0 12px}
-  h2 span{font-size:.8rem;font-weight:500;color:#9fb0c6;margin-left:6px}
+  .resources{margin-top:20px}
+  .explanation{margin:0;padding:10px 12px;border-left:3px solid #4a6aa8;background:#171d29;border-radius:0 8px 8px 0;font-size:.9rem;line-height:1.55;
+    white-space:pre-line;overflow-wrap:anywhere}
+  .center h2{font-size:1.2rem;margin:0 0 12px}
+  .center h2 span{font-size:.8rem;font-weight:500;color:#9fb0c6;margin-left:6px}
   .note{color:#9fb0c6;font-size:.85rem}
-  .explanation{margin:0 0 28px;padding:12px 14px;border-left:3px solid #4a6aa8;background:#171d29;border-radius:0 8px 8px 0}
-  .explanation h2{font-size:.95rem;margin:0 0 6px}
-  .explanation p{margin:0;font-size:.9rem;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
   .changes{list-style:none;margin:0;padding:0;display:grid;gap:18px}
   h3{font-size:.92rem;margin:0 0 8px;color:#dbe4f3}
   .values{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -97,5 +141,5 @@ const milestone = firstPart?.id === entry.id || milestoneFor({ id: entry.id }) ?
   .values p{margin:0;font-size:.86rem;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
   .before{background:#2a1f24;color:#f2d3d6}
   .after{background:#1b2b24;color:#d3f2e1}
-  @media(max-width:640px){.edit-page{padding:14px 14px 36px}.values{grid-template-columns:1fr}}
+  @media(max-width:640px){.values{grid-template-columns:1fr}}
 </style>

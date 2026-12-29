@@ -10,16 +10,25 @@ export {historySubject};
 
 export const historyPath = fileURLToPath(new URL("../src/data/edit-history.json", import.meta.url));
 
+/** When an edit was made: saved in the editor, sent by a visitor, seen by a sync. An ISO time, or undefined. */
+export function submittedAtOf(edit) {
+  const date = edit?.observedAt ? new Date(edit.observedAt) : null;
+  return date && !Number.isNaN(date.getTime()) ? date.toISOString() : undefined;
+}
+
 /**
  * One history entry for an applied edit; `changes` are the values actually written, `explanation` the moderator's
- * public word on the decision (why the edit was changed, say). The moderator's own note is never published.
+ * public word on the decision (why the edit was changed, say), `submittedAt` when it was made — the pages show it, so
+ * that a suggestion reads at the time its author sent it. The moderator's own note is never published.
  */
 export function historyEntry(edit, {changes, appliedAt, explanation}) {
+  const submittedAt = submittedAtOf(edit);
   return {
     id: `history-${randomUUID()}`,
     proposalId: edit.id,
     subject: historySubject(edit.kind, edit.recordId),
     appliedAt,
+    ...(submittedAt && submittedAt !== appliedAt ? {submittedAt} : {}),
     origin: edit.origin ?? "editor",
     action: edit.create ? "created" : "updated",
     ...(edit.sourceUrl ? {sourceUrl: edit.sourceUrl} : {}),
@@ -56,7 +65,8 @@ const sameApplication = (a, b) => a.proposalId === b.proposalId && a.appliedAt =
 
 /**
  * Adds entries in date order. An entry for the same proposal and time is written once; an entry that only
- * knows the changed fields (from an old audit log) gives way to one with the values.
+ * knows the changed fields (from an old audit log) gives way to one with the values; an entry without the time it was
+ * made takes it from the same application read again (npm run history:import, from the local queue).
  */
 export function mergeHistory(current, incoming) {
   const entries = [...current];
@@ -65,6 +75,9 @@ export function mergeHistory(current, incoming) {
       (entry.proposalId && item.proposalId === entry.proposalId && (item.fieldsOnly || entry.fieldsOnly)));
     if (index === -1) entries.push(entry);
     else if (entries[index].fieldsOnly && !entry.fieldsOnly) entries[index] = entry;
+    else if (!entries[index].submittedAt && entry.submittedAt && sameApplication(entries[index], entry)) {
+      entries[index] = {...entries[index], submittedAt: entry.submittedAt};
+    }
   }
   return entries.sort((a, b) => a.appliedAt.localeCompare(b.appliedAt));
 }

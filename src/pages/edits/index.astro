@@ -59,7 +59,10 @@ const waiting = pendingEdits().map(edit => ({
   edit, subject: subjectOf(edit.subject),
   label: edit.action === 'created' && edit.subject ? newSubject[edit.subject.kind] : null,
 }));
-const applied = allHistory().toSorted((a, b) => b.appliedAt.localeCompare(a.appliedAt));
+// The history reads at the time each edit was made (sent by a visitor, saved by the editor, seen by a sync), as the
+// edits waiting do: a suggestion keeps its time when it is accepted. Older entries know only when they were applied.
+const madeAt = (entry: { submittedAt?: string; appliedAt: string }) => entry.submittedAt ?? entry.appliedAt;
+const applied = allHistory().toSorted((a, b) => madeAt(b).localeCompare(madeAt(a)));
 
 /**
  * Filters of the history, three-state as in the catalog (✓ only these, ✕ without these). The syncs (Steam, itch.io) are
@@ -103,7 +106,7 @@ const milestones = editMilestones.flatMap(milestone => {
   const entry = milestone.edit ? applied.find(item => item.id === milestone.edit) : applied.findLast(item => item.ref === milestone.ref);
   const pending = milestone.ref ? waiting.find(({ edit }) => edit.ref === milestone.ref) : undefined;
   const subject = subjectOf(entry?.subject ?? pending?.edit.subject ?? null);
-  const at = entry?.appliedAt ?? pending?.edit.at;
+  const at = (entry ? madeAt(entry) : undefined) ?? pending?.edit.at;
   if (!subject || !at) return [];
   return [{ milestone, subject, at, href: entry ? editPagePath(entry) : subject.href }];
 }).toSorted((a, b) => b.at.localeCompare(a.at));
@@ -117,7 +120,7 @@ const latest = [
   { origin: 'editor', label: 'Правка редактора' }, { origin: 'community', label: 'Правка відвідувача' },
 ].flatMap(({ origin, label }) => {
   const entry = applied.find(item => item.origin === origin);
-  return entry ? [{ label, at: entry.appliedAt, href: editPagePath(entry) }] : [];
+  return entry ? [{ label, at: madeAt(entry), href: editPagePath(entry) }] : [];
 });
 
 // Visitors' suggestions are fetched from the site's Worker in the browser, so a new one shows at once with where it
@@ -180,22 +183,25 @@ const live = {
             const subject = subjectOf(entry.subject);
             const detail = historyDetail(entry);
             return (
-              <li data-status="applied" data-ref={entry.ref} data-at={entry.appliedAt} data-origin={entry.origin} data-action={entry.action}
+              <li data-status="applied" data-ref={entry.ref} data-at={madeAt(entry)} data-origin={entry.origin} data-action={entry.action}
                 data-decision="accepted" hidden={!defaultPage.has(index)}>
                 <EditIcon kind={editKindOf(entry.action, entry.changes.map(change => change.field))} />
                 <span class="meta">
-                  <time datetime={entry.appliedAt}>{formatHistoryTime(entry.appliedAt)}</time>
+                  <time datetime={madeAt(entry)}>{formatHistoryTime(madeAt(entry))}</time>
                   {/* A visitor's suggestion keeps its number: its parts (a game's fields, its description) are seen as one. */}
                   <span>{originLabel(entry.origin)}{detail && <> · {detail}</>}{entry.ref && <> · № {entry.ref}</>}</span>
                   {badged.has(`entry:${entry.id}`) && <MilestoneBadge milestone={milestoneFor(entry)!} />}
                 </span>
                 <span class="subject">{subject ? <a href={subject.href}>{subject.name}</a> : 'Запис більше не існує'}</span>
-                {(() => { const { shown, rest } = chipsOf(entry.action, entry.changes.map(change => change.field)); return (
-                  <a class="fields" href={editPagePath(entry)} aria-label={`Правка: ${[...shown, ...rest].join(', ')}`}>
+                {(() => { const { shown, rest } = chipsOf(entry.action, entry.changes.map(change => change.field)); return (<>
+                  <span class="fields">
                     {shown.map(label => <span class="chip">{label}</span>)}
                     {rest.length > 0 && <span class="chip more" title={rest.join(', ')}>+{rest.length}</span>}
-                  </a>
-                ); })()}
+                  </span>
+                  {/* The whole row opens the edit: a link over it; the record's name stays a link of its own above it. */}
+                  <a class="row-link" href={editPagePath(entry)}
+                    aria-label={`Правка: ${subject?.name ?? 'запис'} — ${[...shown, ...rest].join(', ')}, ${formatHistoryTime(madeAt(entry))}`}></a>
+                </>); })()}
                 <span class="status">{statusLabels.applied}</span>
                 {entry.explanation && <span class="explanation">Пояснення модератора: {entry.explanation}</span>}
               </li>
@@ -552,6 +558,12 @@ const live = {
   place();
   phone.addEventListener('change', place);
 
+  // «+N» shows the rest of the fields on hover, above the row's link; a click on it opens the edit all the same.
+  historyList.addEventListener('click', event => {
+    const more = (event.target as HTMLElement).closest('.chip.more');
+    if (more) more.closest('li')?.querySelector<HTMLAnchorElement>('.row-link')?.click();
+  });
+
   const cycle: FilterState[] = ['', 'include', 'exclude'];
   filters.addEventListener('change', event => {
     const input = event.target as HTMLInputElement;
@@ -748,8 +760,15 @@ const live = {
   .chip{padding:2px 7px;border:1px solid #2f3a4d;border-radius:5px;background:#1a212d;color:#c9d4e6;font-size:.74rem;line-height:1.35;
     overflow-wrap:anywhere}
   .chip.more{border-style:dashed;color:#9fb0c6;cursor:help}
-  a.fields{text-decoration:none}
-  a.fields:hover .chip{border-color:#5d78c8;color:#e3ebfa}
+  /* A row of the history is one button (a link over it) that opens the edit; the record's name and a badge's hint stay
+     above it, as links and hints of their own. */
+  .rows li:has(> .row-link){position:relative;margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:9px;cursor:pointer;
+    transition:background-color .15s ease}
+  .rows li:has(> .row-link):hover{background:#18202e;box-shadow:inset 0 0 0 1px #2c3a52}
+  .rows li:has(> .row-link):hover .chip{border-color:#41557a}
+  .row-link{position:absolute;inset:0;z-index:0;border-radius:inherit}
+  .row-link:focus-visible{outline:2px solid #7ea2ff;outline-offset:-2px}
+  .rows li:has(> .row-link) :is(.subject a,.chip.more){position:relative;z-index:1}
   .status{grid-column:4;grid-row:1 / span 2;align-self:center;font-size:.7rem;font-weight:700;padding:3px 8px;border-radius:5px;white-space:nowrap;background:#1d3a2c;color:#bdf0d2}
   [data-status='pending'] .status{background:#3d3218;color:#f5dc9d}
   [data-status='applying'] .status{background:#1e3050;color:#c3d7ff}

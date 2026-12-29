@@ -184,6 +184,8 @@ test('локальна панель застосовує редаговану п
   assert.deepEqual(engineEdit.changes.map(change=>[change.field,change.after]),[['engine','Unreal Engine'],['engineVersion','4.27']]);
   const enginePage = await get(engineProposal);
   assert.match(enginePage,/Пояснення для сайту \(публічне, необов'язково\)/);
+  // The record's own pages beside the edit, to check it against them.
+  assert.match(enginePage,/<details class="resources" open><summary>Ресурси гри/);
   assert.match(enginePage,/Примітка для себе \(не публікується\)/);
   assert.match(await get(await review(engineProposal,'accept',{'change.0':'Unreal Engine 5.3','change.1':'',
     note:'Звірено з титрами',explanation:'Версію уточнено  за титрами гри.'})),/Правку застосовано/);
@@ -191,6 +193,8 @@ test('локальна панель застосовує редаговану п
   assert.deepEqual([engineGame.engine,engineGame.engineVersion],['Unreal Engine','5.3']);
   const engineHistory = (await read('src/data/edit-history.json')).at(-1);
   assert.equal(engineHistory.explanation,'Версію уточнено за титрами гри.');
+  // When it was made (saved in the editor) and when applied, both in the history.
+  assert.ok(engineHistory.submittedAt && engineHistory.submittedAt < engineHistory.appliedAt);
   assert.deepEqual(engineHistory.changes.map(change=>change.field),game.engine === 'Unreal Engine' ? ['engineVersion'] : ['engine','engineVersion']);
   assert.doesNotMatch(JSON.stringify(engineHistory),/Звірено з титрами/);
   assert.match(await get(engineProposal),/Пояснення для сайту:<\/strong> Версію уточнено за титрами гри\./);

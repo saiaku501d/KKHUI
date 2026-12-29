@@ -22,7 +22,9 @@ import { fetchMaterialDraft, renderMaterialsEditor, saveMaterial } from "./mater
 import { renderCatalogNewsEditor, saveCatalogNews } from "./catalog-news-editor.mjs";
 import { reportDecisions, suggestionSettings, syncSuggestions } from "./suggestions-sync.mjs";
 import { decideCatalogEdit, editableFields, proposalInput } from "./catalog-edits.mjs";
-import { historyFieldName } from "./edit-fields.mjs";
+import { historyFieldName, historySubject } from "./edit-fields.mjs";
+import { platformName, sortLinks } from "../src/lib/platforms.ts";
+import { isActiveLink } from "./link-status.mjs";
 import { textDiff } from "./text-diff.mjs";
 import { descriptionLanguages } from "./language-detect.js";
 import { formatHistoryValue } from "../src/lib/edit-history.ts";
@@ -154,6 +156,21 @@ function recordContext(edit) {
   const developerLinks = edit.kind === "developer" ? [] : developers.filter(item => record?.developerIds?.includes(item.id))
     .flatMap(item => (item.links ?? []).map(link => ({...link, label: `${link.label || link.platform} · ${item.name}`})));
   return {developers: new Map(developers.map(item => [item.id, item.name])), links: [...ownLinks, ...developerLinks]};
+}
+
+/**
+ * The record's own pages (stores, site, socials) as the catalog has them now: to check an edit against them. The links
+ * that no longer work and those not shown on the site are left out.
+ */
+function resourcesHtml(kind, id) {
+  if (!id) return "";
+  const read = file => JSON.parse(readFileSync(join(root, "src", "data", file), "utf8"));
+  const record = (kind === "developer" ? read("developers.json") : read("games.json")).find(item => item.id === id);
+  const links = sortLinks((record?.links ?? []).filter(link => link.public !== false && isActiveLink(link)));
+  if (!links.length) return "";
+  const host = url => { try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return ""; } };
+  return `<details class="resources" open><summary>Ресурси ${kind === "developer" ? "розробника" : "гри"} <span class="mini">(${links.length})</span></summary>
+    <ul>${links.map(link => `<li><a href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label || platformName(link.platform))}</a> <span class="mini">${escapeHtml(host(link.url))}</span></li>`).join("")}</ul></details>`;
 }
 
 /** A value as text a person reads, like on the public page of an edit: «—» for nothing. */
@@ -291,6 +308,7 @@ function redirectEditor(res, outcome, path, anchor = "") {
 
 const styles = `
 .sync-note,.sync-error{padding:9px max(20px,calc((100vw - 1360px)/2));font-size:.88rem}.sync-note{background:#1e3324;color:#cdeed7}.sync-error{background:#3d2227;color:#ffd0d6}
+.resources{margin:8px 0;padding:6px 10px;border:1px solid #2c3546;border-radius:8px;background:#141a23}.resources summary{cursor:pointer;font-weight:600}.resources ul{margin:6px 0 2px;padding-left:18px;columns:2 220px}.resources li{margin:2px 0;break-inside:avoid}
 .visitor-comment{margin:8px 0;padding:8px 12px;border-left:3px solid #6279bd;background:#1d2433;color:#d3dbea;white-space:pre-line}
 :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark;background:#0e1119;color:#eff2f8}
 *{box-sizing:border-box}body{margin:0}a{color:#aabcf8;text-decoration:none}a:hover{text-decoration:underline}
@@ -405,6 +423,7 @@ function detailHtml(item) {
       <span>${escapeHtml(item.observedAt ?? "")}</span></div>
     <p class="summary">${escapeHtml(item.summary)}</p>${link ? `<p>${link}</p>` : ""}
     ${editLink}${developerLink}
+    ${resourcesHtml(item.developerId && !item.gameId ? "developer" : "game", item.gameId ?? item.developerId)}
     ${compare}
     ${item.status === "observed" ? "" : `<form class="actions" method="post" action="/decision">
       <h3>Редакторське рішення</h3>
@@ -444,8 +463,9 @@ function proposalDetail(item, link, editLink) {
   // The comment shows without a signature too: most visitors do not sign.
   const visitor = edit.author || edit.comment ? `<p class="meta">${edit.author ? `Підпис: <strong>${escapeHtml(edit.author)}</strong>` : "Без підпису"}${edit.ref ? ` · № ${escapeHtml(edit.ref)}` : ""}</p>
     ${edit.comment ? `<blockquote class="visitor-comment">${escapeHtml(edit.comment)}</blockquote>` : ""}` : "";
+  const subject = edit.create ? null : historySubject(edit.kind, edit.recordId);
   const details = `<h2>${escapeHtml(item.title)}</h2><p class="meta">${escapeHtml(origins[item.origin])} · ${escapeHtml(item.observedAt)}</p>${visitor}
-    ${link ? `<p>${link}</p>` : ""}${editLink}
+    ${link ? `<p>${link}</p>` : ""}${editLink}${subject ? resourcesHtml(subject.kind, subject.id) : ""}
     ${item.previousDecision ? '<p class="mini">Попередня черга зберегла рішення окремо. Тут можна перевірити правку та застосувати її.</p>' : ""}
     ${item.note ? `<p>${escapeHtml(item.note)}</p>` : ""}
     ${item.explanation ? `<p class="public-explanation"><strong>Пояснення для сайту:</strong> ${escapeHtml(item.explanation)}</p>` : ""}`;
