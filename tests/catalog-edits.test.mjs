@@ -395,6 +395,12 @@ test('локальна панель застосовує редаговану п
   await review(spamPage,'reject');
   [record] = await read(rejectedFile);
   assert.deepEqual(record.changes.map(change=>[change.field,change.hidden,change.proposed]),[['titleTranslation',true,undefined]],'без позначки — без значення');
+  // Rejected again from the panel (filter «Відхилено»), with a value chosen: the same record, now with it.
+  assert.match(await get(spamPage),/<input type="checkbox" name="publish\.0" value="1"> Публікувати/,'відхилену можна відхилити ще раз');
+  await review(spamPage,'reject',{'publish.0':'1','change.0':JSON.stringify('Почищено')});
+  const [again] = await read(rejectedFile);
+  assert.equal(again.id,record.id,'сторінка лишається та сама');
+  assert.deepEqual(again.changes[0].proposed,'Почищено');
   // The editor's own one through the form: no record.
   await review(spamPage,'reset');
   await review(spamPage,'reject',{mine:'1'});

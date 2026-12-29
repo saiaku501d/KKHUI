@@ -89,3 +89,30 @@ test('сайт: відхилені — в історії «Долучитися�
   assert.match(file('scripts/validate-data.mjs'), /повна адреса; публікується лише сайт/);
   assert.match(file('scripts/catalog-edits.mjs'), /const record = publishedOrigins\.has\(edit\.origin\) && !mine/);
 });
+
+test('npm run history:import додає записи відхилених лише на прохання: --rejected=<номер> чи --rejected=all', async t => {
+  const { mkdtemp, cp, mkdir, writeFile, readFile: read, rm } = await import('node:fs/promises');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { execFileSync } = await import('node:child_process');
+  const root = await mkdtemp(join(tmpdir(), 'kkhui-rejected-import-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await cp(new URL('../scripts', import.meta.url), join(root, 'scripts'), { recursive: true });
+  await cp(new URL('../src/lib', import.meta.url), join(root, 'src/lib'), { recursive: true });
+  await mkdir(join(root, 'src/data'), { recursive: true });
+  await mkdir(join(root, 'data/review'), { recursive: true });
+  await writeFile(join(root, 'src/data/edit-history.json'), '[]\n');
+  await writeFile(join(root, 'src/data/rejected-edits.json'), '[]\n');
+  const rejectedOf = (id, ref) => ({ edit: { ...edit, id, ref }, decision: { verdict: 'rejected', decidedAt: '2026-12-29T12:00:00.000Z', explanation: 'Ні.' } });
+  await writeFile(join(root, 'data/review/catalog-edits.json'), JSON.stringify({ entries: {
+    'community:AN7SSVCM': rejectedOf('community:AN7SSVCM', 'AN7SSVCM'), 'community:BZFZRSTQ': rejectedOf('community:BZFZRSTQ', 'BZFZRSTQ'),
+  } }));
+  const run = (...args) => execFileSync(process.execPath, [join(root, 'scripts/import-edit-history.mjs'), ...args], { encoding: 'utf8' });
+  const records = async () => JSON.parse(await read(join(root, 'src/data/rejected-edits.json'), 'utf8'));
+  assert.match(run(), /Ще без запису: 2/);
+  assert.deepEqual(await records(), [], 'без прохання — нічого');
+  assert.match(run('--rejected=an7ssvcm'), /додано записів 1/);
+  assert.deepEqual((await records()).map(record => [record.ref, record.explanation]), [['AN7SSVCM', 'Ні.']]);
+  assert.match(run('--rejected=AN7SSVCM'), /додано записів 0/, 'повторно — не дублює');
+  assert.match(run('--rejected=all'), /додано записів 1, усього 2/);
+});
