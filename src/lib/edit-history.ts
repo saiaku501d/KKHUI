@@ -75,7 +75,8 @@ export function formatHistoryValue(field: string, value: unknown, context: Histo
   }
   if (field === 'releaseStatus') return releaseLabels[String(value)] ?? String(value);
   if (field === 'type' && typeof value === 'string') return developerTypeLabels[value] ?? value;
-  if (field === 'developerIds' && Array.isArray(value)) return value.map(id => context.developers.get(id) ?? id).join(', ');
+  // A developer no longer in the catalog (a test record of the first weeks, say) is named as such.
+  if (field === 'developerIds' && Array.isArray(value)) return value.map(id => context.developers.get(id) ?? `${id} (вилучено з каталогу)`).join(', ');
   if ((field === 'genres') && Array.isArray(value)) return value.join(', ');
   if (field === 'aliases' && Array.isArray(value)) return value.map(alias => alias?.name ?? '').filter(Boolean).join(', ');
   if (field === 'links' && Array.isArray(value)) {

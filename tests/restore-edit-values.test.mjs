@@ -79,3 +79,10 @@ test('поля відновлених правок мають людські н�
   const unnamed = [...new Set(history.flatMap(entry => entry.changes.map(change => change.field)))].filter(field => fieldLabel(field) === field);
   assert.deepEqual(unnamed, []);
 });
+
+test('розробник, якого вже немає в каталозі, в історії названий так', () => {
+  const context = { developers: new Map([['a', 'Студія А']]), links: [] };
+  assert.equal(formatHistoryValue('developerIds', ['a', 'studio-002'], context), 'Студія А, studio-002 (вилучено з каталогу)');
+  // The test studio of the first weeks is gone from the catalog.
+  assert.ok(!JSON.parse(file('src/data/developers.json')).some(developer => developer.id === 'studio-002'));
+});
