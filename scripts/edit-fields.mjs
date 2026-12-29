@@ -2,7 +2,7 @@
 export const editableFields = {
   game: {
     title:"Українська назва",originalTitle:"Оригінальна назва",titleTranslation:"Переклад назви",developerIds:"Основні розробники",
-    releaseStatus:"Статус релізу",engine:"Рушій",year:"Рік виходу",
+    releaseStatus:"Статус релізу",engine:"Рушій",engineVersion:"Версія рушія",year:"Рік виходу",
     "dates.firstKnown":"Перші відомості", "dates.lastActivity":"Остання активність", "dates.releaseMilestone":"Релізний рубіж",
     genres:"Жанри",adultContent:"Вміст",trash:"Треш",covers:"Обкладинка","localization.uk":"Українська локалізація",
     "localization.ru":"Російська локалізація",links:"Посилання",regionalAvailability:"Регіональна доступність",

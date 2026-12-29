@@ -20,6 +20,7 @@ import {allowedChannels} from "./telegram-news.mjs";
 import {telegramChannelOf} from "./telegram-links.mjs";
 import {linkRoles, platformFromUrl, platformName} from "../src/lib/platforms.ts";
 import {developerSuggestionFields, suggestionFields} from "../worker/suggestions.js";
+import {engineName, splitEngine} from "./engines.mjs";
 
 const at = path => fileURLToPath(new URL(`../${path}`, import.meta.url));
 export const inboxPath = "data/inbox/community-submissions.json";
@@ -142,7 +143,18 @@ function withSuggestion(game, changes, {games = [], developers = [], suggestionI
       }
     }
     else if (spec.field === "adultContent") next.adultContent = {level: value};
-    else if (spec.field === "engine") next.engine = value || null;
+    // «Unreal Engine 4.27» is the engine and its version; a version suggested apart wins.
+    else if (spec.field === "engine") {
+      const split = splitEngine(value, Object.hasOwn(changes, "engineVersion") ? changes.engineVersion : "");
+      // The game's version stays with its engine, not with another one.
+      const kept = engineName(split.engine) === engineName(game.engine) && !Object.hasOwn(changes, "engineVersion") ? game.engineVersion : undefined;
+      next.engine = split.engine;
+      const version = split.version ?? kept;
+      if (next.engine && version) next.engineVersion = version; else delete next.engineVersion;
+    }
+    else if (spec.field === "engineVersion") {
+      if (value && next.engine) next.engineVersion = value; else delete next.engineVersion;
+    }
     else if (spec.field === "titleTranslation") { if (value) next.titleTranslation = value; else delete next.titleTranslation; }
     else next[spec.field] = value;
   }

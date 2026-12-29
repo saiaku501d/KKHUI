@@ -25,6 +25,7 @@ interface Game {
   year: number | null;
   covers?: Covers | null;
   engine?: string | null;
+  engineVersion?: string;
   dates?: GameDates | null;
   localization: { uk: string };
   // In the data it is only ever true, but JSON imports read it as a boolean.
@@ -52,7 +53,7 @@ const developerTitle = devs.map(dev => dev.name).join(', ') || 'Розробни
 <article
   class="game-card"
   data-game-card
-  data-search={`${game.title} ${game.originalTitle} ${developerTitle} ${game.genres.join(' ')} ${game.engine || ''}`}
+  data-search={`${game.title} ${game.originalTitle} ${developerTitle} ${game.genres.join(' ')} ${game.engine || ''} ${game.engineVersion || ''}`}
   data-status={game.releaseStatus}
   data-uk={localization.status}
   data-developers={JSON.stringify(game.developerIds)}

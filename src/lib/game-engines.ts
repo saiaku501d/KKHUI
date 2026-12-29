@@ -1,21 +1,13 @@
-// Один рушій на гру. Пізніше за потреби можна перейти до масиву рушіїв.
+// Один рушій на гру. Назви, написання й кольори — у scripts/engines.mjs; версія рушія — окреме поле (engineVersion).
 // Невідомі значення показуються нейтрально — не вгадуємо рушій за жанром.
-export function getEngineBadge(value?: string | null): { label: string; tone: string } | null {
-  const name = String(value ?? '').trim();
+import { engineName, engineTone, engineWithVersion } from '../../scripts/engines.mjs';
+
+/** The engine's badge: its name (every version of it one badge) and colour; with the version when asked. */
+export function getEngineBadge(value?: string | null, version?: string | null): { label: string; tone: string } | null {
+  const name = engineName(value);
   if (!name) return null;
-  const key = name.toLocaleLowerCase('uk-UA').replace(/[\s_-]+/g,' ').trim();
-  if (/^(ren'py|renpy|ren py)$/.test(key)) return { label: "Ren'Py", tone: 'renpy' };
-  if (key === 'unity') return { label:'Unity',tone:'unity' };
-  if (key === 'unreal engine' || /^unreal engine [345]$/.test(key) || key === 'unreal') {
-    return { label:name.replace(/^unreal/i,'Unreal'), tone:'unreal' };
-  }
-  if (key === 'godot' || key === 'godot engine') return { label:'Godot',tone:'godot' };
-  if (key.startsWith('rpg maker') || key === 'rpgm') return { label:name, tone:'rpgmaker' };
-  if (key === 'gamemaker' || key === 'game maker' || key.startsWith('gamemaker studio')) {
-    return {label:name,tone:'gamemaker'};
-  }
-  if (key === 'construct' || /^construct [23]$/.test(key)) return {label:name,tone:'construct'};
-  if (key === 'twine') return {label:'Twine',tone:'twine'};
-  if (key === 'web' || key === 'html' || key === 'html5') return {label:name,tone:'web'};
-  return {label:name,tone:'other'};
+  return { label: version ? engineWithVersion(value, version)! : name, tone: engineTone(value) };
 }
+
+/** The engine's name for the catalog's filter: all versions and spellings of an engine are one choice. */
+export const engineFilterName = (value?: string | null): string => engineName(value) ?? '';

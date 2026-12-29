@@ -47,11 +47,13 @@ const extended = game as typeof game & {
   dates?: GameDates | null;
   description?: string | null;
   engine?: string | null;
+  engineVersion?: string;
   createdAt?: string;
   updatedAt?: string;
 };
 const titles = getGameTitles(game);
-const engine = getEngineBadge(extended.engine);
+// The poster shows the engine with its version, when known: «Unreal Engine 4.27».
+const engine = getEngineBadge(extended.engine, extended.engineVersion);
 const rating = catalogWarnings.byGame.get(game.id);
 const ukrainian = getUkrainianLocalization(game.localization.uk, rating);
 const severity = rating?.severity ?? null;

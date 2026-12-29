@@ -41,7 +41,7 @@ test('перевірка пропозиції: кілька полів одра�
   assert.match(checkSuggestion({ ...good, author: 'https://spam.example' }).error, /без посилань/);
   assert.match(checkSuggestion({ ...good, sourceUrl: 'javascript:alert(1)' }).error, /https/);
   assert.match(checkSuggestion({ ...good, gameId: '../x' }).error, /Невідома гра/);
-  assert.deepEqual(Object.keys(suggestionFields), ['title', 'originalTitle', 'titleTranslation', 'developerIds', 'engine', 'releaseStatus',
+  assert.deepEqual(Object.keys(suggestionFields), ['title', 'originalTitle', 'titleTranslation', 'developerIds', 'engine', 'engineVersion', 'releaseStatus',
     'ukLocalization', 'ruLocalization', 'adultLevel', 'firstKnown', 'lastActivity', 'releaseMilestone', 'links', 'catalogDescription', 'sourceDescriptions']);
   assert.match(suggestionNumber(), /^[2-9A-HJ-NP-Z]{8}$/);
 });

@@ -50,6 +50,8 @@ const browserScripts = {
   "/admin/language-detect.js": join(root, "scripts", "language-detect.js"),
   "/admin/cover-editor.js": join(root, "scripts", "cover-editor-ui.js"),
   "/admin/image-upload.js": join(root, "scripts", "image-upload-ui.js"),
+  "/admin/engines.mjs": join(root, "scripts", "engines.mjs"),
+  "/admin/engine-editor.js": join(root, "scripts", "engine-editor-ui.js"),
 };
 const warningClaimsUiScript = join(root, "scripts", "warning-claims-ui.js");
 const queueFile = join(root, "data", "review", "unified-queue.json");

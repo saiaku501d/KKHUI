@@ -10,6 +10,7 @@ import {coverSourceOf, coversIssues, withCoverSource} from "./covers-core.mjs";
 import {sortLinks} from "../src/lib/platforms.ts";
 import {editableFields} from "./edit-fields.mjs";
 import {appendHistory, historyEntry} from "./edit-history.mjs";
+import {hasVersionInName, splitEngine} from "./engines.mjs";
 
 const run = promisify(execFile);
 const root = fileURLToPath(new URL("../",import.meta.url));
@@ -21,8 +22,10 @@ const files = {
   description: ["src/data/game-descriptions.json"],
   steamDescription: ["data/external/steam-descriptions.json"],
 };
-const textFields = new Set(["text","name","country","type","avatar","title","originalTitle","releaseStatus","engine","localization.uk","localization.ru"]);
+const textFields = new Set(["text","name","country","type","avatar","title","originalTitle","releaseStatus","engine","engineVersion","localization.uk","localization.ru"]);
 const nullableTextFields = new Set(["engine","avatar"]);
+// Text fields a record goes without when empty.
+const optionalTextFields = new Set(["engineVersion"]);
 
 export {editableFields};
 
@@ -130,7 +133,8 @@ function changesFor(edit, form) {
     if (raw === proposalInput(change).trim()) return change;
     try {
       const after = textFields.has(change.field) ?
-        (!raw && nullableTextFields.has(change.field) ? null : raw) : (raw ? JSON.parse(raw) : undefined);
+        (!raw && nullableTextFields.has(change.field) ? null : !raw && optionalTextFields.has(change.field) ? undefined : raw)
+        : (raw ? JSON.parse(raw) : undefined);
       return { ...change,after };
     } catch { throw problem(`«${editableFields[edit.kind][change.field]}» має містити коректне JSON-значення.`); }
   });
@@ -184,6 +188,22 @@ function withoutLegacyCover(record) {
   return covers ? {...rest, covers} : rest;
 }
 
+/**
+ * An engine with its version in the name («Unreal Engine 4.27», as a visitor or an older edit may give it) is two
+ * fields: the name and the version apart, so that the record and its history say the same.
+ */
+export function engineVersionChanges(changes, current) {
+  const engine = changes.find(change => change.field === "engine");
+  if (typeof engine?.after !== "string" || !hasVersionInName(engine.after)) return changes;
+  const given = changes.find(change => change.field === "engineVersion");
+  const split = splitEngine(engine.after, given?.after ?? "");
+  const before = given ? given.before : current?.engineVersion;
+  // The engine as it was («Unreal Engine» → «Unreal Engine 4.27») is no change of the engine, only of its version.
+  return [...changes.filter(change => change !== engine && change !== given),
+    ...(equal(engine.before, split.engine) ? [] : [{...engine, after: split.engine}]),
+    ...(equal(before, split.version) ? [] : [{field: "engineVersion", before, after: split.version}])];
+}
+
 async function editPlan(edit,changes) {
   const [file,variable,audit] = files[edit.kind];
   const raw = await read(file);
@@ -203,6 +223,7 @@ async function editPlan(edit,changes) {
   if (edit.kind === "game") {
     edit = edit.create ? {...edit, create:withoutLegacyCover(edit.create)} : edit;
     changes = changes.map(change => change.field === "cover" ? legacyCoverChange(change, current ?? edit.create) : change);
+    changes = engineVersionChanges(changes, current);
   }
   if (changes.some(({field})=>!Object.hasOwn(editableFields[edit.kind],field)))
     throw problem("Правка містить недоступне поле.");
@@ -221,6 +242,8 @@ async function editPlan(edit,changes) {
     setValue(next,field,after);
   }
   stripLegacyFields(edit.kind, next);
+  // A version without an engine says nothing: it goes with the engine.
+  if (edit.kind === "game" && !next.engine && next.engineVersion !== undefined) delete next.engineVersion;
   // Посилання зберігаються в сталому порядку: магазини, збірки посилань, сайт, підтримка, спільноти, соцмережі, інше.
   if ((edit.kind === "game" || edit.kind === "developer") && Array.isArray(next.links)) next.links = sortLinks(next.links);
 
@@ -267,7 +290,7 @@ async function editPlan(edit,changes) {
     if (edit.create) catalogue.push(next);
     else catalogue[index] = next;
   }
-  return {file,variable,audit,raw,dependency,dependencyRaw,catalogue};
+  return {file,variable,audit,raw,dependency,dependencyRaw,catalogue,changes};
 }
 
 async function withValidatedPlan(plan, action) {
@@ -372,9 +395,11 @@ export async function decideCatalogEdit(edit,action,note,form) {
     return "rejected";
   }
 
-  const changes = previous?.fingerprint === fingerprint && previous.verdict === "applying" ?
+  const proposed = previous?.fingerprint === fingerprint && previous.verdict === "applying" ?
     previous.changes : changesFor(edit,form);
-  const plan = await editPlan(edit,changes);
+  const plan = await editPlan(edit,proposed);
+  // As applied: an engine's version in its name goes apart (engineVersionChanges).
+  const changes = plan?.changes ?? proposed;
   const decision = {fingerprint,verdict:"applying",decidedAt,note,changes};
   if (previous?.verdict === "applying") {
     decision.backup = previous.backup;
