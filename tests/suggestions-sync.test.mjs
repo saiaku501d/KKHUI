@@ -271,7 +271,7 @@ test('твердження на сторінках: «Додати твердж�
   assert.match(statements, /\/dispute-claim\/\?\$\{new URLSearchParams\(\{ kind: subject\.kind, id: subject\.id, reason: row\.reason, statement: row\.summary \}\)/);
   const hub = file('src/pages/edits/index.astro');
   assert.match(hub, /item\.kind === 'claim' \? \['Твердження'\] : item\.kind === 'dispute' \? \['Оскарження твердження'\]/);
-  assert.match(hub, /class="action feedback" href=\{feedbackHref\}/);
+  assert.match(hub, /class="action contact" href=\{feedbackHref\}/);
   assert.match(hub, /const feedbackHref = projectContact\?\.url;/, 'адреса — з одного місця');
   assert.equal(JSON.parse(file('src/data/project-links.json')).find(link => link.id === 'project-telegram').url, 'https://t.me/name26626/66');
   const claim = file('src/pages/suggest-claim.astro');
@@ -309,7 +309,7 @@ test('новий розробник — повідомлення з кнопко
     assert.equal(repeated.editor, undefined, 'створювати вдруге нічого');
   }
   assert.match(file('scripts/editor-panel.mjs'), /d\.type === "new_developer" && !item\.developerId/);
-  assert.match(file('src/pages/edits/index.astro'), /<a class="action" href="\/suggest-developer\/"><strong>Запропонувати розробника<\/strong>/);
+  assert.match(file('src/pages/edits/index.astro'), /<a class="action" href="\/suggest-developer\/"><ActionIcon name="user-plus" \/>Запропонувати розробника<\/a>/);
   assert.match(file('src/pages/suggest-developer.astro'), /kind: 'new_developer', name: values\.get\('name'\)/);
 });
 
@@ -390,7 +390,10 @@ test('сторінка «Правки» підтягує свіжі пропоз
   assert.match(page, /data-ref=\{edit\.ref\}/);
   assert.match(page, /data-ref=\{entry\.ref\}/);
   assert.match(page, /new URLSearchParams\(location\.search\)\.get\('ref'\)/);
-  assert.doesNotMatch(page, /<script>\s*import/, 'дані історії не потрапляють у скрипт сторінки');
+  // The page's scripts import nothing with data: the history stays out of the browser's code (the signs of edits are only paths).
+  const scripts = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => match[1]).join('\n');
+  assert.deepEqual([...scripts.matchAll(/from '([^']+)'/g)].map(match => match[1]), ['../../lib/edit-kinds', '../../lib/edit-kinds']);
+  assert.doesNotMatch(file('src/lib/edit-kinds.ts'), /^import /m);
   assert.match(file('src/components/SuggestForm.astro'), /href: `\/edits\/\?ref=\$\{encodeURIComponent\(answer\.id\)\}`/);
 });
 
@@ -444,4 +447,10 @@ test('сторінка гри веде на форму пропозиції; ф�
 
 test('«Скинути рішення» лишає пропозицію відвідувача в черзі (її ніхто не відновить)', () => {
   assert.match(file('scripts/catalog-edits.mjs'), /if \(\["editor", "community"\]\.includes\(edit\.origin\) \|\| edit\.kind === "steamDescription"\) store\.entries\[edit\.id\] = \{edit\};/);
+});
+
+test('панель показує коментар відвідувача й без підпису', () => {
+  const panel = file('scripts/editor-panel.mjs');
+  assert.match(panel, /const visitor = edit\.author \|\| edit\.comment \?/);
+  assert.match(panel, /\$\{edit\.author \? `Підпис: <strong>\$\{escapeHtml\(edit\.author\)\}<\/strong>` : "Без підпису"\}/);
 });

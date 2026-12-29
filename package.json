@@ -6,6 +6,7 @@
     "node": ">=22.23.4"
   },
   "scripts": {
+    "start": "node scripts/start.mjs",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
@@ -43,7 +44,8 @@
     "admin:tags": "node scripts/tag-dictionary-editor.mjs",
     "migrate:steam-tags": "node scripts/migrate-steam-tag-mappings.mjs",
     "ids:new": "node scripts/generate-identifiers.mjs",
-    "history:import": "node scripts/import-edit-history.mjs"
+    "history:import": "node scripts/import-edit-history.mjs",
+    "history:restore": "node scripts/restore-edit-values.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",

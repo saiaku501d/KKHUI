@@ -1,5 +1,4 @@
 ---
-import { activeLinks, isActiveLink } from '../../../../scripts/link-status.mjs';
 import participationData from '../../../data/participation.json';
 import { allowedChannels } from '../../../../scripts/telegram-news.mjs';
 import GameTagChips from '../../../components/GameTagChips.astro';
@@ -28,7 +27,7 @@ import { localReviewQueue } from '../../../lib/local-review-queue.mjs';
 import { releaseLabels } from '../../../lib/labels';
 import { getGameTitles } from '../../../lib/game-titles';
 import { getEngineBadge } from '../../../lib/game-engines';
-import { developerPlatformsForGames, platformKey, platformName } from '../../../lib/platforms';
+import { developerLinksForGame } from '../../../lib/game-resources';
 import { engineStyle, statusStyle } from '../../../lib/badge-colors';
 import type { GameDates } from '../../../lib/game-dates';
 import { catalogWarnings } from '../../../lib/catalog-warnings';
@@ -47,11 +46,13 @@ const extended = game as typeof game & {
   dates?: GameDates | null;
   description?: string | null;
   engine?: string | null;
+  engineVersion?: string;
   createdAt?: string;
   updatedAt?: string;
 };
 const titles = getGameTitles(game);
-const engine = getEngineBadge(extended.engine);
+// The poster shows the engine with its version, when known: «Unreal Engine 4.27».
+const engine = getEngineBadge(extended.engine, extended.engineVersion);
 const rating = catalogWarnings.byGame.get(game.id);
 const ukrainian = getUkrainianLocalization(game.localization.uk, rating);
 const severity = rating?.severity ?? null;
@@ -73,12 +74,9 @@ const gameDevelopers = (game.developerIds as string[]).map(id => ({
   developer: developersById.get(id),
 }));
 // Developer pages on platforms where games are usually offered (Patreon and the like), for a game without its own
-// page there; the developer's name tells them apart from the game's links.
+// page there; the developer's name tells them apart from the game's links (src/lib/game-resources.ts).
 // Only working pages count: a game's dead page there leaves room for the developer's, and a dead page of the developer is not offered.
-const ownPlatforms = new Set(activeLinks(game.links).map(link => platformKey(link.platform)));
-const developerLinks = gameDevelopers.flatMap(item => (item.developer?.links ?? [])
-  .filter(link => link.public !== false && isActiveLink(link) && developerPlatformsForGames.has(platformKey(link.platform)) && !ownPlatforms.has(platformKey(link.platform)))
-  .map(link => ({ ...link, id: `developer-${item.developer!.id}-${link.id}`, label: `${link.label || platformName(link.platform)} · ${item.developer!.name}` })));
+const developerLinks = developerLinksForGame({ links: game.links, developerIds: game.developerIds as string[] }, developers);
 
 // The page's description for search engines: the game, who made it, what the page tells.
 const developerNames = gameDevelopers.map(item => item.developer?.name).filter(Boolean).join(', ');

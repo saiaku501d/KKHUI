@@ -87,6 +87,8 @@ test('локальна панель застосовує редаговану п
   await write(gameFile,games);
   // The copied history holds real edits; the test reads only the ones it applies.
   await write('src/data/edit-history.json',[]);
+  // Milestones name edits of the real history: none here.
+  await write('src/data/edit-milestones.json',[]);
   const releaseData = {comingSoon:false,releaseDate:'Feb 25, 2022'};
   const snapshot = (time,earlyAccess,added,missing,name) => ({
     provider:'steam',query:{cc:'us',l:'english'},entries:{
@@ -171,6 +173,31 @@ test('локальна панель застосовує редаговану п
   assert.match(await get(manual),/Правку подано на перевірку/);
   assert.match(await get(await review(manual,'accept',{'change.0':'Назва від редактора'})),/Правку застосовано/);
   assert.equal((await read(gameFile))[gameIndex].title,'Назва від редактора');
+
+  // The engine and its version: the editor splits «Unreal Engine 4.27»; the queue splits a version typed into the
+  // engine; the public explanation of the decision goes to the history, the note for the moderator does not.
+  const engineForm = formData(await get(`/game-editor?id=${game.id}`),'/game-editor/save');
+  engineForm.set('engine','Unreal Engine 4.27');
+  const engineProposal = await post('/game-editor/save',engineForm);
+  const engineEdit = Object.values((await read('data/review/catalog-edits.json')).entries).map(entry=>entry.edit)
+    .find(edit=>edit.recordId === game.id && edit.changes.some(change=>change.field === 'engineVersion'));
+  assert.deepEqual(engineEdit.changes.map(change=>[change.field,change.after]),[['engine','Unreal Engine'],['engineVersion','4.27']]);
+  const enginePage = await get(engineProposal);
+  assert.match(enginePage,/Пояснення для сайту \(публічне, необов'язково\)/);
+  // The record's own pages beside the edit, to check it against them.
+  assert.match(enginePage,/<details class="resources" open><summary>Ресурси гри/);
+  assert.match(enginePage,/Примітка для себе \(не публікується\)/);
+  assert.match(await get(await review(engineProposal,'accept',{'change.0':'Unreal Engine 5.3','change.1':'',
+    note:'Звірено з титрами',explanation:'Версію уточнено  за титрами гри.'})),/Правку застосовано/);
+  const engineGame = (await read(gameFile))[gameIndex];
+  assert.deepEqual([engineGame.engine,engineGame.engineVersion],['Unreal Engine','5.3']);
+  const engineHistory = (await read('src/data/edit-history.json')).at(-1);
+  assert.equal(engineHistory.explanation,'Версію уточнено за титрами гри.');
+  // When it was made (saved in the editor) and when applied, both in the history.
+  assert.ok(engineHistory.submittedAt && engineHistory.submittedAt < engineHistory.appliedAt);
+  assert.deepEqual(engineHistory.changes.map(change=>change.field),game.engine === 'Unreal Engine' ? ['engineVersion'] : ['engine','engineVersion']);
+  assert.doesNotMatch(JSON.stringify(engineHistory),/Звірено з титрами/);
+  assert.match(await get(engineProposal),/Пояснення для сайту:<\/strong> Версію уточнено за титрами гри\./);
 
   // Опис каталогу редагується в основній формі гри, а в чергу йде окремою правкою.
   const editorPage = await get(`/game-editor?id=${game.id}`);
@@ -310,4 +337,38 @@ test('локальна панель застосовує редаговану п
   await review('/?id='+encodeURIComponent('catalog:legacy-history'),'accept',{},422);
   await review('/?id='+encodeURIComponent('catalog:legacy-about'),'accept');
   assert.deepEqual((await read(developerFile)).find(item=>item.id === developerId).profile,{about:'Опис студії'});
+
+  // One form, two edits (the game's fields and its description): one group, kept in the history of both.
+  const pairForm = formData(await get(`/game-editor?id=${game.id}`),'/game-editor/save');
+  pairForm.set('titleTranslation','Переклад з парою');
+  pairForm.set('description','Опис з парою');
+  await post('/game-editor/save',pairForm);
+  const pair = Object.values((await read('data/review/catalog-edits.json')).entries)
+    .filter(entry=>!entry.decision && entry.edit.recordId === game.id).map(entry=>entry.edit);
+  assert.deepEqual(pair.map(edit=>edit.kind).sort(),['description','game']);
+  assert.match(pair[0].group,/^form-[0-9a-f-]{36}$/);
+  assert.equal(pair[0].group,pair[1].group);
+  for (const edit of pair) assert.match(await get(await review(`/?id=${encodeURIComponent(edit.id)}`,'accept')),/Правку застосовано/);
+  const grouped = (await read('src/data/edit-history.json')).filter(entry=>entry.group === pair[0].group);
+  assert.equal(grouped.length,2);
+
+  // A visitor's suggestion whose value the moderator changed: «accepted with changes»; the editor's own one sent
+  // through the public form (the box «Це моя правка»): the editor's, never «changed».
+  const proposeVisitorEdit = async (id,ref,titleTranslation) => {
+    const current = (await read(gameFile)).find(entry=>entry.id === game.id);
+    const store = await read(editsFile);
+    store.entries[id] = {edit:{...makeCatalogEdit({id,origin:'community',kind:'game',recordId:game.id,before:current,after:{...current,titleTranslation}}),ref}};
+    await write(editsFile,store);
+    return '/?id='+encodeURIComponent(id);
+  };
+  const visitorPage = await proposeVisitorEdit('community:7K2MXQ4P','7K2MXQ4P','Від відвідувача');
+  assert.match(await get(visitorPage),/name="mine" value="1"> Це моя правка/);
+  assert.match(await get(await review(visitorPage,'accept',{'change.0':JSON.stringify('Виправлено редактором')})),/Правку застосовано/);
+  const minePage = await proposeVisitorEdit('community:8M3NYR5Q','8M3NYR5Q','Від редактора через форму');
+  assert.match(await get(await review(minePage,'accept',{'change.0':JSON.stringify('Теж змінено'),mine:'1'})),/Правку застосовано/);
+  const finalHistory = await read('src/data/edit-history.json');
+  const byRef = ref => finalHistory.find(entry=>entry.ref === ref);
+  assert.deepEqual([byRef('7K2MXQ4P').origin,byRef('7K2MXQ4P').adjusted],['community',true]);
+  assert.deepEqual([byRef('8M3NYR5Q').origin,byRef('8M3NYR5Q').adjusted],['editor',undefined]);
+  assert.doesNotMatch(await get('/?id='+encodeURIComponent('catalog:legacy-about')),/Це моя правка/,'лише для пропозицій відвідувачів');
 });

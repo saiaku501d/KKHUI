@@ -46,7 +46,7 @@ test('історія не дублює правок, а запис зі знач
 test('значення полів показуються зрозуміло', () => {
   const context = {developers: new Map([['d', 'Студія']]), links: [{id: 'l', label: 'Steam', platform: 'steam'}]};
   assert.equal(formatHistoryValue('localization.uk', 'available', context), 'Є');
-  assert.equal(formatHistoryValue('developerIds', ['d', 'x'], context), 'Студія, x');
+  assert.equal(formatHistoryValue('developerIds', ['d', 'x'], context), 'Студія, x (вилучено з каталогу)', 'невідомий ID — як вилучений розробник');
   assert.equal(formatHistoryValue('links', [{id: 'l', label: 'Steam', url: 'https://s', public: false}], context), 'Steam: https://s (приховане)');
   assert.equal(formatHistoryValue('regionalAvailability', [{linkId: 'l', regions: {ru: {access: 'available', purchase: 'unavailable'}}}], context),
     'Steam, Росія: доступ — Доступно, придбання — Недоступно');

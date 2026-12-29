@@ -10,6 +10,7 @@ import {coverSourceOf, coversIssues, withCoverSource} from "./covers-core.mjs";
 import {sortLinks} from "../src/lib/platforms.ts";
 import {editableFields} from "./edit-fields.mjs";
 import {appendHistory, historyEntry} from "./edit-history.mjs";
+import {hasVersionInName, splitEngine} from "./engines.mjs";
 
 const run = promisify(execFile);
 const root = fileURLToPath(new URL("../",import.meta.url));
@@ -21,8 +22,10 @@ const files = {
   description: ["src/data/game-descriptions.json"],
   steamDescription: ["data/external/steam-descriptions.json"],
 };
-const textFields = new Set(["text","name","country","type","avatar","title","originalTitle","releaseStatus","engine","localization.uk","localization.ru"]);
+const textFields = new Set(["text","name","country","type","avatar","title","originalTitle","releaseStatus","engine","engineVersion","localization.uk","localization.ru"]);
 const nullableTextFields = new Set(["engine","avatar"]);
+// Text fields a record goes without when empty.
+const optionalTextFields = new Set(["engineVersion"]);
 
 export {editableFields};
 
@@ -48,7 +51,11 @@ function setValue(record,field,value) {
   else record[key] = value;
 }
 
-export function makeCatalogEdit({id,origin="editor",kind,recordId,before,after,title,sourceUrl,observedAt,appId,create=false}) {
+/**
+ * One edit of the queue. `group` — the edits of one form (the game's fields and its catalog description, saved
+ * together): its pages link to each other. A visitor's suggestion is grouped by its number (`ref`).
+ */
+export function makeCatalogEdit({id,origin="editor",kind,recordId,before,after,title,sourceUrl,observedAt,appId,create=false,group}) {
   const fields = Object.keys(editableFields[kind]);
   const changes = fields.flatMap(field => {
     const old = valueOf(before,field);
@@ -56,7 +63,7 @@ export function makeCatalogEdit({id,origin="editor",kind,recordId,before,after,t
     return equal(old,next) ? [] : [{field,before:old,after:next}];
   });
   if (!changes.length && !create) return null;
-  return plain({id:id ?? `catalog:${randomUUID()}`,origin,kind,recordId,title,sourceUrl,observedAt,
+  return plain({id:id ?? `catalog:${randomUUID()}`,origin,kind,recordId,title,sourceUrl,observedAt,group,
     appId,changes,create:create ? after : undefined});
 }
 
@@ -130,7 +137,8 @@ function changesFor(edit, form) {
     if (raw === proposalInput(change).trim()) return change;
     try {
       const after = textFields.has(change.field) ?
-        (!raw && nullableTextFields.has(change.field) ? null : raw) : (raw ? JSON.parse(raw) : undefined);
+        (!raw && nullableTextFields.has(change.field) ? null : !raw && optionalTextFields.has(change.field) ? undefined : raw)
+        : (raw ? JSON.parse(raw) : undefined);
       return { ...change,after };
     } catch { throw problem(`«${editableFields[edit.kind][change.field]}» має містити коректне JSON-значення.`); }
   });
@@ -184,6 +192,22 @@ function withoutLegacyCover(record) {
   return covers ? {...rest, covers} : rest;
 }
 
+/**
+ * An engine with its version in the name («Unreal Engine 4.27», as a visitor or an older edit may give it) is two
+ * fields: the name and the version apart, so that the record and its history say the same.
+ */
+export function engineVersionChanges(changes, current) {
+  const engine = changes.find(change => change.field === "engine");
+  if (typeof engine?.after !== "string" || !hasVersionInName(engine.after)) return changes;
+  const given = changes.find(change => change.field === "engineVersion");
+  const split = splitEngine(engine.after, given?.after ?? "");
+  const before = given ? given.before : current?.engineVersion;
+  // The engine as it was («Unreal Engine» → «Unreal Engine 4.27») is no change of the engine, only of its version.
+  return [...changes.filter(change => change !== engine && change !== given),
+    ...(equal(engine.before, split.engine) ? [] : [{...engine, after: split.engine}]),
+    ...(equal(before, split.version) ? [] : [{field: "engineVersion", before, after: split.version}])];
+}
+
 async function editPlan(edit,changes) {
   const [file,variable,audit] = files[edit.kind];
   const raw = await read(file);
@@ -203,6 +227,7 @@ async function editPlan(edit,changes) {
   if (edit.kind === "game") {
     edit = edit.create ? {...edit, create:withoutLegacyCover(edit.create)} : edit;
     changes = changes.map(change => change.field === "cover" ? legacyCoverChange(change, current ?? edit.create) : change);
+    changes = engineVersionChanges(changes, current);
   }
   if (changes.some(({field})=>!Object.hasOwn(editableFields[edit.kind],field)))
     throw problem("Правка містить недоступне поле.");
@@ -221,6 +246,8 @@ async function editPlan(edit,changes) {
     setValue(next,field,after);
   }
   stripLegacyFields(edit.kind, next);
+  // A version without an engine says nothing: it goes with the engine.
+  if (edit.kind === "game" && !next.engine && next.engineVersion !== undefined) delete next.engineVersion;
   // Посилання зберігаються в сталому порядку: магазини, збірки посилань, сайт, підтримка, спільноти, соцмережі, інше.
   if ((edit.kind === "game" || edit.kind === "developer") && Array.isArray(next.links)) next.links = sortLinks(next.links);
 
@@ -267,7 +294,7 @@ async function editPlan(edit,changes) {
     if (edit.create) catalogue.push(next);
     else catalogue[index] = next;
   }
-  return {file,variable,audit,raw,dependency,dependencyRaw,catalogue};
+  return {file,variable,audit,raw,dependency,dependencyRaw,catalogue,changes};
 }
 
 async function withValidatedPlan(plan, action) {
@@ -294,10 +321,10 @@ async function withValidatedPlan(plan, action) {
   } finally { await rm(tmp,{force:true}); }
 }
 
-export async function submitCatalogEdit(kind,before,after,{id,title} = {}) {
+export async function submitCatalogEdit(kind,before,after,{id,title,group} = {}) {
   const recordId = id ?? after.id;
   const edit = makeCatalogEdit({
-    kind, recordId, before, after, title:title ?? label(after),
+    kind, recordId, before, after, title:title ?? label(after), group,
     observedAt:new Date().toISOString(),create:kind !== "description" && !before,
   });
   if (!edit) return {id:recordId,notice:"unchanged"};
@@ -346,7 +373,18 @@ export async function queueImportedEdits(observations) {
 
 export const queueSteamDescriptions = queueImportedEdits;
 
-export async function decideCatalogEdit(edit,action,note,form) {
+/**
+ * Whether the moderator changed the proposed values before applying: a visitor's suggestion or an import «accepted
+ * with changes». Compared as plain data, so that an untouched form (values written back as they were) is no change.
+ */
+export const adjustedChanges = (proposed, original) => JSON.stringify(plain(proposed)) !== JSON.stringify(plain(original));
+
+/**
+ * The moderator's decision on an edit. `note` is the moderator's own; `explanation` is public: the history of an
+ * applied edit shows it, and a visitor's suggestion carries it to «Долучитися» (scripts/decision-explanation.mjs).
+ * `mine`: an edit the editor sent through the public form — the history names it the editor's.
+ */
+export async function decideCatalogEdit(edit,action,note,form,explanation = "",{mine = false} = {}) {
   if (!["accept","reject","reset"].includes(action)) throw problem("Невідоме рішення.");
   const {raw,store} = await loadCatalogEdits();
   const fingerprint = catalogEditFingerprint(edit);
@@ -368,14 +406,23 @@ export async function decideCatalogEdit(edit,action,note,form) {
   };
   if (action === "reject") {
     if (previous?.verdict === "applying") throw problem("Спочатку заверши застосування цієї правки.",409);
-    await save(raw,{fingerprint,verdict:"rejected",decidedAt,note});
+    await save(raw,{fingerprint,verdict:"rejected",decidedAt,note,...(explanation ? {explanation} : {})});
     return "rejected";
   }
 
-  const changes = previous?.fingerprint === fingerprint && previous.verdict === "applying" ?
+  const proposed = previous?.fingerprint === fingerprint && previous.verdict === "applying" ?
     previous.changes : changesFor(edit,form);
-  const plan = await editPlan(edit,changes);
-  const decision = {fingerprint,verdict:"applying",decidedAt,note,changes};
+  const plan = await editPlan(edit,proposed);
+  // As applied: an engine's version in its name goes apart (engineVersionChanges).
+  const changes = plan?.changes ?? proposed;
+  // Finishing an interrupted application keeps the explanation given when it began, unless a new one is given.
+  const publicExplanation = explanation || (previous?.verdict === "applying" ? previous.explanation ?? "" : "");
+  // The editor's own edit (theirs, or theirs through the public form) is never «changed»; another's is when the
+  // moderator touched its values (the engine's version split off by itself does not count).
+  const own = mine || (previous?.verdict === "applying" && previous.mine) || edit.origin === "editor";
+  const adjusted = !own && adjustedChanges(proposed, edit.changes);
+  const decision = {fingerprint,verdict:"applying",decidedAt,note,changes,...(publicExplanation ? {explanation:publicExplanation} : {}),
+    ...(own && edit.origin !== "editor" ? {mine:true} : {}),...(adjusted ? {adjusted:true} : {})};
   if (previous?.verdict === "applying") {
     decision.backup = previous.backup;
     decision.audit = previous.audit;
@@ -419,7 +466,7 @@ export async function decideCatalogEdit(edit,action,note,form) {
     // Публічна історія правок: що саме змінилося і звідки. Повторне застосування не дублює запис.
     if (plan) {
       const appliedAt = previous?.verdict === "applying" && previous.fingerprint === fingerprint ? previous.decidedAt : decidedAt;
-      await appendHistory([historyEntry(edit,{changes,appliedAt})]);
+      await appendHistory([historyEntry(edit,{changes,appliedAt,explanation:publicExplanation,mine:decision.mine,adjusted:decision.adjusted})]);
     }
     await save(applying,{...decision,verdict:"accepted"});
   });

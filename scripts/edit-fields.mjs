@@ -2,7 +2,7 @@
 export const editableFields = {
   game: {
     title:"Українська назва",originalTitle:"Оригінальна назва",titleTranslation:"Переклад назви",developerIds:"Основні розробники",
-    releaseStatus:"Статус релізу",engine:"Рушій",year:"Рік виходу",
+    releaseStatus:"Статус релізу",engine:"Рушій",engineVersion:"Версія рушія",year:"Рік виходу",
     "dates.firstKnown":"Перші відомості", "dates.lastActivity":"Остання активність", "dates.releaseMilestone":"Релізний рубіж",
     genres:"Жанри",adultContent:"Вміст",trash:"Треш",covers:"Обкладинка","localization.uk":"Українська локалізація",
     "localization.ru":"Російська локалізація",links:"Посилання",regionalAvailability:"Регіональна доступність",
@@ -20,6 +20,8 @@ export const historyFieldLabels = {
   catalogDescription: "Опис каталогу", steamDescription: "Короткий опис Steam",
   // Before covers had three sources, a game had a single «cover».
   cover: "Обкладинка",
+  // Early edits (restored from the panel's copies): a new record's ID and address, all the dates as one field.
+  id: "Ідентифікатор", slug: "Адреса сторінки", dates: "Дати",
   // Early edits changed both localizations as one field.
   localization: "Локалізація",
 };

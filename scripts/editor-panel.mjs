@@ -22,11 +22,15 @@ import { fetchMaterialDraft, renderMaterialsEditor, saveMaterial } from "./mater
 import { renderCatalogNewsEditor, saveCatalogNews } from "./catalog-news-editor.mjs";
 import { reportDecisions, suggestionSettings, syncSuggestions } from "./suggestions-sync.mjs";
 import { decideCatalogEdit, editableFields, proposalInput } from "./catalog-edits.mjs";
-import { historyFieldName } from "./edit-fields.mjs";
+import { historyFieldName, historySubject } from "./edit-fields.mjs";
+import { platformName, sortLinks } from "../src/lib/platforms.ts";
+import { developerLinksForGame } from "../src/lib/game-resources.ts";
+import { isActiveLink } from "./link-status.mjs";
 import { textDiff } from "./text-diff.mjs";
 import { descriptionLanguages } from "./language-detect.js";
 import { formatHistoryValue } from "../src/lib/edit-history.ts";
 import { DATE_TYPES } from "./game-dates.mjs";
+import { cleanExplanation, explanationLimit } from "./decision-explanation.mjs";
 import { availabilityLabels, releaseLabels } from "../src/lib/labels.ts";
 import {
   confirmLocalizations, renderLocalizationReview, renderWarningClaims, renderWarningStandards, saveWarningClaim, saveWarningStandard,
@@ -50,6 +54,8 @@ const browserScripts = {
   "/admin/language-detect.js": join(root, "scripts", "language-detect.js"),
   "/admin/cover-editor.js": join(root, "scripts", "cover-editor-ui.js"),
   "/admin/image-upload.js": join(root, "scripts", "image-upload-ui.js"),
+  "/admin/engines.mjs": join(root, "scripts", "engines.mjs"),
+  "/admin/engine-editor.js": join(root, "scripts", "engine-editor-ui.js"),
 };
 const warningClaimsUiScript = join(root, "scripts", "warning-claims-ui.js");
 const queueFile = join(root, "data", "review", "unified-queue.json");
@@ -103,6 +109,13 @@ const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
 })[c]);
 
+/**
+ * The public explanation of a decision: why a suggestion or an edit was changed or rejected. The history of an applied
+ * edit shows it, and «Долучитися» shows it beside a visitor's suggestion. Prefilled with the one already given.
+ */
+const explanationField = item => `<label for="explanation">Пояснення для сайту (публічне, необов'язково)</label>
+      <textarea id="explanation" name="explanation" maxlength="${explanationLimit}" placeholder="Що змінено в правці чи чому її відхилено — видно в історії змін і на сторінці «Долучитися»">${escapeHtml(item.explanation ?? "")}</textarea>`;
+
 function sourceHref(value) {
   try {
     const u = new URL(value);
@@ -144,6 +157,24 @@ function recordContext(edit) {
   const developerLinks = edit.kind === "developer" ? [] : developers.filter(item => record?.developerIds?.includes(item.id))
     .flatMap(item => (item.links ?? []).map(link => ({...link, label: `${link.label || link.platform} · ${item.name}`})));
   return {developers: new Map(developers.map(item => [item.id, item.name])), links: [...ownLinks, ...developerLinks]};
+}
+
+/**
+ * The record's own pages (stores, site, socials) as the catalog has them now: to check an edit against them; for a game
+ * also its developers' pages its page offers (src/lib/game-resources.ts). The links that no longer work and those not
+ * shown on the site are left out.
+ */
+function resourcesHtml(kind, id) {
+  if (!id) return "";
+  const read = file => JSON.parse(readFileSync(join(root, "src", "data", file), "utf8"));
+  const developers = read("developers.json");
+  const record = (kind === "developer" ? developers : read("games.json")).find(item => item.id === id);
+  const developerLinks = kind === "game" && record ? developerLinksForGame(record, developers) : [];
+  const links = sortLinks([...(record?.links ?? []), ...developerLinks].filter(link => link.public !== false && isActiveLink(link)));
+  if (!links.length) return "";
+  const host = url => { try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return ""; } };
+  return `<details class="resources" open><summary>Ресурси ${kind === "developer" ? "розробника" : "гри"} <span class="mini">(${links.length})</span></summary>
+    <ul>${links.map(link => `<li><a href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label || platformName(link.platform))}</a> <span class="mini">${escapeHtml(host(link.url))}</span></li>`).join("")}</ul></details>`;
 }
 
 /** A value as text a person reads, like on the public page of an edit: «—» for nothing. */
@@ -281,6 +312,8 @@ function redirectEditor(res, outcome, path, anchor = "") {
 
 const styles = `
 .sync-note,.sync-error{padding:9px max(20px,calc((100vw - 1360px)/2));font-size:.88rem}.sync-note{background:#1e3324;color:#cdeed7}.sync-error{background:#3d2227;color:#ffd0d6}
+label.check{display:flex;align-items:center;gap:8px;margin:8px 0;font-weight:500}label.check input{width:auto}
+.resources{margin:8px 0;padding:6px 10px;border:1px solid #2c3546;border-radius:8px;background:#141a23}.resources summary{cursor:pointer;font-weight:600}.resources ul{margin:6px 0 2px;padding-left:18px;columns:2 220px}.resources li{margin:2px 0;break-inside:avoid}
 .visitor-comment{margin:8px 0;padding:8px 12px;border-left:3px solid #6279bd;background:#1d2433;color:#d3dbea;white-space:pre-line}
 :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark;background:#0e1119;color:#eff2f8}
 *{box-sizing:border-box}body{margin:0}a{color:#aabcf8;text-decoration:none}a:hover{text-decoration:underline}
@@ -395,6 +428,7 @@ function detailHtml(item) {
       <span>${escapeHtml(item.observedAt ?? "")}</span></div>
     <p class="summary">${escapeHtml(item.summary)}</p>${link ? `<p>${link}</p>` : ""}
     ${editLink}${developerLink}
+    ${resourcesHtml(item.developerId && !item.gameId ? "developer" : "game", item.gameId ?? item.developerId)}
     ${compare}
     ${item.status === "observed" ? "" : `<form class="actions" method="post" action="/decision">
       <h3>Редакторське рішення</h3>
@@ -402,8 +436,9 @@ function detailHtml(item) {
       <input type="hidden" name="token" value="${csrfToken}">
       <input type="hidden" name="id" value="${escapeHtml(item.id)}">
       <input type="hidden" name="fingerprint" value="${escapeHtml(item.fingerprint)}">
-      <label for="note">Примітка (необов'язково)</label>
+      <label for="note">Примітка для себе (не публікується)</label>
       <textarea id="note" name="note" maxlength="500" placeholder="Причина рішення або що потрібно перевірити"></textarea>
+      ${item.id.startsWith("community:") ? explanationField(item) : ""}
       <div class="buttons">
         <button type="submit" name="action" value="accept">Позначити переглянутим</button>
         <button type="submit" class="danger" name="action" value="reject">Відхилити</button>
@@ -430,12 +465,15 @@ function proposalDetail(item, link, editLink) {
   const sourceChanges = (edit.sourceChanges ?? []).map(change =>
     diffHtml(change.before, change.after, `Що змінилося на ${URL.parse(change.url)?.hostname ?? "джерелі"} з минулого разу`, true)).join("");
   // A visitor's suggestion: who signed it (published with the applied edit), its number and the comment (not published).
-  const visitor = edit.author ? `<p class="meta">Підпис: <strong>${escapeHtml(edit.author)}</strong>${edit.ref ? ` · № ${escapeHtml(edit.ref)}` : ""}</p>
+  // The comment shows without a signature too: most visitors do not sign.
+  const visitor = edit.author || edit.comment ? `<p class="meta">${edit.author ? `Підпис: <strong>${escapeHtml(edit.author)}</strong>` : "Без підпису"}${edit.ref ? ` · № ${escapeHtml(edit.ref)}` : ""}</p>
     ${edit.comment ? `<blockquote class="visitor-comment">${escapeHtml(edit.comment)}</blockquote>` : ""}` : "";
+  const subject = edit.create ? null : historySubject(edit.kind, edit.recordId);
   const details = `<h2>${escapeHtml(item.title)}</h2><p class="meta">${escapeHtml(origins[item.origin])} · ${escapeHtml(item.observedAt)}</p>${visitor}
-    ${link ? `<p>${link}</p>` : ""}${editLink}
+    ${link ? `<p>${link}</p>` : ""}${editLink}${subject ? resourcesHtml(subject.kind, subject.id) : ""}
     ${item.previousDecision ? '<p class="mini">Попередня черга зберегла рішення окремо. Тут можна перевірити правку та застосувати її.</p>' : ""}
-    ${item.note ? `<p>${escapeHtml(item.note)}</p>` : ""}`;
+    ${item.note ? `<p>${escapeHtml(item.note)}</p>` : ""}
+    ${item.explanation ? `<p class="public-explanation"><strong>Пояснення для сайту:</strong> ${escapeHtml(item.explanation)}</p>` : ""}`;
   return `<div class="details"><span class="tag ${escapeHtml(item.status)}">${escapeHtml(itemStatus(item))}</span>${details}
     ${sourceChanges ? `<div class="proposal-values source-changes">${sourceChanges}</div>` : ""}
     ${applied ? `<div class="proposal-values">${values}</div>` :
@@ -445,7 +483,9 @@ function proposalDetail(item, link, editLink) {
       <input type="hidden" name="token" value="${csrfToken}">
       <input type="hidden" name="id" value="${escapeHtml(item.id)}">
       <input type="hidden" name="fingerprint" value="${escapeHtml(item.fingerprint)}">
-      <label for="note">Примітка (необов’язково)</label><textarea id="note" name="note" maxlength="500"></textarea>
+      <label for="note">Примітка для себе (не публікується)</label><textarea id="note" name="note" maxlength="500"></textarea>
+      ${explanationField(item)}
+      ${edit.origin === "community" ? `<label class="check"><input type="checkbox" name="mine" value="1"> Це моя правка — надіслана через публічну форму (в історії — «Редактор»)</label>` : ""}
       <div class="buttons"><button type="submit" name="action" value="accept">${item.applying ? "Завершити застосування" : "Прийняти й застосувати"}</button>
       ${item.applying ? "" : '<button class="danger" type="submit" name="action" value="reject">Відхилити</button><button class="secondary" type="submit" name="action" value="reset">Скинути рішення</button>'}</div>
       </aside>
@@ -822,7 +862,8 @@ const server = createServer(async (req, res) => {
       const action = form.get("action") ?? "";
       const fingerprint = form.get("fingerprint") ?? "";
       const note = (form.get("note") ?? "").trim();
-      if (!id || !["accept", "reject", "reset"].includes(action) || note.length > 500) {
+      const explanation = cleanExplanation(form.get("explanation"));
+      if (!id || !["accept", "reject", "reset"].includes(action) || note.length > 500 || explanation.length > explanationLimit) {
         respond(res, 400, "Некоректні поля", "text/plain; charset=utf-8");
         return;
       }
@@ -831,8 +872,8 @@ const server = createServer(async (req, res) => {
         const item = items.find(entry => entry.id === id);
         if (!item || item.fingerprint !== fingerprint) return "stale";
         if (item.status === "observed") throw Object.assign(new Error("Історію Steam можна переглядати як довідку."),{status:409});
-        if (item.edit) return decideCatalogEdit(item.edit,action,note,form);
-        await cli(action, id, ...(action !== "reset" && note ? [note] : []));
+        if (item.edit) return decideCatalogEdit(item.edit,action,note,form,action === "reset" ? "" : explanation,{mine: form.get("mine") === "1"});
+        await cli(action, id, ...(action !== "reset" && explanation ? [`--explanation=${explanation}`] : []), ...(action !== "reset" && note ? [note] : []));
         return action === "accept" ? "accepted" : action === "reject" ? "rejected" : "reset";
       });
       redirect(res, id, result);

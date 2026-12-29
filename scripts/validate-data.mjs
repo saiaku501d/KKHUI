@@ -32,6 +32,8 @@ import { steamAppIdsOfLinks } from "./steam-cover-lib.mjs";
 import { isKnownPlatform } from "../src/lib/platforms.ts";
 import { sourceDescriptionIssues, sourceDescriptionLimit } from "./source-descriptions.mjs";
 import { descriptionLanguages } from "./language-detect.js";
+import { engineVersionLimit, hasVersionInName } from "./engines.mjs";
+import { explanationLimit } from "./decision-explanation.mjs";
 
 // Використовуємо вже створені словники
 const releaseStatus = z.enum(Object.keys(releaseLabels));
@@ -159,8 +161,11 @@ const gameSchema = z.strictObject({
         .trim()
         .min(1)
         .max(80)
+        .refine(name => !hasVersionInName(name), "Версію рушія вказують окремим полем (engineVersion): «Unreal Engine» і «4.27»")
         .nullable()
         .optional(),
+    // The engine's version, when known: «4.27», «5», «MZ». Shown on the game's page, not in the filter.
+    engineVersion: z.string().trim().min(1).max(engineVersionLimit).optional(),
 
     releaseStatus,
     year: z.number().int().nullable(),
@@ -225,6 +230,7 @@ const gameSchema = z.strictObject({
         path: ["title"],
     }
 ).superRefine((game, ctx) => {
+    if (game.engineVersion && !game.engine) ctx.addIssue({ code: "custom", path: ["engineVersion"], message: "Версія рушія без рушія: вкажи рушій або прибери версію" });
     for (const message of coversIssues(game.covers, game)) ctx.addIssue({ code: "custom", path: ["covers"], message });
     for (const message of manualRatingIssues(game.ratings)) ctx.addIssue({ code: "custom", path: ["ratings"], message });
     for (const [index, rating] of (game.ratings ?? []).entries()) {
@@ -508,16 +514,45 @@ const editHistory = loadData("src/data/edit-history.json", z.strictObject({
     proposalId: text.nullable(),
     subject: z.strictObject({ kind: z.enum(["game", "developer"]), id: text }),
     appliedAt: z.iso.datetime(),
+    // When the edit was made (saved in the editor, sent by a visitor, seen by a sync), when it differs from appliedAt.
+    submittedAt: z.iso.datetime().optional(),
     origin: text,
     action: z.enum(["created", "updated"]),
     sourceUrl: z.httpUrl().optional(),
     // A visitor's suggestion: the optional signature and the public number.
     author: z.string().trim().min(1).max(60).optional(),
     ref: z.string().regex(/^[0-9A-Z]{8}$/).optional(),
+    // The moderator's public word on the decision: why the edit was changed, say.
+    explanation: z.string().trim().min(1).max(explanationLimit).optional(),
     fieldsOnly: z.literal(true).optional(),
+    // Accepted with changes: the moderator changed the proposed values before applying them.
+    adjusted: z.literal(true).optional(),
+    // The edits of one form of the editor (the game's fields and its description): their pages link to each other.
+    group: z.string().trim().min(1).max(80).optional(),
+    // An early edit whose «after» was restored from a later copy of the file (npm run history:restore -- --approximate).
+    valuesApproximate: z.literal(true).optional(),
     changes: z.array(z.strictObject({ field: text, before: z.unknown().optional(), after: z.unknown().optional() })).min(1),
 }));
 if (editHistory) checkUnique(editHistory, "id", "edit history");
+
+// Milestones of the catalog's story among the edits (src/lib/edit-milestones.ts): a visitor's suggestion by its number,
+// or one applied edit by its ID in the history — one of the two.
+const editMilestones = loadData("src/data/edit-milestones.json", z.strictObject({
+    ref: z.string().regex(/^[0-9A-Z]{8}$/).optional(),
+    edit: text.optional(),
+    label: z.string().trim().min(1).max(40),
+    about: z.string().trim().min(1).max(200),
+}).refine(item => Boolean(item.ref) !== Boolean(item.edit), "Віха називає або номер пропозиції (ref), або правку з історії (edit)"));
+if (editMilestones) {
+    const historyIds = new Set((editHistory ?? []).map(entry => entry.id));
+    const seen = new Set();
+    for (const item of editMilestones) {
+        const key = item.ref ?? item.edit;
+        if (seen.has(key)) report(`src/data/edit-milestones.json: повторна віха ${key}`);
+        seen.add(key);
+        if (item.edit && editHistory && !historyIds.has(item.edit)) report(`src/data/edit-milestones.json: правки ${item.edit} немає в історії`);
+    }
+}
 
 // Hand-picked Telegram news: the schema of the panel, and each one about a known game.
 {

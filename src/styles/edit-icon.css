@@ -1,0 +1,18 @@
+/* What an edit does, at a glance (src/lib/edit-kinds.ts). Global: rows that «Долучитися» builds in the browser carry
+   it too. Adding a record is the event of the list: the only filled sign. */
+.edit-icon{flex:none;display:inline-grid;place-items:center;box-sizing:border-box;width:30px;height:30px;border:1px solid #33405a;border-radius:50%;
+  background:#18202c;color:#b9c6da}
+.edit-icon svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.edit-icon[data-kind='added']{border-color:#4a6aa8;background:#3d5f9f;color:#fff}
+.edit-icon[data-kind='added'] svg{stroke-width:2.8}
+.edit-icon[data-kind='cover'],.edit-icon[data-kind='avatar']{border-color:#5a4580;background:#241c33;color:#d3c2f2}
+.edit-icon[data-kind='links']{border-color:#2f6470;background:#14272c;color:#a8dbe6}
+.edit-icon[data-kind='description']{border-color:#3e4f6b;background:#1a2230;color:#c3d3ee}
+.edit-icon[data-kind='dates']{border-color:#6b5524;background:#2a2213;color:#f0d58f}
+.edit-icon[data-kind='language']{border-color:#2f6a4a;background:#142a1f;color:#a9e3c2}
+.edit-icon[data-kind='ratings']{border-color:#7a4a2a;background:#2d1d13;color:#f3c39d}
+.edit-icon:is([data-kind='claim'],[data-kind='dispute']){border-color:#7a3a46;background:#2e171c;color:#f2b8c2}
+.edit-icon:is([data-kind='material'],[data-kind='news'],[data-kind='message']){border-color:#3d4f66;background:#192130;color:#c2d0e6}
+/* Smaller, where there is little room (the side panel of edits). */
+.edit-icon.small{width:24px;height:24px}
+.edit-icon.small svg{width:13px;height:13px}

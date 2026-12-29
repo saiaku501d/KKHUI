@@ -1,0 +1,6 @@
+/* A golden badge of an edit that means something in the catalog's story (src/lib/edit-milestones.ts). Global: rows that
+   «Долучитися» builds in the browser carry it too. */
+.milestone-badge{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:.7rem;font-weight:800;letter-spacing:.01em;
+  line-height:1.5;white-space:nowrap;color:#3a2a00;background:linear-gradient(135deg,#fff1b8 0%,#f3c64f 45%,#d99a1e 100%);
+  box-shadow:0 0 0 1px #ffe08a66 inset,0 0 12px #f3c64f40;text-decoration:none}
+a.milestone-badge:hover{filter:brightness(1.08)}

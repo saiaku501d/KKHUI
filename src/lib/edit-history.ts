@@ -3,10 +3,14 @@ import history from '../data/edit-history.json' with { type: 'json' };
 import pending from '../data/pending-edits.json' with { type: 'json' };
 import { historyFieldLabels, historyFieldName, historySubject } from '../../scripts/edit-fields.mjs';
 import { manualRatingOwnFigure } from '../../scripts/game-ratings-core.mjs';
-import { adultContentLabels, adultUnconfirmedLabel, availabilityLabels, regionalStatusLabels, releaseLabels, warStatusLabels } from './labels.ts';
+import { adultContentLabels, adultUnconfirmedLabel, availabilityLabels, developerTypeLabels, regionalStatusLabels, releaseLabels, warStatusLabels } from './labels.ts';
 import { dateKindLabels } from './game-dates.ts';
 import { platformName } from './platforms.ts';
 import { inactiveSinceText } from '../../scripts/link-status.mjs';
+import { milestoneFor, milestoneOf } from './edit-milestones.ts';
+import type { Milestone } from './edit-milestones.ts';
+import { editKindOf } from './edit-kinds.ts';
+import type { EditKind } from './edit-kinds.ts';
 
 type Change = { field: string; before?: unknown; after?: unknown };
 export type HistoryEntry = {
@@ -14,6 +18,8 @@ export type HistoryEntry = {
   proposalId: string | null;
   subject: { kind: 'game' | 'developer'; id: string };
   appliedAt: string;
+  /** When the edit was made (saved, sent, seen by a sync), when it differs from `appliedAt`. */
+  submittedAt?: string;
   origin: string;
   action: 'created' | 'updated';
   sourceUrl?: string;
@@ -21,7 +27,15 @@ export type HistoryEntry = {
   author?: string;
   /** The public number of a visitor's suggestion. */
   ref?: string;
+  /** The moderator's public explanation of the decision: why the edit was changed, say. */
+  explanation?: string;
   fieldsOnly?: true;
+  /** The edits of one form of the editor (a visitor's suggestion is grouped by `ref`). */
+  group?: string;
+  /** Accepted with changes: the moderator changed the proposed values before applying them. */
+  adjusted?: true;
+  /** An early edit whose «after» comes from a later copy of the file: it may include later changes. */
+  valuesApproximate?: true;
   changes: Change[];
 };
 
@@ -45,6 +59,8 @@ export function historyFor(kind: 'game' | 'developer', id: string): HistoryEntry
 
 export const originLabel = (origin: string) => originLabels[origin] ?? origin;
 export const fieldLabel = (field: string) => (historyFieldLabels as Record<string, string>)[field] ?? field;
+/** The names of the changed fields, each once (two fields may share a name: «Локалізація»). */
+export const fieldLabels = (fields: string[]) => [...new Set(fields.map(fieldLabel))];
 
 const linkName = (link: Link | undefined, id: string) => link ? (link.label || platformName(link.platform)) : id;
 const isObject = (value: unknown): value is Record<string, any> => typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -53,8 +69,18 @@ const isObject = (value: unknown): value is Record<string, any> => typeof value 
 export function formatHistoryValue(field: string, value: unknown, context: HistoryContext): string {
   if (value === undefined || value === null || value === '' || (Array.isArray(value) && !value.length)) return '—';
   if (field.startsWith('localization.')) return availabilityLabels[String(value)] ?? String(value);
+  // Early edits changed both languages, or all the dates, as one field.
+  if (field === 'localization' && isObject(value)) {
+    return [['uk', 'Українська'], ['ru', 'Російська']].filter(([key]) => value[key] !== undefined)
+      .map(([key, name]) => `${name}: ${availabilityLabels[String(value[key])] ?? String(value[key])}`).join('\n') || '—';
+  }
+  if (field === 'dates' && isObject(value)) {
+    return Object.entries(value).map(([slot, item]) => `${fieldLabel(`dates.${slot}`)}: ${formatHistoryValue(`dates.${slot}`, item, context)}`).join('\n') || '—';
+  }
   if (field === 'releaseStatus') return releaseLabels[String(value)] ?? String(value);
-  if (field === 'developerIds' && Array.isArray(value)) return value.map(id => context.developers.get(id) ?? id).join(', ');
+  if (field === 'type' && typeof value === 'string') return developerTypeLabels[value] ?? value;
+  // A developer no longer in the catalog (a test record of the first weeks, say) is named as such.
+  if (field === 'developerIds' && Array.isArray(value)) return value.map(id => context.developers.get(id) ?? `${id} (вилучено з каталогу)`).join(', ');
   if ((field === 'genres') && Array.isArray(value)) return value.join(', ');
   if (field === 'aliases' && Array.isArray(value)) return value.map(alias => alias?.name ?? '').filter(Boolean).join(', ');
   if (field === 'links' && Array.isArray(value)) {
@@ -118,6 +144,13 @@ export function formatHistoryTime(iso: string): string {
   }).format(date);
 }
 
+/** The date of an edit in Kyiv time, e.g. «06.12.2026». */
+export function formatHistoryDate(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return iso;
+  return new Intl.DateTimeFormat('uk-UA', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Europe/Kyiv' }).format(date);
+}
+
 /** A short hint where the edit came from: the Steam app or the site of the source. */
 export function originDetail(sourceUrl?: string): string | undefined {
   if (!sourceUrl) return undefined;
@@ -128,9 +161,9 @@ export function originDetail(sourceUrl?: string): string | undefined {
   } catch { return undefined; }
 }
 
-export type HistoryStatus = 'applied' | 'pending' | 'applying' | 'rejected';
+export type HistoryStatus = 'applied' | 'adjusted' | 'pending' | 'applying' | 'rejected';
 export const statusLabels: Record<HistoryStatus, string> = {
-  applied: 'Застосовано', pending: 'На перевірці', applying: 'Застосовується', rejected: 'Відхилено',
+  applied: 'Застосовано', adjusted: 'Застосовано зі змінами', pending: 'На перевірці', applying: 'Застосовується', rejected: 'Відхилено',
 };
 
 /**
@@ -140,7 +173,14 @@ export const statusLabels: Record<HistoryStatus, string> = {
 export type HistoryRow = {
   key: string; at: string; status: HistoryStatus; origin: string; detail?: string;
   title: string; href: string; external: boolean;
+  /** The moderator's public explanation of the decision. */
+  explanation?: string;
+  /** A milestone of the catalog's story (src/lib/edit-milestones.ts): a star in the side panel. */
+  milestone?: Milestone;
+  /** What the edit does, at a glance (src/lib/edit-kinds.ts). */
+  kind: EditKind;
 };
+const withMilestone = (ref?: string) => { const milestone = milestoneOf(ref); return milestone ? { milestone } : {}; };
 
 /** An edit waiting for review as the published site knows it (scripts/pending-edits.mjs): no values. */
 export type PendingEdit = {
@@ -148,6 +188,8 @@ export type PendingEdit = {
   fields: string[]; origin: string; at: string | null; applying?: true;
   /** A visitor's suggestion: the number they got on sending it. */
   ref?: string;
+  /** The edits of one form of the editor. */
+  group?: string;
 };
 export const pendingEdits = () => pending as PendingEdit[];
 
@@ -159,7 +201,8 @@ export const pendingTitle = (edit: PendingEdit) => edit.action === 'created' ? '
 export function pendingRows(kind: 'game' | 'developer', id: string, edits = pendingEdits()): HistoryRow[] {
   return edits.filter(edit => edit.subject?.kind === kind && edit.subject.id === id).map(edit => ({
     key: edit.key, at: edit.at ?? '', status: edit.applying ? 'applying' : 'pending', origin: originLabel(edit.origin),
-    ...(edit.ref ? { detail: `№ ${edit.ref}` } : {}), title: pendingTitle(edit), href: '', external: false,
+    ...(edit.ref ? { detail: `№ ${edit.ref}` } : {}), title: pendingTitle(edit), href: '', external: false, ...withMilestone(edit.ref),
+    kind: editKindOf(edit.action, edit.fields),
   }));
 }
 
@@ -170,15 +213,17 @@ export const historyDetail = (entry: Pick<HistoryEntry, 'author' | 'sourceUrl'>)
 
 function appliedRow(entry: HistoryEntry): HistoryRow {
   return {
-    key: entry.id, at: entry.appliedAt, status: 'applied', origin: originLabel(entry.origin), detail: historyDetail(entry),
+    // When the edit was made, as «Долучитися» shows it; older entries know only when they were applied.
+    key: entry.id, at: entry.submittedAt ?? entry.appliedAt, status: entry.adjusted ? 'adjusted' : 'applied', origin: originLabel(entry.origin), detail: historyDetail(entry),
     title: entry.action === 'created' ? 'Додано до каталогу' : fieldsSummary(entry.changes.map(change => change.field)),
-    href: editPagePath(entry), external: false,
+    href: editPagePath(entry), external: false, kind: editKindOf(entry.action, entry.changes.map(change => change.field)),
+    ...(entry.explanation ? { explanation: entry.explanation } : {}), ...(milestoneFor(entry) ? { milestone: milestoneFor(entry) } : {}),
   };
 }
 
 type QueueItem = {
   id: string; status: string; applying?: boolean; observedAt?: string;
-  edit?: { kind: string; recordId: string; origin?: string; create?: unknown; sourceUrl?: string; observedAt?: string; changes: { field: string }[] };
+  edit?: { kind: string; recordId: string; origin?: string; create?: unknown; sourceUrl?: string; observedAt?: string; ref?: string; changes: { field: string }[] };
 };
 
 const queueOrigin = (origin?: string) => originLabel(origin ?? 'editor');
@@ -194,7 +239,8 @@ export function queueRows(items: QueueItem[], kind: 'game' | 'developer', id: st
     return [{
       key: item.id, at: edit.observedAt ?? item.observedAt ?? '', status, origin: queueOrigin(edit.origin), detail: originDetail(edit.sourceUrl),
       title: edit.create ? 'Додавання до каталогу' : fieldsSummary(edit.changes.map(change => historyFieldName(edit.kind, change.field))),
-      href: `${panel}/?id=${encodeURIComponent(item.id)}`, external: true,
+      href: `${panel}/?id=${encodeURIComponent(item.id)}`, external: true, ...withMilestone(edit.ref),
+      kind: editKindOf(edit.create ? 'created' : 'updated', edit.changes.map(change => historyFieldName(edit.kind, change.field))),
     }];
   });
 }
@@ -205,6 +251,12 @@ export function queueRows(items: QueueItem[], kind: 'game' | 'developer', id: st
  */
 export function historyRows(kind: 'game' | 'developer', id: string, queue: QueueItem[] = []): HistoryRow[] {
   const waiting = queue.length ? queueRows(queue, kind, id) : pendingRows(kind, id);
-  return [...waiting, ...historyFor(kind, id).map(appliedRow)]
-    .sort((a, b) => b.at.localeCompare(a.at));
+  const rows = [...waiting, ...historyFor(kind, id).map(appliedRow)].sort((a, b) => b.at.localeCompare(a.at));
+  // A milestone's star stands on one row: the first applied part of its suggestion, else the earliest waiting one.
+  const first = new Map<Milestone, HistoryRow>();
+  const order = (row: HistoryRow) => (row.status === 'applied' || row.status === 'adjusted' ? 0 : 1);
+  for (const row of rows.toSorted((a, b) => order(a) - order(b) || a.at.localeCompare(b.at))) {
+    if (row.milestone && !first.has(row.milestone)) first.set(row.milestone, row);
+  }
+  return rows.map(row => (row.milestone && first.get(row.milestone) !== row ? { ...row, milestone: undefined } : row));
 }

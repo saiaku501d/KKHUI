@@ -20,6 +20,8 @@ import {allowedChannels} from "./telegram-news.mjs";
 import {telegramChannelOf} from "./telegram-links.mjs";
 import {linkRoles, platformFromUrl, platformName} from "../src/lib/platforms.ts";
 import {developerSuggestionFields, suggestionFields} from "../worker/suggestions.js";
+import {engineName, splitEngine} from "./engines.mjs";
+import {explanationLimit} from "./decision-explanation.mjs";
 
 const at = path => fileURLToPath(new URL(`../${path}`, import.meta.url));
 export const inboxPath = "data/inbox/community-submissions.json";
@@ -142,7 +144,18 @@ function withSuggestion(game, changes, {games = [], developers = [], suggestionI
       }
     }
     else if (spec.field === "adultContent") next.adultContent = {level: value};
-    else if (spec.field === "engine") next.engine = value || null;
+    // «Unreal Engine 4.27» is the engine and its version; a version suggested apart wins.
+    else if (spec.field === "engine") {
+      const split = splitEngine(value, Object.hasOwn(changes, "engineVersion") ? changes.engineVersion : "");
+      // The game's version stays with its engine, not with another one.
+      const kept = engineName(split.engine) === engineName(game.engine) && !Object.hasOwn(changes, "engineVersion") ? game.engineVersion : undefined;
+      next.engine = split.engine;
+      const version = split.version ?? kept;
+      if (next.engine && version) next.engineVersion = version; else delete next.engineVersion;
+    }
+    else if (spec.field === "engineVersion") {
+      if (value && next.engine) next.engineVersion = value; else delete next.engineVersion;
+    }
     else if (spec.field === "titleTranslation") { if (value) next.titleTranslation = value; else delete next.titleTranslation; }
     else next[spec.field] = value;
   }
@@ -477,23 +490,51 @@ export function suggestionDecisions(editsStore, queueDecisions) {
 }
 
 /**
- * Tells the Worker the decisions it does not know yet, so the public «Правки» page shows what became of each
- * suggestion. What was told is remembered in data/inbox/reported-suggestions.json (not in git).
+ * The moderator's public explanations of decided suggestions, by number («Пояснення для сайту» in the panel): why a
+ * suggestion was changed or rejected. A suggestion of two edits may have two; the note for the moderator is not here.
+ */
+export function suggestionReasons(editsStore, queueDecisions) {
+  const reasons = {};
+  const add = (ref, decision) => {
+    if (ref && ["accepted", "rejected"].includes(decision?.verdict) && decision.explanation) (reasons[ref] ??= new Set()).add(decision.explanation);
+  };
+  for (const {edit, decision} of Object.values(editsStore?.entries ?? {})) {
+    if (edit?.origin === "community" && /^[0-9A-Z]{8}$/.test(edit.ref ?? "")) add(edit.ref, decision);
+  }
+  for (const [id, decision] of Object.entries(queueDecisions?.decisions ?? {})) add(/^community:([0-9A-Z]{8})$/.exec(id)?.[1], decision);
+  return Object.fromEntries(Object.entries(reasons).map(([ref, texts]) => [ref, [...texts].join("\n").slice(0, explanationLimit)]));
+}
+
+/** What the Worker was told of a suggestion: its status and the explanation ("" for none). Older records keep a status. */
+const toldOf = value => typeof value === "string" ? {status: value, reason: ""} : {status: value?.status ?? "taken", reason: value?.reason ?? ""};
+
+/**
+ * Tells the Worker the decisions it does not know yet, with their public explanations, so the public «Правки» page
+ * shows what became of each suggestion and why. What was told is remembered in data/inbox/reported-suggestions.json
+ * (not in git); an explanation only once the Worker says it keeps them.
  */
 export async function reportDecisions({settings, fetcher = fetch, read = path => readFile(at(path), "utf8"), reported = at(reportedPath)}) {
   const json = path => read(path).then(JSON.parse, error => error.code === "ENOENT" ? null : Promise.reject(error));
   const decided = suggestionDecisions(await json("data/review/catalog-edits.json"), await json("data/review/queue-decisions.json"));
+  const reasons = suggestionReasons(await json("data/review/catalog-edits.json"), await json("data/review/queue-decisions.json"));
   const known = await readFile(reported, "utf8").then(JSON.parse, error => error.code === "ENOENT" ? {} : Promise.reject(error));
-  // A decision reset in the panel turns the suggestion back to «на перевірці» ("taken").
-  for (const id of Object.keys(known)) if (!decided[id] && known[id] !== "taken") decided[id] = "taken";
-  const fresh = Object.entries(decided).filter(([id, status]) => (known[id] ?? "taken") !== status).slice(0, 500);
+  const wanted = Object.fromEntries(Object.entries(decided).map(([id, status]) => [id, {status, reason: reasons[id] ?? ""}]));
+  // A decision reset in the panel turns the suggestion back to «на перевірці» ("taken"), without an explanation.
+  for (const id of Object.keys(known)) if (!wanted[id] && toldOf(known[id]).status !== "taken") wanted[id] = {status: "taken", reason: ""};
+  const fresh = Object.entries(wanted).filter(([id, state]) => {
+    const told = toldOf(known[id] ?? "taken");
+    return told.status !== state.status || told.reason !== state.reason;
+  }).slice(0, 500);
   if (!fresh.length) return 0;
   const response = await fetcher(`${settings.base}/api/suggestions/decided`, {
     method: "POST", headers: {authorization: `Bearer ${settings.token}`, "content-type": "application/json"},
-    body: JSON.stringify({decisions: fresh.map(([id, status]) => ({id, status}))}), signal: AbortSignal.timeout(15000),
+    body: JSON.stringify({decisions: fresh.map(([id, {status, reason}]) => ({id, status, ...(reason ? {reason} : {})}))}),
+    signal: AbortSignal.timeout(15000),
   });
   if (!response.ok) throw new Error(`Пропозиції відвідувачів: не вдалося передати рішення (HTTP ${response.status}).`);
-  const next = {...known, ...Object.fromEntries(fresh)};
+  // A Worker older than the explanations takes the status alone: the explanation is told again once it keeps them.
+  const keepsReasons = (await response.json().catch(() => null))?.reasons === true;
+  const next = {...known, ...Object.fromEntries(fresh.map(([id, {status, reason}]) => [id, reason && keepsReasons ? {status, reason} : status]))};
   await mkdir(dirname(reported), {recursive: true});
   const tmp = `${reported}.${process.pid}.tmp`;
   try {

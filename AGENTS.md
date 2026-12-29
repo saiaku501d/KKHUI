@@ -23,7 +23,7 @@
 
 - The user runs the local panels on their own computer (see README, "Локальні панелі"). Do not start them on the user's behalf.
 - When a change or a task concerns a panel, name the panel, the command that starts it and give a direct link to the relevant page, e.g. http://127.0.0.1:4311/game-editor.
-- Ports: editorial queue `npm run admin:local` → http://127.0.0.1:4311/, Excel import review `node scripts/review-excel-import.mjs` → http://127.0.0.1:4312/, Steam tag dictionary `npm run admin:tags` → http://127.0.0.1:4313/.
+- Ports: «Керування» `npm start` (or `start.cmd`) → http://127.0.0.1:4310/ — starts the site (4321) and the panel, runs the updates and git by buttons (`scripts/control.mjs`; it and what it imports read no catalog data, so it works when the data is broken); editorial queue `npm run admin:local` → http://127.0.0.1:4311/, Excel import review `node scripts/review-excel-import.mjs` → http://127.0.0.1:4312/, Steam tag dictionary `npm run admin:tags` → http://127.0.0.1:4313/.
 
 # Link policy
 

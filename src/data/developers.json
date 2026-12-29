@@ -21,15 +21,6 @@
     "avatar": "/avatars/studio-1-5dc3eaab5f.png"
   },
   {
-    "id": "studio-002",
-    "slug": "studio-2",
-    "name": "Тестова студія 2",
-    "country": "Україна",
-    "links": [],
-    "type": "unknown",
-    "aliases": []
-  },
-  {
     "id": "Voytsik-003",
     "slug": "voytsik",
     "name": "Voytsik",

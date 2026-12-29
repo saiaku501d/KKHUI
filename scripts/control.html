@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="control-token" content="{{token}}">
+<title>Керування · Хтива ігротека</title>
+<style>
+  :root { color-scheme:dark; --bg:#0f1218; --panel:#161b24; --panel-2:#1d2430; --line:#2a3342; --line-strong:#3a465a; --text:#eef2f8; --soft:#c9d3e2;
+    --muted:#93a1b6; --accent:#5b8def; --on-accent:#fff; --good-bg:#1d3a2c; --good:#bdf0d2; --bad-bg:#43222a; --bad:#ffc9d2; --warn-bg:#3d3218; --warn:#f5dc9d; --shade:#0b0e13; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui, sans-serif; }
+  main { max-width:1040px; margin:0 auto; padding:18px 20px 48px; display:grid; gap:14px; }
+  header { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+  h1 { margin:0 auto 0 0; font-size:1.35rem; } h1 small { color:var(--muted); font-weight:500; font-size:.85rem; margin-left:8px; }
+  h2 { margin:0; font-size:1.02rem; } h3 { margin:0; font-size:.92rem; color:var(--soft); }
+  section { padding:14px 16px; border:1px solid var(--line); border-radius:11px; background:var(--panel); min-width:0; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:14px; }
+  .head, .row { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; } .row { margin-top:12px; }
+  .head h2 { margin-right:auto; }
+  .state { padding:2px 9px; border-radius:5px; background:var(--panel-2); color:var(--muted); font-size:.76rem; font-weight:700; white-space:nowrap; }
+  .state[data-state=running], .state[data-state=done], .state[data-state=external] { background:var(--good-bg); color:var(--good); }
+  .state[data-state=failed] { background:var(--bad-bg); color:var(--bad); }
+  .state[data-state=starting], .state[data-state=cancelled] { background:var(--warn-bg); color:var(--warn); }
+  button, .button { min-height:36px; padding:6px 13px; border:1px solid var(--line-strong); border-radius:8px; background:var(--panel-2); color:var(--text);
+    font:inherit; font-size:.9rem; font-weight:600; text-decoration:none; cursor:pointer; display:inline-flex; align-items:center; }
+  button:hover:not(:disabled), .button:hover { border-color:var(--accent); }
+  .main { background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+  .danger { border-color:#7a3340; color:var(--bad); }
+  button:disabled { opacity:.45; cursor:default; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  p, ul { margin:8px 0 0; } p:empty, ul:empty { display:none; } ul { padding-left:20px; }
+  .muted, small { color:var(--muted); font-size:.85rem; } .bad { color:var(--bad); } .warn { color:var(--warn); } [hidden] { display:none !important; }
+  p, li { overflow-wrap:anywhere; white-space:pre-line; }
+  .links { display:flex; flex-wrap:wrap; gap:4px 12px; margin-top:8px; font-size:.86rem; } .links a { color:#aec4ff; }
+  details { margin-top:8px; } summary { cursor:pointer; color:var(--muted); font-size:.85rem; }
+  pre { max-height:340px; margin:8px 0 0; padding:10px 12px; overflow:auto; border-radius:8px; background:var(--shade); color:var(--soft); font-size:.78rem; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .progress { height:6px; margin-top:10px; border-radius:3px; background:var(--panel-2); overflow:hidden; }
+  .progress span { display:block; height:100%; background:var(--accent); transition:width .3s; }
+  #job[data-state=failed] { border-color:#7a3340; } #job[data-state=done] { border-color:#2f6b4c; }
+  .group + .group { margin-top:14px; padding-top:12px; border-top:1px solid var(--line); }
+  .group .head { gap:6px 12px; } .group .head .muted { flex-basis:100%; margin:0; }
+  .tasks { display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:2px 16px; margin-top:8px; }
+  .task { display:flex; gap:10px; padding:7px 0; cursor:pointer; align-items:flex-start; }
+  .task input { flex:none; width:17px; height:17px; margin:3px 0 0; accent-color:var(--accent); }
+  .task strong { display:block; font-size:.9rem; } .task small { display:block; line-height:1.4; }
+  .task .last[data-ok=false] { color:var(--bad); } .task .last[data-ok=true] { color:#9fdcb9; }
+  .task[data-blocked] strong { color:var(--muted); }
+  .bar { position:sticky; bottom:0; z-index:2; display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin:12px -16px -14px; padding:10px 16px;
+    border-top:1px solid var(--line); border-radius:0 0 11px 11px; background:var(--panel); }
+  .linkish { border:0; background:none; padding:0; min-height:0; color:#aec4ff; font-weight:500; font-size:.85rem; text-decoration:underline; }
+</style>
+<script type="module" src="/ui.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Хтива ігротека <small>керування</small></h1>
+    <button data-do="restart" title="Перезапустити сайт, панель і цю сторінку з поточним кодом">Перезапустити все</button>
+    <button data-do="stop" class="danger" title="Зупинити сайт, панель і цю сторінку">Зупинити все</button>
+  </header>
+  <section id="lost" class="bad" hidden>Немає звʼязку зі сторінкою керування: її зупинено або вона перезапускається. Якщо вікно закрито — запустіть start.cmd або npm start.</section>
+
+  <section id="job" role="status" aria-live="polite" hidden>
+    <div class="head"><h2></h2><span class="state"></span><span class="muted" data-time></span><button class="danger" data-do="cancel" hidden>Скасувати</button></div>
+    <div class="progress" hidden><span></span></div>
+    <p data-step class="muted"></p>
+    <p data-message></p>
+    <details data-log><summary>Журнал <span data-log-file></span></summary><pre></pre></details>
+  </section>
+
+  <div class="grid" id="services"></div>
+
+  <section id="git">
+    <div class="head"><h2>GitHub</h2><span class="muted" data-branch></span></div>
+    <p data-news>Перевіряю…</p><ul class="muted" data-incoming></ul>
+    <p data-own></p><p class="muted" data-other></p><p class="bad" data-problem></p>
+    <div class="row"><button data-do="take">Отримати оновлення</button><button data-do="send">Надіслати мої дані</button><button data-do="news">Перевірити GitHub</button></div>
+    <p class="muted">«Отримати» бере нове з вашої гілки й з main (туди потрапляють злиті pull request'и й автоматична перевірка джерел), спершу закомітивши ваші незбережені дані, і перезапускає все з новим кодом. «Надіслати» комітить лише дані (src/data, data — що не в .gitignore) після перевірки даних і надсилає вашу гілку; main — ніколи.</p>
+  </section>
+
+  <section id="updates">
+    <div class="head"><h2>Оновлення й перевірки</h2></div>
+    <div id="groups"></div>
+    <div class="bar">
+      <button class="main" data-run>Запустити вибрані</button><span class="muted" data-chosen></span>
+      <span class="muted">По черзі; у панелі тим часом можна працювати. Скасувати можна будь-коли.</span>
+    </div>
+  </section>
+</main>
+<script type="application/json" id="task-list">{{tasks}}</script>
+</body>
+</html>

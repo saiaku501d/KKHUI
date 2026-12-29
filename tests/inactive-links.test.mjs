@@ -34,7 +34,7 @@ test('на сторінці — окремо, згорнуто, клікабел
   const list = file('src/components/LinksList.astro');
   assert.match(list, /<details class="inactive-links">\s*<summary>Більше не працюють/);
   assert.match(list, /\{inactiveLinks\.map\(\(link\) => \(\s*<li>\s*<PlatformLabel platform=\{link\.platform\} label=\{link\.label\} href=\{link\.url\} \/>/);
-  assert.match(file('src/pages/games/[slug]/index.astro'), /const ownPlatforms = new Set\(activeLinks\(game\.links\)/);
+  assert.match(file('src/lib/game-resources.ts'), /const ownPlatforms = new Set\(activeLinks\(game\.links\)/);
   assert.equal(formatHistoryValue('links', [live, dead], { developers: new Map(), links: [] }),
     'itch.io: https://dev.itch.io/game\nitch.io: https://old.itch.io/game (не працює з листопада 2026, Сторінку прибрано)');
 });

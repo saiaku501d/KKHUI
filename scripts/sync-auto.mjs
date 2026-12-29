@@ -18,7 +18,7 @@ const option = name => {
 const where = args.includes("--ci") ? "ci" : args.includes("--local") ? "local" : null;
 const only = option("--only")?.split(",");
 if (!where) {
-  console.error("Команда: npm run sync:auto -- --ci | --local [--only steam,kuli] [--summary файл.md] [--json файл.json]");
+  console.error("Команда: npm run sync:auto -- --ci | --local [--only steam,kuli [--stamp]] [--summary файл.md] [--json файл.json]");
   process.exit(1);
 }
 
@@ -79,8 +79,9 @@ if (summaryPath) await writeFile(summaryPath, markdown);
 if (jsonPath) await writeFile(jsonPath, JSON.stringify(run, null, 2));
 if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, markdown);
 
-// A local run tells the site when the sources were checked (on GitHub a step of the workflow does it).
-if (where === "local") {
+// A local run of every step tells the site when the sources were checked (on GitHub a step of the workflow does it):
+// a few steps (--only) are not «the sources checked», unless --stamp says so.
+if (where === "local" && (!only || args.includes("--stamp"))) {
   try { process.loadEnvFile(fileURLToPath(new URL("../.env", import.meta.url))); }
   catch (error) { if (error.code !== "ENOENT") throw error; }
   try {

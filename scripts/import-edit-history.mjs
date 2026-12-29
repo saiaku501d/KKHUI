@@ -22,8 +22,11 @@ const incoming = [
   ...entriesFromAudit(lines(await readOptional("data/review/developer-edits.jsonl")), "developer"),
   ...entriesFromAudit(lines(await readOptional("data/review/manual-edits.jsonl")), "game"),
 ];
-const before = (await readHistory()).length;
+const current = await readHistory();
+const before = current.length;
+const dated = current.filter(entry => entry.submittedAt).length;
 await appendHistory(incoming);
-const after = (await readHistory()).length;
-console.log(`Історія правок · знайдено ${incoming.length}, додано ${after - before}, усього ${after}.`);
+const history = await readHistory();
+const after = history.length;
+console.log(`Історія правок · знайдено ${incoming.length}, додано ${after - before}, усього ${after}; дату подання доповнено: ${history.filter(entry => entry.submittedAt).length - dated}.`);
 if (!queue) console.log("Локальної черги data/review/catalog-edits.json немає: значення минулих правок не перенесено.");

@@ -5,6 +5,7 @@
 import {checkSuggestion, suggestionNumber, suggestionSizeLimit} from "./suggestions.js";
 import {gameTitleHint, notifyTelegram, suggestionNote} from "./telegram.js";
 import {platformFromUrl} from "../src/lib/platforms.ts";
+import {cleanExplanation, explanationLimit} from "../scripts/decision-explanation.mjs";
 
 
 /** The object key of a path under /images/, e.g. "avatars/studio-1a2b.png"; null when it is not allowed. */
@@ -73,6 +74,8 @@ async function ensureSchema(db) {
     db.prepare("CREATE TABLE IF NOT EXISTS rate_limits (key TEXT NOT NULL, period TEXT NOT NULL, count INTEGER NOT NULL, PRIMARY KEY (key, period))"),
     // When the sources were last checked (the scheduled run on GitHub or npm run sync:local): one row.
     db.prepare("CREATE TABLE IF NOT EXISTS sync_status (id INTEGER PRIMARY KEY CHECK (id = 1), checked_at TEXT NOT NULL)"),
+    // The moderator's public explanation of a decision (why a suggestion was changed or rejected), by suggestion.
+    db.prepare("CREATE TABLE IF NOT EXISTS suggestion_reasons (id TEXT PRIMARY KEY, reason TEXT NOT NULL)"),
   ]);
   schemaReady.add(db);
 }
@@ -184,13 +187,14 @@ export async function handleApi(request, env, url, {now = new Date(), fetcher = 
     return json({taken: ids.length});
   }
   // Public: the recent suggestions and where they stand, for the «Правки» page — number, game, names of the fields,
-  // status and time; never the values, the comment or the signature (those wait for the moderator).
+  // status and time, and the moderator's public explanation of a decision; never the values, the comment or the
+  // signature (those wait for the moderator).
   if (url.pathname === "/api/suggestions/public" && request.method === "GET") {
     await ensureSchema(db);
     const since = new Date(now.getTime() - publicDays * 86400000).toISOString();
-    const {results} = await db.prepare("SELECT id, created_at, status, payload FROM suggestions WHERE created_at >= ?1 ORDER BY created_at DESC LIMIT 100")
-      .bind(since).all();
-    const suggestions = results.map(row => {
+    const {results} = await db.prepare(`SELECT s.id, s.created_at, s.status, s.payload, r.reason FROM suggestions s
+      LEFT JOIN suggestion_reasons r ON r.id = s.id WHERE s.created_at >= ?1 ORDER BY s.created_at DESC LIMIT 100`).bind(since).all();
+    const listed = results.map(row => {
       const payload = JSON.parse(row.payload);
       // A new game: only where its page is (the platform), not the address, until the moderator adds it.
       if (payload.kind === "game" || payload.kind === "new_developer") return {ref: row.id, kind: payload.kind, platform: platformFromUrl(payload.url) ?? "website", fields: [],
@@ -204,6 +208,11 @@ export async function handleApi(request, env, url, {now = new Date(), fetcher = 
       return {ref: row.id, gameId: payload.gameId, fields: Object.keys(payload.changes ?? (payload.field ? {[payload.field]: ""} : {})),
         status: row.status, createdAt: row.created_at};
     });
+    // A decided suggestion with the moderator's public explanation: why it was changed or rejected.
+    const suggestions = listed.map((item, index) => {
+      const reason = results[index].reason;
+      return reason && ["accepted", "rejected"].includes(item.status) ? {...item, reason} : item;
+    });
     return new Response(JSON.stringify({suggestions}), {headers: {
       "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=30", "x-content-type-options": "nosniff",
     }});
@@ -213,12 +222,23 @@ export async function handleApi(request, env, url, {now = new Date(), fetcher = 
     if (!isModerator(request, env)) return json({error: "Немає доступу."}, 401);
     const decisions = (await request.json().catch(() => ({})))?.decisions;
     if (!Array.isArray(decisions) || decisions.length > 500 || decisions.some(item =>
-      typeof item?.id !== "string" || !/^[0-9A-Z]{8}$/.test(item.id) || !["accepted", "rejected", "taken"].includes(item.status)))
+      typeof item?.id !== "string" || !/^[0-9A-Z]{8}$/.test(item.id) || !["accepted", "rejected", "taken"].includes(item.status)
+      || (item.reason !== undefined && (typeof item.reason !== "string" || cleanExplanation(item.reason).length > explanationLimit))))
       return json({error: "Неправильний перелік."}, 400);
     await ensureSchema(db);
     // "taken" undoes a decision reset in the panel. A suggestion not yet taken stays new.
-    if (decisions.length) await db.batch(decisions.map(item => db.prepare("UPDATE suggestions SET status = ?2 WHERE id = ?1 AND status != 'new'").bind(item.id, item.status)));
-    return json({decided: decisions.length});
+    // The explanation goes with the decision: a decision without one (or undone) leaves none.
+    if (decisions.length) await db.batch(decisions.flatMap(item => {
+      const reason = item.status === "taken" ? "" : cleanExplanation(item.reason);
+      return [
+        db.prepare("UPDATE suggestions SET status = ?2 WHERE id = ?1 AND status != 'new'").bind(item.id, item.status),
+        reason
+          ? db.prepare("INSERT OR REPLACE INTO suggestion_reasons (id, reason) SELECT ?1, ?2 WHERE EXISTS (SELECT 1 FROM suggestions WHERE id = ?1 AND status != 'new')").bind(item.id, reason)
+          : db.prepare("DELETE FROM suggestion_reasons WHERE id = ?1").bind(item.id),
+      ];
+    }));
+    // `reasons`: this Worker keeps the explanations (the panel tells them again to an older one).
+    return json({decided: decisions.length, reasons: true});
   }
   return json({error: "Не знайдено."}, 404);
 }

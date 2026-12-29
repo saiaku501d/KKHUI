@@ -11,6 +11,7 @@ import { linkEditorStyles, linkRowHtml, platformsAttribute, readLinkRows } from 
 import { descriptionsSectionHtml, readSourceDescriptions } from "./source-descriptions.mjs";
 import { developerCandidates, matchDeveloper, newDeveloperHref } from "./developer-detection.mjs";
 import { ratingEditorStyles, ratingsSectionHtml, readRatingRows } from "./rating-editor.mjs";
+import { engines, engineVersionLimit, splitEngine } from "./engines.mjs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -27,6 +28,18 @@ const availabilityLabels = Object.fromEntries(["available", "unavailable", "not_
 const availabilityValue = value => Object.hasOwn(availabilityLabels, value) ? value : "not_collected";
 // Відверта чи еротична гра; «Не підтверджено» — джерела не кажуть цього однозначно.
 // Переклад назви — не українська назва: лише підказка читачеві, показується, коли української назви немає.
+const engineVersionField = (value = "") => `<div class="field"><label for="engineVersion">Версія рушія (необов'язково)</label><input id="engineVersion" name="engineVersion" maxlength="${engineVersionLimit}" value="${esc(value ?? "")}" autocomplete="off" placeholder="4.27, 8.2, MZ…"><small>Окремо від назви: у фільтрі каталогу всі версії рушія — один вибір. «Unreal Engine 4.27» у полі рушія розділиться сам.</small></div>`;
+// The engines the catalog knows, by name only: a version goes to its own field.
+const enginePresets = () => `<datalist id="engine-presets">${engines.map(engine => `<option value="${esc(engine.name)}">`).join("")}</datalist>`;
+/** The engine and its version from the form: «Unreal Engine 4.27» typed as the engine is the engine and its version. */
+function readEngine(form) {
+  const engineText = exactlyOne(form, "engine").trim();
+  if (engineText.length > 80) throw problem("Назва рушія має містити не більше 80 символів.");
+  const split = splitEngine(engineText, form.has("engineVersion") ? exactlyOne(form, "engineVersion") : "");
+  if (split.version && split.version.length > engineVersionLimit) throw problem(`Версія рушія — не більше ${engineVersionLimit} символів.`);
+  // A version without an engine says nothing.
+  return { engine: split.engine, engineVersion: split.engine ? split.version ?? undefined : undefined };
+}
 const titleTranslationField = (value = "") => `<div class="field"><label for="titleTranslation">Переклад назви (необов'язково)</label><input id="titleTranslation" name="titleTranslation" maxlength="300" value="${esc(value)}" autocomplete="off"><small>Неофіційний переклад для розуміння назви. На сайті — дрібним курсивом після назви й лише тоді, коли української назви немає; ще знаходиться пошуком.</small></div>`;
 const readTitleTranslation = (form) => form.has("titleTranslation") ? exactlyOne(form, "titleTranslation").trim() : "";
 const adultLevelLabels = adultContentLabels;
@@ -265,7 +278,7 @@ const frame = (content) => `<!doctype html><html lang="uk"><head>
 <title>Картки ігор · Редакторська панель</title><style>${styles}</style>
 </head><body><header><h1>Редактор карток ігор</h1><nav>
 <a href="/">Черга перевірки</a><a href="/game-editor">Список ігор</a><a href="/game-editor/new">+ Нова гра</a>
-</nav></header><main>${content}</main><script src="/game-editor/ui.js" defer></script><script src="/admin/cover-editor.js" defer></script><script src="/admin/image-upload.js" defer></script><script src="/admin/link-editor.js" defer></script><script type="module" src="/admin/source-descriptions.js"></script><script src="/admin/form-drafts.js" defer></script></body></html>`;
+</nav></header><main>${content}</main><script src="/game-editor/ui.js" defer></script><script src="/admin/cover-editor.js" defer></script><script src="/admin/image-upload.js" defer></script><script src="/admin/link-editor.js" defer></script><script type="module" src="/admin/source-descriptions.js"></script><script type="module" src="/admin/engine-editor.js"></script><script src="/admin/form-drafts.js" defer></script></body></html>`;
 
 export async function renderGameEditor(id, csrfToken, notice = "") {
   const { games, version } = await loadGames();
@@ -306,6 +319,7 @@ export async function renderGameEditor(id, csrfToken, notice = "") {
         ${titleTranslationField(game.titleTranslation)}
         <div class="field"><label for="releaseStatus">Статус релізу</label><select id="releaseStatus" name="releaseStatus">${options(releaseLabels,game.releaseStatus)}</select></div>
         <div class="field"><label for="engine">Рушій (якщо встановлено)</label><input id="engine" name="engine" list="engine-presets" maxlength="80" value="${esc(game.engine ?? '')}" placeholder="Ren'Py, Unity, Godot…"></div>
+        ${engineVersionField(game.engineVersion)}
         <div class="field"><label for="uk">Українська локалізація</label><select id="uk" name="uk">${options(availabilityLabels,availabilityValue(game.localization.uk))}</select></div>
         <div class="field"><label for="ru">Російська локалізація</label><select id="ru" name="ru">${options(availabilityLabels,availabilityValue(game.localization.ru))}</select></div>${adultContentFields(game.adultContent)}${trashField(game.trash === true)}
       </div>
@@ -331,7 +345,7 @@ export async function renderGameEditor(id, csrfToken, notice = "") {
     </section>
     <section class="card"><h3>Посилання гри</h3>
       <p class="note">Встав адресу — платформа й підпис заповняться самі. Посилання, яке використовується в регіональній доступності чи свідченнях, видалити не вийде, доки не прибереш ці записи.</p>
-      <datalist id="engine-presets"><option value="Ren'Py"><option value="Unity"><option value="Unreal Engine"><option value="Godot"><option value="RPG Maker MV"><option value="RPG Maker MZ"><option value="GameMaker"><option value="Twine"><option value="Construct 3"></datalist>
+      ${enginePresets()}
       <div id="links-list" data-platforms="${platformsAttribute()}">${game.links.map((link, i) => linkRow(link, i)).join("")}</div>
       <button class="add-row" type="button" id="add-link">+ Додати посилання</button>
       <template id="link-template">${linkRow({ id: "__NEW_LINK_ID__", platform: "", label: "", url: "", roles: [], public: true }, "__INDEX__", true)}</template>
@@ -449,8 +463,7 @@ export async function saveGameFromForm(form) {
   const title = exactlyOne(form, "title").trim();
   const originalTitle = exactlyOne(form, "originalTitle").trim();
   const releaseStatus = exactlyOne(form, "releaseStatus");
-  const engineText = exactlyOne(form, "engine").trim();
-  if (engineText.length > 80) throw problem("Назва рушія має містити не більше 80 символів.");
+  const { engine, engineVersion } = readEngine(form);
   const dates = readGameDatesFromForm(form);
   const uk = exactlyOne(form, "uk");
   const ru = exactlyOne(form, "ru");
@@ -479,7 +492,8 @@ export async function saveGameFromForm(form) {
     titleTranslation: titleTranslation || undefined,
     developerIds,
     releaseStatus,
-    engine: engineText || null,
+    engine,
+    engineVersion,
     // Рік у редакторі не вводиться: його бере повний реліз із хронології, інакше лишається старе значення запису.
     year: resolveReleaseYear(dates?.releaseMilestone?.kind === "full_release" ? null : original.year ?? null, dates),
     dates,
@@ -499,10 +513,12 @@ export async function saveGameFromForm(form) {
   if (!nextGame.trash) delete nextGame.trash;
   if (!nextGame.ratings.length) delete nextGame.ratings;
 
-  const gameOutcome = await submitCatalogEdit("game", original, nextGame);
+  // One form, one group: the game's fields and its description are two edits whose pages link to each other.
+  const group = `form-${randomUUID()}`;
+  const gameOutcome = await submitCatalogEdit("game", original, nextGame, { group });
   if (description.text === description.current) return gameOutcome;
   const descriptionOutcome = await submitCatalogEdit("description", {text: description.current}, {text: description.text},
-    {id, title: displayTitle(original)});
+    {id, title: displayTitle(original), group});
   // Якщо змінилася й гра, відкриваємо її правку: правка опису поруч у тій самій черзі.
   return gameOutcome.proposalId ? gameOutcome : descriptionOutcome;
 }
@@ -541,6 +557,7 @@ export async function renderNewGame(csrfToken, { link = "" } = {}) {
         <div class="field"><label for="steamId">Steam AppID (необов'язково)</label><input id="steamId" name="steamId" inputmode="numeric" pattern="[1-9][0-9]*" placeholder="123456"><small>Можна не заповнювати: AppID візьметься з посилання на сторінку гри в Steam. Після створення запусти синхронізацію Steam.</small></div>
         <div class="field"><label for="releaseStatus">Статус релізу</label><select id="releaseStatus" name="releaseStatus">${options(releaseLabels,"not_collected")}</select></div>
         <div class="field"><label for="engine">Рушій (якщо встановлено)</label><input id="engine" name="engine" list="engine-presets" maxlength="80" placeholder="Ren'Py, Unity, Godot…"></div>
+        ${engineVersionField()}
         <div class="field"><label for="uk">Українська локалізація</label><select id="uk" name="uk">${options(availabilityLabels,"not_collected")}</select></div>
         <div class="field"><label for="ru">Російська локалізація</label><select id="ru" name="ru">${options(availabilityLabels,"not_collected")}</select></div>${adultContentFields()}${trashField()}
       </div>
@@ -554,7 +571,7 @@ export async function renderNewGame(csrfToken, { link = "" } = {}) {
     </section>
     <section class="card"><h3>Посилання гри</h3>
       <p class="muted">Початкові посилання необов'язкові. Можеш додати їх зараз або після створення картки.</p>
-      <datalist id="engine-presets"><option value="Ren'Py"><option value="Unity"><option value="Unreal Engine"><option value="Godot"><option value="RPG Maker MV"><option value="RPG Maker MZ"><option value="GameMaker"><option value="Twine"><option value="Construct 3"></datalist>
+      ${enginePresets()}
       <div id="links-list" data-platforms="${platformsAttribute()}">${first ? linkRow(first, 0, true) : ""}</div>
       <button class="add-row" type="button" id="add-link">+ Додати посилання</button>
       <template id="link-template">${linkRow({ id: "__NEW_LINK_ID__", platform: "", label: "", url: "", roles: [], public: true }, "__INDEX__", true)}</template>
@@ -592,8 +609,7 @@ export async function createGameFromForm(form) {
     throw problem("Потрібна хоча б одна назва гри (до 300 символів).", 422);
   }
   const releaseStatus = exactlyOne(form, "releaseStatus");
-  const engineText = exactlyOne(form, "engine").trim();
-  if (engineText.length > 80) throw problem("Назва рушія має містити не більше 80 символів.");
+  const { engine, engineVersion } = readEngine(form);
   const uk = exactlyOne(form, "uk");
   const ru = exactlyOne(form, "ru");
   if (!Object.hasOwn(releaseLabels, releaseStatus)) throw problem("Неприпустимий статус релізу.");
@@ -634,7 +650,8 @@ export async function createGameFromForm(form) {
     ...(titleTranslation ? { titleTranslation } : {}),
     developerIds,
     releaseStatus,
-    engine: engineText || null,
+    engine,
+    engineVersion,
     year: resolveReleaseYear(null, dates),
     dates,
     genres,

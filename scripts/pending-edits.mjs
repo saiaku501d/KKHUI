@@ -20,6 +20,8 @@ export const pendingEditsSchema = z.array(z.strictObject({
   applying: z.literal(true).optional(),
   // A visitor's suggestion: its number, which the visitor got on sending it (no author or values until accepted).
   ref: z.string().regex(/^[0-9A-Z]{8}$/).optional(),
+  // The edits of one form of the editor: the page of an applied part lists the waiting ones.
+  group: z.string().regex(/^form-[0-9a-f-]{36}$/).optional(),
 }));
 
 /** An item's origin as the public history names it: editor, steam, itch, excel, community. */
@@ -58,6 +60,8 @@ export function publicPendingEdits(items) {
       ...(item.applying ? {applying: true} : {}),
       // A visitor's number: an edit keeps it as `ref`, a message (a new game, news, a claim) as its own ID.
       ...(numberOf(item) ? {ref: numberOf(item)} : {}),
+      // The edits of one form of the editor: the page of an applied part lists this one as waiting.
+      ...(typeof edit?.group === "string" && edit.group ? {group: edit.group} : {}),
     }];
   }).sort((a, b) => String(b.at ?? "").localeCompare(String(a.at ?? "")) || a.key.localeCompare(b.key));
 }

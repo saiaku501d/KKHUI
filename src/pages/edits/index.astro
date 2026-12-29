@@ -9,14 +9,31 @@ import ratingsSnapshot from '../../../data/external/game-ratings.json';
 import kuliSnapshot from '../../../data/external/kuli.json';
 import curatorSnapshot from '../../../data/external/steam-curator.json';
 import {
-  allHistory, editPagePath, fieldsSummary, formatHistoryTime, historyDetail, originLabel, pendingEdits, pendingTitle, statusLabels,
+  allHistory, editPagePath, fieldLabels, formatHistoryDate, formatHistoryTime, historyDetail, originLabel, pendingEdits, statusLabels,
 } from '../../lib/edit-history';
+import MilestoneBadge from '../../components/MilestoneBadge.astro';
+import ActionIcon from '../../components/ActionIcon.astro';
+import EditIcon from '../../components/EditIcon.astro';
+import { editKindOf } from '../../lib/edit-kinds';
+import { editMilestones, milestoneFor, milestoneOf } from '../../lib/edit-milestones';
+import '../../styles/milestone-badge.css';
 
 /**
  * Edits of the whole catalog. Waiting ones: only which record, which fields, where from and when — their values stay
- * in the local review queue. Applied ones: newest first, each opening its own page with what changed.
+ * in the local review queue. The history: every applied edit, newest first, each opening its own page with what
+ * changed, with filters and pages of `pageSize` (in the browser; the page is built with the default view).
  */
-const appliedShown = 60;
+const pageSize = 50;
+/**
+ * The changed fields of a row as badges, in the middle of the row: most are a word or two. Past `chipsShown` the rest
+ * is «+N», named on hover. An added record and a visitor's message have a badge of their own.
+ */
+const chipsShown = 4;
+const chipsOf = (action: string, fields: string[]) => {
+  const labels = action === 'created' ? ['Додавання до каталогу'] : action === 'message' ? ['Повідомлення']
+    : fields.length ? fieldLabels(fields) : ['Зміна запису'];
+  return { shown: labels.slice(0, chipsShown), rest: labels.slice(chipsShown) };
+};
 // Feedback on anything the forms do not cover: the project's contact (src/lib/project-contact.ts).
 const feedbackHref = projectContact?.url;
 const subjectOf = (subject: { kind: 'game' | 'developer'; id: string } | null) => {
@@ -42,7 +59,71 @@ const waiting = pendingEdits().map(edit => ({
   edit, subject: subjectOf(edit.subject),
   label: edit.action === 'created' && edit.subject ? newSubject[edit.subject.kind] : null,
 }));
-const applied = allHistory().toSorted((a, b) => b.appliedAt.localeCompare(a.appliedAt));
+// The history reads at the time each edit was made (sent by a visitor, saved by the editor, seen by a sync), as the
+// edits waiting do: a suggestion keeps its time when it is accepted. Older entries know only when they were applied.
+const madeAt = (entry: { submittedAt?: string; appliedAt: string }) => entry.submittedAt ?? entry.appliedAt;
+const applied = allHistory().toSorted((a, b) => madeAt(b).localeCompare(madeAt(a)));
+
+/**
+ * Filters of the history, three-state as in the catalog (✓ only these, ✕ without these). The syncs (Steam, itch.io) are
+ * many and say little to a reader: left out until asked for. `count`: rows of the value in the history as built (the Worker's
+ * decided suggestions add theirs in the browser; a value with none is hidden until then).
+ */
+const count = (key: 'origin' | 'action', value: string) => applied.filter(entry => entry[key] === value).length;
+const historyFilters = [
+  { name: 'origin', label: 'Хто', options: [
+    { value: 'editor', label: 'Редактор' }, { value: 'community', label: 'Відвідувачі' },
+    { value: 'steam', label: 'Синхронізація Steam', default: 'exclude' },
+    { value: 'itch', label: 'Синхронізація itch.io', default: 'exclude' },
+    { value: 'excel', label: 'Імпорт з Excel' },
+  ].map(option => ({ ...option, count: count('origin', option.value) })) },
+  { name: 'action', label: 'Що', options: [
+    { value: 'created', label: 'Додавання запису' }, { value: 'updated', label: 'Редагування' },
+  ].map(option => ({ ...option, count: count('action', option.value) })) },
+  { name: 'decision', label: 'Рішення', options: [
+    { value: 'accepted', label: 'Прийнято', count: applied.filter(entry => !entry.adjusted).length },
+    { value: 'adjusted', label: 'Прийнято зі змінами', count: applied.filter(entry => entry.adjusted).length },
+    { value: 'rejected', label: 'Відхилено', count: 0 },
+  ] },
+] as { name: string; label: string; options: { value: string; label: string; default?: 'exclude'; count: number }[] }[];
+// The default view, as the browser shows it before any filter is touched: without the syncs, the first page.
+const leftOut = new Set(historyFilters[0].options.filter(option => option.default === 'exclude').map(option => option.value));
+const shownByDefault = applied.flatMap((entry, index) => leftOut.has(entry.origin) ? [] : [index]);
+const defaultPage = new Set(shownByDefault.slice(0, pageSize));
+
+// A milestone's badge stands on one row: the first applied part of its suggestion (a suggestion of a game's fields and
+// its description is two edits), else the one waiting; a visitor's suggestion from the Worker only when neither is here.
+const badged = new Set<string>();
+const badgedRefs = new Set<string>();
+for (const milestone of editMilestones) {
+  if (milestone.edit) { badged.add(`entry:${milestone.edit}`); continue; }
+  const first = applied.findLast(entry => entry.ref === milestone.ref);
+  const key = first ? `entry:${first.id}` : waiting.some(({ edit }) => edit.ref === milestone.ref) ? `waiting:${milestone.ref}` : '';
+  if (key) { badged.add(key); badgedRefs.add(milestone.ref!); }
+}
+
+// Milestones of the catalog's story, apart from the lists: far from the edits, in a column of their own. Each opens the page
+// of its edit (the first applied part), or, while it waits, the page of its record.
+const milestones = editMilestones.flatMap(milestone => {
+  const entry = milestone.edit ? applied.find(item => item.id === milestone.edit) : applied.findLast(item => item.ref === milestone.ref);
+  const pending = milestone.ref ? waiting.find(({ edit }) => edit.ref === milestone.ref) : undefined;
+  const subject = subjectOf(entry?.subject ?? pending?.edit.subject ?? null);
+  const at = (entry ? madeAt(entry) : undefined) ?? pending?.edit.at;
+  if (!subject || !at) return [];
+  return [{ milestone, subject, at, href: entry ? editPagePath(entry) : subject.href }];
+}).toSorted((a, b) => b.at.localeCompare(a.at));
+
+// Signs of life between edits: the latest edit of the editor and of a visitor (the time of the check of the sources
+// comes from the Worker in the browser). Each opens its edit.
+const momentOf = (iso: string) => new Intl.DateTimeFormat('uk-UA', {
+  day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Kyiv',
+}).format(new Date(iso));
+const latest = [
+  { origin: 'editor', label: 'Правка редактора' }, { origin: 'community', label: 'Правка відвідувача' },
+].flatMap(({ origin, label }) => {
+  const entry = applied.find(item => item.origin === origin);
+  return entry ? [{ label, at: madeAt(entry), href: editPagePath(entry) }] : [];
+});
 
 // Visitors' suggestions are fetched from the site's Worker in the browser, so a new one shows at once with where it
 // stands. Those already on the page (waiting in the queue or applied) are not repeated.
@@ -53,114 +134,212 @@ const live = {
   developers: Object.fromEntries(developers.map(developer => [developer.id, { name: developer.name, href: `/developers/${developer.slug}/` }])),
   developerFields: Object.fromEntries(Object.entries(developerSuggestionFields).map(([key, field]) => [key, field.label])),
   platforms: Object.fromEntries(platformChoices().map(item => [item.key, item.name])),
+  milestones: Object.fromEntries(editMilestones.flatMap(item => (item.ref && !badgedRefs.has(item.ref) ? [[item.ref, item]] : []))),
+  // A suggested field by the name the history gives it, for the sign of the edit (src/lib/edit-kinds.ts).
+  fieldPaths: Object.fromEntries([...Object.entries(suggestionFields), ...Object.entries(developerSuggestionFields)]
+    .map(([key, field]) => [key, (field as { edit?: string }).edit === 'description' ? 'catalogDescription' : field.field])),
 };
 ---
-<BaseLayout title="Долучитися" description="Як допомогти каталогу: запропонувати гру чи правку; що чекає на перевірку і що змінено останнім часом." noindex>
+<BaseLayout title="Долучитися" description="Як допомогти каталогу: запропонувати гру чи правку; що чекає на перевірку і вся історія правок." noindex>
+  {/* Three columns on a wide screen: milestones on the left (the least needed, the farthest from the rest), the edits in
+      the middle, the ways to help on the right. The side columns float along until the page ends. */}
   <main class="edits-page">
-    <h1>Долучитися</h1>
-    <p class="lead">
-      Каталог тримається на перевірених відомостях — і на тих, хто ними ділиться. Кожна пропозиція проходить перевірку;
-      свою шукай нижче за номером, отриманим після надсилання.
-    </p>
-    {/* A sign of life between edits: when the stores and other sources were last checked. */}
-    <p class="sync-status" data-sync-status data-checked-at={builtCheckedAt} hidden>
-      <span aria-hidden="true">↻</span> Джерела перевірено <time></time>
-    </p>
+    <h1 class="title">Долучитися</h1>
+    <div class="center">
+      <section aria-labelledby="waiting-title">
+        <h2 id="waiting-title">На перевірці <span data-waiting-count>{waiting.length}</span></h2>
+        <p class="empty" data-waiting-empty hidden={waiting.length > 0}>Зараз нічого не чекає на перевірку.</p>
+        {/* The list is there even when empty: visitors' suggestions are added to it in the browser. */}
+        <ul class="rows" data-waiting>
+            {waiting.map(({ edit, subject, label }) => (
+              <li data-status={edit.applying ? 'applying' : 'pending'} data-ref={edit.ref}>
+                <EditIcon kind={editKindOf(edit.action, edit.fields)} />
+                <span class="meta">
+                  {edit.at ? <time datetime={edit.at}>{formatHistoryTime(edit.at)}</time> : <span>—</span>}
+                  <span>{originLabel(edit.origin)}{edit.ref && <> · № {edit.ref}</>}</span>
+                  {badged.has(`waiting:${edit.ref}`) && <MilestoneBadge milestone={milestoneOf(edit.ref)!} />}
+                </span>
+                <span class="subject">{label ?? (subject ? <a href={subject.href}>{subject.name}</a> : 'Запис каталогу')}</span>
+                {(() => { const { shown, rest } = chipsOf(edit.action, edit.fields); return (
+                  <span class="fields">
+                    {shown.map(label => <span class="chip">{label}</span>)}
+                    {rest.length > 0 && <span class="chip more" title={rest.join(', ')}>+{rest.length}</span>}
+                  </span>
+                ); })()}
+                <span class="status">{statusLabels[edit.applying ? 'applying' : 'pending']}</span>
+              </li>
+            ))}
+        </ul>
+        <script is:inline type="application/json" data-live-suggestions set:html={JSON.stringify(live).replaceAll('<', '\\u003c')} />
+      </section>
 
-    {/* The ways to help, as buttons; the lists of edits follow. */}
-    <nav class="actions" aria-label="Як допомогти">
-      <a class="action primary" href="/suggest-game/"><strong>Запропонувати гру</strong><span>Посилання на сторінку й підтвердження, що розробник з України</span></a>
-      <a class="action" href="/suggest-developer/"><strong>Запропонувати розробника</strong><span>Назва, сторінка й підтвердження, що з України</span></a>
-      <a class="action" href="/games/"><strong>Виправити гру чи розробника</strong><span>«Редагування й історія змін» на їхній сторінці</span></a>
-      <a class="action" href="/guide/"><strong>Посібник з правок</strong><span>Що й як заповнювати</span></a>
-      <a class="action" href="/data-sources/"><strong>Що каталог збирає сам</strong><span>Steam, itch.io та інші джерела</span></a>
-      <a class="action" href="/export/"><strong>Експорт даних</strong><span>Ігри й розробники в CSV чи JSON</span></a>
-      {/* Anything the buttons do not cover: a word to the moderator in Telegram. A whole row under them. */}
-      {feedbackHref && (
-        <a class="action feedback" href={feedbackHref} target="_blank" rel="noopener noreferrer">
-          <strong>Не знайшли потрібне?</strong><span>Зворотний зв'язок — у {projectContact?.label}</span>
-        </a>
-      )}
-    </nav>
+      {/* Every decided edit: applied ones from the history, and visitors' suggestions decided in the last 30 days (from
+          the Worker, in the browser). Filters and pages work in the browser; without it the list shows the default view. */}
+      <section aria-labelledby="history-title" class="history" data-history>
+        <h2 id="history-title">Історія правок <span data-history-count>{shownByDefault.length}</span></h2>
+        {/* On a phone the filters come here, over the list (the script moves them); elsewhere they are in the right column. */}
+        <div class="filters-slot" data-filters-slot="main"></div>
+        <p class="empty" data-history-empty hidden>За цими фільтрами правок немає.</p>
+        <ul class="rows" data-history-list>
+          {applied.map((entry, index) => {
+            const subject = subjectOf(entry.subject);
+            const detail = historyDetail(entry);
+            return (
+              <li data-status="applied" data-ref={entry.ref} data-at={madeAt(entry)} data-origin={entry.origin} data-action={entry.action}
+                data-decision={entry.adjusted ? 'adjusted' : 'accepted'} hidden={!defaultPage.has(index)}>
+                <EditIcon kind={editKindOf(entry.action, entry.changes.map(change => change.field))} />
+                <span class="meta">
+                  <time datetime={madeAt(entry)}>{formatHistoryTime(madeAt(entry))}</time>
+                  {/* A visitor's suggestion keeps its number: its parts (a game's fields, its description) are seen as one. */}
+                  <span>{originLabel(entry.origin)}{detail && <> · {detail}</>}{entry.ref && <> · № {entry.ref}</>}</span>
+                  {badged.has(`entry:${entry.id}`) && <MilestoneBadge milestone={milestoneFor(entry)!} />}
+                </span>
+                <span class="subject">{subject ? <a href={subject.href}>{subject.name}</a> : 'Запис більше не існує'}</span>
+                {(() => { const { shown, rest } = chipsOf(entry.action, entry.changes.map(change => change.field)); return (<>
+                  <span class="fields">
+                    {shown.map(label => <span class="chip">{label}</span>)}
+                    {rest.length > 0 && <span class="chip more" title={rest.join(', ')}>+{rest.length}</span>}
+                  </span>
+                  {/* The whole row opens the edit: a link over it; the record's name stays a link of its own above it. */}
+                  <a class="row-link" href={editPagePath(entry)}
+                    aria-label={`Правка: ${subject?.name ?? 'запис'} — ${[...shown, ...rest].join(', ')}, ${formatHistoryTime(madeAt(entry))}`}></a>
+                </>); })()}
+                <span class="status">{statusLabels[entry.adjusted ? 'adjusted' : 'applied']}</span>
+                {entry.explanation && <span class="explanation">Пояснення модератора: {entry.explanation}</span>}
+              </li>
+            );
+          })}
+        </ul>
+        <nav class="pages" data-pages aria-label="Сторінки історії" hidden={shownByDefault.length <= pageSize}></nav>
+      </section>
+    </div>
 
-    <section aria-labelledby="waiting-title">
-      <h2 id="waiting-title">На перевірці <span data-waiting-count>{waiting.length}</span></h2>
-      <p class="empty" data-waiting-empty hidden={waiting.length > 0}>Зараз нічого не чекає на перевірку.</p>
-      {/* The list is there even when empty: visitors' suggestions are added to it in the browser. */}
-      <ul class="rows" data-waiting>
-          {waiting.map(({ edit, subject, label }) => (
-            <li data-status={edit.applying ? 'applying' : 'pending'} data-ref={edit.ref}>
-              <span class="meta">
-                {edit.at ? <time datetime={edit.at}>{formatHistoryTime(edit.at)}</time> : <span>—</span>}
-                <span>{originLabel(edit.origin)}{edit.ref && <> · № {edit.ref}</>}</span>
-              </span>
-              <span class="subject">{label ?? (subject ? <a href={subject.href}>{subject.name}</a> : 'Запис каталогу')}</span>
-              <span class="fields">{pendingTitle(edit)}</span>
-              <span class="status">{statusLabels[edit.applying ? 'applying' : 'pending']}</span>
+    <aside class="side right" aria-labelledby="actions-title">
+      <h2 id="actions-title" class="side-title">Як допомогти</h2>
+      <nav class="actions">
+        <div class="group">
+          <a class="action primary" href="/suggest-game/"><ActionIcon name="plus" />Запропонувати гру</a>
+          <a class="action" href="/suggest-developer/"><ActionIcon name="user-plus" />Запропонувати розробника</a>
+        </div>
+        <div class="group">
+          <a class="action" href="/games/"><ActionIcon name="pencil" />Виправити гру чи розробника</a>
+        </div>
+        <div class="group">
+          <a class="action" href="/guide/"><ActionIcon name="book" />Посібник з правок</a>
+          <a class="action" href="/data-sources/"><ActionIcon name="question" />Що каталог збирає сам</a>
+        </div>
+        <div class="group">
+          <a class="action" href="/export/"><ActionIcon name="download" />Експорт даних</a>
+        </div>
+        {/* Anything the buttons do not cover: a word to the moderator. */}
+        {feedbackHref && (
+          <a class="action contact" href={feedbackHref} target="_blank" rel="noopener noreferrer">
+            <ActionIcon name="telegram" /><span><small>Не знайшли потрібне?</small>Написати в {projectContact?.label}</span>
+          </a>
+        )}
+      </nav>
+      {/* The filters of the history: here, with the other things to do; on a phone over the list. */}
+      <div class="filters-slot" data-filters-slot="side">
+        <h2 id="filters-title" class="side-title">Фільтри історії</h2>
+          <form class="filters" data-filters aria-labelledby="filters-title">
+            {historyFilters.map(group => (
+              <fieldset data-filter-group={group.name} hidden={!group.options.some(option => option.count)}>
+                <legend>{group.label}</legend>
+                {group.options.map(option => (
+                  <label class="option" hidden={!option.count}>
+                    <input type="checkbox" name={group.name} value={option.value} data-default={option.default} data-state={option.default ?? ''} checked={Boolean(option.default)} />
+                    <span>{option.label} <small data-option-count>{option.count}</small></span>
+                  </label>
+                ))}
+              </fieldset>
+            ))}
+            <button type="button" class="reset" data-filters-reset hidden>Скинути фільтри</button>
+          </form>
+      </div>
+    </aside>
+
+    {/* What the page is about, in two sentences, and a sign of life between edits: when the stores and other sources
+        were last checked. On the left, out of the way of the edits. */}
+    <aside class="intro" aria-labelledby="intro-title">
+      <h2 id="intro-title" class="side-title">Як це працює</h2>
+      <p class="lead">Кожна пропозиція проходить перевірку. Свою шукай за номером, отриманим після надсилання. Якщо редактор щось уточнить, правку буде позначено «Застосовано зі змінами».</p>
+      <h2 class="side-title updates-title">Оновлення</h2>
+      <dl class="updates">
+        {builtCheckedAt && (
+          <div class="sync-status" data-sync-status data-checked-at={builtCheckedAt}>
+            <dt>Перевірка джерел</dt><dd><time datetime={builtCheckedAt}>{momentOf(builtCheckedAt)}</time></dd>
+          </div>
+        )}
+        {latest.map(({ label, at, href }) => (
+          <div><dt>{label}</dt><dd><a href={href}><time datetime={at}>{momentOf(at)}</time></a></dd></div>
+        ))}
+      </dl>
+    </aside>
+
+    {milestones.length > 0 && (
+      <aside class="milestones" aria-labelledby="milestones-title">
+        <h2 id="milestones-title" class="side-title">Віхи</h2>
+        <ol>
+          {milestones.map(({ milestone, subject, at, href }) => (
+            <li>
+              <MilestoneBadge milestone={milestone} href={href} />
+              <a class="milestone-subject" href={subject.href}>{subject.name}</a>
+              <time datetime={at}>{formatHistoryDate(at)}</time>
             </li>
           ))}
-      </ul>
-      <script is:inline type="application/json" data-live-suggestions set:html={JSON.stringify(live).replaceAll('<', '\\u003c')} />
-    </section>
-
-    <section aria-labelledby="applied-title">
-      <h2 id="applied-title">Прийняті <span>{applied.length}</span></h2>
-      {applied.length > appliedShown && (
-        <p class="note">Показано {appliedShown} останніх. Усю історію запису видно на сторінці гри чи розробника (кнопка «Редагування й історія змін» чи «Історія змін»).</p>
-      )}
-      <ul class="rows">
-        {applied.slice(0, appliedShown).map(entry => {
-          const subject = subjectOf(entry.subject);
-          const detail = historyDetail(entry);
-          return (
-            <li data-status="applied" data-ref={entry.ref}>
-              <span class="meta">
-                <time datetime={entry.appliedAt}>{formatHistoryTime(entry.appliedAt)}</time>
-                <span>{originLabel(entry.origin)}{detail && <> · {detail}</>}</span>
-              </span>
-              <span class="subject">{subject ? <a href={subject.href}>{subject.name}</a> : 'Запис більше не існує'}</span>
-              <a class="fields" href={editPagePath(entry)}>
-                {entry.action === 'created' ? 'Додано до каталогу' : fieldsSummary(entry.changes.map(change => change.field))}
-              </a>
-              <span class="status">{statusLabels.applied}</span>
-            </li>
-          );
-        })}
-      </ul>
-    </section>
+        </ol>
+      </aside>
+    )}
   </main>
 </BaseLayout>
 
 <script>
-  // The time of the latest check of the sources: the Worker's, or the one of the build when it does not answer.
+  // The time of the latest check of the sources: the page shows the one of its build; the Worker's replaces it when newer.
   const status = document.querySelector<HTMLElement>('[data-sync-status]');
   if (status) {
-    const show = (value: string | null | undefined) => {
-      const date = value ? new Date(value) : null;
-      if (!date || Number.isNaN(date.getTime())) return;
-      const time = status.querySelector('time')!;
-      time.dateTime = date.toISOString();
-      time.textContent = new Intl.DateTimeFormat('uk-UA', {
-        day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Kyiv',
-      }).format(date);
-      status.hidden = false;
+    // An older browser knows Kyiv as «Europe/Kiev».
+    const format = (date: Date) => {
+      for (const timeZone of ['Europe/Kyiv', 'Europe/Kiev']) {
+        try {
+          return new Intl.DateTimeFormat('uk-UA', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone }).format(date);
+        } catch { /* the next name */ }
+      }
+      return date.toLocaleString('uk-UA');
     };
-    const built = status.dataset.checkedAt;
+    const built = status.dataset.checkedAt ?? '';
     fetch('/api/sync-status', { headers: { accept: 'application/json' } })
       .then(response => (response.ok ? response.json() : null))
-      .then((answer: { checkedAt?: string | null } | null) => show([answer?.checkedAt, built].filter(Boolean).sort().at(-1)))
-      .catch(() => show(built));
+      .then((answer: { checkedAt?: string | null } | null) => {
+        const latest = answer?.checkedAt;
+        const date = latest ? new Date(latest) : null;
+        if (!date || Number.isNaN(date.getTime()) || latest! <= built) return;
+        const time = status.querySelector('time')!;
+        time.dateTime = date.toISOString();
+        time.textContent = format(date);
+      })
+      // Locally (astro dev / preview) there is no Worker: the time of the build stays.
+      .catch(() => {});
   }
 </script>
 
 <script>
+  import { editKindOf, editKinds } from '../../lib/edit-kinds';
+  import type { EditKind } from '../../lib/edit-kinds';
   // As formatHistoryTime in lib/edit-history (not imported: it would bring the history's data into the script).
-  const formatHistoryTime = (iso: string) => new Intl.DateTimeFormat('uk-UA', {
-    day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Kyiv',
-  }).format(new Date(iso));
+  const formatHistoryTime = (iso: string) => {
+    // An older browser knows Kyiv as «Europe/Kiev».
+    for (const timeZone of ['Europe/Kyiv', 'Europe/Kiev']) {
+      try {
+        return new Intl.DateTimeFormat('uk-UA', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone }).format(new Date(iso));
+      } catch { /* the next name */ }
+    }
+    return new Date(iso).toLocaleString('uk-UA');
+  };
 
   type Live = {
     known: { pending: string[]; applied: string[] };
+    milestones: Record<string, { label: string; about: string }>;
+    fieldPaths: Record<string, string>;
     games: Record<string, { name: string; href: string }>;
     fields: Record<string, string>;
     platforms: Record<string, string>;
@@ -168,7 +347,9 @@ const live = {
     developerFields: Record<string, string>;
   };
   type Suggestion = { ref: string; kind?: string; platform?: string; gameId?: string; developerId?: string; subjectKind?: string; subjectId?: string;
-    fields: string[]; status: string; createdAt: string };
+    fields: string[]; status: string; createdAt: string;
+    /** The moderator's public explanation of a decision: why it was changed or rejected. */
+    reason?: string };
   // What became of a suggestion, in the Worker's words: new — not taken by the moderator yet; taken — in the queue.
   const states: Record<string, { label: string; tone: string }> = {
     new: { label: 'Отримано', tone: 'pending' },
@@ -176,6 +357,13 @@ const live = {
     accepted: { label: 'Прийнято, з’явиться після оновлення сайту', tone: 'applying' },
     rejected: { label: 'Відхилено', tone: 'rejected' },
   };
+  // Suggestions the moderator answers by adding a record of their own (a new game or developer, a news item, a claim
+  // or a dispute, a material): accepting one is the end of it — no edit of the suggestion is published later.
+  const messageKinds = new Set(['game', 'new_developer', 'news', 'claim', 'dispute', 'material']);
+  const suggestionState = (item: Suggestion) => item.status === 'accepted' && messageKinds.has(item.kind ?? '')
+    ? { label: 'Прийнято', tone: 'accepted' } : states[item.status] ?? states.taken;
+  /** Decided: rejected, or accepted with nothing more to wait for. */
+  const isDecided = (item: Suggestion) => item.status === 'rejected' || (item.status === 'accepted' && messageKinds.has(item.kind ?? ''));
 
   const list = document.querySelector<HTMLElement>('[data-waiting]');
   const data = document.querySelector('[data-live-suggestions]')?.textContent;
@@ -185,6 +373,8 @@ const live = {
     if (!/^[0-9A-Z]{8}$/.test(wanted)) return false;
     const row = document.querySelector<HTMLElement>(`[data-ref="${wanted}"]`);
     if (!row) return false;
+    // In the history it may be on another page or filtered out: its page is shown.
+    if (row.closest('[data-history-list]')) reveal(row);
     row.classList.add('wanted');
     row.scrollIntoView({ block: 'center' });
     return true;
@@ -199,13 +389,34 @@ const live = {
   };
 
   const row = (item: Suggestion, live: Live) => {
-    const state = states[item.status] ?? states.taken;
+    const state = suggestionState(item);
     const li = make('li');
     li.dataset.status = state.tone;
     li.dataset.ref = item.ref;
+    // The sign of what the suggestion does: a new record, a message of its kind, or what its fields change.
+    const kind: EditKind = item.kind === 'game' || item.kind === 'new_developer' ? 'added'
+      : item.kind === 'claim' || item.kind === 'dispute' || item.kind === 'material' || item.kind === 'news' ? item.kind
+      : editKindOf('updated', item.fields.map(key => live.fieldPaths[key] ?? key));
+    const icon = Object.assign(document.createElement('span'), { className: 'edit-icon', title: editKinds[kind].label });
+    icon.dataset.kind = kind;
+    icon.setAttribute('aria-hidden', 'true');
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', editKinds[kind].path);
+    svg.append(path);
+    icon.append(svg);
+    li.append(icon);
     const meta = make('span', { className: 'meta' });
     meta.append(make('time', { dateTime: item.createdAt, textContent: formatHistoryTime(item.createdAt) }),
       make('span', { textContent: `Пропозиція відвідувача · № ${item.ref}` }));
+    // A milestone of the catalog's story: the same golden badge as the rows built with the page (a global style).
+    const milestone = live.milestones[item.ref];
+    if (milestone) {
+      const badge = Object.assign(document.createElement('span'), { className: 'milestone-badge', title: milestone.about });
+      badge.append(Object.assign(document.createElement('span'), { textContent: '★', ariaHidden: 'true' }), milestone.label);
+      meta.append(badge);
+    }
     const subject = make('span', { className: 'subject' });
     // A new game is named by where its page is, until it is added.
     // A claim or a dispute names its record by kind and ID; other suggestions by the game's or the developer's ID.
@@ -221,11 +432,153 @@ const live = {
     const names = item.kind === 'game' || item.kind === 'new_developer' ? ['Додати до каталогу'] : item.kind === 'news' ? ['Новина з Telegram']
       : item.kind === 'claim' ? ['Твердження'] : item.kind === 'dispute' ? ['Оскарження твердження']
       : item.kind === 'material' ? ['Матеріал'] : item.fields.map(key => labels[key] ?? key);
-    li.append(meta, subject, make('span', { className: 'fields', textContent: names.join(', ') || 'Правка' }),
-      make('span', { className: 'status', textContent: state.label }));
+    // The fields as badges, as in the rows built with the page: four, then «+N».
+    const fields = make('span', { className: 'fields' });
+    const chips = names.length ? names : ['Правка'];
+    fields.append(...chips.slice(0, 4).map(label => make('span', { className: 'chip', textContent: label })));
+    if (chips.length > 4) fields.append(make('span', { className: 'chip more', textContent: `+${chips.length - 4}`, title: chips.slice(4).join(', ') }));
+    li.append(meta, subject, fields, make('span', { className: 'status', textContent: state.label }));
+    if (item.reason) li.append(make('span', { className: 'explanation', textContent: `Пояснення модератора: ${item.reason}` }));
     return li;
   };
 
+  // ---- The history: three-state filters (as in the catalog: ✓ only these, ✕ without these) and pages.
+  type FilterState = '' | 'include' | 'exclude';
+  const pageSize = 50;
+  const groups = ['origin', 'action', 'decision'] as const;
+  const historyList = document.querySelector<HTMLElement>('[data-history-list]')!;
+  const filters = document.querySelector<HTMLFormElement>('[data-filters]')!;
+  const inputs = [...filters.querySelectorAll<HTMLInputElement>('input')];
+  const pages = document.querySelector<HTMLElement>('[data-pages]')!;
+  const resetButton = document.querySelector<HTMLButtonElement>('[data-filters-reset]')!;
+  let page = 1;
+
+  const rows = () => [...historyList.querySelectorAll<HTMLElement>(':scope > li')];
+  const stateOf = (input: HTMLInputElement) => (input.dataset.state ?? '') as FilterState;
+  /** The state a filter has when nothing in the address says otherwise (Steam's syncs: left out). */
+  const defaultOf = (input: HTMLInputElement) => (input.dataset.default ?? '') as FilterState;
+  const labelOf = (input: HTMLInputElement) => input.nextElementSibling?.firstChild?.textContent?.trim() ?? input.value;
+  function setState(input: HTMLInputElement, state: FilterState) {
+    input.dataset.state = state;
+    input.checked = state !== '';
+    input.setAttribute('aria-label', `${labelOf(input)}${state === 'include' ? ' — лише це' : state === 'exclude' ? ' — без цього' : ''}`);
+  }
+  const matches = (row: HTMLElement) => groups.every(name => {
+    const value = row.dataset[name] ?? '';
+    const group = inputs.filter(input => input.name === name);
+    if (group.some(input => stateOf(input) === 'exclude' && input.value === value)) return false;
+    const only = group.filter(input => stateOf(input) === 'include');
+    return !only.length || only.some(input => input.value === value);
+  });
+
+  // In the address: «name=value» for ✓, «not-name=value» for ✕, «f» when the filters differ from the default view (so
+  // that a filter left without a state is told from one left at its default); «page» past the first.
+  function readAddress() {
+    const params = new URLSearchParams(location.search);
+    const explicit = params.has('f');
+    for (const input of inputs) {
+      setState(input, !explicit ? defaultOf(input) : params.getAll(input.name).includes(input.value) ? 'include'
+        : params.getAll(`not-${input.name}`).includes(input.value) ? 'exclude' : '');
+    }
+    page = Math.max(1, Number.parseInt(params.get('page') ?? '1', 10) || 1);
+  }
+  function writeAddress() {
+    const url = new URL(location.href);
+    for (const name of ['f', 'page', ...groups.flatMap(group => [group, `not-${group}`])]) url.searchParams.delete(name);
+    if (inputs.some(input => stateOf(input) !== defaultOf(input))) {
+      url.searchParams.set('f', '1');
+      for (const input of inputs) {
+        if (stateOf(input) === 'include') url.searchParams.append(input.name, input.value);
+        else if (stateOf(input) === 'exclude') url.searchParams.append(`not-${input.name}`, input.value);
+      }
+    }
+    if (page > 1) url.searchParams.set('page', String(page));
+    history.replaceState(null, '', url);
+  }
+
+  /** Page numbers to show: the first, the last and those around the current one, with «…» between. */
+  function pageNumbers(total: number): (number | null)[] {
+    const wantedPages = [...new Set([1, total, page - 1, page, page + 1])].filter(number => number >= 1 && number <= total).sort((a, b) => a - b);
+    return wantedPages.flatMap((number, index) => index && number - wantedPages[index - 1] > 1 ? [null, number] : [number]);
+  }
+  function drawPages(total: number) {
+    pages.hidden = total <= 1;
+    if (total <= 1) return pages.replaceChildren();
+    const go = (number: number) => () => { page = number; draw(); document.getElementById('history-title')?.scrollIntoView({ block: 'start' }); };
+    const button = (text: string, number: number, label: string, current = false) => {
+      const element = make('button', { type: 'button', textContent: text, disabled: current || number < 1 || number > total, onclick: go(number) });
+      element.setAttribute('aria-label', label);
+      if (current) element.setAttribute('aria-current', 'page');
+      return element;
+    };
+    pages.replaceChildren(
+      button('←', page - 1, 'Новіші правки'),
+      ...pageNumbers(total).map(number => number === null ? make('span', { className: 'gap', textContent: '…' })
+        : button(String(number), number, `Сторінка ${number}`, number === page)),
+      button('→', page + 1, 'Старіші правки'),
+    );
+  }
+
+  /** How many rows each value has; a value with none is hidden, unless it has a state of its own. */
+  function countOptions() {
+    const all = rows();
+    for (const input of inputs) {
+      const number = all.filter(row => row.dataset[input.name] === input.value).length;
+      const label = input.closest('label')!;
+      label.querySelector('[data-option-count]')!.textContent = String(number);
+      label.hidden = !number && stateOf(input) === defaultOf(input);
+    }
+    for (const group of filters.querySelectorAll<HTMLElement>('fieldset')) group.hidden = !group.querySelector('label:not([hidden])');
+  }
+
+  function draw({ write = true } = {}) {
+    const shown = rows().filter(matches);
+    const total = Math.max(1, Math.ceil(shown.length / pageSize));
+    page = Math.min(page, total);
+    const visible = new Set(shown.slice((page - 1) * pageSize, page * pageSize));
+    for (const row of rows()) row.hidden = !visible.has(row);
+    document.querySelector('[data-history-count]')!.textContent = String(shown.length);
+    document.querySelector<HTMLElement>('[data-history-empty]')!.hidden = shown.length > 0;
+    const changed = inputs.some(input => stateOf(input) !== defaultOf(input));
+    resetButton.hidden = !changed;
+    // Filters changed from the default view stay bright: what they hide is to be seen.
+    filters.toggleAttribute('data-changed', changed);
+    drawPages(total);
+    if (write) writeAddress();
+  }
+
+  /** Shows the page of a row of the history; one the filters leave out shows with every filter off. */
+  function reveal(row: HTMLElement) {
+    if (!matches(row)) for (const input of inputs) setState(input, '');
+    page = Math.floor(rows().filter(matches).indexOf(row) / pageSize) + 1;
+    draw();
+  }
+
+  // The filters stand in the right column; on a phone (one column) over the list.
+  const phone = matchMedia('(max-width: 820px)');
+  const place = () => document.querySelector(`[data-filters-slot="${phone.matches ? 'main' : 'side'}"]`)?.append(filters);
+  place();
+  phone.addEventListener('change', place);
+
+  // «+N» shows the rest of the fields on hover, above the row's link; a click on it opens the edit all the same.
+  historyList.addEventListener('click', event => {
+    const more = (event.target as HTMLElement).closest('.chip.more');
+    if (more) more.closest('li')?.querySelector<HTMLAnchorElement>('.row-link')?.click();
+  });
+
+  const cycle: FilterState[] = ['', 'include', 'exclude'];
+  filters.addEventListener('change', event => {
+    const input = event.target as HTMLInputElement;
+    setState(input, cycle[(cycle.indexOf(stateOf(input)) + 1) % cycle.length]);
+    page = 1;
+    draw();
+  });
+  resetButton.addEventListener('click', () => { for (const input of inputs) setState(input, defaultOf(input)); page = 1; draw(); });
+  readAddress();
+  countOptions();
+  draw({ write: false });
+
+  // ---- Visitors' suggestions from the Worker: waiting ones to «На перевірці», decided ones into the history.
   if (list && data) {
     const live: Live = JSON.parse(data);
     const known = new Set([...live.known.pending, ...live.known.applied]);
@@ -236,12 +589,26 @@ const live = {
         // A suggestion already on the page (waiting or applied) is not repeated.
         const fresh = (answer?.suggestions ?? []).filter(item => /^[0-9A-Z]{8}$/.test(item.ref) && !known.has(item.ref));
         if (!fresh.length) return;
-        // Newest first, before the queue's own rows.
-        list.prepend(...fresh.map(item => row(item, live)));
-        const count = document.querySelector('[data-waiting-count]');
-        // A rejected suggestion stays listed for its author to see, but no longer waits.
-        if (count) count.textContent = String(list.querySelectorAll(':scope > li:not([data-status="rejected"])').length);
-        document.querySelector<HTMLElement>('[data-waiting-empty]')?.setAttribute('hidden', '');
+        // Waiting ones first in «На перевірці», newest first, before the queue's own rows.
+        const waiting = fresh.filter(item => !isDecided(item));
+        if (waiting.length) {
+          list.prepend(...waiting.map(item => row(item, live)));
+          const count = document.querySelector('[data-waiting-count]');
+          if (count) count.textContent = String(list.querySelectorAll(':scope > li').length);
+          document.querySelector<HTMLElement>('[data-waiting-empty]')?.setAttribute('hidden', '');
+        }
+        // Decided ones (rejected, or accepted messages) in the history, in the order of time.
+        for (const item of fresh.filter(isDecided)) {
+          const li = row(item, live);
+          Object.assign(li.dataset, {
+            at: item.createdAt, origin: 'community', decision: item.status === 'rejected' ? 'rejected' : 'accepted',
+            action: item.kind === 'game' || item.kind === 'new_developer' ? 'created' : 'updated',
+          });
+          const later = rows().find(other => (other.dataset.at ?? '') < item.createdAt);
+          historyList.insertBefore(li, later ?? null);
+        }
+        countOptions();
+        draw({ write: false });
         if (!found) highlight();
       })
       // Locally (astro dev / preview) there is no Worker: the page stays as built.
@@ -250,36 +617,167 @@ const live = {
 </script>
 
 <style>
-  .sync-status{display:flex;align-items:center;gap:6px;margin:-6px 0 16px;color:#9faec4;font-size:.82rem}
-  .sync-status time{color:#cfd8e6}
-  .edits-page{width:min(100% - 32px, 900px);margin:36px auto 54px}
+  /* «Оновлення»: when the sources were checked, the latest edit of the editor and of a visitor. */
+  .updates{display:grid;gap:8px;margin:0}
+  .updates div{display:grid;gap:1px}
+  .updates dt{color:#8f9db3;font-size:.74rem}
+  .updates dd{margin:0;color:#dbe3f1;font-size:.84rem;font-variant-numeric:tabular-nums}
+  .updates a{color:#dbe3f1;text-decoration:none}
+  .updates a:hover{color:#aec4ff;text-decoration:underline}
+  .updates-title{padding-top:6px}
+  /* Three columns on a wide screen; the side ones float along (sticky) until the page ends. On a narrower one the
+     milestones go under the edits; on a phone the ways to help come first, as a row of buttons. */
+  /* The title is an item of its own: on a narrower screen the intro goes under it, not over it. The intro spans the
+     title's row and the next: the edits start right under the title, the milestones under the intro. */
+  .edits-page{width:min(100% - 32px, 1320px);margin:36px auto 54px;display:grid;gap:0 32px;align-items:start;
+    grid-template-columns:200px minmax(0,1fr) 250px;grid-template-rows:auto auto 1fr;
+    grid-template-areas:'intro title right' 'intro center right' 'milestones center right'}
+  .title{grid-area:title}
+  .center{grid-area:center;min-width:0}
+  .side{position:sticky;top:calc(var(--header-height) + 18px);max-height:calc(100vh - var(--header-height) - 36px);overflow-y:auto;
+    scrollbar-width:thin;min-width:0}
+  .right{grid-area:right}
+  /* The left column scrolls with the page: nothing there is needed all the time. */
+  .intro{grid-area:intro}
+  .milestones{grid-area:milestones;padding-top:26px}
+  @media (max-width:1180px){
+    .edits-page{grid-template-columns:minmax(0,1fr) 240px;grid-template-rows:auto auto auto 1fr;
+      grid-template-areas:'title right' 'intro right' 'center right' 'milestones right'}
+    .intro{padding:0 0 4px}
+  }
+  @media (max-width:820px){
+    .edits-page{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:'right' 'title' 'intro' 'center' 'milestones'}
+    .right{position:static;max-height:none;margin:0 0 14px;padding:0}
+    .right .filters-slot{display:none}
+    .right .side-title{display:none}
+  }
   h1{margin:0 0 14px;line-height:1.2}
-  .actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:0 0 10px}
-  .action{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid #2c3546;border-radius:10px;background:#141a23;color:#dbe3f1;text-decoration:none}
-  .action strong{color:#eef2fb}
-  .action span{font-size:.8rem;color:#9fadc3;line-height:1.4}
+  /* The side columns' titles: small, on the line of the page's title (its first line's middle). */
+  .side-title{margin:0 0 12px;padding-top:12px;font-size:.76rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#93a3ba}
+  /* Rows, groups and the pages' bar have a display of their own: hidden ones stay hidden. */
+  .edits-page [hidden]{display:none !important}
+
+  /* The ways to help: light groups, the main one first; the contact set apart. */
+  .actions{display:grid;gap:12px}
+  .group{display:grid;gap:6px}
+  .group + .group{padding-top:12px;border-top:1px solid #ffffff12}
+  .action{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid #2c3546;border-radius:9px;background:#141a23;color:#e6ecf7;font-size:.86rem;font-weight:600;
+    text-decoration:none;line-height:1.3}
   .action:hover{border-color:#5d78c8;background:#18202c}
-  .action.primary{border-color:#4a6aa8;background:#1a2438}
-  .action.feedback{grid-column:1 / -1;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 10px;border-style:dashed}
-  .lead{margin:0 0 20px;padding:2px 0 2px 16px;border-left:3px solid #4a6aa8;color:#dbe3f1;line-height:1.6}
+  .action.primary{border-color:#4a6aa8;background:#1a2a48;color:#fff}
+  .action.contact{margin-top:4px;border-color:#2a6f96;background:linear-gradient(135deg,#123247,#14283a);color:#d9f1ff}
+  .action.contact:hover{border-color:#47a3d6}
+  .action.contact small{display:block;margin-bottom:2px;color:#8fc3df;font-size:.75rem;font-weight:500}
+  /* Lowered a little: the text's letters sit low in their line, a centred icon looks raised beside them. */
+  .action :global(.action-icon){color:#8fa6cf;position:relative;top:1px}
+  .action.primary :global(.action-icon){color:#c9d8ff}
+  .action.contact :global(.action-icon){color:#5fb7ea;width:20px;height:20px}
+  @media (max-width:820px){
+    .actions{display:flex;flex-wrap:wrap;gap:8px}
+    .group{display:contents}
+    .group + .group{padding:0;border:0}
+    .action{padding:7px 11px;font-size:.84rem}
+    .action.contact{margin:0}
+    .action.contact small{display:inline;margin:0 4px 0 0}
+  }
+
+  /* Milestones: a narrow column of small cards. */
+  .milestones .side-title{color:#c9b27a}
+  .milestones ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .milestones li{display:grid;justify-items:start;gap:4px;padding:10px 10px 9px;border:1px solid #4a3f22;border-radius:10px;
+    background:linear-gradient(160deg,#211d12,#15140f)}
+  .milestones li :global(.milestone-badge){white-space:normal;line-height:1.3;padding:3px 9px}
+  .milestone-subject{color:#eef2fb;font-size:.86rem;font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+  .milestone-subject:hover{color:#f3d27a;text-decoration:underline}
+  .milestones time{color:#a99c7a;font-size:.76rem}
+  @media (max-width:1180px){
+    .milestones ol{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+  }
+
+  /* Secondary blocks — the left column and the filters — dimmed until pointed at or focused, so that they do not draw
+     the eye from the edits and the buttons. Only where there is pointing (a phone has no hover); filters changed from the
+     default view stay bright. Dimmed, the text still reads. */
+  @media (hover: hover){
+    .intro,.milestones,.filters-slot[data-filters-slot='side']{opacity:.72;transition:opacity .25s ease}
+    .intro:hover,.intro:focus-within,.milestones:hover,.milestones:focus-within,
+    .filters-slot[data-filters-slot='side']:hover,.filters-slot[data-filters-slot='side']:focus-within,
+    .filters-slot:has(.filters[data-changed]){opacity:1}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .intro,.milestones,.filters-slot{transition:none}
+  }
+
+  /* Filters of the history: three-state chips as in the catalog. In the right column, under the buttons: a group under
+     its name; on a phone over the list, in a row. */
+  .filters-slot[data-filters-slot='side']{margin-top:20px;padding-top:4px;border-top:1px solid #ffffff12}
+  .filters{display:grid;gap:12px;margin:0}
+  .filters fieldset{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0;padding:0;border:0;min-width:0}
+  .filters legend{float:left;width:100%;margin:0 0 6px;color:#8f9db3;font-size:.76rem}
+  .filters-slot[data-filters-slot='main'] .filters{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 6px}
+  .filters-slot[data-filters-slot='main'] .filters legend{width:auto;margin:0 4px 0 0}
+  .option{position:relative;cursor:pointer}
+  .option input{position:absolute;opacity:0;inset:0;cursor:pointer}
+  .option span{display:block;border:1px solid #445067;border-radius:7px;padding:5px 8px;background:#1d2430;color:#cdd9eb;font-size:.76rem;line-height:1.2}
+  .option small{color:#8f9db3;font-size:.7rem}
+  .option input:checked + span{background:#2b5b77;border-color:#70a5c0;color:white}
+  .option input:checked + span small{color:#d7ecf7}
+  .option input[data-state='include'] + span::before{content:'✓ '}
+  .option input[data-state='exclude'] + span{background:#4a2a30;border-color:#b0707a;color:#ffd9de}
+  .option input[data-state='exclude'] + span::before{content:'✕ '}
+  .option input:focus-visible + span{outline:2px solid #b4d3ff;outline-offset:3px}
+  .reset{justify-self:start;align-self:center;border:0;background:none;padding:0;color:#aec4ff;font:inherit;font-size:.8rem;text-decoration:underline;cursor:pointer}
+
+  /* Pages of the history. */
+  /* The bar of pages floats at the bottom of the window while the list goes on, and stays under it at its end. */
+  .pages{position:sticky;bottom:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:16px 0 0;padding:10px 0 12px;
+    border-top:1px solid #ffffff14;background:#111318e8;backdrop-filter:blur(6px)}
+  .pages :global(button){min-width:34px;height:32px;padding:0 9px;border:1px solid #344055;border-radius:7px;background:#161c26;color:#dbe3f1;font:inherit;font-size:.82rem;cursor:pointer}
+  .pages :global(button:hover:not(:disabled)){border-color:#5d78c8}
+  .pages :global(button[aria-current]){background:#2b5b77;border-color:#70a5c0;color:#fff;font-weight:700;cursor:default}
+  .pages :global(button:disabled:not([aria-current])){opacity:.4;cursor:default}
+  .pages :global(.gap){color:#8f9db3;padding:0 2px}
+  .lead{margin:0 0 14px;padding:1px 0 1px 12px;border-left:3px solid #4a6aa8;color:#dbe3f1;font-size:.88rem;line-height:1.55}
   h2{margin:30px 0 10px;font-size:1.2rem}
   h2 span{color:#9fadc3;font-weight:500;font-size:.95rem;margin-left:4px}
   .empty,.note{color:#9fadc3;font-size:.9rem}
   .rows{list-style:none;margin:0;padding:0}
-  .rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;padding:10px 0;border-top:1px solid #ffffff14}
+  /* A row: the sign, then when and whose (two lines, about the sign's height), the changed fields as badges in the
+     middle, the status. On a phone the badges go under the name. */
+  .rows li{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.15fr) auto;align-items:center;gap:2px 14px;padding:10px 0;
+    border-top:1px solid #ffffff14}
+  .rows li > :global(.edit-icon){grid-column:1;grid-row:1 / span 2}
+  @media (max-width:640px){
+    .rows li{grid-template-columns:auto minmax(0,1fr) auto}
+    .rows li > :global(.edit-icon){grid-row:1 / span 3;align-self:start;margin-top:2px}
+    .rows .fields{grid-column:2;grid-row:3}
+    .rows .status{grid-column:3}
+  }
   .rows li:first-child{border-top:0}
-  .meta{display:flex;flex-wrap:wrap;gap:0 10px;font-size:.74rem;color:#9fb0c6}
+  .meta{grid-column:2;grid-row:1;display:flex;flex-wrap:wrap;gap:0 10px;font-size:.74rem;color:#9fb0c6}
   time{font-variant-numeric:tabular-nums}
-  .subject{grid-column:1;font-weight:700;overflow-wrap:anywhere}
+  .subject{grid-column:2;grid-row:2;font-weight:700;overflow-wrap:anywhere}
   .subject a{color:#eef2fb;text-decoration:none}
   .subject a:hover{color:#aec4ff;text-decoration:underline}
-  .fields{grid-column:1;font-size:.86rem;color:#c3cddc;overflow-wrap:anywhere}
-  a.fields{color:#aec4ff;text-decoration:none}
-  a.fields:hover{text-decoration:underline}
-  .status{grid-column:2;grid-row:1 / span 3;align-self:center;font-size:.7rem;font-weight:700;padding:3px 8px;border-radius:5px;white-space:nowrap;background:#1d3a2c;color:#bdf0d2}
+  .fields{grid-column:3;grid-row:1 / span 2;display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0}
+  .chip{padding:2px 7px;border:1px solid #2f3a4d;border-radius:5px;background:#1a212d;color:#c9d4e6;font-size:.74rem;line-height:1.35;
+    overflow-wrap:anywhere}
+  .chip.more{border-style:dashed;color:#9fb0c6;cursor:help}
+  /* A row of the history is one button (a link over it) that opens the edit; the record's name and a badge's hint stay
+     above it, as links and hints of their own. */
+  .rows li:has(> .row-link){position:relative;margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:9px;cursor:pointer;
+    transition:background-color .15s ease}
+  .rows li:has(> .row-link):hover{background:#18202e;box-shadow:inset 0 0 0 1px #2c3a52}
+  .rows li:has(> .row-link):hover .chip{border-color:#41557a}
+  .row-link{position:absolute;inset:0;z-index:0;border-radius:inherit}
+  .row-link:focus-visible{outline:2px solid #7ea2ff;outline-offset:-2px}
+  .rows li:has(> .row-link) :is(.subject a,.chip.more){position:relative;z-index:1}
+  .status{grid-column:4;grid-row:1 / span 2;align-self:center;font-size:.7rem;font-weight:700;padding:3px 8px;border-radius:5px;white-space:nowrap;background:#1d3a2c;color:#bdf0d2}
   [data-status='pending'] .status{background:#3d3218;color:#f5dc9d}
   [data-status='applying'] .status{background:#1e3050;color:#c3d7ff}
   [data-status='rejected'] .status{background:#2d2f36;color:#b9c0cc}
+  [data-status='accepted'] .status{background:#1d3a2c;color:#bdf0d2}
+  [data-decision='adjusted'] .status{background:#2c3a1a;color:#dcefb0}
+  .explanation{grid-column:2 / -1;grid-row:3;margin-top:3px;font-size:.8rem;line-height:1.45;color:#c4cede;white-space:pre-line;overflow-wrap:anywhere;padding-left:8px;border-left:2px solid #4a5a75}
   /* The suggestion the visitor came for (/edits/?ref=…). */
   .rows li.wanted{margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:8px;background:#1c2638;outline:1px solid #4a6aa8}
 </style>

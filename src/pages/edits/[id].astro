@@ -2,10 +2,23 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import games from '../../data/games.json';
 import developers from '../../data/developers.json';
-import { allHistory, fieldLabel, formatHistoryTime, formatHistoryValue, originDetail, originLabel, statusLabels } from '../../lib/edit-history';
+import { allHistory, editPagePath, fieldLabel, fieldLabels, formatHistoryTime, formatHistoryValue, originDetail, originLabel, pendingEdits, statusLabels } from '../../lib/edit-history';
 import type { HistoryEntry } from '../../lib/edit-history';
+import MilestoneBadge from '../../components/MilestoneBadge.astro';
+import EditIcon from '../../components/EditIcon.astro';
+import LinksList from '../../components/LinksList.astro';
+import GameCover from '../../components/GameCover.astro';
+import DeveloperAvatar from '../../components/DeveloperAvatar.astro';
+import { coverAspectRatio } from '../../lib/covers';
+import { developerLinksForGame } from '../../lib/game-resources';
+import { editKindOf } from '../../lib/edit-kinds';
+import { milestoneFor } from '../../lib/edit-milestones';
 
-/** Page of one applied edit: what changed, when, where it came from. */
+/**
+ * Page of one applied edit, in three columns as «Долучитися»: the moderator's word on it on the left, what changed in the
+ * middle, the facts of the edit (status, when it was made and applied, where from) and the record's own pages — to check
+ * the data against them — on the right.
+ */
 export function getStaticPaths() {
   return allHistory().map(entry => ({ params: { id: entry.id }, props: { entry } }));
 }
@@ -13,63 +26,191 @@ export function getStaticPaths() {
 const { entry } = Astro.props as { entry: HistoryEntry };
 const game = entry.subject.kind === 'game' ? games.find(item => item.id === entry.subject.id) : undefined;
 const developer = entry.subject.kind === 'developer' ? developers.find(item => item.id === entry.subject.id) : undefined;
+const record = game ?? developer;
 const subjectName = game ? (game.title || game.originalTitle) : developer ? developer.name : entry.subject.id;
 const subjectPath = game ? `/games/${game.slug}/` : developer ? `/developers/${developer.slug}/` : null;
-const context = { developers: new Map(developers.map(item => [item.id, item.name])), links: (game ?? developer)?.links ?? [] };
+const context = { developers: new Map(developers.map(item => [item.id, item.name])), links: record?.links ?? [] };
 const detail = originDetail(entry.sourceUrl);
 const heading = entry.action === 'created' ? 'Додано до каталогу' : 'Правка запису';
+// A milestone's badge on the first applied part of its suggestion only.
+const firstPart = entry.ref ? allHistory().filter(item => item.ref === entry.ref).toSorted((a, b) => a.appliedAt.localeCompare(b.appliedAt))[0] : entry;
+const milestone = firstPart?.id === entry.id || milestoneFor({ id: entry.id }) ? milestoneFor(entry) : undefined;
+// The record's links as its page shows them (public ones; those that no longer work folded apart); for a game also its
+// developers' pages that its page offers (Patreon and the like, where the game has none of its own).
+const resources = (game ? [...game.links, ...developerLinksForGame({ links: game.links, developerIds: game.developerIds as string[] }, developers)]
+  : record?.links ?? []) as Parameters<typeof LinksList>[0]['links'];
+const resourcesTitle = entry.subject.kind === 'game' ? 'Ресурси гри' : 'Ресурси розробника';
+// The other parts of the same form: a visitor's suggestion by its number, the editor's form by its group. Applied ones
+// open their pages; waiting ones say so.
+const sameForm = (item: { ref?: string; group?: string }) => Boolean((entry.ref && item.ref === entry.ref) || (entry.group && item.group === entry.group));
+const otherParts = [
+  ...allHistory().filter(item => item.id !== entry.id && sameForm(item)).toSorted((a, b) => a.appliedAt.localeCompare(b.appliedAt))
+    .map(item => ({ key: item.id, href: editPagePath(item), labels: item.action === 'created' ? ['Додавання до каталогу'] : fieldLabels(item.changes.map(change => change.field)),
+      state: `${statusLabels.applied} · ${formatHistoryTime(item.appliedAt)}`, waiting: false })),
+  ...pendingEdits().filter(sameForm).map(item => ({ key: item.key, href: null, labels: fieldLabels(item.fields), state: statusLabels.pending, waiting: true })),
+];
+// The record the edit changed, as a card on top of the right column: its cover or avatar, its name, a line about it.
+const recordLine = game ? [game.originalTitle !== subjectName ? game.originalTitle : '', developers.filter(item => (game.developerIds as string[]).includes(item.id)).map(item => item.name).join(', ')]
+  .filter(Boolean).join(' · ') : developer ? (developer.aliases ?? []).map((alias: { name: string }) => alias.name).slice(0, 3).join(', ') : '';
 ---
 <BaseLayout title={`${heading}: ${subjectName}`} noindex>
   <main class="edit-page">
-    {subjectPath && <a class="back" href={`${subjectPath}#edit-history`}>← Історія змін: {subjectName}</a>}
-    <h1>{heading}</h1>
-    <p class="subject">
-      {entry.subject.kind === 'game' ? 'Гра: ' : 'Розробник: '}
-      {subjectPath ? <a href={subjectPath}>{subjectName}</a> : <span>{subjectName} (запис більше не існує)</span>}
-    </p>
+    <header class="title">
+      {subjectPath && <a class="back" href={`${subjectPath}#edit-history`}>← Історія змін: {subjectName}</a>}
+      <h1><EditIcon kind={editKindOf(entry.action, entry.changes.map(change => change.field))} />{heading}</h1>
+      {milestone && <p class="milestone-line"><MilestoneBadge milestone={milestone} /><span>{milestone.about}</span></p>}
+    </header>
 
-    <dl class="facts">
-      <div><dt>Статус</dt><dd><span class="status">{statusLabels.applied}</span></dd></div>
-      <div><dt>Час</dt><dd><time datetime={entry.appliedAt}>{formatHistoryTime(entry.appliedAt)}</time></dd></div>
-      <div><dt>Походження</dt><dd>{originLabel(entry.origin)}{detail && <> · {detail}</>}</dd></div>
-      {entry.author && <div><dt>Автор пропозиції</dt><dd>{entry.author}</dd></div>}
-      {entry.sourceUrl && <div><dt>Джерело</dt><dd><a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">{entry.sourceUrl}</a></dd></div>}
-    </dl>
+    <div class="center">
+      <h2>Змінені поля <span>{entry.changes.length}</span></h2>
+      {/* An edit from before 5 December 2026: the panel's log then kept only which fields changed, not their values. */}
+      {entry.fieldsOnly && (<>
+        <p class="note">Ця правка — з перших тижнів каталогу: тоді журнал панелі записував лише, які поля змінено, без значень «було» й «стало».</p>
+        <ul class="field-names">{entry.changes.map(change => <li>{fieldLabel(change.field)}</li>)}</ul>
+      </>)}
+      {entry.valuesApproximate && (
+        <p class="note">Значення відновлено з резервних копій перших тижнів каталогу. «Стало» взято з пізнішої копії файлу: між правкою й копією файл змінювався ще чимось, тож воно може включати й пізніші зміни.</p>
+      )}
+      <ul class="changes" hidden={entry.fieldsOnly}>
+        {entry.changes.map(change => (
+          <li>
+            <h3>{fieldLabel(change.field)}</h3>
+            {!entry.fieldsOnly && (
+              <div class="values" data-action={entry.action}>
+                {entry.action === 'updated' && <div class="before"><span>Було</span><p>{formatHistoryValue(change.field, change.before, context)}</p></div>}
+                <div class="after"><span>{entry.action === 'created' ? 'Значення' : 'Стало'}</span><p>{formatHistoryValue(change.field, change.after, context)}</p></div>
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
 
-    <h2>Змінені поля <span>{entry.changes.length}</span></h2>
-    {entry.fieldsOnly && <p class="note">Для цієї давньої правки збереглися лише назви змінених полів.</p>}
-    <ul class="changes">
-      {entry.changes.map(change => (
-        <li>
-          <h3>{fieldLabel(change.field)}</h3>
-          {!entry.fieldsOnly && (
-            <div class="values" data-action={entry.action}>
-              {entry.action === 'updated' && <div class="before"><span>Було</span><p>{formatHistoryValue(change.field, change.before, context)}</p></div>}
-              <div class="after"><span>{entry.action === 'created' ? 'Значення' : 'Стало'}</span><p>{formatHistoryValue(change.field, change.after, context)}</p></div>
-            </div>
-          )}
-        </li>
-      ))}
-    </ul>
+    <aside class="side right" aria-labelledby="facts-title">
+      {/* The record the edit changed: a card of its own, the whole card leads to its page. */}
+      <h2 class="side-title">{entry.subject.kind === 'game' ? 'Гра' : 'Розробник'}</h2>
+      {subjectPath ? (
+        <a class="record" href={subjectPath} data-kind={entry.subject.kind}>
+          {game && <span class="record-cover" style={`aspect-ratio:${coverAspectRatio}`}><GameCover title={subjectName} covers={game.covers} /></span>}
+          {developer && <DeveloperAvatar developer={developer} size={56} />}
+          <span class="record-text"><strong>{subjectName}</strong>{recordLine && <small>{recordLine}</small>}</span>
+        </a>
+      ) : <p class="record gone">{subjectName} <small>Запису більше не існує.</small></p>}
+
+      <h2 id="facts-title" class="side-title">Про правку</h2>
+      <dl class="facts">
+        {/* Accepted with changes: the moderator changed the proposed values before applying them. */}
+        <div><dt>Статус</dt><dd><span class="status" data-adjusted={entry.adjusted ? '' : undefined}>{statusLabels[entry.adjusted ? 'adjusted' : 'applied']}</span></dd></div>
+        {/* When it was made (sent by a visitor, saved by the editor, seen by a sync) and when it was applied. Older
+            edits know only the second. */}
+        {entry.submittedAt && <div><dt>Подано</dt><dd><time datetime={entry.submittedAt}>{formatHistoryTime(entry.submittedAt)}</time></dd></div>}
+        <div><dt>{entry.submittedAt ? 'Прийнято' : 'Час'}</dt><dd><time datetime={entry.appliedAt}>{formatHistoryTime(entry.appliedAt)}</time></dd></div>
+        <div><dt>Походження</dt><dd>{originLabel(entry.origin)}{detail && <> · {detail}</>}</dd></div>
+        {entry.ref && <div><dt>Номер пропозиції</dt><dd>№ {entry.ref}</dd></div>}
+        {entry.author && <div><dt>Автор пропозиції</dt><dd>{entry.author}</dd></div>}
+        {entry.sourceUrl && <div><dt>Джерело</dt><dd><a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">{entry.sourceUrl}</a></dd></div>}
+      </dl>
+      {/* The other parts of the same form (one form may be several edits: the game's fields and its description). */}
+      {otherParts.length > 0 && (
+        <section class="parts" aria-labelledby="parts-title">
+          <h2 id="parts-title" class="side-title">Інші частини цієї форми</h2>
+          <ul>
+            {otherParts.map(part => {
+              const Tag = part.href ? 'a' : 'div';
+              return (
+                <li>
+                  <Tag class="part" href={part.href ?? undefined} data-waiting={part.waiting ? '' : undefined}>
+                    <span class="part-fields">{part.labels.map(label => <span class="chip">{label}</span>)}</span>
+                    <small>{part.state}</small>
+                  </Tag>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+
+      {/* The record's own pages as the catalog has them now: to check the data after the edit. */}
+      {resources.some(link => link.public) && (
+        <section class="resources" aria-labelledby="resources-title">
+          <h2 id="resources-title" class="side-title">{resourcesTitle}</h2>
+          <LinksList links={resources} showTitle={false} />
+        </section>
+      )}
+    </aside>
+
+    {/* The moderator's word on the edit (why it was changed, say), apart from what changed. */}
+    {entry.explanation && (
+      <aside class="side left" aria-labelledby="explanation-title">
+        <h2 id="explanation-title" class="side-title">Пояснення модератора</h2>
+        <p class="explanation">{entry.explanation}</p>
+      </aside>
+    )}
   </main>
 </BaseLayout>
 
 <style>
   :global(body){margin:0;background:#111318;color:#f1f3f8;font-family:system-ui,sans-serif}
   :global(a){color:#aec4ff}
-  .edit-page{max-width:900px;margin:0 auto;padding:20px 24px 48px;box-sizing:border-box}
-  .back{display:inline-block;font-size:.85rem;margin-bottom:14px}
-  h1{margin:0 0 6px;font-size:clamp(1.4rem,2.6vw,1.9rem)}
-  .subject{margin:0 0 22px;color:#aab6c8}
-  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px 20px;margin:0 0 30px;padding:14px;border:1px solid #2c3442;border-radius:10px}
+  /* Three columns as «Долучитися»; the title is an item of its own, so on a narrower screen the facts go under it. */
+  .edit-page{width:min(100% - 32px, 1320px);margin:28px auto 54px;display:grid;gap:0 32px;align-items:start;
+    grid-template-columns:220px minmax(0,1fr) 270px;grid-template-rows:auto 1fr;
+    grid-template-areas:'left title right' 'left center right'}
+  .title{grid-area:title}
+  .center{grid-area:center;min-width:0}
+  .left{grid-area:left}
+  .right{grid-area:right;position:sticky;top:calc(var(--header-height, 50px) + 18px);max-height:calc(100vh - var(--header-height, 50px) - 36px);
+    overflow-y:auto;scrollbar-width:thin}
+  @media (max-width:1100px){
+    .edit-page{grid-template-columns:minmax(0,1fr) 250px;grid-template-rows:auto auto 1fr;grid-template-areas:'title right' 'left right' 'center right'}
+  }
+  @media (max-width:760px){
+    .edit-page{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:'title' 'right' 'left' 'center'}
+    .right{position:static;max-height:none;margin-bottom:18px}
+  }
+  .back{display:inline-block;font-size:.85rem;margin-bottom:12px}
+  h1{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-size:clamp(1.4rem,2.6vw,1.9rem)}
+  .milestone-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:4px 0 10px;color:#e8d9a8;font-size:.88rem}
+  .side-title{margin:0 0 12px;padding-top:12px;font-size:.76rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#93a3ba}
+  .facts{display:grid;gap:10px;margin:0;padding:12px 14px;border:1px solid #2c3442;border-radius:10px;background:#141a23}
   .facts div{min-width:0}
-  dt{font-size:.74rem;color:#9cacbf;margin-bottom:4px}
-  dd{margin:0;font-size:.9rem;overflow-wrap:anywhere}
+  dt{font-size:.72rem;color:#9cacbf;margin-bottom:2px}
+  dd{margin:0;font-size:.88rem;overflow-wrap:anywhere}
   .status{display:inline-block;font-size:.75rem;font-weight:700;padding:3px 8px;border-radius:5px;background:#1d3a2c;color:#bdf0d2}
-  h2{font-size:1.2rem;margin:0 0 12px}
-  h2 span{font-size:.8rem;font-weight:500;color:#9fb0c6;margin-left:6px}
+  .status[data-adjusted]{background:#2c3a1a;color:#dcefb0}
+  .resources{margin-top:20px}
+  /* The other parts of the same form: each a small card — its fields as badges, its state. */
+  .parts{margin-top:20px}
+  .parts ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .part{display:grid;gap:5px;padding:9px 11px;border:1px solid #2c3442;border-radius:9px;background:#141a23;color:#dbe3f1;text-decoration:none}
+  a.part:hover{border-color:#4a6aa8;background:#18202c}
+  .part[data-waiting]{border-style:dashed}
+  .part-fields{display:flex;flex-wrap:wrap;gap:4px}
+  .chip{padding:2px 7px;border:1px solid #2f3a4d;border-radius:5px;background:#1a212d;color:#c9d4e6;font-size:.74rem;line-height:1.35}
+  .part small{color:#9cacbf;font-size:.74rem}
+  .part[data-waiting] small{color:#f5dc9d}
+  /* One resource a row: the names of the developers' pages («Patreon · Студія») are long for half the column. */
+  .resources :global(.links-list ul){grid-template-columns:minmax(0,1fr)}
+  /* The record's card: its cover or avatar beside its name — compact, so the facts stay in sight. */
+  .record{display:grid;gap:8px;margin:0 0 20px;padding:10px;border:1px solid #2c3442;border-radius:10px;background:#141a23;color:#eef2fb;
+    text-decoration:none;transition:border-color .15s ease,background-color .15s ease}
+  .record:hover{border-color:#4a6aa8;background:#18202c}
+  .record{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px}
+  .record-cover{width:84px}
+  .record-cover{display:block;border-radius:7px;overflow:hidden}
+  .record-text{display:grid;gap:2px;min-width:0}
+  .record strong{font-size:.98rem;line-height:1.3;overflow-wrap:anywhere}
+  .record small{color:#9cacbf;font-size:.76rem;line-height:1.35;overflow-wrap:anywhere}
+  .record.gone{display:grid;color:#aab6c8}
+  .explanation{margin:0;padding:10px 12px;border-left:3px solid #4a6aa8;background:#171d29;border-radius:0 8px 8px 0;font-size:.9rem;line-height:1.55;
+    white-space:pre-line;overflow-wrap:anywhere}
+  .center h2{font-size:1.2rem;margin:0 0 12px}
+  .center h2 span{font-size:.8rem;font-weight:500;color:#9fb0c6;margin-left:6px}
   .note{color:#9fb0c6;font-size:.85rem}
   .changes{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+  .changes[hidden]{display:none}
+  .field-names{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0}
+  .field-names li{padding:4px 10px;border:1px solid #2f3a4d;border-radius:6px;background:#1a212d;color:#c9d4e6;font-size:.84rem}
   h3{font-size:.92rem;margin:0 0 8px;color:#dbe4f3}
   .values{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .values[data-action='created']{grid-template-columns:1fr}
@@ -78,5 +219,5 @@ const heading = entry.action === 'created' ? 'Додано до каталогу
   .values p{margin:0;font-size:.86rem;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
   .before{background:#2a1f24;color:#f2d3d6}
   .after{background:#1b2b24;color:#d3f2e1}
-  @media(max-width:640px){.edit-page{padding:14px 14px 36px}.values{grid-template-columns:1fr}}
+  @media(max-width:640px){.values{grid-template-columns:1fr}}
 </style>
