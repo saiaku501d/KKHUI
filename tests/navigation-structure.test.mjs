@@ -158,3 +158,10 @@ test('фільтри: без опису кліків; у розробників 
   const fit = readFileSync(new URL('../src/lib/sticky-fit.ts', import.meta.url), 'utf8');
   assert.match(fit, /panel\.style\.maxHeight = `\$\{Math\.max\(160, Math\.round\(innerHeight - top - gap\)\)\}px`;/);
 });
+
+test('пошук у шапці — завширшки з праву колонку каталогу й розробників (одна змінна)', () => {
+  const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+  assert.match(read('src/layouts/BaseLayout.astro'), /--side-column: 280px;[\s\S]*?\.header-search input \{\s*box-sizing: border-box;\s*width: var\(--side-column\);/);
+  assert.match(read('src/components/GameCatalog.astro'), /\.catalog-layout\{display:grid;grid-template-columns:minmax\(0,1fr\) var\(--side-column, 280px\);/);
+  assert.match(read('src/pages/developers/index.astro'), /\.directory-layout\{display:grid;grid-template-columns:minmax\(0,1fr\) var\(--side-column, 280px\);/);
+});

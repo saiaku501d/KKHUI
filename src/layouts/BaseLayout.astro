@@ -137,6 +137,9 @@ const current = (prefix: string) => (currentPath.startsWith(prefix) ? "page" : u
 <style>
     :global(:root) {
         --header-height: 50px;
+        /* The right column of the catalog and of the developers (their filters): the header's search is as wide, so
+           that it stands right over it. */
+        --side-column: 280px;
     }
 
     /* Scrollbars in the site's colours: thin and dark, so that a panel's own scroll does not look foreign. */
@@ -248,7 +251,7 @@ const current = (prefix: string) => (currentPath.startsWith(prefix) ? "page" : u
 
     .header-search input {
         box-sizing: border-box;
-        width: 200px;
+        width: var(--side-column);
         height: 34px;
         padding: 0 10px 0 32px;
         border: 1px solid #343b4a;
@@ -257,7 +260,7 @@ const current = (prefix: string) => (currentPath.startsWith(prefix) ? "page" : u
         color: #eef2f8;
         font: inherit;
         font-size: 0.86rem;
-        transition: width 0.2s ease, border-color 0.2s ease;
+        transition: border-color 0.2s ease;
     }
 
     .header-search input::placeholder {
@@ -267,7 +270,6 @@ const current = (prefix: string) => (currentPath.startsWith(prefix) ? "page" : u
     .header-search input:focus {
         outline: none;
         border-color: #5d78c8;
-        width: 250px;
     }
 
     .header-search :global(.search-icon) {
