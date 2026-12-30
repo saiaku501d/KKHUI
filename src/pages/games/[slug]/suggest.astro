@@ -1,5 +1,5 @@
 ---
-import { getEntry } from 'astro:content';
+import { fieldHints } from '../../../lib/field-hints';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import SuggestForm from '../../../components/SuggestForm.astro';
 import games from '../../../data/games.json';
@@ -58,8 +58,8 @@ const dateOf = (slot: string): { raw: { date: string; kind: string; sourceUrl: s
   const kinds: Record<string, string> = (DATE_TYPES as Record<string, Record<string, string>>)[slot];
   return { raw: { date: item.date, kind: item.kind, sourceUrl: item.sourceUrl ?? '' }, label: `${item.date} · ${kinds[item.kind] ?? item.kind}` };
 };
-// Hints next to the fields come from the edit guide (src/content/pages/guide.md, fieldHints), with a link to its section.
-const hints = (await getEntry('pages', 'guide'))?.data.fieldHints ?? {};
+// Hints next to the fields (src/lib/field-hints.ts), each with a link to its section of the edit guide.
+const hints = fieldHints;
 // The game's links the site shows (hidden ones stay the moderator's): each may be marked as no longer working.
 const shortUrl = (url: string) => { const page = URL.parse(url); return page ? `${page.hostname.replace(/^www\./, '')}${page.pathname.replace(/\/$/, '')}` : url; };
 const gameLinks = sortLinks((game.links as GameLink[]).filter(link => link.public)).map(link => ({

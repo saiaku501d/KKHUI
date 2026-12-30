@@ -1,5 +1,5 @@
 ---
-import { getEntry } from 'astro:content';
+import { developerFieldHints } from '../../../lib/field-hints';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import SuggestForm from '../../../components/SuggestForm.astro';
 import developers from '../../../data/developers.json';
@@ -28,7 +28,7 @@ const currentValues: Record<string, string> = {
   about: developer.profile?.about?.trim() ?? '',
 };
 const currentKeys: Record<string, string> = { type: developer.type };
-const hints = (await getEntry('pages', 'guide'))?.data.developerFieldHints ?? {};
+const hints = developerFieldHints;
 // The developer's links the site shows: each may be marked as no longer working.
 const shortUrl = (url: string) => { const page = URL.parse(url); return page ? `${page.hostname.replace(/^www\./, '')}${page.pathname.replace(/\/$/, '')}` : url; };
 const linkItems = sortLinks((developer.links as DeveloperLink[]).filter(link => link.public)).map(link => ({

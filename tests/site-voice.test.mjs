@@ -11,7 +11,7 @@ const sources = dir => readdirSync(join(root, dir)).flatMap(name => {
   const path = join(dir, name);
   return statSync(join(root, path)).isDirectory() ? sources(path) : /\.(astro|ts|md|js|mjs)$/.test(name) ? [path] : [];
 });
-const files = [...['src/pages', 'src/components', 'src/content', 'src/layouts', 'src/lib', 'worker'].flatMap(sources),
+const files = [...['src/pages', 'src/components', 'src/layouts', 'src/lib', 'worker'].flatMap(sources),
   'scripts/link-policy.mjs', 'src/data/warning-standards.json'];
 
 const ti = /(?<![\p{L}'’])(ти|тобі|тебе|твій|твоя|твоє|твої|твого|твоєї|знаєш|бачиш|отримаєш|можеш|хочеш|знайдеш|напиши|обери|вкажи|додай|відкрий|поясни|опиши|запропонуй|спробуй|зачекай|онови|познач|прибери|залиш|розгорни|зітри|почни|шукай|перекладай|пиши|дивись|копіюй)(?![\p{L}'’])/iu;

@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import PlatformLabel from '../components/PlatformLabel.astro';
+import '../styles/schematic.css';
+
+/**
+ * What the catalog collects by itself, source by source, as cards: each piece of data with how it arrives — through
+ * the moderator's review, directly, or picked by hand. What people add is a row of chips under them.
+ */
+type Mode = 'review' | 'direct' | 'manual';
+const modes: Record<Mode, { label: string; about: string }> = {
+  review: { label: 'через перевірку', about: 'синхронізація пропонує зміну, приймає її модератор' },
+  direct: { label: 'напряму', about: 'оновлюється без окремої перевірки — лише повторює джерело' },
+  manual: { label: 'вручну', about: 'модератор добирає сам' },
+};
+type Item = { name: string; text?: string; mode?: Mode };
+type Source = { title: string; platform?: string; href?: string; kind?: string; items: Item[]; wide?: boolean };
+
+const sources: Source[] = [
+  { title: 'Steam', platform: 'steam', items: [
+    { name: 'Назва, розробники й видавці', text: 'розробників модератор пов\'язує зі сторінками каталогу', mode: 'review' },
+    { name: 'Дати й статус', text: 'вихід, ранній доступ, анонс', mode: 'review' },
+    { name: 'Мови', text: 'зокрема українська: інтерфейс, озвучення, субтитри', mode: 'review' },
+    { name: 'Доступність у Росії', text: 'чи закрита сторінка й чи продається гра', mode: 'review' },
+    { name: 'Короткий опис', text: 'з посиланням на повний текст', mode: 'review' },
+    { name: 'Обкладинка' },
+    { name: 'Теги', text: 'за словником українських тегів' },
+    { name: 'Новини', text: 'оголошення «лише для дорослих» — без заголовка й тексту', mode: 'direct' },
+    { name: 'Оцінки гравців', text: 'частка позитивних і кількість', mode: 'direct' },
+  ] },
+  { title: 'itch.io', platform: 'itch', items: [
+    { name: 'Повний опис', text: 'мова визначається сама', mode: 'review' },
+    { name: 'Обкладинка' },
+    { name: 'Новини', text: 'девлоги розробника', mode: 'direct' },
+    { name: 'Оцінки гравців', text: 'середня й кількість', mode: 'direct' },
+    { name: 'Автори сторінки', text: 'підказка модератору, хто розробник' },
+  ] },
+  { title: 'DLsite', platform: 'dlsite', items: [{ name: 'Оцінки гравців', text: 'зі сторінки товару', mode: 'direct' }] },
+  { title: 'F95zone', platform: 'f95zone', items: [{ name: 'Оцінки гравців', text: 'з теми гри серед її посилань; саму тему не показано', mode: 'direct' }] },
+  { title: '«Кривавий GameDev»', platform: 'steam', href: 'https://store.steampowered.com/curator/45100494/', kind: 'Куратор Steam',
+    items: [{ name: 'Відгуки', text: 'стають твердженнями на сторінках ігор' }] },
+  { title: 'КУЛІ', href: 'https://kuli.com.ua/', kind: 'Каталог української локалізації', items: [
+    { name: 'Сторінка гри й подробиці перекладу', text: 'чия локалізація, що й як перекладено; через «Ігровий пристанок» за сторінкою Steam; лише поруч з офіційною локалізацією', mode: 'direct' },
+  ] },
+  { title: 'GRAVK', href: 'https://gravk.com/', kind: 'Український сервіс трекінгу ігор', items: [
+    { name: 'Сторінки ігор і розробників', text: 'серед неофіційних ресурсів; гра — за назвою й сторінкою Steam', mode: 'direct' },
+  ] },
+  { title: 'Telegram', platform: 'telegram', items: [{ name: 'Новини', text: 'з каналів розробників: не все з каналу стосується гри', mode: 'manual' }] },
+];
+
+// What only people add, through suggestions of edits.
+const byPeople = ['Українська назва', 'Переклад назви', 'Рушій', 'Українська локалізація поза Steam', 'Рівень вмісту',
+  'Посилання на ресурси розробників', 'Ігри без сторінок у крамницях', 'Матеріали про ігри', 'Твердження й застереження'];
+---
+<BaseLayout title="Що збирається автоматично" description="Які відомості каталог хтивих українських ігор збирає сам — зі Steam, itch.io, DLsite, F95zone — і що вносять люди.">
+  <main class="sx-page">
+    <h1>Що збирається автоматично</h1>
+    <p class="sx-lead">
+      Частину відомостей каталог збирає сам: модератор регулярно запускає синхронізації. Пропонувати їх не потрібно —
+      якщо щось застаріло чи помилкове, напишіть про це в коментарі до правки.
+    </p>
+
+    <ul class="legend">
+      {(Object.entries(modes) as [Mode, typeof modes[Mode]][]).map(([key, mode]) => (
+        <li><span class="sx-badge" data-mode={key}>{mode.label}</span>{mode.about}</li>
+      ))}
+    </ul>
+
+    <h2>Джерела</h2>
+    <div class="sx-cards">
+      {sources.map(source => (
+        <section class="sx-card source">
+          <h3>
+            {source.platform ? <PlatformLabel platform={source.platform} label={source.title} href={source.href} />
+              : source.href ? <a href={source.href} target="_blank" rel="noopener noreferrer">{source.title}</a> : source.title}
+          </h3>
+          {source.kind && <p class="kind">{source.kind}</p>}
+          <ul>
+            {source.items.map(item => (
+              <li>
+                <strong>{item.name}</strong>{item.text && <span class="text"> — {item.text}</span>}
+                {item.mode && <> <span class="sx-badge" data-mode={item.mode}>{modes[item.mode].label}</span></>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+
+    <h2>Що вносять люди</h2>
+    <p>Решту вносять модератор і відвідувачі — через <a href="/guide/">пропозиції правок</a>:</p>
+    <ul class="sx-chips">{byPeople.map(item => <li>{item}</li>)}</ul>
+    <p class="sx-callout"><Icon name="history" size={16} />
+      <span>Кожна застосована зміна видна в історії змін на сторінці гри чи розробника та на <a href="/edits/">«Долучитися»</a>.</span>
+    </p>
+  </main>
+</BaseLayout>
+
+<style>
+  .legend{display:grid;gap:6px;margin:0 0 6px;font-size:.88rem;color:#c4ccda}
+  .legend li{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .source h3{font-size:1.02rem}
+  .source :global(.platform-label){font-weight:700}
+  .kind{margin:-4px 0 8px !important;font-size:.8rem !important;color:#9fb0c6 !important}
+  .text{color:#aab5c7}
+  .sx-callout{margin-top:18px}
+</style>
