@@ -93,3 +93,12 @@ test('фільтри по колу: ✓ лише це → ✕ без цього 
   assert.deepEqual([...order].sort((a, b) => a - b), order);
   assert.match(catalog, /\{allTags\.length > 0 && <details>\s*<summary>Теги/);
 });
+
+test('фільтри: стан видно лише кольором, без позначок ✓/✕ перед назвою, що зсували рядки; стан — у підписі для читачів екрана', () => {
+  const pages = ['src/components/GameCatalog.astro', 'src/pages/edits/index.astro', 'src/pages/export.astro']
+    .map(path => [path, readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')]);
+  for (const [path, source] of pages) {
+    assert.doesNotMatch(source, /data-state='(include|exclude)'\][^{]*::before\{content:/, path);
+    assert.match(source, /state === 'include' \? ' — лише це' : state === 'exclude' \? ' — без цього' : ''/, path);
+  }
+});

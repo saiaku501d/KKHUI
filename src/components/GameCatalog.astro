@@ -446,9 +446,8 @@ const displayCards = catalogGames.map(game => {
   .option{position:relative;cursor:pointer}.option input{position:absolute;opacity:0;inset:0;cursor:pointer}
   .option span{display:block;border:1px solid #445067;border-radius:7px;padding:6px 9px;background:#242c38;color:#cdd9eb;font-size:.76rem;line-height:1.2;max-width:240px;overflow-wrap:anywhere}
   .option input:checked + span{background:#2b5b77;border-color:#70a5c0;color:white}
-  .option input[data-state='include'] + span::before{content:'✓ '}
+  /* The state shows by colour only: a mark before the name would widen the button and shift the row. */
   .option input[data-state='exclude'] + span{background:#4a2a30;border-color:#b0707a;color:#ffd9de}
-  .option input[data-state='exclude'] + span::before{content:'✕ '}
   .option input:focus-visible + span{outline:2px solid #b4d3ff;outline-offset:3px}
   .selected-bar{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:14px 0}
   .selected-chips{display:flex;flex-wrap:wrap;gap:7px}
