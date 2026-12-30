@@ -6,6 +6,8 @@
 .edit-icon svg{width:16px;height:16px;stroke-width:2}
 .edit-icon[data-kind='added']{border-color:#4a6aa8;background:#3d5f9f;color:#fff}
 .edit-icon[data-kind='added'] svg{stroke-width:2.8}
+/* A game proposed to the catalog (the public table): before its page, in green as something that came in. */
+.edit-icon[data-kind='proposed']{border-color:#3b6b55;background:#15261e;color:#b5e8cf}
 .edit-icon[data-kind='cover'],.edit-icon[data-kind='avatar']{border-color:#5a4580;background:#241c33;color:#d3c2f2}
 .edit-icon[data-kind='links']{border-color:#2f6470;background:#14272c;color:#a8dbe6}
 .edit-icon[data-kind='description']{border-color:#3e4f6b;background:#1a2230;color:#c3d3ee}

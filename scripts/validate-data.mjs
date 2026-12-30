@@ -224,6 +224,13 @@ const gameSchema = z.strictObject({
     createdAt: z.iso.date().optional(),
 
     updatedAt: z.iso.date().optional(),
+
+    // When the game was proposed to the catalog: in the public table «Ігри від українців»
+    // (npm run sheet:proposals). Its history shows it as «Запропоновано до каталогу».
+    proposal: z.strictObject({
+        at: z.iso.datetime(),
+        source: z.enum(["sheet"]),
+    }).optional(),
 }).refine(
     game => Boolean(game.title || game.originalTitle),
     {

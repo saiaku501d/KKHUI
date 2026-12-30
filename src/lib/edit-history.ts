@@ -10,7 +10,7 @@ import { platformName } from './platforms.ts';
 import { inactiveSinceText } from '../../scripts/link-status.mjs';
 import { milestoneFor, milestoneOf } from './edit-milestones.ts';
 import type { Milestone } from './edit-milestones.ts';
-import { editKindOf } from './edit-kinds.ts';
+import { editKindOf, editKinds } from './edit-kinds.ts';
 import type { EditKind } from './edit-kinds.ts';
 
 type Change = { field: string; before?: unknown; after?: unknown };
@@ -185,10 +185,24 @@ export function originDetail(sourceUrl?: string): string | undefined {
   } catch { return undefined; }
 }
 
-export type HistoryStatus = 'applied' | 'adjusted' | 'pending' | 'applying' | 'rejected';
+/** `event`: something in the record's life that is not an edit (it was proposed to the catalog) — no status of its own. */
+export type HistoryStatus = 'applied' | 'adjusted' | 'pending' | 'applying' | 'rejected' | 'event';
 export const statusLabels: Record<HistoryStatus, string> = {
   applied: 'Застосовано', adjusted: 'Застосовано зі змінами', pending: 'На перевірці', applying: 'Застосовується', rejected: 'Відхилено',
+  event: '',
 };
+
+/** Where a game was proposed to the catalog (games.json `proposal`, npm run sheet:proposals). */
+export type Proposal = { at: string; source: 'sheet' };
+const proposalSources: Record<Proposal['source'], string> = { sheet: 'Таблиця «Ігри від українців»' };
+
+/** The row of a game's proposal to the catalog: when and where; it has no page of its own. */
+export function proposalRow(proposal: Proposal): HistoryRow {
+  return {
+    key: `proposal:${proposal.at}`, at: proposal.at, status: 'event', origin: proposalSources[proposal.source] ?? proposal.source,
+    title: editKinds.proposed.label, href: '', external: false, kind: 'proposed',
+  };
+}
 
 /**
  * One row of the side panel. An applied edit opens its page; an unapplied one opens the local review panel on the
@@ -284,11 +298,13 @@ export function queueRows(items: QueueItem[], kind: 'game' | 'developer', id: st
  * Rows of the side panel, newest first. `queue` holds the local review queue on the dev server, with links into the
  * panel; without it (the published site) the waiting edits come from the public list, without links.
  */
-export function historyRows(kind: 'game' | 'developer', id: string, queue: QueueItem[] = []): HistoryRow[] {
+export function historyRows(kind: 'game' | 'developer', id: string, queue: QueueItem[] = [], { proposal }: { proposal?: Proposal } = {}): HistoryRow[] {
   const waiting = queue.length ? queueRows(queue, kind, id) : pendingRows(kind, id);
   // The rejected ones: on the published site from their public records; on the dev server the queue has them.
   const turnedDown = queue.length ? [] : allRejected().filter(entry => entry.subject.kind === kind && entry.subject.id === id).map(rejectedRow);
-  const rows = [...waiting, ...historyFor(kind, id).map(appliedRow), ...turnedDown].sort((a, b) => b.at.localeCompare(a.at));
+  // The first event of a game proposed in the public table: when it was proposed.
+  const proposed = proposal ? [proposalRow(proposal)] : [];
+  const rows = [...waiting, ...historyFor(kind, id).map(appliedRow), ...turnedDown, ...proposed].sort((a, b) => b.at.localeCompare(a.at));
   // A milestone's star stands on one row: the first applied part of its suggestion, else the earliest waiting one.
   const first = new Map<Milestone, HistoryRow>();
   const order = (row: HistoryRow) => (row.status === 'applied' || row.status === 'adjusted' ? 0 : 1);

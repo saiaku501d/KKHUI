@@ -23,6 +23,7 @@ import PageSidebar from '../../../components/PageSidebar.astro';
 import PageToolbar from '../../../components/PageToolbar.astro';
 import EditHistory from '../../../components/EditHistory.astro';
 import { historyRows } from '../../../lib/edit-history';
+import type { Proposal } from '../../../lib/edit-history';
 import { localReviewQueue } from '../../../lib/local-review-queue.mjs';
 import { releaseLabels } from '../../../lib/labels';
 import { getGameTitles } from '../../../lib/game-titles';
@@ -68,7 +69,8 @@ const steamDescription: {appId: number; language: 'uk' | 'en'; text: string} | u
   ? {appId: storeDescription.appId, language: storeDescription.language, text: storeDescription.shortDescription}
   : undefined;
 const developersById = new Map(developers.map(item => [item.id, item]));
-const history = historyRows('game', game.id, localReviewQueue());
+// The game's history begins where it was proposed to the catalog (the public table), when that is known.
+const history = historyRows('game', game.id, localReviewQueue(), { proposal: (game as { proposal?: Proposal }).proposal });
 const gameDevelopers = (game.developerIds as string[]).map(id => ({
   id,
   developer: developersById.get(id),

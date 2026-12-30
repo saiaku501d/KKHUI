@@ -49,6 +49,8 @@ export const icons = {
   'user-x': { paths: ['M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z', 'M4 21a8 8 0 0 1 12.5-6.6', 'M17 17l4 4m0-4-4 4'] },
   'browser-check': { paths: ['M3 5h18v14H3z', 'M3 9h18', 'M7 7h.01', 'M10 7h.01', 'M9.5 14.5l2 2 3.5-4'] },
   inbox: { paths: ['M4 13h4l1.5 2.5h5L16 13h4', 'M5.5 5h13L20 13v6H4v-6Z'] },
+  // Something came in: a game proposed to the catalog.
+  'inbox-in': { paths: ['M4 13h4l1.5 2.5h5L16 13h4', 'M4 13v7h16v-7', 'M12 3v8.5', 'M8.5 8 12 11.5 15.5 8'] },
   fingerprint: { paths: ['M12 11v4', 'M8.5 7.5a5 5 0 0 1 8.5 3.5c0 3-.5 5.5-1.5 7.5', 'M7 11c0 2.5-.5 4.5-1.5 6', 'M12 3a8 8 0 0 1 8 8c0 1.5-.1 3-.4 4.4', 'M4 11a8 8 0 0 1 1.4-4.5'] },
 } satisfies Record<string, IconDef>;
 

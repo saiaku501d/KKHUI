@@ -39,7 +39,7 @@ const claimHref = `${panel}/warning-claims?target=${encodeURIComponent(`${kind}:
         <a href={claimHref} target="_blank" rel="noopener noreferrer"><Icon name="shield" size={16} />Додати твердження</a>
       </section>
     )}
-    <h3 class="list-title">Історія змін <span>({rows.length})</span></h3>
+    <h3 class="list-title" data-history-list>Історія змін <span>({rows.length})</span></h3>
     {rows.length === 0 && <p class="empty">Правок ще немає.</p>}
     <ol>
       {rows.map(row => (
@@ -57,7 +57,7 @@ const claimHref = `${panel}/warning-claims?target=${encodeURIComponent(`${kind}:
                   {row.milestone && <span class="milestone" title={`${row.milestone.label}. ${row.milestone.about}`} aria-label={row.milestone.label}><Icon name="star" size={13} /></span>}
                 </span>
                 <span class="fields">{row.title}</span>
-                <span class="status">{statusLabels[row.status]}</span>
+                {statusLabels[row.status] && <span class="status">{statusLabels[row.status]}</span>}
                 {row.explanation && <span class="explanation">Пояснення модератора: {row.explanation}</span>}
               </Row>
             );
@@ -70,7 +70,14 @@ const claimHref = `${panel}/warning-claims?target=${encodeURIComponent(`${kind}:
 <script>
   for (const dialog of document.querySelectorAll<HTMLDialogElement>('#edit-history')) {
     const open = () => { if (!dialog.open) dialog.showModal(); };
-    for (const button of document.querySelectorAll('[data-history-open]')) button.addEventListener('click', open);
+    // «Історія змін» in the technical row opens the panel at its list; «Редагувати» at its top, with the actions.
+    for (const button of document.querySelectorAll<HTMLElement>('[data-history-open]')) {
+      button.addEventListener('click', () => {
+        open();
+        if (button.dataset.historyTo === 'list') dialog.querySelector('[data-history-list]')?.scrollIntoView({ block: 'start' });
+        else dialog.scrollTop = 0;
+      });
+    }
     dialog.querySelector('[data-history-close]')?.addEventListener('click', () => dialog.close());
     // A click on the dimmed backdrop (outside the panel) closes it.
     dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });

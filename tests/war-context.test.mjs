@@ -54,7 +54,7 @@ test('редактор розробника, історія змін і стор
 test('панель історії: спершу створення правки, окремо — список змін', () => {
   const drawer = file('src/components/EditHistory.astro');
   const create = drawer.indexOf('<section class="create"');
-  const list = drawer.indexOf('<h3 class="list-title">Історія змін');
+  const list = drawer.indexOf('<h3 class="list-title" data-history-list>Історія змін');
   assert.ok(create > 0 && list > create && drawer.indexOf('<ol>') > list, 'кнопки над списком');
   assert.doesNotMatch(drawer, /<footer>/);
 });

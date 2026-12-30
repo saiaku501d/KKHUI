@@ -5,11 +5,12 @@
 // The signs are icons of the site (src/lib/icons.ts): the same pencil, image or link as elsewhere.
 import type { IconName } from './icons.ts';
 
-export type EditKind = 'added' | 'edit' | 'cover' | 'links' | 'description' | 'dates' | 'language' | 'ratings' | 'avatar'
+export type EditKind = 'proposed' | 'added' | 'edit' | 'cover' | 'links' | 'description' | 'dates' | 'language' | 'ratings' | 'avatar'
   | 'claim' | 'dispute' | 'material' | 'news' | 'message';
 
 /** The sign of each kind (an icon of the site) and its name for a reader. */
 export const editKinds: Record<EditKind, { label: string; icon: IconName }> = {
+  proposed: { label: 'Запропоновано до каталогу', icon: 'inbox-in' },
   added: { label: 'Додавання до каталогу', icon: 'plus' },
   edit: { label: 'Правка', icon: 'pencil' },
   cover: { label: 'Обкладинка', icon: 'image' },
