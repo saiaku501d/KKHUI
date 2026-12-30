@@ -69,8 +69,8 @@ const steamDescription: {appId: number; language: 'uk' | 'en'; text: string} | u
   ? {appId: storeDescription.appId, language: storeDescription.language, text: storeDescription.shortDescription}
   : undefined;
 const developersById = new Map(developers.map(item => [item.id, item]));
-// The game's history begins where it was proposed to the catalog (the public table), when that is known.
-const history = historyRows('game', game.id, localReviewQueue(), { proposal: (game as { proposal?: Proposal }).proposal });
+// The game's history begins where it was proposed to the catalog (the public table) and when it was added to it.
+const history = historyRows('game', game.id, localReviewQueue(), { proposal: (game as { proposal?: Proposal }).proposal, createdAt: extended.createdAt });
 const gameDevelopers = (game.developerIds as string[]).map(id => ({
   id,
   developer: developersById.get(id),

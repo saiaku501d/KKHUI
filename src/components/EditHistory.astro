@@ -1,5 +1,5 @@
 ---
-import { formatHistoryTime, statusLabels } from '../lib/edit-history';
+import { formatHistoryDate, formatHistoryTime, statusLabels } from '../lib/edit-history';
 import type { HistoryRow } from '../lib/edit-history';
 import EditIcon from './EditIcon.astro';
 import Icon from './Icon.astro';
@@ -52,7 +52,7 @@ const claimHref = `${panel}/warning-claims?target=${encodeURIComponent(`${kind}:
                 {...(row.external ? { target: '_blank', rel: 'noopener noreferrer', title: 'Відкрити в редакторській черзі' } : {})}>
                 <EditIcon kind={row.kind} small />
                 <span class="meta">
-                  <time datetime={row.at}>{row.at ? formatHistoryTime(row.at) : '—'}</time>
+                  <time datetime={row.at}>{!row.at ? '—' : row.dateOnly ? formatHistoryDate(row.at) : formatHistoryTime(row.at)}</time>
                   <span class="origin">{row.origin}{row.detail && <> · {row.detail}</>}</span>
                   {row.milestone && <span class="milestone" title={`${row.milestone.label}. ${row.milestone.about}`} aria-label={row.milestone.label}><Icon name="star" size={13} /></span>}
                 </span>

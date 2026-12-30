@@ -51,7 +51,8 @@ const aliases = (developer.aliases ?? [])
   .filter((name, index, all) => name && name !== developer.name && all.indexOf(name) === index);
 
 const developersById = new Map(developers.map(item => [item.id, item]));
-const history = historyRows('developer', developer.id, localReviewQueue());
+// The history begins with the developer's adding to the catalog (from `createdAt`, unless the history has it).
+const history = historyRows('developer', developer.id, localReviewQueue(), { createdAt: recordTimestamp.createdAt });
 const directGames = games.filter(game => (game.developerIds as string[]).includes(developer.id));
 const personCredits = isPerson
   ? participation.credits.filter(credit => credit.personId === developer.id)

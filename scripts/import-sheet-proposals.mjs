@@ -1,7 +1,9 @@
 // When each game was proposed to the catalog in the public table «Ігри від українців» (its «Ігри» tab, column
 // «Позначка часу»), written to the game as `proposal: {at, source: "sheet"}`. The history of the game shows it as
 // «Запропоновано до каталогу». Rows are matched to games by SteamID, then by the original or Ukrainian title; a game
-// that has its time already keeps it. The table's times are Kyiv time.
+// that has its time already keeps it. The table's times are Kyiv time. A time later than the game's addition to the
+// catalog is not a proposal (those games went into the table while the catalog was being made): it is left out, and
+// such a time already written is taken away — the history of those games starts with their addition.
 //
 //   npm run sheet:proposals              — read the table, write the times
 //   npm run sheet:proposals -- --dry-run — only show what would be written
@@ -11,6 +13,19 @@ import {fileURLToPath} from "node:url";
 export const sheetUrl = "https://docs.google.com/spreadsheets/d/14vb_DMTWn2njdFrNn5LgXSfFHZn1TGrT-JRTxv4JBjA";
 const gamesTab = "231805118";
 const gamesPath = fileURLToPath(new URL("../src/data/games.json", import.meta.url));
+const historyPath = fileURLToPath(new URL("../src/data/edit-history.json", import.meta.url));
+
+/** The Kyiv date of an ISO time: «2026-11-21». */
+const kyivDate = iso => new Intl.DateTimeFormat("en-CA", {timeZone: "Europe/Kyiv"}).format(new Date(iso));
+
+/**
+ * Whether a proposal came after the game was added to the catalog: after its adding in the history (to the second),
+ * or on a later day than its `createdAt` (a date only).
+ */
+export function laterThanAddition(at, game, addedAt) {
+  if (addedAt) return at > addedAt;
+  return Boolean(game.createdAt) && kyivDate(at) > game.createdAt;
+}
 
 /** Rows of a CSV text (quoted fields, doubled quotes, line breaks inside quotes). */
 export function parseCsv(text) {
@@ -80,16 +95,22 @@ async function main() {
   if (!response.ok) throw new Error(`Таблиця не відповіла: ${response.status}.`);
   const raw = await readFile(gamesPath, "utf8");
   const games = JSON.parse(raw);
+  const added = new Map(JSON.parse(await readFile(historyPath, "utf8"))
+    .filter(entry => entry.action === "created" && entry.subject.kind === "game").map(entry => [entry.subject.id, entry.appliedAt]));
   const {proposals, unmatched} = proposalsFromSheet(parseCsv(await response.text()), games);
-  let written = 0;
+  let written = 0, later = 0, removed = 0;
   for (const game of games) {
+    const late = at => laterThanAddition(at, game, added.get(game.id));
+    if (game.proposal?.source === "sheet" && late(game.proposal.at)) { delete game.proposal; removed++; continue; }
     if (!proposals[game.id] || game.proposal) continue;
+    if (late(proposals[game.id])) { later++; continue; }
     game.proposal = {at: proposals[game.id], source: "sheet"};
     written++;
   }
-  console.log(`Таблиця «Ігри від українців»: ігор ${Object.keys(proposals).length}; нових часів пропозиції ${written}.`);
+  console.log(`Таблиця «Ігри від українців»: ігор ${Object.keys(proposals).length}; нових часів пропозиції ${written}; `
+    + `пізніших за додавання до каталогу ${later + removed} (прибрано записаних: ${removed}).`);
   if (unmatched.length) console.log(`Не знайдено в каталозі: ${unmatched.join(", ")}`);
-  if (dryRun || !written) return;
+  if (dryRun || !(written + removed)) return;
   const tmp = `${gamesPath}.${process.pid}.tmp`;
   try {
     await writeFile(tmp, JSON.stringify(games, null, 2) + "\n", {flag: "wx"});

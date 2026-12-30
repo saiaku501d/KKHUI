@@ -196,6 +196,17 @@ export const statusLabels: Record<HistoryStatus, string> = {
 export type Proposal = { at: string; source: 'sheet' };
 const proposalSources: Record<Proposal['source'], string> = { sheet: 'Таблиця «Ігри від українців»' };
 
+/**
+ * The row of a record's adding to the catalog, from its `createdAt` (a date), for a record added before the history
+ * kept it (the import of the first weeks).
+ */
+export function addedRow(createdAt: string): HistoryRow {
+  return {
+    key: `added:${createdAt}`, at: createdAt, status: 'event', origin: '', title: 'Додано до каталогу', href: '', external: false,
+    kind: 'added', dateOnly: true,
+  };
+}
+
 /** The row of a game's proposal to the catalog: when and where; it has no page of its own. */
 export function proposalRow(proposal: Proposal): HistoryRow {
   return {
@@ -217,6 +228,8 @@ export type HistoryRow = {
   milestone?: Milestone;
   /** What the edit does, at a glance (src/lib/edit-kinds.ts). */
   kind: EditKind;
+  /** Known to the day only (a record's `createdAt`): shown without a time. */
+  dateOnly?: true;
 };
 const withMilestone = (ref?: string) => { const milestone = milestoneOf(ref); return milestone ? { milestone } : {}; };
 
@@ -298,13 +311,17 @@ export function queueRows(items: QueueItem[], kind: 'game' | 'developer', id: st
  * Rows of the side panel, newest first. `queue` holds the local review queue on the dev server, with links into the
  * panel; without it (the published site) the waiting edits come from the public list, without links.
  */
-export function historyRows(kind: 'game' | 'developer', id: string, queue: QueueItem[] = [], { proposal }: { proposal?: Proposal } = {}): HistoryRow[] {
+export function historyRows(kind: 'game' | 'developer', id: string, queue: QueueItem[] = [],
+  { proposal, createdAt }: { proposal?: Proposal; createdAt?: string } = {}): HistoryRow[] {
   const waiting = queue.length ? queueRows(queue, kind, id) : pendingRows(kind, id);
   // The rejected ones: on the published site from their public records; on the dev server the queue has them.
   const turnedDown = queue.length ? [] : allRejected().filter(entry => entry.subject.kind === kind && entry.subject.id === id).map(rejectedRow);
-  // The first event of a game proposed in the public table: when it was proposed.
+  // The first events: when a game was proposed in the public table, and when the record came to the catalog — from its
+  // `createdAt`, unless the history has its adding.
+  const applied = historyFor(kind, id);
   const proposed = proposal ? [proposalRow(proposal)] : [];
-  const rows = [...waiting, ...historyFor(kind, id).map(appliedRow), ...turnedDown, ...proposed].sort((a, b) => b.at.localeCompare(a.at));
+  const added = createdAt && !applied.some(entry => entry.action === 'created') ? [addedRow(createdAt)] : [];
+  const rows = [...waiting, ...applied.map(appliedRow), ...turnedDown, ...added, ...proposed].sort((a, b) => b.at.localeCompare(a.at));
   // A milestone's star stands on one row: the first applied part of its suggestion, else the earliest waiting one.
   const first = new Map<Milestone, HistoryRow>();
   const order = (row: HistoryRow) => (row.status === 'applied' || row.status === 'adjusted' ? 0 : 1);

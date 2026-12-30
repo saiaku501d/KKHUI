@@ -87,7 +87,7 @@ test('edit history: toolbar button opens a compact side panel; each applied edit
   assert.match(drawer, /location\.hash === '#edit-history'/);
   assert.doesNotMatch(drawer, /formatHistoryValue|<details/);
   for (const [source, kind] of [[page, 'game'], [developerPage, 'developer']]) {
-    assert.match(source, new RegExp(`historyRows\\('${kind}', \\w+\\.id, localReviewQueue\\(\\)(?:, \\{ proposal: [^}]+ \\})?\\)`));
+    assert.match(source, new RegExp(`historyRows\\('${kind}', \\w+\\.id, localReviewQueue\\(\\)(?:, \\{.*createdAt: \\w+\\.createdAt \\})?\\)`));
     assert.doesNotMatch(source, /historyCount/);
     assert.match(source, new RegExp(`<EditHistory rows=\\{history\\} kind="${kind}"`));
   }
