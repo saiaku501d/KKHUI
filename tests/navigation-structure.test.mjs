@@ -165,3 +165,17 @@ test('пошук у шапці — завширшки з праву колонк
   assert.match(read('src/components/GameCatalog.astro'), /\.catalog-layout\{display:grid;grid-template-columns:minmax\(0,1fr\) var\(--side-column, 280px\);/);
   assert.match(read('src/pages/developers/index.astro'), /\.directory-layout\{display:grid;grid-template-columns:minmax\(0,1fr\) var\(--side-column, 280px\);/);
 });
+
+test('іконка вкладки — «ХІ»: SVG, .ico (16, 32, 48) і квадратна PNG для телефонів', () => {
+  const read = path => readFileSync(new URL(`../${path}`, import.meta.url));
+  const layout = read('src/layouts/BaseLayout.astro').toString();
+  assert.match(layout, /<link rel="icon" href="\/favicon\.ico" sizes="16x16 32x32 48x48" \/>\s*<link rel="icon" href="\/favicon\.svg" type="image\/svg\+xml" \/>\s*<link rel="apple-touch-icon" href="\/apple-touch-icon\.png" \/>/);
+  const svg = read('public/favicon.svg').toString();
+  assert.match(svg, /<rect width="64" height="64" rx="14" fill="#3d5f9f"\/>/);
+  assert.doesNotMatch(svg, /<text/, 'літери — контурами, без шрифту');
+  const ico = read('public/favicon.ico');
+  assert.deepEqual([ico.readUInt16LE(2), ico.readUInt16LE(4)], [1, 3], 'ICO з трьома розмірами');
+  assert.deepEqual([0, 1, 2].map(index => ico[6 + index * 16]), [16, 32, 48]);
+  const png = read('public/apple-touch-icon.png');
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [180, 180]);
+});
