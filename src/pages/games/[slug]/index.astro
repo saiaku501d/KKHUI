@@ -53,6 +53,8 @@ const extended = game as typeof game & {
 };
 const titles = getGameTitles(game);
 const synonyms = (game as { synonyms?: string[] }).synonyms ?? [];
+// News come only from the channels of the game and its people (the link policy): a game without one has none to suggest.
+const newsChannels = allowedChannels(game, developers, participationData).size > 0;
 // The poster shows the engine with its version, when known: «Unreal Engine 4.27».
 const engine = getEngineBadge(extended.engine, extended.engineVersion);
 const rating = catalogWarnings.byGame.get(game.id);
@@ -99,7 +101,7 @@ const releaseYear = fullMilestone?.kind === 'full_release'
     <EditHistory rows={history} kind="game" id={game.id} actions={[
       { href: `/games/${game.slug}/suggest/`, label: 'Запропонувати правку', icon: 'pencil' },
       // News only from the channels of the game and its people (the link policy): a game without one has nothing to offer.
-      ...(allowedChannels(game, developers, participationData).size ? [{ href: `/games/${game.slug}/suggest-news/`, label: 'Запропонувати новину', icon: 'megaphone' as const }] : []),
+      ...(newsChannels ? [{ href: `/games/${game.slug}/suggest-news/`, label: 'Запропонувати новину', icon: 'megaphone' as const }] : []),
       { href: `/suggest-material/?${new URLSearchParams({ kind: 'game', id: game.id })}`, label: 'Запропонувати матеріал', icon: 'file' },
       { href: `/suggest-claim/?${new URLSearchParams({ kind: 'game', id: game.id })}`, label: 'Додати твердження', icon: 'shield' },
     ]} />
@@ -158,7 +160,7 @@ const releaseYear = fullMilestone?.kind === 'full_release'
         </section>
 
         <GameContributorCards gameId={game.id} />
-        <GameNews game={game as any} steamAppId={game.steam?.appId} />
+        <GameNews game={game as any} steamAppId={game.steam?.appId} channels={newsChannels} />
         <GameMaterials gameId={game.id} />
         <WarningStatements mode="details" rating={rating} subject={{ kind: 'game', id: game.id }} />
         <EvidenceList gameId={game.id} />

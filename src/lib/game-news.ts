@@ -38,13 +38,17 @@ const manual = (manualNewsSchema.parse(manualNews) as { gameId: string; url: str
 
 type GameWithRelease = { id: string; dates?: { releaseMilestone?: { date: string; kind: string; sourceUrl?: string | null } | null } | null };
 
+/** How many news a game's page shows before «Показати всі». */
+export const newsShown = 3;
+
 /**
- * The latest news of a game from all its sources, newest first. When there are fewer than `count`, the game's
- * release (from its dates) joins them, so that later news do not read as if out of nowhere.
+ * The latest news of a game from all its sources, newest first; `Infinity` for all of them (hand-picked ones are
+ * never cut or removed). When the game has fewer than `count` (and than its page shows), its release (from its dates)
+ * joins them, so that later news do not read as if out of nowhere.
  */
-export function newsOfGame(game: GameWithRelease, count = 3): NewsItem[] {
+export function newsOfGame(game: GameWithRelease, count = newsShown): NewsItem[] {
   const entry = Object.hasOwn(news.entries, game.id) ? news.entries[game.id] : undefined;
-  const items: NewsItem[] = [
+  const all: NewsItem[] = [
     ...(entry?.steam?.items ?? []).map(news => ({ ...news, source: 'steam' as const })),
     ...(entry?.itch?.items ?? []).map(news => ({ ...news, source: 'itch' as const })),
     ...manual.filter(news => news.gameId === game.id).map(news => ({
@@ -52,9 +56,10 @@ export function newsOfGame(game: GameWithRelease, count = 3): NewsItem[] {
       excerpt: excerpt(news.text) || null, ...(news.kind ? { kind: news.kind as NewsItem['kind'] } : {}),
       ...(news.language === 'uk' || news.language === 'en' ? { language: news.language as 'uk' | 'en' } : {}),
     })),
-  ].sort((a, b) => b.date.localeCompare(a.date)).slice(0, count);
+  ].sort((a, b) => b.date.localeCompare(a.date));
+  const items = all.slice(0, count);
   const release = game.dates?.releaseMilestone;
-  if (items.length < count && release && /^\d{4}-\d{2}-\d{2}$/.test(release.date) && release.sourceUrl
+  if (all.length < Math.min(count, newsShown) && release && /^\d{4}-\d{2}-\d{2}$/.test(release.date) && release.sourceUrl
       && !items.some(item => item.date === release.date && item.kind === 'release')) {
     items.push({
       source: 'catalog', kind: 'release', date: release.date, url: release.sourceUrl, version: null, excerpt: null,
@@ -63,6 +68,12 @@ export function newsOfGame(game: GameWithRelease, count = 3): NewsItem[] {
     items.sort((a, b) => b.date.localeCompare(a.date));
   }
   return items;
+}
+
+/** When the news of a game were last read from Steam and itch.io (by npm run sync:game-news), as dates. */
+export function newsCheckedOn(gameId: string): { steam?: string; itch?: string } {
+  const entry = Object.hasOwn(news.entries, gameId) ? news.entries[gameId] : undefined;
+  return { steam: entry?.steam?.checkedAt.slice(0, 10), itch: entry?.itch?.checkedAt.slice(0, 10) };
 }
 
 /**

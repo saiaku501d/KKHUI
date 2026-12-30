@@ -417,7 +417,8 @@ test('публічно: на перевірці — номер без підпи
 test('сторінка гри веде на форму пропозиції; форма — з Turnstile і без індексації', () => {
   const gamePage = file('src/pages/games/[slug]/index.astro');
   assert.match(gamePage, /actions=\{\[\s*\{ href: `\/games\/\$\{game\.slug\}\/suggest\/`, label: 'Запропонувати правку', icon: 'pencil' \},/, 'пропозиція — у бічній панелі');
-  assert.match(gamePage, /allowedChannels\(game, developers, participationData\)\.size \? \[\{ href: `\/games\/\$\{game\.slug\}\/suggest-news\/`, label: 'Запропонувати новину', icon: 'megaphone' as const \}\]/, 'новина — лише в гри з каналами');
+  assert.match(gamePage, /const newsChannels = allowedChannels\(game, developers, participationData\)\.size > 0;/);
+  assert.match(gamePage, /newsChannels \? \[\{ href: `\/games\/\$\{game\.slug\}\/suggest-news\/`, label: 'Запропонувати новину', icon: 'megaphone' as const \}\]/, 'новина — лише в гри з каналами');
   assert.match(gamePage, /<PageToolbar [^>]*editable \/>/);
   assert.doesNotMatch(file('src/components/PageToolbar.astro'), /suggest-link/, 'окремої кнопки поза панеллю немає');
   // The form itself is shared by games and developers; each page prepares its record's fields.
