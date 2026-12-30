@@ -67,7 +67,7 @@ test('синоніми гри: поле даних, редактор гри, п�
   assert.match(file('scripts/edit-fields.mjs'), /synonyms:"Синоніми"/);
   const editor = file('scripts/game-editor.mjs');
   assert.equal(editor.match(/\$\{synonymsField\(/g)?.length, 2, 'і правка, і нова гра');
-  assert.match(file('src/components/GameCatalog.astro'), /\.\.\.\(\(game as \{ synonyms\?: string\[\] \}\)\.synonyms \?\? \[\]\)/);
+  assert.match(file('src/lib/search-texts.ts'), /\.\.\.\(game\.synonyms \?\? \[\]\)/);
   assert.match(file('src/lib/catalog-export.ts'), /\{ id: 'synonyms', label: 'Синоніми'/);
   assert.match(file('src/pages/games/[slug]/index.astro'), /\{synonyms\.length > 0 && <p class="synonyms">Також: \{synonyms\.join\(', '\)\}<\/p>\}/);
   assert.match(file('src/pages/guide.astro'), /<dt>Синоніми<\/dt>/);

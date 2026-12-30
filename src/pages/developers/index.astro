@@ -6,6 +6,7 @@ import InlineContributors from '../../components/InlineContributors.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DeveloperCard from '../../components/DeveloperCard.astro';
 import { sortCatalogDate } from '../../lib/catalog-updated';
+import { developerSearchTexts, searchData } from '../../lib/search-texts';
 
 
 const cards = developers.map(developer => {
@@ -21,11 +22,10 @@ const cards = developers.map(developer => {
       }
     }
   }
-  const aliases = (developer.aliases ?? []).map(alias => alias.name);
   return {
     developer,
     gameCount: linked.size,
-    searchText: [developer.name, ...aliases].join(' ').toLocaleLowerCase('uk-UA'),
+    searchText: searchData(developerSearchTexts(developer)),
     type: developer.type ?? 'unknown',
     updated: sortCatalogDate(developer),
   };
@@ -116,6 +116,8 @@ const gameLinks = new Map(games.map(game => [game.id, { slug: game.slug, title: 
 
 <script>
   import { fitSticky } from '../../lib/sticky-fit';
+  import { parseSearch } from '../../lib/catalog-search';
+  import { foundBySearch } from '../../lib/search-texts';
 
   const searchInput = document.querySelector<HTMLInputElement>('#developer-search');
   const sortInput = document.querySelector<HTMLSelectElement>('#developer-sort');
@@ -130,10 +132,10 @@ const gameLinks = new Map(games.map(game => [game.id, { slug: game.slug, title: 
     const people = Array.from(document.querySelectorAll<HTMLElement>('#developer-other-people [data-inline-row]'));
     const peopleBlock = document.querySelector<HTMLElement>('#developer-other-people');
     const peopleCount = document.querySelector<HTMLElement>('#other-people-count');
-    const normalized = (value: string) => value.trim().toLocaleLowerCase('uk-UA');
     const checked = (name: string) => new Set([...facets.querySelectorAll<HTMLInputElement>(`input[name="${name}"]:checked`)].map(input => input.value));
     const update = () => {
-      const query = normalized(searchInput.value);
+      // Word by word, in Cyrillic or Latin letters (src/lib/catalog-search.ts), as in the catalog of games.
+      const terms = parseSearch(searchInput.value);
       const types = checked('type');
       const countries = checked('country');
       const order = sortInput.value;
@@ -153,7 +155,7 @@ const gameLinks = new Map(games.map(game => [game.id, { slug: game.slug, title: 
       let shown = 0;
       for (const item of sorted) {
         const ok = (!types.size || types.has(item.dataset.type ?? '')) && (!countries.size || countries.has(item.dataset.country ?? ''))
-          && (!query || normalized(item.dataset.search ?? '').includes(query));
+          && foundBySearch(item, terms);
         item.hidden = !ok;
         if (ok) shown++;
       }
@@ -163,7 +165,7 @@ const gameLinks = new Map(games.map(game => [game.id, { slug: game.slug, title: 
       for (const person of people) {
         const country = person.dataset.country || 'Не встановлено';
         const ok = (!types.size || types.has('person')) && (!countries.size || countries.has(country))
-          && (!query || normalized(person.dataset.search ?? '').includes(query));
+          && foundBySearch(person, terms);
         person.hidden = !ok;
         if (ok) peopleShown++;
       }

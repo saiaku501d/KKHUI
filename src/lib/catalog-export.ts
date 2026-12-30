@@ -26,6 +26,7 @@ import {
 import { platformKey, platformName, sortLinks } from './platforms';
 import { engineName } from '../../scripts/engines.mjs';
 import type { ExportEntity, ExportField, ExportItem, ExportRow, FilterGroup } from './export-format';
+import { developerSearchTexts, gameSearchTexts } from './search-texts';
 
 type Link = { id: string; platform: string; label?: string; url: string; roles?: string[]; public?: boolean; inactive?: { since: string; note?: string } };
 type Game = {
@@ -228,9 +229,8 @@ function gameRow(game: Game): ExportRow {
   const ratingGroup = ratingGroupOf(rating);
   return {
     values,
-    // What the catalog's search looks in, so that its «q» finds the same games here.
-    search: [game.title, game.originalTitle, game.titleTranslation ?? '', ...(game.synonyms ?? []), ...own.map(item => item.name), ...tags.map(tag => tag.label), engineName(game.engine) ?? '', game.engine ?? '', game.engineVersion ?? '']
-      .join(' ').toLocaleLowerCase('uk-UA'),
+    // What the catalog's search looks through, so that its «q» finds the same games here.
+    search: gameSearchTexts(game, { developers: own.map(item => item.name), tags: tags.map(tag => tag.label), engine: engineName(game.engine) ?? '' }),
     hasSteam: Boolean(appId),
     changed: changedOf(game),
     facets: {
@@ -330,7 +330,7 @@ function developerRow(developer: Developer): ExportRow {
   };
   return {
     values,
-    search: [developer.name, ...developer.aliases.map(alias => alias.name)].join(' ').toLocaleLowerCase('uk-UA'),
+    search: developerSearchTexts(developer),
     hasSteam: false,
     changed: changedOf(developer),
     facets: {

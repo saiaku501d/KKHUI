@@ -19,6 +19,10 @@
 - Tests: `npm test`. Data validation: `npm run validate:data`. Types: `npx astro check`.
 - `npm run build` runs `validate:data` first and fails if the data is invalid.
 
+# Search
+
+- The catalogs' search (games, developers, export) looks through `src/lib/search-texts.ts`: a new field that people would search by goes there. Spelling and transliteration are in `src/lib/catalog-search.ts`, shared with KHUK (saiaku501d/khuk): keep it the same as there, so that a fix can be copied either way.
+
 # Local panels
 
 - The user runs the local panels on their own computer (see README, "Локальні панелі"). Do not start them on the user's behalf.
