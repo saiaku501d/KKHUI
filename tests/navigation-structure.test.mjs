@@ -130,15 +130,16 @@ test('неофіційні ресурси: значок у квадраті, н�
   assert.ok(platformHasIcon('fandom') && platformHasIcon('wikipedia'));
 });
 
-test('шапка: ліворуч ігри й розробники, праворуч новини й службові; іконка в кожного; пошук веде в каталог', () => {
+test('шапка: ліворуч ігри й розробники, праворуч «Долучитися», новини й застереження, пошук — крайній праворуч', () => {
   const layout = readFileSync(new URL('../src/layouts/BaseLayout.astro', import.meta.url), 'utf8');
   const sections = layout.slice(layout.indexOf('<nav class="sections"'), layout.indexOf('</nav>', layout.indexOf('<nav class="sections"')));
   assert.deepEqual([...sections.matchAll(/href="([^"]+)"/g)].map(match => match[1]), ['/games/', '/developers/']);
   const service = layout.slice(layout.indexOf('<nav class="service"'), layout.indexOf('</nav>', layout.indexOf('<nav class="service"')));
-  assert.deepEqual([...service.matchAll(/href="([^"]+)"/g)].map(match => match[1]), ['/news/', '/edits/', '/warnings/'], 'новини — праворуч');
+  assert.deepEqual([...service.matchAll(/href="([^"]+)"/g)].map(match => match[1]), ['/edits/', '/news/', '/warnings/'], 'новини — праворуч, «Долучитися» — першим');
+  assert.ok(layout.indexOf('<form class="header-search"') > layout.indexOf('<nav class="service"'), 'пошук — після службових');
   // An icon before each word, from the site's list.
   assert.deepEqual([...(sections + service).matchAll(/<Icon name="([a-z-]+)" size=\{17\} \/>/g)].map(match => match[1]),
-    ['gamepad', 'users', 'newspaper', 'plus-circle', 'alert-triangle']);
+    ['gamepad', 'users', 'plus-circle', 'newspaper', 'alert-triangle']);
   // The search opens the catalog with the query; on a narrow screen its icon opens the catalog's own search.
   assert.match(layout, /<form class="header-search" action="\/games\/" method="get" role="search">[\s\S]*?<input id="header-search" name="q" type="search"/);
   assert.match(layout, /<a class="header-search-link" href="\/games\/#catalog-search"/);

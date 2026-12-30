@@ -72,22 +72,22 @@ const current = (prefix: string) => (currentPath.startsWith(prefix) ? "page" : u
                     <a href="/developers/" aria-current={current("/developers")}><Icon name="users" size={17} />Розробники</a>
                 </nav>
 
-                {/* A search of the catalog from anywhere: it opens the catalog with the query (as the home page does). On a
-                    narrow screen only its icon, which opens the catalog with its own search. */}
+                <nav class="service" aria-label="Новини й службові сторінки">
+                    {/* Edits show that the catalog is alive: what is being checked and what changed lately. */}
+                    <a href="/edits/" aria-current={current("/edits")}><Icon name="plus-circle" size={17} />Долучитися</a>
+                    {/* News are not a part of the catalog's content: with the service pages, on the right. */}
+                    <a href="/news/" aria-current={current("/news")}><Icon name="newspaper" size={17} />Новини</a>
+                    <a href="/warnings/" aria-current={current("/warnings")}><Icon name="alert-triangle" size={17} />Застереження</a>
+                </nav>
+
+                {/* A search of the catalog from anywhere, the last on the right: it opens the catalog with the query (as the home
+                    page does). On a narrow screen only its icon, which opens the catalog with its own search. */}
                 <form class="header-search" action="/games/" method="get" role="search">
                     <label class="sr-only" for="header-search">Пошук гри в каталозі</label>
                     <Icon name="search" size={16} class="search-icon" />
                     <input id="header-search" name="q" type="search" autocomplete="off" placeholder="Пошук гри…" />
                 </form>
                 <a class="header-search-link" href="/games/#catalog-search" aria-label="Пошук гри в каталозі"><Icon name="search" size={18} /></a>
-
-                <nav class="service" aria-label="Новини й службові сторінки">
-                    {/* News are not a part of the catalog's content: with the service pages, on the right. */}
-                    <a href="/news/" aria-current={current("/news")}><Icon name="newspaper" size={17} />Новини</a>
-                    {/* Edits show that the catalog is alive: what is being checked and what changed lately. */}
-                    <a href="/edits/" aria-current={current("/edits")}><Icon name="plus-circle" size={17} />Долучитися</a>
-                    <a href="/warnings/" aria-current={current("/warnings")}><Icon name="alert-triangle" size={17} />Застереження</a>
-                </nav>
             </div>
         </header>
 
@@ -235,9 +235,12 @@ const current = (prefix: string) => (currentPath.startsWith(prefix) ? "page" : u
         gap: 4px;
     }
 
-    /* Between the sections and the service pages: the search, pushed right. */
-    .header-search {
+    /* The service pages pushed right, the search after them, at the very right. */
+    .service {
         margin-left: auto;
+    }
+
+    .header-search {
         position: relative;
         display: flex;
         align-items: center;
@@ -277,7 +280,6 @@ const current = (prefix: string) => (currentPath.startsWith(prefix) ? "page" : u
     /* On a narrower screen, the search's icon only: it opens the catalog with its own search. */
     .header-search-link {
         display: none;
-        margin-left: auto;
         padding: 7px;
         border-radius: 7px;
         color: #9ba4b5;
