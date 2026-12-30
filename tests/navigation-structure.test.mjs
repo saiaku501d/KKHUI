@@ -129,3 +129,31 @@ test('неофіційні ресурси: значок у квадраті, н�
   assert.equal(platformFromUrl('https://uk.wikipedia.org/wiki/X'), 'wikipedia');
   assert.ok(platformHasIcon('fandom') && platformHasIcon('wikipedia'));
 });
+
+test('шапка: ліворуч ігри й розробники, праворуч новини й службові; іконка в кожного; пошук веде в каталог', () => {
+  const layout = readFileSync(new URL('../src/layouts/BaseLayout.astro', import.meta.url), 'utf8');
+  const sections = layout.slice(layout.indexOf('<nav class="sections"'), layout.indexOf('</nav>', layout.indexOf('<nav class="sections"')));
+  assert.deepEqual([...sections.matchAll(/href="([^"]+)"/g)].map(match => match[1]), ['/games/', '/developers/']);
+  const service = layout.slice(layout.indexOf('<nav class="service"'), layout.indexOf('</nav>', layout.indexOf('<nav class="service"')));
+  assert.deepEqual([...service.matchAll(/href="([^"]+)"/g)].map(match => match[1]), ['/news/', '/edits/', '/warnings/'], 'новини — праворуч');
+  // An icon before each word, from the site's list.
+  assert.deepEqual([...(sections + service).matchAll(/<Icon name="([a-z-]+)" size=\{17\} \/>/g)].map(match => match[1]),
+    ['gamepad', 'users', 'newspaper', 'plus-circle', 'alert-triangle']);
+  // The search opens the catalog with the query; on a narrow screen its icon opens the catalog's own search.
+  assert.match(layout, /<form class="header-search" action="\/games\/" method="get" role="search">[\s\S]*?<input id="header-search" name="q" type="search"/);
+  assert.match(layout, /<a class="header-search-link" href="\/games\/#catalog-search"/);
+  const catalog = readFileSync(new URL('../src/components/GameCatalog.astro', import.meta.url), 'utf8');
+  assert.match(catalog, /if \(location\.hash === '#catalog-search'\) search\.focus\(\);/);
+  assert.match(catalog, /search\.value = params\.get\('q'\) \?\? '';/, 'каталог читає запит з адреси');
+});
+
+test('фільтри: без опису кліків; у розробників приглушені до наведення; бічна панель прокручується до кінця й до прокрутки сторінки', () => {
+  const catalog = readFileSync(new URL('../src/components/GameCatalog.astro', import.meta.url), 'utf8');
+  assert.match(catalog, /<div class="facets-heading"><h2>Фільтри<\/h2><\/div>/);
+  assert.doesNotMatch(catalog, /Клік — ✓ лише це/);
+  const developers = readFileSync(new URL('../src/pages/developers/index.astro', import.meta.url), 'utf8');
+  assert.match(developers, /@media \(hover: hover\)\{\s*\.facets\{opacity:\.72;transition:opacity \.25s ease\}\s*\.facets:hover,\.facets:focus-within,\.facets:has\(input:checked\)\{opacity:1\}/);
+  for (const source of [catalog, developers]) assert.match(source, /fitSticky\(facets\)/);
+  const fit = readFileSync(new URL('../src/lib/sticky-fit.ts', import.meta.url), 'utf8');
+  assert.match(fit, /panel\.style\.maxHeight = `\$\{Math\.max\(160, Math\.round\(innerHeight - top - gap\)\)\}px`;/);
+});

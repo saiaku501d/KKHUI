@@ -172,7 +172,7 @@ const displayCards = catalogGames.map(game => {
     </div>
 
     <aside id="catalog-facets" class="facets" aria-label="Фільтри каталогу">
-      <div class="facets-heading"><h2>Фільтри</h2><span>Клік — ✓ лише це, ще клік — ✕ без цього, третій — скинути. У групі — будь-яке з ✓.</span></div>
+      <div class="facets-heading"><h2>Фільтри</h2></div>
       <details open>
         <summary>Статус <span>{allStatuses.length}</span></summary>
         <fieldset data-filter-group="status"><legend class="sr-only">Статус</legend>
@@ -249,6 +249,7 @@ const displayCards = catalogGames.map(game => {
 
 <script>
   import { compareCatalogCards, defaultCatalogSort, getCatalogSort } from '../lib/catalog-sort';
+  import { fitSticky } from '../lib/sticky-fit';
 
   const root = document.getElementById('game-catalog');
   if (root) {
@@ -259,6 +260,8 @@ const displayCards = catalogGames.map(game => {
     type FilterState = '' | 'include' | 'exclude';
     const states: FilterState[] = ['', 'include', 'exclude'];
     const facets = root.querySelector<HTMLElement>('#catalog-facets');
+    // The filters scroll to their end before the page is scrolled too.
+    if (facets) fitSticky(facets);
     const inputs = [...root.querySelectorAll<HTMLInputElement>('input[type="checkbox"][name]')];
     const search = root.querySelector<HTMLInputElement>('#catalog-search')!;
     const sort = root.querySelector<HTMLSelectElement>('#catalog-sort')!;
@@ -405,6 +408,8 @@ const displayCards = catalogGames.map(game => {
     });
     window.addEventListener('popstate', readUrl);
     readUrl();
+    // The header's search icon (a narrow screen) comes here with #catalog-search: straight to typing.
+    if (location.hash === '#catalog-search') search.focus();
   }
 </script>
 <style>

@@ -115,12 +115,15 @@ const gameLinks = new Map(games.map(game => [game.id, { slug: game.slug, title: 
 </BaseLayout>
 
 <script>
+  import { fitSticky } from '../../lib/sticky-fit';
+
   const searchInput = document.querySelector<HTMLInputElement>('#developer-search');
   const sortInput = document.querySelector<HTMLSelectElement>('#developer-sort');
   const results = document.querySelector<HTMLElement>('#developer-results');
   const resultCount = document.querySelector<HTMLElement>('#developer-result-count');
   const empty = document.querySelector<HTMLElement>('#developer-empty');
   const facets = document.querySelector<HTMLElement>('#developer-facets');
+  if (facets) fitSticky(facets);
   const mobileFilters = document.querySelector<HTMLButtonElement>('#developer-mobile-filters');
   if (searchInput && sortInput && results && resultCount && empty && facets) {
     const items = Array.from(results.querySelectorAll<HTMLElement>('[data-developer-card]'));
@@ -202,6 +205,13 @@ const gameLinks = new Map(games.map(game => [game.id, { slug: game.slug, title: 
   .other-people h2{font-size:1.2rem;margin:0 0 8px;}
   .other-people :global([data-inline-row][hidden]){display:none;}
   .facets{position:sticky;top:calc(var(--header-height) + 12px);max-height:calc(100vh - var(--header-height) - 24px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;min-width:0;padding:14px;background:#1b2029;border:1px solid #303c4c;border-radius:10px;}
+  /* The filters stay out of the way of the list until pointed at (as on «Долучитися»); one ticked stays bright. Only
+     where there is pointing: a phone has no hover. */
+  @media (hover: hover){
+    .facets{opacity:.72;transition:opacity .25s ease}
+    .facets:hover,.facets:focus-within,.facets:has(input:checked){opacity:1}
+  }
+  @media (prefers-reduced-motion: reduce){ .facets{transition:none} }
   .facets-heading{margin-bottom:10px;}.facets-heading h2{font-size:1.05rem;margin:0 0 3px;}.facets-heading span{font-size:.69rem;color:#9aaac0;}
   details{border-top:1px solid #354051;padding:10px 0;}
   summary{cursor:pointer;display:flex;justify-content:space-between;gap:10px;font-size:.87rem;font-weight:650;}
