@@ -314,7 +314,7 @@ export async function renderGameEditor(id, csrfToken, notice = "") {
     <input type="hidden" name="developerVersion" value="${esc(developerVersion)}">
     <section class="card"><h3>Основна інформація</h3>
       <div class="grid">
-        <div class="field"><label for="title">Українська назва (за наявності)</label><input id="title" name="title" maxlength="300" value="${esc(game.title)}"><small>Якщо українську назву не встановлено, залиш порожнім.</small></div>
+        <div class="field"><label for="title">Українська назва (за наявності)</label><input id="title" name="title" maxlength="300" value="${esc(game.title)}"><small>Лише з крамниці чи офіційних соцмереж гри, або за рішенням розробника (є звернення чи інший доказ). Інакше — «Переклад назви»; немає — порожнє.</small></div>
         <div class="field"><label for="originalTitle">Оригінальна назва</label><input id="originalTitle" name="originalTitle" maxlength="300" value="${esc(game.originalTitle)}"><small>Зазвичай англійською. Відображається під українською або замість неї.</small></div>
         ${titleTranslationField(game.titleTranslation)}
         <div class="field"><label for="releaseStatus">Статус релізу</label><select id="releaseStatus" name="releaseStatus">${options(releaseLabels,game.releaseStatus)}</select></div>
@@ -551,7 +551,7 @@ export async function renderNewGame(csrfToken, { link = "" } = {}) {
     <input type="hidden" name="developerVersion" value="${esc(developerVersion)}">
     <section class="card"><h3>Основні дані</h3>
       <div class="grid">
-        <div class="field"><label for="title">Українська назва (якщо є)</label><input id="title" name="title" maxlength="300" autocomplete="off"><small>Не генерується автоматичним перекладом.</small></div>
+        <div class="field"><label for="title">Українська назва (якщо є)</label><input id="title" name="title" maxlength="300" autocomplete="off"><small>Лише з крамниці чи офіційних соцмереж гри, або за рішенням розробника (є звернення чи інший доказ). Інакше — «Переклад назви». Не генерується автоматично.</small></div>
         <div class="field"><label for="originalTitle">Оригінальна назва (зазвичай англійська)</label><input id="originalTitle" name="originalTitle" maxlength="300" autocomplete="off" autofocus><small>Потрібно вказати хоча б одну назву.</small></div>
         ${titleTranslationField()}
         <div class="field"><label for="steamId">Steam AppID (необов'язково)</label><input id="steamId" name="steamId" inputmode="numeric" pattern="[1-9][0-9]*" placeholder="123456"><small>Можна не заповнювати: AppID візьметься з посилання на сторінку гри в Steam. Після створення запусти синхронізацію Steam.</small></div>
