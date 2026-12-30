@@ -42,6 +42,18 @@ function readEngine(form) {
 }
 const titleTranslationField = (value = "") => `<div class="field"><label for="titleTranslation">Переклад назви (необов'язково)</label><input id="titleTranslation" name="titleTranslation" maxlength="300" value="${esc(value)}" autocomplete="off"><small>Неофіційний переклад для розуміння назви. На сайті — дрібним курсивом після назви й лише тоді, коли української назви немає; ще знаходиться пошуком.</small></div>`;
 const readTitleTranslation = (form) => form.has("titleTranslation") ? exactlyOne(form, "titleTranslation").trim() : "";
+// Other names of the game, for the search only: one a line, each once.
+const synonymsField = (names = []) => `<div class="field"><label for="synonyms">Синоніми (необов'язково, по одному в рядку)</label><textarea id="synonyms" name="synonyms" rows="2">${esc(names.join("\n"))}</textarea><small>Інші назви для пошуку: неофіційні українські, скорочення. Сюди — запропонована «українська назва», якої немає в крамницях чи офіційних соцмережах і на яку немає рішення розробника.</small></div>`;
+function readSynonyms(form) {
+  if (!form.has("synonyms")) return [];
+  const names = [];
+  for (const name of exactlyOne(form, "synonyms").split(/\r?\n/).map(line => line.trim()).filter(Boolean)) {
+    if (name.length > 200) throw problem("Синонім — не більше 200 символів.");
+    if (!names.some(other => other.toLocaleLowerCase("uk") === name.toLocaleLowerCase("uk"))) names.push(name);
+  }
+  if (names.length > 20) throw problem("Синонімів — не більше 20.");
+  return names;
+}
 const adultLevelLabels = adultContentLabels;
 const adultContentFields = (adult = { level: "explicit" }) => `
         <div class="field"><label for="adultLevel">Вміст</label><select id="adultLevel" name="adultLevel">${options(adultLevelLabels, adult.level)}</select>
@@ -314,9 +326,10 @@ export async function renderGameEditor(id, csrfToken, notice = "") {
     <input type="hidden" name="developerVersion" value="${esc(developerVersion)}">
     <section class="card"><h3>Основна інформація</h3>
       <div class="grid">
-        <div class="field"><label for="title">Українська назва (за наявності)</label><input id="title" name="title" maxlength="300" value="${esc(game.title)}"><small>Лише з крамниці чи офіційних соцмереж гри, або за рішенням розробника (є звернення чи інший доказ). Інакше — «Переклад назви»; немає — порожнє.</small></div>
+        <div class="field"><label for="title">Українська назва (за наявності)</label><input id="title" name="title" maxlength="300" value="${esc(game.title)}"><small>Лише з крамниці чи офіційних соцмереж гри, або за рішенням розробника (є звернення чи інший доказ). Інакше — «Переклад назви» чи «Синоніми»; немає — порожнє.</small></div>
         <div class="field"><label for="originalTitle">Оригінальна назва</label><input id="originalTitle" name="originalTitle" maxlength="300" value="${esc(game.originalTitle)}"><small>Зазвичай англійською. Відображається під українською або замість неї.</small></div>
         ${titleTranslationField(game.titleTranslation)}
+        ${synonymsField(game.synonyms)}
         <div class="field"><label for="releaseStatus">Статус релізу</label><select id="releaseStatus" name="releaseStatus">${options(releaseLabels,game.releaseStatus)}</select></div>
         <div class="field"><label for="engine">Рушій (якщо встановлено)</label><input id="engine" name="engine" list="engine-presets" maxlength="80" value="${esc(game.engine ?? '')}" placeholder="Ren'Py, Unity, Godot…"></div>
         ${engineVersionField(game.engineVersion)}
@@ -490,6 +503,7 @@ export async function saveGameFromForm(form) {
     title,
     originalTitle,
     titleTranslation: titleTranslation || undefined,
+    synonyms: readSynonyms(form),
     developerIds,
     releaseStatus,
     engine,
@@ -510,6 +524,7 @@ export async function saveGameFromForm(form) {
   };
   if (!nextGame.sourceDescriptions.length) delete nextGame.sourceDescriptions;
   if (!nextGame.titleTranslation) delete nextGame.titleTranslation;
+  if (!nextGame.synonyms.length) delete nextGame.synonyms;
   if (!nextGame.trash) delete nextGame.trash;
   if (!nextGame.ratings.length) delete nextGame.ratings;
 
@@ -551,9 +566,10 @@ export async function renderNewGame(csrfToken, { link = "" } = {}) {
     <input type="hidden" name="developerVersion" value="${esc(developerVersion)}">
     <section class="card"><h3>Основні дані</h3>
       <div class="grid">
-        <div class="field"><label for="title">Українська назва (якщо є)</label><input id="title" name="title" maxlength="300" autocomplete="off"><small>Лише з крамниці чи офіційних соцмереж гри, або за рішенням розробника (є звернення чи інший доказ). Інакше — «Переклад назви». Не генерується автоматично.</small></div>
+        <div class="field"><label for="title">Українська назва (якщо є)</label><input id="title" name="title" maxlength="300" autocomplete="off"><small>Лише з крамниці чи офіційних соцмереж гри, або за рішенням розробника (є звернення чи інший доказ). Інакше — «Переклад назви» чи «Синоніми». Не генерується автоматично.</small></div>
         <div class="field"><label for="originalTitle">Оригінальна назва (зазвичай англійська)</label><input id="originalTitle" name="originalTitle" maxlength="300" autocomplete="off" autofocus><small>Потрібно вказати хоча б одну назву.</small></div>
         ${titleTranslationField()}
+        ${synonymsField()}
         <div class="field"><label for="steamId">Steam AppID (необов'язково)</label><input id="steamId" name="steamId" inputmode="numeric" pattern="[1-9][0-9]*" placeholder="123456"><small>Можна не заповнювати: AppID візьметься з посилання на сторінку гри в Steam. Після створення запусти синхронізацію Steam.</small></div>
         <div class="field"><label for="releaseStatus">Статус релізу</label><select id="releaseStatus" name="releaseStatus">${options(releaseLabels,"not_collected")}</select></div>
         <div class="field"><label for="engine">Рушій (якщо встановлено)</label><input id="engine" name="engine" list="engine-presets" maxlength="80" placeholder="Ren'Py, Unity, Godot…"></div>
@@ -642,12 +658,14 @@ export async function createGameFromForm(form) {
   const date = new Date().toISOString().slice(0, 10);
   const titleTranslation = readTitleTranslation(form);
   if (titleTranslation.length > 300) throw problem("Переклад назви — не більше 300 символів.");
+  const synonyms = readSynonyms(form);
   const game = {
     id,
     slug,
     title,
     originalTitle,
     ...(titleTranslation ? { titleTranslation } : {}),
+    ...(synonyms.length ? { synonyms } : {}),
     developerIds,
     releaseStatus,
     engine,

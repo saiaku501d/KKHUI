@@ -29,7 +29,7 @@ import type { ExportEntity, ExportField, ExportItem, ExportRow, FilterGroup } fr
 
 type Link = { id: string; platform: string; label?: string; url: string; roles?: string[]; public?: boolean; inactive?: { since: string; note?: string } };
 type Game = {
-  id: string; slug: string; title: string; originalTitle: string; titleTranslation?: string; developerIds: string[];
+  id: string; slug: string; title: string; originalTitle: string; titleTranslation?: string; synonyms?: string[]; developerIds: string[];
   releaseStatus: string; engine?: string | null; engineVersion?: string; dates?: GameDates | null; covers?: Covers;
   adultContent?: { level: string; unconfirmed?: true }; trash?: true; localization: { uk?: string; ru?: string };
   regionalAvailability?: { linkId: string; regions: { ru: { access: string; purchase: string } } }[];
@@ -96,6 +96,7 @@ export const gameFields: ExportField[] = [
   { id: 'title', label: 'Українська назва', section: S.main, origin: 'raw', core: true },
   { id: 'originalTitle', label: 'Оригінальна назва', section: S.main, origin: 'raw', core: true },
   { id: 'titleTranslation', label: 'Переклад назви', section: S.main, origin: 'catalog', hint: 'Неофіційний переклад для читачів.' },
+  { id: 'synonyms', label: 'Синоніми', section: S.main, origin: 'catalog', hint: 'Інші назви гри для пошуку.' },
   { id: 'developers', label: 'Розробники', section: S.main, origin: 'raw', minimal: true },
   { id: 'developerPages', label: 'Розробники в каталозі', section: S.main, origin: 'catalog', url: true },
   { id: 'status', label: 'Статус', section: S.main, origin: 'raw', steam: true },
@@ -171,6 +172,7 @@ function gameRow(game: Game): ExportRow {
     title: game.title || null,
     originalTitle: game.originalTitle || null,
     titleTranslation: game.titleTranslation || titles.translation || null,
+    synonyms: list(game.synonyms ?? []),
     developers: list(own.map(item => item.name)),
     developerPages: list(own.map(item => `/developers/${item.slug}/`)),
     status: releaseLabels[game.releaseStatus] ?? game.releaseStatus,
@@ -227,7 +229,7 @@ function gameRow(game: Game): ExportRow {
   return {
     values,
     // What the catalog's search looks in, so that its «q» finds the same games here.
-    search: [game.title, game.originalTitle, game.titleTranslation ?? '', ...own.map(item => item.name), ...tags.map(tag => tag.label), engineName(game.engine) ?? '', game.engine ?? '', game.engineVersion ?? '']
+    search: [game.title, game.originalTitle, game.titleTranslation ?? '', ...(game.synonyms ?? []), ...own.map(item => item.name), ...tags.map(tag => tag.label), engineName(game.engine) ?? '', game.engine ?? '', game.engineVersion ?? '']
       .join(' ').toLocaleLowerCase('uk-UA'),
     hasSteam: Boolean(appId),
     changed: changedOf(game),

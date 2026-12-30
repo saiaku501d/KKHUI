@@ -61,3 +61,17 @@ test('українська назва гри — лише з крамниці ч
   assert.equal(file('scripts/game-editor.mjs').match(/Лише з крамниці чи офіційних соцмереж гри, або за рішенням розробника \(є звернення чи інший доказ\)/g)?.length, 2, 'редактор гри: і правка, і нова гра');
   assert.match(file('docs/decisions.md'), /Українська назва гри \(`title`\) встановлюється лише тоді/);
 });
+
+test('синоніми гри: поле даних, редактор гри, пошук каталогу й експорту, рядок «Також» на сторінці гри', () => {
+  assert.match(file('scripts/validate-data.mjs'), /synonyms: z\.array\(z\.string\(\)\.trim\(\)\.min\(1\)\.max\(200\)\)\.min\(1\)\.max\(20\)/);
+  assert.match(file('scripts/edit-fields.mjs'), /synonyms:"Синоніми"/);
+  const editor = file('scripts/game-editor.mjs');
+  assert.equal(editor.match(/\$\{synonymsField\(/g)?.length, 2, 'і правка, і нова гра');
+  assert.match(file('src/components/GameCatalog.astro'), /\.\.\.\(\(game as \{ synonyms\?: string\[\] \}\)\.synonyms \?\? \[\]\)/);
+  assert.match(file('src/lib/catalog-export.ts'), /\{ id: 'synonyms', label: 'Синоніми'/);
+  assert.match(file('src/pages/games/[slug]/index.astro'), /\{synonyms\.length > 0 && <p class="synonyms">Також: \{synonyms\.join\(', '\)\}<\/p>\}/);
+  assert.match(file('src/pages/guide.astro'), /<dt>Синоніми<\/dt>/);
+  // Nothing in them yet.
+  const games = JSON.parse(file('src/data/games.json'));
+  assert.equal(games.filter(game => game.synonyms).length, 0);
+});

@@ -343,6 +343,8 @@ test('локальна панель застосовує редаговану п
   // One form, two edits (the game's fields and its description): one group, kept in the history of both.
   const pairForm = formData(await get(`/game-editor?id=${game.id}`),'/game-editor/save');
   pairForm.set('titleTranslation','Переклад з парою');
+  // Synonyms: one a line, each once (case aside).
+  pairForm.set('synonyms','Перша назва\nперша назва\n\nДруга назва');
   pairForm.set('description','Опис з парою');
   await post('/game-editor/save',pairForm);
   const pair = Object.values((await read('data/review/catalog-edits.json')).entries)
@@ -353,6 +355,8 @@ test('локальна панель застосовує редаговану п
   for (const edit of pair) assert.match(await get(await review(`/?id=${encodeURIComponent(edit.id)}`,'accept')),/Правку застосовано/);
   const grouped = (await read('src/data/edit-history.json')).filter(entry=>entry.group === pair[0].group);
   assert.equal(grouped.length,2);
+  assert.deepEqual((await read(gameFile)).find(entry=>entry.id === game.id).synonyms,['Перша назва','Друга назва']);
+  assert.ok(grouped.some(entry=>entry.changes.some(change=>change.field === 'synonyms')),'синоніми — в історії правок');
 
   // A visitor's suggestion whose value the moderator changed: «accepted with changes»; the editor's own one sent
   // through the public form (the box «Це моя правка»): the editor's, never «changed».
