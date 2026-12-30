@@ -33,8 +33,8 @@ test('перевірка пропозиції: кілька полів одра�
   assert.match(checkSuggestion({ ...good, changes: {} }).error, /хоча б одне поле/);
   assert.match(checkSuggestion({ ...good, changes: undefined }).error, /хоча б одне поле/);
   assert.match(checkSuggestion({ ...good, changes: { covers: 'x' } }).error, /не можна/);
-  assert.match(checkSuggestion({ ...good, changes: { releaseStatus: 'not_collected' } }).error, /Статус релізу: обери/);
-  assert.match(checkSuggestion({ ...good, changes: { originalTitle: '' } }).error, /Оригінальна назва: вкажи/);
+  assert.match(checkSuggestion({ ...good, changes: { releaseStatus: 'not_collected' } }).error, /Статус релізу: оберіть/);
+  assert.match(checkSuggestion({ ...good, changes: { originalTitle: '' } }).error, /Оригінальна назва: вкажіть/);
   assert.match(checkSuggestion({ ...good, changes: { engine: 5 } }).error, /Неправильне значення/);
   assert.equal(checkSuggestion({ ...good, changes: { title: '' } }).suggestion.changes.title, '', 'українську назву можна запропонувати прибрати');
   assert.equal(checkSuggestion({ ...good, author: '  ' }).suggestion.author, undefined, 'підпис необов\'язковий');
@@ -58,11 +58,11 @@ test('перевірка пропозиції: розробники за ID, д�
   assert.match(error({ developerIds: ['../x'] }), /Неправильне значення/);
   assert.match(error({ developerIds: 'dev-a' }), /Неправильне значення/);
   assert.match(error({ firstKnown: { ...date, date: '2024-02-30' } }), /Перші відомості: дата/);
-  assert.match(error({ firstKnown: { ...date, kind: 'full_release' } }), /обери, що саме відбулося/, 'вид події — лише свого рядка');
+  assert.match(error({ firstKnown: { ...date, kind: 'full_release' } }), /оберіть, що саме відбулося/, 'вид події — лише свого рядка');
   assert.match(error({ lastActivity: { date: '2025', kind: 'devlog' } }), /потрібне джерело/);
   assert.match(error({ lastActivity: { date: '2025', kind: 'devlog', sourceUrl: 'http://dev.example' } }), /https/, 'джерела дат — лише https, як у каталозі');
   assert.match(error({ releaseMilestone: ['2025'] }), /Неправильне значення/);
-  assert.match(error({ ruLocalization: 'not_collected' }), /Російська локалізація: обери/);
+  assert.match(error({ ruLocalization: 'not_collected' }), /Російська локалізація: оберіть/);
 });
 
 test('перевірка посилань: нові — лише за правилами посилань каталогу, наявні — позначка «не працює» чи «знову працює»', () => {
@@ -74,7 +74,7 @@ test('перевірка посилань: нові — лише за прави
   });
   for (const url of ['https://mega.nz/file/x', 'https://f95zone.to/threads/game.1/', 'https://game.ru/', 'https://x.torrent.example/', 'http://dev.example/', 'javascript:alert(1)'])
     assert.ok(links({ added: [{ url }] }).error, url);
-  assert.match(links({}).error, /додай посилання, познач, підпиши чи прибери наявне/);
+  assert.match(links({}).error, /додайте посилання, позначте, підпишіть чи приберіть наявне/);
   assert.match(links({ added: Array.from({ length: 6 }, (_, i) => ({ url: `https://dev${i}.example/` })) }).error, /до 5 нових/);
   assert.match(links({ added: [{ url: 'https://dev.example/' }, { url: 'https://dev.example/' }] }).error, /уже є серед нових/);
   assert.match(links({ marked: [{ id: 'link-1', inactive: { since: 'грудень' } }] }).error, /з якого часу/);
@@ -87,11 +87,11 @@ test('перевірка описів: опис каталогу — украї�
   assert.equal(check({ catalogDescription: 'Перший абзац.  \r\n\r\n\r\n\r\nДругий абзац про гру й її світ.' }).suggestion.changes.catalogDescription,
     'Перший абзац.\n\nДругий абзац про гру й її світ.', 'рядки — як у каталозі, не більше одного порожнього');
   assert.match(check({ catalogDescription: 'A quest about a mechanical girl.' }).error, /лише українською/);
-  assert.match(check({ catalogDescription: '   ' }).error, /напиши текст/);
+  assert.match(check({ catalogDescription: '   ' }).error, /напишіть текст/);
   assert.match(check({ catalogDescription: 'Гра. '.repeat(1700) }).error, /не довше 8000/);
   assert.deepEqual(check({ sourceDescriptions: [{ linkId: 'link-1', text: ' A quest. ' }, { linkId: 'link-2', text: 'Квест.' }] }).suggestion.changes.sourceDescriptions,
     [{ linkId: 'link-1', text: 'A quest.' }, { linkId: 'link-2', text: 'Квест.' }]);
-  assert.match(check({ sourceDescriptions: [{ linkId: 'link-1', text: 'Это квест про ёжика, который ищет друзей.' }] }).error, /російськомовних/);
+  assert.match(check({ sourceDescriptions: [{ linkId: 'link-1', text: 'Это квест про ёжика, который ищет друзей.' }] }).error, /російськомовні тексти не додаються/);
   assert.match(check({ sourceDescriptions: [] }).error, /від 1 до 3/);
   assert.match(check({ sourceDescriptions: [1, 2, 3, 4].map(i => ({ linkId: `l${i}`, text: 'x' })) }).error, /від 1 до 3/);
   assert.match(check({ sourceDescriptions: [{ linkId: 'a', text: 'x' }, { linkId: 'a', text: 'y' }] }).error, /Неправильне значення/);
@@ -130,8 +130,8 @@ test('правка розробника: назва, країна, тип, по�
   const error = changes => checkSuggestion({ ...input, changes }).error;
   assert.match(error({ war: 'military' }), /не можна/);
   assert.match(error({ avatar: '/avatars/x.png' }), /не можна/);
-  assert.match(error({ type: 'unknown' }), /Тип: обери/);
-  assert.match(error({ name: '' }), /Назва: вкажи/);
+  assert.match(error({ type: 'unknown' }), /Тип: оберіть/);
+  assert.match(error({ name: '' }), /Назва: вкажіть/);
   assert.match(error({ about: 'An indie studio.' }), /лише українською/);
   assert.match(error({ about: 'Студія. '.repeat(700) }), /не довше 5000/);
   assert.match(checkSuggestion({ ...input, developerId: '../x' }).error, /Невідомий розробник/);
@@ -165,17 +165,17 @@ test('твердження й оскарження: одне джерело, о�
     description: 'Розробник написав у своїй темі…', observedOn: '2026-12-01', author: 'Тарас' };
   assert.deepEqual(checkSuggestion(claim).suggestion, { ...claim }, 'критичне — з одним джерелом, як усе інше; допис на форумі — можна');
   const error = extra => checkSuggestion({ ...claim, ...extra }).error;
-  assert.match(error({ reason: 'ru_region_available' }), /Обери твердження/);
-  assert.match(error({ reason: 'curator_negative' }), /Обери твердження/);
+  assert.match(error({ reason: 'ru_region_available' }), /Оберіть твердження/);
+  assert.match(error({ reason: 'curator_negative' }), /Оберіть твердження/);
   assert.match(error({ sourceUrl: '' }), /Джерело/);
   assert.match(error({ sourceUrl: 'https://vk.ru/x' }), /Російські/);
-  assert.match(error({ description: 'Погано' }), /Опиши/);
+  assert.match(error({ description: 'Погано' }), /Опишіть/);
   assert.match(error({ observedOn: '2999-01-01' }), /не пізніше сьогодні/);
   assert.match(error({ subjectKind: 'studio' }), /Невідомий запис/);
   const dispute = { kind: 'dispute', subjectKind: 'game', subjectId: 'game-cradle', reason: 'ru_localization', statement: 'Російська  локалізація після 24.02',
     text: 'Російську прибрали в оновленні 1.2.' };
   assert.deepEqual(checkSuggestion(dispute).suggestion, { ...dispute, statement: 'Російська локалізація після 24.02' }, 'оскаржити можна й автоматичне');
-  assert.match(checkSuggestion({ ...dispute, text: 'Ні' }).error, /Поясни/);
+  assert.match(checkSuggestion({ ...dispute, text: 'Ні' }).error, /Поясніть/);
   const environment = env();
   for (const input of [claim, dispute]) await call(post({ ...input, turnstileToken: 'ok' }), environment);
   const listed = (await (await call(new Request(`${site}/api/suggestions/public`), environment)).json()).suggestions;
@@ -204,7 +204,7 @@ test('псевдоніми й опис з нового посилання тіє
   const patreon = 'https://www.patreon.com/cw/dev';
   const changes = { links: { added: [{ url: patreon }] }, sourceDescriptions: [{ url: patreon, text: 'About the studio.' }] };
   assert.deepEqual(checkSuggestion({ ...base, changes }).suggestion.changes.sourceDescriptions, [{ url: patreon, text: 'About the studio.' }]);
-  assert.match(checkSuggestion({ ...base, changes: { sourceDescriptions: changes.sourceDescriptions } }).error, /додай його в блоці «Посилання»/);
+  assert.match(checkSuggestion({ ...base, changes: { sourceDescriptions: changes.sourceDescriptions } }).error, /додайте його в блоці «Посилання»/);
   assert.equal(checkSuggestion({ gameId: 'game-cradle', changes }).error, undefined, 'для гри так само');
 });
 

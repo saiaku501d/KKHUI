@@ -13,10 +13,10 @@ import { developerTracker } from '../lib/developer-tracker';
 const privacy: { icon: IconName; title: string; text: string }[] = [
   { icon: 'no-cookies', title: 'Без cookies', text: 'Без реклами й без стеження між сайтами.' },
   { icon: 'visits', title: 'Лише загальні відвідування', text: 'Які сторінки переглядають, звідки переходять, з яких пристроїв — через Cloudflare Web Analytics.' },
-  { icon: 'user-x', title: 'Особистих даних не збираємо', text: 'І нікому їх не передаємо.' },
+  { icon: 'user-x', title: 'Особисті дані не збираються', text: 'І нікому не передаються.' },
   { icon: 'browser-check', title: '18+ — лише у вашому браузері', text: 'Вибір на екрані 18+ нікуди не надсилається.' },
   { icon: 'inbox', title: 'Пропозиції бачить модератор', text: 'Після прийняття в історії змін видно нове значення й ваш підпис.' },
-  { icon: 'fingerprint', title: 'IP-адресу не зберігаємо', text: 'Лише її незворотний відбиток, щоб обмежити кількість пропозицій поспіль.' },
+  { icon: 'fingerprint', title: 'IP-адреса не зберігається', text: 'Лише її незворотний відбиток, щоб обмежити кількість пропозицій поспіль.' },
 ] as const;
 
 const linksTo = ['Крамниці', 'Сайти розробників', 'Сторінки підтримки', 'Соцмережі', 'Огляди й відео', "Інтерв'ю", 'Неофіційні вікі й спільноти'];
@@ -45,7 +45,7 @@ const thanks: { name: string; url: string; platform?: string; kind: string; use:
 
 <BaseLayout
   title="Про каталог"
-  description="Що таке Хтива ігротека — каталог хтивих українських ігор, звідки відомості, куди ведуть посилання й як класифікуємо вміст."
+  description="Що таке Хтива ігротека — каталог хтивих українських ігор, звідки відомості, куди ведуть посилання й як класифікується вміст."
 >
   <main class="about-page">
     <h1>Про каталог</h1>
@@ -118,8 +118,8 @@ const thanks: { name: string; url: string; platform?: string; kind: string; use:
         <h3><Icon name="check" size={16} /> Ведуть на</h3>
         <ul class="chips">{linksTo.map(item => <li>{item}</li>)}</ul>
       </section>
-      <section data-rule="no" aria-label="Чого не додаємо">
-        <h3><Icon name="x" size={16} /> Не додаємо</h3>
+      <section data-rule="no" aria-label="Чого каталог не додає">
+        <h3><Icon name="x" size={16} /> Не додаються</h3>
         <ul class="chips">{linksNot.map(item => <li>{item}</li>)}</ul>
       </section>
     </div>

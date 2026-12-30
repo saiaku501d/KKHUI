@@ -25,6 +25,12 @@
 - When a change or a task concerns a panel, name the panel, the command that starts it and give a direct link to the relevant page, e.g. http://127.0.0.1:4311/game-editor.
 - Ports: «Керування» `npm start` (or `start.cmd`) → http://127.0.0.1:4310/ — starts the site (4321) and the panel, runs the updates and git by buttons (`scripts/control.mjs`; it and what it imports read no catalog data, so it works when the data is broken); editorial queue `npm run admin:local` → http://127.0.0.1:4311/, Excel import review `node scripts/review-excel-import.mjs` → http://127.0.0.1:4312/, Steam tag dictionary `npm run admin:tags` → http://127.0.0.1:4313/.
 
+# Texts on the site
+
+- Address visitors with the polite plural «ви»: «Запропонуйте», «оберіть», «ви отримаєте», never «ти» forms («запропонуй», «отримаєш»). This covers pages, forms, hints, status and error messages (also the Worker's), the guide and other content pages.
+- The catalog does not speak of itself as «ми»: no «ми», «наш», «додаємо», «зберігаємо», «дякуємо». Use an impersonal form or name the catalog in the third person, as if described from aside: «Каталог не додає…», «IP-адреса не зберігається», «Каталог дякує за пропозицію».
+- The local panels (moderator's tools on 127.0.0.1) are not covered; news posts are the editor's own texts.
+
 # Link policy
 
 - Public links point only to the developer's own resources: stores, official site, Patreon and similar, social networks, the developer's own profile or posts on forums. Never add links to user-made threads with downloads, file hosts, leaks or cracks.

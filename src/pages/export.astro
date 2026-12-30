@@ -181,7 +181,7 @@ const payload = JSON.stringify({ entities, source: siteName }).replaceAll('<', '
     const nouns: [string, string, string] = isGames ? ['гра', 'гри', 'ігор'] : ['розробник', 'розробники', 'розробників'];
     summary.textContent = fields.length
       ? `${rows.length} ${plural(rows.length, nouns)} з ${current.rows.length} · ${fields.length} ${plural(fields.length, ['поле', 'поля', 'полів'])}`
-      : 'Обери хоча б одне поле.';
+      : 'Оберіть хоча б одне поле.';
     page.querySelector<HTMLButtonElement>('[data-download]')!.disabled = !fields.length || !rows.length;
 
     preview.replaceChildren();

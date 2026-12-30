@@ -71,7 +71,7 @@ test('«Правовласникам»: сторінка з порядком з�
   const layout = file('src/layouts/BaseLayout.astro');
   assert.match(layout, /href="\/rights-holders\/"[^>]*>Правовласникам</);
   const page = file('src/pages/rights-holders.astro');
-  for (const heading of ['Що є в каталозі', 'З чим можна звернутися', 'Що вказати у зверненні', 'Як ми розглядаємо звернення', 'Контакт'])
+  for (const heading of ['Що є в каталозі', 'З чим можна звернутися', 'Що вказати у зверненні', 'Як розглядаються звернення', 'Контакт'])
     assert.ok(page.includes(`<h2>${heading}</h2>`), heading);
   // The same contact as «Зворотний зв'язок»: one place decides it.
   assert.match(page, /projectContact/);

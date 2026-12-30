@@ -22,10 +22,10 @@ const known = (materials as { url: string }[]).map(item => addressKey(item.url))
 <BaseLayout title="Запропонувати матеріал" description="Запропонувати матеріал про гру чи розробника." noindex>
   <ShortSuggestForm title="Запропонувати матеріал" hook="data-material-form">
     <p class="lead" slot="lead">
-      Огляд, відео, інтерв'ю, гайд чи фанатський ресурс (вікі, спільнота) про гру чи розробника. Дай посилання — тип і
+      Огляд, відео, інтерв'ю, гайд чи фанатський ресурс (вікі, спільнота) про гру чи розробника. Дайте посилання — тип і
       назву підготує модератор.
     </p>
-    <p class="hint" data-subject>Відкрий цю сторінку з бічної панелі гри чи розробника — «Редагувати».</p>
+    <p class="hint" data-subject>Відкрийте цю сторінку з бічної панелі гри чи розробника — «Редагувати».</p>
 
     <label for="url">Посилання на матеріал</label>
     <input id="url" name="url" type="url" maxlength={suggestionLimits.sourceUrl} placeholder="https://…" inputmode="url" required />
@@ -76,7 +76,7 @@ const known = (materials as { url: string }[]).map(item => addressKey(item.url))
     form.addEventListener('submit', async event => {
       event.preventDefault();
       status.dataset.tone = 'error';
-      if (!record) { status.textContent = 'Невідомо, про який запис матеріал: відкрий форму зі сторінки гри чи розробника.'; return; }
+      if (!record) { status.textContent = 'Невідомо, про який запис матеріал: відкрийте форму зі сторінки гри чи розробника.'; return; }
       const why = problem();
       if (why) { status.textContent = why; return; }
       const values = new FormData(form);

@@ -27,11 +27,11 @@ const standards = (standardsData as Standard[]).filter(item => !automaticClaimRe
       Твердження — факт про гру чи розробника з джерелом: мова соцмереж, позиція щодо війни тощо. Від тверджень
       залежать застереження й бали, тож модератор перевіряє кожне. <a href="/warnings/">Як це працює</a>.
     </p>
-    <p class="hint" data-subject>Відкрий цю сторінку з бічної панелі гри чи розробника — «Редагувати».</p>
+    <p class="hint" data-subject>Відкрийте цю сторінку з бічної панелі гри чи розробника — «Редагувати».</p>
 
     <label for="reason">Твердження</label>
     <select id="reason" name="reason" required>
-      <option value="">— обери —</option>
+      <option value="">— оберіть —</option>
       {Object.entries(claimPolarities).map(([polarity, label]) => standards.some(item => item.polarity === polarity) && (
         <optgroup label={label}>
           {standards.filter(item => item.polarity === polarity).map(item => <option value={item.id} data-kind={item.kind ?? undefined}>{item.label}</option>)}
@@ -80,7 +80,7 @@ const standards = (standardsData as Standard[]).filter(item => !automaticClaimRe
     for (const option of reason.querySelectorAll<HTMLOptionElement>('option[data-kind]')) option.hidden = option.dataset.kind !== kind;
     const note = form.querySelector<HTMLElement>('[data-reason-note]')!;
     reason.addEventListener('change', () => {
-      note.textContent = reason.value === 'other' ? 'Опиши суть у полі нижче — тип визначить модератор.'
+      note.textContent = reason.value === 'other' ? 'Опишіть суть у полі нижче — тип визначить модератор.'
         : data.standards.find(item => item.id === reason.value)?.description ?? '';
     });
     const observed = form.querySelector<HTMLInputElement>('#observed')!;
@@ -90,7 +90,7 @@ const standards = (standardsData as Standard[]).filter(item => !automaticClaimRe
 
     form.addEventListener('submit', async event => {
       event.preventDefault();
-      if (!record) { status.dataset.tone = 'error'; status.textContent = 'Невідомо, про який запис твердження: відкрий форму зі сторінки гри чи розробника.'; return; }
+      if (!record) { status.dataset.tone = 'error'; status.textContent = 'Невідомо, про який запис твердження: відкрийте форму зі сторінки гри чи розробника.'; return; }
       const values = new FormData(form);
       const sent = await sendSuggestion(form, {
         kind: 'claim', subjectKind: kind, subjectId: id, subjectTitle: record.name, reason: reason.value, sourceUrl: values.get('sourceUrl'),

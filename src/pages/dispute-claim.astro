@@ -17,14 +17,14 @@ const records = Object.fromEntries([
 <BaseLayout title="Оскаржити твердження" description="Оскаржити твердження про гру чи розробника." noindex>
   <ShortSuggestForm title="Оскаржити твердження" hook="data-dispute-form" comment={false}>
     <p class="lead" slot="lead">
-      Твердження неправдиве, застаріле чи неточне? Поясни, що не так, — модератор перевірить і виправить чи прибере його.
+      Твердження неправдиве, застаріле чи неточне? Поясніть, що не так, — модератор перевірить і виправить чи прибере його.
     </p>
-    <p class="hint" data-subject>Відкрий цю сторінку кнопкою «Оскаржити» під твердженням на сторінці гри чи розробника.</p>
+    <p class="hint" data-subject>Відкрийте цю сторінку кнопкою «Оскаржити» під твердженням на сторінці гри чи розробника.</p>
     <p class="quote" data-statement hidden></p>
 
     <label for="text">Що не так</label>
     <textarea id="text" name="text" rows="4" maxlength={claimLimits.dispute} required></textarea>
-    <small class="hint">Наприклад: «російську локалізацію прибрали в оновленні 1.2», «це інший розробник з тією самою назвою». Якщо ти розробник — так і напиши.</small>
+    <small class="hint">Наприклад: «російську локалізацію прибрали в оновленні 1.2», «це інший розробник з тією самою назвою». Якщо ви розробник — так і напишіть.</small>
 
     <label for="source">Джерело <span>(необов'язково, але дуже допомагає)</span></label>
     <input id="source" name="sourceUrl" type="url" maxlength={suggestionLimits.sourceUrl} placeholder="https://…" inputmode="url" />
@@ -59,7 +59,7 @@ const records = Object.fromEntries([
 
     form.addEventListener('submit', async event => {
       event.preventDefault();
-      if (!record || !reason) { status.dataset.tone = 'error'; status.textContent = 'Невідомо, яке твердження оскаржити: відкрий форму кнопкою «Оскаржити» під ним.'; return; }
+      if (!record || !reason) { status.dataset.tone = 'error'; status.textContent = 'Невідомо, яке твердження оскаржити: відкрийте форму кнопкою «Оскаржити» під ним.'; return; }
       const values = new FormData(form);
       await sendSuggestion(form, {
         kind: 'dispute', subjectKind: kind, subjectId: id, subjectTitle: record.name, reason, statement,
