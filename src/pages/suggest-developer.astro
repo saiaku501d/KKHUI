@@ -73,7 +73,7 @@ const known = developers.map(developer => ({
       if (found) {
         note.dataset.tone = 'error';
         note.replaceChildren('Цей розробник уже є в каталозі: ', Object.assign(document.createElement('a'), { href: found.href, textContent: found.name }),
-          '. Виправлення — через «Редагування й історія змін» на його сторінці.');
+          '. Виправлення — через «Редагувати» на його сторінці.');
       }
     };
     name.addEventListener('input', describe);

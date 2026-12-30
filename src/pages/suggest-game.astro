@@ -89,7 +89,7 @@ const known = games.flatMap(game => {
       if (game) {
         note.dataset.tone = 'error';
         note.replaceChildren('Ця гра вже є в каталозі: ', Object.assign(document.createElement('a'), { href: game.href, textContent: game.title }),
-          '. Виправлення — через «Редагування й історія змін» на її сторінці.');
+          '. Виправлення — через «Редагувати» на її сторінці.');
       }
     };
     url.addEventListener('input', describe);

@@ -78,7 +78,7 @@ const recordLine = game ? [game.originalTitle !== subjectName ? game.originalTit
       <h2>{rejected ? 'Запропоновані зміни' : 'Змінені поля'} <span>{item.changes.length}</span></h2>
       {/* A rejected suggestion: what was there and what was proposed, where the moderator published it. */}
       {rejected && (<>
-        <p class="note">Пропозицію відхилено. Запропоновані значення показано лише там, де модератор їх переглянув і опублікував; адреси — лише сайтом.</p>
+        <p class="note">Пропозицію відхилено. Показано лише значення, які переглянув модератор; адреси — лише сайтом.</p>
         <ul class="changes">
           {rejected.changes.map(change => (
             <li>
@@ -96,11 +96,11 @@ const recordLine = game ? [game.originalTitle !== subjectName ? game.originalTit
       </>)}
       {/* An edit from before 5 December 2026: the panel's log then kept only which fields changed, not their values. */}
       {entry?.fieldsOnly && (<>
-        <p class="note">Ця правка — з перших тижнів каталогу: тоді журнал панелі записував лише, які поля змінено, без значень «було» й «стало».</p>
+        <p class="note">Правка перших тижнів каталогу: тоді записували лише назви змінених полів, без значень.</p>
         <ul class="field-names">{entry.changes.map(change => <li>{fieldLabel(change.field)}</li>)}</ul>
       </>)}
       {entry?.valuesApproximate && (
-        <p class="note">Значення відновлено з резервних копій перших тижнів каталогу. «Стало» взято з пізнішої копії файлу: між правкою й копією файл змінювався ще чимось, тож воно може включати й пізніші зміни.</p>
+        <p class="note">Значення відновлено з резервних копій перших тижнів. «Стало» — з пізнішої копії, тож може містити й пізніші зміни.</p>
       )}
       {entry && <ul class="changes" hidden={entry.fieldsOnly}>
         {entry.changes.map(change => (
