@@ -68,7 +68,7 @@ test('сайт: сторінки новин, блок на головній мі
   const order = ['id="added-title"', 'id="catalog-news-title"', 'id="updates-title"'].map(marker => home.indexOf(marker));
   assert.ok(order.every(index => index > 0) && order[0] < order[1] && order[1] < order[2], 'порядок блоків');
   assert.match(home, /homeNews\.length > 0 &&/);
-  assert.match(home, /href="\/news\/">Усі новини →/);
+  assert.match(home, /href="\/news\/">Усі новини <Icon name="arrow-right" size=\{14\} \/>/);
   assert.match(file('src/layouts/BaseLayout.astro'), /<a href="\/news\/" aria-current=\{current\("\/news"\)\}>Новини<\/a>/);
   assert.match(file('src/pages/news/[slug].astro'), /<NewsText body=\{item\.body\} \/>/);
   assert.match(file('src/lib/catalog-news.ts'), /filter\(item => !item\.draft\)/);

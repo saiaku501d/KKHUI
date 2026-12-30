@@ -115,9 +115,9 @@ const warFacts = war?.note ? [{ label: 'Війна', value: war.note }] : [];
     <PageToolbar kind="developer" id={developer.id} updatedAt={recordTimestamp.updatedAt} createdAt={recordTimestamp.createdAt} editable />
     {/* Everything a visitor can change about the developer starts in its side panel. */}
     <EditHistory rows={history} kind="developer" id={developer.id} actions={[
-      { href: `/developers/${developer.slug}/suggest/`, label: '✎ Запропонувати правку' },
-      { href: `/suggest-material/?${new URLSearchParams({ kind: 'developer', id: developer.id })}`, label: '+ Запропонувати матеріал' },
-      { href: `/suggest-claim/?${new URLSearchParams({ kind: 'developer', id: developer.id })}`, label: '+ Додати твердження' },
+      { href: `/developers/${developer.slug}/suggest/`, label: 'Запропонувати правку', icon: 'pencil' },
+      { href: `/suggest-material/?${new URLSearchParams({ kind: 'developer', id: developer.id })}`, label: 'Запропонувати матеріал', icon: 'file' },
+      { href: `/suggest-claim/?${new URLSearchParams({ kind: 'developer', id: developer.id })}`, label: 'Додати твердження', icon: 'shield' },
     ]} />
 
     <div class="layout">

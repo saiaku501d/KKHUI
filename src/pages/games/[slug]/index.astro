@@ -94,11 +94,11 @@ const releaseYear = fullMilestone?.kind === 'full_release'
     <PageToolbar kind="game" id={game.id} updatedAt={extended.updatedAt} createdAt={extended.createdAt} editable />
     {/* Everything a visitor can change about the game starts in its side panel. */}
     <EditHistory rows={history} kind="game" id={game.id} actions={[
-      { href: `/games/${game.slug}/suggest/`, label: '✎ Запропонувати правку' },
+      { href: `/games/${game.slug}/suggest/`, label: 'Запропонувати правку', icon: 'pencil' },
       // News only from the channels of the game and its people (the link policy): a game without one has nothing to offer.
-      ...(allowedChannels(game, developers, participationData).size ? [{ href: `/games/${game.slug}/suggest-news/`, label: '+ Запропонувати новину' }] : []),
-      { href: `/suggest-material/?${new URLSearchParams({ kind: 'game', id: game.id })}`, label: '+ Запропонувати матеріал' },
-      { href: `/suggest-claim/?${new URLSearchParams({ kind: 'game', id: game.id })}`, label: '+ Додати твердження' },
+      ...(allowedChannels(game, developers, participationData).size ? [{ href: `/games/${game.slug}/suggest-news/`, label: 'Запропонувати новину', icon: 'megaphone' as const }] : []),
+      { href: `/suggest-material/?${new URLSearchParams({ kind: 'game', id: game.id })}`, label: 'Запропонувати матеріал', icon: 'file' },
+      { href: `/suggest-claim/?${new URLSearchParams({ kind: 'game', id: game.id })}`, label: 'Додати твердження', icon: 'shield' },
     ]} />
 
     <div class="page-columns">

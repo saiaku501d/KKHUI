@@ -1,20 +1,18 @@
 ---
 import { warStatusLabels } from '../lib/labels';
+import Icon from './Icon.astro';
+import type { IconName } from '../lib/icons';
 
 /**
- * The war context of a developer as a badge with an icon: a shield for service, a flame of remembrance for the
- * fallen, a heart for those wounded or who lost much. The icons are drawn here, without an icon set.
+ * The war context of a developer as a badge with an icon (src/lib/icons.ts): a shield for service, a flame of
+ * remembrance for the fallen, a heart for those wounded or who lost much.
  */
 interface Props { war: { status: string; unconfirmed?: true; note?: string }; size?: 'small' | 'normal' }
 const { war, size = 'normal' } = Astro.props;
-const icons: Record<string, string> = {
-  military: 'M12 2.8 19.5 6v5.4c0 4.6-3.2 8.4-7.5 9.8-4.3-1.4-7.5-5.2-7.5-9.8V6z',
-  fallen: 'M12 2.5c.6 3 3.9 4.9 3.9 9.1a3.9 3.9 0 0 1-7.8 0c0-1.9.9-3.2 1.9-4.2.1 1.6.9 2.6 1.8 2.9-.3-2.8-.6-5.2.2-7.8zM8 17.5h8l-1 4h-6z',
-  affected: 'M12 20.3s-7.5-4.6-7.5-10.4A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.5 2.5c0 5.8-7.5 10.4-7.5 10.4z',
-};
+const icons: Record<string, IconName> = { military: 'war-service', fallen: 'war-remembrance', affected: 'war-affected' };
 ---
 <span class="war-badge" data-status={war.status} data-size={size} title={war.note}>
-  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d={icons[war.status]} /></svg>
+  {icons[war.status] && <Icon name={icons[war.status]} size={16} class="war-icon" />}
   <span>{warStatusLabels[war.status] ?? war.status}</span>
   {war.unconfirmed && <span class="unconfirmed">не підтверджено</span>}
 </span>
@@ -26,6 +24,6 @@ const icons: Record<string, string> = {
   .war-badge[data-status='fallen']{--tone:#d9b25c}
   .war-badge[data-status='affected']{--tone:#d98a8a}
   .war-badge[data-size='small']{padding:2px 7px;font-size:.74rem}
-  svg{flex:none;fill:var(--tone)}
+  .war-badge :global(.war-icon){color:var(--tone)}
   .unconfirmed{font-weight:400;font-style:italic;color:#9fb0c6}
 </style>

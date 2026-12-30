@@ -44,9 +44,11 @@ test('редактор розробника, історія змін і стор
   const page = file('src/pages/developers/[slug].astro');
   assert.match(page, /\{war && <p class="war"><WarBadge war=\{war\} \/><\/p>\}/);
   assert.match(page, /const warFacts = war\?\.note \? \[\{ label: 'Війна', value: war\.note \}\] : \[\];/);
-  // Each state has its icon: a shield, a flame, a heart.
+  // Each state has its icon, from the site's list (src/lib/icons.ts): a shield, a flame, a heart.
   const badge = file('src/components/WarBadge.astro');
-  for (const status of ['military', 'fallen', 'affected']) assert.match(badge, new RegExp(`${status}: 'M`), status);
+  assert.match(badge, /const icons: Record<string, IconName> = \{ military: 'war-service', fallen: 'war-remembrance', affected: 'war-affected' \};/);
+  const registry = file('src/lib/icons.ts');
+  for (const name of ['war-service', 'war-remembrance', 'war-affected']) assert.match(registry, new RegExp(`'${name}': \\{ paths: \\['M`), name);
 });
 
 test('панель історії: спершу створення правки, окремо — список змін', () => {

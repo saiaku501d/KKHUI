@@ -1,5 +1,6 @@
 ---
 import CatalogUpdated from './CatalogUpdated.astro';
+import Icon from './Icon.astro';
 
 /** Technical row of an entity page: when the record changed and the edit history (with, locally, the editors). */
 interface Props {
@@ -11,17 +12,18 @@ interface Props {
   editable?: boolean;
 }
 const { updatedAt, createdAt, editable = false } = Astro.props;
+const changeable = import.meta.env.DEV || editable;
 ---
 <div class="page-toolbar" role="group" aria-label="Відомості про запис">
   <CatalogUpdated updatedAt={updatedAt} createdAt={createdAt} showUnknown />
   <button type="button" class="history-button" data-history-open aria-controls="edit-history" aria-haspopup="dialog">
-    {import.meta.env.DEV || editable ? '✎ Редагування й історія змін' : 'Історія змін'}
+    <Icon name={changeable ? 'pencil' : 'history'} size={15} />{changeable ? 'Редагування й історія змін' : 'Історія змін'}
   </button>
 </div>
 
 <style>
   .page-toolbar{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:8px 14px;min-width:0;min-height:30px;margin:10px 0 16px}
-  .history-button{border:1px solid #3a4660;background:transparent;color:#c8d6f0;border-radius:6px;padding:5px 10px;font:inherit;font-size:.8rem;cursor:pointer}
+  .history-button{display:inline-flex;align-items:center;gap:6px;border:1px solid #3a4660;background:transparent;color:#c8d6f0;border-radius:6px;padding:5px 10px;font:inherit;font-size:.8rem;cursor:pointer}
   .history-button:hover{background:#1f2633;color:#fff}
   @media(max-width:670px){.page-toolbar{justify-content:flex-start}}
 </style>

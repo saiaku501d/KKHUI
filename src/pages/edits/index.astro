@@ -13,7 +13,7 @@ import {
 } from '../../lib/edit-history';
 import type { HistoryEntry, RejectedEntry } from '../../lib/edit-history';
 import MilestoneBadge from '../../components/MilestoneBadge.astro';
-import ActionIcon from '../../components/ActionIcon.astro';
+import Icon from '../../components/Icon.astro';
 import EditIcon from '../../components/EditIcon.astro';
 import { editKindOf } from '../../lib/edit-kinds';
 import { editMilestones, milestoneFor, milestoneOf } from '../../lib/edit-milestones';
@@ -227,23 +227,23 @@ const live = {
       <h2 id="actions-title" class="side-title">Як допомогти</h2>
       <nav class="actions">
         <div class="group">
-          <a class="action primary" href="/suggest-game/"><ActionIcon name="plus" />Запропонувати гру</a>
-          <a class="action" href="/suggest-developer/"><ActionIcon name="user-plus" />Запропонувати розробника</a>
+          <a class="action primary" href="/suggest-game/"><Icon name="plus" class="action-icon" />Запропонувати гру</a>
+          <a class="action" href="/suggest-developer/"><Icon name="user-plus" class="action-icon" />Запропонувати розробника</a>
         </div>
         <div class="group">
-          <a class="action" href="/games/"><ActionIcon name="pencil" />Виправити гру чи розробника</a>
+          <a class="action" href="/games/"><Icon name="pencil" class="action-icon" />Виправити гру чи розробника</a>
         </div>
         <div class="group">
-          <a class="action" href="/guide/"><ActionIcon name="book" />Посібник з правок</a>
-          <a class="action" href="/data-sources/"><ActionIcon name="question" />Що каталог збирає сам</a>
+          <a class="action" href="/guide/"><Icon name="book" class="action-icon" />Посібник з правок</a>
+          <a class="action" href="/data-sources/"><Icon name="question" class="action-icon" />Що каталог збирає сам</a>
         </div>
         <div class="group">
-          <a class="action" href="/export/"><ActionIcon name="download" />Експорт даних</a>
+          <a class="action" href="/export/"><Icon name="download" class="action-icon" />Експорт даних</a>
         </div>
         {/* Anything the buttons do not cover: a word to the moderator. */}
         {feedbackHref && (
           <a class="action contact" href={feedbackHref} target="_blank" rel="noopener noreferrer">
-            <ActionIcon name="telegram" /><span><small>Не знайшли потрібне?</small>Написати в {projectContact?.label}</span>
+            <Icon name="telegram" class="action-icon" /><span><small>Не знайшли потрібне?</small>Написати в {projectContact?.label}</span>
           </a>
         )}
       </nav>
@@ -334,6 +334,7 @@ const live = {
 <script>
   import { editKindOf, editKinds } from '../../lib/edit-kinds';
   import type { EditKind } from '../../lib/edit-kinds';
+  import { iconSvg } from '../../lib/icons';
   // As formatHistoryTime in lib/edit-history (not imported: it would bring the history's data into the script).
   const formatHistoryTime = (iso: string) => {
     // An older browser knows Kyiv as «Europe/Kiev».
@@ -409,12 +410,7 @@ const live = {
     const icon = Object.assign(document.createElement('span'), { className: 'edit-icon', title: editKinds[kind].label });
     icon.dataset.kind = kind;
     icon.setAttribute('aria-hidden', 'true');
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('viewBox', '0 0 24 24');
-    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    path.setAttribute('d', editKinds[kind].path);
-    svg.append(path);
-    icon.append(svg);
+    icon.innerHTML = iconSvg(editKinds[kind].icon, { size: 16 });
     li.append(icon);
     const meta = make('span', { className: 'meta' });
     meta.append(make('time', { dateTime: item.createdAt, textContent: formatHistoryTime(item.createdAt) }),
@@ -423,7 +419,8 @@ const live = {
     const milestone = live.milestones[item.ref];
     if (milestone) {
       const badge = Object.assign(document.createElement('span'), { className: 'milestone-badge', title: milestone.about });
-      badge.append(Object.assign(document.createElement('span'), { textContent: '★', ariaHidden: 'true' }), milestone.label);
+      badge.insertAdjacentHTML('beforeend', iconSvg('star', { size: 12 }));
+      badge.append(milestone.label);
       meta.append(badge);
     }
     const subject = make('span', { className: 'subject' });
@@ -525,8 +522,11 @@ const live = {
     pages.hidden = total <= 1;
     if (total <= 1) return pages.replaceChildren();
     const go = (number: number) => () => { page = number; draw(); document.getElementById('history-title')?.scrollIntoView({ block: 'start' }); };
+    // A page's number, or an arrow (an icon of the site) for the newer and older pages.
     const button = (text: string, number: number, label: string, current = false) => {
-      const element = make('button', { type: 'button', textContent: text, disabled: current || number < 1 || number > total, onclick: go(number) });
+      const element = make('button', { type: 'button', disabled: current || number < 1 || number > total, onclick: go(number) });
+      if (text === '←' || text === '→') element.innerHTML = iconSvg(text === '←' ? 'arrow-left' : 'arrow-right', { size: 16 });
+      else element.textContent = text;
       element.setAttribute('aria-label', label);
       if (current) element.setAttribute('aria-current', 'page');
       return element;
@@ -692,6 +692,7 @@ const live = {
   .action :global(.action-icon){color:#8fa6cf;position:relative;top:1px}
   .action.primary :global(.action-icon){color:#c9d8ff}
   .action.contact :global(.action-icon){color:#5fb7ea;width:20px;height:20px}
+  .pages :global(button .ui-icon){display:block;margin:auto}
   @media (max-width:820px){
     .actions{display:flex;flex-wrap:wrap;gap:8px}
     .group{display:contents}

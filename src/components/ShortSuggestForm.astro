@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { turnstileSiteKey } from '../lib/turnstile';
 import { suggestionLimits } from '../../worker/suggestions.js';
 
@@ -21,7 +22,7 @@ const { title, backHref = '/edits/', backLabel = 'Долучитися', hook, c
 const siteKey = turnstileSiteKey;
 ---
 <main class="short-form">
-  <a class="back" href={backHref} data-back>← <span data-back-label>{backLabel}</span></a>
+  <a class="back" href={backHref} data-back><Icon name="arrow-left" size={14} /> <span data-back-label>{backLabel}</span></a>
   <h1>{title}</h1>
   <slot name="lead" />
   <form class="form" {...{ [hook]: '' }} novalidate>

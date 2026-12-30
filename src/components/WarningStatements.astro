@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { severityLabels } from '../lib/warning-scores';
 import type { WarningRating, WarningRow } from '../lib/warning-scores';
 import { claimPolarities, polarityOf } from '../../scripts/warning-claims-core.mjs';
@@ -93,7 +94,7 @@ const balance = rating && (rating.balance < 0 ? `−${-rating.balance}` : rating
               <div class="row-heading"><span class="points" data-repeat={row.counted ? undefined : ""}>{points(row)}</span><strong>{row.summary}</strong>{row.unproven && <span class="tag">Без доказів</span>}{!row.counted && <span class="tag" title="Однакове твердження враховується один раз">повтор</span>}</div>
             ) : (
               <details class="statement">
-                <summary class="row-heading"><span class="points" data-repeat={row.counted ? undefined : ""}>{points(row)}</span><strong>{row.summary}</strong>{row.unproven && <span class="tag">Без доказів</span>}{!row.counted && <span class="tag" title="Однакове твердження враховується один раз">повтор</span>}</summary>
+                <summary class="row-heading"><span class="points" data-repeat={row.counted ? undefined : ""}>{points(row)}</span><strong>{row.summary}</strong>{row.unproven && <span class="tag">Без доказів</span>}{!row.counted && <span class="tag" title="Однакове твердження враховується один раз">повтор</span>}<Icon name="chevron-right" size={14} class="marker" /></summary>
                 <div class="body">
                   {row.sources.map(source => (
                     <div class="source">
@@ -154,7 +155,7 @@ const balance = rating && (rating.balance < 0 ? `−${-rating.balance}` : rating
         ))}
       </div>
     ))}
-    {mode === 'summary' && <a class="more" href="#statements-details">Подробиці та джерела ↓</a>}
+    {mode === 'summary' && <a class="more" href="#statements-details">Подробиці та джерела <Icon name="arrow-down" size={14} /></a>}
   </section>
 )}
 
@@ -188,8 +189,9 @@ const balance = rating && (rating.balance < 0 ? `−${-rating.balance}` : rating
   .tag{flex:none;padding:0 6px;border:1px dashed currentColor;border-radius:5px;font-size:.72rem;color:#aab6c8}
   .statement summary{cursor:pointer;list-style:none}
   .statement summary::-webkit-details-marker{display:none}
-  .statement summary::after{content:'▸';margin-left:auto;color:#7d8aa0;font-size:.8rem}
-  .statement[open] summary::after{content:'▾'}
+  /* The fold's marker: an icon of the site, turned down when open. */
+  .statement summary :global(.marker){margin-left:auto;align-self:center;color:#7d8aa0;transition:transform .15s}
+  .statement[open] summary :global(.marker){transform:rotate(90deg)}
   .statement summary:hover strong{text-decoration:underline;text-decoration-color:#4a5568}
   .body{padding:0 0 9px calc(2.3em + 10px)}
   .source+.source{margin-top:8px;padding-top:8px;border-top:1px dashed #303948}

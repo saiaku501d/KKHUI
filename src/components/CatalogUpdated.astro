@@ -1,5 +1,6 @@
 ---
 import { catalogDate, formatCatalogDate } from '../lib/catalog-updated';
+import Icon from './Icon.astro';
 interface Props {
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -12,7 +13,7 @@ const label = stamp?.kind === 'updated' ? 'Запис оновлено' : 'До�
 ---
 {stamp ? (
   <span class:list={['catalog-updated', { compact }]} title={`${label}: ${formatCatalogDate(stamp.date)}. Це дата зміни запису в каталозі, не оновлення гри.`}>
-    <span aria-hidden="true">↻</span>
+    <Icon name={stamp.kind === 'updated' ? 'refresh' : 'plus'} size={compact ? 11 : 13} />
     {compact ? <time datetime={stamp.date}>{formatCatalogDate(stamp.date)}</time> : <>{label}: <time datetime={stamp.date}>{formatCatalogDate(stamp.date)}</time></>}
   </span>
 ) : showUnknown ? (

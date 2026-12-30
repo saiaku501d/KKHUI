@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { turnstileSiteKey } from '../lib/turnstile';
 import { suggestionLimits } from '../../worker/suggestions.js';
 
@@ -32,7 +33,7 @@ const { subject, groups, linkItems, descriptionSources, developerOptions = [], d
 const siteKey = turnstileSiteKey;
 ---
   <main class="suggest-page">
-    <a class="back" href={subject.href}>← {subject.title}</a>
+    <a class="back" href={subject.href}><Icon name="arrow-left" size={14} /> {subject.title}</a>
     <h1>Запропонувати правку</h1>
     <p class="lead">
       Бачиш помилку чи знаєш більше? Запропонуй нове значення — його перевірить модератор. Після надсилання отримаєш
@@ -46,6 +47,7 @@ const siteKey = turnstileSiteKey;
       {groups.map(group => (
       <details class="group" data-group={group.key}>
         <summary>
+          <Icon name="chevron-right" size={14} class="marker" />
           <span class="group-title">{group.title}</span>
           <span class="group-fields">{group.fields.map(field => field.label).join(' · ')}</span>
           <span class="group-count" data-group-count></span>
@@ -761,8 +763,9 @@ const siteKey = turnstileSiteKey;
   .group[data-changed]{border-color:#4a6aa8}
   summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:12px 14px;cursor:pointer;list-style:none}
   summary::-webkit-details-marker{display:none}
-  summary::before{content:'▸';color:#9fadc3;transition:transform .15s}
-  .group[open] summary::before{transform:rotate(90deg)}
+  /* The fold's marker: an icon of the site, turned down when open. */
+  summary :global(.marker){align-self:center;color:#9fadc3;transition:transform .15s}
+  .group[open] summary :global(.marker){transform:rotate(90deg)}
   summary:hover .group-title{color:#aec4ff}
   .group-title{font-weight:700;color:#eef2fb}
   .group-fields{flex:1;min-width:12rem;font-size:.8rem;color:#98a7ba}

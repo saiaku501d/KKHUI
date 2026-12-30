@@ -1,4 +1,5 @@
 ---
+import Icon from '../../components/Icon.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NewsText from '../../components/NewsText.astro';
 import { catalogNews, newsDate, newsExcerpt } from '../../lib/catalog-news';
@@ -13,7 +14,7 @@ const { item } = Astro.props as { item: CatalogNews };
 
 <BaseLayout title={item.title} description={newsExcerpt(item.body, 160)}>
   <main class="news-item">
-    <p class="crumbs"><a href="/news/">← Новини каталогу</a></p>
+    <p class="crumbs"><a href="/news/"><Icon name="arrow-left" size={14} /> Новини каталогу</a></p>
     <article>
       <h1>{item.title}</h1>
       <p class="date"><time datetime={item.date}>{newsDate(item.date)}</time></p>

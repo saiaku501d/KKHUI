@@ -34,13 +34,13 @@ test('кнопки без описів, у групах: запропонува�
   const groups = actions.split('<div class="group">').slice(1).map(group => [...group.matchAll(/href="([^"]+)"/g)].map(match => match[1]));
   assert.deepEqual(groups, [['/suggest-game/', '/suggest-developer/'], ['/games/'], ['/guide/', '/data-sources/'], ['/export/']]);
   assert.doesNotMatch(actions.slice(0, actions.indexOf('action contact')), /<span>/, 'без описів під кнопками');
-  assert.match(actions, /<a class="action contact" href=\{feedbackHref\} target="_blank" rel="noopener noreferrer">\s*<ActionIcon name="telegram" \/>/);
-  // An icon on each: plus, a person with a plus, a pencil, a book, a question mark, a download; Telegram's own logo.
-  assert.deepEqual([...actions.matchAll(/<ActionIcon name="([a-z-]+)" \/>/g)].map(match => match[1]),
+  assert.match(actions, /<a class="action contact" href=\{feedbackHref\} target="_blank" rel="noopener noreferrer">\s*<Icon name="telegram" class="action-icon" \/>/);
+  // An icon on each (the site's icons, src/lib/icons.ts): plus, a person with a plus, a pencil, a book, a question mark,
+  // a download; Telegram's own logo.
+  assert.deepEqual([...actions.matchAll(/<Icon name="([a-z-]+)" class="action-icon" \/>/g)].map(match => match[1]),
     ['plus', 'user-plus', 'pencil', 'book', 'question', 'download', 'telegram']);
   // Telegram's logo inline (read from the footer's icon at build), not a CSS mask: it shows in every browser.
-  assert.match(file('src/components/ActionIcon.astro'), /import telegramSvg from '\.\.\/\.\.\/public\/platform-icons\/telegram\.svg\?raw';/);
-  assert.match(file('src/components/ActionIcon.astro'), /<svg class="action-icon brand" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d=\{telegramPath\} \/><\/svg>/);
+  assert.match(file('src/components/Icon.astro'), /import telegramSvg from '\.\.\/\.\.\/public\/platform-icons\/telegram\.svg\?raw';/);
 });
 
 test('історія — усі правки: фільтри «хто» (Steam та itch.io за замовчуванням ✕), «що», «рішення»; сторінки по 35; адреса', () => {
