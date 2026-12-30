@@ -1,0 +1,279 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import type { IconName } from '../lib/icons';
+import { adultContentDescriptions, adultContentLabels, releaseLabels } from '../lib/labels';
+import '../styles/schematic.css';
+
+/**
+ * The edit guide as schemes: how a suggestion goes, what can be suggested, the general rules as tiles, then each field
+ * of the form as a card. The fields' sections keep their ids: the hints next to the form's fields lead to them
+ * (src/lib/field-hints.ts, `anchor`).
+ */
+const steps = [
+  { title: 'Виправте поля', text: 'Форма вже заповнена тим, що є в каталозі; під зміненим полем видно, що зміниться.' },
+  { title: 'Додайте джерела', text: 'Посилання й усе, що варто знати модератору, — у коментар.' },
+  { title: 'Отримайте номер', text: 'За ним пропозицію видно на «Долучитися» в розділі «На перевірці».' },
+  { title: 'Рішення модератора', text: 'Приймає, виправляє чи відхиляє; прийняте — на сторінці й в історії змін.' },
+];
+
+// What can be suggested, and where it starts.
+const kinds: { icon: IconName; title: string; text: string; href?: string }[] = [
+  { icon: 'pencil', title: 'Правка гри чи розробника', text: '«Редагувати» на їхній сторінці → «Запропонувати правку».' },
+  { icon: 'plus', title: 'Нова гра', text: 'Посилання на сторінку гри й підтвердження, що розробник з України.', href: '/suggest-game/' },
+  { icon: 'user-plus', title: 'Новий розробник', text: 'Без гри в каталозі: назва, сторінка й те саме підтвердження.', href: '/suggest-developer/' },
+  { icon: 'megaphone', title: 'Новина', text: 'Допис із Telegram-каналу, що є серед посилань гри чи її розробників.' },
+  { icon: 'file', title: 'Матеріал', text: 'Огляд, відео, інтерв\'ю, гайд, фанатська вікі чи спільнота — лише посилання.' },
+  { icon: 'shield', title: 'Твердження', text: 'Факт із джерелом: мова соцмереж, позиція щодо війни тощо.' },
+  { icon: 'shield-alert', title: 'Оскарження', text: 'Неправдиве чи застаріле твердження — «Оскаржити» під ним.' },
+];
+
+const rules: { icon: IconName; title: string; text: string }[] = [
+  { icon: 'check', title: 'Лише перевірні факти', text: 'Те, що видно в грі, у крамниці чи в дописах розробника. Здогадки — у коментар.' },
+  { icon: 'link', title: 'Джерело допомагає', text: 'Без нього правку приймуть, якщо модератор перевірить сам. Для дат — обов\'язкове.' },
+  { icon: 'x', title: 'Без завантажень', text: 'Файлообмінники, теми із завантаженнями, зламані версії й торенти не додаються.' },
+  { icon: 'globe', title: 'Без російських ресурсів', text: 'І без російськомовних матеріалів.' },
+  { icon: 'text', title: 'Нейтрально', text: 'Правка описує гру, а не оцінює її: для вражень і застережень є свої механізми.' },
+  { icon: 'user', title: 'Особисті дані — лише відкриті', text: 'Імена — тільки ті, що люди самі показують. Жодних подробиць служби чи приватного життя.' },
+];
+
+const fields = [
+  ['назви', 'Назви'], ['переклад-назви', 'Переклад назви'], ['розробники', 'Розробники'], ['рушій', 'Рушій'], ['статус-релізу', 'Статус'],
+  ['українська-локалізація', 'Українська'], ['російська-локалізація', 'Російська'], ['вміст', 'Вміст'], ['дати', 'Дати'],
+  ['посилання', 'Посилання'], ['опис-каталогу', 'Опис каталогу'], ['описи-з-джерел', 'Описи з джерел'], ['розробник', 'Розробник'],
+] as const;
+
+const statuses: [string, string][] = [
+  ['announced', 'Гру оголосили, пограти ще не можна.'],
+  ['in_development', 'Виходять демо чи ранні версії, але не в ранньому доступі крамниці.'],
+  ['early_access', 'Гра продається, але розробник ще її доробляє.'],
+  ['released', 'Повний реліз.'],
+  ['cancelled', 'Розробник оголосив про припинення роботи (або сторінку давно прибрано — тоді з джерелом).'],
+  ['unknown', 'Відомостей немає або вони суперечать одне одному.'],
+];
+
+const dates = [
+  { title: 'Перші відомості', text: 'Найраніша подія: перша згадка, анонс, початок розробки чи перша збірка.' },
+  { title: 'Остання активність', text: 'Найсвіжіше оновлення, збірка, девлог чи повідомлення розробника.' },
+  { title: 'Релізний рубіж', text: 'Повний реліз або версія 1.0. Дата повного релізу задає й рік виходу.' },
+];
+
+const linkActions = [
+  ['Нове', 'Адреса з https://; платформа визначиться сама. «Тут можна отримати чи придбати гру» — якщо гра там продається чи завантажується.'],
+  ['Не працює', 'Не прибирається: позначте, вкажіть, з якого часу (хоча б рік), і за бажанням — що сталося. Лишиться в «Більше не працюють».'],
+  ['Переїхало', 'Додайте нову адресу, а стару позначте «Не працює».'],
+  ['Прибрати', 'Лише помилкове: чуже, на іншу гру чи на сторінку не розробника.'],
+  ['Підпис', 'Розрізняє посилання одного майданчика: «Discord · сервер», «Discord · профіль».'],
+];
+---
+<BaseLayout title="Посібник з правок" description="Як запропонувати правку до каталогу хтивих українських ігор: правила, джерела й поради до кожного поля.">
+  <main class="sx-page guide">
+    <h1>Посібник з правок</h1>
+    <p class="sx-lead">
+      Каталог тримається на точних і перевірних відомостях. Правку може запропонувати будь-хто — кнопка «Редагувати» на
+      сторінці гри чи розробника. Тут — що й як заповнювати.
+    </p>
+
+    <h2 id="як-це-працює">Як це працює</h2>
+    <ol class="sx-flow">
+      {steps.map(step => <li><strong>{step.title}</strong><span>{step.text}</span></li>)}
+    </ol>
+
+    <h2 id="що-можна-запропонувати">Що можна запропонувати</h2>
+    <div class="sx-cards kinds">
+      {kinds.map(kind => {
+        const Tag = kind.href ? 'a' : 'div';
+        return (
+          <Tag class="sx-card action" href={kind.href}>
+            <strong><Icon name={kind.icon} size={17} />{kind.title}</strong>
+            <span>{kind.text}</span>
+          </Tag>
+        );
+      })}
+    </div>
+    <p class="sx-note">Поки модератор не вирішив, публічно видно лише, що пропозиція є, — без значень.</p>
+
+    <h2 id="загальні-правила">Загальні правила</h2>
+    <ul class="sx-tiles">
+      {rules.map(rule => <li><Icon name={rule.icon} size={20} /><strong>{rule.title}</strong><span>{rule.text}</span></li>)}
+    </ul>
+    <p class="sx-callout"><Icon name="refresh" size={16} />
+      <span>Дати й мови зі Steam, описи, обкладинки, новини, оцінки гравців каталог збирає сам — їх пропонувати не треба
+      (<a href="/data-sources/">що збирається автоматично</a>). Застаріле чи помилкове — у коментар.</span>
+    </p>
+
+    <h2 id="поля">Поля</h2>
+    <nav class="sx-toc" aria-label="Поля форми">{fields.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}</nav>
+
+    <div class="sx-cards">
+      <section class="sx-card" id="назви">
+        <h3>Назви</h3>
+        <dl class="sx-defs">
+          <div><dt>Українська</dt><dd>Лише якщо вона є в крамниці чи офіційних соцмережах гри, або так вирішив розробник — тоді з його зверненням чи іншим доказом. Інакше — у «Переклад назви»; немає — поле порожнє.</dd></div>
+          <div><dt>Синоніми</dt><dd>Інші назви для пошуку — неофіційні українські, скорочення. Їх вносить модератор.</dd></div>
+          <div><dt>Оригінальна</dt><dd>Як у крамниці, з тими самими великими літерами, двокрапками й тире.</dd></div>
+        </dl>
+      </section>
+
+      <section class="sx-card" id="переклад-назви">
+        <h3>Переклад назви</h3>
+        <p>Неофіційний — щоб назву було легше зрозуміти. Видно дрібним курсивом, лише коли української назви немає.</p>
+        <p class="example">Cradle → <em>«Колиска»</em></p>
+        <p>За змістом, без транслітерації й нових вигадок.</p>
+      </section>
+
+      <section class="sx-card" id="розробники">
+        <h3>Розробники</h3>
+        <ul>
+          <li>Студії, команди чи люди, які зробили гру, — зі списку каталогу (почніть вводити назву).</li>
+          <li>Видавця, що не брав участі в розробці, не додавайте.</li>
+          <li>Кого в каталозі немає — назвіть у коментарі з посиланням на його сторінку.</li>
+          <li>Хоча б один розробник лишається завжди.</li>
+        </ul>
+      </section>
+
+      <section class="sx-card" id="рушій">
+        <h3>Рушій</h3>
+        <p>Як його подає розробник чи видно з гри (заставка, файли, титри):</p>
+        <ul class="sx-chips">{["Ren'Py", 'Unity', 'Unreal Engine', 'Godot', 'GameMaker', 'RPG Maker', 'Twine'].map(name => <li>{name}</li>)}</ul>
+        <p>Версія — окремим полем: <code class="sx-code">4.27</code>, <code class="sx-code">8.2</code>, <code class="sx-code">MZ</code>. «Unreal Engine 4.27» у назві розділиться сам. Власний рушій — у коментар.</p>
+      </section>
+
+      <section class="sx-card wide" id="статус-релізу">
+        <h3>Статус релізу</h3>
+        <dl class="sx-defs">
+          {statuses.map(([key, text]) => <div><dt>{releaseLabels[key]}</dt><dd>{text}</dd></div>)}
+        </dl>
+      </section>
+
+      <section class="sx-card" id="українська-локалізація">
+        <h3>Українська локалізація</h3>
+        <dl class="sx-defs">
+          <div><dt>Є</dt><dd>Українську можна обрати в самій грі; переклад від розробника чи видавця.</dd></div>
+          <div><dt>Немає</dt><dd>Розробник прямо каже, що перекладу немає, або в грі його точно немає.</dd></div>
+        </dl>
+        <p class="sx-note">Фанатський переклад — у коментар із посиланням (без завантажень).</p>
+      </section>
+
+      <section class="sx-card" id="російська-локалізація">
+        <h3>Російська локалізація</h3>
+        <dl class="sx-defs">
+          <div><dt>Є</dt><dd>Російську можна обрати в самій грі (у Steam — у переліку мов).</dd></div>
+          <div><dt>Немає</dt><dd>У грі її точно немає.</dd></div>
+        </dl>
+        <p class="sx-note">Це відомість про гру, а не оцінка.</p>
+      </section>
+
+      <section class="sx-card wide" id="вміст">
+        <h3>Вміст</h3>
+        <dl class="sx-defs">
+          {Object.entries(adultContentDescriptions).map(([level, text]) => <div><dt>{adultContentLabels[level]}</dt><dd>{text}</dd></div>)}
+        </dl>
+        <p class="sx-note">Спершу — що гра показує (у Steam — позначки «Adult Only Sexual Content» чи «Nudity or Sexual Content»), потім — наскільки це в центрі гри.</p>
+      </section>
+
+      <section class="sx-card wide" id="дати">
+        <h3>Дати</h3>
+        <ol class="date-cards">
+          {dates.map(date => <li><strong>{date.title}</strong><span>{date.text}</span></li>)}
+        </ol>
+        <ul>
+          <li>Кожна — з тим, що відбулося, і з джерелом (https://): без нього дату не приймуть.</li>
+          <li>Точність — як у джерела: <code class="sx-code">2024-05-17</code>, <code class="sx-code">2024-05</code> чи <code class="sx-code">2024</code>.</li>
+          <li>Дати Steam (вихід, анонс) каталог бере сам — пропонуйте, лише коли вони хибні чи відсутні.</li>
+          <li>Прибрати дату — очистьте всі три поля рядка.</li>
+        </ul>
+      </section>
+
+      <section class="sx-card wide" id="посилання">
+        <h3>Посилання</h3>
+        <div class="sx-rules">
+          <section data-rule="yes">
+            <h3><Icon name="check" size={16} /> Ресурси гри чи розробника</h3>
+            <ul class="sx-chips">{['Крамниці', 'Офіційний сайт', 'Patreon, Boosty', 'Спільноти', 'Соцмережі'].map(item => <li>{item}</li>)}</ul>
+          </section>
+          <section data-rule="no">
+            <h3><Icon name="x" size={16} /> Не додаються</h3>
+            <ul class="sx-chips">{['Файлообмінники', 'Теми із завантаженнями (зокрема F95zone)', 'Торенти', 'Зламані версії', 'Російські ресурси'].map(item => <li>{item}</li>)}</ul>
+          </section>
+        </div>
+        <dl class="sx-defs actions">
+          {linkActions.map(([action, text]) => <div><dt>{action}</dt><dd>{text}</dd></div>)}
+        </dl>
+        <p class="sx-note">Огляди, відео й фанатські ресурси — не посилання гри, а <a href="#що-можна-запропонувати">матеріали</a>.</p>
+      </section>
+
+      <section class="sx-card" id="опис-каталогу">
+        <h3>Опис каталогу</h3>
+        <div class="sx-rules stacked">
+          <section data-rule="yes">
+            <h3><Icon name="check" size={16} /> Так</h3>
+            <ul><li>Своїми словами, українською</li><li>Про що гра, жанр, чим вирізняється</li><li>Нейтрально; до 8000 символів</li><li>Абзаци — через порожній рядок</li></ul>
+          </section>
+          <section data-rule="no">
+            <h3><Icon name="x" size={16} /> Ні</h3>
+            <ul><li>Переклад чи копія з крамниці</li><li>Оцінки</li><li>Спойлери сюжету</li></ul>
+          </section>
+        </div>
+      </section>
+
+      <section class="sx-card" id="описи-з-джерел">
+        <h3>Описи з джерел</h3>
+        <ul>
+          <li>Опис так, як його подає розробник: крамниця, сайт, Patreon.</li>
+          <li>Прив'язаний до посилання гри чи розробника — оберіть його; наявний опис можна виправити.</li>
+          <li>Мовою джерела; мова визначиться сама. Російськомовні не додаються.</li>
+          <li>Steam і itch.io каталог збирає сам; опис з itch.io можна лише виправити.</li>
+          <li>Нового посилання ще немає — спершу додайте його в «Посилання».</li>
+        </ul>
+      </section>
+
+      <section class="sx-card wide" id="розробник">
+        <h3>Розробник</h3>
+        <dl class="sx-defs">
+          <div><dt>Назва</dt><dd>Як він підписується сам.</dd></div>
+          <div><dt>Псевдоніми</dt><dd>Кожен — зі сторінкою, де його видно.</dd></div>
+          <div><dt>Країна</dt><dd>Лише з його профілю чи дописів; інакше — «Не встановлено».</dd></div>
+          <div><dt>Тип</dt><dd>Окремий розробник, студія чи команда.</dd></div>
+          <div><dt>Опис</dt><dd>Своїми словами, без особистих даних: імена — лише ті, що люди самі показують.</dd></div>
+        </dl>
+        <p class="sx-note">Воєнний контекст і аватар вносить модератор.</p>
+      </section>
+    </div>
+
+    <h2 id="коментар-джерела-й-підпис">Коментар, джерела й підпис</h2>
+    <div class="sx-cards">
+      <section class="sx-card">
+        <h3><Icon name="message" size={17} /> Коментар і джерела</h3>
+        <ul>
+          <li>Бачить лише модератор.</li>
+          <li>Посилання, що підтверджують зміну, — найкраще офіційні.</li>
+          <li>Окремого поля для джерела немає: у полів правки можуть бути різні джерела. Лише дата має власне — воно видно на сторінці гри.</li>
+        </ul>
+      </section>
+      <section class="sx-card">
+        <h3><Icon name="user" size={17} /> Підпис</h3>
+        <ul>
+          <li>Необов'язковий.</li>
+          <li>Нік чи ім'я з'явиться в історії змін поруч із прийнятою правкою — так каталог зможе подякувати.</li>
+          <li>З відхиленою пропозицією не публікується.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .kinds{--columns:3}
+  @media (max-width:820px){ .kinds{--columns:2} }
+  @media (max-width:520px){ .kinds{--columns:1} }
+  .example{font-size:1rem !important;color:#eef2fa !important}
+  .date-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 10px;counter-reset:date}
+  .date-cards li{display:flex;flex-direction:column;gap:3px;padding:9px 11px;border:1px solid #3d3420;border-radius:9px;background:#1f1c15;font-size:.86rem;color:#d8d2c2}
+  .date-cards strong{color:#f0d58f}
+  @media (max-width:620px){ .date-cards{grid-template-columns:1fr} }
+  .actions{margin-top:10px}
+  .actions>div{grid-template-columns:minmax(90px,110px) minmax(0,1fr)}
+  .stacked{grid-template-columns:1fr}
+  .guide :global(.sx-card h3 .ui-icon){color:#9fb6ec}
+</style>

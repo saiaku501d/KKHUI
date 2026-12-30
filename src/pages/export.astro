@@ -131,9 +131,15 @@ const payload = JSON.stringify({ entities, source: siteName }).replaceAll('<', '
   const filterBoxes = () => all<HTMLInputElement>(`[data-filters="${entityKey()}"] [data-group]`);
   const changedSince = () => page.querySelector<HTMLInputElement>(`[data-filters="${entityKey()}"] [data-changed-since]`)!;
   const query = () => page.querySelector<HTMLInputElement>(`[data-filters="${entityKey()}"] [data-query]`)!;
-  // A filter goes round, as in the catalog: off → ✓ only this → ✕ without this → off.
+  // A filter goes round, as in the catalog: off → only this → without this → off. The chip's colour shows which (no
+  // mark before the name, which would shift the row); a screen reader hears it in the box's name.
   const states = ['', 'include', 'exclude'];
-  const setState = (box: HTMLInputElement, state: string) => { box.dataset.state = state; box.checked = state !== ''; };
+  const setState = (box: HTMLInputElement, state: string) => {
+    box.dataset.state = state;
+    box.checked = state !== '';
+    const name = box.nextSibling?.textContent?.trim() || box.value;
+    box.setAttribute('aria-label', `${name}${state === 'include' ? ' — лише це' : state === 'exclude' ? ' — без цього' : ''}`);
+  };
   const choice = (name: string) => page.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)!.value;
 
   function selection() {
@@ -181,7 +187,7 @@ const payload = JSON.stringify({ entities, source: siteName }).replaceAll('<', '
     const nouns: [string, string, string] = isGames ? ['гра', 'гри', 'ігор'] : ['розробник', 'розробники', 'розробників'];
     summary.textContent = fields.length
       ? `${rows.length} ${plural(rows.length, nouns)} з ${current.rows.length} · ${fields.length} ${plural(fields.length, ['поле', 'поля', 'полів'])}`
-      : 'Обери хоча б одне поле.';
+      : 'Оберіть хоча б одне поле.';
     page.querySelector<HTMLButtonElement>('[data-download]')!.disabled = !fields.length || !rows.length;
 
     preview.replaceChildren();
@@ -298,7 +304,6 @@ const payload = JSON.stringify({ entities, source: siteName }).replaceAll('<', '
   .chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border:1px solid #303948;border-radius:999px;font-size:.82rem}
   .chip:has(input[data-state='include']){border-color:#6f86d6;background:#222c42}
   .chip:has(input[data-state='exclude']){border-color:#b0707a;background:#3d262b;color:#ffd9de}
-  .chip:has(input[data-state='exclude'])::before{content:'✕'}
   .chip input{margin:0}
   .date{display:flex;align-items:center;gap:8px;font-size:.88rem;color:#c4ccda}
   .date input{background:#10141b;color:#e5ebf7;border:1px solid #303948;border-radius:7px;padding:4px 8px}

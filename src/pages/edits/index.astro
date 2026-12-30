@@ -72,7 +72,7 @@ const decided: Decided[] = [
 const decisionOf = (item: Decided) => item.rejected ? 'rejected' : item.entry.adjusted ? 'adjusted' : 'accepted';
 
 /**
- * Filters of the history, three-state as in the catalog (✓ only these, ✕ without these). The syncs (Steam, itch.io) are
+ * Filters of the history, three-state as in the catalog (only these, without these; by colour). The syncs (Steam, itch.io) are
  * many and say little to a reader: left out until asked for. `count`: rows of the value in the history as built (the Worker's
  * decided suggestions add theirs in the browser; a value with none is hidden until then).
  */
@@ -271,7 +271,7 @@ const live = {
         were last checked. On the left, out of the way of the edits. */}
     <aside class="intro" aria-labelledby="intro-title">
       <h2 id="intro-title" class="side-title">Як це працює</h2>
-      <p class="lead">Кожна пропозиція проходить перевірку. Свою шукай за номером, отриманим після надсилання. Якщо редактор щось уточнить, правку буде позначено «Застосовано зі змінами».</p>
+      <p class="lead">Кожну пропозицію перевіряє модератор. Свою шукайте за номером, отриманим після надсилання. Уточнену модератором позначено «Застосовано зі змінами».</p>
       <h2 class="side-title updates-title">Оновлення</h2>
       <dl class="updates">
         {builtCheckedAt && (
@@ -742,9 +742,8 @@ const live = {
   .option small{color:#8f9db3;font-size:.7rem}
   .option input:checked + span{background:#2b5b77;border-color:#70a5c0;color:white}
   .option input:checked + span small{color:#d7ecf7}
-  .option input[data-state='include'] + span::before{content:'✓ '}
+  /* The state shows by colour only: a mark before the name would widen the button and shift the row. */
   .option input[data-state='exclude'] + span{background:#4a2a30;border-color:#b0707a;color:#ffd9de}
-  .option input[data-state='exclude'] + span::before{content:'✕ '}
   .option input:focus-visible + span{outline:2px solid #b4d3ff;outline-offset:3px}
   .reset{justify-self:start;align-self:center;border:0;background:none;padding:0;color:#aec4ff;font:inherit;font-size:.8rem;text-decoration:underline;cursor:pointer}
 

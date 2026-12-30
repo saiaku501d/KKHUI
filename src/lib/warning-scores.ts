@@ -110,8 +110,8 @@ export type WarningRating = {
 /** Negative points from which an entity is no longer just informed about, but not recommended. */
 export const criticalPoints = 5;
 export const severityLabels: Record<Severity, string> = {
-  warning: 'Застерігаємо',
-  critical: 'Не рекомендуємо',
+  warning: 'Застереження',
+  critical: 'Не рекомендовано',
 };
 
 /**

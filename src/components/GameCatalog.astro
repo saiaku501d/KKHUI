@@ -11,13 +11,14 @@ import { ratingGroupOf, ratingOfGame } from '../lib/game-ratings';
 import { platformKey, platformName, sortLinks } from '../lib/platforms';
 import { curatorFilterValue, curatorName, curatorRatingLabels } from '../lib/steam-curator';
 import { engineFilterName } from '../lib/game-engines';
+import { gameSearchTexts, searchData } from '../lib/search-texts';
 
 type CatalogGame = {
-  id: string; slug: string; title: string; originalTitle: string;
+  id: string; slug: string; title: string; originalTitle: string; titleTranslation?: string; synonyms?: string[]; engineVersion?: string;
   genres: string[]; releaseStatus: string; developerIds: string[];
   engine?: string | null; year: number | null;
   localization?: { uk?: string };
-  links?: { platform?: string; roles?: string[]; public?: boolean; inactive?: { since: string } }[];
+  links?: { platform?: string; url: string; roles?: string[]; public?: boolean; inactive?: { since: string } }[];
   dates?: {releaseMilestone?: {date:string;kind:string}|null}|null;
   updatedAt?: string; createdAt?: string;
   adultContent?: { level: string; unconfirmed?: true };
@@ -86,7 +87,8 @@ const displayCards = catalogGames.map(game => {
   const rating = catalogWarnings.byGame.get(game.id);
   return {
     game,
-    search: [game.title,game.originalTitle,(game as { titleTranslation?: string }).titleTranslation ?? '',...developerNames,...game.genres,...getGameDisplayTags(game.id).map(x => x.label),engine,game.engine ?? '',(game as { engineVersion?: string }).engineVersion ?? ''].join(' ').toLocaleLowerCase('uk-UA'),
+    // Names, developers, tags, engine: src/lib/search-texts.ts, the same as on the export.
+    search: searchData(gameSearchTexts(game, { developers: developerNames.filter(Boolean), tags: getGameDisplayTags(game.id).map(x => x.label), engine })),
     name: (game.title || game.originalTitle).toLocaleLowerCase('uk-UA'),
     updated: game.updatedAt ?? game.createdAt ?? '',
     year: Number(game.dates?.releaseMilestone?.kind === 'full_release'
@@ -250,6 +252,8 @@ const displayCards = catalogGames.map(game => {
 <script>
   import { compareCatalogCards, defaultCatalogSort, getCatalogSort } from '../lib/catalog-sort';
   import { fitSticky } from '../lib/sticky-fit';
+  import { parseSearch } from '../lib/catalog-search';
+  import { foundBySearch } from '../lib/search-texts';
 
   const root = document.getElementById('game-catalog');
   if (root) {
@@ -285,7 +289,6 @@ const displayCards = catalogGames.map(game => {
     const exportLink = root.querySelector<HTMLAnchorElement>('#catalog-export')!;
     const labels = new Map(inputs.map(input => [input.name + '\0' + input.value, input.nextElementSibling?.textContent?.trim() ?? input.value]));
     const labelOf = (input: HTMLInputElement) => labels.get(input.name + '\0' + input.value) ?? input.value;
-    const normalize = (s: string) => s.toLocaleLowerCase('uk-UA').trim();
     const parseList = (s?: string) => { try { const value = JSON.parse(s ?? '[]'); return Array.isArray(value) ? value.map(String) : []; } catch { return []; } };
     const data = new Map(cards.map(card => [card, Object.fromEntries(filterNames.map(n => [n, parseList(card.dataset[n])])) as Record<FilterName,string[]>]));
 
@@ -347,7 +350,8 @@ const displayCards = catalogGames.map(game => {
     }
     function draw(updateUrl=true) {
       const sel = selected();
-      const query = normalize(search.value);
+      // Word by word, in Cyrillic or Latin letters, with another ending (src/lib/catalog-search.ts).
+      const terms = parseSearch(search.value);
       const mode = getCatalogSort(sort.value);
       catalogState.sortView = mode;
       const ordered = [...cards].sort((a,b) => compareCatalogCards(cardSortValues.get(a)!, cardSortValues.get(b)!, mode));
@@ -359,7 +363,7 @@ const displayCards = catalogGames.map(game => {
         const matchesFilters = filterNames.every(name =>
           (!sel.include[name].length || sel.include[name].some(val => own[name].includes(val)))
           && !sel.exclude[name].some(val => own[name].includes(val)));
-        const matchesSearch = !query || normalize(card.dataset.search ?? '').includes(query);
+        const matchesSearch = foundBySearch(card, terms);
         card.hidden = !(matchesFilters && matchesSearch);
         if (!card.hidden) count++;
       }
@@ -446,9 +450,8 @@ const displayCards = catalogGames.map(game => {
   .option{position:relative;cursor:pointer}.option input{position:absolute;opacity:0;inset:0;cursor:pointer}
   .option span{display:block;border:1px solid #445067;border-radius:7px;padding:6px 9px;background:#242c38;color:#cdd9eb;font-size:.76rem;line-height:1.2;max-width:240px;overflow-wrap:anywhere}
   .option input:checked + span{background:#2b5b77;border-color:#70a5c0;color:white}
-  .option input[data-state='include'] + span::before{content:'✓ '}
+  /* The state shows by colour only: a mark before the name would widen the button and shift the row. */
   .option input[data-state='exclude'] + span{background:#4a2a30;border-color:#b0707a;color:#ffd9de}
-  .option input[data-state='exclude'] + span::before{content:'✕ '}
   .option input:focus-visible + span{outline:2px solid #b4d3ff;outline-offset:3px}
   .selected-bar{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:14px 0}
   .selected-chips{display:flex;flex-wrap:wrap;gap:7px}

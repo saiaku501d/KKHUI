@@ -1,40 +1,90 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import type { IconName } from '../lib/icons';
+import '../styles/schematic.css';
 import WarningDescription from '../components/WarningDescription.astro';
 import { warningStandards } from '../lib/catalog-warnings';
 import { criticalPoints, severityLabels } from '../lib/warning-scores';
 import { claimPolarities, polarityOf, standardRule } from '../../scripts/warning-claims-core.mjs';
 
 const signs: Record<string, string> = { positive: '+', neutral: '', negative: '−' };
+
+// The scale of points, as on «Про каталог».
+const assessments = [
+  { polarity: 'positive', mark: '+', label: 'Позитивне', text: 'може додати бали' },
+  { polarity: 'neutral', mark: '0', label: 'Нейтральне', text: 'лише інформація: без балів і без позначки' },
+  { polarity: 'negative', mark: '−', label: 'Застереження', text: 'звичайне — один негативний бал' },
+];
+const pointRules: { icon: IconName; title: string; text: string }[] = [
+  { icon: 'shield-alert', title: 'Позитивні не скасовують', text: 'Рівень позначки — лише за негативними балами. Баланс (позитивні мінус негативні) — для сортування.' },
+  { icon: 'question', title: 'Без доказів — 0 балів', text: 'Таке твердження видно як застереження, але бал воно дасть, коли редакція знайде підтвердження.' },
+  { icon: 'check', title: 'Один раз', text: 'Стандартне твердження впливає на бал один раз — хоч би скільки було джерел, ігор розробника чи записів (гра й розробник).' },
+];
+const cases: [string, string][] = [
+  ['Російська локалізація', 'Враховується для ігор, що вийшли після 24.02.2022, і для тих, що ще не вийшли. Гра, що вийшла раніше, зберігає довоєнний переклад без застереження.'],
+  ['Мови й регіон', 'Мови зі Steam і доступність у Росії підтверджуються автоматично за даними Steam. Редакторське твердження потрібне для мов з інших джерел (сайт, Patreon, сама гра); позначка про мову може з\'явитися ще до цього.'],
+  ['«Кривавий GameDev»', 'Відгуки куратора завантажуються зі Steam автоматично. Його критерії здебільшого повторюють критерії каталогу, тож бал дає лише негативна оцінка.'],
+  ['Решта', 'Твердження про соцмережі, позицію щодо війни тощо вносить і перевіряє редакція.'],
+];
+// Where statements of one record are counted too.
+const spread: [string, string, string?][] = [
+  ['Розробник', 'кожна його гра'],
+  ['Гра', 'її розробник'],
+  ['Спосіб роботи розробника в одній грі', 'інші його ігри', 'наприклад, російська локалізація'],
+  ['Окрема людина', 'студії й команди, де вона працює'],
+];
 const groups = Object.entries(claimPolarities).map(([key, label]) => ({
   key, label, sign: signs[key], standards: warningStandards.filter(item => polarityOf(item.assessment) === key),
 })).filter(group => group.standards.length > 0);
 ---
 
 <BaseLayout title="Як працюють застереження" description="Як каталог збирає твердження з джерелами про ігри й розробників і як рахує бали застережень.">
-  <main class="warnings-page">
+  <main class="sx-page warnings-page">
     <h1>Як працюють застереження</h1>
-    <section class="purpose" aria-label="Навіщо ця система">
+    <section class="sx-lead" aria-label="Навіщо ця система">
       <p>Українська тема — воєнний контекст чи сама українськість — для частини іноземної авдиторії є «незручною», що заважає просуванню українських ігор. Каталог різними внутрішніми системами намагається це компенсувати.</p>
       <p>Водночас будь-яка співпраця з росіянами — розробниками, видавцями чи споживачами — є неприйнятною та відповідно маркується.</p>
     </section>
-    <p>Застереження допомагають перевірити інформацію про гру або розробника. На їхніх сторінках можна побачити твердження, пояснення й посилання на джерела.</p>
+    <p>Застереження допомагають перевірити відомості про гру чи розробника: на їхніх сторінках — твердження, пояснення й джерела.</p>
 
-    <h2>Що означає бал</h2>
-    <ul>
-      <li>Жовта позначка «{severityLabels.warning}» означає, що для гри чи розробника є хоча б одне застереження. Це інформація до відома: рішення залишається за вами.</li>
-      <li>Червона позначка «{severityLabels.critical}» з’являється від {criticalPoints} негативних балів. Звичайні застереження дають по одному балу, тож цей рівень відповідає серйозним випадкам, як-от ворожа до України позиція.</li>
-      <li>Позитивні бали не скасовують застережень: рівень позначки залежить лише від негативних балів. Баланс (позитивні мінус негативні) використовується для сортування.</li>
-      <li>Твердження з позначкою «Без доказів» показуються як застереження, але дають 0 балів, доки редакція не знайде підтвердження.</li>
-      <li>Російська локалізація враховується для ігор, що вийшли після 24.02.2022, і для тих, що ще не вийшли: анонсованих, у розробці чи в ранньому доступі. Гра, що вийшла раніше, зберігає довоєнний переклад без застереження.</li>
-      <li>Мови, зазначені в Steam, підтверджуються автоматично за синхронізованими даними Steam. Редакторське твердження потрібне лише для мов з інших джерел: сайту, Patreon, самої гри. Позначка про наявну мову може з’явитися в каталозі ще до цього підтвердження.</li>
-      <li>Підтверджені факти про мови й регіон враховуються автоматично. Решту тверджень, зокрема про соцмережі, вносить і перевіряє редакція.</li>
-      <li>Відгуки куратора «Кривавий GameDev» завантажуються зі Steam автоматично. Його критерії здебільшого повторюють наші, тому бал дає лише негативна оцінка; рекомендація та інформаційний відгук показуються без балів.</li>
-      <li>Нейтральні твердження — лише інформація: вони не дають балів і не ставлять позначку застереження.</li>
-      <li>Твердження про розробника враховуються в кожній його грі, а застереження щодо гри — у її розробника. Застереження про те, як працює розробник (наприклад, російська локалізація), знайдене в одній його грі, враховується також в інших його іграх. Твердження про окрему людину враховуються також у студіях і командах, де вона працює. На сторінці вони показуються окремо від власних тверджень із посиланням на джерело.</li>
-      <li>Кожне стандартне твердження впливає на бал один раз, навіть якщо його підтверджують кілька джерел, кілька ігор розробника або воно стосується і гри, і її розробника.</li>
-      <li>У каталозі за замовчуванням спершу йдуть ігри без негативних балів, потім — з ними. У межах кожної групи ігри впорядковано від більшого балансу до меншого, далі за роком виходу. Режим «За балансом балів» показує всі ігри від більшого балансу до меншого.</li>
+    <h2>Позначки</h2>
+    <div class="marks">
+      <section data-severity="warning">
+        <span class="mark">!</span>
+        <div><strong>{severityLabels.warning}</strong><span>Є хоча б одне застереження. Інформація до відома — рішення за вами.</span></div>
+      </section>
+      <section data-severity="critical">
+        <span class="mark">!</span>
+        <div><strong>{severityLabels.critical}</strong><span>Від {criticalPoints} негативних балів: серйозні випадки, як-от ворожа до України позиція.</span></div>
+      </section>
+    </div>
+
+    <h2>Бали</h2>
+    <ul class="assessments">
+      {assessments.map(item => (
+        <li data-polarity={item.polarity}><span class="sign" aria-hidden="true">{item.mark}</span><strong>{item.label}</strong><span>{item.text}</span></li>
+      ))}
     </ul>
+    <ul class="sx-tiles rules">
+      {pointRules.map(rule => <li><Icon name={rule.icon} size={20} /><strong>{rule.title}</strong><span>{rule.text}</span></li>)}
+    </ul>
+
+    <h2>Особливі випадки</h2>
+    <dl class="sx-defs">
+      {cases.map(([term, text]) => <div><dt>{term}</dt><dd>{text}</dd></div>)}
+    </dl>
+
+    <h2>Зв'язки</h2>
+    <p>Твердження одного запису враховуються й у пов'язаних — окремо від власних, із посиланням на джерело:</p>
+    <ul class="links-scheme">
+      {spread.map(([from, to, note]) => (
+        <li><span class="node">{from}</span><Icon name="arrow-right" size={16} /><span class="node">{to}</span>{note && <small>{note}</small>}</li>
+      ))}
+    </ul>
+    <p class="sx-callout"><Icon name="chart" size={16} />
+      <span>У каталозі спершу йдуть ігри без негативних балів, потім — з ними; у кожній групі — від більшого балансу до меншого, далі за роком виходу. «За балансом балів» — усі ігри від більшого балансу.</span>
+    </p>
 
     <h2>Стандартні твердження</h2>
     <p>Редакція може також додавати окремі твердження зі своїми балами та джерелами.</p>
@@ -56,23 +106,42 @@ const groups = Object.entries(claimPolarities).map(([key, label]) => ({
 </BaseLayout>
 
 <style>
-  .warnings-page{width:min(100% - 32px, 760px);margin:36px auto 54px}
-  h1{margin:0 0 14px;line-height:1.2}
-  h2{margin:30px 0 10px;font-size:1.28rem}
-  p,li,dd{line-height:1.6}
-  /* Why the system exists: set apart from the rules below. */
-  .purpose{margin:0 0 22px;padding:2px 0 2px 16px;border-left:3px solid #4a6aa8;color:#dbe3f1}
-  .purpose p{margin:0 0 8px}
-  .purpose p:last-child{margin:0}
-  ul{padding-left:23px}
-  li+li{margin-top:8px}
-  dl{display:grid;gap:10px}
+  .sx-lead p{margin:0 0 8px}
+  .sx-lead p:last-child{margin:0}
+  /* The two marks, as the cards of games show them: yellow and red. */
+  .marks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .marks section{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+  .marks [data-severity='warning']{--tone:#f5c451;--surface:#2a2414;--line:#6b5524}
+  .marks [data-severity='critical']{--tone:#ff7a6b;--surface:#2e1b1b;--line:#74403b}
+  .mark{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--tone);color:#1a1205;font-weight:900}
+  .marks div{display:grid;gap:2px;font-size:.88rem;color:#dfe6f2}
+  .marks strong{color:var(--tone);font-size:.95rem}
+  @media (max-width:620px){ .marks{grid-template-columns:1fr} }
+  /* The scale of points: +, 0, −. */
+  .assessments{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+  /* The sign beside two lines that stay together in the middle, however tall the row of cards is. */
+  .assessments li{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;align-content:center;gap:2px 10px;align-items:center;padding:10px 12px;border:1px solid var(--line);
+    border-radius:10px;background:var(--surface);font-size:.85rem;color:#d3dbe8}
+  .assessments .sign{grid-row:span 2;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);
+    color:var(--tone);font-weight:800}
+  .assessments strong{color:var(--tone)}
+  @media (max-width:620px){ .assessments{grid-template-columns:1fr} }
+  /* Where the statements of one record are counted too: from → to. */
+  .links-scheme{display:grid;gap:8px}
+  .links-scheme li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:.9rem;color:#d3dbe8}
+  .links-scheme .node{padding:4px 11px;border:1px solid #3a465a;border-radius:8px;background:#181c25;color:#eef2fa}
+  .links-scheme .ui-icon{color:#7f93b8}
+  .links-scheme small{color:#9fb0c6}
+  .sx-callout{margin-top:16px}
+  /* The standard statements by kind. */
+  dl:not(.sx-defs){display:grid;gap:10px;margin:0}
   [data-polarity='positive']{--tone:#a1e5be;--surface:#1d302c;--line:#416a59}
   [data-polarity='neutral']{--tone:#bccbe2;--surface:#212835;--line:#3d4a5f}
   [data-polarity='negative']{--tone:#ffc2aa;--surface:#352729;--line:#744d4b}
+  section[data-polarity]{margin-top:14px}
   .standard{padding:12px 16px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
-  h3,dt span{color:var(--tone)}
-  dt{display:flex;justify-content:space-between;gap:12px;font-weight:700}
-  dd{margin:4px 0 0}
+  section[data-polarity] h3,.standard dt span{color:var(--tone)}
+  .standard dt{display:flex;justify-content:space-between;gap:12px;font-weight:700}
+  .standard dd{margin:4px 0 0}
   .meta{color:#c4d3eb;font-size:.85rem}
 </style>

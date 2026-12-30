@@ -1,30 +1,49 @@
 ---
+import Icon from './Icon.astro';
 import PlatformLabel from './PlatformLabel.astro';
-import { newsKindLabels, newsOfGame } from '../lib/game-news';
+import { newsCheckedOn, newsKindLabels, newsOfGame, newsShown } from '../lib/game-news';
+import { formatCatalogDate } from '../lib/catalog-updated';
+import { itchPageLinks } from '../../scripts/itch-descriptions-core.mjs';
 
 /**
- * The latest news of a game from its developers: date, source, version named in the title, the start of the text and
- * a link to the original. Items Steam marks as adult-only show neither title nor text.
+ * News of a game from its developers: date, source, version named in the title, the start of the text and a link to
+ * the original. Items Steam marks as adult-only show neither title nor text. The first few are shown, the rest open
+ * with «Показати всі» (hand-picked news are never cut). Without news of the developers the block says why, source by
+ * source: when Steam and itch.io were read, or that the game has none of the sources news are read from (what those
+ * are, «Що збирається автоматично» says, so that this text does not follow them); and, for a game with a Telegram
+ * channel, that its posts are added by hand and can be suggested.
  */
 interface Props {
-  game: { id: string; dates?: { releaseMilestone?: { date: string; kind: string; sourceUrl?: string | null } | null } | null };
+  game: { id: string; slug: string; links: { platform: string; url: string; inactive?: unknown }[];
+    dates?: { releaseMilestone?: { date: string; kind: string; sourceUrl?: string | null } | null } | null };
   steamAppId?: string | number | null;
+  /** The game, its developers or its people have a Telegram channel: a post from it can be suggested as news. */
+  channels: boolean;
 }
-const { game, steamAppId } = Astro.props;
-const items = newsOfGame(game);
+const { game, steamAppId, channels } = Astro.props;
+const items = newsOfGame(game, Infinity);
+const hidden = Math.max(0, items.length - newsShown);
+const toggleId = `news-more-${game.id}`;
 // «All news» leads to the sources the shown items come from: Steam's news hub of the app, the itch.io devlog.
 const itchDevlog = items.find(item => item.source === 'itch')?.url.replace(/(\/devlog)\/.*$/, '$1');
 const all = [
   ...(steamAppId != null && items.some(item => item.source === 'steam') ? [{ platform: 'steam', url: `https://store.steampowered.com/news/app/${steamAppId}` }] : []),
   ...(itchDevlog ? [{ platform: 'itch', url: itchDevlog }] : []),
 ];
+const none = !items.some(item => item.source !== 'catalog');
+const checked = newsCheckedOn(game.id);
+const automatic = [
+  ...(steamAppId != null ? [{ platform: 'steam', on: checked.steam }] : []),
+  ...(itchPageLinks(game).length ? [{ platform: 'itch', on: checked.itch }] : []),
+];
 ---
-{items.length > 0 && (
-  <section class="game-news" id="game-news" aria-labelledby="game-news-title">
-    <h2 id="game-news-title">Новини розробника</h2>
+<section class="game-news" id="game-news" aria-labelledby="game-news-title">
+  <h2 id="game-news-title">Новини розробника {hidden > 0 && <span class="count">({items.length})</span>}</h2>
+  {hidden > 0 && <input class="more-toggle" id={toggleId} type="checkbox" aria-label={`Показати всі новини (${items.length})`} />}
+  {items.length > 0 && (
     <ol>
-      {items.map(item => (
-        <li>
+      {items.map((item, index) => (
+        <li class:list={[{ extra: index >= newsShown }]}>
           <p class="meta">
             <time datetime={item.date}>{item.date}</time>
             {item.source !== 'catalog' && <PlatformLabel platform={item.source} />}
@@ -42,17 +61,48 @@ const all = [
         </li>
       ))}
     </ol>
-    {all.length > 0 && (
-      <p class="all">Усі новини: {all.map((source, index) => <>{index > 0 && ' · '}<PlatformLabel platform={source.platform} href={source.url} /></>)}</p>
-    )}
-  </section>
-)}
+  )}
+  {hidden > 0 && (
+    <label class="more" for={toggleId}>
+      <span class="closed">Показати всі ({items.length}) <Icon name="chevron-down" size={14} /></span><span class="open">Згорнути <Icon name="chevron-up" size={14} /></span>
+    </label>
+  )}
+  {all.length > 0 && (
+    <p class="all">Усі новини: {all.map((source, index) => <>{index > 0 && ' · '}<PlatformLabel platform={source.platform} href={source.url} /></>)}</p>
+  )}
+  {none && (
+    <div class="none">
+      <p>Новин від розробника поки немає:</p>
+      <ul>
+        {automatic.length > 0 ? automatic.map(source => (
+          <li><PlatformLabel platform={source.platform} />
+            <span>{source.on ? `новин не знайдено, перевірено ${formatCatalogDate(source.on)}` : 'ще не перевірено'}</span></li>
+        )) : (
+          <li><span class="source"><Icon name="refresh" size={15} />Автоматично</span><span>у гри немає <a href="/data-sources/#джерела">джерел, звідки новини збираються самі</a></span></li>
+        )}
+        {channels && (
+          <li><PlatformLabel platform="telegram" />
+            <span>новини з каналу розробника додаються вручну — <a href={`/games/${game.slug}/suggest-news/`}>запропонуйте новину</a></span></li>
+        )}
+      </ul>
+    </div>
+  )}
+</section>
 
 <style>
-  .game-news{min-width:0}
+  .game-news{min-width:0;position:relative}
   h2{font-size:1.2rem;margin:0 0 10px}
+  .count{color:#8f9bb0;font-weight:400}
   ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
   li{padding:10px 0;border-bottom:1px solid #232a35;min-width:0}
+  /* The rest opens with «Показати всі», as in «Матеріали про гру»: a checkbox, so that it works without JavaScript. */
+  .more-toggle{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+  .extra{display:none}
+  .game-news:has(.more-toggle:checked) .extra{display:block}
+  .more{display:inline-block;margin-top:10px;font-size:.85rem;color:#aec4ff;cursor:pointer}
+  .more .open,.game-news:has(.more-toggle:checked) .more .closed{display:none}
+  .game-news:has(.more-toggle:checked) .more .open{display:inline}
+  .more-toggle:focus-visible ~ .more{outline:2px solid #9daff5;outline-offset:3px;border-radius:4px}
   .meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin:0 0 3px;font-size:.76rem;color:#9fb0c6}
   time{font-variant-numeric:tabular-nums}
   .kind{padding:0 6px;border-radius:5px;font-size:.7rem;font-weight:700;background:#2a3140;color:#c4ccda}
@@ -67,4 +117,15 @@ const all = [
   .excerpt{margin:3px 0 0;color:#b8c4d6;font-size:.86rem;line-height:1.55;overflow-wrap:anywhere}
   .all{margin:10px 0 0;font-size:.82rem;color:#9fb0c6}
   .all :global(a){color:#aec4ff}
+  /* Why there are none: a line for each source. */
+  .none{margin-top:4px;padding:10px 14px;border:1px solid #2c3340;border-radius:10px;background:#161a22;font-size:.86rem;color:#b8c4d6}
+  ol + .more + .none,ol + .none{margin-top:12px}
+  .none p{margin:0 0 6px;color:#dfe6f2}
+  /* Two columns: the source, as wide as the longest name, and why. */
+  .none ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:5px 12px}
+  .none li{display:contents}
+  .none li > :global(.platform-label),.source{color:#dfe6f2;font-weight:600}
+  .source{display:inline-flex;align-items:center;gap:.4em}
+  .source :global(.ui-icon){color:#7f93b8}
+  .none a{color:#aec4ff}
 </style>

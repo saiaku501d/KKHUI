@@ -105,7 +105,7 @@ export function formatHistoryValue(field: string, value: unknown, context: Histo
   if (field === 'type' && typeof value === 'string') return developerTypeLabels[value] ?? value;
   // A developer no longer in the catalog (a test record of the first weeks, say) is named as such.
   if (field === 'developerIds' && Array.isArray(value)) return value.map(id => context.developers.get(id) ?? `${id} (вилучено з каталогу)`).join(', ');
-  if ((field === 'genres') && Array.isArray(value)) return value.join(', ');
+  if ((field === 'genres' || field === 'synonyms') && Array.isArray(value)) return value.join(', ');
   if (field === 'aliases' && Array.isArray(value)) return value.map(alias => alias?.name ?? '').filter(Boolean).join(', ');
   if (field === 'links' && Array.isArray(value)) {
     return value.map((link: Link) => `${linkName(link, link.id)}: ${link.url ?? ''}${link.public === false ? ' (приховане)' : ''}`

@@ -43,7 +43,7 @@ export default {
       try { return await handleApi(request, env, url, {waitUntil: promise => ctx?.waitUntil(promise)}); }
       catch (error) {
         console.error(error);
-        return json({error: "Сервер не зміг прийняти запит. Спробуй пізніше."}, 500);
+        return json({error: "Сервер не зміг прийняти запит. Спробуйте пізніше."}, 500);
       }
     }
     if (url.pathname.startsWith("/images/")) {
@@ -156,11 +156,11 @@ export async function handleApi(request, env, url, {now = new Date(), fetcher = 
     if (!check.success) {
       console.error("Turnstile:", check.codes.join(", ") || "no codes");
       const code = check.codes.length ? ` (код: ${check.codes.join(", ")})` : "";
-      return json({error: `Не вдалося підтвердити, що ти людина. Онови сторінку й спробуй ще раз${code}.`}, 403);
+      return json({error: `Не вдалося підтвердити, що ви людина. Оновіть сторінку й спробуйте ще раз${code}.`}, 403);
     }
     await ensureSchema(db);
     const visitor = (await sha256Hex(`${env.SUGGESTIONS_TOKEN}:${ip}`)).slice(0, 32);
-    if (!(await withinLimits(db, visitor, now))) return json({error: "Забагато пропозицій поспіль. Спробуй пізніше."}, 429);
+    if (!(await withinLimits(db, visitor, now))) return json({error: "Забагато пропозицій поспіль. Спробуйте пізніше."}, 429);
     const id = suggestionNumber();
     await db.prepare("INSERT INTO suggestions (id, created_at, status, payload) VALUES (?1, ?2, 'new', ?3)")
       .bind(id, now.toISOString(), JSON.stringify(checked.suggestion)).run();

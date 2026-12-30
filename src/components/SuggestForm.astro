@@ -36,14 +36,14 @@ const siteKey = turnstileSiteKey;
     <a class="back" href={subject.href}><Icon name="arrow-left" size={14} /> {subject.title}</a>
     <h1>Запропонувати правку</h1>
     <p class="lead">
-      Бачиш помилку чи знаєш більше? Запропонуй нове значення — його перевірить модератор. Після надсилання отримаєш
-      номер пропозиції: за ним її видно на сторінці <a href="/edits/">«Долучитися»</a>, поки її перевіряють.
-      Правила й поради — у <a href="/guide/">посібнику з правок</a>; що каталог збирає сам — <a href="/data-sources/">тут</a>.
+      Бачите помилку чи знаєте більше? Запропонуйте виправлення — його перевірить модератор. За номером, отриманим після
+      надсилання, пропозицію видно на <a href="/edits/">«Долучитися»</a>.
+      Правила — у <a href="/guide/">посібнику з правок</a>; що каталог збирає сам — <a href="/data-sources/">тут</a>.
     </p>
 
     <form class="suggest-form" data-suggest-form data-subject-kind={subject.kind} data-subject-id={subject.id} data-subject-title={subject.title}
       data-distribution={distribution ? '' : undefined} novalidate>
-      <p class="hint form-hint">Поля вже заповнені тим, що є в каталозі: розгорни потрібний блок і виправ. Щоб прибрати значення, зітри текст.</p>
+      <p class="hint form-hint">Поля вже заповнені тим, що є в каталозі: розгорніть потрібний блок і виправте. Щоб прибрати значення, зітріть текст.</p>
       {groups.map(group => (
       <details class="group" data-group={group.key}>
         <summary>
@@ -82,7 +82,7 @@ const siteKey = turnstileSiteKey;
                   ))}
                 </ul>
                 <div class="add-row">
-                  <input id={`field-${field.key}`} type="text" list="developer-options" placeholder="Почни вводити назву розробника" autocomplete="off" data-developer-input />
+                  <input id={`field-${field.key}`} type="text" list="developer-options" placeholder="Почніть вводити назву розробника" autocomplete="off" data-developer-input />
                   <button type="button" class="secondary" data-add>Додати</button>
                 </div>
               </div>
@@ -181,9 +181,9 @@ const siteKey = turnstileSiteKey;
     </form>
 
     <p class="privacy">
-      Пропозицію бачить лише модератор, доки її не прийнято; тоді в історії змін видно нове значення й підпис.
-      Відхилену видно на «Долучитися» з поясненням модератора, без підпису; її значення — лише ті, які модератор переглянув.
-      IP-адресу не зберігаємо — лише її незворотний відбиток, щоб обмежити кількість пропозицій поспіль.
+      До рішення пропозицію бачить лише модератор. Прийняту видно в історії змін — з новим значенням і підписом;
+      відхилену — з поясненням модератора, без підпису й лише з переглянутими значеннями.
+      IP-адреса не зберігається — лише незворотний відбиток, щоб обмежити кількість пропозицій поспіль.
     </p>
   </main>
   {siteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
@@ -322,7 +322,7 @@ const siteKey = turnstileSiteKey;
       const before = block.dataset.rawLabel ?? '';
       if (block.dataset.kind === 'description') {
         if (!before) change.append(piece('ins', `Новий опис, ${(value as string).length} символів.`));
-        else if (!value) change.append(piece('span', '(опис буде прибрано — так не можна: напиши, що з ним не так, у коментарі)'));
+        else if (!value) change.append(piece('span', '(опис буде прибрано — так не можна: напишіть, що з ним не так, у коментарі)'));
         else longDiff(change, before, value as string);
         return;
       }
@@ -355,13 +355,13 @@ const siteKey = turnstileSiteKey;
       if (block.dataset.kind === 'links') {
         const links = value as LinksValue;
         const lines = [
-          ...links.added.map(link => piece('ins', `+ ${link.label ?? platformName(platformFromUrl(link.url) ?? 'website')} · ${link.url}${link.distribution ? ' · тут можна отримати гру' : ''}${link.inactive ? ` · не працює ${inactiveSinceText(link.inactive.since) || '(вкажи, з якого часу)'}` : ''}`)),
+          ...links.added.map(link => piece('ins', `+ ${link.label ?? platformName(platformFromUrl(link.url) ?? 'website')} · ${link.url}${link.distribution ? ' · тут можна отримати гру' : ''}${link.inactive ? ` · не працює ${inactiveSinceText(link.inactive.since) || '(вкажіть, з якого часу)'}` : ''}`)),
           ...links.removed.map(id => piece('del', `${block.querySelector<HTMLElement>(`[data-link-id="${CSS.escape(id)}"]`)?.dataset.linkName ?? id}: прибрати`)),
           ...links.relabeled.map(item => piece('ins', `${block.querySelector<HTMLElement>(`[data-link-id="${CSS.escape(item.id)}"]`)?.dataset.linkName ?? item.id} → «${item.label}»`)),
           ...links.marked.map(mark => {
             const name = block.querySelector<HTMLElement>(`[data-link-id="${CSS.escape(mark.id)}"]`)?.dataset.linkName ?? mark.id;
             return mark.inactive
-              ? piece('ins', `${name}: не працює ${inactiveSinceText(mark.inactive.since) || '(вкажи, з якого часу)'}${mark.inactive.note ? ` · ${mark.inactive.note}` : ''}`)
+              ? piece('ins', `${name}: не працює ${inactiveSinceText(mark.inactive.since) || '(вкажіть, з якого часу)'}${mark.inactive.note ? ` · ${mark.inactive.note}` : ''}`)
               : piece('span', `${name}: знову працює`);
           }),
         ];
@@ -455,7 +455,7 @@ const siteKey = turnstileSiteKey;
         if (!name) return;
         const id = developerIds[name] ?? developerIds[Object.keys(developerIds).find(item => item.toLocaleLowerCase('uk') === name.toLocaleLowerCase('uk')) ?? ''];
         status.dataset.tone = 'error';
-        if (!id) { status.textContent = `«${name}» немає в каталозі: обери зі списку або назви розробника в коментарі.`; return; }
+        if (!id) { status.textContent = `«${name}» немає в каталозі: оберіть зі списку або назвіть розробника в коментарі.`; return; }
         status.textContent = '';
         if (!list.querySelector(`[data-id="${CSS.escape(id)}"]`)) list.append(chip(list, id));
         input.value = '';
@@ -600,7 +600,7 @@ const siteKey = turnstileSiteKey;
         const area = make(document.createElement('textarea'));
         area.rows = 8;
         area.maxLength = descriptionLimit;
-        area.placeholder = 'Текст опису так, як його подає джерело. Російськомовних не додаємо.';
+        area.placeholder = 'Текст опису так, як його подає джерело. Російськомовні не додаються.';
         area.setAttribute('aria-label', 'Текст опису');
         let edited = false;
         area.addEventListener('input', () => { edited = true; });
@@ -646,7 +646,7 @@ const siteKey = turnstileSiteKey;
         const value = name.value.trim().replace(/\s+/g, ' ');
         const url = source.value.trim();
         status.dataset.tone = 'error';
-        if (!value) { status.textContent = "Псевдоніми: напиши ім'я."; return; }
+        if (!value) { status.textContent = "Псевдоніми: напишіть ім'я."; return; }
         const issue = blockedUrlIssue(url, { allowForum: true });
         if (issue) { status.textContent = `Псевдоніми: потрібна сторінка, де видно це ім'я. ${issue}`; return; }
         if ([...list.children].some(item => (item as HTMLElement).dataset.alias?.toLowerCase() === value.toLowerCase())) { status.textContent = `«${value}» уже є.`; return; }
@@ -680,7 +680,7 @@ const siteKey = turnstileSiteKey;
         return value === null ? [] : [[block.dataset.suggestField!, value]];
       }));
       status.dataset.tone = 'error';
-      if (!Object.keys(changes).length) { status.textContent = 'Зміни хоча б одне поле.'; return; }
+      if (!Object.keys(changes).length) { status.textContent = 'Змініть хоча б одне поле.'; return; }
       // The Worker's own rules, before sending: the visitor sees what to fix at once.
       // The record the suggestion is about: a game ({gameId}) or a developer ({kind: 'developer', developerId}).
       const subject = form.dataset.subjectKind === 'developer'
@@ -692,10 +692,10 @@ const siteKey = turnstileSiteKey;
         status.textContent = checked.error;
         return;
       }
-      if (!token) { status.textContent = 'Зачекай, доки завершиться перевірка, що ти людина.'; return; }
+      if (!token) { status.textContent = 'Зачекайте, доки завершиться перевірка, що ви людина.'; return; }
       status.dataset.tone = '';
       if (button) button.disabled = true;
-      status.textContent = 'Надсилаємо…';
+      status.textContent = 'Надсилання…';
       try {
         const response = await fetch('/api/suggestions', {
           method: 'POST', headers: { 'content-type': 'application/json' },
@@ -707,7 +707,7 @@ const siteKey = turnstileSiteKey;
         const answer = (response.headers.get('content-type') ?? '').includes('application/json') ? await response.json().catch(() => ({})) : {};
         if (!response.ok) throw new Error(answer.error || (response.status === 404
           ? 'Сервер пропозицій не відповідає за цією адресою (локальний перегляд?). На опублікованому сайті надсилання працює.'
-          : `Не вдалося надіслати (код ${response.status}). Спробуй пізніше.`));
+          : `Не вдалося надіслати (код ${response.status}). Спробуйте пізніше.`));
         form.reset();
         for (const block of blocks.filter(item => item.dataset.kind === 'developers')) resetDevelopers(block);
         for (const block of linkBlocks) block.querySelector('[data-new-links]')!.replaceChildren();
@@ -719,7 +719,7 @@ const siteKey = turnstileSiteKey;
         status.dataset.tone = 'ok';
         // The number links to the «Долучитися» page (/edits/), which finds the suggestion and shows where it stands.
         const link = Object.assign(document.createElement('a'), { href: `/edits/?ref=${encodeURIComponent(answer.id)}`, textContent: 'на сторінці «Долучитися»' });
-        status.replaceChildren(`Дякуємо! Номер пропозиції: ${answer.id}. Її стан видно `, link, ', поки модератор її перевіряє.');
+        status.replaceChildren(`Каталог дякує за пропозицію! Її номер: ${answer.id}. Стан видно `, link, ', поки модератор її перевіряє.');
       } catch (error) {
         status.dataset.tone = 'error';
         status.textContent = error instanceof Error ? error.message : 'Не вдалося надіслати.';

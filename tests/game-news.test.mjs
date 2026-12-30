@@ -82,3 +82,40 @@ test('девлог itch.io з RSS', () => {
   assert.deepEqual(parseItchDevlog(xml), [{title: 'Version 0.9 released', version: '0.9', date: '2026-12-01',
     url: 'https://dev.itch.io/game/devlog/123-v09', excerpt: 'Big & new content.'}]);
 });
+
+test('новини на сторінці гри: усі, вибрані вручну, без обмежень; три видно, решта — за «Показати всі»', async () => {
+  const {newsOfGame, newsShown, newsCheckedOn} = await import('../src/lib/game-news.ts');
+  assert.equal(newsShown, 3);
+  const games = JSON.parse(readFileSync(new URL('../src/data/games.json', import.meta.url), 'utf8'));
+  const manual = JSON.parse(readFileSync(new URL('../src/data/game-news-manual.json', import.meta.url), 'utf8'));
+  for (const game of games) {
+    const urls = newsOfGame(game, Infinity).map(item => item.url);
+    for (const item of manual.filter(item => item.gameId === game.id)) assert.ok(urls.includes(item.url), `${game.id}: ${item.url}`);
+    // The release joins only when the game has fewer news than its page shows, as before.
+    if (urls.length > newsShown) assert.ok(!newsOfGame(game, Infinity).some(item => item.source === 'catalog'), game.id);
+    assert.deepEqual(newsOfGame(game), newsOfGame(game, Infinity).slice(0, newsShown).concat(newsOfGame(game).slice(newsShown)));
+  }
+  assert.ok(games.some(game => newsOfGame(game, Infinity).length > newsShown), 'є гра з прихованими новинами');
+  assert.match(newsCheckedOn(games.find(game => game.steam?.appId != null).id).steam, /^\d{4}-\d{2}-\d{2}$/);
+  assert.deepEqual(newsCheckedOn('no-such-game'), {steam: undefined, itch: undefined});
+
+  const block = readFileSync(new URL('../src/components/GameNews.astro', import.meta.url), 'utf8');
+  assert.match(block, /const items = newsOfGame\(game, Infinity\);/);
+  assert.match(block, /<li class:list=\{\[\{ extra: index >= newsShown \}\]\}>/);
+  assert.match(block, /<span class="closed">Показати всі \(\{items\.length\}\)/);
+});
+
+test('гра без новин розробника: блок лишається й пояснює причину для кожного джерела', () => {
+  const block = readFileSync(new URL('../src/components/GameNews.astro', import.meta.url), 'utf8');
+  assert.doesNotMatch(block, /^\{items\.length > 0 && \(\n  <section/m, 'блок не зникає без новин');
+  for (const text of ['Новин від розробника поки немає:', '`новин не знайдено, перевірено ${formatCatalogDate(source.on)}`', "'ще не перевірено'",
+    'у гри немає <a href="/data-sources/#джерела">джерел, звідки новини збираються самі</a>',
+    '{channels && (\n          <li><PlatformLabel platform="telegram" />\n            <span>новини з каналу розробника додаються вручну — <a href={`/games/${game.slug}/suggest-news/`}>запропонуйте новину</a></span></li>'])
+    assert.ok(block.includes(text), text);
+  // Without a channel Telegram is not mentioned: the catalog does not ask for one.
+  assert.doesNotMatch(block, /каналу гри чи розробника в каталозі немає/);
+  assert.match(readFileSync(new URL('../src/pages/data-sources.astro', import.meta.url), 'utf8'), /<h2 id="джерела">Джерела<\/h2>/);
+  const page = readFileSync(new URL('../src/pages/games/[slug]/index.astro', import.meta.url), 'utf8');
+  assert.match(page, /const newsChannels = allowedChannels\(game, developers, participationData\)\.size > 0;/);
+  assert.match(page, /<GameNews game=\{game as any\} steamAppId=\{game\.steam\?\.appId\} channels=\{newsChannels\} \/>/);
+});

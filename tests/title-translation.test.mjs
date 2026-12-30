@@ -18,7 +18,7 @@ test('сторінка гри: переклад продовжує заголо�
   const page = file('src/pages/games/[slug]/index.astro');
   assert.match(page, /\{titles\.translation && <span class="title-translation" lang="uk"[^>]*> \{titles\.translation\}<\/span>\}\s*<\/h1>/);
   assert.match(page, /\.title-translation\{[^}]*font-style:italic/);
-  assert.match(file('src/components/GameCatalog.astro'), /titleTranslation \?\? ''/);
+  assert.match(file('src/lib/search-texts.ts'), /names: \[game\.title, game\.originalTitle, game\.titleTranslation \?\? '', \.\.\.\(game\.synonyms \?\? \[\]\)\]/);
 });
 
 test('редактор і дані: поле «Переклад назви» в правках, у формах і в схемі', async () => {

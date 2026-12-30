@@ -11,11 +11,11 @@ export async function sendSuggestion(form: HTMLFormElement, input: Record<string
   const checked = checkSuggestion(input);
   if (checked.error) { status.textContent = checked.error; return null; }
   const token = String(data.get('cf-turnstile-response') ?? '');
-  if (!token) { status.textContent = 'Зачекай, доки завершиться перевірка, що ти людина.'; return null; }
+  if (!token) { status.textContent = 'Зачекайте, доки завершиться перевірка, що ви людина.'; return null; }
   const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
   if (button) button.disabled = true;
   status.dataset.tone = '';
-  status.textContent = 'Надсилаємо…';
+  status.textContent = 'Надсилання…';
   try {
     const response = await fetch('/api/suggestions', {
       method: 'POST', headers: { 'content-type': 'application/json' },
@@ -27,7 +27,7 @@ export async function sendSuggestion(form: HTMLFormElement, input: Record<string
     form.reset();
     status.dataset.tone = 'ok';
     const link = Object.assign(document.createElement('a'), { href: `/edits/?ref=${encodeURIComponent(answer.id)}`, textContent: 'на сторінці «Долучитися»' });
-    status.replaceChildren(`Дякуємо! Номер пропозиції: ${answer.id}. Її стан видно `, link, '.');
+    status.replaceChildren(`Каталог дякує за пропозицію! Її номер: ${answer.id}. Стан видно `, link, '.');
     return String(answer.id);
   } catch (error) {
     status.dataset.tone = 'error';

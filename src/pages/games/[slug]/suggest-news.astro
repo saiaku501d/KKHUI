@@ -27,12 +27,12 @@ const siteKey = turnstileSiteKey;
   <main class="suggest-news">
     <a class="back" href={`/games/${game.slug}/`}><Icon name="arrow-left" size={14} /> {titles.primary}</a>
     <h1>Запропонувати новину</h1>
-    <p class="lead">Новина про гру з Telegram-каналу її розробника. Дай посилання на допис — заголовок і текст підготує модератор.</p>
+    <p class="lead">Новина про гру з Telegram-каналу її розробника. Дайте посилання на допис — заголовок і текст підготує модератор.</p>
 
     <form class="form" data-news-form data-game-id={game.id} data-channels={JSON.stringify(channels)} data-known={JSON.stringify(known)} novalidate>
       <label for="post">Допис у Telegram</label>
       <input id="post" name="url" type="url" maxlength={suggestionLimits.sourceUrl} placeholder="https://t.me/канал/123" inputmode="url" required />
-      <small class="hint" data-post-note>Канали гри: {channels.map((channel, index) => <>{index ? ', ' : ''}<a href={`https://t.me/${channel}`} target="_blank" rel="noopener noreferrer">@{channel}</a></>)}. Інший канал спершу додай у «Посилання» гри чи розробника.</small>
+      <small class="hint" data-post-note>Канали гри: {channels.map((channel, index) => <>{index ? ', ' : ''}<a href={`https://t.me/${channel}`} target="_blank" rel="noopener noreferrer">@{channel}</a></>)}. Інший канал спершу додайте в «Посилання» гри чи розробника.</small>
 
       <label for="comment">Коментар <span>(необов'язково)</span></label>
       <textarea id="comment" name="comment" rows="2" maxlength={suggestionLimits.comment} placeholder="Що це за новина: оновлення, реліз, DLC…"></textarea>
@@ -65,7 +65,7 @@ const siteKey = turnstileSiteKey;
     const problem = () => {
       const parsed = parseTelegramPost(post.value);
       if (!parsed) return 'Допис — адреса виду https://t.me/канал/123.';
-      if (!channels.includes(parsed.channel.toLowerCase())) return 'Цей канал не серед посилань гри чи її розробників. Спершу запропонуй посилання на канал.';
+      if (!channels.includes(parsed.channel.toLowerCase())) return 'Цей канал не серед посилань гри чи її розробників. Спершу запропонуйте посилання на канал.';
       if (known.includes(parsed.url)) return 'Цей допис уже є серед новин гри.';
       return '';
     };

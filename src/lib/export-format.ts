@@ -1,6 +1,8 @@
 // Data export («Експорт даних», /export/): what a field and a row are, the profiles that tick fields, filtering and
 // the CSV and JSON files. Pure functions, shared by the page's script and the tests; the rows are built at build time
 // in src/lib/catalog-export.ts.
+import { parseSearch, type SearchTexts } from './catalog-search.ts';
+import { foundBySearch } from './search-texts.ts';
 
 /** One entry of a list value: a link («Steam: https://…») or a line of text. */
 export type ExportItem = { text: string; url?: string; /** Steam's own page says the same. */ steam?: true };
@@ -28,8 +30,8 @@ export type ExportRow = {
   values: Record<string, ExportValue>;
   /** Values the filters look at: group id → the row's values in it. */
   facets: Record<string, string[]>;
-  /** Lower-case text the search looks in: names, developers, tags. */
-  search?: string;
+  /** What the search looks through (src/lib/search-texts.ts), as in the catalogs. */
+  search?: SearchTexts;
   /** When the record last changed (ISO date or time), for «Змінено після». */
   changed: string;
   /** The game has a Steam page: what Steam says can be left out. */
@@ -78,11 +80,12 @@ export type ExportFilter = { groups: Record<string, string[]>; exclude?: Record<
 export function filterRows(rows: ExportRow[], filter: ExportFilter): ExportRow[] {
   const groups = Object.entries(filter.groups).filter(([, values]) => values.length);
   const excluded = Object.entries(filter.exclude ?? {}).filter(([, values]) => values.length);
-  const query = filter.query?.toLocaleLowerCase('uk-UA').trim();
+  // Word by word, in Cyrillic or Latin letters (src/lib/catalog-search.ts): the catalog's «q» finds the same records here.
+  const terms = parseSearch(filter.query ?? '');
   return rows.filter(row => groups.every(([id, values]) => (row.facets[id] ?? []).some(value => values.includes(value)))
     && excluded.every(([id, values]) => !(row.facets[id] ?? []).some(value => values.includes(value)))
     && (!filter.changedSince || row.changed.slice(0, 10) >= filter.changedSince)
-    && (!query || (row.search ?? '').includes(query)));
+    && foundBySearch(row, terms));
 }
 
 const isItems = (value: ExportValue): value is ExportItem[] =>

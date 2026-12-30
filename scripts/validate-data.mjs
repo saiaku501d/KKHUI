@@ -155,6 +155,10 @@ const gameSchema = z.strictObject({
     originalTitle: z.string().trim(),
     // An unofficial translation of the title, for readers: shown only when the game has no Ukrainian title.
     titleTranslation: z.string().trim().min(1).max(300).optional(),
+    // Other names of the game, for the search: unofficial Ukrainian names, short forms. The moderator adds them.
+    synonyms: z.array(z.string().trim().min(1).max(200)).min(1).max(20)
+        .refine(names => new Set(names.map(name => name.toLocaleLowerCase("uk"))).size === names.length, "Синоніми не повторюються")
+        .optional(),
     developerIds: z.array(text),
 
 

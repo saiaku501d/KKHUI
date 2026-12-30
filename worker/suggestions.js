@@ -102,7 +102,7 @@ function checkValue(key, raw, fields = suggestionFields) {
   if (!field) return {error: "Це поле поки не можна запропонувати."};
   if (field.kind === "developers") {
     if (!Array.isArray(raw) || !raw.every(recordId)) return {error: "Неправильне значення."};
-    if (!raw.length) return {error: `${field.label}: залиш хоча б одного.`};
+    if (!raw.length) return {error: `${field.label}: залиште хоча б одного.`};
     if (raw.length > (field.max ?? 10) || new Set(raw).size !== raw.length) return {error: `${field.label}: до ${field.max} різних.`};
     return {value: [...raw]};
   }
@@ -111,7 +111,7 @@ function checkValue(key, raw, fields = suggestionFields) {
   if (field.kind === "description") {
     if (typeof raw !== "string") return {error: "Неправильне значення."};
     const text = cleanLongText(raw);
-    if (!text) return {error: `${field.label}: напиши текст.`};
+    if (!text) return {error: `${field.label}: напишіть текст.`};
     const limit = field.max ?? descriptionLimit;
     if (text.length > limit) return {error: `${field.label}: не довше ${limit} символів.`};
     // The catalog's own description is Ukrainian; a text in another language is a description from its source.
@@ -129,18 +129,18 @@ function checkValue(key, raw, fields = suggestionFields) {
         const url = clean(item.url);
         if (blockedUrlIssue(url) || entries.some(entry => entry.url === url)) return {error: "Неправильне значення."};
         const text = cleanLongText(item.text);
-        if (!text) return {error: `${field.label}: напиши текст опису.`};
+        if (!text) return {error: `${field.label}: напишіть текст опису.`};
         if (text.length > descriptionLimit) return {error: `${field.label}: опис не довше ${descriptionLimit} символів.`};
-        if (detectLanguage(text) === "ru") return {error: `${field.label}: російськомовних текстів не додаємо.`};
+        if (detectLanguage(text) === "ru") return {error: `${field.label}: російськомовні тексти не додаються.`};
         entries.push({url, text});
         continue;
       }
       if (typeof item.linkId !== "string" || !/^[A-Za-z0-9_-]{1,120}$/.test(item.linkId)
         || entries.some(entry => entry.linkId === item.linkId)) return {error: "Неправильне значення."};
       const text = cleanLongText(item.text);
-      if (!text) return {error: `${field.label}: напиши текст опису.`};
+      if (!text) return {error: `${field.label}: напишіть текст опису.`};
       if (text.length > descriptionLimit) return {error: `${field.label}: опис не довше ${descriptionLimit} символів.`};
-      if (detectLanguage(text) === "ru") return {error: `${field.label}: російськомовних текстів не додаємо.`};
+      if (detectLanguage(text) === "ru") return {error: `${field.label}: російськомовні тексти не додаються.`};
       entries.push({linkId: item.linkId, text});
     }
     return {value: entries};
@@ -151,7 +151,7 @@ function checkValue(key, raw, fields = suggestionFields) {
     const date = clean(raw.date);
     const kind = clean(raw.kind);
     if (!isValidPartialDate(date)) return {error: `${field.label}: дата — рік, рік-місяць або повна дата (2024, 2024-05, 2024-05-17).`};
-    if (!field.options?.includes(kind)) return {error: `${field.label}: обери, що саме відбулося.`};
+    if (!field.options?.includes(kind)) return {error: `${field.label}: оберіть, що саме відбулося.`};
     // The catalog keeps https sources of dates only.
     const sourceUrl = pageUrl(raw.sourceUrl);
     if (!sourceUrl.startsWith("https://")) return {error: `${field.label}: потрібне джерело — адреса сторінки з https://.`};
@@ -159,8 +159,8 @@ function checkValue(key, raw, fields = suggestionFields) {
   }
   if (typeof raw !== "string") return {error: "Неправильне значення."};
   const value = clean(raw).replace(/\s+/g, " ");
-  if (field.kind === "choice" && !field.options?.includes(value)) return {error: `${field.label}: обери значення зі списку.`};
-  if (field.kind === "text" && !value && !field.optional) return {error: `${field.label}: вкажи значення.`};
+  if (field.kind === "choice" && !field.options?.includes(value)) return {error: `${field.label}: оберіть значення зі списку.`};
+  if (field.kind === "text" && !value && !field.optional) return {error: `${field.label}: вкажіть значення.`};
   if (field.kind === "text" && value.length > (field.max ?? 300)) return {error: `${field.label}: не довше ${field.max} символів.`};
   return {value};
 }
@@ -176,7 +176,7 @@ function checkAliases(field, raw) {
   const {added = [], removed = []} = raw;
   if (!Array.isArray(added) || !Array.isArray(removed) || added.length > aliasLimits.count || removed.length > aliasLimits.count)
     return {error: "Неправильне значення."};
-  if (!added.length && !removed.length) return {error: `${field.label}: додай чи прибери хоча б одне.`};
+  if (!added.length && !removed.length) return {error: `${field.label}: додайте чи приберіть хоча б одне.`};
   const names = [];
   for (const item of added) {
     const name = clean(item?.name).replace(/\s+/g, " ");
@@ -201,7 +201,7 @@ function checkLinks(field, raw) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {error: "Неправильне значення."};
   const {added = [], marked = [], removed = [], relabeled = []} = raw;
   if (!Array.isArray(added) || !Array.isArray(marked) || !Array.isArray(removed) || !Array.isArray(relabeled)) return {error: "Неправильне значення."};
-  if (!added.length && !marked.length && !removed.length && !relabeled.length) return {error: `${field.label}: додай посилання, познач, підпиши чи прибери наявне.`};
+  if (!added.length && !marked.length && !removed.length && !relabeled.length) return {error: `${field.label}: додайте посилання, позначте, підпишіть чи приберіть наявне.`};
   if (added.length > (field.max ?? 5)) return {error: `${field.label}: до ${field.max} нових за раз.`};
   if (marked.length > markedLimit || removed.length > markedLimit) return {error: "Неправильне значення."};
   // «Не працює з …»: for a link of the record, or for a new one that already does not work (it stays as history).
@@ -280,7 +280,7 @@ export function checkSuggestion(input) {
   const subject = clean(input[recordKey]);
   if (!recordId(subject)) return {error: developer ? "Невідомий розробник." : "Невідома гра."};
   const given = input.changes && typeof input.changes === "object" && !Array.isArray(input.changes) ? Object.entries(input.changes) : [];
-  if (!given.length) return {error: "Зміни хоча б одне поле."};
+  if (!given.length) return {error: "Змініть хоча б одне поле."};
   if (given.length > Object.keys(fields).length) return {error: "Забагато полів."};
   const changes = {};
   for (const [key, raw] of given) {
@@ -291,7 +291,7 @@ export function checkSuggestion(input) {
   // A description from a new link: the link must be among the ones this suggestion adds.
   const addedUrls = (changes.links?.added ?? []).map(link => link.url);
   if ((changes.sourceDescriptions ?? []).some(entry => entry.url && !addedUrls.includes(entry.url)))
-    return {error: `${fields.sourceDescriptions?.label ?? "Описи"}: нове посилання для опису — додай його в блоці «Посилання».`};
+    return {error: `${fields.sourceDescriptions?.label ?? "Описи"}: нове посилання для опису — додайте його в блоці «Посилання».`};
   const sourceUrl = pageUrl(input.sourceUrl);
   if (clean(input.sourceUrl) && !sourceUrl) return {error: "Джерело — адреса сторінки, що починається з https://."};
   const common = commentAndAuthor(input);
@@ -350,12 +350,12 @@ function checkClaim(input) {
   const subject = claimSubject(input);
   if (!subject) return {error: "Невідомий запис."};
   const reason = clean(input.reason);
-  if (!reasonId(reason) || automaticClaimReasons.includes(reason)) return {error: "Обери твердження зі списку."};
+  if (!reasonId(reason) || automaticClaimReasons.includes(reason)) return {error: "Оберіть твердження зі списку."};
   const sourceUrl = clean(input.sourceUrl);
   const issue = blockedUrlIssue(sourceUrl, {allowForum: true});
   if (issue || sourceUrl.length > suggestionLimits.sourceUrl) return {error: `Джерело: ${issue ?? "адреса задовга."}`};
   const description = cleanLongText(input.description);
-  if (description.length < 10) return {error: "Опиши, що саме видно в джерелі."};
+  if (description.length < 10) return {error: "Опишіть, що саме видно в джерелі."};
   if (description.length > claimLimits.description) return {error: `Опис — не довше ${claimLimits.description} символів.`};
   const observedOn = clean(input.observedOn);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(observedOn) || !isValidPartialDate(observedOn) || observedOn > today())
@@ -376,7 +376,7 @@ function checkDispute(input) {
   if (!reasonId(reason)) return {error: "Невідоме твердження."};
   const statement = clean(input.statement).replace(/\s+/g, " ").slice(0, claimLimits.statement);
   const text = cleanLongText(input.text);
-  if (text.length < 10) return {error: "Поясни, що не так із твердженням."};
+  if (text.length < 10) return {error: "Поясніть, що не так із твердженням."};
   if (text.length > claimLimits.dispute) return {error: `Пояснення — не довше ${claimLimits.dispute} символів.`};
   const sourceUrl = clean(input.sourceUrl);
   if (sourceUrl) {
@@ -415,7 +415,7 @@ function checkNewDeveloper(input) {
   const issue = blockedUrlIssue(url, {allowForum: true});
   if (issue || url.length > suggestionLimits.sourceUrl) return {error: `Сторінка розробника: ${issue ?? "адреса задовга."}`};
   const proof = cleanLongText(input.proof);
-  if (proof.length < proofLimits.min) return {error: "Додай підтвердження, що розробник з України: посилання на профіль, допис чи запис в іншій базі."};
+  if (proof.length < proofLimits.min) return {error: "Додайте підтвердження, що розробник з України: посилання на профіль, допис чи запис в іншій базі."};
   if (proof.length > proofLimits.max) return {error: `Підтвердження — не довше ${proofLimits.max} символів.`};
   const common = commentAndAuthor(input);
   if (common.error) return common;
@@ -436,7 +436,7 @@ function checkNewGame(input) {
   const issue = blockedUrlIssue(url);
   if (issue) return {error: `Адреса гри: ${issue}`};
   const proof = cleanLongText(input.proof);
-  if (proof.length < proofLimits.min) return {error: "Додай підтвердження, що розробник з України: посилання на профіль, допис чи запис в іншій базі."};
+  if (proof.length < proofLimits.min) return {error: "Додайте підтвердження, що розробник з України: посилання на профіль, допис чи запис в іншій базі."};
   if (proof.length > proofLimits.max) return {error: `Підтвердження — не довше ${proofLimits.max} символів.`};
   const common = commentAndAuthor(input);
   if (common.error) return common;

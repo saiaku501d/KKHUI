@@ -94,7 +94,7 @@ test('пропозиція відвідувача: «Unreal Engine 4.27» ста
   assert.deepEqual(suggest({ engine: 'Unreal Engine 4.27', engineVersion: '4.26' })[1], { field: 'engineVersion', before: '2022.3', after: '4.26' });
   assert.deepEqual(suggestionFields.engineVersion, { label: 'Версія рушія', field: 'engineVersion', kind: 'text', max: 20, optional: true });
   assert.match(file('src/pages/games/[slug]/suggest.astro'), /keys: \['developerIds', 'engine', 'engineVersion'\]/);
-  assert.match(file('src/content/pages/guide.md'), /^  engineVersion:\n    hint: /m);
+  assert.match(file('src/lib/field-hints.ts'), /^  engineVersion: \{ hint: /m);
 });
 
 test('сайт: фільтр і бейдж картки — за назвою рушія, сторінка гри — з версією; експорт — окремим полем', () => {

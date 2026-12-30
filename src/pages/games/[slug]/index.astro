@@ -52,6 +52,9 @@ const extended = game as typeof game & {
   updatedAt?: string;
 };
 const titles = getGameTitles(game);
+const synonyms = (game as { synonyms?: string[] }).synonyms ?? [];
+// News come only from the channels of the game and its people (the link policy): a game without one has none to suggest.
+const newsChannels = allowedChannels(game, developers, participationData).size > 0;
 // The poster shows the engine with its version, when known: «Unreal Engine 4.27».
 const engine = getEngineBadge(extended.engine, extended.engineVersion);
 const rating = catalogWarnings.byGame.get(game.id);
@@ -98,7 +101,7 @@ const releaseYear = fullMilestone?.kind === 'full_release'
     <EditHistory rows={history} kind="game" id={game.id} actions={[
       { href: `/games/${game.slug}/suggest/`, label: 'Запропонувати правку', icon: 'pencil' },
       // News only from the channels of the game and its people (the link policy): a game without one has nothing to offer.
-      ...(allowedChannels(game, developers, participationData).size ? [{ href: `/games/${game.slug}/suggest-news/`, label: 'Запропонувати новину', icon: 'megaphone' as const }] : []),
+      ...(newsChannels ? [{ href: `/games/${game.slug}/suggest-news/`, label: 'Запропонувати новину', icon: 'megaphone' as const }] : []),
       { href: `/suggest-material/?${new URLSearchParams({ kind: 'game', id: game.id })}`, label: 'Запропонувати матеріал', icon: 'file' },
       { href: `/suggest-claim/?${new URLSearchParams({ kind: 'game', id: game.id })}`, label: 'Додати твердження', icon: 'shield' },
     ]} />
@@ -127,6 +130,8 @@ const releaseYear = fullMilestone?.kind === 'full_release'
                   {titles.translation && <span class="title-translation" lang="uk" title="Переклад назви (неофіційний)"> {titles.translation}</span>}
                 </h1>
                 {titles.secondary && <p class="original-title">{titles.secondary}</p>}
+                {/* Other names of the game (src/data/games.json `synonyms`): the search finds it by them too. */}
+                {synonyms.length > 0 && <p class="synonyms">Також: {synonyms.join(', ')}</p>}
               </div>
             </div>
 
@@ -155,7 +160,7 @@ const releaseYear = fullMilestone?.kind === 'full_release'
         </section>
 
         <GameContributorCards gameId={game.id} />
-        <GameNews game={game as any} steamAppId={game.steam?.appId} />
+        <GameNews game={game as any} steamAppId={game.steam?.appId} channels={newsChannels} />
         <GameMaterials gameId={game.id} />
         <WarningStatements mode="details" rating={rating} subject={{ kind: 'game', id: game.id }} />
         <EvidenceList gameId={game.id} />
@@ -198,6 +203,7 @@ const releaseYear = fullMilestone?.kind === 'full_release'
   .names{min-width:0;flex:1}
   h1{font-size:clamp(1.55rem,2.8vw,2.5rem);line-height:1.15;letter-spacing:-.025em;overflow-wrap:anywhere;margin:0}
   .release-year{font-size:.72em;font-weight:500;color:#aebbd0;white-space:nowrap;letter-spacing:normal}
+  .synonyms{margin:4px 0 0;font-size:.84rem;color:#9fb0c6}
   .title-translation{margin-left:.2em;font-size:.56em;font-weight:400;font-style:italic;color:#9fb0c6;letter-spacing:normal}
   .original-title{margin:8px 0 0;color:#a7b4c8;font-size:.92rem;overflow-wrap:anywhere}
   .tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:15px;min-width:0}

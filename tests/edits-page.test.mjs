@@ -9,7 +9,7 @@ const page = file('src/pages/edits/index.astro');
 test('«Долучитися»: три колонки — опис і віхи ліворуч, правки посередині, кнопки праворуч; права «плаває» до кінця сторінки', () => {
   assert.match(page, /grid-template-columns:200px minmax\(0,1fr\) 250px;grid-template-rows:auto auto 1fr;\s*grid-template-areas:'intro title right' 'intro center right' 'milestones center right'/);
   // The left column scrolls with the page; the intro (two sentences and the time of the check) is in it.
-  assert.match(page, /<aside class="intro" aria-labelledby="intro-title">\s*<h2 id="intro-title" class="side-title">Як це працює<\/h2>\s*<p class="lead">Кожна пропозиція проходить перевірку\. Свою шукай за номером, отриманим після надсилання\. Якщо редактор щось уточнить, правку буде позначено «Застосовано зі змінами»\.<\/p>/);
+  assert.match(page, /<aside class="intro" aria-labelledby="intro-title">\s*<h2 id="intro-title" class="side-title">Як це працює<\/h2>\s*<p class="lead">Кожну пропозицію перевіряє модератор\. Свою шукайте за номером, отриманим після надсилання\. Уточнену модератором позначено «Застосовано зі змінами»\.<\/p>/);
   // «Оновлення»: the check of the sources (from the Worker), the latest edit of the editor and of a visitor.
   assert.match(page, /<div class="sync-status" data-sync-status data-checked-at=\{builtCheckedAt\}>\s*<dt>Перевірка джерел<\/dt>/);
   assert.match(page, /\{ origin: 'editor', label: 'Правка редактора' \}, \{ origin: 'community', label: 'Правка відвідувача' \}/);
