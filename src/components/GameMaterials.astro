@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { materialTypes, materialsOf, materialsShown, siteTone } from '../lib/game-materials';
 
 /**
@@ -80,7 +81,7 @@ const toggleId = `materials-more-${developerId ?? gameId}`;
 
     {hidden > 0 && (
       <label class="more" for={toggleId}>
-        <span class="closed">Показати всі ({total}) ↓</span><span class="open">Згорнути ↑</span>
+        <span class="closed">Показати всі ({total}) <Icon name="chevron-down" size={14} /></span><span class="open">Згорнути <Icon name="chevron-up" size={14} /></span>
       </label>
     )}
   </section>

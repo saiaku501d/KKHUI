@@ -1,0 +1,22 @@
+---
+/**
+ * An icon of the site by its name (src/lib/icons.ts: the one list of them, so one change there changes it everywhere).
+ * Decorative: the text beside it says what it means. `telegram` and `github` are those services' own logos
+ * (public/platform-icons), drawn inline: a CSS mask may not show in every browser.
+ */
+import '../styles/icon.css';
+import { iconSvg } from '../lib/icons';
+import type { IconName } from '../lib/icons';
+import telegramSvg from '../../public/platform-icons/telegram.svg?raw';
+import githubSvg from '../../public/platform-icons/github.svg?raw';
+
+export type BrandName = 'telegram' | 'github';
+interface Props { name: IconName | BrandName; size?: number; class?: string; }
+const { name, size = 18, class: className = '' } = Astro.props;
+const brands: Record<BrandName, string> = { telegram: telegramSvg, github: githubSvg };
+const brandPath = name in brands ? /<path d="([^"]+)"/.exec(brands[name as BrandName])?.[1] ?? '' : '';
+const markup = name in brands
+  ? `<svg class="${['ui-icon', 'brand', className].filter(Boolean).join(' ')}" data-icon="${name}" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true" focusable="false" fill="currentColor"><path d="${brandPath}"/></svg>`
+  : iconSvg(name as IconName, { size, className });
+---
+<Fragment set:html={markup} />

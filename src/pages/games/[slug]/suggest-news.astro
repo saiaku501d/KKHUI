@@ -1,4 +1,5 @@
 ---
+import Icon from '../../../components/Icon.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import games from '../../../data/games.json';
 import developers from '../../../data/developers.json';
@@ -24,7 +25,7 @@ const siteKey = turnstileSiteKey;
 ---
 <BaseLayout title={`Запропонувати новину: ${titles.primary}`} description={`Запропонувати новину про гру ${titles.primary}.`} noindex>
   <main class="suggest-news">
-    <a class="back" href={`/games/${game.slug}/`}>← {titles.primary}</a>
+    <a class="back" href={`/games/${game.slug}/`}><Icon name="arrow-left" size={14} /> {titles.primary}</a>
     <h1>Запропонувати новину</h1>
     <p class="lead">Новина про гру з Telegram-каналу її розробника. Дай посилання на допис — заголовок і текст підготує модератор.</p>
 

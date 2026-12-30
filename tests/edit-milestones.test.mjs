@@ -27,7 +27,7 @@ test('віхи в бічній панелі — зірка: у прийнято�
   const waiting = pendingRows('game', 'game-yuna-reborn-5ac72d2dbf3e096f', [{ key: 'k', subject: { kind: 'game', id: 'game-yuna-reborn-5ac72d2dbf3e096f' },
     action: 'updated', fields: ['title'], origin: 'community', at: '2026-12-29T10:03:53.254Z', ref: 'AN7SSVCM' }]);
   assert.equal(waiting[0].milestone.label, 'Перша користувацька правка');
-  assert.match(file('src/components/EditHistory.astro'), /\{row\.milestone && <span class="milestone" title=\{`\$\{row\.milestone\.label\}\. \$\{row\.milestone\.about\}`\} aria-label=\{row\.milestone\.label\}>★<\/span>\}/);
+  assert.match(file('src/components/EditHistory.astro'), /\{row\.milestone && <span class="milestone" title=\{`\$\{row\.milestone\.label\}\. \$\{row\.milestone\.about\}`\} aria-label=\{row\.milestone\.label\}><Icon name="star" size=\{13\} \/><\/span>\}/);
 });
 
 test('віхи на «Долучитися» (рядки, окремий блок, рядки з Worker) і на сторінці правки — золотий бейдж', () => {

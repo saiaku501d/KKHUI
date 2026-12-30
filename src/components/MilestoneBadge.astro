@@ -1,5 +1,6 @@
 ---
 import '../styles/milestone-badge.css';
+import Icon from './Icon.astro';
 import type { Milestone } from '../lib/edit-milestones';
 
 /** A golden badge of an edit that means something in the catalog's story (src/lib/edit-milestones.ts). */
@@ -7,4 +8,4 @@ interface Props { milestone: Milestone; href?: string; }
 const { milestone, href } = Astro.props;
 const Tag = href ? 'a' : 'span';
 ---
-<Tag class="milestone-badge" href={href} title={milestone.about}><span aria-hidden="true">★</span>{milestone.label}</Tag>
+<Tag class="milestone-badge" href={href} title={milestone.about}><Icon name="star" size={12} />{milestone.label}</Tag>

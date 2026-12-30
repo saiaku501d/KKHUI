@@ -220,7 +220,7 @@ test('форма розробника — та сама, що й гри; у бі
   assert.deepEqual(grouped.toSorted(), Object.keys(developerSuggestionFields).toSorted(), 'кожне поле — рівно в одному блоці');
   assert.match(page, /linkItems = sortLinks\(\(developer\.links as DeveloperLink\[\]\)\.filter\(link => link\.public\)\)/);
   const developerPage = file('src/pages/developers/[slug].astro');
-  assert.match(developerPage, /actions=\{\[\s*\{ href: `\/developers\/\$\{developer\.slug\}\/suggest\/`, label: '✎ Запропонувати правку' \},/);
+  assert.match(developerPage, /actions=\{\[\s*\{ href: `\/developers\/\$\{developer\.slug\}\/suggest\/`, label: 'Запропонувати правку', icon: 'pencil' \},/);
   assert.match(file('src/components/SuggestForm.astro'), /\{ kind: 'developer', developerId: form\.dataset\.subjectId \}/);
 });
 
@@ -265,7 +265,7 @@ test('твердження — повідомлення з посиланням 
 });
 
 test('твердження на сторінках: «Додати твердження» в бічній панелі, «Оскаржити» під твердженням запису; на «Долучитися» — без типу', () => {
-  for (const page of ['src/pages/games/[slug]/index.astro', 'src/pages/developers/[slug].astro']) assert.match(file(page), /label: '\+ Додати твердження'/, page);
+  for (const page of ['src/pages/games/[slug]/index.astro', 'src/pages/developers/[slug].astro']) assert.match(file(page), /label: 'Додати твердження', icon: 'shield'/, page);
   const statements = file('src/components/WarningStatements.astro');
   assert.match(statements, /\{subject && <p class="dispute"><a href=\{disputeHref\(row\)\}>Оскаржити<\/a><\/p>\}/);
   assert.match(statements, /\/dispute-claim\/\?\$\{new URLSearchParams\(\{ kind: subject\.kind, id: subject\.id, reason: row\.reason, statement: row\.summary \}\)/);
@@ -292,7 +292,7 @@ test('матеріал — повідомлення з посиланням у �
   const { renderMaterialsEditor } = await import('../scripts/materials-editor.mjs');
   assert.match(await renderMaterialsEditor('token', { subject: 'game:game-001', url: 'https://www.youtube.com/watch?v=abcdefghijk' }),
     /name="url" type="url" required placeholder="[^"]*" value="https:\/\/www\.youtube\.com\/watch\?v=abcdefghijk"/);
-  for (const page of ['src/pages/games/[slug]/index.astro', 'src/pages/developers/[slug].astro']) assert.match(file(page), /label: '\+ Запропонувати матеріал'/, page);
+  for (const page of ['src/pages/games/[slug]/index.astro', 'src/pages/developers/[slug].astro']) assert.match(file(page), /label: 'Запропонувати матеріал', icon: 'file'/, page);
   assert.match(file('src/pages/suggest-material.astro'), /blockedUrlIssue\(value, \{ allowForum: true \}\)/);
 });
 
@@ -309,7 +309,7 @@ test('новий розробник — повідомлення з кнопко
     assert.equal(repeated.editor, undefined, 'створювати вдруге нічого');
   }
   assert.match(file('scripts/editor-panel.mjs'), /d\.type === "new_developer" && !item\.developerId/);
-  assert.match(file('src/pages/edits/index.astro'), /<a class="action" href="\/suggest-developer\/"><ActionIcon name="user-plus" \/>Запропонувати розробника<\/a>/);
+  assert.match(file('src/pages/edits/index.astro'), /<a class="action" href="\/suggest-developer\/"><Icon name="user-plus" class="action-icon" \/>Запропонувати розробника<\/a>/);
   assert.match(file('src/pages/suggest-developer.astro'), /kind: 'new_developer', name: values\.get\('name'\)/);
 });
 
@@ -390,10 +390,12 @@ test('сторінка «Правки» підтягує свіжі пропоз
   assert.match(page, /data-ref=\{edit\.ref\}/);
   assert.match(page, /data-ref=\{entry\.ref\}/);
   assert.match(page, /new URLSearchParams\(location\.search\)\.get\('ref'\)/);
-  // The page's scripts import nothing with data: the history stays out of the browser's code (the signs of edits are only paths).
+  // The page's scripts import nothing with data: the history stays out of the browser's code (the signs of edits are only icons).
   const scripts = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => match[1]).join('\n');
-  assert.deepEqual([...scripts.matchAll(/from '([^']+)'/g)].map(match => match[1]), ['../../lib/edit-kinds', '../../lib/edit-kinds']);
-  assert.doesNotMatch(file('src/lib/edit-kinds.ts'), /^import /m);
+  assert.deepEqual([...scripts.matchAll(/from '([^']+)'/g)].map(match => match[1]), ['../../lib/edit-kinds', '../../lib/edit-kinds', '../../lib/icons']);
+  // The signs and the icons import nothing but a type: no data comes into the browser's code with them.
+  assert.doesNotMatch(file('src/lib/edit-kinds.ts'), /^import (?!type )/m);
+  assert.doesNotMatch(file('src/lib/icons.ts'), /^import /m);
   assert.match(file('src/components/SuggestForm.astro'), /href: `\/edits\/\?ref=\$\{encodeURIComponent\(answer\.id\)\}`/);
 });
 
@@ -414,8 +416,8 @@ test('публічно: на перевірці — номер без підпи
 
 test('сторінка гри веде на форму пропозиції; форма — з Turnstile і без індексації', () => {
   const gamePage = file('src/pages/games/[slug]/index.astro');
-  assert.match(gamePage, /actions=\{\[\s*\{ href: `\/games\/\$\{game\.slug\}\/suggest\/`, label: '✎ Запропонувати правку' \},/, 'пропозиція — у бічній панелі');
-  assert.match(gamePage, /allowedChannels\(game, developers, participationData\)\.size \? \[\{ href: `\/games\/\$\{game\.slug\}\/suggest-news\/`, label: '\+ Запропонувати новину' \}\]/, 'новина — лише в гри з каналами');
+  assert.match(gamePage, /actions=\{\[\s*\{ href: `\/games\/\$\{game\.slug\}\/suggest\/`, label: 'Запропонувати правку', icon: 'pencil' \},/, 'пропозиція — у бічній панелі');
+  assert.match(gamePage, /allowedChannels\(game, developers, participationData\)\.size \? \[\{ href: `\/games\/\$\{game\.slug\}\/suggest-news\/`, label: 'Запропонувати новину', icon: 'megaphone' as const \}\]/, 'новина — лише в гри з каналами');
   assert.match(gamePage, /<PageToolbar [^>]*editable \/>/);
   assert.doesNotMatch(file('src/components/PageToolbar.astro'), /suggest-link/, 'окремої кнопки поза панеллю немає');
   // The form itself is shared by games and developers; each page prepares its record's fields.

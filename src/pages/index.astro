@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon.astro';
 import games from "../data/games.json";
 import developers from "../data/developers.json";
 
@@ -68,7 +69,7 @@ const added = games
       <section class="added" aria-labelledby="added-title">
         <div class="section-head">
           <h2 id="added-title">Нове в каталозі</h2>
-          <a href="/games/">Усі ігри →</a>
+          <a href="/games/">Усі ігри <Icon name="arrow-right" size={14} /></a>
         </div>
         <div class="added-grid">
           {added.map((game) => <GameCard game={game as any} />)}
@@ -80,7 +81,7 @@ const added = games
       <section class="catalog-news" aria-labelledby="catalog-news-title">
         <div class="section-head">
           <h2 id="catalog-news-title">Новини каталогу</h2>
-          <a href="/news/">Усі новини →</a>
+          <a href="/news/">Усі новини <Icon name="arrow-right" size={14} /></a>
         </div>
         <ol class="catalog-news-list">
           {homeNews.map((item) => (

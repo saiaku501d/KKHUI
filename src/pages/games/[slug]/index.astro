@@ -23,6 +23,7 @@ import PageSidebar from '../../../components/PageSidebar.astro';
 import PageToolbar from '../../../components/PageToolbar.astro';
 import EditHistory from '../../../components/EditHistory.astro';
 import { historyRows } from '../../../lib/edit-history';
+import type { Proposal } from '../../../lib/edit-history';
 import { localReviewQueue } from '../../../lib/local-review-queue.mjs';
 import { releaseLabels } from '../../../lib/labels';
 import { getGameTitles } from '../../../lib/game-titles';
@@ -68,7 +69,8 @@ const steamDescription: {appId: number; language: 'uk' | 'en'; text: string} | u
   ? {appId: storeDescription.appId, language: storeDescription.language, text: storeDescription.shortDescription}
   : undefined;
 const developersById = new Map(developers.map(item => [item.id, item]));
-const history = historyRows('game', game.id, localReviewQueue());
+// The game's history begins where it was proposed to the catalog (the public table) and when it was added to it.
+const history = historyRows('game', game.id, localReviewQueue(), { proposal: (game as { proposal?: Proposal }).proposal, createdAt: extended.createdAt });
 const gameDevelopers = (game.developerIds as string[]).map(id => ({
   id,
   developer: developersById.get(id),
@@ -94,11 +96,11 @@ const releaseYear = fullMilestone?.kind === 'full_release'
     <PageToolbar kind="game" id={game.id} updatedAt={extended.updatedAt} createdAt={extended.createdAt} editable />
     {/* Everything a visitor can change about the game starts in its side panel. */}
     <EditHistory rows={history} kind="game" id={game.id} actions={[
-      { href: `/games/${game.slug}/suggest/`, label: '✎ Запропонувати правку' },
+      { href: `/games/${game.slug}/suggest/`, label: 'Запропонувати правку', icon: 'pencil' },
       // News only from the channels of the game and its people (the link policy): a game without one has nothing to offer.
-      ...(allowedChannels(game, developers, participationData).size ? [{ href: `/games/${game.slug}/suggest-news/`, label: '+ Запропонувати новину' }] : []),
-      { href: `/suggest-material/?${new URLSearchParams({ kind: 'game', id: game.id })}`, label: '+ Запропонувати матеріал' },
-      { href: `/suggest-claim/?${new URLSearchParams({ kind: 'game', id: game.id })}`, label: '+ Додати твердження' },
+      ...(allowedChannels(game, developers, participationData).size ? [{ href: `/games/${game.slug}/suggest-news/`, label: 'Запропонувати новину', icon: 'megaphone' as const }] : []),
+      { href: `/suggest-material/?${new URLSearchParams({ kind: 'game', id: game.id })}`, label: 'Запропонувати матеріал', icon: 'file' },
+      { href: `/suggest-claim/?${new URLSearchParams({ kind: 'game', id: game.id })}`, label: 'Додати твердження', icon: 'shield' },
     ]} />
 
     <div class="page-columns">

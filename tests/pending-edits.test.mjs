@@ -61,6 +61,6 @@ test('сайт: рядки «На перевірці» без посилань; 
   assert.match(page, /<h2 id="waiting-title">На перевірці/);
   assert.match(page, /<h2 id="history-title">Історія правок/);
   assert.match(page, /noindex>/);
-  assert.match(file('src/layouts/BaseLayout.astro'), /<a href="\/edits\/" aria-current=\{current\("\/edits"\)\}>Долучитися<\/a>/);
+  assert.match(file('src/layouts/BaseLayout.astro'), /<a href="\/edits\/" aria-current=\{current\("\/edits"\)\}><Icon name="plus-circle" size=\{17\} \/>Долучитися<\/a>/);
   assert.match(file('scripts/review-queue.mjs'), /await writePendingEdits\(items, at\(pendingEditsPath\)\);/);
 });

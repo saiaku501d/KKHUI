@@ -1,27 +1,40 @@
 ---
 import CatalogUpdated from './CatalogUpdated.astro';
 
-/** Technical row of an entity page: when the record changed and the edit history (with, locally, the editors). */
+/**
+ * Technical row of an entity page: one button «Редагувати · Історія змін · ↻ date» that opens the record's side panel
+ * (src/components/EditHistory.astro), where both are. The date is when the record last changed in the catalog (not
+ * the game's update); what it is, on hover. A record nobody can change yet says only «Історія змін».
+ */
 interface Props {
   kind: 'game' | 'developer';
   id: string;
   updatedAt?: string | null;
   createdAt?: string | null;
-  /** Visitors can change this record (its side panel has actions): the button says so. */
+  /** Visitors can change this record (its side panel has actions). */
   editable?: boolean;
 }
 const { updatedAt, createdAt, editable = false } = Astro.props;
+const changeable = import.meta.env.DEV || editable;
 ---
-<div class="page-toolbar" role="group" aria-label="Відомості про запис">
-  <CatalogUpdated updatedAt={updatedAt} createdAt={createdAt} showUnknown />
-  <button type="button" class="history-button" data-history-open aria-controls="edit-history" aria-haspopup="dialog">
-    {import.meta.env.DEV || editable ? '✎ Редагування й історія змін' : 'Історія змін'}
+<div class="page-toolbar">
+  <button type="button" class="toolbar-button" data-history-open aria-controls="edit-history" aria-haspopup="dialog">
+    {changeable && (<><span class="action">Редагувати</span><span class="sep" aria-hidden="true">·</span></>)}
+    <span class="action">Історія змін</span>
+    {(updatedAt || createdAt) && <span class="sep" aria-hidden="true">·</span>}
+    <CatalogUpdated updatedAt={updatedAt} createdAt={createdAt} compact />
   </button>
 </div>
 
 <style>
-  .page-toolbar{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:8px 14px;min-width:0;min-height:30px;margin:10px 0 16px}
-  .history-button{border:1px solid #3a4660;background:transparent;color:#c8d6f0;border-radius:6px;padding:5px 10px;font:inherit;font-size:.8rem;cursor:pointer}
-  .history-button:hover{background:#1f2633;color:#fff}
+  .page-toolbar{display:flex;justify-content:flex-end;min-width:0;min-height:30px;margin:10px 0 16px}
+  /* One button: the two words in the colour of a link, the date quieter; the whole lights up on hover. */
+  .toolbar-button{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 8px;padding:5px 10px;border:1px solid #2e384a;border-radius:7px;
+    background:#151a23;color:#aec4ff;font:inherit;font-size:.8rem;cursor:pointer;text-align:left}
+  .toolbar-button:hover{border-color:#4a6aa8;background:#1b2230}
+  .toolbar-button:hover .action{color:#d3e0ff}
+  .toolbar-button:focus-visible{outline:2px solid #9daff5;outline-offset:2px}
+  .sep{color:#5d6a80}
+  .toolbar-button :global(.catalog-updated){font-size:inherit}
   @media(max-width:670px){.page-toolbar{justify-content:flex-start}}
 </style>

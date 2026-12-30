@@ -45,7 +45,8 @@
     "migrate:steam-tags": "node scripts/migrate-steam-tag-mappings.mjs",
     "ids:new": "node scripts/generate-identifiers.mjs",
     "history:import": "node scripts/import-edit-history.mjs",
-    "history:restore": "node scripts/restore-edit-values.mjs"
+    "history:restore": "node scripts/restore-edit-values.mjs",
+    "sheet:proposals": "node scripts/import-sheet-proposals.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",

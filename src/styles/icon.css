@@ -1,0 +1,4 @@
+/* The site's icons (src/lib/icons.ts, src/components/Icon.astro). Global: rows the browser builds carry them too. They
+   take the colour of the text and do not shrink beside it. The class is its own: `.icon` is taken by the tiles of
+   resources. */
+.ui-icon{flex:none;display:inline-block;vertical-align:-0.18em}

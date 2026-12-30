@@ -34,13 +34,13 @@ test('кнопки без описів, у групах: запропонува�
   const groups = actions.split('<div class="group">').slice(1).map(group => [...group.matchAll(/href="([^"]+)"/g)].map(match => match[1]));
   assert.deepEqual(groups, [['/suggest-game/', '/suggest-developer/'], ['/games/'], ['/guide/', '/data-sources/'], ['/export/']]);
   assert.doesNotMatch(actions.slice(0, actions.indexOf('action contact')), /<span>/, 'без описів під кнопками');
-  assert.match(actions, /<a class="action contact" href=\{feedbackHref\} target="_blank" rel="noopener noreferrer">\s*<ActionIcon name="telegram" \/>/);
-  // An icon on each: plus, a person with a plus, a pencil, a book, a question mark, a download; Telegram's own logo.
-  assert.deepEqual([...actions.matchAll(/<ActionIcon name="([a-z-]+)" \/>/g)].map(match => match[1]),
+  assert.match(actions, /<a class="action contact" href=\{feedbackHref\} target="_blank" rel="noopener noreferrer">\s*<Icon name="telegram" class="action-icon" \/>/);
+  // An icon on each (the site's icons, src/lib/icons.ts): plus, a person with a plus, a pencil, a book, a question mark,
+  // a download; Telegram's own logo.
+  assert.deepEqual([...actions.matchAll(/<Icon name="([a-z-]+)" class="action-icon" \/>/g)].map(match => match[1]),
     ['plus', 'user-plus', 'pencil', 'book', 'question', 'download', 'telegram']);
   // Telegram's logo inline (read from the footer's icon at build), not a CSS mask: it shows in every browser.
-  assert.match(file('src/components/ActionIcon.astro'), /import telegramSvg from '\.\.\/\.\.\/public\/platform-icons\/telegram\.svg\?raw';/);
-  assert.match(file('src/components/ActionIcon.astro'), /<svg class="action-icon brand" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d=\{telegramPath\} \/><\/svg>/);
+  assert.match(file('src/components/Icon.astro'), /import telegramSvg from '\.\.\/\.\.\/public\/platform-icons\/telegram\.svg\?raw';/);
 });
 
 test('історія — усі правки: фільтри «хто» (Steam та itch.io за замовчуванням ✕), «що», «рішення»; сторінки по 35; адреса', () => {
@@ -51,10 +51,13 @@ test('історія — усі правки: фільтри «хто» (Steam �
   assert.match(page, /<div class="filters-slot" data-filters-slot="main"><\/div>/);
   assert.match(page, /const phone = matchMedia\('\(max-width: 820px\)'\);/);
   // The pages' bar: in the middle, without «1–50 з N».
-  assert.match(page, /\.pages\{position:sticky;bottom:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;/);
+  assert.match(page, /\.pages\{position:sticky;bottom:12px;z-index:3;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;\s*width:fit-content;/);
+  // Five page numbers in a row around the current one (three on a phone), leaning inward at the ends; «…» for two or more.
+  assert.match(page, /const span = Math\.min\(narrow\.matches \? 3 : 5, total\);/);
+  assert.match(page, /return gap === 2 \? \[number - 1, number\] : gap > 2 \? \[null, number\] : \[number\];/);
   assert.doesNotMatch(page, /className: 'range'/);
   // The bar of pages floats at the bottom of the window while the list goes on.
-  assert.match(page, /\.pages\{position:sticky;bottom:0;/);
+  assert.match(page, /\.pages\{position:sticky;bottom:12px;/);
   assert.match(page, /\{ value: 'steam', label: 'Синхронізація Steam', default: 'exclude' \}/);
   assert.match(page, /\{ value: 'itch', label: 'Синхронізація itch\.io', default: 'exclude' \}/);
   assert.match(page, /\{ value: 'created', label: 'Додавання запису' \}, \{ value: 'updated', label: 'Редагування' \}/);

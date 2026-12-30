@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon.astro';
 import { developerTracker } from '../lib/developer-tracker';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import games from '../data/games.json';
@@ -22,7 +23,7 @@ const known = games.flatMap(game => {
 ---
 <BaseLayout title="Запропонувати гру" description="Запропонувати українську гру для каталогу." noindex>
   <main class="suggest-game">
-    <a class="back" href="/edits/">← Долучитися</a>
+    <a class="back" href="/edits/"><Icon name="arrow-left" size={14} /> Долучитися</a>
     <h1>Запропонувати гру</h1>
     <p class="lead">Знаєш українську гру, якої ще немає в каталозі? Дай посилання на її сторінку — решту каталог збере сам.</p>
 

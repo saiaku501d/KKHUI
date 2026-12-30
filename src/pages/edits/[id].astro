@@ -1,4 +1,5 @@
 ---
+import Icon from '../../components/Icon.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import games from '../../data/games.json';
 import developers from '../../data/developers.json';
@@ -68,7 +69,7 @@ const recordLine = game ? [game.originalTitle !== subjectName ? game.originalTit
 <BaseLayout title={`${heading}: ${subjectName}`} noindex>
   <main class="edit-page">
     <header class="title">
-      {subjectPath && <a class="back" href={`${subjectPath}#edit-history`}>← Історія змін: {subjectName}</a>}
+      {subjectPath && <a class="back" href={`${subjectPath}#edit-history`}><Icon name="arrow-left" size={14} /> Історія змін: {subjectName}</a>}
       <h1><EditIcon kind={editKindOf(item.action, item.changes.map(change => change.field))} />{heading}</h1>
       {milestone && <p class="milestone-line"><MilestoneBadge milestone={milestone} /><span>{milestone.about}</span></p>}
     </header>

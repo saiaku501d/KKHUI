@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { editKindOf, editKinds } from '../src/lib/edit-kinds.ts';
+import { icons } from '../src/lib/icons.ts';
 import { historyRows } from '../src/lib/edit-history.ts';
 
 const file = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
@@ -19,8 +20,8 @@ test('вид правки за її суттю: додавання; одне к�
   assert.equal(editKindOf('updated', ['avatar']), 'avatar');
   assert.equal(editKindOf('updated', ['title', 'engine']), 'edit');
   assert.equal(editKindOf('updated', ['links', 'covers']), 'edit', 'суміш різного — звичайна правка');
-  // Every kind has a name for a reader and a sign.
-  for (const [kind, { label, path }] of Object.entries(editKinds)) assert.ok(label && /^M/.test(path), kind);
+  // Every kind has a name for a reader and a sign: an icon of the site (src/lib/icons.ts).
+  for (const [kind, { label, icon }] of Object.entries(editKinds)) assert.ok(label && icons[icon], kind);
 });
 
 test('знаки правок: на «Долучитися» (зокрема з Worker\'а), у бічній панелі — менші, на сторінці правки', () => {

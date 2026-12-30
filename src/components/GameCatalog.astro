@@ -172,7 +172,7 @@ const displayCards = catalogGames.map(game => {
     </div>
 
     <aside id="catalog-facets" class="facets" aria-label="Фільтри каталогу">
-      <div class="facets-heading"><h2>Фільтри</h2><span>Клік — ✓ лише це, ще клік — ✕ без цього, третій — скинути. У групі — будь-яке з ✓.</span></div>
+      <div class="facets-heading"><h2>Фільтри</h2></div>
       <details open>
         <summary>Статус <span>{allStatuses.length}</span></summary>
         <fieldset data-filter-group="status"><legend class="sr-only">Статус</legend>
@@ -249,6 +249,7 @@ const displayCards = catalogGames.map(game => {
 
 <script>
   import { compareCatalogCards, defaultCatalogSort, getCatalogSort } from '../lib/catalog-sort';
+  import { fitSticky } from '../lib/sticky-fit';
 
   const root = document.getElementById('game-catalog');
   if (root) {
@@ -259,6 +260,8 @@ const displayCards = catalogGames.map(game => {
     type FilterState = '' | 'include' | 'exclude';
     const states: FilterState[] = ['', 'include', 'exclude'];
     const facets = root.querySelector<HTMLElement>('#catalog-facets');
+    // The filters scroll to their end before the page is scrolled too.
+    if (facets) fitSticky(facets);
     const inputs = [...root.querySelectorAll<HTMLInputElement>('input[type="checkbox"][name]')];
     const search = root.querySelector<HTMLInputElement>('#catalog-search')!;
     const sort = root.querySelector<HTMLSelectElement>('#catalog-sort')!;
@@ -405,6 +408,8 @@ const displayCards = catalogGames.map(game => {
     });
     window.addEventListener('popstate', readUrl);
     readUrl();
+    // The header's search icon (a narrow screen) comes here with #catalog-search: straight to typing.
+    if (location.hash === '#catalog-search') search.focus();
   }
 </script>
 <style>
@@ -415,7 +420,7 @@ const displayCards = catalogGames.map(game => {
   .catalog-header{margin:0 0 12px}
   .catalog-header h1{font-size:clamp(1.5rem,2.4vw,2rem);margin:0}
   .title-count{color:#a8b6cb;font-size:.7em;font-weight:550;white-space:nowrap}
-  .catalog-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px;align-items:start}
+  .catalog-layout{display:grid;grid-template-columns:minmax(0,1fr) var(--side-column, 280px);gap:20px;align-items:start}
   .catalog-main{min-width:0}
   .toolbar{display:flex;align-items:end;gap:12px;background:#1b2029;border:1px solid #303c4c;border-radius:10px;padding:12px}
   .search-wrap{min-width:0;flex:1}.sort-wrap{width:220px;min-width:145px}

@@ -1,7 +1,9 @@
 ---
-import { formatHistoryTime, statusLabels } from '../lib/edit-history';
+import { formatHistoryDate, formatHistoryTime, statusLabels } from '../lib/edit-history';
 import type { HistoryRow } from '../lib/edit-history';
 import EditIcon from './EditIcon.astro';
+import Icon from './Icon.astro';
+import type { IconName } from '../lib/icons';
 
 /**
  * Side panel of one game or developer: the one place to change its data, then its history of edits. Opened by the
@@ -10,7 +12,7 @@ import EditIcon from './EditIcon.astro';
  * on the dev server the moderator's local editors. An applied edit opens its own page; an unapplied one (dev server
  * only) opens the local review queue.
  */
-export type HistoryAction = { href: string; label: string };
+export type HistoryAction = { href: string; label: string; icon?: IconName };
 interface Props { rows: HistoryRow[]; kind: 'game' | 'developer'; id: string; actions?: HistoryAction[]; }
 const { rows, kind, id, actions = [] } = Astro.props;
 const editable = import.meta.env.DEV || actions.length > 0;
@@ -22,19 +24,19 @@ const claimHref = `${panel}/warning-claims?target=${encodeURIComponent(`${kind}:
 <dialog class="history-drawer" id="edit-history" aria-labelledby="edit-history-title">
     <header>
       <h2 id="edit-history-title">{editable ? 'Редагування й історія змін' : 'Історія змін'}</h2>
-      <button type="button" class="close" data-history-close aria-label="Закрити історію змін">×</button>
+      <button type="button" class="close" data-history-close aria-label="Закрити історію змін"><Icon name="x" size={20} /></button>
     </header>
     {/* Changing comes first, above the list, set apart from it: the visitors' actions on the published site, the
         local editors of this record on the dev server (where the visitors' form cannot send). */}
     {!import.meta.env.DEV && actions.length > 0 && (
       <section class="create" aria-label="Редагування">
-        {actions.map(action => <a href={action.href}>{action.label}</a>)}
+        {actions.map(action => <a href={action.href}>{action.icon && <Icon name={action.icon} size={16} />}{action.label}</a>)}
       </section>
     )}
     {import.meta.env.DEV && (
       <section class="create" aria-label="Редагування">
-        <a href={editHref} target="_blank" rel="noopener noreferrer">✎ Створити правку</a>
-        <a href={claimHref} target="_blank" rel="noopener noreferrer">+ Додати твердження</a>
+        <a href={editHref} target="_blank" rel="noopener noreferrer"><Icon name="pencil" size={16} />Створити правку</a>
+        <a href={claimHref} target="_blank" rel="noopener noreferrer"><Icon name="shield" size={16} />Додати твердження</a>
       </section>
     )}
     <h3 class="list-title">Історія змін <span>({rows.length})</span></h3>
@@ -50,12 +52,12 @@ const claimHref = `${panel}/warning-claims?target=${encodeURIComponent(`${kind}:
                 {...(row.external ? { target: '_blank', rel: 'noopener noreferrer', title: 'Відкрити в редакторській черзі' } : {})}>
                 <EditIcon kind={row.kind} small />
                 <span class="meta">
-                  <time datetime={row.at}>{row.at ? formatHistoryTime(row.at) : '—'}</time>
+                  <time datetime={row.at}>{!row.at ? '—' : row.dateOnly ? formatHistoryDate(row.at) : formatHistoryTime(row.at)}</time>
                   <span class="origin">{row.origin}{row.detail && <> · {row.detail}</>}</span>
-                  {row.milestone && <span class="milestone" title={`${row.milestone.label}. ${row.milestone.about}`} aria-label={row.milestone.label}>★</span>}
+                  {row.milestone && <span class="milestone" title={`${row.milestone.label}. ${row.milestone.about}`} aria-label={row.milestone.label}><Icon name="star" size={13} /></span>}
                 </span>
                 <span class="fields">{row.title}</span>
-                <span class="status">{statusLabels[row.status]}</span>
+                {statusLabels[row.status] && <span class="status">{statusLabels[row.status]}</span>}
                 {row.explanation && <span class="explanation">Пояснення модератора: {row.explanation}</span>}
               </Row>
             );
@@ -86,12 +88,14 @@ const claimHref = `${panel}/warning-claims?target=${encodeURIComponent(`${kind}:
   .history-drawer::backdrop{background:#05070bb3}
   header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:#14181f;border-bottom:1px solid #2a313d}
   h2{margin:0;font-size:1.05rem}
-  .close{border:0;background:transparent;color:#cfd9ea;font-size:1.6rem;line-height:1;cursor:pointer;padding:0 4px}
+  .close{display:grid;place-items:center;border:0;background:transparent;color:#cfd9ea;line-height:1;cursor:pointer;padding:4px;border-radius:6px}
+  .close:hover{background:#ffffff12;color:#fff}
   ol{list-style:none;margin:0;padding:6px 8px;flex:1}
   .empty{margin:16px 18px;color:#9fb0c6;font-size:.86rem}
   /* Local editors of this record: a block of their own under the header, before the list. */
-  .create{display:flex;gap:8px;margin:12px 14px 4px;padding:10px;border-radius:9px;background:#1b2333;border:1px solid #2c3a55}
-  .create a{flex:1;text-align:center;padding:8px 10px;border:1px solid #465c85;border-radius:6px;background:#263753;color:#dce7ff;font-size:.82rem;text-decoration:none}
+  /* One action a row, its icon first: they stay readable however many there are (a game with Telegram has four). */
+  .create{display:grid;gap:6px;margin:12px 14px 4px;padding:10px;border-radius:9px;background:#1b2333;border:1px solid #2c3a55}
+  .create a{display:flex;align-items:center;gap:8px;text-align:left;padding:8px 10px;border:1px solid #465c85;border-radius:6px;background:#263753;color:#dce7ff;font-size:.82rem;text-decoration:none}
   .create a:hover{background:#354d76}
   .list-title{margin:14px 18px 0;padding-bottom:6px;border-bottom:1px solid #2a313d;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#9fb0c6}
   .list-title span{font-weight:500;letter-spacing:0}
@@ -102,7 +106,7 @@ const claimHref = `${panel}/warning-claims?target=${encodeURIComponent(`${kind}:
   .row > :global(.edit-icon){grid-column:1;grid-row:1 / span 2;align-self:center}
   .meta{grid-column:2;display:flex;flex-wrap:wrap;gap:0 8px;font-size:.72rem;color:#9fb0c6;min-width:0}
   /* A milestone of the catalog's story: a golden star, its name on hover. */
-  .milestone{color:#f3c64f;font-size:.8rem;line-height:1;text-shadow:0 0 6px #f3c64f66;cursor:help}
+  .milestone{display:inline-flex;color:#f3c64f;line-height:1;filter:drop-shadow(0 0 4px #f3c64f66);cursor:help}
   time{font-variant-numeric:tabular-nums}
   .fields{grid-column:2;font-size:.84rem;font-weight:600;overflow-wrap:anywhere}
   .explanation{grid-column:2 / -1;font-size:.76rem;line-height:1.45;color:#c4cede;white-space:pre-line;overflow-wrap:anywhere;padding-left:8px;border-left:2px solid #4a5a75}

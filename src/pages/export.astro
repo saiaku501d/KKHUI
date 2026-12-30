@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { exportEntities } from '../lib/catalog-export';
 import { exportProfiles } from '../lib/export-format';
@@ -103,7 +104,7 @@ const payload = JSON.stringify({ entities, source: siteName }).replaceAll('<', '
         </div>
       </div>
       <p class="summary" data-summary aria-live="polite"></p>
-      <button type="button" class="download" data-download>Завантажити</button>
+      <button type="button" class="download" data-download><Icon name="download" size={16} />Завантажити</button>
       <details class="preview">
         <summary>Попередній перегляд — перші 5 записів</summary>
         <div class="table-wrap"><table data-preview></table></div>
@@ -303,7 +304,7 @@ const payload = JSON.stringify({ entities, source: siteName }).replaceAll('<', '
   .date input{background:#10141b;color:#e5ebf7;border:1px solid #303948;border-radius:7px;padding:4px 8px}
   .format{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
   .summary{margin:4px 0 10px;font-weight:600;color:#e5ebf7}
-  .download{padding:9px 18px;border:0;border-radius:9px;background:#5268b8;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+  .download{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border:0;border-radius:9px;background:#5268b8;color:#fff;font:inherit;font-weight:700;cursor:pointer}
   .download:hover{background:#6278c8}
   .download:disabled{background:#343d4d;color:#98a3b5;cursor:not-allowed}
   .preview{margin-top:14px}

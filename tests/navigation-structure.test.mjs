@@ -129,3 +129,53 @@ test('неофіційні ресурси: значок у квадраті, н�
   assert.equal(platformFromUrl('https://uk.wikipedia.org/wiki/X'), 'wikipedia');
   assert.ok(platformHasIcon('fandom') && platformHasIcon('wikipedia'));
 });
+
+test('шапка: ліворуч ігри й розробники, праворуч «Долучитися», новини й застереження, пошук — крайній праворуч', () => {
+  const layout = readFileSync(new URL('../src/layouts/BaseLayout.astro', import.meta.url), 'utf8');
+  const sections = layout.slice(layout.indexOf('<nav class="sections"'), layout.indexOf('</nav>', layout.indexOf('<nav class="sections"')));
+  assert.deepEqual([...sections.matchAll(/href="([^"]+)"/g)].map(match => match[1]), ['/games/', '/developers/']);
+  const service = layout.slice(layout.indexOf('<nav class="service"'), layout.indexOf('</nav>', layout.indexOf('<nav class="service"')));
+  assert.deepEqual([...service.matchAll(/href="([^"]+)"/g)].map(match => match[1]), ['/edits/', '/news/', '/warnings/'], 'новини — праворуч, «Долучитися» — першим');
+  assert.ok(layout.indexOf('<form class="header-search"') > layout.indexOf('<nav class="service"'), 'пошук — після службових');
+  // An icon before each word, from the site's list.
+  assert.deepEqual([...(sections + service).matchAll(/<Icon name="([a-z-]+)" size=\{17\} \/>/g)].map(match => match[1]),
+    ['gamepad', 'users', 'plus-circle', 'newspaper', 'alert-triangle']);
+  // The search opens the catalog with the query; on a narrow screen its icon opens the catalog's own search.
+  assert.match(layout, /<form class="header-search" action="\/games\/" method="get" role="search">[\s\S]*?<input id="header-search" name="q" type="search"/);
+  assert.match(layout, /<a class="header-search-link" href="\/games\/#catalog-search"/);
+  const catalog = readFileSync(new URL('../src/components/GameCatalog.astro', import.meta.url), 'utf8');
+  assert.match(catalog, /if \(location\.hash === '#catalog-search'\) search\.focus\(\);/);
+  assert.match(catalog, /search\.value = params\.get\('q'\) \?\? '';/, 'каталог читає запит з адреси');
+});
+
+test('фільтри: без опису кліків; у розробників приглушені до наведення; бічна панель прокручується до кінця й до прокрутки сторінки', () => {
+  const catalog = readFileSync(new URL('../src/components/GameCatalog.astro', import.meta.url), 'utf8');
+  assert.match(catalog, /<div class="facets-heading"><h2>Фільтри<\/h2><\/div>/);
+  assert.doesNotMatch(catalog, /Клік — ✓ лише це/);
+  const developers = readFileSync(new URL('../src/pages/developers/index.astro', import.meta.url), 'utf8');
+  assert.match(developers, /@media \(hover: hover\)\{\s*\.facets\{opacity:\.72;transition:opacity \.25s ease\}\s*\.facets:hover,\.facets:focus-within,\.facets:has\(input:checked\)\{opacity:1\}/);
+  for (const source of [catalog, developers]) assert.match(source, /fitSticky\(facets\)/);
+  const fit = readFileSync(new URL('../src/lib/sticky-fit.ts', import.meta.url), 'utf8');
+  assert.match(fit, /panel\.style\.maxHeight = `\$\{Math\.max\(160, Math\.round\(innerHeight - top - gap\)\)\}px`;/);
+});
+
+test('пошук у шапці — завширшки з праву колонку каталогу й розробників (одна змінна)', () => {
+  const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+  assert.match(read('src/layouts/BaseLayout.astro'), /--side-column: 280px;[\s\S]*?\.header-search input \{\s*box-sizing: border-box;\s*width: var\(--side-column\);/);
+  assert.match(read('src/components/GameCatalog.astro'), /\.catalog-layout\{display:grid;grid-template-columns:minmax\(0,1fr\) var\(--side-column, 280px\);/);
+  assert.match(read('src/pages/developers/index.astro'), /\.directory-layout\{display:grid;grid-template-columns:minmax\(0,1fr\) var\(--side-column, 280px\);/);
+});
+
+test('іконка вкладки — «ХІ»: SVG, .ico (16, 32, 48) і квадратна PNG для телефонів', () => {
+  const read = path => readFileSync(new URL(`../${path}`, import.meta.url));
+  const layout = read('src/layouts/BaseLayout.astro').toString();
+  assert.match(layout, /<link rel="icon" href="\/favicon\.ico" sizes="16x16 32x32 48x48" \/>\s*<link rel="icon" href="\/favicon\.svg" type="image\/svg\+xml" \/>\s*<link rel="apple-touch-icon" href="\/apple-touch-icon\.png" \/>/);
+  const svg = read('public/favicon.svg').toString();
+  assert.match(svg, /<rect width="64" height="64" rx="14" fill="#3d5f9f"\/>/);
+  assert.doesNotMatch(svg, /<text/, 'літери — контурами, без шрифту');
+  const ico = read('public/favicon.ico');
+  assert.deepEqual([ico.readUInt16LE(2), ico.readUInt16LE(4)], [1, 3], 'ICO з трьома розмірами');
+  assert.deepEqual([0, 1, 2].map(index => ico[6 + index * 16]), [16, 32, 48]);
+  const png = read('public/apple-touch-icon.png');
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [180, 180]);
+});

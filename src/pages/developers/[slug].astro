@@ -51,7 +51,8 @@ const aliases = (developer.aliases ?? [])
   .filter((name, index, all) => name && name !== developer.name && all.indexOf(name) === index);
 
 const developersById = new Map(developers.map(item => [item.id, item]));
-const history = historyRows('developer', developer.id, localReviewQueue());
+// The history begins with the developer's adding to the catalog (from `createdAt`, unless the history has it).
+const history = historyRows('developer', developer.id, localReviewQueue(), { createdAt: recordTimestamp.createdAt });
 const directGames = games.filter(game => (game.developerIds as string[]).includes(developer.id));
 const personCredits = isPerson
   ? participation.credits.filter(credit => credit.personId === developer.id)
@@ -115,9 +116,9 @@ const warFacts = war?.note ? [{ label: 'Війна', value: war.note }] : [];
     <PageToolbar kind="developer" id={developer.id} updatedAt={recordTimestamp.updatedAt} createdAt={recordTimestamp.createdAt} editable />
     {/* Everything a visitor can change about the developer starts in its side panel. */}
     <EditHistory rows={history} kind="developer" id={developer.id} actions={[
-      { href: `/developers/${developer.slug}/suggest/`, label: '✎ Запропонувати правку' },
-      { href: `/suggest-material/?${new URLSearchParams({ kind: 'developer', id: developer.id })}`, label: '+ Запропонувати матеріал' },
-      { href: `/suggest-claim/?${new URLSearchParams({ kind: 'developer', id: developer.id })}`, label: '+ Додати твердження' },
+      { href: `/developers/${developer.slug}/suggest/`, label: 'Запропонувати правку', icon: 'pencil' },
+      { href: `/suggest-material/?${new URLSearchParams({ kind: 'developer', id: developer.id })}`, label: 'Запропонувати матеріал', icon: 'file' },
+      { href: `/suggest-claim/?${new URLSearchParams({ kind: 'developer', id: developer.id })}`, label: 'Додати твердження', icon: 'shield' },
     ]} />
 
     <div class="layout">
