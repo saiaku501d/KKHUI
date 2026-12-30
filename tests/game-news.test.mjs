@@ -109,10 +109,12 @@ test('гра без новин розробника: блок лишається
   const block = readFileSync(new URL('../src/components/GameNews.astro', import.meta.url), 'utf8');
   assert.doesNotMatch(block, /^\{items\.length > 0 && \(\n  <section/m, 'блок не зникає без новин');
   for (const text of ['Новин від розробника поки немає:', '`новин не знайдено, перевірено ${formatCatalogDate(source.on)}`', "'ще не перевірено'",
-    'сторінки в Steam чи на itch.io, звідки новини збираються самі, у гри немає',
-    'новини з каналу розробника додаються вручну — <a href={`/games/${game.slug}/suggest-news/`}>запропонуйте новину</a>',
-    'каналу гри чи розробника в каталозі немає — його можна <a href={`/games/${game.slug}/suggest/`}>додати правкою</a>'])
+    'у гри немає <a href="/data-sources/#джерела">джерел, звідки новини збираються самі</a>',
+    '{channels && (\n          <li><PlatformLabel platform="telegram" />\n            <span>новини з каналу розробника додаються вручну — <a href={`/games/${game.slug}/suggest-news/`}>запропонуйте новину</a></span></li>'])
     assert.ok(block.includes(text), text);
+  // Without a channel Telegram is not mentioned: the catalog does not ask for one.
+  assert.doesNotMatch(block, /каналу гри чи розробника в каталозі немає/);
+  assert.match(readFileSync(new URL('../src/pages/data-sources.astro', import.meta.url), 'utf8'), /<h2 id="джерела">Джерела<\/h2>/);
   const page = readFileSync(new URL('../src/pages/games/[slug]/index.astro', import.meta.url), 'utf8');
   assert.match(page, /const newsChannels = allowedChannels\(game, developers, participationData\)\.size > 0;/);
   assert.match(page, /<GameNews game=\{game as any\} steamAppId=\{game\.steam\?\.appId\} channels=\{newsChannels\} \/>/);

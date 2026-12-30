@@ -9,7 +9,9 @@ import { itchPageLinks } from '../../scripts/itch-descriptions-core.mjs';
  * News of a game from its developers: date, source, version named in the title, the start of the text and a link to
  * the original. Items Steam marks as adult-only show neither title nor text. The first few are shown, the rest open
  * with «Показати всі» (hand-picked news are never cut). Without news of the developers the block says why, source by
- * source: when Steam and itch.io were read, that the game has no page there, whether a Telegram post can be suggested.
+ * source: when Steam and itch.io were read, or that the game has none of the sources news are read from (what those
+ * are, «Що збирається автоматично» says, so that this text does not follow them); and, for a game with a Telegram
+ * channel, that its posts are added by hand and can be suggested.
  */
 interface Props {
   game: { id: string; slug: string; links: { platform: string; url: string; inactive?: unknown }[];
@@ -76,13 +78,12 @@ const automatic = [
           <li><PlatformLabel platform={source.platform} />
             <span>{source.on ? `новин не знайдено, перевірено ${formatCatalogDate(source.on)}` : 'ще не перевірено'}</span></li>
         )) : (
-          <li><span class="source"><Icon name="refresh" size={15} />Автоматично</span><span>сторінки в Steam чи на itch.io, звідки новини збираються самі, у гри немає</span></li>
+          <li><span class="source"><Icon name="refresh" size={15} />Автоматично</span><span>у гри немає <a href="/data-sources/#джерела">джерел, звідки новини збираються самі</a></span></li>
         )}
-        <li><PlatformLabel platform="telegram" />
-          {channels
-            ? <span>новини з каналу розробника додаються вручну — <a href={`/games/${game.slug}/suggest-news/`}>запропонуйте новину</a></span>
-            : <span>каналу гри чи розробника в каталозі немає — його можна <a href={`/games/${game.slug}/suggest/`}>додати правкою</a></span>}
-        </li>
+        {channels && (
+          <li><PlatformLabel platform="telegram" />
+            <span>новини з каналу розробника додаються вручну — <a href={`/games/${game.slug}/suggest-news/`}>запропонуйте новину</a></span></li>
+        )}
       </ul>
     </div>
   )}
