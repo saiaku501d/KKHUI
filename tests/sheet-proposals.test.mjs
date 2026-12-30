@@ -51,17 +51,17 @@ test('час пропозиції — у даних гри й першою по�
   assert.match(file('scripts/validate-data.mjs'), /proposal: z\.strictObject\(\{\s*at: z\.iso\.datetime\(\),\s*source: z\.enum\(\["sheet"\]\),/);
 });
 
-test('технічний рядок: «Редагувати · Історія змін · ↻ дата», іконка лише біля дати', () => {
+test('технічний рядок: одна кнопка «Редагувати · Історія змін · ↻ дата», іконка лише біля дати', () => {
   const toolbar = file('src/components/PageToolbar.astro');
-  const order = ['>Редагувати</button>', 'data-history-to="list"', '<CatalogUpdated'].map(marker => toolbar.indexOf(marker));
-  assert.ok(order.every(index => index > 0) && order[0] < order[1] && order[1] < order[2]);
-  assert.equal((toolbar.match(/<span class="sep" aria-hidden="true">·<\/span>/g) ?? []).length, 2);
+  assert.equal((toolbar.match(/<button /g) ?? []).length, 1, 'одна кнопка');
+  const button = toolbar.slice(toolbar.indexOf('<button '), toolbar.indexOf('</button>'));
+  const order = ['>Редагувати</span>', '>Історія змін</span>', '<CatalogUpdated'].map(marker => button.indexOf(marker));
+  assert.ok(order.every(index => index > 0) && order[0] < order[1] && order[1] < order[2], 'усе — всередині кнопки');
+  assert.equal((button.match(/<span class="sep" aria-hidden="true">·<\/span>/g) ?? []).length, 2);
   assert.doesNotMatch(toolbar, /<Icon /, 'кнопки — без іконок');
   const updated = file('src/components/CatalogUpdated.astro');
   assert.match(updated, /<Icon name="refresh" size=\{13\} \/>/);
   assert.doesNotMatch(updated, /'plus'/);
-  // «Історія змін» opens the panel at its list.
-  assert.match(file('src/components/EditHistory.astro'), /if \(button\.dataset\.historyTo === 'list'\) dialog\.querySelector\('\[data-history-list\]'\)\?\.scrollIntoView/);
 });
 
 test('пропозиція пізніша за додавання — не пропозиція; додавання до каталогу видно в історії й без запису про нього', () => {

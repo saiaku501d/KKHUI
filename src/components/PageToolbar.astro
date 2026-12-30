@@ -2,10 +2,9 @@
 import CatalogUpdated from './CatalogUpdated.astro';
 
 /**
- * Technical row of an entity page, one line: «Редагувати · Історія змін · ↻ date». Both open the record's side panel
- * (src/components/EditHistory.astro): «Редагувати» at its actions, «Історія змін» at the list. The date is when the
- * record last changed in the catalog (not the game's update); what it is, on hover. A record nobody can change yet
- * has only «Історія змін».
+ * Technical row of an entity page: one button «Редагувати · Історія змін · ↻ date» that opens the record's side panel
+ * (src/components/EditHistory.astro), where both are. The date is when the record last changed in the catalog (not
+ * the game's update); what it is, on hover. A record nobody can change yet says only «Історія змін».
  */
 interface Props {
   kind: 'game' | 'developer';
@@ -18,22 +17,24 @@ interface Props {
 const { updatedAt, createdAt, editable = false } = Astro.props;
 const changeable = import.meta.env.DEV || editable;
 ---
-<div class="page-toolbar" role="group" aria-label="Відомості про запис">
-  {changeable && (<>
-    <button type="button" class="toolbar-link" data-history-open aria-controls="edit-history" aria-haspopup="dialog">Редагувати</button>
-    <span class="sep" aria-hidden="true">·</span>
-  </>)}
-  <button type="button" class="toolbar-link" data-history-open data-history-to="list" aria-controls="edit-history" aria-haspopup="dialog">Історія змін</button>
-  {(updatedAt || createdAt) && <span class="sep" aria-hidden="true">·</span>}
-  <CatalogUpdated updatedAt={updatedAt} createdAt={createdAt} compact />
+<div class="page-toolbar">
+  <button type="button" class="toolbar-button" data-history-open aria-controls="edit-history" aria-haspopup="dialog">
+    {changeable && (<><span class="action">Редагувати</span><span class="sep" aria-hidden="true">·</span></>)}
+    <span class="action">Історія змін</span>
+    {(updatedAt || createdAt) && <span class="sep" aria-hidden="true">·</span>}
+    <CatalogUpdated updatedAt={updatedAt} createdAt={createdAt} compact />
+  </button>
 </div>
 
 <style>
-  .page-toolbar{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:4px 8px;min-width:0;min-height:30px;margin:10px 0 16px;font-size:.8rem}
-  .toolbar-link{padding:2px 0;border:0;background:none;color:#aec4ff;font:inherit;cursor:pointer}
-  .toolbar-link:hover{color:#d3e0ff;text-decoration:underline;text-underline-offset:3px}
-  .toolbar-link:focus-visible{outline:2px solid #9daff5;outline-offset:2px;border-radius:3px}
+  .page-toolbar{display:flex;justify-content:flex-end;min-width:0;min-height:30px;margin:10px 0 16px}
+  /* One button: the two words in the colour of a link, the date quieter; the whole lights up on hover. */
+  .toolbar-button{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 8px;padding:5px 10px;border:1px solid #2e384a;border-radius:7px;
+    background:#151a23;color:#aec4ff;font:inherit;font-size:.8rem;cursor:pointer;text-align:left}
+  .toolbar-button:hover{border-color:#4a6aa8;background:#1b2230}
+  .toolbar-button:hover .action{color:#d3e0ff}
+  .toolbar-button:focus-visible{outline:2px solid #9daff5;outline-offset:2px}
   .sep{color:#5d6a80}
-  .page-toolbar :global(.catalog-updated){font-size:inherit}
+  .toolbar-button :global(.catalog-updated){font-size:inherit}
   @media(max-width:670px){.page-toolbar{justify-content:flex-start}}
 </style>
