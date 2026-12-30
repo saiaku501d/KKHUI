@@ -108,7 +108,8 @@ const added = games
               <div class="update-body">
                 <p class="game"><a href={`/games/${game.slug}/`}>{title}</a></p>
                 <p class="meta">
-                  <time datetime={news.date}>{news.date}</time>
+                  {/* «3 дні тому» in the browser (src/lib/relative-date.ts); the date on hover and without JavaScript. */}
+                  <time datetime={news.date} data-relative-date>{news.date}</time>
                   <PlatformLabel platform={news.source} />
                   {news.kind && <span class="kind" data-kind={news.kind}>{newsKindLabels[news.kind]}</span>}
                   {news.version && <span class="version">v{news.version}</span>}
@@ -122,6 +123,10 @@ const added = games
             </li>
           ))}
         </ol>
+        <script>
+          import { showRelativeDates } from '../lib/relative-date';
+          showRelativeDates(document.querySelector('.updates') ?? document);
+        </script>
       </section>
     )}
 
@@ -380,6 +385,11 @@ const added = games
 
   time {
     font-variant-numeric: tabular-nums;
+  }
+
+  /* A date in words («3 дні тому»): the date itself on hover. */
+  time[title] {
+    cursor: help;
   }
 
   .kind {
