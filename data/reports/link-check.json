@@ -1131,9 +1131,10 @@
       ]
     },
     "https://linktr.ee/penguinludvig": {
-      "result": "ok",
+      "result": "unsure",
+      "note": "HTTP 406",
       "failures": 0,
-      "since": "2026-12-28",
+      "since": "2026-12-31",
       "where": [
         {
           "kind": "developer",
@@ -1144,10 +1145,9 @@
       ]
     },
     "https://linktr.ee/sphenodaile": {
-      "result": "unsure",
-      "note": "HTTP 406",
+      "result": "ok",
       "failures": 0,
-      "since": "2026-12-17",
+      "since": "2026-12-31",
       "where": [
         {
           "kind": "developer",
@@ -1158,9 +1158,10 @@
       ]
     },
     "https://linktr.ee/zegamez": {
-      "result": "ok",
+      "result": "unsure",
+      "note": "HTTP 406",
       "failures": 0,
-      "since": "2026-12-28",
+      "since": "2026-12-31",
       "where": [
         {
           "kind": "game",
@@ -1278,7 +1279,7 @@
     "https://soergamestudios.com/": {
       "result": "dead",
       "note": "HTTP 404",
-      "failures": 2,
+      "failures": 3,
       "since": "2026-12-17",
       "where": [
         {
@@ -2217,7 +2218,7 @@
     "https://subscribestar.adult/MrStarRaccoon": {
       "result": "dead",
       "note": "HTTP 404",
-      "failures": 2,
+      "failures": 3,
       "since": "2026-12-17",
       "where": [
         {
@@ -2523,7 +2524,7 @@
     "https://viktor.black/": {
       "result": "dead",
       "note": "Домену не існує",
-      "failures": 2,
+      "failures": 3,
       "since": "2026-12-17",
       "where": [
         {
@@ -3334,7 +3335,7 @@
     "https://www.virtualgirlfriend.uk/": {
       "result": "dead",
       "note": "HTTP 404",
-      "failures": 2,
+      "failures": 3,
       "since": "2026-12-17",
       "where": [
         {
@@ -3413,7 +3414,7 @@
     "https://www.youtube.com/c/ViktorBlack": {
       "result": "dead",
       "note": "HTTP 404",
-      "failures": 1,
+      "failures": 2,
       "since": "2026-12-28",
       "where": [
         {

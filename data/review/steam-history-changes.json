@@ -1,8 +1,28 @@
 {
-  "generatedAt": "2026-12-28T16:54:57.412Z",
+  "generatedAt": "2026-12-31T14:43:24.265Z",
   "source": "steam-history",
-  "observationsChecked": 566,
+  "observationsChecked": 617,
   "candidates": [
+    {
+      "id": "steam-change-dac3f39b8f3b7a457e82",
+      "gameId": "game-rose-in-the-mist-c718886029ffdcf1",
+      "appId": "3395180",
+      "sourceUrl": "https://store.steampowered.com/app/3395180/",
+      "observedAt": "2026-12-31T14:43:13.341Z",
+      "reviewStatus": "needs_review",
+      "previousSnapshotHash": "0a0c6cfb34cdb0720888f8808bf329301eb2f5487fb88f8b57ba8d2c7db3ab46",
+      "snapshotHash": "49c07ec533e5e6abad1aa1784982b3cef162d60cccfb8135c00ed7f7caccc595",
+      "fields": [
+        {
+          "field": "releaseDate",
+          "label": "Дата релізу у Steam",
+          "category": "release_metadata",
+          "before": "Dec 30, 2026",
+          "after": "Coming soon"
+        }
+      ],
+      "otherChangedFields": []
+    },
     {
       "id": "steam-change-55576519446f2d8b8132",
       "gameId": "game-rose-in-the-mist-c718886029ffdcf1",
