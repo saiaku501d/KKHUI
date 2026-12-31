@@ -1,7 +1,20 @@
 {
-  "checkedAt": "2026-12-28T16:54:56.263Z",
+  "checkedAt": "2026-12-31T14:43:22.460Z",
   "successful": 51,
   "targets": 51,
-  "changes": [],
+  "changes": [
+    {
+      "gameId": "game-rose-in-the-mist-c718886029ffdcf1",
+      "title": "Троянда в Тумані",
+      "kind": "changed",
+      "fields": [
+        {
+          "field": "releaseDate",
+          "before": "Dec 30, 2026",
+          "after": "Coming soon"
+        }
+      ]
+    }
+  ],
   "errors": []
 }
